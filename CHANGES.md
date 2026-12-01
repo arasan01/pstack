@@ -2,6 +2,10 @@
 
 This file is the release changelog, with one `## <version> - <title>` entry per release, newest first.
 
+## 0.10.8 - review only when the main agent yields
+
+- The opt-in Scope & Completion Guardian no longer reviews intermediate tool rounds. At the main agent's final yield, it requests continuation only when the transcript shows an unmet requirement and a next step the agent can take without new input. Replace an existing `pstack-scope-completion` roster entry to pick up the change.
+
 ## 0.10.7 - adapt Cursor pstack 0.15.46 for OMP
 
 Adapted [Cursor pstack changes through `0b46ec3`](https://github.com/cursor/plugins/compare/c742dd61706f...0b46ec399d55). OMP still owns skill discovery, agents, models, permissions, and session lifecycle. No Cursor model defaults, wrapper agents, or setup commands are installed.

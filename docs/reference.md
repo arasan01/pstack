@@ -59,7 +59,7 @@ pstack installs as a canonical OMP package at the repository root:
 - **Specialist agents (`agents/`)**: `architect.md` delegates source-grounded design through the architecture skill with native `@slow` selection; `comment-sicko.md` supplies the comment-audit specialist. Project and user agent definitions take native precedence.
 - **Reviewer rule (`rules/nuclear-review.md`)**: Adds nuclear structural and maintainability criteria to the native `reviewer` without replacing its agent definition.
 - **Model roles and execution**: Native `modelRoles`, `task.agentModelOverrides`, permissions, delegation, reasoning, fallback, and session lifecycle remain authoritative. pstack does not maintain a second runtime or parallel model sheet.
-- **Advisor example (`advisors/scope-completion/WATCHDOG.yml`)**: The opt-in Scope & Completion Guardian roster watches accepted scope and completion evidence. OMP discovers rosters from user and project locations, not installed packages. See [advisor setup](#scope-and-completion-advisor).
+- **Advisor example (`advisors/scope-completion/WATCHDOG.yml`)**: The opt-in Scope & Completion Guardian checks for unfinished, actionable work at the main agent's final yield. OMP discovers rosters from user and project locations, not installed packages. See [advisor setup](#scope-and-completion-advisor).
 - **Shared workflow guidance**: `skill:poteto-mode` owns scope, stopping and evidence instructions. Playbook delegates read its [worker brief](../skills/poteto-mode/worker.md). Native settings and the accepted brief determine agents, models and permissions.
 
 ## Additional review criteria
@@ -74,15 +74,17 @@ See [verification](verification.md#check-changed-skill-behavior) for the loading
 
 ## Scope and completion advisor
 
-The [Scope & Completion Guardian roster](../advisors/scope-completion/WATCHDOG.yml) challenges unapproved scope growth, redundant investigation and delegation, and premature completion without functional evidence. Its name is `pstack-scope-completion` to avoid replacing an existing default advisor.
+The [Scope & Completion Guardian roster](../advisors/scope-completion/WATCHDOG.yml) reviews each final yield of the main agent. It sends one `concern` only when the transcript shows an unmet requirement and the agent can take the next step without new input or permission. The advisor stays silent when the task is complete, the stop is intentional, or the agent must wait. Its name is `pstack-scope-completion` to avoid replacing an existing default advisor.
 
 OMP does not discover `WATCHDOG.yml` inside installed packages. Installing pstack does not register or enable this advisor. Follow the [README setup steps](../README.md#advisorのセットアップ) to add it at user scope and check the active model and prompt.
 
 Check all discovered user and project rosters before adding it. Advisors merge by slug, not by field; a more-specific entry replaces an entry with the same slug. A new roster replaces the implicit default advisor. Explicitly named advisors with other slugs remain and can increase review usage and cost.
 
-The entry keeps `scope: main`; it does not enable advisors on subagents. It leaves model, tools, cadence and catch-up settings to OMP's native defaults and configuration. An omitted model resolves the native `advisor` role, using native `slow` resolution when that role is unset. The default investigative tools are `read`, `grep`, `glob`, and `recall` when available, plus `advise` for notes. pstack grants no mutating tools and changes no saved settings.
+The entry sets `reviewMode: agent-end` and `reviewInterval: 1`. OMP captures intermediate tool rounds for the final review but does not review them separately. `syncBacklog: 1` waits up to 30 seconds at a scheduled boundary; a late note can still arrive. This cadence comes from the roster, not the global `advisor.reviewMode`.
 
-Advisor notes do not replace a workflow's required independent correctness review or grant permission to narrow acceptance criteria. [OMP's Advisor guide](https://github.com/can1357/oh-my-pi/blob/v18.16.0/docs/advisor-watchdog.md) defines discovery, model resolution, permissions and lifecycle.
+The entry grants only `advise` and omits primary reasoning from the input. The omitted model resolves through the native `advisor` role. `advisor.continueSeverity` defaults to `concern`, so an accepted note can resume the agent if OMP allows it. Deliberate interruption, plan mode, and cooldown can prevent automatic continuation. pstack does not change those settings.
+
+Advisor notes do not replace required independent review or grant permission to narrow acceptance criteria. See [OMP's Advisor guide](https://github.com/can1357/oh-my-pi/blob/v19.4.0/docs/advisor-watchdog.md) for discovery, model resolution, and delivery.
 
 ## Configuration and dependencies
 
