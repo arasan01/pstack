@@ -76,7 +76,7 @@ See [verification](verification.md#check-changed-skill-behavior) for the loading
 
 The [Scope & Completion Guardian roster](../advisors/scope-completion/WATCHDOG.yml) reviews each final yield of the main agent. It sends one `concern` only when the transcript shows an unmet requirement and the agent can take the next step without new input or permission. The advisor stays silent when the task is complete, the stop is intentional, or the agent must wait. Its name is `pstack-scope-completion` to avoid replacing an existing default advisor.
 
-OMP does not discover `WATCHDOG.yml` inside installed packages. Installing pstack does not register or enable this advisor. Follow the [README setup steps](../README.md#advisorのセットアップ) to add it at user scope and check the active model and prompt.
+OMP does not discover `WATCHDOG.yml` inside installed packages. Installing pstack does not register or enable this advisor. Follow the [README setup steps](../README.md#advisorのセットアップ) to add the advisor or update an existing entry in its original roster.
 
 Check all discovered user and project rosters before adding it. Advisors merge by slug, not by field; a more-specific entry replaces an entry with the same slug. A new roster replaces the implicit default advisor. Explicitly named advisors with other slugs remain and can increase review usage and cost.
 

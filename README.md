@@ -70,7 +70,7 @@ OMPの `/review` が使う `reviewer` に、`nuclear-code-quality-review` の構
 
 メインエージェントが終了しようとした時に、すぐ続行できる未完了作業だけを指摘する [Scope & Completion Guardian](advisors/scope-completion/WATCHDOG.yml) を同梱しています。パッケージのインストールだけでは有効になりません。
 
-ユーザーレベルのカスタムAdvisorとして配置します。標準の設定先 `~/.omp/agent` に `WATCHDOG.yml`・`WATCHDOG.yaml` がない場合に実行してください。
+新規導入で、プロジェクトに同名エントリがなく、標準の設定先 `~/.omp/agent` に `WATCHDOG.yml`・`WATCHDOG.yaml` がない場合は、次のコマンドでユーザーレベルに配置します。
 
 ```sh
 mkdir -p "$HOME/.omp/agent" && \
@@ -81,11 +81,9 @@ mkdir -p "$HOME/.omp/agent" && \
 		--output "$HOME/.omp/agent/WATCHDOG.yml"
 ```
 
-既存のユーザー設定がある場合や、名前付きプロファイル・`PI_CODING_AGENT_DIR` で設定先を変えている場合は、OMP内で次を実行し、`User` スコープを選んでください。既存の `pstack-scope-completion` エントリがあれば、同梱ファイルの同名エントリで置き換えます。なければ `advisors` リストへ追加し、他のエントリは残してください。
+既存の設定を更新する場合は、`pstack-scope-completion` が定義されている元の `WATCHDOG.yml` または `WATCHDOG.yaml` を直接編集します。プロジェクト側のエントリはプロジェクト側で更新してください。同梱例に合わせて更新し、既存の `enabled` と `model` の指定や他の Advisor エントリは残します。
 
-```text
-/advisor configure
-```
+新規導入で既存のユーザーロスターがある場合は、その `advisors` リストに同梱エントリを追加します。名前付きプロファイルや `PI_CODING_AGENT_DIR` を使っている場合は、その設定先のロスターを編集してください。
 
 OMPを起動し直します。
 
@@ -93,7 +91,7 @@ OMPを起動し直します。
 omp
 ```
 
-OMP内で順に実行します。
+Advisor を有効にして動作を確認する場合は、OMP内で順に実行します。
 
 ```text
 /advisor on

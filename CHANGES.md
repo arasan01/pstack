@@ -4,7 +4,7 @@ This file is the release changelog, with one `## <version> - <title>` entry per 
 
 ## 0.10.8 - review only when the main agent yields
 
-- The opt-in Scope & Completion Guardian no longer reviews intermediate tool rounds. At the main agent's final yield, it requests continuation only when the transcript shows an unmet requirement and a next step the agent can take without new input. Replace an existing `pstack-scope-completion` roster entry to pick up the change.
+- The opt-in Scope & Completion Guardian no longer reviews intermediate tool rounds. At the main agent's final yield, it requests continuation only when the transcript shows an unmet requirement and a next step the agent can take without new input. Update any existing `pstack-scope-completion` entry in its original roster, keeping its `enabled` and `model` settings.
 
 ## 0.10.7 - adapt Cursor pstack 0.15.46 for OMP
 
