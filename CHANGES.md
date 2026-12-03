@@ -2,6 +2,10 @@
 
 This file is the release changelog, with one `## <version> - <title>` entry per release, newest first.
 
+## 0.10.9 - load arasan01's working policy in OMP
+
+- Added arasan01's Japanese communication and working policy to the main OMP session and task subagents through a bundled rule. Existing `APPEND_SYSTEM.md` files are left unchanged.
+
 ## 0.10.8 - review only when the main agent yields
 
 - The opt-in Scope & Completion Guardian no longer reviews intermediate tool rounds. At the main agent's final yield, it requests continuation only when the transcript shows an unmet requirement and a next step the agent can take without new input. Update any existing `pstack-scope-completion` entry in its original roster, keeping its `enabled` and `model` settings.
