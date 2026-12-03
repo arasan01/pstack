@@ -5,6 +5,7 @@ This file is the release changelog, with one `## <version> - <title>` entry per 
 ## 0.10.11 - require poteto-mode in the working policy
 
 - The bundled arasan01 working policy now instructs the main OMP session and its task subagents to use `poteto-mode`.
+- Updated the bundled arasan01 profile to use `openai-codex/gpt-6-luna:medium` for the advisor role, replacing the retired `openai-codex/gpt-5.6-sol`.
 
 ## 0.10.10 - add tool routing and adapt Cursor pstack 0.15.50
 
