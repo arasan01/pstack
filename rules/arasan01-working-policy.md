@@ -1,7 +1,5 @@
 ---
 alwaysApply: true
-agents:
-  - main
 ---
 
 ユーザーへの質問、確認、進捗説明、結果報告はすべて日本語で行う。

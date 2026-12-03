@@ -17,9 +17,9 @@ omp plugin marketplace update && omp plugin upgrade
 
 ## arasan01向けの追加プロンプト
 
-pstack を読み込むと、OMP は同梱の [arasan01 向けルール](rules/arasan01-working-policy.md)をメインセッションのシステムプロンプトに追加します。日本語でのやり取りと作業方針を指定するルールです。サブエージェントには適用しません。
+pstack を読み込むと、OMP は同梱の [arasan01 向けルール](rules/arasan01-working-policy.md)をメインセッションと `task` で起動したサブエージェントのシステムプロンプトに追加します。ルールは日本語でのやり取りと作業方針を指定します。
 
-`APPEND_SYSTEM.md` は変更しません。すでに同じ指示を書いている場合は、重複を避けるため、その部分だけ削除できます。ルールを無効にするには、OMP の `ttsr.disabledRules` に `arasan01-working-policy` を追加してください。
+`APPEND_SYSTEM.md` は変更しません。ファイルに同じ文面がある場合、OMP は同梱ルールの重複を省きます。同梱ルールを無効にするには、OMP の `ttsr.disabledRules` に `arasan01-working-policy` を追加してください。`APPEND_SYSTEM.md` の指示は引き続き有効です。
 
 ## Awesome other plugins
 

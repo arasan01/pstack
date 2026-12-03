@@ -4,7 +4,7 @@ This file is the release changelog, with one `## <version> - <title>` entry per 
 
 ## 0.10.9 - load arasan01's working policy in OMP
 
-- Added arasan01's Japanese communication and working policy to the main OMP session through a bundled rule. Existing `APPEND_SYSTEM.md` files are left unchanged.
+- Added arasan01's Japanese communication and working policy to the main OMP session and task subagents through a bundled rule. Existing `APPEND_SYSTEM.md` files are left unchanged.
 
 ## 0.10.8 - review only when the main agent yields
 
