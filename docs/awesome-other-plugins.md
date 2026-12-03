@@ -13,6 +13,17 @@ omp plugin install yomiyasu@yomiyasu
 
 インストール後、OMP で `skill:yomiyasu` を指定して推敲を依頼します。
 
+## imozuru
+
+[imozuru](https://github.com/MaryCache/imozuru) は、文献の引用や記事のリンクをたどって一次資料を集め、原文と出典を残す調査スキルです。
+
+```sh
+omp plugin marketplace add MaryCache/imozuru
+omp plugin install imozuru@imozuru
+```
+
+インストール後、OMP で `skill:imozuru` を指定して調査を依頼します。同梱のスクリプトには Python 3.10 以上が必要です。PDF や動画を扱う場合の追加コマンドは、[上流の要件](https://github.com/MaryCache/imozuru#必要なもの)を参照してください。
+
 ## Agent Toolkit for AWS
 
 [Agent Toolkit for AWS](https://github.com/aws/agent-toolkit-for-aws/) は、AWS が提供するスキルと MCP のプラグイン集です。マーケットプレイスを一度登録し、`aws-core` と `aws-startup-advisor` をインストールします。
