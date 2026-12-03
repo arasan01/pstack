@@ -7,7 +7,8 @@ This file is the release changelog, with one `## <version> - <title>` entry per 
 - Added an always-on tool routing rule for main sessions and task subagents. It uses native tools for file and data operations, allows OMP-mounted tool commands, and tells agents not to retry blocked shell commands.
 - Adapted [Cursor pstack changes through `eb55343`](https://github.com/cursor/plugins/compare/0b46ec399d55...eb55343ae3a4). `skill:reframe` teaches terminology grounded in the user's files and verified sources, then rewrites their description.
 - `skill:statechart` can compile a Lean 4 theorem into a lemma dependency chart and proof tree. It reports proof gaps, failing steps, custom axioms, and native code separately. The TLA+ workflow remains available.
-- Updated the optional `profiles/arasan01.yml` overlay with available model selectors and current workflow and display preferences. OMP keeps ownership of consent, updates, account reset policy, and the operator's tool and agent restrictions.
+- Bundled a copy of arasan01's OMP configuration for restoring the settings on another computer. Installing pstack does not apply it.
+- Moved companion plugin setup to a dedicated guide and added OMP installation instructions for the Agent Toolkit for AWS.
 
 ## 0.10.9 - load arasan01's working policy in OMP
 

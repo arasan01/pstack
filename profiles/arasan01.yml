@@ -5,19 +5,21 @@ modelRoles:
   plan: openai-codex/gpt-6.2-astra:high
   cyber: openai-codex/gpt-6.2-astra:xhigh
   smol: openai-codex/gpt-6.2-sol:low
-  advisor: openai-codex/gpt-6.2-astra:medium
+  advisor: openai-codex/gpt-5.6-sol:medium
   tiny: openai-codex/gpt-6.2-sol:low
   vision: openai-codex/gpt-6.2-sol:low
   commit: openai-codex/gpt-6.2-sol:low
   memory: openai-codex/gpt-6.2-sol:low
   default: openai-codex/gpt-6.2-sol:high
   judge: openai-codex/gpt-6-luna:medium
+modelRoleStorage: global
 task:
   eager: default
   enableEffort: false
   agentModelOverrides:
     security-reviewer: openai-codex/gpt-6.2-astra:xhigh
     architect: openai-codex/gpt-6.2-astra:xhigh
+  disabledAgents: []
   maxConcurrency: 32
   maxRecursionDepth: 2
   showResolvedModelBadge: true
@@ -26,6 +28,7 @@ symbolPreset: nerd
 theme:
   dark: light
   light: light
+setupVersion: 3
 memory:
   backend: sharpshooter
 autolearn:
@@ -85,10 +88,16 @@ cycleOrder:
   - smol
   - default
   - slow
+disabledExtensions: []
 composer:
   shape: band
   tokenRate: true
   predictions: true
+dev:
+  autoqaConsent: granted
+  autoqa: false
+  autoqaPush:
+    endpoint: ""
 colorBlindMode: false
 steeringMode: one-at-a-time
 doubleEscapeAction: tree
@@ -129,3 +138,15 @@ magicKeywords:
   jevify: true
 ttsr:
   judge: auto
+bashInterceptor:
+  enabled: false
+codexResets:
+  autoRedeem5h: "no"
+  autoRedeemWeekly: "no"
+claudeResets:
+  autoRedeem5h: "no"
+  autoRedeemWeekly: "no"
+update:
+  auto: true
+marketplace:
+  autoUpdate: auto

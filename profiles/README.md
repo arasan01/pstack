@@ -1,15 +1,11 @@
-# Native OMP overlay
+# arasan01's OMP configuration
 
-[`arasan01.yml`](arasan01.yml) is an optional overlay based on arasan01's OMP settings. It targets OMP 19.4.2 and uses model selectors available on the source workstation. Run it from the checkout root, or pass an absolute path.
+[`arasan01.yml`](arasan01.yml) is a copy of arasan01's `~/.omp/agent/config.yml` for restoring the same preferences on another computer. Installing pstack does not load this file or change your OMP configuration.
 
-```sh
-omp --config profiles/arasan01.yml
-```
+## Restore the settings on another computer
 
-OMP applies the overlay for that invocation. It does not save the overlay values to your settings. Ordinary operations can still write sessions and save settings in their usual locations. The overlay leaves credentials, saved presets, model-role storage, setup state, update and reset policy, reporting consent, disabled agents and extensions, and Bash interception under your control.
+1. Complete OMP setup on the new computer.
+2. Back up any existing `~/.omp/agent/config.yml`, then copy `arasan01.yml` there as `config.yml`. If you use a named profile or custom agent directory, use its `config.yml` instead.
+3. Set up provider credentials, marketplace registrations, and any `WATCHDOG.yml` rosters separately. Run `omp models --json` to check whether the configured models are available.
 
-Check model availability with `omp models --json --config profiles/arasan01.yml`. The overlay enables the native Advisor and selects `openai-codex/gpt-6.2-astra:medium` for it. Advisor reviews use a separate model request. A catalog entry does not prove that an actual request succeeds.
-
-The overlay enables composer predictions. OMP sends an additional billed request to the active model after each completed turn when this setting is on.
-
-See [live qualification](../docs/verification.md). The harness uses temporary overlays and never switches a saved preset or writes your global configuration.
+`marketplace.autoUpdate: auto` enables automatic updates for installed marketplace plugins. `update.auto: true` enables automatic updates for OMP itself.

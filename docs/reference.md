@@ -58,11 +58,16 @@ pstack installs as a canonical OMP package at the repository root:
 - **Skills (`skills/`)**: Discovered natively by OMP. Skills contain procedural guidance and playbooks.
 - **Extension (`omp/index.ts`)**: Declared via `package.json#omp.extensions`. Integrates with OMP extension loading to provide context and readiness guidance.
 - **Specialist agents (`agents/`)**: `architect.md` delegates source-grounded design through the architecture skill with native `@slow` selection; `comment-sicko.md` supplies the comment-audit specialist. Project and user agent definitions take native precedence.
-- **Tool routing rule (`rules/tool-routing.md`)**: Adds native tool selection and blocked-command handling to main sessions and task subagents. Add `tool-routing` to `ttsr.disabledRules` to opt out.
-- **Reviewer rule (`rules/nuclear-review.md`)**: Adds nuclear structural and maintainability criteria to the native `reviewer` without replacing its agent definition.
+- **Rules (`rules/`)**: See [default session rules](#default-session-rules) and [additional review criteria](#additional-review-criteria).
 - **Model roles and execution**: Native `modelRoles`, `task.agentModelOverrides`, permissions, delegation, reasoning, fallback, and session lifecycle remain authoritative. pstack does not maintain a second runtime or parallel model sheet.
 - **Advisor example (`advisors/scope-completion/WATCHDOG.yml`)**: The opt-in Scope & Completion Guardian checks for unfinished, actionable work at the main agent's final yield. OMP discovers rosters from user and project locations, not installed packages. See [advisor setup](#scope-and-completion-advisor).
 - **Shared workflow guidance**: `skill:poteto-mode` owns scope, stopping and evidence instructions. Playbook delegates read its [worker brief](../skills/poteto-mode/worker.md). Native settings and the accepted brief determine agents, models and permissions.
+
+## Default session rules
+
+OMP adds the [arasan01 working policy](../rules/arasan01-working-policy.md) and the [tool routing rule](../rules/tool-routing.md) to the main session and its `task` subagents. The first sets Japanese communication and working conventions. The second selects dedicated tools for file and data operations and tells agents to switch tools when `bash` returns `Blocked:`. It does not change `bashInterceptor`.
+
+To disable either bundled rule, add `arasan01-working-policy` or `tool-routing` to `ttsr.disabledRules`, preserving existing entries. pstack does not change `APPEND_SYSTEM.md`. If that file already contains the working policy, OMP omits the duplicate bundled text. Instructions in `APPEND_SYSTEM.md` still apply when the bundled rule is disabled.
 
 ## Additional review criteria
 
@@ -78,7 +83,7 @@ See [verification](verification.md#check-changed-skill-behavior) for the loading
 
 The [Scope & Completion Guardian roster](../advisors/scope-completion/WATCHDOG.yml) reviews each final yield of the main agent. It sends one `concern` only when the transcript shows an unmet requirement and the agent can take the next step without new input or permission. The advisor stays silent when the task is complete, the stop is intentional, or the agent must wait. Its name is `pstack-scope-completion` to avoid replacing an existing default advisor.
 
-OMP does not discover `WATCHDOG.yml` inside installed packages. Installing pstack does not register or enable this advisor. Follow the [README setup steps](../README.md#advisorのセットアップ) to add the advisor or update an existing entry in its original roster.
+OMP does not discover `WATCHDOG.yml` inside installed packages. Installing pstack does not register or enable this advisor. Follow the [Advisor setup guide](advisor-setup.md) to add it or update an existing entry in its original roster.
 
 Check all discovered user and project rosters before adding it. Advisors merge by slug, not by field; a more-specific entry replaces an entry with the same slug. A new roster replaces the implicit default advisor. Explicitly named advisors with other slugs remain and can increase review usage and cost.
 
@@ -90,7 +95,7 @@ Advisor notes do not replace required independent review or grant permission to 
 
 ## Configuration and dependencies
 
-OMP owns model configuration. See [profiles](../profiles/README.md) for the optional user overlay and [verification.md](verification.md) for verification procedures.
+OMP owns model configuration. See the [arasan01 configuration reference](../profiles/README.md) for a copy of the workstation settings and [verification.md](verification.md) for verification procedures. Installing pstack does not apply the reference.
 
 Install dependencies for the workflows you use:
 

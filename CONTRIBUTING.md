@@ -16,6 +16,8 @@ The old multi-runtime porting rules (generated cross-harness copies, multi-runti
 
 ## Development and checks
 
+Run `omp -e .` from the repository root to load the checkout in OMP.
+
 ### Package and skill validation
 
 Before opening a pull request, run the package and skill validator:
