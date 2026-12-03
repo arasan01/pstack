@@ -2,6 +2,13 @@
 
 This file is the release changelog, with one `## <version> - <title>` entry per release, newest first.
 
+## 0.10.10 - add tool routing and adapt Cursor pstack 0.15.50
+
+- Added an always-on tool routing rule for main sessions and task subagents. It uses native tools for file and data operations, allows OMP-mounted tool commands, and tells agents not to retry blocked shell commands.
+- Adapted [Cursor pstack changes through `eb55343`](https://github.com/cursor/plugins/compare/0b46ec399d55...eb55343ae3a4). `skill:reframe` teaches terminology grounded in the user's files and verified sources, then rewrites their description.
+- `skill:statechart` can compile a Lean 4 theorem into a lemma dependency chart and proof tree. It reports proof gaps, failing steps, custom axioms, and native code separately. The TLA+ workflow remains available.
+- Updated the optional `profiles/arasan01.yml` overlay with available model selectors and current workflow and display preferences. OMP keeps ownership of consent, updates, account reset policy, and the operator's tool and agent restrictions.
+
 ## 0.10.9 - load arasan01's working policy in OMP
 
 - Added arasan01's Japanese communication and working policy to the main OMP session and task subagents through a bundled rule. Existing `APPEND_SYSTEM.md` files are left unchanged.

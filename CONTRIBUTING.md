@@ -72,6 +72,8 @@ bun run test
 
 Set `TLA2TOOLS` to a downloaded `tla2tools.jar` (TLC 1.7.4) and ensure Java is on `PATH` to include live model-checker integration.
 
+Set `LEAN_SYSROOT` to the root of a Lean v4.34.1 toolchain containing `bin/lean` and `bin/lake` to include the live Lean tests. Without it, the compiler tests exercise Lean using recorded extraction facts.
+
 ### Pre-commit hook
 
 Run `prek install` (or `pre-commit install`) in your clone to run the package validator automatically before each commit.

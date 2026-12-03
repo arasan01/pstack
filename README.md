@@ -15,11 +15,15 @@ omp plugin install pstack@pstack
 omp plugin marketplace update && omp plugin upgrade
 ```
 
+arasan01 のモデル割り当てや作業時の設定を使う場合は、[任意の OMP プロフィール](profiles/README.md)を指定して起動します。インストール時には適用されません。
+
 ## arasan01向けの追加プロンプト
 
 pstack を読み込むと、OMP は同梱の [arasan01 向けルール](rules/arasan01-working-policy.md)をメインセッションと `task` で起動したサブエージェントのシステムプロンプトに追加します。ルールは日本語でのやり取りと作業方針を指定します。
 
 `APPEND_SYSTEM.md` は変更しません。ファイルに同じ文面がある場合、OMP は同梱ルールの重複を省きます。同梱ルールを無効にするには、OMP の `ttsr.disabledRules` に `arasan01-working-policy` を追加してください。`APPEND_SYSTEM.md` の指示は引き続き有効です。
+
+pstack は同じセッションに [ツール選択ルール](rules/tool-routing.md)も読み込みます。ファイル操作やデータ処理には専用ツールを使います。`bash` が `Blocked:` を返したら、指定されたツールに切り替え、シェルでは再試行しません。このルールは `bashInterceptor` の設定を変更しません。ルールだけを無効にするには、`ttsr.disabledRules` に `tool-routing` を追加してください。
 
 ## Awesome other plugins
 
@@ -59,6 +63,8 @@ marketplaceを登録済みの場合は、`marketplace add`を省略してくだ�
 ```text
 /skill:how この機能の入口、状態の所有者、他の利用箇所をラフスケッチで説明して。今回は現状図と制約の整理まで。
 ```
+
+作りたいものをうまく言い表せないときは `skill:reframe` を使います。説明や手元のファイルから分野の用語を調べ、出典を確認したうえで、その用語を使って説明を書き直します。
 
 設計をサブエージェントへ任せる場合は、同梱の `architect` agent を使えます。`skill:architect` を使い、依頼時の範囲と停止条件に従います。agentの選択とスキルの参照は別です。
 

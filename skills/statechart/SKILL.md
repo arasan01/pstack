@@ -1,45 +1,72 @@
 ---
 name: statechart
-description: "Check a TLA+ model of a system that moves between states, such as a product flow, a protocol, or a service, and draw it as a Mermaid statechart. The report gives the shortest path to each state that breaks a rule. Use for /statechart, or to show a bug as a path through states."
+description: "Check a TLA+ model with TLC or explain a Lean 4 proof, and draw the result as Mermaid. Show shortest bug paths for TLA+, and lemma dependencies, proof steps, gaps, failing steps, unchecked native code, and custom axioms for Lean 4. Use for /skill:statechart or to show a bug as a path through states."
 ---
 
 # Statechart
 
-The chart shows how a system moves between states, in the words of the person who reads it. That person, the reader, decides whether the behavior is right.
+Draw how a TLA+ system moves between states or how a Lean 4 proof works. Use words the reader understands so they can decide whether the behavior or proof matches what they expect.
 
 ## Run
 
-Work in a scratch folder outside the repo. Write a TLA+ spec and its config. On macOS or Linux, run the shell launcher:
+Replace `<skill dir>` with the installed skill's directory. On macOS or Linux, the launcher picks Node 22.18 to 22.x, Node 23.6 or later, Bun 1.1.5 or later, or Deno 2.0 or later from `PATH`. The first positional argument selects Lean 4 mode if it ends in `.lean`. Otherwise, pass a `.tla` file.
+
+Use a new or empty output folder. On native Windows, the folder must not exist, and you run `statechart.ts` directly with Bun or Node.
+
+Run only trusted inputs and dependencies when the request authorizes execution. Lean elaboration, Lake setup, and `--view` modules can run code. A scratch directory keeps output out of the repository; it does not isolate execution. For a read-only explanation of untrusted input, inspect the source without running the compiler or view.
+
+### TLA+ models
+
+Work in a scratch folder outside the repo. Write a TLA+ spec and its config. On macOS or Linux, run:
 
 ```sh
 "<skill dir>/scripts/statechart" SPEC.tla [--config FILE] [--view FILE] [--out DIR]
 ```
 
-The launcher picks a compatible Node, Bun, or Deno from `PATH`. On native Windows, use Bun directly and choose a new output folder:
+On native Windows, use one of these commands:
 
 ```powershell
 bun "<skill dir>/scripts/statechart.ts" SPEC.tla [--config FILE] [--view FILE] [--out DIR]
-```
-
-To use Node instead on native Windows, use Node 22.18 to 22.x or Node 23.6 and later:
-
-```powershell
 node --disable-warning=ExperimentalWarning "<skill dir>/scripts/statechart.ts" SPEC.tla [--config FILE] [--view FILE] [--out DIR]
 ```
 
-Replace `<skill dir>` with the installed skill's directory. The first run installs TLC and Java with mise and needs the network. If you already have them, set `TLA2TOOLS` to the path of `tla2tools.jar` and, if needed, `JAVA` to the Java executable.
+Without `--config`, the command uses `SPEC.cfg` beside the spec. Without `--out`, it writes to `SPEC-chart` beside the spec. `--tactics` applies only to Lean 4 and exits `2` on a TLA+ input.
 
-## Write the spec
+If TLC or Java is missing, the command installs both with mise and needs network access. To use an existing installation, set `TLA2TOOLS` to the path of `tla2tools.jar` and, if Java is not on `PATH`, set `JAVA` to the Java executable.
 
-- Write each rule that the reader agrees to as an INVARIANT. A rule can be about a screen, a result, a stored value, or a message. If the model has no variable for a rule, add the variable. Never weaken a rule to make it hold.
+### Lean 4 proofs
+
+Run against a `.lean` file pinned to Lean `v4.34.1`, or a standalone `.lean` file with no `lean-toolchain`. On macOS or Linux, run:
+
+```sh
+"<skill dir>/scripts/statechart" FILE.lean THEOREM [--view FILE] [--tactics] [--out DIR]
+```
+
+On native Windows, use one of these commands:
+
+```powershell
+bun "<skill dir>/scripts/statechart.ts" FILE.lean THEOREM [--view FILE] [--tactics] [--out DIR]
+node --disable-warning=ExperimentalWarning "<skill dir>/scripts/statechart.ts" FILE.lean THEOREM [--view FILE] [--tactics] [--out DIR]
+```
+
+- `THEOREM` takes a full declaration name or a unique dotted suffix in `FILE.lean`. Unsafe declarations and declarations that are not theorems exit `2`.
+- Point `--out` at a scratch folder outside the repo. By default, the command writes to `<short-theorem>-proof` beside `FILE.lean`.
+- `--view FILE` labels `lemmas.mmd` and `proof.mmd`. `--tactics` shows raw Lean tactic lines inside `proof.mmd` boxes.
+- `--config` applies only to TLA+ and exits `2` on a Lean 4 input.
+- The runner checks `LEAN_SYSROOT` first, then `lean` and `lake` on `PATH` from the package root. On macOS and Linux with x64 or ARM64, it can then install the pinned release with mise `http:lean`. On native Windows, provide Lean and Lake through `LEAN_SYSROOT` or `PATH`. The runner rejects any other Lean pin or version.
+- For a Lake package, copy the package to a temporary folder first. The runner calls `lake setup-file` in the package, which writes `.lake/` and may create `lake-manifest.json` if the package has no manifest.
+
+## TLA+ workflow
+
+### Write the spec
+
+- Write each rule that the reader agrees to as an `INVARIANT`. A rule can check a screen, a result, a stored value, or a message. Add any variable a rule needs. Never weaken a rule to make it hold.
 - Write `Next` as a disjunction of the actions, such as `YouPressPlay \/ YouPressStop`. If you do not, TLC names every step `Next`.
-- A state with no step out breaks `NoDeadlock`, also when it is a correct end state. When an INVARIANT or a PROPERTY already has that name, the rule is `CHECK_DEADLOCK`. Add to `Next` an action that is true only in the end states and changes nothing, such as `Done == phase \in {"paid", "failed"} /\ UNCHANGED vars`, and give it a label in `step()`.
+- A state with no step out breaks `NoDeadlock`, even if it is a valid end state. If an `INVARIANT` or `PROPERTY` already uses that name, the deadlock rule is `CHECK_DEADLOCK`. Add an action to `Next` that changes nothing and applies only to end states, such as `Done == phase \in {"paid", "failed"} /\ UNCHANGED vars`. Label it in `step()`.
 
-## Pick the chart
+### Pick the TLA+ chart
 
-You do the work that needs judgment: the words on each state and arrow, the phases and their colors, the title, and the report to the reader. Put your work in a view module, and give it with `--view`.
-
-To show the reader's words, the view exports `state(vars)`. The value that `state()` returns picks the form:
+Put the reader's state labels, arrow labels, phases, colors, and title in a `--view FILE` module. Its `state(vars)` export picks the chart shape:
 
 - A string gives a flat chart: `export const state = (v) => (v.paid ? "Paid" : "Paying");`
 - An array gives parent states: `export const state = (v) => v.main.split(".");`
@@ -47,45 +74,83 @@ To show the reader's words, the view exports `state(vars)`. The value that `stat
 
 Label each state with what the reader can see or cares about, such as "Paying" or "Lease held, write pending". Keep variable names out of labels. In `vars`, a TLA+ sequence is an object with keys from 1, so `v.pc[1]` is `pc[1]`. A set is an array.
 
-The view can also export `step(action, from, to)`. It gets the TLC action name and the values before and after the step, and it returns the label of the arrow. Write each step label as the user sees it happen, such as "you press play" or "the connect fails". Do not name the code or the TLA+ action. Two actions that end the same in the chart get the same label, so that they share one arrow.
+Export `step(action, from, to)` to label arrows from the TLC action name and the before and after `vars`. Write what the reader sees happen, such as "you press play" or "the connection fails". Leave code and TLA+ action names out of labels. Give actions the same label when they produce the same chart transition so they share one arrow.
 
-When a step can occur only in some conditions, end its label with the condition in brackets, in the reader's words, such as `you press play [while the file loads]`. In a regions chart, the command writes the condition on the other regions on the arrow, in the words of their labels, such as `[when Offline]`. Your brackets replace it, and two arrows from one state can then look the same. So in a regions chart, do not write brackets for a condition on another region. When a value that no label shows decides where a step goes, name the result in the label, such as "the roster read fails".
+When a step requires a condition, append it in the reader's words in brackets, such as `you press play [while the file loads]`. In a regions chart, omit brackets for other regions. The command adds those conditions, such as `[when Offline]`, and custom brackets replace them. When an unlabeled value decides the target state, name the outcome, such as "the roster read fails".
 
 The view can also export these:
 
 - `group(vars)` returns the name of a phase. Each chart state gets the color of its group. When the model states behind one chart state are in different groups, that state gets no color.
-- `colors` gives each group name a color class.
+- `colors` maps each group name to `blue`, `orange`, `purple`, `yellow`, `teal`, `tan`, or `pink`.
 - `title` is a string that the chart shows at the top.
 
-The command calls `state()` and `group()` at most once for each model state, and `step()` at most once for each step. The chart and the report both use those answers. So make each function depend only on its arguments.
+Make `state()`, `group()`, and `step()` depend only on their arguments. The command calls `state()` and `group()` at most once per model state and `step()` at most once per step. It reuses those answers in the chart and `report.md`.
 
 The chart does not draw a step that stays in one label. Split a label when the reader must see such a step.
 
-Aim for about 20 arrows or fewer, because a busier chart is hard to read. First return coarser labels from `state()`. Give one label to values that act the same, and leave out a detail that the reader does not need, such as a call in flight whose return changes nothing. Keep each state of a bug path, and keep each mark. When a merge changes a `breaks` state to `mayBreak`, it hides where a rule breaks. Do not merge two states that break different rules, because the reader then cannot see which rule breaks where. If the chart is still too busy, return `null` from `step()` for the steps that the reader does not need, such as a reset that every state has, or a step whose arrow repeats what other arrows show. Obey these rules when you hide steps:
+Aim for 20 arrows or fewer. First use coarser `state()` labels. Merge values that behave alike and drop details the reader does not need, such as a pending call whose return changes nothing. Keep every bug-path state and every mark. Never turn `breaks` into `mayBreak` or merge states that break different rules. If the chart is still too busy, return `null` from `step()` for unneeded steps, such as a reset from every state or a step that duplicates another arrow. When you hide steps, follow these rules:
 
 - Keep each chart state reachable by arrows from a start state.
 - Keep at least one arrow out of each chart state that has a step out in the model.
 - Hide all the steps of an arrow, or none of them. When you hide only some, its condition gets narrower.
 - In the hand-off, say which steps the chart hides.
 
-## Read the report
+### Read the TLA+ report
 
-- In the chart, a state that breaks a rule has the class `breaks`. When only some model states behind it break the rule, it has the class `mayBreak`. The Legend names the rules of each mark. When two rules break, it names both on one mark, so say in the hand-off which state breaks which rule. In a regions chart, a state gets a mark when each combination of region states that includes it can break a rule. When a combination can break a rule and none of its states has a mark, each state in that combination gets a mark.
-- TLC goes past a state that breaks a rule, so the chart shows the states after a bug.
-- Because TLC goes past bugs, a model with no limit on its states can run without end. Keep the constants small, or add a CONSTRAINT.
-- With a VIEW or a SYMMETRY, TLC counts states that it treats as the same as one state, and the chart draws that one state. An arrow can lead to it rather than to the state that the step reaches, and the report says so.
-- TLC checks the rules in each state past a CONSTRAINT or an ACTION_CONSTRAINT, but it does not explore that state or check it for deadlock. When TLC's shortest path for a rule ends in such a state, the chart draws that state, and the report gives that path. The chart does not draw the other states past the bound. A deadlock in such a state does not show. TLC also checks the rules after each step that an ACTION_CONSTRAINT excludes, also when it reaches the next state another way. When TLC's shortest path for a rule ends with such a step, the chart draws that step.
-- The command checks the rules with TLC on the config as written, with one worker. When a rule breaks, the command removes that rule and runs TLC again, until no rule breaks. After the first break, each run stops at 100,000 distinct states, so that a large model does not run without end. When a run reaches that bound or stops on an error, the report lists the rules that it did not check under "Rules not checked", and the chart does not mark them. A rule that is not checked can hold or break. To check it, remove the rules that break from the config, or make the model smaller. The bound adds a module that changes TLC's order of the variables, so for a property TLC can find a different counterexample than a run without the bound.
-- `tlc.out` is what TLC printed on the config as written. When the chart does not show the bug path of a rule that breaks, `tlc-RULE.out` is what TLC printed for the run that found it. When TLC repeats its first warning, plain TLC prints it twice, but `tlc.out` shows it once, because TLC leaves the second copy out of the output that this command reads. That happens only when Java runs with `-XX:+UseParallelGC`, since otherwise TLC's first warning is its advice to pass that flag, which it prints once.
+- A state gets `breaks` when every model state behind it breaks a rule, and `mayBreak` when only some do. The Legend can list several rules under one mark. In the hand-off, say which state breaks which rule. In a regions chart, a state gets a mark when every combination of region states that includes it can break a rule. When a combination can break a rule and none of its states has a mark, every state in that combination gets a mark.
+- TLC explores beyond states that break rules, so the chart can show what happens after a bug. An unbounded model can run without end. Keep constants small or add a `CONSTRAINT`.
+- With `VIEW` or `SYMMETRY`, TLC counts equivalent states as one representative. An arrow may point to that representative rather than the state the step reaches. `report.md` notes when it does.
+- TLC checks rules on states beyond a `CONSTRAINT` or `ACTION_CONSTRAINT`, but does not explore those states or check them for deadlock. The chart shows an out-of-bound state only when a shortest bug path ends there, and `report.md` gives that path. TLC also checks rules after a step that `ACTION_CONSTRAINT` excludes, even when another path reaches the next state. The chart shows an excluded step only when a shortest bug path ends with it.
+- The command runs TLC with one worker on the config as written. When a rule breaks, it drops that rule and runs TLC again until no rule breaks. Each rerun stops at 100,000 distinct states. If a rerun reaches that limit or stops on an error, `report.md` lists unchecked rules under "Rules not checked" and the chart leaves them unmarked. Those rules may hold or break. Remove broken rules from the config or shrink the model to check them. The module that enforces the limit changes TLC's variable order, so a `PROPERTY` rerun can find a different counterexample.
+- `tlc.out` holds TLC's output on the config as written. When the chart omits the bug path for a broken rule, `tlc-RULE.out` holds the output of the run that found it. When Java runs with `-XX:+UseParallelGC` and TLC repeats its first warning, `tlc.out` records that warning once because TLC omits the duplicate from `-tool` output.
+
+## Lean 4 workflow
+
+One run elaborates `FILE.lean` once and writes up to four files:
+
+- `lemmas.mmd` is a theorem dependency chart (`flowchart TD`) with up to 60 nodes. Each node puts a docstring summary, when available, above the short name. The summary ends at a word or clause boundary. The legend says `Arrows mean uses`. Solid edges can pass through compiler auxiliaries. Dotted `via def` edges pass through user definitions, opaque declarations, or inductive types. Thick edges trace shortest unproven paths.
+- `proof.mmd` is a proof tree (`flowchart TD`) with up to 40 blocks when the theorem has tactic steps. Boxes omit type and binder preambles and strip repeated parent prefixes like `mp.` from nested splits. The chart translates standard Lean case tags such as `mp`, `mpr`, `inl`, `inr`, `zero`, `succ`, `nil`, `cons`, `true`, and `false` into plain English. Boxes show claims, new local assumptions, invoked lemmas, and outcomes. The outcomes are `Proven`, `Unproven gap (sorry)`, `Failing step`, `Open goal`, and `Depends on unproven gap`. Use `--tactics` to also show raw tactic lines.
+- `report.md` gives the audit verdict, shortest unproven paths, full axiom list, lemma statements, untruncated hypotheses and goals, tactic scripts per block, and Lean diagnostics scoped to the target theorem.
+- `facts.json` stores the facts extracted by `scripts/lean/Extract.lean` as JSON with `format: 1`.
+
+### Write a Lean 4 view
+
+Use `--view FILE` to add plain-English titles, claim summaries, group names, and branch descriptions. The view can export:
+
+- `title`: a string or `{ lemmas?: string, proof?: string }`.
+- `lemma(info)`: returns a string, `{ label, group?, hide? }`, `null` to hide a clean supporting lemma, or `undefined` to keep the default.
+- `group(info)`: returns a title to replace the raw module name in a subgraph, `null`, or `undefined`.
+- `branch(info)`: returns a string, `{ label, detail? }`, or `undefined`. `info` has a stable `id` such as `"root"` or `"root.0"`, plus `goal`, `newHyps`, `tactics`, `lemmas`, `status`, `caseTag`, `rawCaseTag`, `depth`, `isRoot`, `isLeaf`, and `times`. If folded branches have different goals and `times > 1`, `info.goal` is `""` and `info.newHyps` is empty.
+- `caseLabel(tag, info)`: returns an edge label for a split branch or `undefined`.
+
+The chart compiler enforces these rules:
+
+- A view cannot hide the target theorem, a node with `sorry` or a failing step, a custom axiom, a native computation node, or a lemma that depends on an unproven gap or axiom. If a view tries to hide one, the command exits `2`.
+- A view cannot change trust classes or turn an unproven branch green. Status classes, red or amber shapes, thick edges, and trust badges come from Lean facts.
+- When a view hides a clean supporting lemma, the compiler reconnects dependencies across it and preserves all axioms so `checkAxioms` still agrees with `Lean.collectAxioms`. The chart legend and `report.md` record how many lemmas the view hid.
+
+### Interpret the Lean 4 verdict
+
+- Exit `0` means a closed proof that uses at most `propext`, `Classical.choice`, and `Quot.sound`.
+- Exit `1` means an audit finding: `sorry`, a failing step in the target theorem, an open goal, unchecked native code such as `native_decide` or `Lean.ofReduceBool`, or a custom axiom. Read `report.md` for the finding and its path or diagnostic.
+- Exit `2` means a command or check error, such as invalid arguments, an invalid `--view` export, an attempt to hide a trust finding, an unsupported Lean pin, a `module` header, a missing or ambiguous theorem, or a `checkAxioms` or `checkTree` invariant failure.
+- Exit `130` or `143` means `SIGINT` or `SIGTERM` stopped the run and terminated the worker and its children. The command writes no output files.
+
+Only exits `0` and `1` write output files. Tactic extraction elaborates package code. Use the charts to explain proofs, not to replace a standalone build or an axiom check.
 
 ## Show the chart
 
-Show `chart.mmd` to the user as a `mermaid` code block. The chart has a budget of 500 states, counted by TLC on the config as written. Above that, the chart draws only the paths to the rules that break, and when no rule breaks, the command writes no `chart.mmd`. It still checks each rule, and the report gives the state count and each bug path. To see the whole graph, make the model smaller.
+Show `chart.mmd` for TLA+, or `lemmas.mmd` first and `proof.mmd` when the reader needs the tactic breakdown for Lean 4. Show Mermaid text in `mermaid` code blocks.
 
-Render charts with Pele. When the user asks for an image, or a chart is too large to read as text, follow `references/render.md`. Do not use a different renderer unless the user asks for it.
+The TLA+ chart has a budget of 500 states, counted by TLC on the config as written. Above 500 states, the command draws only bug paths. When no rule breaks, it writes no `chart.mmd`. It still checks the rules, and `report.md` gives the state count and any bug paths. Shrink the model to draw the whole graph.
+
+When the reader asks for an image or the chart is too large to read as text, [render it with Pele](references/render.md). Use another renderer only if the reader asks for it.
 
 ## Hand off
 
-Give each chart and its Mermaid text to the person who must decide. Add one line for each bug: the rule, the reader's sentence for that rule, and the path as the report numbers it. Say what the model leaves out. Give the command that makes the files again, with a new `--out` folder.
+Give the reader each chart you show, its Mermaid text, and the command to regenerate the files into a new `--out` folder.
 
-When the model describes code, replay each bug path against the real code, as a test or a live repro, one step for each action. If a bug does not occur, think that the model is wrong until you show that it is not.
+- For TLA+, add one line per bug with the rule, the reader's words for it, and the numbered path from `report.md`. State what the model leaves out and which steps `--view` hides.
+- For Lean 4, lead with `lemmas.mmd` and offer `proof.mmd` when available. Give the verdict and each unproven path from `report.md`. Note any supporting lemmas that `--view` hides.
+
+When a TLA+ model describes code, replay each bug path against the real code as a test or live reproduction, one step per action. If you cannot reproduce the bug, check where the model and code diverge before treating the path as a real bug.
