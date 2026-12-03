@@ -4,7 +4,7 @@ Start with the [README](../README.md) for installation and your first task.
 
 ## Slash commands
 
-The package includes 64 skill directories: 40 public skills and 24 `principle-*` references. Refer to a skill by its native `skill:name` ID. When skill commands are enabled, invoke it with `/skill:name`; native agent and model configuration remains in control.
+Refer to a skill by its native `skill:name` ID. When skill commands are enabled, invoke it with `/skill:name`. Native agent and model configuration remains in control.
 
 Find each skill's instructions in the [skills tree](../skills/).
 
@@ -13,6 +13,7 @@ Find each skill's instructions in the [skills tree](../skills/).
 | `/skill:poteto-mode` | default entry point; map the current system and check the change boundary before choosing an approach |
 | `/skill:in-your-own-words` | restate the user's goal and the problem before starting |
 | `/skill:sharpen` | deepen a prompt without expanding its scope; ask for small prototypes when an experiment can settle a choice |
+| `/skill:reframe` | find the expert terms for what you are building, check the sources, and rewrite your description |
 | `/skill:ketchup` | catch up on this chat's changes and every decision waiting on the user |
 | `/skill:ketchup-video` | explain this chat's changes in a short silent subtitled video with decisions in text |
 | `/skill:how` | explain the current system or draw a source-grounded pre-change sketch of the feature, state owners and target region |
@@ -41,7 +42,7 @@ Find each skill's instructions in the [skills tree](../skills/).
 | `/skill:maintain-verification-skill` | re-sync a drifted verification skill and its feature map |
 | `/skill:create-formal-verification-skill` | generate a project-local check for a high-risk property beyond the cases tests reach |
 | `/skill:maintain-formal-verification-skill` | re-sync formal verification with changed code and distinguish drift from bugs |
-| `/skill:statechart` | check a TLA+ model and show state transitions and shortest invariant-violation paths |
+| `/skill:statechart` | show a TLA+ model's state transitions and shortest violation paths, or a Lean 4 proof's dependencies, proof tree, and gaps |
 | `/skill:deslop` | clean a code diff or edit Japanese prose, PR text, and reports without changing facts |
 | `/skill:babysit` | monitor an open PR, fix CI/comments, keep it merge-ready |
 | `/skill:nuclear-code-quality-review` | extremely strict maintainability audit |
@@ -57,10 +58,16 @@ pstack installs as a canonical OMP package at the repository root:
 - **Skills (`skills/`)**: Discovered natively by OMP. Skills contain procedural guidance and playbooks.
 - **Extension (`omp/index.ts`)**: Declared via `package.json#omp.extensions`. Integrates with OMP extension loading to provide context and readiness guidance.
 - **Specialist agents (`agents/`)**: `architect.md` delegates source-grounded design through the architecture skill with native `@slow` selection; `comment-sicko.md` supplies the comment-audit specialist. Project and user agent definitions take native precedence.
-- **Reviewer rule (`rules/nuclear-review.md`)**: Adds nuclear structural and maintainability criteria to the native `reviewer` without replacing its agent definition.
+- **Rules (`rules/`)**: See [default session rules](#default-session-rules) and [additional review criteria](#additional-review-criteria).
 - **Model roles and execution**: Native `modelRoles`, `task.agentModelOverrides`, permissions, delegation, reasoning, fallback, and session lifecycle remain authoritative. pstack does not maintain a second runtime or parallel model sheet.
 - **Advisor example (`advisors/scope-completion/WATCHDOG.yml`)**: The opt-in Scope & Completion Guardian checks for unfinished, actionable work at the main agent's final yield. OMP discovers rosters from user and project locations, not installed packages. See [advisor setup](#scope-and-completion-advisor).
 - **Shared workflow guidance**: `skill:poteto-mode` owns scope, stopping and evidence instructions. Playbook delegates read its [worker brief](../skills/poteto-mode/worker.md). Native settings and the accepted brief determine agents, models and permissions.
+
+## Default session rules
+
+OMP adds the [arasan01 working policy](../rules/arasan01-working-policy.md) and the [tool routing rule](../rules/tool-routing.md) to the main session and its `task` subagents. The first sets Japanese communication and working conventions. The second selects dedicated tools for file and data operations and tells agents to switch tools when `bash` returns `Blocked:`. It does not change `bashInterceptor`.
+
+To disable either bundled rule, add `arasan01-working-policy` or `tool-routing` to `ttsr.disabledRules`, preserving existing entries. pstack does not change `APPEND_SYSTEM.md`. If that file already contains the working policy, OMP omits the duplicate bundled text. Instructions in `APPEND_SYSTEM.md` still apply when the bundled rule is disabled.
 
 ## Additional review criteria
 
@@ -76,7 +83,7 @@ See [verification](verification.md#check-changed-skill-behavior) for the loading
 
 The [Scope & Completion Guardian roster](../advisors/scope-completion/WATCHDOG.yml) reviews each final yield of the main agent. It sends one `concern` only when the transcript shows an unmet requirement and the agent can take the next step without new input or permission. The advisor stays silent when the task is complete, the stop is intentional, or the agent must wait. Its name is `pstack-scope-completion` to avoid replacing an existing default advisor.
 
-OMP does not discover `WATCHDOG.yml` inside installed packages. Installing pstack does not register or enable this advisor. Follow the [README setup steps](../README.md#advisorのセットアップ) to add the advisor or update an existing entry in its original roster.
+OMP does not discover `WATCHDOG.yml` inside installed packages. Installing pstack does not register or enable this advisor. Follow the [Advisor setup guide](advisor-setup.md) to add it or update an existing entry in its original roster.
 
 Check all discovered user and project rosters before adding it. Advisors merge by slug, not by field; a more-specific entry replaces an entry with the same slug. A new roster replaces the implicit default advisor. Explicitly named advisors with other slugs remain and can increase review usage and cost.
 
@@ -88,7 +95,7 @@ Advisor notes do not replace required independent review or grant permission to 
 
 ## Configuration and dependencies
 
-OMP owns model configuration. See [profiles](../profiles/README.md) for the optional user overlay and [verification.md](verification.md) for verification procedures.
+OMP owns model configuration. See the [arasan01 configuration reference](../profiles/README.md) for a copy of the workstation settings and [verification.md](verification.md) for verification procedures. Installing pstack does not apply the reference.
 
 Install dependencies for the workflows you use:
 
@@ -96,7 +103,8 @@ Install dependencies for the workflows you use:
 | --- | --- |
 | GitHub CLI, `gh` | PR monitoring and shipping. Authenticate with `gh auth login`. |
 | Bun | Bundled `watch-pr` scripts under `skills/poteto-mode/scripts`. |
-| TypeScript, Java and TLC | `statechart` model checking. TLC 1.7.4 is required for formal checking. |
+| Java and TLC | `statechart` TLA+ model checking. Use TLC 1.7.4. |
+| Lean 4 and Lake | `statechart` proof charts. Use Lean v4.34.1. See the [statechart skill](../skills/statechart/SKILL.md) for toolchain selection. |
 
 ## Maintenance
 
@@ -108,7 +116,7 @@ VERSION                      Canonical version file
 omp/index.ts                 Native OMP extension entry point
 skills/                      Shared skills, principles, playbooks, and scripts
 agents/                      Semantic specialist agent definitions
-rules/                       Agent-scoped additive review guidance
+rules/                       Always-on and agent-scoped prompt guidance
 advisors/                    Opt-in native WATCHDOG roster examples
 tools/                       Package validator and verification smoke runners
 tests/                       Unit, invariant, and validation test suites

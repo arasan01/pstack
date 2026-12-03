@@ -16,6 +16,8 @@ The old multi-runtime porting rules (generated cross-harness copies, multi-runti
 
 ## Development and checks
 
+Run `omp -e .` from the repository root to load the checkout in OMP.
+
 ### Package and skill validation
 
 Before opening a pull request, run the package and skill validator:
@@ -71,6 +73,8 @@ bun run test
 ```
 
 Set `TLA2TOOLS` to a downloaded `tla2tools.jar` (TLC 1.7.4) and ensure Java is on `PATH` to include live model-checker integration.
+
+Set `LEAN_SYSROOT` to the root of a Lean v4.34.1 toolchain containing `bin/lean` and `bin/lake` to include the live Lean tests. Without it, the compiler tests exercise Lean using recorded extraction facts.
 
 ### Pre-commit hook
 

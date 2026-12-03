@@ -1,23 +1,24 @@
 modelRoles:
-  task: openai-codex/gpt-6.1-sol:medium
-  slow: openai-codex/gpt-6.1-sol:max
-  designer: openai-codex/gpt-6.1-sol:xhigh
-  plan: openai-codex/gpt-6.1-sol:max
-  cyber: openai-codex/gpt-6.1-sol:max
-  smol: openai-codex/gpt-6.1-terra:medium
-  advisor: openai-codex/gpt-6.1-terra:medium
-  tiny: openai-codex/gpt-6-luna:high
-  vision: openai-codex/gpt-6-luna:high
-  commit: openai-codex/gpt-6-luna:high
-  memory: openai-codex/gpt-6-luna:xhigh
-  default: openai-codex/gpt-6.1-sol:high
+  task: openai-codex/gpt-6.2-sol:medium
+  slow: openai-codex/gpt-6.2-sol:max
+  designer: openai-codex/gpt-6.2-sol:high
+  plan: openai-codex/gpt-6.2-astra:high
+  cyber: openai-codex/gpt-6.2-astra:xhigh
+  smol: openai-codex/gpt-6.2-sol:low
+  advisor: openai-codex/gpt-5.6-sol:medium
+  tiny: openai-codex/gpt-6.2-sol:low
+  vision: openai-codex/gpt-6.2-sol:low
+  commit: openai-codex/gpt-6.2-sol:low
+  memory: openai-codex/gpt-6.2-sol:low
+  default: openai-codex/gpt-6.2-sol:high
+  judge: openai-codex/gpt-6-luna:medium
 modelRoleStorage: global
 task:
   eager: default
   enableEffort: false
   agentModelOverrides:
-    security-reviewer: ollama-cloud/deepseek-v4.1-flash:1017:max
-    architect: openai-codex/gpt-6-astra:xhigh
+    security-reviewer: openai-codex/gpt-6.2-astra:xhigh
+    architect: openai-codex/gpt-6.2-astra:xhigh
   disabledAgents: []
   maxConcurrency: 32
   maxRecursionDepth: 2
@@ -27,7 +28,7 @@ symbolPreset: nerd
 theme:
   dark: light
   light: light
-setupVersion: 2
+setupVersion: 3
 memory:
   backend: sharpshooter
 autolearn:
@@ -39,11 +40,11 @@ display:
   showTurnTime: true
   cacheMissMarker: true
   smoothStreaming: false
-  hideToolActivity: false
+  toolActivity: detailed
 power:
   sleepPrevention: idle
 features:
-  unexpectedStopDetection: smart
+  unexpectedStopDetection: mechanical
 compaction:
   methodOrder:
     - remote
@@ -60,6 +61,7 @@ hideThinkingBlock: true
 advisor:
   enabled: true
   reviewInterval: 1
+  reviewMode: agent-end
 defaultThinkingLevel: auto
 autocompleteMaxVisible: 12
 loop:
@@ -77,18 +79,11 @@ terminal:
 tui:
   codexResetFireworks: true
   tight: false
-mnemopi:
-  llmMode: smol
-  embeddingVariant: multilingual
 commands:
-  enableOpencodeUser: false
   enableOpencodeProject: false
   enableClaudeProject: false
-  enableClaudeUser: false
 providers:
   autoThinkingMaxEffort: xhigh
-  openai-codex:
-    codeMode: "off"
 cycleOrder:
   - smol
   - default
@@ -97,6 +92,7 @@ disabledExtensions: []
 composer:
   shape: band
   tokenRate: true
+  predictions: true
 dev:
   autoqaConsent: granted
   autoqa: false
@@ -105,9 +101,12 @@ dev:
 colorBlindMode: false
 steeringMode: one-at-a-time
 doubleEscapeAction: tree
+input:
+  confirmExit: double
 treeFilterMode: default
 stt:
   enabled: true
+  language: ""
   submitTrigger: never
 spelling:
   typoDetection: false
@@ -116,8 +115,6 @@ browser:
   headless: true
 generate_image:
   enabled: true
-astGrep:
-  enabled: false
 computer:
   enabled: false
 retry:
@@ -134,7 +131,7 @@ find:
 mcp:
   notifications: true
 secrets:
-  enabled: true
+  enabled: "on"
 ida:
   enabled: false
 magicKeywords:
@@ -143,3 +140,13 @@ ttsr:
   judge: auto
 bashInterceptor:
   enabled: false
+codexResets:
+  autoRedeem5h: "no"
+  autoRedeemWeekly: "no"
+claudeResets:
+  autoRedeem5h: "no"
+  autoRedeemWeekly: "no"
+update:
+  auto: true
+marketplace:
+  autoUpdate: auto
