@@ -2,6 +2,11 @@
 
 This file is the release changelog, with one `## <version> - <title>` entry per release, newest first.
 
+## 0.10.12 - use external skills in poteto-mode
+
+- `poteto-mode` now uses `yomiyasu` for requested Japanese prose and `imozuru` for primary-source research when installed. If a skill is missing, `poteto-mode` tells the user and continues without installing it.
+- The README now gives OMP one prompt for initial setup and later updates. The prompt covers pstack, the external plugins, and the bundled arasan01 settings. It asks for approval before overwriting settings if the change would remove existing content or affect permissions, consent, or automatic updates.
+
 ## 0.10.11 - require poteto-mode in the working policy
 
 - The bundled arasan01 working policy now instructs the main OMP session and its task subagents to use `poteto-mode`.
