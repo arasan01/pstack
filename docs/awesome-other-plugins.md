@@ -11,7 +11,7 @@ omp plugin marketplace add nanaism/yomiyasu
 omp plugin install yomiyasu@yomiyasu
 ```
 
-インストール後、OMP で `skill:yomiyasu` を指定して推敲を依頼します。
+インストール後は、日本語の文書や PR 本文の作成・推敲を `skill:poteto-mode` に頼むと `yomiyasu` を使います。`skill:yomiyasu` を直接指定することもできます。
 
 ## imozuru
 
@@ -22,7 +22,7 @@ omp plugin marketplace add MaryCache/imozuru
 omp plugin install imozuru@imozuru
 ```
 
-インストール後、OMP で `skill:imozuru` を指定して調査を依頼します。同梱のスクリプトには Python 3.10 以上が必要です。PDF や動画を扱う場合の追加コマンドは、[上流の要件](https://github.com/MaryCache/imozuru#必要なもの)を参照してください。
+インストール後は、原典や先行研究の調査を `skill:poteto-mode` に頼むと `imozuru` を使います。`skill:imozuru` を直接指定することもできます。同梱のスクリプトには Python 3.10 以上が必要です。PDF や動画を扱う場合の追加コマンドは、[上流の要件](https://github.com/MaryCache/imozuru#必要なもの)を参照してください。
 
 ## Agent Toolkit for AWS
 

@@ -55,6 +55,15 @@ Use the skills that change the next decision:
 - For an authorized deployment, load the relevant platform skill before running its CLI.
 - Use `skill:show-me-your-work` for long, autonomous, or multi-phase work. Keep the decision trail local unless it needs to travel with the change.
 
+### External helpers
+
+Use these helpers by default in poteto mode. Their upstream plugins supply the skills. Load them by native skill ID without waiting for the user to name them.
+
+- Use `skill:yomiyasu` when drafting or editing Japanese prose that the user asked for, including documents and PR descriptions. This rule explicitly invokes the skill. Do not invoke it for routine progress or completion reports.
+- Use `skill:imozuru` before searching for primary sources, surveying prior work, or exploring an unfamiliar field. Use a direct lookup for a single fact and local tools for repository searches.
+
+If OMP cannot load a helper, tell the user and continue with the existing writing or search workflow. Do not install or update plugins as part of the task.
+
 ## Principles
 
 Read the leaf skill in full for any principle you apply. Each entry names when it applies. Each leaf is the **principle-<title>** skill, with the title in kebab case, hyphens kept and other punctuation dropped, unless the entry gives its name.
