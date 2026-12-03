@@ -1,4 +1,4 @@
-# pstack for Oh My Pi
+# arasan01/pstack
 
 Oh My Pi（OMP）で調査、設計、実装、レビューを進めるためのスキル集です。`skill:poteto-mode` に目的を伝えると、依頼に合う手順と補助スキルを使って作業を進めます。
 
@@ -17,7 +17,11 @@ OMP で `/skill:poteto-mode` に目的を伝えます。スキルコマンドが
 /skill:poteto-mode ページを切り替えると検索条件が消える不具合を直して。
 ```
 
-更新は `omp plugin marketplace update && omp plugin upgrade` で行います。
+## 更新
+
+```sh
+omp plugin marketplace update && omp plugin upgrade
+```
 
 ## ドキュメント
 
