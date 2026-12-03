@@ -77,14 +77,10 @@ tui:
   codexResetFireworks: true
   tight: false
 commands:
-  enableOpencodeUser: false
   enableOpencodeProject: false
   enableClaudeProject: false
-  enableClaudeUser: false
 providers:
   autoThinkingMaxEffort: xhigh
-  openai-codex:
-    codeMode: "off"
 cycleOrder:
   - smol
   - default
@@ -92,12 +88,16 @@ cycleOrder:
 composer:
   shape: band
   tokenRate: true
+  predictions: true
 colorBlindMode: false
 steeringMode: one-at-a-time
 doubleEscapeAction: tree
+input:
+  confirmExit: double
 treeFilterMode: default
 stt:
   enabled: true
+  language: ""
   submitTrigger: never
 spelling:
   typoDetection: false
@@ -122,7 +122,7 @@ find:
 mcp:
   notifications: true
 secrets:
-  enabled: true
+  enabled: "on"
 ida:
   enabled: false
 magicKeywords:
