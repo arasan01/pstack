@@ -2,6 +2,10 @@
 
 This file is the release changelog, with one `## <version> - <title>` entry per release, newest first.
 
+## 0.10.11 - require poteto-mode in the working policy
+
+- The bundled arasan01 working policy now instructs the main OMP session and its task subagents to use `poteto-mode`.
+
 ## 0.10.10 - add tool routing and adapt Cursor pstack 0.15.50
 
 - Added an always-on tool routing rule for main sessions and task subagents. It uses native tools for file and data operations, allows OMP-mounted tool commands, and tells agents not to retry blocked shell commands.

@@ -65,7 +65,7 @@ pstack installs as a canonical OMP package at the repository root:
 
 ## Default session rules
 
-OMP adds the [arasan01 working policy](../rules/arasan01-working-policy.md) and the [tool routing rule](../rules/tool-routing.md) to the main session and its `task` subagents. The first sets Japanese communication and working conventions. The second selects dedicated tools for file and data operations and tells agents to switch tools when `bash` returns `Blocked:`. It does not change `bashInterceptor`.
+OMP adds the [arasan01 working policy](../rules/arasan01-working-policy.md) and the [tool routing rule](../rules/tool-routing.md) to the main session and its `task` subagents. The first sets Japanese communication and working conventions and requires `poteto-mode`. The second selects dedicated tools for file and data operations and tells agents to switch tools when `bash` returns `Blocked:`. It does not change `bashInterceptor`.
 
 To disable either bundled rule, add `arasan01-working-policy` or `tool-routing` to `ttsr.disabledRules`, preserving existing entries. pstack does not change `APPEND_SYSTEM.md`. If that file already contains the working policy, OMP omits the duplicate bundled text. Instructions in `APPEND_SYSTEM.md` still apply when the bundled rule is disabled.
 
