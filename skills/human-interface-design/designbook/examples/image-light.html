@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-set="console" data-tool="image-light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
@@ -25,18 +25,45 @@
         margin-top: 5px;
       }
     </style>
+    <link rel="stylesheet" href="studio/finish.css" />
   </head>
   <body class="dark">
     <main>
       <header>
         <h1>Light table</h1>
-        <small>Earthrise / Adjustments</small>
+        <small>Photographic workspace</small>
       </header>
       <section class="stage" aria-label="Image editor workspace">
-        <figure class="lightbox">
-          <img id="image" src="studio/earthrise.webp" alt="Earth rising above the lunar surface" />
-          <figcaption>Earthrise · NASA / Apollo 8 / Bill Anders</figcaption>
-        </figure>
+        <div class="darkroom">
+          <figure class="lightbox">
+            <img
+              id="image"
+              src="studio/media/carina.webp"
+              alt="Amber dust cliffs against blue stars in the Carina Nebula"
+            />
+            <figcaption id="credit"></figcaption>
+          </figure>
+          <aside class="inspector">
+            <div>
+              <span class="tiny">Source</span>
+              <div class="source-choice" role="group" aria-label="Source image">
+                <button data-source="carina" aria-pressed="true">Cosmic Cliffs</button
+                ><button data-source="earth" aria-pressed="false">Earthrise</button>
+              </div>
+            </div>
+            <figure class="hist">
+              <figcaption>Source luminance</figcaption>
+              <svg
+                viewBox="0 0 160 66"
+                role="img"
+                aria-label="Source brightness distribution, dark to light"
+              >
+                <path id="distribution" />
+              </svg>
+            </figure>
+            <div><span class="tiny">Brightness</span><b id="percentage"></b></div>
+          </aside>
+        </div>
       </section>
       <div class="controls">
         <label>Brightness (%) <input id="gain" type="range" min="60" max="160" value="110" /></label
@@ -48,9 +75,48 @@
     <script>
       const el = (id) => document.getElementById(id);
 
+      const sources = {
+        carina: {
+          file: "studio/media/carina.webp",
+          alt: "Amber dust cliffs against blue stars in the Carina Nebula",
+          credit: "Cosmic Cliffs \u00b7 NASA, ESA, CSA, STScI",
+          bins: [
+            0, 3, 33, 44, 39, 50, 58, 60, 46, 42, 40, 36, 31, 28, 28, 27, 23, 19, 15, 11, 8, 6, 4,
+            3, 3, 2, 1, 1, 1, 1, 0, 0,
+          ],
+        },
+        earth: {
+          file: "studio/earthrise.webp",
+          alt: "Earth rising above the lunar surface",
+          credit: "Earthrise \u00b7 NASA / Apollo 8 / Bill Anders",
+          bins: [
+            60, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 2, 3, 2, 2, 2, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0,
+          ],
+        },
+      };
+      function loadSource(key) {
+        const source = sources[key];
+        el("image").src = source.file;
+        el("image").alt = source.alt;
+        el("credit").textContent = source.credit;
+        let path = "";
+        source.bins.forEach((height, i) => {
+          path += "M" + 5 * i + " 66v-" + height + "h4v" + height + "z";
+        });
+        el("distribution").setAttribute("d", path);
+      }
+      const choices = document.querySelectorAll("[data-source]");
+      for (const choice of choices)
+        choice.onclick = () => {
+          for (const item of choices) item.setAttribute("aria-pressed", String(item === choice));
+          loadSource(choice.dataset.source);
+        };
+      loadSource("carina");
       let original = false;
       function draw() {
         const gain = Number(el("gain").value);
+        el("percentage").textContent = (original ? 100 : gain) + "%";
         el("image").style.filter = "brightness(" + (original ? 1 : gain / 100) + ")";
         el("compare").setAttribute("aria-pressed", String(original));
         el("compare").textContent = original ? "Return to edit" : "Show original";

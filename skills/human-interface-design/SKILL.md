@@ -1,6 +1,6 @@
 ---
 name: human-interface-design
-description: "Design, redesign, implement, or review app UI and interactions for iOS, iPadOS, macOS, Android, Windows, KDE/Qt, web, OBS docks, and DAW or audio plugins. Create, apply, review, and update a project DESIGN.md and illustrated UI catalogs. Use for workflows, layouts, dense workspaces, design systems, accessibility, or visual polish."
+description: "Design, redesign, implement, or review app UI and interactions for iOS, iPadOS, macOS, Android, Windows, KDE/Qt, web, OBS docks, and DAW or audio plugins. Create, apply, review, and update a Google DESIGN.md visual identity specification and illustrated UI catalogs. Use for workflows, layouts, dense workspaces, design systems, accessibility, or visual polish."
 ---
 
 # Human interface design
@@ -11,7 +11,7 @@ Write skill documentation, captions, and examples in English. Use text in anothe
 
 ## Use the project DESIGN.md
 
-Start UI work by locating the applicable DESIGN.md and reading the sections for the target surface. Use its tokens, component states, and platform decisions when designing or reviewing. When asked to create or revise DESIGN.md, follow the [document workflow](designbook/design-md.md) and include small visual references where they clarify layout or behavior. For review, identify discrepancies and their user impact. For a visually consequential decision, place a small, locally bundled capture beside the rule it supports. Name the visible cue, the decision it informs, and one way to check it. Credit product captures and identify original studies. Use matched views for input, layout, or state changes. Use the [illustrated UI catalog](designbook/catalog.md) to select or create a concrete example.
+Use the [Google DESIGN.md format](https://github.com/google-labs-code/design.md/blob/main/docs/spec.md) for a requested DESIGN.md. Read its typed tokens and prescribed Markdown sections together. Validate new or revised files with the official CLI, then compare the resolved values with the implementation. Keep usability test logs and interaction contracts in their own guides. Start UI work by locating the applicable DESIGN.md and reading the sections for the target surface. Use its tokens, component states, and platform decisions when designing or reviewing. When asked to create or revise DESIGN.md, follow the [document workflow](designbook/design-md.md) and include small visual references where they clarify layout or behavior. For review, identify discrepancies and their user impact. For a visually consequential decision, place a small, locally bundled capture beside the rule it supports. Name the visible cue, the decision it informs, and one way to check it. Credit product captures and identify original studies. Use matched views for input, layout, or state changes. Use the [illustrated UI catalog](designbook/catalog.md) to select or create a concrete example.
 
 ![Music selected in a three-channel mixer, with focus on Muted and Music named in the inspector](assets/studies/mixer.webp)
 
@@ -72,7 +72,7 @@ For example, an OBS filter with metering needs the host OS chapter + OBS + the m
 4. **Refine the presentation.** Use typography, contrast, grouping, and semantic tokens to reinforce the hierarchy. Add decoration and motion only when they clarify, express a requested character, or give useful feedback. Keep precision and access paths intact when restyling.
 5. **Prove the task works.** Use the relevant checks in [Evaluation](tips/evaluation.md). Judge a screenshot and a task walkthrough separately. Report what passed, what failed, and what could not be exercised.
 
-For a visual redesign, render the changed component in its default, selected, interrupted, and result states with the same real content. Compare the current and previous captures at viewing size, then operate the primary path. A polished list can still lose its visual hierarchy in a modal or lose its last successful undo after an ineligible action. Carry verified decisions into [the project design record](designbook/design-md.md).
+For a visual redesign, render the changed component in its default, selected, interrupted, and result states with the same real content. Compare the current and previous captures at viewing size, then operate the primary path. A polished list can still lose its visual hierarchy in a modal or lose its last successful undo after an ineligible action. Carry verified decisions into [the visual identity specification](designbook/design-md.md).
 
 Before handing off a broad design task, try to disprove your strongest assumption. Choose the smallest realistic change that could make the next action wrong: an identically named item appears, focus moves during an update, an operation partly succeeds, or a filter hides a selected target. Follow the outcome into the next screen. Fix the highest-impact failure you observe and repeat that path. State what you exercised and what still depends on an actual device or user.
 

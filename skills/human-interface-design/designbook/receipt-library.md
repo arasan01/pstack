@@ -1,6 +1,6 @@
 # From search to a recoverable bulk move
 
-Open the [self-contained receipt library](examples/receipt-library.html) from a local checkout in a browser. GitHub's file view displays its source. The example uses invented receipts, with local session storage for reloads where available. Expand Study controls to reset it. These captures come from that same example.
+Open the [offline receipt library](examples/receipt-library.html) from a local checkout in a browser. GitHub's file view displays its source. The example uses invented receipts, with local session storage for reloads where available. Expand Study controls to reset it. These captures come from that same example.
 
 ## Find the two intended receipts
 
@@ -10,7 +10,7 @@ Search Inbox for Juniper and select both results. The dates and totals disambigu
 
 ## Make the identifying evidence carry the composition
 
-The repeated filename originally occupied the strongest line. The revised ledger leads with the merchant, keeps the date beneath it, and gives the amount a fixed trailing edge. Review and Expenses preserve that order. With only one of two matches checked, the listed total still describes both results and the action bar describes the one selected. At narrow widths, let the small paper motif disappear before sacrificing the date. [Design record](examples/DESIGN.md)
+The repeated filename originally occupied the strongest line. The revised ledger leads with the merchant, keeps the date beneath it, and gives the amount a fixed trailing edge. Review and Expenses preserve that order. With only one of two matches checked, the listed total still describes both results and the action bar describes the one selected. At narrow widths, let the small paper motif disappear before sacrificing the date. [Receipt Library visual specification](examples/DESIGN.md)
 
 ## Interrupt at the point where a wrong action matters
 
@@ -36,4 +36,4 @@ Select May 15 as well and move both. The ordinary receipt moves. The read-only s
 
 **Walk the non-pointer path.** Tab to a checkbox, select it with Space, open review, and cancel with Escape. Check the focus destination after cancel, after a successful move removes the invoking selection, and after undo. Use a status announcement for a short result and leave the full explanation readable in place. Inspect actual spoken output on supported devices for duplicate or missing announcements. [Modal dialog keyboard behavior](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/) · [Status messages](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html)
 
-**Handoff to DESIGN.md.** Record the selection policy, restoration boundary, distinguishing metadata, destination, and behavior when a reviewed object disappears. Attach the changed-library capture next to the rule. Specify that a preview, a checked item, and a committed move have separate identities. Production verification also needs concurrent updates, storage failures and target-device accessibility testing. The local study exercises the interaction contract with fixed data.
+**Handoff to DESIGN.md.** Trace the selected-row fill, focus outline and partial-result colors to the tokens and component roles in the [visual specification](examples/DESIGN.md). Keep the selection policy, restoration boundary, undo scope and test observations in this walkthrough. Production verification also needs concurrent updates, storage failures and target-device accessibility testing.

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-set="console" data-tool="mix-booth">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
@@ -48,6 +48,7 @@
         margin-top: 4px;
       }
     </style>
+    <link rel="stylesheet" href="studio/finish.css" />
   </head>
   <body class="dark">
     <main>
@@ -75,14 +76,14 @@
         <div class="levels"><i id="a"></i><i id="b"></i></div>
       </section>
       <div class="controls">
-        <label>Crossfader A to B <input id="fade" type="range" min="0" max="100" value="0" /></label
-        ><label
-          >Headphone cue
-          <select id="phones">
-            <option value="A">Deck A</option>
-            <option value="B">Deck B</option>
-          </select></label
-        >
+        <label
+          >Crossfader A to B <input id="fade" type="range" min="0" max="100" value="0"
+        /></label>
+        <div role="group" aria-label="Headphone cue">
+          <span>Headphone cue</span>
+          <button data-deck="A" aria-pressed="true">Deck A</button>
+          <button data-deck="B" aria-pressed="false">Deck B</button>
+        </div>
       </div>
       <output id="result" aria-live="polite"></output>
       <footer><a href="index.html">All interface studies</a></footer>
@@ -90,24 +91,25 @@
     <script>
       const el = (id) => document.getElementById(id);
 
+      let headphones = "A";
       function mix() {
         const b = Number(el("fade").value),
           a = 100 - b;
         for (const deck of ["A", "B"])
-          el("cue" + deck).style.visibility = el("phones").value === deck ? "visible" : "hidden";
+          el("cue" + deck).style.visibility = headphones === deck ? "visible" : "hidden";
         el("a").style.width = a + "%";
         el("b").style.width = b + "%";
         el("result").textContent =
-          "Master routing: A " +
-          a +
-          "% / B " +
-          b +
-          "% · headphones: deck " +
-          el("phones").value +
-          ".";
+          "Master routing: A " + a + "% / B " + b + "% · headphones: deck " + headphones + ".";
       }
       el("fade").oninput = mix;
-      el("phones").onchange = mix;
+      const cues = document.querySelectorAll("[data-deck]");
+      for (const cue of cues)
+        cue.onclick = () => {
+          headphones = cue.dataset.deck;
+          for (const button of cues) button.setAttribute("aria-pressed", String(button === cue));
+          mix();
+        };
       mix();
     </script>
   </body>

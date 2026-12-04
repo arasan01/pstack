@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-set="console" data-tool="scene-tree">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
@@ -22,6 +22,7 @@
         margin-bottom: 4px;
       }
     </style>
+    <link rel="stylesheet" href="studio/finish.css" />
   </head>
   <body class="dark">
     <main>
@@ -37,8 +38,103 @@
             role="img"
             aria-label="Courtyard scene showing exit and spawn markers"
           >
-            <rect width="320" height="170" fill="#3d5145" />
-            <path d="M0 106H180V58H320" stroke="#938d71" stroke-width="28" fill="none" />
+            <defs>
+              <pattern id="grass" width="19" height="17" patternUnits="userSpaceOnUse">
+                <rect width="19" height="17" fill="#5b7256" />
+                <path d="M3 6h3v2H3zM12 13h2" stroke="#708762" stroke-width="1.2" />
+              </pattern>
+              <pattern id="stones" width="18" height="12" patternUnits="userSpaceOnUse">
+                <rect width="18" height="12" fill="#b7aa8d" />
+                <path d="M0 0h18M0 6h18M5 0v6m9 0v6" stroke="#958a75" stroke-width=".8" />
+              </pattern>
+            </defs>
+            <rect width="320" height="170" fill="url(#grass)" />
+            <path d="M0 106H180V58H320" stroke="#495b46" stroke-width="34" fill="none" />
+            <path d="M0 106H180V58H320" stroke="url(#stones)" stroke-width="27" fill="none" />
+            <g transform="translate(15 23)">
+              <ellipse cx="2" cy="4" rx="11" ry="8.8" fill="#405442" />
+              <circle r="11" fill="#324e42" />
+              <circle cx="-2" cy="-3" r="8.58" fill="#45674f" />
+              <circle cx="-4" cy="-5" r="4.62" fill="#5b7959" />
+            </g>
+            <g transform="translate(47 42)">
+              <ellipse cx="2" cy="4" rx="13" ry="10.4" fill="#405442" />
+              <circle r="13" fill="#324e42" />
+              <circle cx="-2" cy="-3" r="10.14" fill="#45674f" />
+              <circle cx="-4" cy="-5" r="5.46" fill="#5b7959" />
+            </g>
+            <g transform="translate(72 22)">
+              <ellipse cx="2" cy="4" rx="15" ry="12.0" fill="#405442" />
+              <circle r="15" fill="#324e42" />
+              <circle cx="-2" cy="-3" r="11.700000000000001" fill="#45674f" />
+              <circle cx="-4" cy="-5" r="6.3" fill="#5b7959" />
+            </g>
+            <g transform="translate(115 44)">
+              <ellipse cx="2" cy="4" rx="12" ry="9.600000000000001" fill="#405442" />
+              <circle r="12" fill="#324e42" />
+              <circle cx="-2" cy="-3" r="9.36" fill="#45674f" />
+              <circle cx="-4" cy="-5" r="5.04" fill="#5b7959" />
+            </g>
+            <g transform="translate(146 16)">
+              <ellipse cx="2" cy="4" rx="13" ry="10.4" fill="#405442" />
+              <circle r="13" fill="#324e42" />
+              <circle cx="-2" cy="-3" r="10.14" fill="#45674f" />
+              <circle cx="-4" cy="-5" r="5.46" fill="#5b7959" />
+            </g>
+            <g transform="translate(18 150)">
+              <ellipse cx="2" cy="4" rx="12" ry="9.600000000000001" fill="#405442" />
+              <circle r="12" fill="#324e42" />
+              <circle cx="-2" cy="-3" r="9.36" fill="#45674f" />
+              <circle cx="-4" cy="-5" r="5.04" fill="#5b7959" />
+            </g>
+            <g transform="translate(67 140)">
+              <ellipse cx="2" cy="4" rx="13" ry="10.4" fill="#405442" />
+              <circle r="13" fill="#324e42" />
+              <circle cx="-2" cy="-3" r="10.14" fill="#45674f" />
+              <circle cx="-4" cy="-5" r="5.46" fill="#5b7959" />
+            </g>
+            <g transform="translate(98 153)">
+              <ellipse cx="2" cy="4" rx="10" ry="8.0" fill="#405442" />
+              <circle r="10" fill="#324e42" />
+              <circle cx="-2" cy="-3" r="7.800000000000001" fill="#45674f" />
+              <circle cx="-4" cy="-5" r="4.2" fill="#5b7959" />
+            </g>
+            <g transform="translate(129 145)">
+              <ellipse cx="2" cy="4" rx="12" ry="9.600000000000001" fill="#405442" />
+              <circle r="12" fill="#324e42" />
+              <circle cx="-2" cy="-3" r="9.36" fill="#45674f" />
+              <circle cx="-4" cy="-5" r="5.04" fill="#5b7959" />
+            </g>
+            <g transform="translate(225 117)">
+              <ellipse cx="2" cy="4" rx="15" ry="12.0" fill="#405442" />
+              <circle r="15" fill="#324e42" />
+              <circle cx="-2" cy="-3" r="11.700000000000001" fill="#45674f" />
+              <circle cx="-4" cy="-5" r="6.3" fill="#5b7959" />
+            </g>
+            <g transform="translate(259 146)">
+              <ellipse cx="2" cy="4" rx="13" ry="10.4" fill="#405442" />
+              <circle r="13" fill="#324e42" />
+              <circle cx="-2" cy="-3" r="10.14" fill="#45674f" />
+              <circle cx="-4" cy="-5" r="5.46" fill="#5b7959" />
+            </g>
+            <g transform="translate(286 126)">
+              <ellipse cx="2" cy="4" rx="12" ry="9.600000000000001" fill="#405442" />
+              <circle r="12" fill="#324e42" />
+              <circle cx="-2" cy="-3" r="9.36" fill="#45674f" />
+              <circle cx="-4" cy="-5" r="5.04" fill="#5b7959" />
+            </g>
+            <g transform="translate(310 151)">
+              <ellipse cx="2" cy="4" rx="10" ry="8.0" fill="#405442" />
+              <circle r="10" fill="#324e42" />
+              <circle cx="-2" cy="-3" r="7.800000000000001" fill="#45674f" />
+              <circle cx="-4" cy="-5" r="4.2" fill="#5b7959" />
+            </g>
+            <g transform="translate(274 15)">
+              <ellipse cx="2" cy="4" rx="9" ry="7.2" fill="#405442" />
+              <circle r="9" fill="#324e42" />
+              <circle cx="-2" cy="-3" r="7.0200000000000005" fill="#45674f" />
+              <circle cx="-4" cy="-5" r="3.78" fill="#5b7959" />
+            </g>
             <circle id="spawn" cy="106" r="12" fill="#b2d8a0" />
             <rect id="exit" y="44" width="23" height="27" fill="#eebc80" />
           </svg>

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-set="records" data-tool="pocket-home">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
@@ -57,6 +57,7 @@
         padding: 4px;
       }
     </style>
+    <link rel="stylesheet" href="studio/finish.css" />
   </head>
   <body class="light">
     <main>
@@ -81,14 +82,21 @@
       const el = (id) => document.getElementById(id);
 
       const apps = ["Notes", "Maps", "Music", "Camera", "Mail", "Photos"];
-      const symbols = ["N", "↗", "♫", "◎", "@", "▧"];
+      const symbols = [
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8m-8 4h8m-8 4h5"/></svg>',
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"/></svg>',
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M9 17V6l11-3v12M9 9l11-3"/><ellipse cx="6" cy="18" rx="3" ry="2"/><ellipse cx="17" cy="16" rx="3" ry="2"/></svg>',
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg>',
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><rect x="2" y="5" width="20" height="15" rx="2"/><path d="m3 6 9 8 9-8"/></svg>',
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="2"/><path d="m4 18 5-5 3 3 4-6 4 6"/></svg>',
+      ];
       let arranged = false,
         source = null,
         opened = "";
       function draw() {
         [...el("icons").children].forEach((b, i) => {
           const name = apps[i];
-          b.querySelector("i").textContent =
+          b.querySelector("i").innerHTML =
             symbols[["Notes", "Maps", "Music", "Camera", "Mail", "Photos"].indexOf(name)];
           b.querySelector("span").textContent = name;
           b.setAttribute("aria-pressed", String(i === source));

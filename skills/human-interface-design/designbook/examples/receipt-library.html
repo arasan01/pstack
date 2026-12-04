@@ -3,6 +3,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Receipt library · Interface study</title>
+  <link rel="stylesheet" href="studio/type.css" />
   <style>
     :root {
       color-scheme: light;
@@ -17,8 +18,8 @@
       --amber: #783c16;
       --wash: #fff1da;
       --focus: #25589a;
-      --sans: "Instrument Sans", system-ui, sans-serif;
-      --serif: "Baskervville", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+      --sans: "DM Sans", system-ui, sans-serif;
+      --serif: "Instrument Serif", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
       --mono: "IBM Plex Mono", ui-monospace, "DejaVu Sans Mono", monospace;
     }
     * {
@@ -398,6 +399,46 @@
       .record:has(:checked),
       nav [aria-pressed="true"] {
         outline: 1px solid Highlight;
+      }
+    }
+    header {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      padding-block: clamp(28px, 5vw, 52px);
+    }
+    header::after {
+      content: "";
+      position: absolute;
+      width: 38%;
+      inset: 0 0 0 auto;
+      z-index: -1;
+      opacity: 0.21;
+      background: repeating-linear-gradient(115deg, transparent 0 8px, #97bea1 8px 9px);
+    }
+    h1 {
+      font-size: clamp(40px, 6.5vw, 67px);
+      letter-spacing: -0.025em;
+    }
+    nav button {
+      font-weight: 550;
+    }
+    .paper {
+      transform: rotate(-4deg);
+    }
+    .identity strong {
+      font-weight: 650;
+      letter-spacing: -0.015em;
+    }
+    .amount {
+      font-variant-numeric: tabular-nums;
+    }
+    @media (max-width: 480px) {
+      header {
+        padding-block: 24px;
+      }
+      h1 {
+        font-size: 42px;
       }
     }
   </style>

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-set="records" data-tool="cohort-lens">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
@@ -27,6 +27,7 @@
         font: 14px monospace;
       }
     </style>
+    <link rel="stylesheet" href="studio/finish.css" />
   </head>
   <body class="light">
     <main>
@@ -35,7 +36,12 @@
         <small>Acquisition / conversion</small>
       </header>
       <section class="stage" aria-label="Data analyzer workspace">
-        <div class="sheet" id="chart"></div>
+        <div class="analysis">
+          <div class="lead">
+            <small>Across channels</small><strong id="overall"></strong><span id="base"></span>
+          </div>
+          <div class="sheet" id="chart"></div>
+        </div>
       </section>
       <div class="controls">
         <label
@@ -76,6 +82,13 @@
           rate = el("metric").value === "rate";
         const values = data.map(([c, n]) => (rate ? (100 * c) / n : c)),
           max = rate ? 100 : 50;
+        const conversions = data.reduce((sum, row) => sum + row[0], 0);
+        const visitors = data.reduce((sum, row) => sum + row[1], 0);
+        el("overall").textContent = rate
+          ? ((100 * conversions) / visitors).toFixed(1) + "%"
+          : String(conversions);
+        el("base").textContent =
+          conversions + " conversions / " + visitors.toLocaleString("en-US") + " visitors";
         el("chart").replaceChildren();
         channels.forEach((name, i) => {
           const row = document.createElement("div");
