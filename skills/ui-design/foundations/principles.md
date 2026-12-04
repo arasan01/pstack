@@ -27,15 +27,15 @@ Use the applicable platform guidance and web standard in context. Do not transla
 
 Sources: [NN/g usability heuristics](https://www.nngroup.com/articles/ten-usability-heuristics/), [Apple accessibility](https://developer.apple.com/design/human-interface-guidelines/accessibility), and [WCAG 2.2](https://www.w3.org/TR/WCAG22/).
 
-## 「何を見て、何を決めるか」から画面を起こす
+## Build the screen around the decision the user needs to make
 
-「録音一覧にタグ、検索、プレビューを付けたい」という要求だけでは配置は決まらない。直前に起きた作業を1件再現する。たとえば「昨日のリハーサルで、曲の入りを間違えた直後のテイクを選んで送る」。この人が覚えているのはファイル名ではなく、日付、前後関係、聴けば分かる冒頭の音。日付で絞る、連続したテイクを並べる、選択を変えながら同じ箇所を試聴する、送信対象を確定する、という順で設計する。
+“Add tags, search, and preview to the recordings list” leaves the layout undetermined. Reconstruct one recent task: “Send the take immediately after the missed entrance in yesterday's rehearsal.” The user remembers the day, sequence, and opening sound rather than a filename. Filter by day, keep successive takes together, audition the same passage across selections, then confirm which take to send.
 
-| 作業中の問い | 決定に必要な手掛かり | 画面上の結果 |
+| Question during the task | Evidence needed | Consequence for the screen |
 | --- | --- | --- |
-| どの収録日か | 日付・会場・セッション名 | 一覧をセッション単位でまとめる。「昨日」は翌日も同じ資料が読めるよう絶対日付を併記 |
-| 隣のテイクとどう違うか | 収録順・長さ・音 | 絞り込み後も順序を保つ。試聴しても一覧の位置が動かない |
-| どれを送るのか | 選択対象と再生対象の一致・不一致 | 試聴中と送信候補を個別に示す。送信直前に対象名と長さが読める |
-| 割り込み後に再開できるか | 最後に比較した対象と試聴位置 | 検索条件・選択・再生位置のどれを復元するかを決める |
+| Which recording day? | Date, venue, session name | Group recordings by session. Pair “Yesterday” with an absolute date that still identifies the session tomorrow. |
+| How does this differ from the adjacent take? | Recording order, duration, sound | Preserve order after filtering and keep list position during audition. |
+| Which take will be sent? | Whether selection matches playback | Distinguish the take being auditioned from the send candidate. Show the target name and duration before sending. |
+| Can I resume after interruption? | Last compared target and audition position | Decide which filters, selection, and playback position to restore. |
 
-ここで一覧から詳細へ毎回遷移する案なら、2テイクを交互に聞くたびに往復が必要になる。行内試聴なら比較は速いが、タッチ画面では「行を開く」と「再生する」の誤押下が増えうる。日付・名前だけ渡して探させる試験では差が出ない。似た長さ、似た名前、冒頭の音だけ違う録音を用意し、試聴中に別行を選択してから送信するところまで試す。
+Opening detail for every audition adds a round trip each time someone alternates between takes. Inline playback speeds comparison but can increase accidental opening or playback on touch. A search test supplying just a date and filename misses this tradeoff. Use recordings with similar durations and names that differ by their opening sound. Change selection while auditioning and follow the task all the way through sending.

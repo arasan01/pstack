@@ -19,16 +19,16 @@ Keep drawing and UI work out of the audio callback. Pass measurements through a 
 
 Sources: [Ableton automation and envelopes](https://www.ableton.com/en/manual/automation-and-editing-envelopes/), [FabFilter Pro-Q display and workflow](https://www.fabfilter.com/help/pro-q/using/eqdisplay), [Pro-Q resizing and scaling](https://www.fabfilter.com/help/pro-q/using/fullscreenandresize), and [JUCE parameter API](https://docs.juce.com/master/classjuce_1_1AudioProcessorParameter.html). JUCE illustrates a contract, not a required toolkit.
 
-## EQをドラッグしている最中にホストから値が来る
+## Host updates during an EQ drag
 
-周波数軸を 20 Hz–20 kHz、描画幅を 600 論理ピクセルとする。左端からの位置 x と周波数の対応は f = 20 × 1000^(x/600)。x = 200 で 200 Hz、400 で 2 kHz。1オクターブは約60.2 pxなので、どの帯域でも右へ約60 pxのドラッグでほぼ倍になる。算術中点の 10,010 Hz を中央に描くと、低域の操作点が左端に密集する。グラフの座標写像とホストの正規化値の写像は別契約。既存パラメータの保存値までこの式に合わせて変更すると、保存済みセッションの音が変わり得る。
+For a 20 Hz–20 kHz frequency axis 600 logical pixels wide, frequency at distance x from the left edge is f = 20 × 1000^(x/600). At x = 200 the value is 200 Hz, and at 400 it is 2 kHz. An octave spans about 60.2 px, so a 60 px drag to the right nearly doubles frequency anywhere on the axis. Putting the arithmetic midpoint of 10,010 Hz at the center would crowd low-frequency handles to the left. The graph's coordinate mapping and the host's parameter normalization are separate contracts. Changing an existing stored parameter to use this formula could change the sound of saved sessions.
 
-| イベント | UI とホスト間で確認する動作 |
+| Event | Expected UI and host behavior |
 | --- | --- |
-| automation が 1 kHz を供給 | 表示を更新。同じ値をユーザー操作としてホストに送り返さない |
-| ハンドルをつかんで 2 kHz へ | 1回の編集開始、ユーザー由来の値更新。自分宛ての通知を新しいジェスチャとして再入させない |
-| ドラッグ中に外部更新が届く | ホストの automation モードに従う。表示・読み出し・実際に効いている値の意味を揃える。手元の表示だけを永久に優先しない |
-| リリース、またはキャプチャを失う | 開始済みジェスチャを一度だけ終了。受理された値を再同期する。閉じたエディタにコールバックで描画しない |
-| 再生しながら数値欄に「12」を入力中 | 編集バッファと再生値を分け、入力をサンプル更新で上書きしない。Escapeなら保留入力を破棄し、現在のホスト値を表示 |
+| Automation supplies 1 kHz | Update the display without reporting the value back as a user edit. |
+| Grab the handle and move it to 2 kHz | Begin one gesture and report user-originated changes. A notification of the editor's own change must not begin another gesture. |
+| An external update arrives during the drag | Respect the host's automation mode. Make the display and readout clear about the effective value. A local override must not silently persist indefinitely. |
+| Release the handle or lose pointer capture | End the active gesture exactly once and synchronize to the accepted value. A callback must never draw into a closed editor. |
+| Type “12” into the field during playback | Keep the edit buffer separate from the playback value so automation cannot overwrite unfinished input. Escape discards the edit and displays the current host value. |
 
-**反証用の試験**　200 Hz を入力して操作点が左から 1/3 に来ること、横へ約60 px動かすと約400 Hzになることを確認。次にホストの自動化だけで同じ値列を再生し、プラグイン由来の書き戻しがゼロかを記録する。ドラッグ途中でエディタを閉じても編集開始・終了の件数が一致するか確認する。ホストやフォーマットによってオーバーライド復帰の規約が違うため、期待値には検証したホストとモードを併記する。[JUCE parameter gestures](https://docs.juce.com/master/classjuce_1_1AudioProcessorParameter.html) · [Ableton automation](https://www.ableton.com/en/manual/automation-and-editing-envelopes/)
+**Regression exercise.** Enter 200 Hz and check that the handle sits one-third of the way across. Move it about 60 px to the right and expect approximately 400 Hz. Replay the same values from host automation and count plugin-originated writes: expect zero. Close the editor mid-drag and compare gesture begin and end counts. Record the host and automation mode alongside the expected override behavior. [JUCE parameter gestures](https://docs.juce.com/master/classjuce_1_1AudioProcessorParameter.html) · [Ableton automation](https://www.ableton.com/en/manual/automation-and-editing-envelopes/)

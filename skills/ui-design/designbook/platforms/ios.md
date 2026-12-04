@@ -1,19 +1,19 @@
-# iOS · 目的地と操作を分ける
+# iOS · Distinguish destinations from actions
 
-音声ライブラリの iPhone 版を例にする。「ライブラリ」「録音履歴」は何度も往復する場所なのでタブの候補。「録音開始」は現在位置を変えずに状態を変えるコマンド。「録音」をタブに置くなら、タップで開く録音画面と、その画面で押す開始ボタンを区別する。
+In an iPhone audio library, Library and Recording History are places people revisit, so they are candidates for tabs. Start Recording changes state at the current location. If Record is a tab, distinguish opening the recording screen from pressing its Start button.
 
-1. 片手でたどる順序を、ライブラリ → 録音一覧 → 録音詳細として書く。幅が限られる状態では、各段階にタイトルと標準の戻る経路を持たせる。前画面に戻ったときの選択とスクロール位置を決める。
-2. 詳細から名前を変更するときは、編集対象が見える状態で入力を始める。シートを使う場合は、確定・キャンセル・下方向へのスワイプが未保存の入力に与える結果を決める。
-3. Dynamic Type でタイトルと時間表示が衝突したら、補助情報を次の行へ送る。操作対象の見た目が小さくても周辺にタップ領域を確保する。VoiceOverで行の名前・長さ・選択状態を識別できるようにする。
+1. Trace the one-handed path from library to recording list to recording detail. At compact widths give each step a title and a standard way back. Decide which selection and scroll position to restore.
+2. Keep the target visible when renaming it from detail. If using a sheet, specify what confirmation, cancellation, and swipe dismissal do to unsaved input.
+3. When Dynamic Type makes a title collide with its duration, move supplementary information to another line. Preserve an adequate touch area around small controls. Make the row name, duration, and selection identifiable with VoiceOver.
 
-**確認**　大きな文字で長い日本語タイトルを開き、名前を編集中にキーボードを表示する。確定に到達でき、戻ると元の録音が見つかるか。タブ切替だけで録音が始まったら操作の割り当てを見直す。
+**Check.** Open a long Japanese title at a large text size and bring up the keyboard while editing. Can the user confirm, return, and find the same recording? If switching tabs starts a recording, revisit the command assignment.
 
 [Apple HIG · Tab bars](https://developer.apple.com/design/human-interface-guidelines/tab-bars) · [Sheets](https://developer.apple.com/design/human-interface-guidelines/sheets) · [Typography](https://developer.apple.com/design/human-interface-guidelines/typography)
 
-## Dynamic Type で録音一覧を組み直す
+## Reflow a recording list for Dynamic Type
 
-「会議名・長さ・同期状態・再生」の行に、長い日本語名と 1:02:59 を入れる。1行設計のまま全ラベルを縮小すると、ユーザーが設定した文字サイズの意味が失われる。まず再生ボタンの操作領域と左右の余白を予約し、残り幅でタイトルと時間を実測する。両者が共存できなければタイトルを複数行にし、時間と同期状態を次の行へ移す。UIKit の独自フォントは UIFontMetrics でスケールし、文字サイズ変更への追従も有効化する。[UIKit の文字サイズ追従条件](https://developer.apple.com/documentation/uikit/uicontentsizecategoryadjusting/adjustsfontforcontentsizecategory)
+Populate a row containing meeting title, duration, sync state, and Play with a long Japanese title and 1:02:59. Shrinking every label to keep one line defeats the user's text-size choice. Reserve space for the playback target and margins, then measure the title and duration in what remains. If they cannot coexist, wrap the title and move duration and sync state below it. In UIKit, scale custom fonts with UIFontMetrics and enable automatic adjustment when the content size category changes. [UIKit text-size adjustment requirements](https://developer.apple.com/documentation/uikit/uicontentsizecategoryadjusting/adjustsfontforcontentsizecategory)
 
-行タップが「詳細を開く」、末尾が「再生」なら、読み上げでは両操作の作用先まで識別できるようにする。1行をまとめて読み上げる実装で再生操作を失っていないか、子要素まで全部読んで同じタイトルを3回聞かされないかを両方試す。名前の前半が同じ録音を2件並べ、末尾でしか区別できない条件を作る。
+If tapping the row opens detail and its trailing button plays audio, ensure VoiceOver identifies the target of each action. Grouping the row must not hide Play. Exposing every child can make users hear the title three times. Test two recordings whose long names differ only at the end.
 
-**判断の記録例**　通常文字では時間を右揃えにして複数行を走査できる。大きな文字では識別に必要なタイトル末尾を優先し、時間列の縦の整列を譲る。確認は「大きくなったか」ではなく、目的の2件目を選んで再生し、意図せず詳細に移動しなかったかで行う。
+**Record the tradeoff.** At ordinary text sizes, right-align durations for comparison across rows. At large sizes, prioritize the distinguishing title suffix over vertical alignment of the duration column. Ask users to select and play the second recording without inadvertently opening detail.

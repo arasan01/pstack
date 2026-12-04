@@ -1,19 +1,19 @@
-# Windows · NavigationView とコマンドのスコープ
+# Windows · NavigationView and command scope
 
-Microsoft の NavigationView では、左の展開ペイン、コンパクトなアイコン列、最小表示、上部ナビゲーションを選べる。画面をどこまで狭くするかに加えて、長い項目名、階層、利用者がアイコンを見分けられるかで選ぶ。公式の展開・コンパクト表示を[カタログ](../catalog.md)で比較できる。
+Microsoft's NavigationView supports an expanded left pane, compact icon rail, minimal view, and top navigation. Choose using the narrowest supported window, destination name lengths, hierarchy, and how reliably users recognize the icons. Compare the official expanded and compact examples in the [catalog](../catalog.md).
 
-**設計例**　録音管理ツールで「ライブラリ」「デバイス」「設定」は目的地、「デバイスを再検出」はデバイスページに属する操作。再検出をナビゲーションに入れると、選択中のページと実行中の処理を同じ表示で表すことになる。ページ内のコマンドから開始し、検出中・完了・該当なしの状態は一覧側に示す。
+**Example.** Library, Devices, and Settings are destinations in a recording manager. Rescan Devices is an action on the Devices page. Putting it in navigation conflates the selected page with a running operation. Start scanning from a page command and show scanning, completion, and no devices found in the list.
 
-**戻る・フォーカス**　階層項目の展開、ページの選択、戻る履歴を個別に扱う。ペインで矢印キーを押すたびに重いページを読み込む設計では、キーボードで目的地まで通過しづらい。選択をフォーカスに追従させるかはページ切替のコストに合わせる。縮小時にラベルが消えるなら、名前を読み上げと展開操作で取得できるようにする。
+**Back and focus.** Specify hierarchy expansion, page selection, and history independently. Loading a heavy page on every arrow-key focus change makes it costly to pass through destinations. Decide whether selection follows focus based on switching cost. When labels collapse, preserve accessible names and a way to expand the pane.
 
-**確認**　ウィンドウをスナップして狭め、キーボードだけで子ページを開き、戻ってから幅を広げる。ページ見出し・選択表示・フォーカスが一致するか、コントラストテーマで選択とフォーカスを区別できるかを確認する。
+**Check.** Snap the window to a narrow width, open a child page by keyboard, go back, and widen it again. Check page heading, selection, and focus. In a contrast theme, verify that focus is distinguishable from selection.
 
 [Microsoft Learn · NavigationView](https://learn.microsoft.com/en-us/windows/apps/design/controls/navigationview) · [Navigation history and backwards navigation](https://learn.microsoft.com/en-us/windows/apps/develop/ui/navigation/navigation-history-and-backwards-navigation)
 
-## ペインの幅とページ内容に別々の切替条件を持たせる
+## Give the pane and page content separate breakpoints
 
-WinUI NavigationView の Auto は、ウィンドウ幅によって左ペインを minimal / compact / expanded に変える。Microsoft の例では中間域が 641–1007 有効ピクセル。これはナビゲーション側の既定動作であり、データ表の列が何本入るかは別に計算する。[Microsoft の adaptive behavior](https://learn.microsoft.com/en-us/windows/apps/develop/ui/controls/navigationview)
+In Auto mode, WinUI NavigationView changes the left pane between minimal, compact, and expanded. Microsoft's example puts the intermediate range at 641–1007 effective pixels. Those defaults govern navigation. Table columns depend on the actual content space. [Microsoft adaptive behavior](https://learn.microsoft.com/en-us/windows/apps/develop/ui/controls/navigationview)
 
-たとえばコンテンツ領域の実測幅が 600、左右余白が各16、行名の最小幅が 168、状態 96、値 88、最終更新 112、操作 64、列間余白が4か所×12なら、必要幅は 608。8だけ不足している。列名をすべて省略する前に、実際の課題が異常検出なら「最終更新」を詳細に移し、欠測時にだけ状態欄に「30秒前」を表示する。更新時刻の監査画面なら反対に時刻を残す。入力の名前が長い日本語の場合にも同じ算術を実測値でやり直す。
+Suppose the measured content width is 600. Reserve 16 on each side, 168 for the row name, 96 for status, 88 for the value, 112 for last update, 64 for actions, and four gaps of 12. The total is 608, eight over budget. For incident detection, move last update to detail and show “30 seconds ago” in Status only for stale data. For an audit, keep the timestamp. Repeat the calculation with measured long Japanese input names.
 
-**再現試験**　ナビゲーションが自動で展開する境界を少し越えてウィンドウを広げる。ペインが広がった分だけ表の領域がかえって狭まる場合がある。両側の幅で現在選択中の行、ソート、フォーカスが保持されるか。消えた列にフォーカスがあった場合は同じ行の詳細操作に移す。モニターの物理ピクセル数で列構成を決めるとスケーリングで破綻する。
+**Reproduce.** Widen the window just past the point at which navigation expands automatically. The newly expanded pane can leave the table narrower even as the window grows. On both sides of that threshold check row selection, sort, and focus. If the focused column disappears, move focus to the same row's detail action. Basing columns on physical monitor pixels breaks this calculation under display scaling.

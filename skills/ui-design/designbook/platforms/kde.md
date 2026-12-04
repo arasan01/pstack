@@ -1,21 +1,21 @@
-# KDE Plasma · Dolphin で領域とコマンドの関係を読む
+# KDE Plasma · Read command scope in Dolphin
 
-Dolphin の Places でフォルダを変え、中央のファイル一覧で項目を選ぶ。この2つの選択は別物。前者は表示場所、後者は名前変更・コピーなどが作用する対象を決める。詳細表示や埋め込みターミナルを出すと、同じ場所を保ったまま別の作業ができる。[公式画面例](../catalog.md)
+Choosing a folder in Places changes the location Dolphin displays. Selecting an item in the central file view determines the target of Rename or Copy. Detail view and the embedded terminal support other work at that location. [Official interface example](../catalog.md)
 
-**設計例**　素材管理なら、場所の一覧、現在のパス、素材の選択を別々に持つ。「上へ」は現在の場所、「名前変更」は選択中の素材に作用する。コンテキストメニューに置いた頻用操作には、メニューまたはキーボードからも届くようにする。絞り込みで選択が消えた後は、古い対象への操作を無効にする。
+**Example.** In an asset manager, represent places, the current path, and asset selection separately. Up acts on the location. Rename acts on the selected asset. Give frequent context-menu commands a menu or keyboard route. If filtering removes the selection, disable commands that would still act on its former target.
 
-**密度の作り方**　KDE HIG のレイアウト指針に沿い、パネル見出しと所属項目、別のグループの間隔に差を付ける。Kirigami では標準の spacing units を使い、Qt Widgets ではスタイルのメトリクス・パレット・標準部品を出発点にする。Fusion は Qt Widgets の描画スタイル。KDE の操作体系を採用する判断と、Fusion の枠線・余白を選ぶ判断を DESIGN.md に別々に記録できる。
+**Density.** Follow KDE HIG grouping guidance by distinguishing spacing within a panel from spacing between groups. Use standard spacing units in Kirigami. In Qt Widgets, start with style metrics, palettes, and standard controls. Record the decision to follow KDE interaction conventions separately from the choice of Fusion borders and spacing in DESIGN.md.
 
-**確認**　キーボードで場所を切り替え、複数ファイルを選択し、対象数を確認して操作を取り消す。文字サイズや配色を変えた後も、現在位置、選択、入力フォーカスの3つを読み取れるかを見る。
+**Check.** Navigate between places by keyboard, select several files, confirm the target count, perform the command, and undo it. After changing type size or colors, distinguish the current location, selection, and input focus.
 
 [KDE HIG · Layout and navigation](https://develop.kde.org/hig/layout_and_nav/) · [Getting input](https://develop.kde.org/hig/getting_input/) · [Dolphin](https://apps.kde.org/dolphin/) · [Qt Widgets styles](https://doc.qt.io/qt-6/style-reference.html)
 
-## Fusion風のミキサーで、何を詰めると比較が速くなるか
+## Decide what to compress in a Fusion-style mixer
 
-16入力を同時監視する例で、ヘッダ・フッタを除く可視高を 448 論理ピクセルとする。行全体を 32 にすると14行、28 にすると16行入る。2行の差は装飾上の好みではない。最下部の入力15で起きたピークを、スクロールせず発見できるかが変わる。逆に、文字を大きくしてラベルの実測高が 28 に収まらなくなった場合は行を伸ばす。この寸法は作例の予算で、KDEの規定値ではない。
+Consider monitoring 16 inputs with 448 logical pixels available below the header and above the footer. At 32 pixels per row, only 14 inputs fit. At 28, all 16 fit. Those two rows determine whether a peak on input 15 can be spotted without scrolling. If the measured label height at a larger text setting no longer fits a 28-pixel row, grow the row. These dimensions are a prototype budget, not KDE requirements.
 
-まずヘッダに単位を集約し、チャンネル名・ピーク値・ミュートを全行で同じ列に置く。値の桁が変わってもミュートの位置は動かさない。狭幅では行末のルーティング設定を選択行の詳細に移す。ピークとミュートまで移すと、問題の特定と応急操作が別の面に割れる。常時監視が必要な入力数と文字サイズの両方を満たせない場合は、監視対象を固定表示できるビューも比較候補にする。
+Move shared units to column headers and align channel names, peak readings, and mute controls across rows. Changing digit counts must not shift Mute. At narrow widths, move routing settings into the selected row's detail. Moving peak and mute there too would separate identification from intervention. If text size and simultaneous visibility still conflict, compare a view that lets operators pin monitored inputs.
 
-**Qt Widgets での落とし穴。** カスタムフェーダーに Fusion のつまみを描き、入力側だけを「全幅に対するマウス座標の比」で計算すると、端に行くほど描画位置と値がずれる。標準 QSlider を利用するか、同じ QStyleOptionSlider から groove と handle の subControlRect を取得し、つまみが移動できる実効区間で値を変換する。押下時のつまみ内オフセットを保存すれば、端をつかんだ瞬間の値飛びも防げる。方向反転、縦型、右から左のレイアウトはスタイルの方向情報を含めて試す。
+**Qt Widgets pitfall.** If a custom fader draws a Fusion handle but normalizes input as pointer position divided by total width, rendered and effective values diverge near the ends. Use QSlider or derive groove and handle subControlRect values from the same QStyleOptionSlider and map the actual handle travel. Preserve the pointer offset inside the handle so pressing near its edge does not jump the value. Include style direction information when testing inverted, vertical, and right-to-left layouts.
 
-**再現試験**　125%表示で中央のつまみの端を押し、動かさずに離す。値が変わったら押下とドラッグ開始を分ける。次に両端へドラッグし、最小・最大値に届くかを確かめる。テーマ変更後も同じ手順を通す。[QStyle](https://doc.qt.io/qt-6/qstyle.html) · [QStyleOptionSlider](https://doc.qt.io/qt-6/qstyleoptionslider.html)
+**Reproduce.** At 125% scaling, press the edge of a centered handle and release without moving. If the value changes, distinguish press from drag initiation. Drag to both ends and verify the minimum and maximum are reachable. Repeat after changing theme. [QStyle](https://doc.qt.io/qt-6/qstyle.html) · [QStyleOptionSlider](https://doc.qt.io/qt-6/qstyleoptionslider.html)

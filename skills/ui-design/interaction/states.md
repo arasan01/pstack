@@ -1,13 +1,13 @@
-# 状態と入力を設計する
+# Design states and input behavior
 
-新しい画面を描く前に「対象」「編集値」「確定値」「状態の所有者」を書く。編集中に別の場所から値が変わり得る場合は、そのイベントをユーザー操作と同じ粒度で扱う。
+Before drawing the screen, identify the target, edit buffer, committed value, and state owner. If another surface can change a value mid-edit, specify that event as precisely as a user action.
 
-| 名前編集のイベント | 画面で起きること | 確認すること |
+| Rename event | Visible behavior | Check |
 | --- | --- | --- |
-| 編集開始・文字入力 | 元の値と下書きを保持。日本語IMEの変換中は入力を継続 | 変換確定のEnterがフォーム送信まで起こさない |
-| 確定・応答待ち | どの項目を保存中かを示し、二重送信を避ける | 応答の順序が変わっても別の行を書き換えない |
-| 保存失敗 | 入力を残し、原因と次にできる操作を示す | 再入力せずに修正または再試行できる |
-| 別ウィンドウから更新 | 古い下書きと新しい確定値の衝突を識別する | 適用・再読込のどちらがどの値を残すか分かる |
-| 取消・終了 | 編集前または現在の確定値に戻し、意味のある位置にフォーカスを返す | 対象削除後にも操作不能な部品にフォーカスが残らない |
+| Begin editing and type | Retain the original and draft. Continue accepting composition with a Japanese IME. | Enter to confirm composition must not also submit the form. |
+| Commit and wait | Identify the item being saved and prevent duplicate submission. | Out-of-order replies must not update the wrong row. |
+| Save fails | Keep the input and explain the cause and available next action. | Correct or retry without retyping. |
+| Another window updates the target | Detect conflict between the existing draft and the newly committed value. | Make clear which value Apply or Reload will retain. |
+| Cancel or finish | Restore the appropriate committed value and return focus to a meaningful target. | After deletion, focus must not remain on an unusable control. |
 
-この表を対象に合わせて縮める。音声パラメータでは、確定ボタンの代わりにジェスチャの開始・終了とホストオートメーションからの更新を定義する。[精密操作とメーター](../tips/interaction.md)
+Trim this table to the actual task. For an audio parameter, specify gesture begin/end and automation updates from the host in place of a confirmation button. [Precision controls and meters](../tips/interaction.md)

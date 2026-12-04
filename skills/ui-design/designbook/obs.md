@@ -17,15 +17,15 @@ Treat OBS as the source of truth for scene, output, and source state. If the hos
 
 Sources: [OBS Studio Overview](https://obsproject.com/kb/obs-studio-overview), [Audio Mixer Guide](https://obsproject.com/kb/audio-mixer-guide), and [OBS Frontend API](https://docs.obsproject.com/reference-frontend-api).
 
-## Studio Mode の落とし穴 — シーン項目と共有ソースの作用範囲
+## Studio Mode: scene items and shared sources
 
-番組シーン A と待機中の B が、同じ入力ソース Mic を参照する例で考える。B を Preview に選んでも Program のシーンは A のまま。一方、Mic 自体のミュートは共有ソースに作用する。Preview 内の行から押したという理由で「本番にはまだ反映されない」と表示すると危険な誤案内になる。OBS API では scene item の表示と source のミュートは操作するオブジェクトが違う。[Scene API](https://docs.obsproject.com/reference-scenes) · [Source API](https://docs.obsproject.com/reference-sources)
+Suppose program scene A and standby scene B both reference the same Mic input. Selecting B in Preview leaves A on Program. Muting Mic acts on the shared source. A “preview only” label on a mute control in B would mislead the operator. OBS scene-item visibility and source mute act on different objects. [Scene API](https://docs.obsproject.com/reference-scenes) · [Source API](https://docs.obsproject.com/reference-sources)
 
-| ドックからの操作 | 宛先 | 成功表示を出す根拠 |
+| Dock command | Target | Evidence of success |
 | --- | --- | --- |
-| 次のシーンに B を選ぶ | Preview のシーン | ホスト側の Preview が B。Program の A はそのまま表示 |
-| B だけのロゴを隠す | B 内の対象 scene item | その項目の可視状態。別シーンにある同じソースの項目は別に観察 |
-| Mic をミュート | 共有 source | ソースの mute 状態。配信中の経路が使う入力なら「本番にも適用」と操作前に明示 |
-| B を本番に出す | ホストの transition | 要求送信と切替完了を別状態にし、実際の Program を再読込 |
+| Select B as the next scene | Preview scene | The host reports B in Preview. Continue showing A on Program. |
+| Hide a logo in B only | The scene item in B | Inspect the item's visibility. Observe any item using the same source in another scene separately. |
+| Mute Mic | Shared source | Inspect source mute state. If the live route uses the input, indicate the live effect before the action. |
+| Take B live | Host transition | Distinguish sending the request from transition completion. Read back the actual Program scene. |
 
-**設計を棄却する条件**　A/B のプレビュー画像だけを並べた案では、共有 Mic が見えない。ライブ経路との共有を判定できなければ「Preview専用」の表示は使わず、「入力 Mic をミュート」と作用先を表示する。練習用シーンで同じソースを参照する構成と独立ソースを参照する構成を作り、切替前の音声を記録して確認する。
+**When to reject the design.** Side-by-side scene thumbnails alone do not reveal the shared Mic. If the dock cannot establish whether the live route shares the input, label the command “Mute input Mic” and avoid promising preview isolation. Rehearse with one pair of scenes that shares a source and another that uses independent sources. Record the audio before transitioning.
