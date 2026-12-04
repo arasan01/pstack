@@ -29,3 +29,7 @@ Example evidence for the channel-selection rule below. Record the selected row f
 > **Compact layout.** Keep the channel name, mute state and peak reading visible at the minimum supported dock width. Move routing details into the inspector. Verify by switching channels while one is muted.
 
 Pair that rule with the [official platform examples](catalog.md) or a crop of the actual mixer. For handoff, trace one component from the document to its implementation and test one alternate state. In review mode, report drift and a proposed document or implementation change.
+
+## Capture a visual decision that another team can reproduce
+
+For a selected channel with a held clip, specify the surface, warning foreground, focus treatment and their simultaneous appearance in each theme. Attach the [light/dark comparison](../visual-design/color.md), name the actual project tokens, and record which adjacent pairs were measured. For a graph, record units, scale, gap policy, and measurement point. For a moving item, record its final focus and reduced-motion behavior. Link each rule to the smallest reproducible example and the task that would fail if the rule changed.

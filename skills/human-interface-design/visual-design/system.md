@@ -33,3 +33,7 @@ Compare temperatures A = 20→21°C and B = 20→30°C. If each panel independen
 Break the line across a 10-second interval with no samples. Filling it with zero implies sudden cooling. Joining the endpoints suggests continuous observation. If the warning threshold is 28°C, draw it in data coordinates and label its name and unit beside the line so color alone does not carry its meaning.
 
 **Prototype questions.** Ask when B first crossed the threshold, whether it crossed during the gap, and how the two temperature changes compare as a ratio. “Unknown” is a valid answer for the missing interval. Before labeling every point, fix axes, scales, units, or missing-data treatment that obstruct the required comparison.
+
+## Refine one presentation decision at a time
+
+Compare [color roles and palette construction](color.md), [typography and icons](typography-icons.md), [density and art direction](density-direction.md), [data presentation](data-display.md), and [motion and continuity](motion.md). Keep content and application state fixed while changing the visual treatment.
