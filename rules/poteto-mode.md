@@ -4,4 +4,4 @@ agents:
   - main
 ---
 
-poteto-modeを利用して作業を進めること
+/skill:poteto-mode を読んだ上でpoteto-modeで進めること

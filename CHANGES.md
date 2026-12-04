@@ -2,6 +2,10 @@
 
 This file is the release changelog, with one `## <version> - <title>` entry per release, newest first.
 
+## 0.11.1 - read the poteto-mode skill before working
+
+- The `poteto-mode` rule now tells the main session to read `/skill:poteto-mode` before following its workflow.
+
 ## 0.11.0 - share an OMP baseline and personality
 
 - The repository-root `config.yml` replaces `profiles/arasan01.yml` and keeps the agreed model roles, fallbacks, and workspace preferences together. Installing pstack does not apply the configuration. The README setup prompt still asks before an overwrite that would discard settings.
