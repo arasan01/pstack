@@ -17,6 +17,8 @@ Read the foundation and the matching platform chapter. Add a domain chapter when
 
 | When | Read |
 | --- | --- |
+| Diagnose why people cannot discover an action, predict its scope, or judge its result | [Interaction models](foundations/interaction-models.md) |
+| Resolve grouping, search, memory load, or hard-to-hit controls | [Perception and motor control](foundations/perception.md) |
 | Define tasks, hierarchy, states, component contracts, or accessibility | [Foundations](foundations/principles.md) |
 | iPhone / iOS | [iPhone / iOS design decisions](designbook/platforms/ios.md) |
 | iPadOS | [iPadOS design decisions](designbook/platforms/ipados.md) |
@@ -35,7 +37,7 @@ Read the foundation and the matching platform chapter. Add a domain chapter when
 | Model editing, cancellation or external changes | [Interaction states](interaction/states.md) |
 | Choose a control and specify its behavior | [Component patterns](components/patterns.md) |
 | Plan a task-based usability review | [Task review](evaluation/task-review.md) |
-| Explain a contested decision using design literature | [Seven books applied to UI decisions](references/books.md) |
+| Design for comparison, uncertain data, or delayed feedback | [Quantitative displays](visual-design/system.md) and [routing matrix behavior](components/patterns.md) |
 
 For example, an OBS filter with metering needs the host OS chapter + OBS + the metering tip. A web-based DAW editor needs Web + DAW + the relevant host contract, not mobile navigation by default.
 
@@ -50,3 +52,12 @@ For example, an OBS filter with metering needs the host OS chapter + OBS + the m
 For design, return the task flow, important states, layout or control decisions, and how to verify them. For review, give the most consequential findings first, each with the observed evidence, user impact, and a proposed fix. Implement only when the request includes it.
 
 This skill owns UI structure, behavior, appearance, and usability. [Architect](../architect/SKILL.md) covers software boundaries and data ownership beyond the UI. [Deslop](../deslop/SKILL.md) covers code and prose cleanup, not the merits of a visual direction.
+
+## Start from a failure you can reproduce
+
+When giving a design recommendation, show the actual content, current state, user action, expected result, and the difficult case that would invalidate it. Mark invented measurements as fixture values. These worked examples give starting points:
+
+- A hidden input clips below the fold in a 16-channel mixer: [Qt density and slider geometry](designbook/platforms/kde.md) and [meter typography and states](visual-design/system.md).
+- Three selected clips have different gains: [absolute assignment, relative changes, and undo](designbook/platforms/macos.md).
+- A source is shared between preview and program: [OBS action scope](designbook/obs.md).
+- Automation arrives while a band is being dragged: [EQ coordinate mapping and gesture ownership](designbook/daw.md).

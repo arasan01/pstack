@@ -9,3 +9,17 @@ Apple HIG は Keynote を、中央の編集領域をスライドナビゲータ�
 **確認**　異なる書類を2枚開き、インスペクタを閉じる → 対象を変更 → 再表示 → 値を変更 → 取り消す。編集対象と Undo の対象が同じ書類か確かめる。
 
 [Apple HIG · Split views（macOS）](https://developer.apple.com/design/human-interface-guidelines/split-views) · [Keynote の表示切替](https://support.apple.com/guide/keynote/change-the-working-view-tanae4979928/mac) · [Keynote のインスペクタ](https://support.apple.com/en-ca/guide/keynote/tan391376b09/mac)
+
+## インスペクタで「3項目の音量」を編集する
+
+3クリップのゲインを A = −12、B = −6、C = 0 dB とする。単一の数値欄に平均値 −6 を出すと、Bだけの値と全体の代表値を見分けられない。数値欄は「複数の値」、バイパスの真偽値が混在するチェックボックスは AppKit の mixed 表示にする。項目数はインスペクタの見出しで示し、各欄には単位と編集可能な意味を残す。[AppKit の mixed state](https://developer.apple.com/documentation/appkit/nscontrol/statevalue/mixed)
+
+| ユーザーの意図 | コマンドの表現 | 実行後の A / B / C |
+| --- | --- | --- |
+| 3つを同じ値にそろえる | 「ゲインを設定」で −3 dB と入力 | −3 / −3 / −3 |
+| 元のバランスを保って持ち上げる | 「ゲインを相対調整」で +3 dB | −9 / −3 / +3 |
+| 確認だけして閉じる | 混在欄にフォーカスし、無編集で離れる | −12 / −6 / 0 |
+
+**編集の境界。** この作例では Enter で1回確定、Escape で取消。対象ID集合と各元値を編集開始時に保持し、1回の Undo で3つの別々の元値へ戻す。入力中に対象が削除されたら対象数を黙って減らして適用しない。編集を中断し、残った項目数を示してやり直せるようにする。相対調整で上限を超える場合、個別クランプでは相対差が壊れる。差の保存を約束する操作なら全員が移動できる差分に制限し、その上限を表示する。
+
+**合否を分ける操作**　A・B・C 選択 → 相対 +3 → 選択をCだけにする → Undo。C以外も元に戻ること。Undo が現在選択中の項目だけに作用するなら、編集対象を確定時に記録できていない。

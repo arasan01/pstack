@@ -9,3 +9,11 @@
 **確認**　大きな文字で長い日本語タイトルを開き、名前を編集中にキーボードを表示する。確定に到達でき、戻ると元の録音が見つかるか。タブ切替だけで録音が始まったら操作の割り当てを見直す。
 
 [Apple HIG · Tab bars](https://developer.apple.com/design/human-interface-guidelines/tab-bars) · [Sheets](https://developer.apple.com/design/human-interface-guidelines/sheets) · [Typography](https://developer.apple.com/design/human-interface-guidelines/typography)
+
+## Dynamic Type で録音一覧を組み直す
+
+「会議名・長さ・同期状態・再生」の行に、長い日本語名と 1:02:59 を入れる。1行設計のまま全ラベルを縮小すると、ユーザーが設定した文字サイズの意味が失われる。まず再生ボタンの操作領域と左右の余白を予約し、残り幅でタイトルと時間を実測する。両者が共存できなければタイトルを複数行にし、時間と同期状態を次の行へ移す。UIKit の独自フォントは UIFontMetrics でスケールし、文字サイズ変更への追従も有効化する。[UIKit の文字サイズ追従条件](https://developer.apple.com/documentation/uikit/uicontentsizecategoryadjusting/adjustsfontforcontentsizecategory)
+
+行タップが「詳細を開く」、末尾が「再生」なら、読み上げでは両操作の作用先まで識別できるようにする。1行をまとめて読み上げる実装で再生操作を失っていないか、子要素まで全部読んで同じタイトルを3回聞かされないかを両方試す。名前の前半が同じ録音を2件並べ、末尾でしか区別できない条件を作る。
+
+**判断の記録例**　通常文字では時間を右揃えにして複数行を走査できる。大きな文字では識別に必要なタイトル末尾を優先し、時間列の縦の整列を譲る。確認は「大きくなったか」ではなく、目的の2件目を選んで再生し、意図せず詳細に移動しなかったかで行う。
