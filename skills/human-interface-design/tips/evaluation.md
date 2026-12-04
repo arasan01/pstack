@@ -12,3 +12,7 @@ Run a short task walkthrough before judging polish. Use the checks that match th
 If comparing variants, use the same task and fixture. Count errors and recovery as well as task time. Treat small samples as diagnostic, not proof of a universal rule. Screenshots establish presentation, not interactive correctness. Static review and a checklist do not constitute a task walkthrough or accessibility certification.
 
 For each finding record **scope and repro → observed evidence → user impact → suggested change → how to verify it**. Prioritize incorrect commits, unusable access paths, and lost work above visual polish. Label unobserved behavior as unverified rather than failing it by assumption.
+
+![Music selected in a three-channel mixer, with focus on Muted and Music named in the inspector](../assets/studies/mixer.webp)
+
+Ask someone to name the editing target, then the focused control, then the meter source. Log the answers separately. If the first two are both reported as “Music,” check whether the focus outline survives the selected-row fill.

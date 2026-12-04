@@ -14,3 +14,7 @@ Choose by symptom. Adjust one underlying token or relationship before adding exc
 | Important controls and decorative accents compete | Give emphasis to the information or action users need first. Use elevation, saturation or weight sparingly and leave persistent critical status distinguishable. | Scan at a glance, navigate by keyboard, and view without color. The current task and focus should both remain legible. |
 
 Sources for follow-up: [Apple typography](https://developer.apple.com/design/human-interface-guidelines/typography), [W3C Japanese Layout Requirements](https://www.w3.org/TR/jlreq/), and [CSS Color 4](https://www.w3.org/TR/css-color-4/). Use perceptual color tools such as OKLCH to explore palette steps where useful, then validate rendered contrast in the target environment.
+
+![Music selected in a three-channel mixer, with focus on Muted and Music named in the inspector](../assets/studies/mixer.webp)
+
+Trace the right edge of the three peak readings. The sign, decimal and unit share a predictable position. Then inspect the selected row: its background groups the channel while the smaller outline identifies the button that will respond to the keyboard.

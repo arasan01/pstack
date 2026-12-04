@@ -39,3 +39,7 @@ Sources: [NN/g usability heuristics](https://www.nngroup.com/articles/ten-usabil
 | Can I resume after interruption? | Last compared target and audition position | Decide which filters, selection, and playback position to restore. |
 
 Opening detail for every audition adds a round trip each time someone alternates between takes. Inline playback speeds comparison but can increase accidental opening or playback on touch. A search test supplying just a date and filename misses this tradeoff. Use recordings with similar durations and names that differ by their opening sound. Change selection while auditioning and follow the task all the way through sending.
+
+![OBS Studio Mode with a break card in preview and another scene in program](../assets/screenshots/obs.webp)
+
+In this OBS capture the break card is ready while a different scene is live. Before arranging controls, write the operator’s decision in these terms: which picture will reach the audience if I transition now? Keep both pieces of evidence in view. [OBS Project](https://obsproject.com/kb/obs-studio-overview)

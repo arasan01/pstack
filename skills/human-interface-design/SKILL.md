@@ -11,7 +11,11 @@ Write skill documentation, captions, and examples in English. Use text in anothe
 
 ## Use the project DESIGN.md
 
-Start UI work by locating the applicable DESIGN.md and reading the sections for the target surface. Use its tokens, component states, and platform decisions when designing or reviewing. When asked to create or revise DESIGN.md, follow the [document workflow](designbook/design-md.md) and include small visual references where they clarify layout or behavior. For review, identify discrepancies and their user impact. Use the [illustrated UI catalog](designbook/catalog.md) to select or create a concrete example.
+Start UI work by locating the applicable DESIGN.md and reading the sections for the target surface. Use its tokens, component states, and platform decisions when designing or reviewing. When asked to create or revise DESIGN.md, follow the [document workflow](designbook/design-md.md) and include small visual references where they clarify layout or behavior. For review, identify discrepancies and their user impact. For a visually consequential decision, place a small, locally bundled capture beside the rule it supports. Name the visible cue, the decision it informs, and one way to check it. Credit product captures and identify original studies. Use matched views for input, layout, or state changes. Use the [illustrated UI catalog](designbook/catalog.md) to select or create a concrete example.
+
+![Music selected in a three-channel mixer, with focus on Muted and Music named in the inspector](assets/studies/mixer.webp)
+
+Read this original mixer study at three levels. Which channel is selected, which control has keyboard focus, and what does the meter measure? Each answer comes from a different visible cue. Use the same method when reviewing a project screen.
 
 ## Route by surface and problem
 

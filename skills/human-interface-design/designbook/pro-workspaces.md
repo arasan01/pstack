@@ -17,3 +17,7 @@ Use the workflow, not the screenshot, as the reference. The observed behaviors b
 2. Identify the primary work, command surface, active context, output, recovery path and constraints. Note what the design keeps visible at the moment a decision is made.
 3. Record what the source actually documents or the observed UI does. Separate your interpretation and proposals. Don't infer state ownership, accessibility, performance or host behavior from a screenshot.
 4. Extract the smallest transferable interaction. State when not to use it and write a test that would expose a poor fit.
+
+![OBS Studio Mode with a break card in preview and another scene in program](../assets/screenshots/obs.webp)
+
+Trace the break card from Preview toward the live output. The images establish two different scene contents at this instant. To verify commit behavior in your own dock, select another scene, capture both views, trigger the transition, and capture them again. [OBS Project](https://obsproject.com/kb/obs-studio-overview)

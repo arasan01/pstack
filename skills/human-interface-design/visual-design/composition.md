@@ -18,6 +18,10 @@ For a direction review, hold content, wording, and functionality constant. Show 
 
 A gap can attach a label to a field, separate two operations, or reserve room for the hand. Those are distinct jobs. In a stereo channel strip, equal gaps above and below a “Pan” label leave it ambiguous which knob it names. Try a smaller label-to-control gap and a larger gap before the next parameter. Then cover the enclosing borders: the label should still belong to the intended knob. For controls compared across channels, keep baselines and scales aligned even when one label wraps.
 
+![Wide and narrow time range inspectors keeping the same two time values side by side](../assets/studies/inspector.webp)
+
+Both widths show the same selection. In the narrower panel the label moves above the pair, leaving start and end on one baseline. Compare that with wrapping only the end value, which would make the two endpoints harder to scan as a unit.
+
 **Worked width budget.** For a 360-unit asset inspector, reserve 16 units on each edge, 96 for each of two value fields, and 8 between them. That leaves 128 units for a label *and its trailing gap*. With a 12-unit gap the label can occupy 116. Measure a real translated label at the supported text scale. If it needs 144, the row is short by 28. Moving the label above the fields preserves numeric comparison side by side. Shrinking both fields may truncate a sign or unit. For a repeatedly scanned comparison table, moving each label above its row may instead destroy column alignment: put shared labels in the header. These dimensions are a fixture, not platform targets.
 
 Tune spacing at three scales: inside the control (glyph and hit area), between controls (ownership and error rate), and between regions (workflow and simultaneous visibility). Inspect the glyph bounds as well as the layout boxes: font ascent, icon padding, and borders all contribute to the gap users actually see. Test the shortest, longest, and two-line labels at actual size. Check a densely populated surface as well as the empty state before promoting a spacing choice to a token.
