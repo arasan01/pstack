@@ -2,6 +2,12 @@
 
 This file is the release changelog, with one `## <version> - <title>` entry per release, newest first.
 
+## 0.11.0 - share an OMP baseline and personality
+
+- The repository-root `config.yml` replaces `profiles/arasan01.yml` and keeps the agreed model roles, fallbacks, and workspace preferences together. Installing pstack does not apply the configuration. The README setup prompt still asks before an overwrite that would discard settings.
+- The shared `personality` rule keeps the Japanese response instructions and Working Policy. It defines how pstack listens, takes initiative, and gives readers enough context to understand messages, work updates, and documents.
+- The `poteto-mode` rule now applies only to the main agent. If you previously disabled `arasan01-working-policy`, disable `personality` in `ttsr.disabledRules` to keep the shared rule off.
+
 ## 0.10.12 - use external skills in poteto-mode
 
 - `poteto-mode` now uses `yomiyasu` for requested Japanese prose and `imozuru` for primary-source research when installed. If a skill is missing, `poteto-mode` tells the user and continues without installing it.
