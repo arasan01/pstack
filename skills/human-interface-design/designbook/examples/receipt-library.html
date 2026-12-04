@@ -1,177 +1,728 @@
 <!doctype html>
 <html lang="en">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Receipt library · Interface study</title>
-<style>
-* { box-sizing: border-box }
-body { margin: 0; color: #202c2a; background: #f6f5f0; font: 16px/1.45 system-ui, sans-serif }
-main { max-width: 800px; margin: auto; padding: 20px }
-h1 { margin: 0; font: 32px/1.2 Georgia, serif }
-header, nav, .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px }
-header { justify-content: space-between; margin-bottom: 18px }
-button, input { font: inherit; color: inherit }
-button { border: 1px solid #87958b; background: white; border-radius: 5px; padding: 5px 10px; cursor: pointer }
-button:disabled { opacity: .55; cursor: default }
-:focus-visible { outline: 3px solid #3266a2; outline-offset: 2px }
-[aria-pressed=true], .primary { background: #215643; color: white }
-label.search { display: block; font-weight: 600; margin: 14px 0 4px }
-input[type=search] { width: 100%; border: 1px solid #87958b; border-radius: 5px; padding: 7px }
-ul { padding: 0; list-style: none }
-li label { display: flex; align-items: center; gap: 12px; padding: 10px; cursor: pointer; background: white; border-bottom: 1px solid #c3cbc2 }
-li label:has(:checked) { background: #e4eee5 }
-li input { width: 18px; height: 18px; accent-color: #215643; flex-shrink: 0 }
-.meta { display: block; font-size: .875rem; color: #44554c }
-.stamp { border: 1px solid #aca28f; background: #faf4df; width: 62px; padding: 7px 3px; text-align: center; font: bold 13px/1.2 Georgia,serif; flex-shrink: 0 }
-.actions { border-top: 1px solid #b5bfb5; padding-top: 12px }
-.actions span { flex: 1; min-width: 9em }
-#receipt:not(:empty) { margin-top: 16px; padding: 12px; background: #e8ede6; border-left: 4px solid #477052 }
-dialog { max-width: min(30rem, 94vw); border: 1px solid #506859; border-radius: 8px; padding: 20px }
-dialog h2 { margin: 0; font: 24px Georgia,serif } dialog::backdrop { background: #13251f78 }
-</style>
-<main>
-<header><h1>Receipt library</h1><nav aria-label="Folders"><button id="inbox">Inbox</button><button id="expenses">Expenses</button></nav></header>
-<label class="search" for="query">Search this folder</label><input id="query" type="search" placeholder="Merchant, date or filename">
-<ul id="items" aria-label="Receipts"></ul><div id="empty"></div>
-<div class="actions"><span id="count"></span><button id="review" class="primary">Review move</button></div>
-<section id="receipt" aria-label="Last move"></section><p id="notice" role="status"></p>
-<dialog id="confirm" aria-labelledby="prompt"><h2 id="prompt">Move to Expenses?</h2><p id="summary"></p><ul id="targets"></ul><details><summary>Study controls</summary><button id="updateReview">Simulate library update</button></details><div class="actions"><button id="cancel" autofocus>Cancel</button><button id="move" class="primary">Move to Expenses</button></div></dialog>
-<details><summary>Study controls</summary><button id="sync">Simulate a library update</button> <button id="reset">Reset example</button></details>
-</main>
-<script>
-const originals = [
-  {id: 'r1', name: 'Receipt.jpg', merchant: 'Juniper Cafe', date: 'May 12', amount: '$18.40'},
-  {id: 'r2', name: 'Receipt.jpg', merchant: 'North Rail', date: 'May 13', amount: '$42.00'},
-  {id: 'r3', name: 'Receipt.jpg', merchant: 'Juniper Cafe', date: 'May 14', amount: '$11.80', locked: true},
-  {id: 'r4', name: 'Invoice.jpg', merchant: 'Studio Supply', date: 'May 14', amount: '$26.50'}
-];
-const initial = { folder: 'Inbox', query: '', selected: [], moved: [], last: null, updated: false, pending: null };
-const storageKey = 'pstack.receipt-study.v1';
-let state = structuredClone(initial);
-try { state = JSON.parse(sessionStorage.getItem(storageKey)) || state } catch {}
-function library() {
-  if (!state.updated) return originals;
-  return [{id: 'r5', name: 'Receipt.jpg', merchant: 'Juniper Cafe', date: 'May 15', amount: '$18.40'}, ...originals.filter(r => r.id !== 'r1')];
-}
-const el = id => document.getElementById(id);
-function save() { try { sessionStorage.setItem(storageKey, JSON.stringify(state)) } catch {} }
-function description(r) { return [r.name, r.merchant, r.date, r.amount].join(' · ') }
-function visible() {
-  return library().filter(r => state.moved.includes(r.id) === (state.folder === 'Expenses') &&
-    description(r).toLowerCase().includes(state.query.toLowerCase().trim()));
-}
-function selected() { return visible().filter(r => state.selected.includes(r.id)) }
-function setCount() {
-  const n = selected().length;
-  el('count').textContent = n ? n + ' selected in ' + state.folder : 'No receipts selected';
-  el('review').disabled = !n;
-  el('review').hidden = state.folder !== 'Inbox';
-}
-function changeFolder(folder) {
-  if (state.folder === folder) return;
-  state.folder = folder; state.query = ''; state.selected = [];
-  el('notice').textContent = ''; render(); save();
-}
-function render() {
-  for (const name of ['Inbox', 'Expenses']) el(name.toLowerCase()).setAttribute('aria-pressed', String(state.folder === name));
-  el('query').value = state.query;
-  const rows = visible(); el('items').replaceChildren();
-  for (const r of rows) {
-    const li = document.createElement('li');
-    if (state.folder === 'Expenses') {
-      li.textContent = description(r); el('items').append(li); continue;
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Receipt library · Interface study</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --desk: #e9e6db;
+      --sheet: #fffdf6;
+      --ink: #202d29;
+      --muted: #56665e;
+      --teal: #185947;
+      --tint: #e6f0e5;
+      --line: #d5d7c9;
+      --rule: #8b978a;
+      --amber: #783c16;
+      --wash: #fff1da;
+      --focus: #25589a;
+      --sans: "Instrument Sans", system-ui, sans-serif;
+      --serif: "Baskervville", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+      --mono: "IBM Plex Mono", ui-monospace, "DejaVu Sans Mono", monospace;
     }
-    const label = document.createElement('label');
-    const check = document.createElement('input'); check.type = 'checkbox'; check.checked = state.selected.includes(r.id);
-    check.onchange = () => {
-      state.selected = state.selected.filter(id => id !== r.id);
-      if (check.checked) state.selected.push(r.id);
-      setCount(); save();
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--desk);
+      font: 16px/1.45 var(--sans);
+    }
+    main {
+      width: min(100% - 40px, 840px);
+      margin: clamp(20px, 6vh, 68px) auto;
+      background: var(--sheet);
+      border: 1px solid #c2c6b7;
+      box-shadow:
+        0 4px 0 -1px #f8f5e9,
+        0 5px 0 #c7c8bc,
+        0 18px 42px -28px #27392d70;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 26px clamp(16px, 5%, 40px);
+      background: #163f35;
+      color: var(--sheet);
+    }
+    h1,
+    h2,
+    p,
+    ul {
+      margin: 0;
+    }
+    h1 {
+      font: normal clamp(29px, 5vw, 45px) / 1.08 var(--serif);
+      letter-spacing: -0.035em;
+    }
+    .mark {
+      width: 28px;
+      height: 34px;
+      background: #f2e6c4;
+      transform: rotate(-7deg);
+      clip-path: polygon(
+        0 0,
+        100% 0,
+        100% 100%,
+        83% 90%,
+        66% 100%,
+        50% 90%,
+        33% 100%,
+        17% 90%,
+        0 100%
+      );
+      position: relative;
+      flex: none;
+    }
+    .mark::before {
+      content: "";
+      position: absolute;
+      inset: 7px 6px auto;
+      height: 9px;
+      border-block: 2px solid #245041;
+    }
+    nav {
+      display: flex;
+      gap: 20px;
+      border-bottom: 1px solid var(--line);
+      padding-inline: clamp(16px, 5%, 40px);
+    }
+    button,
+    input {
+      font: inherit;
+      color: inherit;
+    }
+    button {
+      cursor: pointer;
+      background: transparent;
+      border: 1px solid var(--rule);
+      border-radius: 5px;
+      padding: 7px 12px;
+      min-height: 38px;
+    }
+    button:hover:enabled {
+      background: #edf0e7;
+    }
+    button:disabled {
+      color: #60695e;
+      background: #e4e6dc;
+      border-color: #c8cdbf;
+      cursor: default;
+    }
+    button:focus-visible,
+    input:focus-visible,
+    summary:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+    }
+    nav button {
+      border: 0;
+      border-radius: 0;
+      border-bottom: 3px solid transparent;
+      padding: 12px 2px 10px;
+      color: var(--muted);
+    }
+    nav [aria-pressed="true"] {
+      border-color: var(--teal);
+      color: var(--teal);
+      font-weight: 700;
+    }
+    nav small {
+      display: inline-block;
+      font: 12px var(--mono);
+      background: #e9ecdf;
+      border-radius: 4px;
+      padding: 2px 5px;
+      margin-left: 4px;
+    }
+    .work {
+      padding: 20px clamp(16px, 5%, 40px) 16px;
+    }
+    .searchbox {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      padding: 0 12px;
+      background: #fff;
+    }
+    .searchbox:focus-within {
+      outline: 2px solid var(--focus);
+      outline-offset: 1px;
+    }
+    .glass {
+      width: 14px;
+      height: 14px;
+      border: 1.7px solid var(--muted);
+      border-radius: 50%;
+      position: relative;
+      flex: none;
+    }
+    .glass::after {
+      content: "";
+      position: absolute;
+      width: 7px;
+      height: 1.7px;
+      background: var(--muted);
+      transform: rotate(45deg);
+      right: -5px;
+      bottom: -2px;
+    }
+    #query {
+      flex: 1;
+      min-width: 0;
+      padding: 8px 0;
+      border: 0;
+      background: transparent;
+    }
+    .scope,
+    .actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .scope {
+      padding: 20px 0 8px;
+      border-bottom: 2px solid var(--ink);
+      color: var(--muted);
+      font: 12px var(--mono);
+    }
+    .scope strong {
+      color: var(--ink);
+    }
+    ul {
+      padding: 0;
+      list-style: none;
+    }
+    .record {
+      display: grid;
+      grid-template-columns: 20px 32px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 8px;
+      border-bottom: 1px solid var(--line);
+    }
+    label.record {
+      cursor: pointer;
+    }
+    label.record:hover {
+      background: #f0f2e8;
+    }
+    .record:has(:checked) {
+      background: var(--tint);
+      box-shadow: inset 3px 0 var(--teal);
+    }
+    .record input {
+      width: 17px;
+      height: 17px;
+      margin: 0;
+      accent-color: var(--teal);
+    }
+    .paper {
+      grid-column: 2;
+      width: 26px;
+      height: 32px;
+      background: #f6ebcc;
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 80% 93%, 60% 100%, 40% 93%, 20% 100%, 0 93%);
+      position: relative;
+    }
+    .paper::before {
+      content: "";
+      position: absolute;
+      inset: 7px 5px auto;
+      height: 11px;
+      border-top: 3px solid #83744a;
+      background: repeating-linear-gradient(to bottom, transparent 0 3px, #978c62 3px 4px);
+    }
+    .identity {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    .identity strong {
+      display: block;
+      font-weight: 650;
+    }
+    .meta {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .amount {
+      font: 600 15px var(--mono);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .actions {
+      padding-block: 13px;
+    }
+    #count {
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .primary:enabled {
+      background: var(--teal);
+      color: white;
+      border-color: var(--teal);
+    }
+    .primary:hover:enabled {
+      background: #103f33;
+    }
+    #empty:not(:empty) {
+      padding: 24px 0;
+    }
+    #receipt:not(:empty),
+    dialog.changed #summary {
+      padding: 13px 16px;
+      background: var(--wash);
+      color: var(--amber);
+      border-left: 3px solid #a15a21;
+    }
+    #receipt.success:not(:empty) {
+      background: var(--tint);
+      color: var(--teal);
+      border-color: var(--teal);
+    }
+    #receipt strong,
+    #receipt span {
+      display: block;
+    }
+    #receipt button {
+      margin-top: 8px;
+    }
+    #notice:not(:empty) {
+      margin-top: 10px;
+      font-size: 14px;
+    }
+    details {
+      color: var(--muted);
+      font-size: 13px;
+    }
+    main > details {
+      padding: 11px clamp(16px, 5%, 40px);
+      border-top: 1px dashed var(--rule);
+    }
+    summary {
+      cursor: pointer;
+      width: fit-content;
+    }
+    details button {
+      margin: 8px 4px 0 0;
+      font-size: 13px;
+    }
+    dialog {
+      width: min(440px, calc(100% - 24px));
+      max-height: 90vh;
+      overflow: auto;
+      background: var(--sheet);
+      color: var(--ink);
+      border: 1px solid var(--rule);
+      border-top: 5px solid var(--teal);
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: 0 16px 56px #13271e3b;
+    }
+    dialog::backdrop {
+      background: #192a23a8;
+    }
+    dialog h2 {
+      font: normal 28px/1.2 var(--serif);
+      margin-bottom: 10px;
+    }
+    #summary {
+      color: var(--muted);
+      font-size: 14px;
+    }
+    #targets {
+      margin: 12px 0;
+    }
+    #targets .record {
+      grid-template-columns: minmax(0, 1fr) auto;
+      padding: 9px 0;
+    }
+    .flag {
+      font-size: 12px;
+      font-weight: 650;
+      color: var(--amber);
+    }
+    dialog .actions {
+      justify-content: flex-end;
+      padding-bottom: 0;
+    }
+    .sr {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    @media (max-width: 480px) {
+      main {
+        width: 100%;
+        margin: 0;
+        border: 0;
+        box-shadow: none;
+        min-height: 100vh;
+      }
+      header {
+        padding-block: 19px;
+      }
+      .work {
+        padding-top: 14px;
+      }
+      .record {
+        grid-template-columns: 18px minmax(0, 1fr) auto;
+        gap: 9px;
+      }
+      .paper {
+        display: none;
+      }
+      .identity {
+        grid-column: 2;
+      }
+      #targets .identity {
+        grid-column: 1;
+      }
+      .actions button,
+      nav button {
+        min-height: 44px;
+      }
+    }
+    @media (forced-colors: active) {
+      .record:has(:checked),
+      nav [aria-pressed="true"] {
+        outline: 1px solid Highlight;
+      }
+    }
+  </style>
+  <main>
+    <header>
+      <span class="mark" aria-hidden="true"></span>
+      <h1>Receipt library</h1>
+    </header>
+    <nav aria-label="Folders">
+      <button id="inbox">Inbox <small id="inboxTotal"></small></button
+      ><button id="expenses">Expenses <small id="expensesTotal"></small></button>
+    </nav>
+    <div class="work">
+      <div class="searchbox">
+        <span class="glass" aria-hidden="true"></span
+        ><label for="query" class="sr">Search this folder</label
+        ><input id="query" type="search" placeholder="Search by merchant, date or filename" />
+      </div>
+      <div class="scope">
+        <span id="scopeCount"></span><span>Listed total <strong id="sum"></strong></span>
+      </div>
+      <ul id="items" aria-label="Receipts"></ul>
+      <div id="empty"></div>
+      <div class="actions">
+        <span id="count"></span><button id="review" class="primary">Review move</button>
+      </div>
+      <section id="receipt" aria-label="Last move"></section>
+      <p id="notice" role="status"></p>
+    </div>
+    <dialog id="confirm" aria-labelledby="prompt">
+      <h2 id="prompt">Move to Expenses?</h2>
+      <p id="summary"></p>
+      <ul id="targets"></ul>
+      <details>
+        <summary>Study controls</summary>
+        <button id="updateReview">Simulate library update</button>
+      </details>
+      <div class="actions">
+        <button id="cancel" autofocus>Cancel</button
+        ><button id="move" class="primary">Move to Expenses</button>
+      </div>
+    </dialog>
+    <details>
+      <summary>Study controls</summary>
+      <button id="sync">Simulate a library update</button> <button id="reset">Reset example</button>
+    </details>
+    <footer style="padding: 12px clamp(16px, 5%, 40px); font-size: 14px">
+      <a href="index.html" style="color: var(--teal)">All interface studies</a>
+    </footer>
+  </main>
+  <script>
+    const originals = [
+      { id: "r1", name: "Receipt.jpg", merchant: "Juniper Cafe", date: "May 12", amount: "$18.40" },
+      { id: "r2", name: "Receipt.jpg", merchant: "North Rail", date: "May 13", amount: "$42.00" },
+      {
+        id: "r3",
+        name: "Receipt.jpg",
+        merchant: "Juniper Cafe",
+        date: "May 14",
+        amount: "$11.80",
+        locked: true,
+      },
+      {
+        id: "r4",
+        name: "Invoice.jpg",
+        merchant: "Studio Supply",
+        date: "May 14",
+        amount: "$26.50",
+      },
+    ];
+    const initial = {
+      folder: "Inbox",
+      query: "",
+      selected: [],
+      moved: [],
+      last: null,
+      updated: false,
+      pending: null,
     };
-    const amount = document.createElement('span'); amount.className = 'stamp'; amount.textContent = r.amount;
-    const title = document.createElement('span'); title.textContent = r.name;
-    const meta = document.createElement('span'); meta.className = 'meta';
-    meta.textContent = r.merchant + ' · ' + r.date + (r.locked ? ' · Shared copy' : '');
-    title.append(meta); label.append(check, amount, title); li.append(label); el('items').append(li);
-  }
-  el('empty').replaceChildren();
-  if (!rows.length) {
-    el('empty').append(state.query ? 'No matching receipts. ' : 'No receipts in this folder.');
-    if (state.query) {
-      const clear = document.createElement('button'); clear.textContent = 'Clear search';
-      clear.onclick = () => { el('query').value = ''; el('query').dispatchEvent(new Event('input')); el('query').focus() };
-      el('empty').append(clear);
+    const storageKey = "pstack.receipt-study.v1";
+    let state = structuredClone(initial);
+    try {
+      state = JSON.parse(sessionStorage.getItem(storageKey)) || state;
+    } catch {}
+    function library() {
+      if (!state.updated) return originals;
+      return [
+        {
+          id: "r5",
+          name: "Receipt.jpg",
+          merchant: "Juniper Cafe",
+          date: "May 15",
+          amount: "$18.40",
+        },
+        ...originals.filter((r) => r.id !== "r1"),
+      ];
     }
-  }
-  setCount(); el('count').hidden = state.folder !== 'Inbox';
-  const receipt = el('receipt'); receipt.replaceChildren();
-  if (state.last) {
-    receipt.append(state.last.done.length + ' moved to Expenses. ');
-    for (const id of state.last.failed) {
-      const r = originals.find(item => item.id === id);
-      receipt.append(r.merchant + ' (' + r.date + ') stayed in Inbox. Shared copy is read-only. ');
+    const el = (id) => document.getElementById(id);
+    function save() {
+      try {
+        sessionStorage.setItem(storageKey, JSON.stringify(state));
+      } catch {}
     }
-    if (state.last.done.length) {
-      const undo = document.createElement('button'); undo.textContent = 'Undo last move';
-      undo.onclick = () => {
-        state.moved = state.moved.filter(id => !state.last.done.includes(id));
-        state.last = null; render(); save(); el('query').focus();
-        el('notice').textContent = 'Moved receipts returned to Inbox.';
-      };
-      receipt.append(undo);
+    function description(r) {
+      return [r.name, r.merchant, r.date, r.amount].join(" · ");
     }
-  }
-}
-el('query').oninput = () => {
-  state.query = el('query').value;
-  const before = state.selected.length;
-  state.selected = selected().map(r => r.id);
-  el('notice').textContent = before === state.selected.length ? '' : 'Receipts outside the search were deselected.';
-  render(); save();
-};
-el('inbox').onclick = () => changeFolder('Inbox');
-el('expenses').onclick = () => changeFolder('Expenses');
-function openReview() {
-  const targets = state.pending;
-  const available = visible().map(r => r.id);
-  const missing = targets.filter(r => !available.includes(r.id));
-  el('move').disabled = missing.length > 0;
-  el('summary').textContent = missing.length ? 'The library changed. Cancel and review your selection before moving.' : targets.length + ' selected in Inbox. Shared read-only copies will stay here.';
-  el('targets').replaceChildren(...targets.map(r => {
-    const li = document.createElement('li'); li.textContent = description(r) + (!available.includes(r.id) ? ' · No longer available' : r.locked ? ' · Read-only' : ''); return li;
-  }));
-  if (!el('confirm').open) el('confirm').showModal();
-}
-el('review').onclick = () => { state.pending = selected(); save(); openReview() };
-function dismissReview() {
-  state.pending = null;
-  save();
-  el('confirm').close();
-  if (el('review').disabled) el('query').focus();
-}
-el('confirm').oncancel = event => { event.preventDefault(); dismissReview() };
-el('sync').onclick = () => {
-  state.updated = true;
-  const before = state.selected.length;
-  state.selected = selected().map(r => r.id);
-  render(); save();
-  el('notice').textContent = before !== state.selected.length ? 'Library updated. The May 12 receipt is no longer available. Review the remaining selection.' : 'Library updated.';
-};
-el('reset').onclick = () => { state = structuredClone(initial); render(); save(); el('notice').textContent = 'Example reset.'; el('query').focus() };
+    function visible() {
+      return library().filter(
+        (r) =>
+          state.moved.includes(r.id) === (state.folder === "Expenses") &&
+          description(r).toLowerCase().includes(state.query.toLowerCase().trim()),
+      );
+    }
+    function selected() {
+      return visible().filter((r) => state.selected.includes(r.id));
+    }
+    function setCount() {
+      const n = selected().length;
+      el("count").textContent = n ? n + " selected in " + state.folder : "No receipts selected";
+      el("review").disabled = !n;
+      el("review").hidden = state.folder !== "Inbox";
+    }
+    function changeFolder(folder) {
+      if (state.folder === folder) return;
+      state.folder = folder;
+      state.query = "";
+      state.selected = [];
+      el("notice").textContent = "";
+      render();
+      save();
+    }
+    function textPart(tag, className, value) {
+      const part = document.createElement(tag);
+      part.className = className;
+      part.textContent = value;
+      return part;
+    }
+    function appendIdentity(row, record, flag = "") {
+      const identity = textPart("span", "identity", "");
+      identity.append(
+        textPart("strong", "", record.merchant),
+        textPart("span", "meta", record.date + " · " + record.name),
+      );
+      if (flag) identity.append(textPart("span", "flag", flag));
+      row.append(identity, textPart("span", "amount", record.amount));
+    }
+    function render() {
+      for (const name of ["Inbox", "Expenses"])
+        el(name.toLowerCase()).setAttribute("aria-pressed", String(state.folder === name));
+      el("query").value = state.query;
+      const rows = visible();
+      el("items").replaceChildren();
+      for (const r of rows) {
+        const li = document.createElement("li");
+        const selectable = state.folder === "Inbox";
+        const row = document.createElement(selectable ? "label" : "div");
+        row.className = "record";
+        if (selectable) {
+          const check = document.createElement("input");
+          check.type = "checkbox";
+          check.checked = state.selected.includes(r.id);
+          check.onchange = () => {
+            state.selected = state.selected.filter((id) => id !== r.id);
+            if (check.checked) state.selected.push(r.id);
+            setCount();
+            save();
+          };
+          row.append(check);
+        }
+        const paper = textPart("span", "paper", "");
+        paper.setAttribute("aria-hidden", "true");
+        row.append(paper);
+        appendIdentity(row, r, r.locked ? "Read-only copy" : "");
+        li.append(row);
+        el("items").append(li);
+      }
+      const totalMoved = library().filter((r) => state.moved.includes(r.id)).length;
+      el("expensesTotal").textContent = totalMoved;
+      el("inboxTotal").textContent = library().length - totalMoved;
+      el("scopeCount").textContent =
+        rows.length +
+        (state.query.trim() ? " matching" : "") +
+        (rows.length === 1 ? " receipt" : " receipts");
+      const cents = rows.reduce((sum, r) => sum + Number(r.amount.replace(/[$.]/g, "")), 0);
+      el("sum").textContent = new Intl.NumberFormat("en-US", {
+        style: "currency",
+        currency: "USD",
+      }).format(cents / 100);
+      el("empty").replaceChildren();
+      if (!rows.length) {
+        el("empty").append(state.query ? "No matching receipts. " : "No receipts in this folder.");
+        if (state.query) {
+          const clear = document.createElement("button");
+          clear.textContent = "Clear search";
+          clear.onclick = () => {
+            el("query").value = "";
+            el("query").dispatchEvent(new Event("input"));
+            el("query").focus();
+          };
+          el("empty").append(clear);
+        }
+      }
+      setCount();
+      el("count").hidden = state.folder !== "Inbox";
+      const receipt = el("receipt");
+      receipt.replaceChildren();
+      if (state.last) {
+        receipt.classList.toggle("success", !state.last.failed.length);
+        receipt.append(textPart("strong", "", state.last.done.length + " moved to Expenses."));
+        for (const id of state.last.failed) {
+          const r = originals.find((item) => item.id === id);
+          receipt.append(
+            textPart(
+              "span",
+              "",
+              r.merchant + " (" + r.date + ") stayed in Inbox. Shared copy is read-only.",
+            ),
+          );
+        }
+        if (state.last.done.length) {
+          const undo = document.createElement("button");
+          undo.textContent = "Undo last move";
+          undo.onclick = () => {
+            state.moved = state.moved.filter((id) => !state.last.done.includes(id));
+            state.last = null;
+            render();
+            save();
+            el("query").focus();
+            el("notice").textContent = "Moved receipts returned to Inbox.";
+          };
+          receipt.append(undo);
+        }
+      }
+    }
+    el("query").oninput = () => {
+      state.query = el("query").value;
+      const before = state.selected.length;
+      state.selected = selected().map((r) => r.id);
+      el("notice").textContent =
+        before === state.selected.length ? "" : "Receipts outside the search were deselected.";
+      render();
+      save();
+    };
+    el("inbox").onclick = () => changeFolder("Inbox");
+    el("expenses").onclick = () => changeFolder("Expenses");
+    function openReview() {
+      const targets = state.pending;
+      const available = visible().map((r) => r.id);
+      const missing = targets.filter((r) => !available.includes(r.id));
+      const movable = targets.some((r) => !r.locked);
+      el("move").disabled = missing.length > 0 || !movable;
+      el("confirm").classList.toggle("changed", missing.length > 0);
+      el("summary").textContent = missing.length
+        ? "The library changed. Cancel and review your selection before moving."
+        : !movable
+          ? "Every selected receipt is read-only. Cancel to choose a movable receipt."
+          : targets.length + " selected in Inbox. Shared read-only copies will stay here.";
+      el("targets").replaceChildren(
+        ...targets.map((r) => {
+          const li = document.createElement("li");
+          li.className = "record";
+          appendIdentity(
+            li,
+            r,
+            !available.includes(r.id) ? "No longer available" : r.locked ? "Read-only copy" : "",
+          );
+          return li;
+        }),
+      );
+      if (!el("confirm").open) el("confirm").showModal();
+    }
+    el("review").onclick = () => {
+      state.pending = selected();
+      save();
+      openReview();
+    };
+    function dismissReview() {
+      state.pending = null;
+      save();
+      el("confirm").close();
+      if (el("review").disabled) el("query").focus();
+    }
+    el("confirm").oncancel = (event) => {
+      event.preventDefault();
+      dismissReview();
+    };
+    el("sync").onclick = () => {
+      state.updated = true;
+      const before = state.selected.length;
+      state.selected = selected().map((r) => r.id);
+      render();
+      save();
+      el("notice").textContent =
+        before !== state.selected.length
+          ? "Library updated. The May 12 receipt is no longer available. Review the remaining selection."
+          : "Library updated.";
+    };
+    el("reset").onclick = () => {
+      state = structuredClone(initial);
+      render();
+      save();
+      el("notice").textContent = "Example reset.";
+      el("query").focus();
+    };
 
-el('updateReview').onclick = () => {
-  el('sync').click(); openReview();
-};
-el('cancel').onclick = dismissReview;
-el('move').onclick = () => {
-  const targets = selected();
-  const done = targets.filter(r => !r.locked).map(r => r.id);
-  const failed = targets.filter(r => r.locked).map(r => r.id);
-  state.pending = null; state.moved.push(...done); state.last = {done, failed}; state.selected = [];
-  el('confirm').close(); render(); save(); el('query').focus();
-  el('notice').textContent = done.length + ' moved. ' + failed.length + ' remained in Inbox.';
-};
-render();
-if (state.pending) openReview();
-</script>
+    el("updateReview").onclick = () => {
+      el("sync").click();
+      openReview();
+    };
+    el("cancel").onclick = dismissReview;
+    el("move").onclick = () => {
+      const targets = selected();
+      const done = targets.filter((r) => !r.locked).map((r) => r.id);
+      const failed = targets.filter((r) => r.locked).map((r) => r.id);
+      state.pending = null;
+      state.moved.push(...done);
+      state.last = { done, failed };
+      state.selected = [];
+      el("confirm").close();
+      render();
+      save();
+      el("query").focus();
+      el("notice").textContent = done.length + " moved. " + failed.length + " remained in Inbox.";
+    };
+    render();
+    if (state.pending) openReview();
+  </script>
 </html>

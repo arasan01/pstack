@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Scene tree · Interface studio</title>
+    <link rel="stylesheet" href="studio/workspace.css" />
+    <style>
+      .engine {
+        display: grid;
+        grid-template-columns: minmax(88px, 26%) 1fr;
+      }
+      .engine nav {
+        padding: 9px 4px;
+        background: #2b3540;
+      }
+      .engine button {
+        display: block;
+        width: 100%;
+        font-size: 13px;
+        text-align: left;
+        margin-bottom: 4px;
+      }
+    </style>
+  </head>
+  <body class="dark">
+    <main>
+      <header>
+        <h1>Scene tree</h1>
+        <small>Level 02 / Courtyard</small>
+      </header>
+      <section class="stage" aria-label="Game editor workspace">
+        <div class="engine">
+          <nav id="tree" aria-label="Scene nodes"></nav>
+          <svg
+            viewBox="0 0 320 170"
+            role="img"
+            aria-label="Courtyard scene showing exit and spawn markers"
+          >
+            <rect width="320" height="170" fill="#3d5145" />
+            <path d="M0 106H180V58H320" stroke="#938d71" stroke-width="28" fill="none" />
+            <circle id="spawn" cy="106" r="12" fill="#b2d8a0" />
+            <rect id="exit" y="44" width="23" height="27" fill="#eebc80" />
+          </svg>
+        </div>
+      </section>
+      <div class="controls">
+        <label>Selected node X <input id="x" type="range" min="12" max="280" value="52" /></label>
+      </div>
+      <output id="result" aria-live="polite"></output>
+      <footer><a href="index.html">All interface studies</a></footer>
+    </main>
+    <script>
+      const el = (id) => document.getElementById(id);
+
+      const nodes = [
+        { id: "spawn", label: "Player spawn", x: 52 },
+        { id: "exit", label: "Exit gate", x: 255 },
+      ];
+      let active = 0;
+      function draw() {
+        nodes.forEach((n, i) => {
+          const shape = el(n.id);
+          shape.setAttribute(i === 0 ? "cx" : "x", n.x);
+          shape.setAttribute("stroke", i === active ? "#fff" : "none");
+          shape.setAttribute("stroke-width", 3);
+          el("tree").children[i].setAttribute("aria-pressed", String(i === active));
+        });
+        el("x").value = nodes[active].x;
+        el("result").textContent =
+          nodes[active].label + " · X " + nodes[active].x + " world units.";
+      }
+      nodes.forEach((n, i) => {
+        const b = document.createElement("button");
+        b.textContent = n.label;
+        b.onclick = () => {
+          active = i;
+          draw();
+        };
+        el("tree").append(b);
+      });
+      el("x").oninput = () => {
+        nodes[active].x = Number(el("x").value);
+        draw();
+      };
+      draw();
+    </script>
+  </body>
+</html>

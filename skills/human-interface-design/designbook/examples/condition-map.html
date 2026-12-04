@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Condition map · Interface studies</title>
+    <link rel="stylesheet" href="studio/studio.css" />
+    <style>
+      :root {
+        --paper: #fffaf0;
+        --ground: #ebe2d3;
+        --ink: #302827;
+        --soft: #f1e4cc;
+        --accent: #813f25;
+        --display: Georgia, serif;
+      }
+      .object {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 26px;
+        background: #eadfc9;
+        padding: 15px;
+      }
+      .vessel {
+        height: 130px;
+        width: 92px;
+        background: repeating-linear-gradient(0deg, #967159 0 3px, #a98668 4px 7px);
+        clip-path: polygon(
+          17% 0,
+          83% 0,
+          75% 15%,
+          96% 35%,
+          100% 52%,
+          89% 73%,
+          66% 89%,
+          70% 100%,
+          30% 100%,
+          34% 89%,
+          11% 73%,
+          0 52%,
+          4% 35%,
+          25% 15%
+        );
+      }
+      .regions {
+        display: grid;
+        gap: 4px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <p>Museum conservation</p>
+          <h1>Condition map</h1>
+        </div>
+      </header>
+      <section class="surface" aria-label="Condition map">
+        <h2>Where was the surface mark observed?</h2>
+        <div class="stage">
+          <div class="object">
+            <div class="vessel" aria-hidden="true"></div>
+            <div class="regions" id="regions"></div>
+          </div>
+        </div>
+        <div class="controls">
+          <label
+            >Observation
+            <select id="mark">
+              <option value="Abrasion">Abrasion</option>
+              <option value="Chip">Chip</option>
+              <option value="Stain">Stain</option>
+            </select></label
+          ><button id="save" class="primary">Record observation</button
+          ><button id="undo">Undo last entry</button>
+        </div>
+        <output id="result" aria-live="polite"></output>
+      </section>
+      <footer><a href="index.html">All interface studies</a></footer>
+    </main>
+    <script>
+      const byId = (id) => document.getElementById(id);
+      const areas = ["Rim", "Body", "Foot"];
+      const notes = new Map();
+      let chosen = "Rim",
+        last = null;
+      function refresh() {
+        [...byId("regions").children].forEach((b, i) => {
+          const area = areas[i];
+          b.textContent = area + (notes.has(area) ? " · " + notes.get(area) : "");
+          b.setAttribute("aria-pressed", String(chosen === area));
+        });
+        byId("undo").disabled = !last;
+        byId("result").textContent =
+          chosen + " · " + (notes.get(chosen) || "No recorded observation");
+      }
+      areas.forEach((area) => {
+        const b = document.createElement("button");
+        b.onclick = () => {
+          chosen = area;
+          refresh();
+        };
+        byId("regions").append(b);
+      });
+      byId("save").onclick = () => {
+        last = { area: chosen, previous: notes.get(chosen) };
+        notes.set(chosen, byId("mark").value);
+        refresh();
+      };
+      byId("undo").onclick = () => {
+        if (last.previous) notes.set(last.area, last.previous);
+        else notes.delete(last.area);
+        chosen = last.area;
+        last = null;
+        refresh();
+      };
+      refresh();
+    </script>
+  </body>
+</html>

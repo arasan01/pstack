@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>House seats · Interface studies</title>
+    <link rel="stylesheet" href="studio/studio.css" />
+    <style>
+      :root {
+        --paper: #fcf6ef;
+        --ground: #ede2dc;
+        --ink: #382d37;
+        --soft: #f0e1e5;
+        --accent: #853b5b;
+        --display: Georgia, serif;
+      }
+      .screen {
+        text-align: center;
+        border-bottom: 4px double var(--accent);
+        margin: 0 14% 18px;
+      }
+      .grid button {
+        padding: 7px 2px;
+        border-radius: 10px 10px 4px 4px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <p>Performing arts</p>
+          <h1>House seats</h1>
+        </div>
+      </header>
+      <section class="surface" aria-label="House seats">
+        <h2>Can two guests sit together in row B?</h2>
+        <div class="stage">
+          <p class="screen">Stage</p>
+          <div id="seats" class="grid" style="--cols: 6"></div>
+        </div>
+        <div class="controls">
+          <button id="hold" class="primary">Hold pair</button
+          ><button id="clear">Release selection</button>
+        </div>
+        <output id="result" aria-live="polite"></output>
+      </section>
+      <footer><a href="index.html">All interface studies</a></footer>
+    </main>
+    <script>
+      const byId = (id) => document.getElementById(id);
+      const occupied = new Set([3, 6]);
+      const selection = new Set();
+      let held = false;
+      function paint() {
+        const ids = [...selection].sort((a, b) => a - b);
+        const adjacent = ids.length === 2 && ids[1] === ids[0] + 1;
+        for (const seat of byId("seats").children) {
+          const n = Number(seat.value);
+          seat.disabled = occupied.has(n) || held || (selection.size === 2 && !selection.has(n));
+          seat.setAttribute("aria-pressed", String(selection.has(n)));
+          seat.textContent = "B" + n + (occupied.has(n) ? " ×" : "");
+        }
+        byId("hold").disabled = held || !adjacent;
+        byId("clear").disabled = !ids.length;
+        byId("result").textContent = held
+          ? "Held: B" + ids.join(" and B")
+          : adjacent
+            ? "Adjacent pair ready to hold."
+            : ids.length === 2
+              ? "Seats are separated. Deselect one seat to choose its neighbor."
+              : "Select two adjacent available seats. × means occupied.";
+      }
+      for (let n = 1; n <= 6; n++) {
+        const seat = document.createElement("button");
+        seat.value = n;
+        seat.onclick = () => {
+          if (selection.has(n)) selection.delete(n);
+          else if (selection.size < 2) selection.add(n);
+          paint();
+        };
+        byId("seats").append(seat);
+      }
+      byId("hold").onclick = () => {
+        held = true;
+        paint();
+      };
+      byId("clear").onclick = () => {
+        held = false;
+        selection.clear();
+        paint();
+      };
+      paint();
+    </script>
+  </body>
+</html>

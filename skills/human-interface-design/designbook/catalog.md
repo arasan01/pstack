@@ -2,6 +2,8 @@
 
 These compact screenshots are bundled with the skill. Compare one interaction at a time. Each credit links to the publisher’s full example. Screenshots belong to their respective publishers.
 
+For working examples, browse [sixteen application families](workspace-families.md) or [twenty industry studies](industry-studio.md). The [local gallery](examples/index.html) includes 34 distinct apps. Beat grid and Cue desk belong to both routes.
+
 ## iOS · Navigate an outline without covering the text
 
 ![Keynote on iPhone with the selected slide above its editable outline](../assets/screenshots/ios.webp)

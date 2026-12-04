@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Subtitle fit · Interface studies</title>
+    <link rel="stylesheet" href="studio/studio.css" />
+    <style>
+      :root {
+        --paper: #f3f5fa;
+        --ground: #dfe4ed;
+        --ink: #282c47;
+        --soft: #e2e7f0;
+        --accent: #474987;
+        --display: system-ui, sans-serif;
+      }
+      .frame {
+        min-height: 145px;
+        display: grid;
+        place-items: end center;
+        padding: 20px;
+        background: linear-gradient(160deg, #38434c, #6a6963 55%, #323934);
+      }
+      #caption {
+        color: white;
+        background: #15171ad9;
+        padding: 2px 8px;
+        text-align: center;
+        overflow-wrap: anywhere;
+        max-width: 100%;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <p>Localization</p>
+          <h1>Subtitle fit</h1>
+        </div>
+      </header>
+      <section class="surface" aria-label="Subtitle fit">
+        <h2>Can the caption be read in its allotted time?</h2>
+        <div class="stage">
+          <div class="frame"><span id="caption"></span></div>
+        </div>
+        <div class="controls">
+          <label>Caption <input id="copy" type="text" value="Meet me at the north gate." /></label
+          ><label
+            >Duration
+            <select id="seconds">
+              <option value="2">2 seconds</option>
+              <option value="1">1 second</option>
+              <option value="3">3 seconds</option>
+            </select></label
+          >
+        </div>
+        <output id="result" aria-live="polite"></output>
+      </section>
+      <footer><a href="index.html">All interface studies</a></footer>
+    </main>
+    <script>
+      const byId = (id) => document.getElementById(id);
+      function rate() {
+        const text = byId("copy").value.trim();
+        byId("caption").textContent = text;
+        const count = Array.from(
+          new Intl.Segmenter("en", { granularity: "grapheme" }).segment(text),
+        ).length;
+        const cps = count / Number(byId("seconds").value);
+        byId("result").textContent = !count
+          ? "Enter a caption."
+          : cps.toFixed(1) +
+            " characters/s · " +
+            (cps > 17 ? "Above" : "Within") +
+            " this project’s 17 characters/s budget.";
+      }
+      byId("copy").oninput = rate;
+      byId("seconds").onchange = rate;
+      rate();
+    </script>
+  </body>
+</html>

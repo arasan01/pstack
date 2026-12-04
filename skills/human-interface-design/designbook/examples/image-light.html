@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Light table · Interface studio</title>
+    <link rel="stylesheet" href="studio/workspace.css" />
+    <style>
+      .lightbox {
+        background: #11161c;
+        padding: 12px;
+        text-align: center;
+        color: #dce3e7;
+      }
+      .lightbox img {
+        display: block;
+        height: clamp(145px, 35vh, 270px);
+        max-width: 100%;
+        object-fit: contain;
+        margin: auto;
+      }
+      .lightbox figcaption {
+        font-size: 11px;
+        text-align: right;
+        margin-top: 5px;
+      }
+    </style>
+  </head>
+  <body class="dark">
+    <main>
+      <header>
+        <h1>Light table</h1>
+        <small>Earthrise / Adjustments</small>
+      </header>
+      <section class="stage" aria-label="Image editor workspace">
+        <figure class="lightbox">
+          <img id="image" src="studio/earthrise.webp" alt="Earth rising above the lunar surface" />
+          <figcaption>Earthrise · NASA / Apollo 8 / Bill Anders</figcaption>
+        </figure>
+      </section>
+      <div class="controls">
+        <label>Brightness (%) <input id="gain" type="range" min="60" max="160" value="110" /></label
+        ><button id="compare">Show original</button><button id="reset">Reset adjustment</button>
+      </div>
+      <output id="result" aria-live="polite"></output>
+      <footer><a href="index.html">All interface studies</a></footer>
+    </main>
+    <script>
+      const el = (id) => document.getElementById(id);
+
+      let original = false;
+      function draw() {
+        const gain = Number(el("gain").value);
+        el("image").style.filter = "brightness(" + (original ? 1 : gain / 100) + ")";
+        el("compare").setAttribute("aria-pressed", String(original));
+        el("compare").textContent = original ? "Return to edit" : "Show original";
+        el("gain").disabled = original;
+        el("result").textContent =
+          (original ? "Original at 100%" : "Edited at " + gain + "%") +
+          " · adjustment " +
+          gain +
+          "% retained.";
+      }
+      el("gain").oninput = draw;
+      el("compare").onclick = () => {
+        original = !original;
+        draw();
+      };
+      el("reset").onclick = () => {
+        original = false;
+        el("gain").value = 100;
+        draw();
+      };
+      draw();
+    </script>
+  </body>
+</html>
