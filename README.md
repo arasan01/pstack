@@ -46,13 +46,21 @@ OMP が起動してモデルと会話できるようになったら、対象の�
    認証、システム依存の導入、現在の OMP の再起動は勝手に行わない。
 ```
 
-## 最初の依頼
+## 最初の相談と作業依頼
 
-OMP で `/skill:poteto-mode` に目的を伝えます。スキルコマンドが無効なら、依頼文で `skill:poteto-mode` を指定します。
+やりたいことがあれば、まず [`/skill:poteto-help`](skills/poteto-help/SKILL.md) に聞いてみてください。何をしたいか、どこで困っているかを普段の言葉で伝えれば十分です。進め方や完了の目安を相談すると、作業を頼む文案が返ってきます。この時点では作業は始まりません。
 
 ```text
-/skill:poteto-mode ページを切り替えると検索条件が消える不具合を直して。
+/skill:poteto-help ページを切り替えると検索条件が消える。どこから調べるとよさそう？ 修正を頼むときのプロンプトも考えて。
 ```
+
+進め方が決まったら、必要に応じて文案を直し、作業の依頼として送ります。
+
+```text
+/skill:poteto-mode ページを切り替えると検索条件が消える不具合を直して。直したら実際の画面を操作して、ページを切り替えても検索条件が残ることを確認して。
+```
+
+スキルコマンドが無効なら、依頼文に `skill:poteto-help` や `skill:poteto-mode` と書いて指定できます。[日本語のプロンプト集](skills/poteto-help/references/recipes.md)にはほかの作業や相談の例もあります。
 
 ## pstack だけを手動で更新する
 
@@ -71,6 +79,6 @@ arasan01 の[ベース設定](config.yml)は OMP 組み込みの `personality` �
 - [スキル一覧・標準ルール](docs/reference.md)
 - [Scope & Completion Guardian の設定](docs/advisor-setup.md)
 - [外部プラグインの導入](docs/awesome-other-plugins.md)
-- [開発・検証](CONTRIBUTING.md)
+- [開発・検証](docs/verification.md)
 
 [MIT ライセンス](LICENSE) · [上流プロジェクトと著作権表記](NOTICE.md)

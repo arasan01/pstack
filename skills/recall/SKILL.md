@@ -5,17 +5,17 @@ description: "Reconstruct your recent working context from your own chat history
 
 # Recall
 
-**Before you start or resume work, you rebuild the user's recent working context and hand back a tight capsule of where things stand now and what to do next.**
+**Before starting or resuming work, recover what the user was doing, where it stands, and what to do next.**
 
-Keep it tight and on-topic. Read only what the in-scope threads need, then stop.
+Read only what you need for the threads in scope.
 
-Your chat history holds what you did and decided. The shared record holds user reports, fixes that shipped or got reverted, and failures still happening. Look for that record in source control, tickets, team discussions, design docs, and incident or error records. Do not reconstruct a feature's history from transcripts alone.
+Use chat history to find what was done and decided. Use source control, tickets, team discussions, design docs, and incident or error records to find user reports, fixes that shipped or were reverted, and ongoing failures. Do not reconstruct the history of a feature from transcripts alone.
 
 Find transcripts through OMP's workspace-scoped session store (`~/.omp/agent/sessions/<encoded-cwd>/*.jsonl` or the active profile/XDG path). JSONL headers and tool events are not necessarily chat messages. Never scan unrelated workspaces.
 
-1. Classify, then route. One specific prior chat to resume is the `session-pickup` playbook, not this. Turning habits into a durable skill is `automate-me`. A human-readable summary of your work is a different task. Recall loads working context across recent chats before you act. If the user already gave you a full state capsule (paths, branch, the change), use it and skip the mining.
-2. Lock the scope before searching. Pin the window ("recent" is a real range, default the last 7 days), the topic if named, and the workspace (default the active one. Never read another project's transcripts without being asked). State the scope back. Never quietly turn "all" into "recent N".
-3. Split a large corpus among independent read-only investigators when native delegation rules permit. Order candidates by real modification time, not UUID name. Search the topic before reading only matching chats and relevant regions. Skip the current chat and obvious subagent, eval, and test noise. Return one block per chat with its topic, user goal, decisions, open threads, struggles and corrections, and artifacts, citing its session ID. For one or two chats, search directly. Keep raw transcripts out of the main thread.
+1. Choose the workflow first. To resume a specific chat, use the `session-pickup` playbook. To save guidance by topic or maintain a personal skill, use `skill:better-days`. A summary for a human is a different task. Recall recovers context from recent chats before you act. If the user already gave you the paths, branch, and change, use that information without searching for it again.
+2. Set the time range, the topic if named, and the workspace before searching. Default to the last 7 days for "recent" and to the active workspace. Read another project's transcripts only when asked. State the scope. Do not quietly replace "all" with "recent N".
+3. For one or two chats, search directly. Split a large set across independent read-only investigators when native delegation rules permit. Order sessions by modification time, not UUID. Search for the topic, then read only matching chats and relevant turns. Skip the current chat and obvious subagent, eval, and test records. Return one block per chat. Include its topic, goal, decisions, open threads, difficulties and corrections, and artifacts. Cite the session ID and keep raw transcripts out of the main thread.
 4. Search the shared record whenever the topic names a feature, file, subsystem, area, or bug. Use the sources relevant to the question and the tools actually available. Find the current state, what was tried and did not hold, and what users still report. Run independent searches alongside transcript mining when native policy permits. Report material gaps or empty results. Before saying something was never recorded, check every location the project's standing rules name for queued or recorded items, such as memory, decision logs, planning files, or instructions. Skip the shared search only for activity recall with no named target, such as "what did I do this week".
 5. Follow [Claims about human decisions](../why/SKILL.md#claims-about-human-decisions) for human rulings. Preserve the attributable original wording and source when scope matters. Separate agent interpretations and count copies as one evidence chain.
 6. Check surfaced PRs, branches, and tickets against live state through the available repository and forge tools. When the answer hinges on tools an agent ran, files it read, or errors it hit, inspect the relevant full transcript records, not only a trimmed summary.
@@ -28,8 +28,8 @@ Lead with the capsule, then the thread status, then the problems, then the next 
 - **Capsule.** At most 5 bullets. What this work is and where it stands overall.
 - **Threads.** One line each, prefixed with exactly one status tag: `[merged #N]`, `[open PR #N]`, `[in flight <branch>]`, `[verified, uncommitted]`, `[reverted #N]`, or `[planned, not started]`. A thread with no tag is not done yet, so tag it.
 - **Problems.** At most 5, the recurring ones. Include the symptoms users keep reporting and any fix that shipped and was reverted, so the next attempt starts where the last one failed.
-- **Next move.** The single most useful next action, concrete.
+- **Next move.** One specific next action.
 
-An adjacent feature or ticket stays out unless it blocks this one. When the capsule and thread lines outgrow a screen, cut detail before you cut threads. Write the brief through the **unslop** skill, cite chat findings by UUID and shared-record findings by their source (PR #, ticket ID, chat permalink, error-tracker issue), and sanitize private context before any public output.
+Leave out adjacent features or tickets unless they block this work. If the capsule and thread lines no longer fit on one screen, cut detail before cutting threads. Apply the **unslop** skill. Cite chats by UUID and shared records by their source (PR #, ticket ID, chat permalink, error-tracker issue). Remove private context before publishing anything.
 
 **Reply:** the brief, to the contract above.

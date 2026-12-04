@@ -5,15 +5,15 @@ description: Guides users through pstack setup, /poteto-mode, and picking the sk
 
 # Poteto help
 
-Answer the user's question about pstack, hand them a prompt they can send, and link the file the answer came from. For a help question, don't start the work. The user asked how, and a pstack run spends real tokens, so let them send the prompt.
+Answer the question, give the user a prompt they can send, and link the source. Do not start the work in response to a help question. Let the user decide whether to send the prompt.
 
 A message that asks for work, such as "use pstack to fix this bug", is not a help question. Read [`poteto-mode`](../poteto-mode/SKILL.md) and do the work under it.
 
-This file maps questions to the installed skills, playbooks, and native operations reference that own the answers. Read the matching source before answering. The local links point into `skills/`, so give the user the repository copy: `https://github.com/arasan01/pstack/blob/main/skills/` followed by its path relative to the skills root. This repository is private, so those links require access; do not describe them as public.
+Read the skill, playbook, or native operations reference that answers the question. Link to the repository copy rather than an installed file. Append the path relative to `skills/` to `https://github.com/arasan01/pstack/blob/main/skills/`. If the link requires repository access, say so.
 
 ## Find out what they need
 
-Infer the need from the message and the conversation. A named situation, such as "which skill reviews a PR?", goes straight to its section. If the need is still unclear, ask one multiple-choice question with these options, then answer only the section they pick:
+Use the message and conversation to identify the question. If the user names a situation, such as "which skill reviews a PR?", go straight to that section. If the question is still unclear, ask them to choose one of these options. Answer only the one they choose:
 
 - Get set up
 - Start a task with `/poteto-mode`
@@ -21,7 +21,7 @@ Infer the need from the message and the conversation. A named situation, such as
 - Fix a run that went wrong
 - Make pstack my own
 
-Check the state that changes the answer, and mention it only when it does:
+Check the setup when it can change the answer. Mention it only when it does:
 
 - For model questions, inspect native `modelRoles` and `task.agentModelOverrides`; no pstack setup skill, model sheet or routing hook is required.
 - No project `verify` or `verify-*` skill or other app harness means agents have no scripted way to drive the app. Mention `/create-verification-skill` when the question is about proving a change works.
@@ -36,7 +36,7 @@ Native configuration already owns its models through `modelRoles`.
 
 Before giving instructions or adapting a recipe, read the [native operations reference](../poteto-mode/references/omp-tools.md) when applicable.
 
-If cost is the worry, explain the extra work from subagents and review panels. Inspect native model roles, agent settings, and delegation limits; pstack does not set a separate budget. Save `/poteto-mode` for work that needs its full workflow.
+If the user is concerned about cost, explain what subagents and review panels add. Check native model roles, agent settings, and delegation limits. pstack has no separate budget. Save `/poteto-mode` for work that needs its full workflow.
 
 ## Start a task with `/poteto-mode`
 
@@ -81,12 +81,11 @@ The default answer is `/poteto-mode`, which runs most of the others when its ste
 | Vet a performance number before reporting or acting on it | [`/benchmark-checklist`](../benchmark-checklist/SKILL.md) |
 | Run a large or cross-cutting change, or one to review after stepping away | [`/figure-it-out`](../figure-it-out/SKILL.md) |
 | Keep a decision log during a run, and review it afterward | [`/show-me-your-work`](../show-me-your-work/SKILL.md) |
-| Turn their own working habits into a personal mode skill | [`/automate-me`](../automate-me/SKILL.md) |
-| Turn what a finished task taught into skill edits | [`/reflect`](../reflect/SKILL.md) |
+| Review recent work and update personal skills | [`/skill:better-days`](../better-days/SKILL.md) |
 | Stop agents from repeating the same mistakes in this repo | [`/correct`](../correct/SKILL.md) |
 | Find their way around pstack | `/poteto-help` |
 
-If a skill directory next to this one is missing from the table, read its frontmatter and route by its description. The `principle-*` directories are covered under principles below.
+If a skill is missing from the table, read its frontmatter and use the description to decide whether it fits. See the principles section below for `principle-*` directories.
 
 Close calls:
 
@@ -103,7 +102,7 @@ Not in pstack:
 
 ## Playbooks and principles
 
-Playbooks are step lists inside `/poteto-mode`, not skills, so they have no slash command. Inside `/poteto-mode`, describing the task picks one, and these phrases name one directly:
+Playbooks are steps inside `/poteto-mode`. They have no slash commands of their own. Describe the task to select a playbook, or use one of these phrases:
 
 - "babysit this pr" or "check on pr 123" runs Babysit. It drives the PR to merge-ready and stops there. It doesn't merge unless the user asks to merge, land, or ship.
 - "land the stack" runs Shipping.
@@ -131,12 +130,12 @@ Principles are one-rule skills that `/poteto-mode` reads and cites in its replie
 | An overnight run moved but finished nothing | Read [Autonomous run](../poteto-mode/playbooks/autonomous-run.md). Give the run a check that can pass or fail. |
 | The reply claims success from a green build | Ask for the real command, flow, stored value, or profile. That's the prove-it-works principle. |
 
-For a run that drifts, [`references/prompting.md`](references/prompting.md) has one-line steers, and [`references/recipes.md`](references/recipes.md) has prompts to adapt.
+If a run goes off course, use the short follow-up prompts in [`references/prompting.md`](references/prompting.md) or adapt an example in [`references/recipes.md`](references/recipes.md).
 
 ## Make pstack my own
 
-- [`/automate-me`](../automate-me/SKILL.md) drafts a personal mode skill from the user's own history, to use alongside `/poteto-mode`.
-- [`/reflect`](../reflect/SKILL.md) after a session turns its lessons into skill edits the user approves.
+- For a local review, give [`/skill:better-days`](../better-days/SKILL.md) without arguments. It reads the current conversation and relevant recent OMP sessions, then proposes skill edits. It saves only after approval. New skills go in `~/.agents/skills/better-days-<topic>/`.
+- To send a skill to `arasan01/pstack`, show `/skill:better-days <name> を upstream に反映して`. Only an explicit upstream request starts the version bump and PR steps.
 - `/poteto-mode write a skill for <workflow>` runs the authoring playbook. The eval playbook tests a skill change blind.
 - Fix a misbehaving skill in its own PR, not inside the feature work where it went wrong.
 

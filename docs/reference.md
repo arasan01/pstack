@@ -21,8 +21,7 @@ Find each skill's instructions in the [skills tree](../skills/).
 | `/skill:architect` | reuse the current-system sketch, compare two structural designs, and use an arena for large or contested choices |
 | `/skill:arena` | run independent candidates, synthesize the best parts, and use a cross-judge only when a different model family is confirmed |
 | `/skill:interrogate` | challenge a change with execution-backed findings and report blocked serious risks separately |
-| `/skill:automate-me` | draft your own personal -mode skill from recent transcripts |
-| `/skill:reflect` | read a finished session's transcript and propose skill edits for approval |
+| `/skill:better-days` | run without arguments to review recent work and propose local skill updates; explicitly request upstream to include a version bump and PR |
 | `/skill:correct` | find the mistakes agents keep repeating in a repo and make each one impossible, enforced at the highest level that works |
 | `/skill:tdd` | fix a bug by writing the failing test first, then the fix |
 | `/skill:benchmark-checklist` | vet a measured speedup or regression (limiter, tuning, errors, repeat runs, end-to-end relevance) before you report or act on it |
@@ -141,4 +140,4 @@ To run the OMP smoke suite in an isolated environment:
 bun run test:smoke --discovery-only
 ```
 
-See [CONTRIBUTING.md](../CONTRIBUTING.md) for detailed guidelines.
+See [the verification guide](verification.md) for script checks and live OMP checks.

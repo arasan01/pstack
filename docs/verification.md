@@ -1,5 +1,7 @@
 # Verify pstack on OMP
 
+To load the current checkout in OMP, run `omp -e .` from the repository root.
+
 Run the package checks before live model scenarios:
 
 ```sh
@@ -12,6 +14,21 @@ bun tools/omp-smoke.mjs --discovery-only
 Discovery installs this checkout into a temporary OMP agent directory, reads the installed `poteto-mode` skill, checks native extension command registration over RPC, and runs `/pstack` to completion. RPC initialization uses the default model selector from the base `config.yml` without loading its other settings, authenticating, or requesting inference. The readiness command must complete locally without invoking an agent turn. Discovery does not change the active user's plugin registration and does not qualify GPT inference.
 
 The smoke runner requires Bun 1.3.14 or newer and the installed development dependencies. It uses OMP's native stable-process API for graceful termination and descendant cleanup, including detached verification commands. A deadline starts cancellation; teardown may take up to 16 additional seconds. Interrupting the suite stops subsequent scenarios. The implementation scenario also requires Node on `PATH` for its exported-API consumer.
+
+## Check the packaged scripts
+
+For changes under `skills/poteto-mode/scripts/`, run these commands from that directory:
+
+```sh
+bun install --frozen-lockfile
+bun run typecheck
+bun run test
+bunx prettier@3.6.2 --check .
+```
+
+For changes under `skills/statechart/scripts/`, run `bun install --frozen-lockfile` and `bun run test` from that directory. Set `TLA2TOOLS` to a local TLC 1.7.4 `tla2tools.jar` and put Java on `PATH` to include live model checking. Set `LEAN_SYSROOT` to a Lean v4.34.1 toolchain with `bin/lean` and `bin/lake` to include live Lean checks. Without the Lean toolchain, the compiler tests use recorded extraction facts.
+
+To run the package validator before each commit, install the existing hook with `prek install` or `pre-commit install`.
 
 ## Qualify an available model
 
