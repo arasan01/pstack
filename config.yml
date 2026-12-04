@@ -132,9 +132,12 @@ retry:
     openai-codex/gpt-6-luna:
       - github-copilot/gpt-6-luna
     web:
-      - web/tavily
+      - web/parallel
       - web/duckduckgo
+      - openai-codex/gpt-6-luna
       - web/public
+      - web/tavily
+      - web/ecosia
       - web/brave
 find:
   enabled: "off"
