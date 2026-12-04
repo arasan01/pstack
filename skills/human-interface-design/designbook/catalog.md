@@ -101,3 +101,61 @@ Follow one source to one destination while confirmation is outstanding. [Design 
 ![Rename form before saving and after a connection failure with Room tone 02 retained and Retry available](../assets/studies/rename.webp)
 
 Compare the draft and the available action before and after a failed save. [Design decisions](../interaction/states.md)
+
+## Visual presentation comparisons
+
+These original studies hold the underlying content constant within each comparison except where the variable itself changes, as in the palette study. Open the accompanying chapter for the decision, alternatives, and review task.
+
+### Color roles and palette construction
+
+![A selected input retains its warning and focus ring across themes](../assets/appearance/themes.webp)
+
+[Color roles and palette construction decisions](../visual-design/color.md)
+
+### Typography and icons
+
+![Equal and differentiated type roles for recording metadata](../assets/appearance/type.webp)
+
+[Typography and icons decisions](../visual-design/typography-icons.md)
+
+### Density and art direction
+
+![Same channel peaks in stacked cards and a comparison table](../assets/appearance/density.webp)
+
+[Density and art direction decisions](../visual-design/density-direction.md)
+
+### Data presentation
+
+![A temperature trace with and without a break at missing observations](../assets/appearance/signal.webp)
+
+[Data presentation decisions](../visual-design/data-display.md)
+
+### Motion and continuity
+
+![A selected recording retains its identity after a queue reorder](../assets/appearance/motion.webp)
+
+[Motion and continuity decisions](../visual-design/motion.md)
+
+### Sequential and diverging color
+
+![Teal buffer-use scale and signed gain-trim scale](../assets/appearance/palettes.webp)
+
+[Sequential and diverging color decisions](../visual-design/color.md)
+
+### Labeling commands
+
+![Three file commands with and without verbs](../assets/appearance/icons.webp)
+
+[Labeling commands decisions](../visual-design/typography-icons.md)
+
+### Archive and console directions
+
+![A warm title-led archive and a dark time-led console](../assets/appearance/direction.webp)
+
+[Archive and console directions decisions](../visual-design/density-direction.md)
+
+### Accent area and meaning
+
+![Colored channel badges compared with a single state accent](../assets/appearance/accent.webp)
+
+Find the armed channel in each view. [Accent decisions](../visual-design/color.md#control-the-area-and-intensity-of-an-accent)

@@ -42,6 +42,11 @@ Read the foundation and the matching platform chapter. Add a domain chapter when
 | Choose an aesthetic direction, compare visual character, or budget whitespace | [Composition and beauty](visual-design/composition.md) |
 | Adapt controls for touch, mouse, or pen and design press feedback | [Input and feedback](interaction/input-feedback.md) |
 | Use light, shadow, and material finish to convey depth or luxury | [Material and light study](visual-design/material-light.md) |
+| Resolve accent, warning, selection, theme collisions, and quantitative palettes | [Color roles and palette construction](visual-design/color.md) |
+| Choose type roles, format changing values, and disambiguate toolbar symbols | [Typography and icons](visual-design/typography-icons.md) |
+| Compare cards with tables or establish a visual direction | [Density and art direction](visual-design/density-direction.md) |
+| Choose axes, thresholds, missing-data treatment, and measurement semantics | [Data presentation](visual-design/data-display.md) |
+| Specify movement, rapid reversal, and reduced motion | [Motion and continuity](visual-design/motion.md) |
 | Set hierarchy, density, theme or motion | [Visual design](visual-design/system.md) |
 | Model editing, cancellation or external changes | [Interaction states](interaction/states.md) |
 | Choose a control and specify its behavior | [Component patterns](components/patterns.md) |
