@@ -1,0 +1,17 @@
+# Directing light on a control surface
+
+A metal control can feel substantial because the viewer can infer its shape, finish, and distance from the surrounding panel. A highlight describes a surface facing a light; a contact shadow anchors it to its support. A brushed face spreads reflections differently along the brushing direction. “Luxurious” is an intended impression, not a property of a particular color or gradient. Decide whether the brief calls for machined precision, soft satin, polished lacquer, or a quiet flat instrument before choosing effects.
+
+![Three matched gain keys. The flat key uses a uniform face; the raised satin key has a lit upper edge and a lower contact shadow; the pressed key sits lower and its shadow contracts.](../assets/key-light-study.svg)
+
+**Read the specimen left to right.** The three keys share a face size, label, and background. The first establishes the silhouette. On the second, a broad top-to-bottom falloff and a narrow upper rim imply a satin cap under an overhead key light. The dark lower edge and contact shadow establish height. On the third, the cap sits lower in the same housing, the upper rim dims, and the shadow contracts. This illustrates physical travel. In a working toggle, show the *latched value* independently so a released key can remain on.
+
+## Build the material in passes
+
+1. **Silhouette.** Draw the plate, cap, and label in flat tones. Confirm the control reads at shipping size. Reserve a separate outline for keyboard focus before adding a rim.
+2. **Light direction.** Place one broad light above the panel. Keep highlights on upper bevels and shadows on the opposite side across neighboring controls. An inset socket can have a dark upper interior edge because the lip blocks light there. If both the cap and its recess receive identical gradients, the relief becomes ambiguous.
+3. **Finish.** For a satin treatment, spread the reflection and limit the brightest edge to the bevel. For a polished accent, narrow and strengthen the reflection on a small area. Keep the label on a region with a predictable luminance. In a 3D renderer, vary roughness while holding geometry and lighting constant to study the reflection. In a 2D skin, paint the cue you need. [Blender Principled BSDF](https://docs.blender.org/manual/en/latest/render/shader_nodes/shader/principled.html)
+4. **State.** Darken the contact region for a depressed key or reduce its apparent height. Keep hit geometry fixed so press animation cannot move the release target. Give disabled, focused, selected, and overload states distinguishable treatments even when they overlap.
+5. **Restraint.** Reserve the most complex material for the focal control or surface. A specular stripe on every meter can compete with the signal; a glossy label background may be legible at one end and illegible at the other. Compare the least favorable local contrast, including selected and disabled appearances.
+
+**Acceptance exercise.** View two variants in grayscale at native size with a live meter beside the key. Ask which edge is raised, which control is focused, and whether gain is active. Record material preference separately. If people prefer the satin finish but confuse reflection with active state, keep the finish and move state to a stable marker. Repeat at fractional scaling, in increased contrast, and with reduced motion. Profile a bank of repeated controls during resizing if using blur, compositing, or animated reflections.

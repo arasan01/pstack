@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en" data-set="console" data-tool="scene-tree">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Scene tree · Interface studio</title>
+    <link rel="stylesheet" href="studio/workspace.css" />
+    <style>
+      .engine {
+        display: grid;
+        grid-template-columns: minmax(88px, 26%) 1fr;
+      }
+      .engine nav {
+        padding: 9px 4px;
+        background: #2b3540;
+      }
+      .engine button {
+        display: block;
+        width: 100%;
+        font-size: 13px;
+        text-align: left;
+        margin-bottom: 4px;
+      }
+    </style>
+    <link rel="stylesheet" href="studio/finish.css" />
+  </head>
+  <body class="dark">
+    <main>
+      <header>
+        <h1>Scene tree</h1>
+        <small>Level 02 / Courtyard</small>
+      </header>
+      <section class="stage" aria-label="Game editor workspace">
+        <div class="engine">
+          <nav id="tree" aria-label="Scene nodes"></nav>
+          <svg
+            viewBox="0 0 320 170"
+            role="img"
+            aria-label="Courtyard scene showing exit and spawn markers"
+          >
+            <defs>
+              <pattern id="grass" width="19" height="17" patternUnits="userSpaceOnUse">
+                <rect width="19" height="17" fill="#5b7256" />
+                <path d="M3 6h3v2H3zM12 13h2" stroke="#708762" stroke-width="1.2" />
+              </pattern>
+              <pattern id="stones" width="18" height="12" patternUnits="userSpaceOnUse">
+                <rect width="18" height="12" fill="#b7aa8d" />
+                <path d="M0 0h18M0 6h18M5 0v6m9 0v6" stroke="#958a75" stroke-width=".8" />
+              </pattern>
+            </defs>
+            <rect width="320" height="170" fill="url(#grass)" />
+            <path d="M0 106H180V58H320" stroke="#495b46" stroke-width="34" fill="none" />
+            <path d="M0 106H180V58H320" stroke="url(#stones)" stroke-width="27" fill="none" />
+            <g transform="translate(15 23)">
+              <ellipse cx="2" cy="4" rx="11" ry="8.8" fill="#405442" />
+              <circle r="11" fill="#324e42" />
+              <circle cx="-2" cy="-3" r="8.58" fill="#45674f" />
+              <circle cx="-4" cy="-5" r="4.62" fill="#5b7959" />
+            </g>
+            <g transform="translate(47 42)">
+              <ellipse cx="2" cy="4" rx="13" ry="10.4" fill="#405442" />
+              <circle r="13" fill="#324e42" />
+              <circle cx="-2" cy="-3" r="10.14" fill="#45674f" />
+              <circle cx="-4" cy="-5" r="5.46" fill="#5b7959" />
+            </g>
+            <g transform="translate(72 22)">
+              <ellipse cx="2" cy="4" rx="15" ry="12.0" fill="#405442" />
+              <circle r="15" fill="#324e42" />
+              <circle cx="-2" cy="-3" r="11.700000000000001" fill="#45674f" />
+              <circle cx="-4" cy="-5" r="6.3" fill="#5b7959" />
+            </g>
+            <g transform="translate(115 44)">
+              <ellipse cx="2" cy="4" rx="12" ry="9.600000000000001" fill="#405442" />
+              <circle r="12" fill="#324e42" />
+              <circle cx="-2" cy="-3" r="9.36" fill="#45674f" />
+              <circle cx="-4" cy="-5" r="5.04" fill="#5b7959" />
+            </g>
+            <g transform="translate(146 16)">
+              <ellipse cx="2" cy="4" rx="13" ry="10.4" fill="#405442" />
+              <circle r="13" fill="#324e42" />
+              <circle cx="-2" cy="-3" r="10.14" fill="#45674f" />
+              <circle cx="-4" cy="-5" r="5.46" fill="#5b7959" />
+            </g>
+            <g transform="translate(18 150)">
+              <ellipse cx="2" cy="4" rx="12" ry="9.600000000000001" fill="#405442" />
+              <circle r="12" fill="#324e42" />
+              <circle cx="-2" cy="-3" r="9.36" fill="#45674f" />
+              <circle cx="-4" cy="-5" r="5.04" fill="#5b7959" />
+            </g>
+            <g transform="translate(67 140)">
+              <ellipse cx="2" cy="4" rx="13" ry="10.4" fill="#405442" />
+              <circle r="13" fill="#324e42" />
+              <circle cx="-2" cy="-3" r="10.14" fill="#45674f" />
+              <circle cx="-4" cy="-5" r="5.46" fill="#5b7959" />
+            </g>
+            <g transform="translate(98 153)">
+              <ellipse cx="2" cy="4" rx="10" ry="8.0" fill="#405442" />
+              <circle r="10" fill="#324e42" />
+              <circle cx="-2" cy="-3" r="7.800000000000001" fill="#45674f" />
+              <circle cx="-4" cy="-5" r="4.2" fill="#5b7959" />
+            </g>
+            <g transform="translate(129 145)">
+              <ellipse cx="2" cy="4" rx="12" ry="9.600000000000001" fill="#405442" />
+              <circle r="12" fill="#324e42" />
+              <circle cx="-2" cy="-3" r="9.36" fill="#45674f" />
+              <circle cx="-4" cy="-5" r="5.04" fill="#5b7959" />
+            </g>
+            <g transform="translate(225 117)">
+              <ellipse cx="2" cy="4" rx="15" ry="12.0" fill="#405442" />
+              <circle r="15" fill="#324e42" />
+              <circle cx="-2" cy="-3" r="11.700000000000001" fill="#45674f" />
+              <circle cx="-4" cy="-5" r="6.3" fill="#5b7959" />
+            </g>
+            <g transform="translate(259 146)">
+              <ellipse cx="2" cy="4" rx="13" ry="10.4" fill="#405442" />
+              <circle r="13" fill="#324e42" />
+              <circle cx="-2" cy="-3" r="10.14" fill="#45674f" />
+              <circle cx="-4" cy="-5" r="5.46" fill="#5b7959" />
+            </g>
+            <g transform="translate(286 126)">
+              <ellipse cx="2" cy="4" rx="12" ry="9.600000000000001" fill="#405442" />
+              <circle r="12" fill="#324e42" />
+              <circle cx="-2" cy="-3" r="9.36" fill="#45674f" />
+              <circle cx="-4" cy="-5" r="5.04" fill="#5b7959" />
+            </g>
+            <g transform="translate(310 151)">
+              <ellipse cx="2" cy="4" rx="10" ry="8.0" fill="#405442" />
+              <circle r="10" fill="#324e42" />
+              <circle cx="-2" cy="-3" r="7.800000000000001" fill="#45674f" />
+              <circle cx="-4" cy="-5" r="4.2" fill="#5b7959" />
+            </g>
+            <g transform="translate(274 15)">
+              <ellipse cx="2" cy="4" rx="9" ry="7.2" fill="#405442" />
+              <circle r="9" fill="#324e42" />
+              <circle cx="-2" cy="-3" r="7.0200000000000005" fill="#45674f" />
+              <circle cx="-4" cy="-5" r="3.78" fill="#5b7959" />
+            </g>
+            <circle id="spawn" cy="106" r="12" fill="#b2d8a0" />
+            <rect id="exit" y="44" width="23" height="27" fill="#eebc80" />
+          </svg>
+        </div>
+      </section>
+      <div class="controls">
+        <label>Selected node X <input id="x" type="range" min="12" max="280" value="52" /></label>
+      </div>
+      <output id="result" aria-live="polite"></output>
+      <footer><a href="index.html">All interface studies</a></footer>
+    </main>
+    <script>
+      const el = (id) => document.getElementById(id);
+
+      const nodes = [
+        { id: "spawn", label: "Player spawn", x: 52 },
+        { id: "exit", label: "Exit gate", x: 255 },
+      ];
+      let active = 0;
+      function draw() {
+        nodes.forEach((n, i) => {
+          const shape = el(n.id);
+          shape.setAttribute(i === 0 ? "cx" : "x", n.x);
+          shape.setAttribute("stroke", i === active ? "#fff" : "none");
+          shape.setAttribute("stroke-width", 3);
+          el("tree").children[i].setAttribute("aria-pressed", String(i === active));
+        });
+        el("x").value = nodes[active].x;
+        el("result").textContent =
+          nodes[active].label + " · X " + nodes[active].x + " world units.";
+      }
+      nodes.forEach((n, i) => {
+        const b = document.createElement("button");
+        b.textContent = n.label;
+        b.onclick = () => {
+          active = i;
+          draw();
+        };
+        el("tree").append(b);
+      });
+      el("x").oninput = () => {
+        nodes[active].x = Number(el("x").value);
+        draw();
+      };
+      draw();
+    </script>
+  </body>
+</html>

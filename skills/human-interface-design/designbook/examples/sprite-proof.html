@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en" data-set="records" data-tool="sprite-proof">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Sprite proof · Interface studies</title>
+    <link rel="stylesheet" href="studio/studio.css" />
+    <style>
+      :root {
+        --paper: #fcf6ef;
+        --ground: #ede2dc;
+        --ink: #382d37;
+        --soft: #f0e1e5;
+        --accent: #853b5b;
+        --display: Georgia, serif;
+      }
+      .sprite-stage {
+        display: grid;
+        place-items: center;
+        padding: 22px;
+      }
+      .sprite-stage > div {
+        display: grid;
+        grid-template-columns: repeat(9, 9px);
+        width: max-content;
+      }
+      .sprite-stage i {
+        width: 9px;
+        height: 9px;
+      }
+    </style>
+    <link rel="stylesheet" href="studio/finish.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <p>Game art</p>
+          <h1>Sprite proof</h1>
+        </div>
+      </header>
+      <section class="surface" aria-label="Sprite proof">
+        <h2>Does the key remain recognizable on the level background?</h2>
+        <div class="stage">
+          <div class="sprite-stage" id="back"><div id="sprite" aria-label="Pixel key"></div></div>
+        </div>
+        <div class="controls">
+          <label
+            >Key color
+            <select id="fill">
+              <option value="#e8b867">Brass</option>
+              <option value="#303948">Slate</option>
+            </select></label
+          ><label
+            >Level
+            <select id="scene">
+              <option value="#303948">Cavern</option>
+              <option value="#e8b867">Sand</option>
+            </select></label
+          ><label><input id="edge" type="checkbox" /> Outline</label>
+        </div>
+        <output id="result" aria-live="polite"></output>
+      </section>
+      <footer><a href="index.html">All interface studies</a></footer>
+    </main>
+    <script>
+      const byId = (id) => document.getElementById(id);
+      const mask = ["011100000", "110110000", "110111111", "011100101", "000000101"];
+      function sprite() {
+        const fill = byId("fill").value,
+          ground = byId("scene").value,
+          edge = byId("edge").checked;
+        byId("back").style.background = ground;
+        byId("sprite").replaceChildren();
+        mask.forEach((row) =>
+          Array.from(row, (ch) => {
+            const cell = document.createElement("i");
+            cell.style.background = ch === "1" ? fill : "transparent";
+            byId("sprite").append(cell);
+          }),
+        );
+        const stroke = ground === "#303948" ? "#fff5da" : "#20232c";
+        byId("sprite").style.filter = edge
+          ? ["1px 0", "-1px 0", "0 1px", "0 -1px"]
+              .map((offset) => "drop-shadow(" + offset + " 0 " + stroke + ")")
+              .join(" ")
+          : "none";
+        byId("result").textContent =
+          fill === ground && !edge
+            ? "Silhouette disappears into this level."
+            : edge
+              ? "Outlined silhouette."
+              : "Silhouette separated by fill.";
+      }
+      byId("fill").onchange = sprite;
+      byId("scene").onchange = sprite;
+      byId("edge").onchange = sprite;
+      sprite();
+    </script>
+  </body>
+</html>

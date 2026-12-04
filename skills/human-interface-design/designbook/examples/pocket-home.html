@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en" data-set="records" data-tool="pocket-home">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Pocket home · Interface studio</title>
+    <link rel="stylesheet" href="studio/workspace.css" />
+    <style>
+      .phone {
+        margin: 15px auto;
+        max-width: 260px;
+        padding: 16px;
+        border: 5px solid #344048;
+        border-radius: 26px;
+        background:
+          radial-gradient(at 90% 10%, #f0b49b, transparent 55%),
+          linear-gradient(150deg, #c59fb2, #8b9dad 60%, #537c85);
+      }
+      .clock {
+        color: #182d40;
+        font:
+          34px Georgia,
+          serif;
+      }
+      .phonegrid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 7px;
+      }
+      .phonegrid button {
+        background: transparent;
+        color: #152733;
+        border: 0;
+        display: grid;
+        justify-items: center;
+        font-size: 12px;
+      }
+      .phonegrid button[aria-pressed="true"] {
+        outline: 2px solid white;
+      }
+      .phonegrid i {
+        font:
+          22px Georgia,
+          serif;
+        width: 37px;
+        height: 37px;
+        line-height: 37px;
+        border-radius: 11px;
+        background: #f6efdd;
+        color: #40535c;
+      }
+      .dock {
+        text-align: center;
+        background: #fffc;
+        border-radius: 16px;
+        margin-top: 12px;
+        padding: 4px;
+      }
+    </style>
+    <link rel="stylesheet" href="studio/finish.css" />
+  </head>
+  <body class="light">
+    <main>
+      <header>
+        <h1>Pocket home</h1>
+        <small>Personal / Home screen</small>
+      </header>
+      <section class="stage" aria-label="Smartphone home launcher workspace">
+        <div class="phone">
+          <div class="clock">09:41</div>
+          <div class="phonegrid" id="icons"></div>
+          <div class="dock" id="dock"></div>
+        </div>
+      </section>
+      <div class="controls">
+        <button id="edit">Arrange apps</button><button id="back">Close app</button>
+      </div>
+      <output id="result" aria-live="polite"></output>
+      <footer><a href="index.html">All interface studies</a></footer>
+    </main>
+    <script>
+      const el = (id) => document.getElementById(id);
+
+      const apps = ["Notes", "Maps", "Music", "Camera", "Mail", "Photos"];
+      const symbols = [
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8m-8 4h8m-8 4h5"/></svg>',
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"/></svg>',
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M9 17V6l11-3v12M9 9l11-3"/><ellipse cx="6" cy="18" rx="3" ry="2"/><ellipse cx="17" cy="16" rx="3" ry="2"/></svg>',
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg>',
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><rect x="2" y="5" width="20" height="15" rx="2"/><path d="m3 6 9 8 9-8"/></svg>',
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="2"/><path d="m4 18 5-5 3 3 4-6 4 6"/></svg>',
+      ];
+      let arranged = false,
+        source = null,
+        opened = "";
+      function draw() {
+        [...el("icons").children].forEach((b, i) => {
+          const name = apps[i];
+          b.querySelector("i").innerHTML =
+            symbols[["Notes", "Maps", "Music", "Camera", "Mail", "Photos"].indexOf(name)];
+          b.querySelector("span").textContent = name;
+          b.setAttribute("aria-pressed", String(i === source));
+          b.disabled = !!opened;
+        });
+        el("edit").textContent = arranged ? "Finish arranging" : "Arrange apps";
+        el("edit").disabled = !!opened;
+        el("back").disabled = !opened;
+        el("dock").textContent = opened || "Home";
+        el("result").textContent = opened
+          ? opened + " is open."
+          : arranged
+            ? source === null
+              ? "Select an app to move."
+              : "Choose a second app to swap positions."
+            : "Tap an app to open it.";
+      }
+      apps.forEach((_, i) => {
+        const b = document.createElement("button");
+        b.innerHTML = '<i aria-hidden="true"></i><span></span>';
+        b.onclick = () => {
+          if (!arranged) opened = apps[i];
+          else if (source === null) source = i;
+          else {
+            [apps[i], apps[source]] = [apps[source], apps[i]];
+            source = null;
+          }
+          draw();
+          if (opened) el("back").focus();
+        };
+        el("icons").append(b);
+      });
+      el("edit").onclick = () => {
+        arranged = !arranged;
+        source = null;
+        draw();
+      };
+      el("back").onclick = () => {
+        const i = apps.indexOf(opened);
+        opened = "";
+        draw();
+        el("icons").children[i].focus();
+      };
+      draw();
+    </script>
+  </body>
+</html>

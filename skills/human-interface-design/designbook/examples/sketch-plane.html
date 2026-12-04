@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en" data-set="field" data-tool="sketch-plane">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Sketch plane · Interface studio</title>
+    <link rel="stylesheet" href="studio/workspace.css" />
+    <style></style>
+    <link rel="stylesheet" href="studio/finish.css" />
+  </head>
+  <body class="light">
+    <main>
+      <header>
+        <h1>Sketch plane</h1>
+        <small>Bracket / Sketch 01</small>
+      </header>
+      <section class="stage" aria-label="CAD workspace">
+        <svg
+          viewBox="0 0 540 220"
+          aria-label="Dimensioned bracket profile anchored at its lower left corner"
+          role="img"
+        >
+          <defs>
+            <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse">
+              <path d="M16 0H0V16" fill="none" stroke="#cbdad4" />
+            </pattern>
+            <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse">
+              <rect width="8" height="8" fill="#c9e4da" />
+              <path d="M-2 2l4-4M0 8l8-8m-2 10l4-4" stroke="#a3cab9" stroke-width=".8" />
+            </pattern>
+          </defs>
+          <rect width="540" height="220" fill="url(#grid)" />
+          <g transform="translate(85 175)">
+            <path d="M-30 0h380M0 20v-170" stroke="#799485" />
+            <path id="profile" fill="url(#hatch)" stroke="#21664f" stroke-width="3" />
+            <g stroke="#396358" fill="#eff5ef">
+              <circle cx="28" cy="-66" r="10" />
+              <circle id="bore" cy="-27" r="10" />
+            </g>
+            <path d="M11-66h34M28-83v34" stroke="#456e64" stroke-dasharray="5 2 1 2" />
+            <path id="axis" stroke="#456e64" stroke-dasharray="5 2 1 2" fill="none" />
+            <circle cx="0" cy="0" r="5" fill="#23392d" />
+            <path id="measure" stroke="#385e8c" fill="none" />
+            <text id="widthLabel" y="26" text-anchor="middle" fill="#254873" />
+            <text x="-20" y="-140" fill="#52665a">Y</text>
+          </g>
+        </svg>
+      </section>
+      <div class="controls">
+        <label>Width (mm) <input id="width" type="range" min="40" max="90" value="66" /></label
+        ><label><input id="snap" type="checkbox" /> Snap to 5 mm</label>
+      </div>
+      <output id="result" aria-live="polite"></output>
+      <footer><a href="index.html">All interface studies</a></footer>
+    </main>
+    <script>
+      const el = (id) => document.getElementById(id);
+
+      function draw() {
+        const raw = Number(el("width").value);
+        const w = el("snap").checked ? Math.round(raw / 5) * 5 : raw;
+        const end = w * 3;
+        el("bore").setAttribute("cx", end - 23);
+        el("axis").setAttribute("d", "M" + (end - 40) + " -27h34M" + (end - 23) + " -44v34");
+        el("profile").setAttribute("d", "M0 0H" + end + "V-55h-44v-36H0Z");
+        el("measure").setAttribute("d", "M0 7v8m0-4H" + end + "m0-4v8");
+        el("widthLabel").setAttribute("x", end / 2);
+        el("widthLabel").textContent = w + " mm";
+        el("result").textContent =
+          "Origin (0, 0) · constrained width " +
+          w +
+          " mm" +
+          (el("snap").checked ? " · 5 mm grid." : ".");
+      }
+      el("width").oninput = draw;
+      el("snap").onchange = draw;
+      draw();
+    </script>
+  </body>
+</html>

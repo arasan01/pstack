@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en" data-set="paper" data-tool="type-proof">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Type proof · Interface studies</title>
+    <link rel="stylesheet" href="studio/studio.css" />
+    <style>
+      :root {
+        --paper: #fffaf0;
+        --ground: #ebe2d3;
+        --ink: #302827;
+        --soft: #f1e4cc;
+        --accent: #813f25;
+        --display: Georgia, serif;
+      }
+      .proof {
+        overflow-x: auto;
+        padding: 20px 8px;
+        background: #eee6d3;
+      }
+      .proof #column {
+        width: 242px;
+        margin: auto;
+        border-inline: 1px dashed #956e46;
+        overflow: hidden;
+        background: #fffdf5;
+        padding-block: 14px;
+      }
+      #headline {
+        display: inline-block;
+        white-space: pre;
+        font-family: Georgia, serif;
+        line-height: 1.2;
+      }
+    </style>
+    <link rel="stylesheet" href="studio/finish.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <p>Editorial design</p>
+          <h1>Type proof</h1>
+        </div>
+      </header>
+      <section class="surface" aria-label="Type proof">
+        <h2>Will the headline fit the 240 px proof column?</h2>
+        <div class="stage">
+          <div class="proof" tabindex="0" role="region" aria-label="Fixed-width headline proof">
+            <div id="column"><span id="headline">Evening edition</span></div>
+          </div>
+        </div>
+        <div class="controls">
+          <label>Headline <input type="text" id="copy" value="Evening edition" /></label
+          ><label>Size <input id="size" type="range" min="18" max="54" value="32" /></label>
+        </div>
+        <output id="result" aria-live="polite"></output>
+      </section>
+      <footer><a href="index.html">All interface studies</a></footer>
+    </main>
+    <script>
+      const byId = (id) => document.getElementById(id);
+      function proof() {
+        byId("headline").textContent = byId("copy").value;
+        byId("headline").style.fontSize = byId("size").value + "px";
+        const room = byId("column").clientWidth;
+        const used = byId("headline").getBoundingClientRect().width;
+        const delta = Math.floor(room - used);
+        byId("result").textContent = !byId("copy").value.trim()
+          ? "Enter a headline to proof."
+          : byId("size").value +
+            " px · " +
+            (delta < 0 ? "Over by " + -delta + " px." : delta + " px remaining.");
+      }
+      byId("size").oninput = proof;
+      byId("copy").oninput = proof;
+      new ResizeObserver(proof).observe(byId("column"));
+      document.fonts.ready.then(proof);
+      proof();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,742 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Interface studio</title>
+    <link rel="stylesheet" href="studio/type.css" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        color: #272923;
+        background: #f7f5ed;
+        font:
+          16px/1.4 "DM Sans",
+          system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 1350px;
+        padding: 0 clamp(16px, 4vw, 62px) 48px;
+        margin: auto;
+      }
+      .top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 17px 0;
+        border-bottom: 1px solid #999b8d;
+        font-size: 13px;
+      }
+      .top strong {
+        font-weight: 650;
+        letter-spacing: -0.015em;
+      }
+      .glyph {
+        display: inline-block;
+        width: 16px;
+        height: 16px;
+        margin-right: 8px;
+        vertical-align: -2px;
+        background: repeating-linear-gradient(90deg, #bc482f 0 3px, transparent 3px 5px);
+        transform: skew(-14deg);
+      }
+      a {
+        color: inherit;
+      }
+      .top a {
+        font-size: 13px;
+        text-underline-offset: 3px;
+      }
+      .intro {
+        display: flex;
+        align-items: baseline;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 22px 0 18px;
+      }
+      .intro h1 {
+        font:
+          400 clamp(58px, 9vw, 124px) / 0.94 "Instrument Serif",
+          Georgia,
+          serif;
+        letter-spacing: -0.035em;
+        margin: 0;
+      }
+      .intro p {
+        margin: 0;
+        color: #505549;
+        font-size: 15px;
+      }
+      .highlights {
+        display: grid;
+        grid-template-columns: 1.65fr 1fr;
+        grid-template-rows: 1fr 1fr;
+        gap: 8px;
+        height: clamp(300px, 38vw, 475px);
+      }
+      .card {
+        position: relative;
+        display: block;
+        text-decoration: none;
+        min-width: 0;
+        overflow: hidden;
+      }
+      .feature {
+        background: #22332b;
+        color: white;
+      }
+      .picture,
+      .picture img {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+      .picture {
+        background: #e1e5da;
+      }
+      .picture img {
+        object-fit: contain;
+      }
+      .feature .picture {
+        position: absolute;
+        inset: 0;
+        background: #172125;
+      }
+      .feature img {
+        object-fit: cover;
+      }
+      .feature.image-light {
+        grid-row: span 2;
+      }
+      .feature.image-light .picture:after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(0deg, #181b19df, transparent 46%);
+      }
+      .feature .caption {
+        position: absolute;
+        bottom: 16px;
+        left: 18px;
+        z-index: 1;
+      }
+      .caption small {
+        display: block;
+        font-size: 11px;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+        font-weight: 650;
+      }
+      .caption strong {
+        display: block;
+        font:
+          400 30px/1.05 "Instrument Serif",
+          Georgia,
+          serif;
+        letter-spacing: -0.01em;
+      }
+      .feature.image-light strong {
+        font-size: clamp(42px, 6vw, 76px);
+      }
+      .feature .arrow {
+        position: absolute;
+        right: 15px;
+        bottom: 16px;
+        border: 1px solid currentColor;
+        border-radius: 50%;
+        width: 32px;
+        height: 32px;
+        display: grid;
+        place-items: center;
+      }
+      .feature.room-plan .picture {
+        background: #e3d7b9;
+      }
+      .feature.room-plan .picture img {
+        width: 73%;
+        margin-left: auto;
+        object-fit: contain;
+        mix-blend-mode: multiply;
+      }
+      .feature.room-plan {
+        color: #25352b;
+      }
+      .feature.mix-booth .picture {
+        background: #1f272b;
+      }
+      .feature.mix-booth .picture img {
+        width: 75%;
+        margin-left: auto;
+        object-fit: contain;
+      }
+      .feature:not(.image-light) .caption {
+        top: 14px;
+        bottom: auto;
+        width: 38%;
+      }
+      .feature:not(.image-light) strong {
+        font-size: clamp(24px, 3.3vw, 43px);
+      }
+      #directory {
+        margin-top: 32px;
+        scroll-margin-top: 12px;
+      }
+      .tools {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        border-top: 2px solid #313b31;
+        border-bottom: 1px solid #adb3a4;
+        padding: 12px 0;
+      }
+      h2 {
+        margin: 0;
+        font:
+          400 34px "Instrument Serif",
+          Georgia,
+          serif;
+      }
+      input {
+        font: inherit;
+        border: 1px solid #939c8c;
+        background: #fffcf4;
+        color: #30372e;
+        padding: 8px 12px;
+        border-radius: 3px;
+        width: min(100%, 245px);
+      }
+      .tabs {
+        display: flex;
+        gap: 5px;
+        flex-wrap: wrap;
+        margin: 12px 0 18px;
+      }
+      .tabs button {
+        font: inherit;
+        font-size: 13px;
+        padding: 6px 11px;
+        border-radius: 18px;
+        border: 1px solid #abb2a1;
+        background: none;
+        cursor: pointer;
+      }
+      .tabs [aria-pressed="true"] {
+        color: #fff;
+        background: #344739;
+        border-color: #344739;
+      }
+      .deck {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 18px 12px;
+      }
+      .entry .picture {
+        height: 105px;
+        padding: 4px;
+      }
+      .entry .caption {
+        padding: 7px 18px 0 0;
+      }
+      .entry .caption small {
+        color: #5c6659;
+        letter-spacing: 0.025em;
+        text-transform: none;
+      }
+      .entry .caption strong {
+        font-size: 25px;
+      }
+      .entry .arrow {
+        position: absolute;
+        right: 0;
+        bottom: 2px;
+      }
+      .card:hover strong {
+        text-decoration: underline;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 4px;
+      }
+      :focus-visible {
+        outline: 3px solid #315e81;
+        outline-offset: 2px;
+      }
+      .card[hidden] {
+        display: none;
+      }
+      footer {
+        margin-top: 26px;
+        border-top: 1px solid #abb2a1;
+        padding-top: 12px;
+        font-size: 12px;
+        color: #586254;
+      }
+      @media (max-width: 720px) {
+        .deck {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+        .intro p {
+          font-size: 13px;
+        }
+        .highlights {
+          height: 288px;
+        }
+        .feature .caption {
+          left: 10px;
+          bottom: 10px;
+        }
+        .feature:not(.image-light) .caption {
+          top: 7px;
+        }
+        .feature:not(.image-light) .picture img {
+          width: 88%;
+          margin-top: 10px;
+        }
+        .feature:not(.image-light) .arrow {
+          display: none;
+        }
+      }
+      @media (max-width: 500px) {
+        .intro {
+          display: block;
+        }
+        .intro p {
+          margin-top: 7px;
+        }
+        .highlights {
+          height: auto;
+          grid-template-columns: 1fr 1fr;
+          grid-template-rows: 210px 116px;
+        }
+        .feature.image-light {
+          grid-row: auto;
+          grid-column: span 2;
+        }
+        .feature:not(.image-light) .caption {
+          width: auto;
+        }
+        .feature:not(.image-light) .picture img {
+          height: 66%;
+          width: 91%;
+          position: absolute;
+          bottom: 0;
+          right: 0;
+        }
+        .deck {
+          grid-template-columns: 1fr 1fr;
+        }
+        .tools input {
+          width: 100%;
+        }
+        .tabs {
+          gap: 4px;
+        }
+        .tabs button {
+          padding: 5px 8px;
+        }
+        .entry .picture {
+          height: 80px;
+        }
+      }
+      .entry .arrow {
+        width: 20px;
+        height: 20px;
+      }
+      .arrow::before,
+      .arrow::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+      }
+      .arrow::before {
+        width: 8px;
+        height: 8px;
+        border-right: 1.5px solid;
+        border-top: 1.5px solid;
+        transform: translate(-40%, -60%);
+      }
+      .arrow::after {
+        width: 12px;
+        height: 1.5px;
+        background: currentColor;
+        transform: translate(-50%, -50%) rotate(-45deg);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="top">
+        <strong><span class="glyph" aria-hidden="true"></span>pstack / Designbook</strong
+        ><a href="#directory">Browse the index ↓</a>
+      </div>
+      <header class="intro">
+        <h1>Interface studio</h1>
+        <p>34 working studies in application design</p>
+      </header>
+      <div class="highlights" aria-label="Featured workspaces">
+        <a
+          class="card feature image-light"
+          href="image-light.html"
+          data-category="Edit and compose"
+          data-text="light table image editor"
+          ><span class="picture"><img src="studio/media/carina.webp" alt="" /></span
+          ><span class="caption"><small>Image editor</small><strong>Light table</strong></span
+          ><span class="arrow" aria-hidden="true"></span></a
+        ><a
+          class="card feature room-plan"
+          href="room-plan.html"
+          data-category="Edit and compose"
+          data-text="room plan interior simulator"
+          ><span class="picture"><img src="studio/previews/room-plan.webp" alt="" /></span
+          ><span class="caption"><small>Interior simulator</small><strong>Room plan</strong></span
+          ><span class="arrow" aria-hidden="true"></span></a
+        ><a
+          class="card feature mix-booth"
+          href="mix-booth.html"
+          data-category="Edit and compose"
+          data-text="mix booth dj workstation"
+          ><span class="picture"><img src="studio/previews/mix-booth.webp" alt="" /></span
+          ><span class="caption"><small>DJ workstation</small><strong>Mix booth</strong></span
+          ><span class="arrow" aria-hidden="true"></span
+        ></a>
+      </div>
+      <section id="directory">
+        <div class="tools">
+          <h2>Study index</h2>
+          <input
+            id="search"
+            type="search"
+            aria-label="Search by study or industry"
+            placeholder="Find a study or industry"
+          />
+        </div>
+        <div class="tabs" aria-label="Filter studies">
+          <button aria-pressed="true">All studies</button
+          ><button aria-pressed="false">Edit and compose</button
+          ><button aria-pressed="false">Navigate and operate</button
+          ><button aria-pressed="false">Measure and reconcile</button>
+        </div>
+        <div class="deck">
+          <a
+            class="card entry image-light"
+            href="image-light.html"
+            data-category="Edit and compose"
+            data-text="light table image editor"
+            ><span class="picture"><img src="studio/previews/image-light.webp" alt="" /></span
+            ><span class="caption"><small>Image editor</small><strong>Light table</strong></span
+            ><span class="arrow" aria-hidden="true"></span></a
+          ><a
+            class="card entry cut-room"
+            href="cut-room.html"
+            data-category="Edit and compose"
+            data-text="cut room video editor"
+            ><span class="picture"><img src="studio/previews/cut-room.webp" alt="" /></span
+            ><span class="caption"><small>Video editor</small><strong>Cut room</strong></span
+            ><span class="arrow" aria-hidden="true"></span></a
+          ><a
+            class="card entry mix-booth"
+            href="mix-booth.html"
+            data-category="Edit and compose"
+            data-text="mix booth dj workstation"
+            ><span class="picture"><img src="studio/previews/mix-booth.webp" alt="" /></span
+            ><span class="caption"><small>DJ workstation</small><strong>Mix booth</strong></span
+            ><span class="arrow" aria-hidden="true"></span></a
+          ><a
+            class="card entry beat-grid"
+            href="beat-grid.html"
+            data-category="Edit and compose"
+            data-text="beat grid music production"
+            ><span class="picture"><img src="studio/previews/beat-grid.webp" alt="" /></span
+            ><span class="caption"><small>Music production</small><strong>Beat grid</strong></span
+            ><span class="arrow" aria-hidden="true"></span></a
+          ><a
+            class="card entry sketch-plane"
+            href="sketch-plane.html"
+            data-category="Edit and compose"
+            data-text="sketch plane cad"
+            ><span class="picture"><img src="studio/previews/sketch-plane.webp" alt="" /></span
+            ><span class="caption"><small>CAD</small><strong>Sketch plane</strong></span
+            ><span class="arrow" aria-hidden="true"></span></a
+          ><a
+            class="card entry room-plan"
+            href="room-plan.html"
+            data-category="Edit and compose"
+            data-text="room plan interior simulator"
+            ><span class="picture"><img src="studio/previews/room-plan.webp" alt="" /></span
+            ><span class="caption"><small>Interior simulator</small><strong>Room plan</strong></span
+            ><span class="arrow" aria-hidden="true"></span></a
+          ><a
+            class="card entry scene-tree"
+            href="scene-tree.html"
+            data-category="Edit and compose"
+            data-text="scene tree game editor"
+            ><span class="picture"><img src="studio/previews/scene-tree.webp" alt="" /></span
+            ><span class="caption"><small>Game editor</small><strong>Scene tree</strong></span
+            ><span class="arrow" aria-hidden="true"></span></a
+          ><a
+            class="card entry margin-notes"
+            href="margin-notes.html"
+            data-category="Edit and compose"
+            data-text="margin notes text editor"
+            ><span class="picture"><img src="studio/previews/margin-notes.webp" alt="" /></span
+            ><span class="caption"><small>Text editor</small><strong>Margin notes</strong></span
+            ><span class="arrow" aria-hidden="true"></span></a
+          ><a
+            class="card entry loom-card"
+            href="loom-card.html"
+            data-category="Edit and compose"
+            data-text="loom card textile design"
+            ><span class="picture"><img src="studio/previews/loom-card.webp" alt="" /></span
+            ><span class="caption"><small>Textile design</small><strong>Loom card</strong></span
+            ><span class="arrow" aria-hidden="true"></span></a
+          ><a
+            class="card entry type-proof"
+            href="type-proof.html"
+            data-category="Edit and compose"
+            data-text="type proof editorial design"
+            ><span class="picture"><img src="studio/previews/type-proof.webp" alt="" /></span
+            ><span class="caption"><small>Editorial design</small><strong>Type proof</strong></span
+            ><span class="arrow" aria-hidden="true"></span></a
+          ><a
+            class="card entry fold-proof"
+            href="fold-proof.html"
+            data-category="Edit and compose"
+            data-text="fold proof print finishing"
+            ><span class="picture"><img src="studio/previews/fold-proof.webp" alt="" /></span
+            ><span class="caption"><small>Print finishing</small><strong>Fold proof</strong></span
+            ><span class="arrow" aria-hidden="true"></span></a
+          ><a
+            class="card entry sprite-proof"
+            href="sprite-proof.html"
+            data-category="Edit and compose"
+            data-text="sprite proof game art"
+            ><span class="picture"><img src="studio/previews/sprite-proof.webp" alt="" /></span
+            ><span class="caption"><small>Game art</small><strong>Sprite proof</strong></span
+            ><span class="arrow" aria-hidden="true"></span></a
+          ><a
+            class="card entry onion-view"
+            href="onion-view.html"
+            data-category="Edit and compose"
+            data-text="onion view animation"
+            ><span class="picture"><img src="studio/previews/onion-view.webp" alt="" /></span
+            ><span class="caption"><small>Animation</small><strong>Onion view</strong></span
+            ><span class="arrow" aria-hidden="true"></span></a
+          ><a
+            class="card entry tile-course"
+            href="tile-course.html"
+            data-category="Edit and compose"
+            data-text="tile course interior architecture"
+            ><span class="picture"><img src="studio/previews/tile-course.webp" alt="" /></span
+            ><span class="caption"
+              ><small>Interior architecture</small><strong>Tile course</strong></span
+            ><span class="arrow" aria-hidden="true"></span></a
+          ><a
+            class="card entry cue-desk"
+            href="cue-desk.html"
+            data-category="Navigate and operate"
+            data-text="cue desk broadcast production"
+            ><span class="picture"><img src="studio/previews/cue-desk.webp" alt="" /></span
+            ><span class="caption"
+              ><small>Broadcast production</small><strong>Cue desk</strong></span
+            ><span class="arrow" aria-hidden="true"></span></a
+          ><a
+            class="card entry orbit-tv"
+            href="orbit-tv.html"
+            data-category="Navigate and operate"
+            data-text="orbit tv tv launcher"
+            ><span class="picture"><img src="studio/previews/orbit-tv.webp" alt="" /></span
+            ><span class="caption"><small>TV launcher</small><strong>Orbit TV</strong></span
+            ><span class="arrow" aria-hidden="true"></span></a
+          ><a
+            class="card entry pocket-home"
+            href="pocket-home.html"
+            data-category="Navigate and operate"
+            data-text="pocket home smartphone home launcher"
+            ><span class="picture"><img src="studio/previews/pocket-home.webp" alt="" /></span
+            ><span class="caption"
+              ><small>Smartphone home launcher</small><strong>Pocket home</strong></span
+            ><span class="arrow" aria-hidden="true"></span></a
+          ><a
+            class="card entry file-bay"
+            href="file-bay.html"
+            data-category="Navigate and operate"
+            data-text="file bay file manager"
+            ><span class="picture"><img src="studio/previews/file-bay.webp" alt="" /></span
+            ><span class="caption"><small>File manager</small><strong>File bay</strong></span
+            ><span class="arrow" aria-hidden="true"></span></a
+          ><a
+            class="card entry service-queue"
+            href="service-queue.html"
+            data-category="Navigate and operate"
+            data-text="service queue saas operations"
+            ><span class="picture"><img src="studio/previews/service-queue.webp" alt="" /></span
+            ><span class="caption"
+              ><small>SaaS operations</small><strong>Service queue</strong></span
+            ><span class="arrow" aria-hidden="true"></span></a
+          ><a
+            class="card entry seat-plan"
+            href="seat-plan.html"
+            data-category="Navigate and operate"
+            data-text="house seats performing arts"
+            ><span class="picture"><img src="studio/previews/seat-plan.webp" alt="" /></span
+            ><span class="caption"><small>Performing arts</small><strong>House seats</strong></span
+            ><span class="arrow" aria-hidden="true"></span></a
+          ><a
+            class="card entry take-log"
+            href="take-log.html"
+            data-category="Navigate and operate"
+            data-text="take log film production"
+            ><span class="picture"><img src="studio/previews/take-log.webp" alt="" /></span
+            ><span class="caption"><small>Film production</small><strong>Take log</strong></span
+            ><span class="arrow" aria-hidden="true"></span></a
+          ><a
+            class="card entry pick-face"
+            href="pick-face.html"
+            data-category="Navigate and operate"
+            data-text="pick face warehouse operations"
+            ><span class="picture"><img src="studio/previews/pick-face.webp" alt="" /></span
+            ><span class="caption"
+              ><small>Warehouse operations</small><strong>Pick face</strong></span
+            ><span class="arrow" aria-hidden="true"></span></a
+          ><a
+            class="card entry map-layers"
+            href="map-layers.html"
+            data-category="Navigate and operate"
+            data-text="map layers cartography"
+            ><span class="picture"><img src="studio/previews/map-layers.webp" alt="" /></span
+            ><span class="caption"><small>Cartography</small><strong>Map layers</strong></span
+            ><span class="arrow" aria-hidden="true"></span></a
+          ><a
+            class="card entry condition-map"
+            href="condition-map.html"
+            data-category="Navigate and operate"
+            data-text="condition map museum conservation"
+            ><span class="picture"><img src="studio/previews/condition-map.webp" alt="" /></span
+            ><span class="caption"
+              ><small>Museum conservation</small><strong>Condition map</strong></span
+            ><span class="arrow" aria-hidden="true"></span></a
+          ><a
+            class="card entry table-book"
+            href="table-book.html"
+            data-category="Navigate and operate"
+            data-text="table book hospitality"
+            ><span class="picture"><img src="studio/previews/table-book.webp" alt="" /></span
+            ><span class="caption"><small>Hospitality</small><strong>Table book</strong></span
+            ><span class="arrow" aria-hidden="true"></span></a
+          ><a
+            class="card entry cashbook"
+            href="cashbook.html"
+            data-category="Measure and reconcile"
+            data-text="cashbook financial tracker"
+            ><span class="picture"><img src="studio/previews/cashbook.webp" alt="" /></span
+            ><span class="caption"><small>Financial tracker</small><strong>Cashbook</strong></span
+            ><span class="arrow" aria-hidden="true"></span></a
+          ><a
+            class="card entry cohort-lens"
+            href="cohort-lens.html"
+            data-category="Measure and reconcile"
+            data-text="cohort lens data analyzer"
+            ><span class="picture"><img src="studio/previews/cohort-lens.webp" alt="" /></span
+            ><span class="caption"><small>Data analyzer</small><strong>Cohort lens</strong></span
+            ><span class="arrow" aria-hidden="true"></span></a
+          ><a
+            class="card entry cell-book"
+            href="cell-book.html"
+            data-category="Measure and reconcile"
+            data-text="cell book spreadsheet"
+            ><span class="picture"><img src="studio/previews/cell-book.webp" alt="" /></span
+            ><span class="caption"><small>Spreadsheet</small><strong>Cell book</strong></span
+            ><span class="arrow" aria-hidden="true"></span></a
+          ><a
+            class="card entry receipt-library"
+            href="receipt-library.html"
+            data-category="Measure and reconcile"
+            data-text="receipt library expense management"
+            ><span class="picture"><img src="studio/previews/receipt-library.webp" alt="" /></span
+            ><span class="caption"
+              ><small>Expense management</small><strong>Receipt library</strong></span
+            ><span class="arrow" aria-hidden="true"></span></a
+          ><a
+            class="card entry connection-board"
+            href="connection-board.html"
+            data-category="Measure and reconcile"
+            data-text="connection board rail operations"
+            ><span class="picture"><img src="studio/previews/connection-board.webp" alt="" /></span
+            ><span class="caption"
+              ><small>Rail operations</small><strong>Connection board</strong></span
+            ><span class="arrow" aria-hidden="true"></span></a
+          ><a
+            class="card entry gauge-bench"
+            href="gauge-bench.html"
+            data-category="Measure and reconcile"
+            data-text="gauge bench precision manufacturing"
+            ><span class="picture"><img src="studio/previews/gauge-bench.webp" alt="" /></span
+            ><span class="caption"
+              ><small>Precision manufacturing</small><strong>Gauge bench</strong></span
+            ><span class="arrow" aria-hidden="true"></span></a
+          ><a
+            class="card entry split-clock"
+            href="split-clock.html"
+            data-category="Measure and reconcile"
+            data-text="split clock competitive swimming"
+            ><span class="picture"><img src="studio/previews/split-clock.webp" alt="" /></span
+            ><span class="caption"
+              ><small>Competitive swimming</small><strong>Split clock</strong></span
+            ><span class="arrow" aria-hidden="true"></span></a
+          ><a
+            class="card entry subtitle-fit"
+            href="subtitle-fit.html"
+            data-category="Measure and reconcile"
+            data-text="subtitle fit localization"
+            ><span class="picture"><img src="studio/previews/subtitle-fit.webp" alt="" /></span
+            ><span class="caption"><small>Localization</small><strong>Subtitle fit</strong></span
+            ><span class="arrow" aria-hidden="true"></span></a
+          ><a
+            class="card entry shelf-plan"
+            href="shelf-plan.html"
+            data-category="Measure and reconcile"
+            data-text="shelf plan ceramics studio"
+            ><span class="picture"><img src="studio/previews/shelf-plan.webp" alt="" /></span
+            ><span class="caption"><small>Ceramics studio</small><strong>Shelf plan</strong></span
+            ><span class="arrow" aria-hidden="true"></span
+          ></a>
+        </div>
+        <p id="empty" hidden>No matching studies.</p>
+      </section>
+      <footer>
+        Images from NASA’s Apollo archive and the NASA, ESA, CSA, STScI Webb collection.
+        <a href="studio/media/credits.html">Image and type credits</a>
+      </footer>
+    </main>
+    <script>
+      const buttons = [...document.querySelectorAll(".tabs button")];
+      let filter = "All studies";
+      function update() {
+        let count = 0;
+        const query = document.querySelector("#search").value.trim().toLowerCase();
+        for (const card of document.querySelectorAll(".entry")) {
+          card.hidden = !(
+            card.dataset.text.includes(query) &&
+            (filter === "All studies" || filter === card.dataset.category)
+          );
+          if (!card.hidden) count++;
+        }
+        document.querySelector("#empty").hidden = count > 0;
+        for (const button of buttons)
+          button.setAttribute("aria-pressed", String(button.textContent === filter));
+      }
+      for (const button of buttons)
+        button.onclick = () => {
+          filter = button.textContent;
+          update();
+        };
+      document.querySelector("#search").oninput = update;
+    </script>
+  </body>
+</html>

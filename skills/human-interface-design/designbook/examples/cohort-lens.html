@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en" data-set="records" data-tool="cohort-lens">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Cohort lens · Interface studio</title>
+    <link rel="stylesheet" href="studio/workspace.css" />
+    <style>
+      .series {
+        display: grid;
+        grid-template-columns: 70px 1fr 50px;
+        gap: 8px;
+        align-items: center;
+        margin: 14px 0;
+      }
+      .series div {
+        height: 18px;
+        background: #e4e9dd;
+      }
+      .series i {
+        display: block;
+        height: 100%;
+        background: #468072;
+      }
+      .series span {
+        text-align: right;
+        font: 14px monospace;
+      }
+    </style>
+    <link rel="stylesheet" href="studio/finish.css" />
+  </head>
+  <body class="light">
+    <main>
+      <header>
+        <h1>Cohort lens</h1>
+        <small>Acquisition / conversion</small>
+      </header>
+      <section class="stage" aria-label="Data analyzer workspace">
+        <div class="analysis">
+          <div class="lead">
+            <small>Across channels</small><strong id="overall"></strong><span id="base"></span>
+          </div>
+          <div class="sheet" id="chart"></div>
+        </div>
+      </section>
+      <div class="controls">
+        <label
+          >Measure
+          <select id="metric">
+            <option value="count">Conversions</option>
+            <option value="rate">Conversion rate</option>
+          </select></label
+        ><label
+          >Audience
+          <select id="cohort">
+            <option value="All">All visitors</option>
+            <option value="Mobile">Mobile only</option>
+          </select></label
+        >
+      </div>
+      <output id="result" aria-live="polite"></output>
+      <footer><a href="index.html">All interface studies</a></footer>
+    </main>
+    <script>
+      const el = (id) => document.getElementById(id);
+
+      const channels = ["Search", "Referral", "Direct"];
+      const fixtures = {
+        All: [
+          [50, 1000],
+          [36, 120],
+          [28, 280],
+        ],
+        Mobile: [
+          [20, 500],
+          [18, 90],
+          [12, 120],
+        ],
+      };
+      function chart() {
+        const data = fixtures[el("cohort").value],
+          rate = el("metric").value === "rate";
+        const values = data.map(([c, n]) => (rate ? (100 * c) / n : c)),
+          max = rate ? 100 : 50;
+        const conversions = data.reduce((sum, row) => sum + row[0], 0);
+        const visitors = data.reduce((sum, row) => sum + row[1], 0);
+        el("overall").textContent = rate
+          ? ((100 * conversions) / visitors).toFixed(1) + "%"
+          : String(conversions);
+        el("base").textContent =
+          conversions + " conversions / " + visitors.toLocaleString("en-US") + " visitors";
+        el("chart").replaceChildren();
+        channels.forEach((name, i) => {
+          const row = document.createElement("div");
+          row.className = "series";
+          const title = document.createElement("b");
+          title.textContent = name;
+          const track = document.createElement("div"),
+            bar = document.createElement("i");
+          bar.style.width = (values[i] / max) * 100 + "%";
+          track.append(bar);
+          const value = document.createElement("span");
+          value.textContent = rate ? values[i].toFixed(1) + "%" : String(values[i]);
+          row.append(title, track, value);
+          el("chart").append(row);
+        });
+        const winner = values.indexOf(Math.max(...values));
+        el("result").textContent =
+          channels[winner] +
+          " leads · " +
+          data[winner][0] +
+          " conversions from " +
+          data[winner][1] +
+          " visitors.";
+      }
+      el("metric").onchange = chart;
+      el("cohort").onchange = chart;
+      chart();
+    </script>
+  </body>
+</html>

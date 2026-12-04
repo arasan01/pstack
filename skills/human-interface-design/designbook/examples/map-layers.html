@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en" data-set="field" data-tool="map-layers">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Map layers · Interface studies</title>
+    <link rel="stylesheet" href="studio/studio.css" />
+    <style>
+      :root {
+        --paper: #eef5f2;
+        --ground: #dbe6e2;
+        --ink: #143f42;
+        --soft: #d4e6df;
+        --accent: #284d57;
+        --display: system-ui, sans-serif;
+      }
+    </style>
+    <link rel="stylesheet" href="studio/finish.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <p>Cartography</p>
+          <h1>Map layers</h1>
+        </div>
+      </header>
+      <section class="surface" aria-label="Map layers">
+        <h2>Which crossing connects the trail across the river?</h2>
+        <div class="stage">
+          <svg
+            viewBox="0 0 460 145"
+            role="img"
+            aria-label="Trail and river with an optional crossing overlay"
+          >
+            <rect width="460" height="145" fill="#e4ead7" />
+            <path d="M0 118Q90 52 204 83T460 30" fill="none" stroke="#8fb5bd" stroke-width="20" />
+            <path
+              id="trail"
+              d="M70 0L130 38 183 75 230 112 280 145"
+              fill="none"
+              stroke="#874c2d"
+              stroke-width="5"
+              stroke-dasharray="7 4"
+            />
+            <g id="crossing">
+              <path d="M165 60l31 30" stroke="#263f3b" stroke-width="9" />
+              <text x="206" y="73" font-size="14">Mill bridge</text>
+            </g>
+          </svg>
+        </div>
+        <div class="controls">
+          <label><input id="paths" type="checkbox" checked /> Walking trails</label
+          ><label><input id="bridges" type="checkbox" checked /> Crossings</label>
+        </div>
+        <output id="result" aria-live="polite"></output>
+      </section>
+      <footer><a href="index.html">All interface studies</a></footer>
+    </main>
+    <script>
+      const byId = (id) => document.getElementById(id);
+      function layers() {
+        const paths = byId("paths").checked,
+          bridges = byId("bridges").checked;
+        byId("trail").style.display = paths ? "" : "none";
+        byId("crossing").style.display = bridges ? "" : "none";
+        byId("result").textContent =
+          paths && bridges
+            ? "Mill bridge connects the marked trail."
+            : paths
+              ? "Trail visible · crossing layer hidden."
+              : bridges
+                ? "Mill bridge visible · trail layer hidden."
+                : "Base map only.";
+      }
+      byId("paths").onchange = layers;
+      byId("bridges").onchange = layers;
+      layers();
+    </script>
+  </body>
+</html>

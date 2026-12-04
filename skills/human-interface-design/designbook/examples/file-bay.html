@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en" data-set="records" data-tool="file-bay">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>File bay · Interface studio</title>
+    <link rel="stylesheet" href="studio/workspace.css" />
+    <style>
+      .pair {
+        gap: 0;
+      }
+      .pair section {
+        border: 1px solid var(--line);
+        padding: 10px;
+      }
+      .pair h2 {
+        font-size: 15px;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 6px;
+      }
+      .pair ul {
+        padding-left: 16px;
+        overflow-wrap: anywhere;
+      }
+      .pair button {
+        display: block;
+        width: 100%;
+        margin-top: 4px;
+        text-align: left;
+      }
+    </style>
+    <link rel="stylesheet" href="studio/finish.css" />
+  </head>
+  <body class="light">
+    <main>
+      <header>
+        <h1>File bay</h1>
+        <small>Local files / Project</small>
+      </header>
+      <section class="stage" aria-label="File manager workspace">
+        <div class="pair sheet">
+          <section>
+            <h2>Project</h2>
+            <div id="source"></div>
+          </section>
+          <section>
+            <h2>Delivery</h2>
+            <ul id="dest"></ul>
+          </section>
+        </div>
+      </section>
+      <div class="controls">
+        <button id="copy">Copy to Delivery</button><button id="undo">Undo last copy</button>
+      </div>
+      <output id="result" aria-live="polite"></output>
+      <footer><a href="index.html">All interface studies</a></footer>
+    </main>
+    <script>
+      const el = (id) => document.getElementById(id);
+
+      const names = ["Mix.wav", "Mix notes.txt", "Artwork.png"];
+      let selected = 0;
+      const dest = ["Mix.wav"];
+      function draw() {
+        el("dest").replaceChildren(
+          ...dest.map((name) => {
+            const li = document.createElement("li");
+            li.textContent = name;
+            return li;
+          }),
+        );
+        [...el("source").children].forEach((b, i) =>
+          b.setAttribute("aria-pressed", String(i === selected)),
+        );
+        el("undo").disabled = dest.length === 1;
+      }
+      names.forEach((name, i) => {
+        const b = document.createElement("button");
+        b.textContent = name;
+        b.onclick = () => {
+          selected = i;
+          draw();
+          el("result").textContent = "Selected " + name + " in Project.";
+        };
+        el("source").append(b);
+      });
+      el("copy").onclick = () => {
+        const name = names[selected],
+          dot = name.lastIndexOf(".");
+        let target = name,
+          n = 2;
+        while (dest.includes(target)) {
+          target = name.slice(0, dot) + " (" + n + ")" + name.slice(dot);
+          n += 1;
+        }
+        dest.push(target);
+        draw();
+        el("result").textContent = "Copied as " + target + " · source retained.";
+      };
+      el("undo").onclick = () => {
+        const removed = dest.pop();
+        draw();
+        el("result").textContent = "Removed copy " + removed + " from Delivery.";
+      };
+      draw();
+      el("result").textContent = "Selected Mix.wav in Project.";
+    </script>
+  </body>
+</html>

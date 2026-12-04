@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en" data-set="records" data-tool="service-queue">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Service queue · Interface studio</title>
+    <link rel="stylesheet" href="studio/workspace.css" />
+    <style>
+      .queue {
+        display: grid;
+        grid-template-columns: minmax(105px, 37%) 1fr;
+        min-height: 145px;
+      }
+      .queue > div {
+        padding: 10px;
+        background: #e7ece7;
+      }
+      .queue article {
+        padding: 14px;
+      }
+      .queue h2 {
+        font:
+          24px Georgia,
+          serif;
+      }
+      .queue button {
+        display: block;
+        width: 100%;
+        text-align: left;
+        margin-bottom: 4px;
+        font-size: 13px;
+      }
+    </style>
+    <link rel="stylesheet" href="studio/finish.css" />
+  </head>
+  <body class="light">
+    <main>
+      <header>
+        <h1>Service queue</h1>
+        <small>Customer support / Team inbox</small>
+      </header>
+      <section class="stage" aria-label="SaaS operations workspace">
+        <div class="queue">
+          <div id="tickets"></div>
+          <article id="detail"></article>
+        </div>
+      </section>
+      <div class="controls">
+        <label
+          >Queue
+          <select id="filter">
+            <option value="all">All tickets</option>
+            <option value="free">Unassigned</option>
+          </select></label
+        ><button id="assign">Assign to me</button>
+      </div>
+      <output id="result" aria-live="polite"></output>
+      <footer><a href="index.html">All interface studies</a></footer>
+    </main>
+    <script>
+      const el = (id) => document.getElementById(id);
+
+      const tickets = [
+        { id: 104, subject: "Invoice export", team: "Acme", owner: "" },
+        { id: 105, subject: "Invite expired", team: "Orbit", owner: "" },
+        { id: 106, subject: "Invoice export", team: "Harbor", owner: "Lee" },
+      ];
+      let selected = 104;
+      function draw() {
+        const visible = tickets.filter((t) => el("filter").value === "all" || !t.owner);
+        if (!visible.some((t) => t.id === selected)) selected = visible[0]?.id;
+        el("tickets").replaceChildren();
+        visible.forEach((t) => {
+          const b = document.createElement("button");
+          b.textContent = "#" + t.id + " " + t.subject;
+          b.setAttribute("aria-pressed", String(t.id === selected));
+          b.onclick = () => {
+            selected = t.id;
+            draw();
+          };
+          el("tickets").append(b);
+        });
+        const t = tickets.find((t) => t.id === selected);
+        el("detail").replaceChildren();
+        if (t) {
+          const heading = document.createElement("h2");
+          heading.textContent = t.subject;
+          const meta = document.createElement("p");
+          meta.textContent = t.team + " · #" + t.id + " · " + (t.owner || "Unassigned");
+          el("detail").append(heading, meta);
+        } else el("detail").textContent = "No unassigned tickets.";
+        el("assign").disabled = !t || !!t.owner;
+        el("result").textContent = visible.length + " tickets in this view.";
+      }
+      el("filter").onchange = draw;
+      el("assign").onclick = () => {
+        const t = tickets.find((t) => t.id === selected);
+        t.owner = "You";
+        draw();
+        el("result").textContent = "Assigned #" + t.id + " to you. " + el("result").textContent;
+        el("filter").focus();
+      };
+      draw();
+    </script>
+  </body>
+</html>

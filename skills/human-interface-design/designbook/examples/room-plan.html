@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en" data-set="field" data-tool="room-plan">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Room plan · Interface studio</title>
+    <link rel="stylesheet" href="studio/workspace.css" />
+    <style></style>
+    <link rel="stylesheet" href="studio/finish.css" />
+  </head>
+  <body class="light">
+    <main>
+      <header>
+        <h1>Room plan</h1>
+        <small>Living room / plan view</small>
+      </header>
+      <section class="stage" aria-label="Interior simulator workspace">
+        <svg
+          viewBox="0 0 480 195"
+          aria-label="Floor plan with sofa and shaded passage on the right"
+          role="img"
+        >
+          <defs>
+            <pattern id="floor" width="32" height="24" patternUnits="userSpaceOnUse">
+              <rect width="32" height="24" fill="#e8d8b9" />
+              <path
+                d="M0 0h32M0 12h32M12 0v12M28 12v12"
+                fill="none"
+                stroke="#c6ae89"
+                stroke-width=".6"
+              />
+            </pattern>
+            <pattern id="rug" width="5" height="4" patternUnits="userSpaceOnUse">
+              <rect width="5" height="4" fill="#cba186" />
+              <path d="M0 1h5m-3 1v2" stroke="#ad8268" stroke-width=".6" />
+            </pattern>
+          </defs>
+          <rect
+            x="60"
+            y="12"
+            width="320"
+            height="165"
+            fill="url(#floor)"
+            stroke="#554c40"
+            stroke-width="5"
+          />
+          <path d="M82 12h78M257 12h45" stroke="#edf3ee" stroke-width="5" />
+          <rect x="316" y="15" width="61" height="159" fill="#c8dfbd" opacity=".8" />
+          <path d="M316 13v163" stroke="#627b50" stroke-dasharray="5 4" />
+          <rect x="79" y="40" width="112" height="95" rx="2" fill="url(#rug)" stroke="#9b755c" />
+          <ellipse cx="116" cy="88" rx="24" ry="17" fill="#755b40" />
+          <ellipse cx="115" cy="86" rx="24" ry="17" fill="#be9a71" />
+          <circle cx="112" cy="84" r="8" fill="#f1e3cb" />
+          <circle cx="112" cy="84" r="5" fill="#785f44" />
+          <path d="M380 123v40" stroke="#e8d9bd" stroke-width="6" />
+          <path
+            d="M380 123h-40a40 40 0 0 0 40 40"
+            fill="none"
+            stroke="#725e48"
+            stroke-width="1.2"
+          />
+          <rect id="sofa" y="27" rx="5" fill="#64867c" stroke="#324f44" stroke-width="2" />
+          <g id="upholstery" fill="#9eb3a3" stroke="#426257" stroke-width="1">
+            <rect x="5" y="5" width="108" height="9" rx="3" />
+            <rect x="6" y="17" width="51" height="31" rx="4" />
+            <rect x="60" y="17" width="51" height="31" rx="4" />
+          </g>
+          <text x="319" y="166" font-size="11">Passage</text>
+        </svg>
+      </section>
+      <div class="controls">
+        <label>Sofa position <input id="x" type="range" min="130" max="240" value="210" /></label
+        ><button id="rotate">Turn 90°</button>
+      </div>
+      <output id="result" aria-live="polite"></output>
+      <footer><a href="index.html">All interface studies</a></footer>
+    </main>
+    <script>
+      const el = (id) => document.getElementById(id);
+
+      let turned = false;
+      function plan() {
+        const w = turned ? 54 : 118,
+          h = turned ? 118 : 54,
+          x = Number(el("x").value);
+        el("upholstery").setAttribute(
+          "transform",
+          turned ? "translate(" + (x + 54) + " 27) rotate(90)" : "translate(" + x + " 27)",
+        );
+        const overlap = Math.max(0, x + w - 316);
+        for (const [k, v] of Object.entries({ x, width: w, height: h }))
+          el("sofa").setAttribute(k, v);
+        el("result").textContent =
+          (turned ? "Sofa lengthwise" : "Sofa crosswise") +
+          " · " +
+          (overlap ? "Passage overlaps by " + overlap + " cm." : "Passage clear.");
+      }
+      el("x").oninput = plan;
+      el("rotate").onclick = () => {
+        turned = !turned;
+        plan();
+      };
+      plan();
+    </script>
+  </body>
+</html>

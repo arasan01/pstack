@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en" data-set="paper" data-tool="margin-notes">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Margin notes · Interface studio</title>
+    <link rel="stylesheet" href="studio/workspace.css" />
+    <style>
+      .document {
+        margin: 18px;
+        padding: 15px 20px;
+        border-left: 3px solid #cb9871;
+        background: #faf6eb;
+      }
+      textarea {
+        display: block;
+        margin: 12px 0;
+        width: 100%;
+        border: 0;
+        background: none;
+        font:
+          19px/1.65 Georgia,
+          serif;
+        resize: vertical;
+      }
+      .controls input {
+        width: 110px;
+      }
+    </style>
+    <link rel="stylesheet" href="studio/finish.css" />
+  </head>
+  <body class="light">
+    <main>
+      <header>
+        <h1>Margin notes</h1>
+        <small>draft.txt</small>
+      </header>
+      <section class="stage" aria-label="Text editor workspace">
+        <div class="document">
+          <div class="tiny">draft.txt</div>
+          <textarea id="doc" aria-label="Document text" rows="4">
+Rain in the courtyard.
+Rain under the eaves.</textarea
+          >
+        </div>
+      </section>
+      <div class="controls">
+        <label>Find <input type="text" id="term" value="Rain" /></label
+        ><label>Replace <input type="text" id="replacement" value="Light" /></label
+        ><button id="next">Next match</button><button id="replace">Replace match</button>
+      </div>
+      <output id="result" aria-live="polite"></output>
+      <footer><a href="index.html">All interface studies</a></footer>
+    </main>
+    <script>
+      const el = (id) => document.getElementById(id);
+
+      let index = 0;
+      function hits() {
+        const q = el("term").value,
+          text = el("doc").value,
+          all = [];
+        if (q) for (let i = text.indexOf(q); i >= 0; i = text.indexOf(q, i + q.length)) all.push(i);
+        return all;
+      }
+      function draw(focus = false) {
+        const all = hits();
+        index = Math.min(index, Math.max(0, all.length - 1));
+        el("next").disabled = all.length < 2;
+        el("replace").disabled = !all.length;
+        if (focus && all.length) {
+          el("doc").focus();
+          el("doc").setSelectionRange(all[index], all[index] + el("term").value.length);
+        }
+        el("result").textContent = all.length
+          ? "Match " + (index + 1) + " of " + all.length + " · character " + (all[index] + 1) + "."
+          : "No matching text.";
+      }
+      el("term").oninput = el("doc").oninput = () => {
+        index = 0;
+        draw();
+      };
+      el("next").onclick = () => {
+        index = (index + 1) % hits().length;
+        draw(true);
+      };
+      el("replace").onclick = () => {
+        const start = hits()[index];
+        el("doc").setRangeText(
+          el("replacement").value,
+          start,
+          start + el("term").value.length,
+          "end",
+        );
+        draw(true);
+      };
+      draw();
+    </script>
+  </body>
+</html>
