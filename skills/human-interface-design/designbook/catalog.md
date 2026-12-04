@@ -159,3 +159,9 @@ These original studies hold the underlying content constant within each comparis
 ![Colored channel badges compared with a single state accent](../assets/appearance/accent.webp)
 
 Find the armed channel in each view. [Accent decisions](../visual-design/color.md#control-the-area-and-intensity-of-an-accent)
+
+## Interruption during a bulk move
+
+![Original receipt identity retained when an update removes one of two selected items](../assets/library/stale.webp)
+
+The May 12 receipt has disappeared. A newly inserted May 15 receipt has the same amount and merchant. Follow the [runnable search, review and recovery case](receipt-library.md) to see why restoring two checked rows would give the wrong result.

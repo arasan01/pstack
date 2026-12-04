@@ -17,25 +17,17 @@ Start UI work by locating the applicable DESIGN.md and reading the sections for 
 
 Read this original mixer study at three levels. Which channel is selected, which control has keyboard focus, and what does the meter measure? Each answer comes from a different visible cue. Use the same method when reviewing a project screen.
 
-## Route by surface and problem
+## Start with the missing decision
 
-Read the foundation and the matching platform chapter. Add a domain chapter when the task calls for it. Open only the tips relevant to the decision.
+For a new application, begin with a task in the user’s own words and the evidence they need to recognize success. For an existing application, reproduce the most consequential failure you can find. Choose a decision below, then consult the matching platform or host guide.
 
 | When | Read |
 | --- | --- |
+| Design the navigation model, search scope, or empty states | [Findability and object identity](foundations/findability.md) |
+| Carry one task from retrieval through interruption, changed data, bulk action and undo | [Runnable receipt-library case](designbook/receipt-library.md) |
 | Diagnose why people cannot discover an action, predict its scope, or judge its result | [Interaction models](foundations/interaction-models.md) |
 | Resolve grouping, search, memory load, or hard-to-hit controls | [Perception and motor control](foundations/perception.md) |
 | Define tasks, hierarchy, states, component contracts, or accessibility | [Foundations](foundations/principles.md) |
-| iPhone / iOS | [iPhone / iOS design decisions](designbook/platforms/ios.md) |
-| iPadOS | [iPadOS design decisions](designbook/platforms/ipados.md) |
-| macOS | [macOS design decisions](designbook/platforms/macos.md) |
-| Android / Material | [Android / Material design decisions](designbook/platforms/android.md) |
-| Windows / WinUI | [Windows / WinUI design decisions](designbook/platforms/windows.md) |
-| KDE Plasma / Qt | [KDE Plasma / Qt design decisions](designbook/platforms/kde.md) |
-| Design a browser application, dashboard, or data table | [Web](designbook/web.md) |
-| Build an OBS dock, source, filter, or live production surface | [OBS](designbook/obs.md) |
-| Build a DAW editor, audio plugin, mixer, or parameter surface | [DAW and plugins](designbook/daw.md) |
-| Derive patterns from how expert applications are used | [Pro workspace case studies](designbook/pro-workspaces.md) |
 | Tighten typography, spacing, alignment, and density | [Visual techniques](tips/visual.md) |
 | Refine focus, value controls, timelines, and real-time displays | [Interaction techniques](tips/interaction.md) |
 | Review a design or specify how to verify it | [Evaluation](tips/evaluation.md) |
@@ -55,6 +47,21 @@ Read the foundation and the matching platform chapter. Add a domain chapter when
 
 For example, an OBS filter with metering needs the host OS chapter + OBS + the metering tip. A web-based DAW editor needs Web + DAW + the relevant host contract, not mobile navigation by default.
 
+## Platform and host guides
+
+| Surface or host | Read |
+| --- | --- |
+| iPhone / iOS | [iPhone / iOS design decisions](designbook/platforms/ios.md) |
+| iPadOS | [iPadOS design decisions](designbook/platforms/ipados.md) |
+| macOS | [macOS design decisions](designbook/platforms/macos.md) |
+| Android / Material | [Android / Material design decisions](designbook/platforms/android.md) |
+| Windows / WinUI | [Windows / WinUI design decisions](designbook/platforms/windows.md) |
+| KDE Plasma / Qt | [KDE Plasma / Qt design decisions](designbook/platforms/kde.md) |
+| Design a browser application, dashboard, or data table | [Web](designbook/web.md) |
+| Build an OBS dock, source, filter, or live production surface | [OBS](designbook/obs.md) |
+| Build a DAW editor, audio plugin, mixer, or parameter surface | [DAW and plugins](designbook/daw.md) |
+| Derive patterns from how expert applications are used | [Pro workspace case studies](designbook/pro-workspaces.md) |
+
 ## Work the task
 
 1. **Ground it.** Identify the main task, current design system, platform and host, smallest usable surface, inputs, and consequences of a wrong action. For an existing UI, inspect the relevant screen and its implementation. Mark behavior you cannot observe as unverified.
@@ -62,6 +69,8 @@ For example, an OBS filter with metering needs the host OS chapter + OBS + the m
 3. **Choose the layout and controls.** Compare alternatives only where the choice changes the workflow. Preserve useful conventions and use native or existing components first. Keep information needed for the next decision visible. Let input method, task frequency, scanability, and available space determine density.
 4. **Refine the presentation.** Use typography, contrast, grouping, and semantic tokens to reinforce the hierarchy. Add decoration and motion only when they clarify, express a requested character, or give useful feedback. Keep precision and access paths intact when restyling.
 5. **Prove the task works.** Use the relevant checks in [Evaluation](tips/evaluation.md). Judge a screenshot and a task walkthrough separately. Report what passed, what failed, and what could not be exercised.
+
+Before handing off a broad design task, try to disprove your strongest assumption. Choose the smallest realistic change that could make the next action wrong: an identically named item appears, focus moves during an update, an operation partly succeeds, or a filter hides a selected target. Follow the outcome into the next screen. Fix the highest-impact failure you observe and repeat that path. State what you exercised and what still depends on an actual device or user.
 
 For design, return the task flow, important states, layout or control decisions, and how to verify them. For review, give the most consequential findings first, each with the observed evidence, user impact, and a proposed fix. Implement only when the request includes it.
 
