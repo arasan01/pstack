@@ -58,6 +58,7 @@ github:
 security:
   enabled: true
 hideThinkingBlock: true
+personality: none
 advisor:
   enabled: true
   reviewInterval: 1

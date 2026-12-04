@@ -29,7 +29,7 @@ bun run validate
 This verifies:
 1. Root `package.json`, `VERSION`, and declared `omp.extensions` are aligned and valid.
 2. Every skill in `skills/*/SKILL.md` has valid frontmatter (`name` matching its directory, non-empty `description`, and native `hide: true` on principle leaves).
-3. Local Markdown links resolve within the installed package boundary, including its bundled model guides and profiles.
+3. Local Markdown links resolve within the installed package boundary.
 4. No obsolete multi-runtime paths or foreign execution instructions (`subagent_type: "pstack:...`, `run_in_background: true`) are present.
 5. Specialist agent definitions in `agents/` are valid.
 6. Retired upstream orchestration scripts cannot re-enter the package.

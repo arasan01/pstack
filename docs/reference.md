@@ -65,9 +65,11 @@ pstack installs as a canonical OMP package at the repository root:
 
 ## Default session rules
 
-OMP adds the [arasan01 working policy](../rules/arasan01-working-policy.md) and the [tool routing rule](../rules/tool-routing.md) to the main session and its `task` subagents. The first sets Japanese communication and working conventions and requires `poteto-mode`. The second selects dedicated tools for file and data operations and tells agents to switch tools when `bash` returns `Blocked:`. It does not change `bashInterceptor`.
+OMP adds the [personality rule](../rules/personality.md) and the [tool routing rule](../rules/tool-routing.md) to the main session and its `task` subagents. The personality rule sets Japanese communication and working conventions. The tool routing rule selects dedicated tools for file and data operations and tells agents to switch tools when `bash` returns `Blocked:`. It does not change `bashInterceptor`.
 
-To disable either bundled rule, add `arasan01-working-policy` or `tool-routing` to `ttsr.disabledRules`, preserving existing entries. pstack does not change `APPEND_SYSTEM.md`. If that file already contains the working policy, OMP omits the duplicate bundled text. Instructions in `APPEND_SYSTEM.md` still apply when the bundled rule is disabled.
+The [poteto-mode rule](../rules/poteto-mode.md) requires `poteto-mode` only in the `main` system prompt. Subagents do not receive this rule. They can still use `poteto-mode` when their assignment calls for it.
+
+To disable a bundled rule, add its name (`personality`, `tool-routing`, or `poteto-mode`) to `ttsr.disabledRules`, preserving existing entries. The rule named `personality` is separate from the OMP setting of the same name. pstack does not change `APPEND_SYSTEM.md`.
 
 ## Additional review criteria
 
@@ -95,7 +97,7 @@ Advisor notes do not replace required independent review or grant permission to 
 
 ## Configuration and dependencies
 
-OMP owns model configuration. See the [arasan01 configuration reference](../profiles/README.md) for a copy of the workstation settings and [verification.md](verification.md) for verification procedures. Installing pstack does not apply the reference.
+[The arasan01 OMP base configuration](../config.yml) sets `personality: none` so pstack supplies the working policy. Installing pstack does not apply the file. Use the [README setup prompt](../README.md#omp-自身にセットアップと更新を依頼する) to apply it to the target profile. Set up provider credentials and any `WATCHDOG.yml` rosters separately. Verify model availability with `omp models --json`. The base configuration enables automatic updates for OMP and installed marketplace plugins.
 
 Install dependencies for the workflows you use:
 
