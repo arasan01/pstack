@@ -1,0 +1,27 @@
+# Working with DESIGN.md
+
+## Read and apply
+
+Locate the document governing the screen (repository root, app, or package), its theme tokens, and one implemented component. Identify the screen's surface, theme and density. Reuse documented semantic names. When the document and implementation disagree, record the exact token or behavior, its scope, and the evidence for each. If the discrepancy changes the requested result and authority is unclear, surface the decision.
+
+## Create or update
+
+For an explicit DESIGN.md task, write the document in the project's existing format and location, or at the app root for a new single-app project. Start from real components, approved designs, and theme definitions. Label proposed changes. For a revision, change the affected sections and keep unrelated product decisions intact.
+
+| Section | What another designer needs to reproduce |
+| --- | --- |
+| Purpose and scope | Primary task, target surfaces, input methods, themes and scope of exceptions |
+| Visual foundations | Semantic colors, type roles, spacing, borders, elevation and density, with links to authoritative tokens |
+| Components and states | Anatomy, hierarchy, focus, selection, unavailable and error states with named examples |
+| Platform adaptations | What survives resize, what moves, host-owned interactions and differences by input |
+| Visual references and checks | Small annotated examples, their source or provenance, and an observable acceptance task |
+
+For a project using Google's DESIGN.md format, follow its [format specification](https://github.com/google-labs-code/design.md/blob/main/docs/spec.md) for structured YAML tokens and Markdown rationale. Keep the project's token names and value types. For a prose-based document, link to the existing token definitions to keep values traceable.
+
+## Example excerpt for a live mixer
+
+> **Channel selection.** Use the selection surface token on the active row. Repeat the selected channel name in the inspector heading. Keyboard focus has its own outline so an operator can focus the mute button while keeping the editing target visible.
+>
+> **Compact layout.** Keep the channel name, mute state and peak reading visible at the minimum supported dock width. Move routing details into the inspector. Verify by switching channels while one is muted.
+
+Pair that rule with the [inspector example](catalog.md) or a crop of the actual mixer. For handoff, trace one component from the document to its implementation and test one alternate state. In review mode, report drift and a proposed document or implementation change.
