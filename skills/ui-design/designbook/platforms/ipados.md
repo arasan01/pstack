@@ -9,3 +9,16 @@ Apple HIG の split view は、親の選択が隣の列の内容を決める構�
 **確認**　録音 B の名前を編集したままウィンドウを縮小・拡大し、下書き、選択、戻り先を確かめる。サイズの往復で同じ詳細画面が履歴に二重登録されないかも見る。
 
 [Apple HIG · Split views（iPadOS）](https://developer.apple.com/design/human-interface-guidelines/split-views) · [Sidebars](https://developer.apple.com/design/human-interface-guidelines/sidebars)
+
+## 幅をまたいでドラフトが生き残る経路
+
+3列の録音編集で、選択を collectionID / recordingID、編集内容を recordingID に結びついた draft として記述する。列の表示状態はこれらと別に持つ。SwiftUI の preferredCompactColumn は折り畳み時に前面になる列を指定できる。これを使う場合でも「最後に編集した対象」は別途必要になる。[NavigationSplitViewColumn](https://developer.apple.com/documentation/swiftui/navigationsplitviewcolumn)
+
+| 操作 | 表示 | 保持されるもの |
+| --- | --- | --- |
+| 広幅で集合 X → 録音 B → 名前を入力 | 3列。詳細 B に入力中 | X、B、元の名前、ドラフト |
+| 入力途中で狭幅へ | 詳細 B を前面に維持 | 同じドラフト、可能なら挿入位置。保存イベントは発行しない |
+| 戻る操作で一覧を見る | X の一覧で B を識別可能 | この作例では B のドラフトを保持。破棄方針を採る場合はここを明示 |
+| 再び広げて B を選ぶ | 既存の詳細を表示 | B のドラフトが1つだけあり、元の名前を上書きしていない |
+
+失敗例は、列の破棄を「ユーザーが編集をキャンセルした」イベントとして扱う実装。UIレビューでは最後の画面だけで判定せず、幅を狭くした瞬間の保存回数と、Bへ戻った直後の入力値も照合する。

@@ -9,3 +9,11 @@ Microsoft の NavigationView では、左の展開ペイン、コンパクトな
 **確認**　ウィンドウをスナップして狭め、キーボードだけで子ページを開き、戻ってから幅を広げる。ページ見出し・選択表示・フォーカスが一致するか、コントラストテーマで選択とフォーカスを区別できるかを確認する。
 
 [Microsoft Learn · NavigationView](https://learn.microsoft.com/en-us/windows/apps/design/controls/navigationview) · [Navigation history and backwards navigation](https://learn.microsoft.com/en-us/windows/apps/develop/ui/navigation/navigation-history-and-backwards-navigation)
+
+## ペインの幅とページ内容に別々の切替条件を持たせる
+
+WinUI NavigationView の Auto は、ウィンドウ幅によって左ペインを minimal / compact / expanded に変える。Microsoft の例では中間域が 641–1007 有効ピクセル。これはナビゲーション側の既定動作であり、データ表の列が何本入るかは別に計算する。[Microsoft の adaptive behavior](https://learn.microsoft.com/en-us/windows/apps/develop/ui/controls/navigationview)
+
+たとえばコンテンツ領域の実測幅が 600、左右余白が各16、行名の最小幅が 168、状態 96、値 88、最終更新 112、操作 64、列間余白が4か所×12なら、必要幅は 608。8だけ不足している。列名をすべて省略する前に、実際の課題が異常検出なら「最終更新」を詳細に移し、欠測時にだけ状態欄に「30秒前」を表示する。更新時刻の監査画面なら反対に時刻を残す。入力の名前が長い日本語の場合にも同じ算術を実測値でやり直す。
+
+**再現試験**　ナビゲーションが自動で展開する境界を少し越えてウィンドウを広げる。ペインが広がった分だけ表の領域がかえって狭まる場合がある。両側の幅で現在選択中の行、ソート、フォーカスが保持されるか。消えた列にフォーカスがあった場合は同じ行の詳細操作に移す。モニターの物理ピクセル数で列構成を決めるとスケーリングで破綻する。

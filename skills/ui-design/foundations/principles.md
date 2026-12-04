@@ -26,3 +26,16 @@ Expose a programmatic name, role, value, and state. Prefer semantic controls or 
 Use the applicable platform guidance and web standard in context. Do not translate a CSS pixel threshold directly into iOS points, Android dp, or host editor pixels.
 
 Sources: [NN/g usability heuristics](https://www.nngroup.com/articles/ten-usability-heuristics/), [Apple accessibility](https://developer.apple.com/design/human-interface-guidelines/accessibility), and [WCAG 2.2](https://www.w3.org/TR/WCAG22/).
+
+## 「何を見て、何を決めるか」から画面を起こす
+
+「録音一覧にタグ、検索、プレビューを付けたい」という要求だけでは配置は決まらない。直前に起きた作業を1件再現する。たとえば「昨日のリハーサルで、曲の入りを間違えた直後のテイクを選んで送る」。この人が覚えているのはファイル名ではなく、日付、前後関係、聴けば分かる冒頭の音。日付で絞る、連続したテイクを並べる、選択を変えながら同じ箇所を試聴する、送信対象を確定する、という順で設計する。
+
+| 作業中の問い | 決定に必要な手掛かり | 画面上の結果 |
+| --- | --- | --- |
+| どの収録日か | 日付・会場・セッション名 | 一覧をセッション単位でまとめる。「昨日」は翌日も同じ資料が読めるよう絶対日付を併記 |
+| 隣のテイクとどう違うか | 収録順・長さ・音 | 絞り込み後も順序を保つ。試聴しても一覧の位置が動かない |
+| どれを送るのか | 選択対象と再生対象の一致・不一致 | 試聴中と送信候補を個別に示す。送信直前に対象名と長さが読める |
+| 割り込み後に再開できるか | 最後に比較した対象と試聴位置 | 検索条件・選択・再生位置のどれを復元するかを決める |
+
+ここで一覧から詳細へ毎回遷移する案なら、2テイクを交互に聞くたびに往復が必要になる。行内試聴なら比較は速いが、タッチ画面では「行を開く」と「再生する」の誤押下が増えうる。日付・名前だけ渡して探させる試験では差が出ない。似た長さ、似た名前、冒頭の音だけ違う録音を用意し、試聴中に別行を選択してから送信するところまで試す。

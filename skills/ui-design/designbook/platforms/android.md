@@ -9,3 +9,11 @@ Android の canonical layouts には list-detail、feed、supporting pane があ
 **確認**　詳細を開いてから展開・折り畳み・システム Back を順番に試す。未保存の変更、スクロール位置、TalkBackの読み順を追う。ヒンジがある端末では主要操作が分断されていないかも確認する。
 
 [Android Developers · Canonical layouts](https://developer.android.com/develop/adaptive-apps/guides/canonical-layouts) · [Adaptive do's and don'ts](https://developer.android.com/develop/adaptive-apps/guides/adaptive-dos-and-donts)
+
+## Fold のヒンジを幅から引くだけでは足りない
+
+作例として、横幅 720 dp のウィンドウが中央のヒンジで左右 350 dp と 350 dp に分かれ、間の 20 dp は表示に使えないとする。波形編集には読める時間軸とハンドルを含め最低 400 dp、マーカー一覧には 240 dp が必要という試作結果がある。合計 640 < 700 でも、波形を片側には置けない。全体幅だけで2ペインを選ぶと、編集点がヒンジに重なる。
+
+ヒンジの bounds、向き、isSeparating、occlusionType を見て実際の連続領域を求める。分離する折り目と画素を隠すヒンジでは配置条件が違う。上の条件なら、波形の時間範囲を縮めて片側で精密編集できるかを先に試し、成立しなければ編集ビュー自体を再構成する。画面回転や平坦な単一面に戻ったら同じ選択範囲から再表示する。[AndroidX FoldingFeature](https://developer.android.com/reference/androidx/window/layout/FoldingFeature)
+
+**比較する試作**　A は同時表示を優先して縮小した波形、B はマーカー一覧を閉じて選択点を中心に拡大した波形。既知の2点から正しい方を選び、指定時刻に移す。完了時間に加えて、誤ったマーカーの移動回数と一覧へ戻る回数を比較する。折り目があるだけで常に同じレイアウトを強制しない。
