@@ -2,6 +2,10 @@
 
 OBS Studio Mode exposes two views because preparing a scene and switching the live output are different actions. The operator can inspect and edit the preview before invoking a transition. Preserve that distinction even when a custom dock is much smaller than the main window.
 
+![OBS Studio Mode showing Be Right Back on the left and a different live scene on the right](../assets/screenshots/obs.webp)
+
+Read the two images before looking at Transition. An operator can prepare the break card while the audience still sees the other scene. Review a custom dock by asking what a scene-selection click would change at this instant. [OBS Project · Studio overview](https://obsproject.com/kb/obs-studio-overview)
+
 | Decision | Use when | Design and verification |
 | --- | --- | --- |
 | Separate preview from program | Editing or selecting can affect a live audience | Name both states. Label the transition by its effect. Rehearse preview selection separately from edits to sources shared with program. Verify the affected object and actual output for each action. |

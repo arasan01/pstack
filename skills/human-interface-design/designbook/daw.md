@@ -2,6 +2,10 @@
 
 Design for listening, fast experimentation, and exact recall. The plugin editor is one view of host and processor state, not the owner of the session.
 
+![FabFilter Pro-Q EQ display with multiple filter nodes, a spectrum and a band popover](../assets/screenshots/daw.webp)
+
+Follow a single node to its frequency on the horizontal axis. Compare the colored band with the combined curve where neighboring bands overlap. A precise parameter edit should leave the selected node identifiable even when the spectrum is moving. [FabFilter · EQ display](https://www.fabfilter.com/help/pro-q/using/eqdisplay)
+
 ## Decide what a parameter means
 
 - Define a stable parameter identity, range, unit, default, step, normalization mapping, and display formatting. Use a meaningful scale for the quantity, such as logarithmic frequency on a wide spectrum axis. Keep graph, keyboard, and typed input consistent. Do not change published parameter identity or mapping without considering saved sessions and automation.

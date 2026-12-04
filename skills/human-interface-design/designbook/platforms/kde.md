@@ -2,6 +2,10 @@
 
 Choosing a folder in Places changes the location Dolphin displays. Selecting an item in the central file view determines the target of Rename or Copy. Detail view and the embedded terminal support other work at that location. [Official interface example](../catalog.md)
 
+![Dolphin with a Places sidebar, current path and grid of file thumbnails](../../assets/screenshots/kde.webp)
+
+Follow the path above the grid, then find Places on the left. Navigating to a place replaces the grid. Selecting a thumbnail sets a target inside it. Before enabling Rename, identify which item the command would affect. [KDE · Dolphin](https://apps.kde.org/dolphin/)
+
 **Example.** In an asset manager, represent places, the current path, and asset selection separately. Up acts on the location. Rename acts on the selected asset. Give frequent context-menu commands a menu or keyboard route. If filtering removes the selection, disable commands that would still act on its former target.
 
 **Density.** Follow KDE HIG grouping guidance by distinguishing spacing within a panel from spacing between groups. Use standard spacing units in Kirigami. In Qt Widgets, start with style metrics, palettes, and standard controls. Record the decision to follow KDE interaction conventions separately from the choice of Fusion borders and spacing in DESIGN.md.

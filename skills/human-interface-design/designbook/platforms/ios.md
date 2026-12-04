@@ -2,6 +2,10 @@
 
 In an iPhone audio library, Library and Recording History are places people revisit, so they are candidates for tabs. Start Recording changes state at the current location. If Record is a tab, distinguish opening the recording screen from pressing its Start button.
 
+![Keynote on iPhone with the selected slide above its editable outline](../../assets/screenshots/ios.webp)
+
+Follow the blue slide thumbnail into the outline below. Horizontal swiping can reveal another slide while the outline keeps the width it needs for typing. A tap on an outline row and a swipe across the thumbnails have different targets. [Apple · Keynote on iPhone](https://support.apple.com/guide/keynote-iphone/tan317e80e8c/ios)
+
 1. Trace the one-handed path from library to recording list to recording detail. At compact widths give each step a title and a standard way back. Decide which selection and scroll position to restore.
 2. Keep the target visible when renaming it from detail. If using a sheet, specify what confirmation, cancellation, and swipe dismissal do to unsaved input.
 3. When Dynamic Type makes a title collide with its duration, move supplementary information to another line. Preserve an adequate touch area around small controls. Make the row name, duration, and selection identifiable with VoiceOver.
