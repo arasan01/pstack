@@ -145,7 +145,8 @@ secrets:
 magicKeywords:
   jevify: true
 ttsr:
-  judge: auto
+  judge: on
+  enabled: true
 bashInterceptor:
   enabled: false
 codexResets:
