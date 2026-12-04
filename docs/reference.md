@@ -43,7 +43,7 @@ Find each skill's instructions in the [skills tree](../skills/).
 | `/skill:maintain-formal-verification-skill` | re-sync formal verification with changed code and distinguish drift from bugs |
 | `/skill:statechart` | show a TLA+ model's state transitions and shortest violation paths, or a Lean 4 proof's dependencies, proof tree, and gaps |
 | `/skill:deslop` | clean a code diff or edit Japanese prose, PR text, and reports without changing facts |
-| [`/skill:ui-design`](../skills/ui-design/SKILL.md) | design or review app UI across mobile, desktop, web, OBS, and DAW plugins |
+| [`/skill:human-interface-design`](../skills/human-interface-design/SKILL.md) | design or review app UI across mobile, desktop, web, OBS, and DAW plugins |
 | `/skill:babysit` | monitor an open PR, fix CI/comments, keep it merge-ready |
 | `/skill:nuclear-code-quality-review` | extremely strict maintainability audit |
 | `/skill:make-pr-easy-to-review` | clean noisy history and improve PR description before review |
