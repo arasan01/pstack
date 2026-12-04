@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Orbit TV · Interface studio</title>
+    <link rel="stylesheet" href="studio/workspace.css" />
+    <style>
+      .tv {
+        padding: 18px;
+        background: #151d2a;
+      }
+      .hero {
+        background:
+          linear-gradient(90deg, #17212dec, #17212d12),
+          url(studio/earthrise.webp) center 46% / cover;
+        min-height: 126px;
+        padding: 22px 14px;
+        color: white;
+      }
+      .hero h2 {
+        font:
+          32px Georgia,
+          serif;
+      }
+      .tilegrid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .tilegrid button {
+        height: 54px;
+        color: white;
+        background: #3c4a5c;
+        border: 0;
+      }
+      .tilegrid button:nth-child(3n + 2) {
+        background: #694952;
+      }
+      .tilegrid button:nth-child(3n) {
+        background: #495c4d;
+      }
+      .tilegrid .current {
+        outline: 3px solid #f4d994;
+        outline-offset: 2px;
+      }
+      .hero[data-channel="1"] {
+        background: repeating-radial-gradient(
+          circle at 77% 80%,
+          #362b40 0 5px,
+          #665067 6px 7px,
+          #38283d 8px 12px
+        );
+      }
+      .hero[data-channel="2"] {
+        background:
+          linear-gradient(90deg, #1c292cd9, transparent),
+          repeating-linear-gradient(90deg, #45585b 0 28px, #7c8d86 30px 47px);
+      }
+      .hero[data-channel="3"] {
+        background: repeating-radial-gradient(
+          ellipse at 85% 130%,
+          #29464f 0 14px,
+          #3f6972 15px 22px
+        );
+      }
+      .hero[data-channel="4"] {
+        background:
+          linear-gradient(90deg, #241f2ddd, transparent),
+          linear-gradient(135deg, #625366 0 52%, #947872 53% 60%, #4f535c 61%);
+      }
+      .hero[data-channel="5"] {
+        background: repeating-linear-gradient(150deg, #354c40 0 20px, #46624e 20px 42px);
+      }
+    </style>
+  </head>
+  <body class="dark">
+    <main>
+      <header>
+        <h1>Orbit TV</h1>
+        <small>Living room / Home</small>
+      </header>
+      <section class="stage" aria-label="TV launcher workspace">
+        <div class="tv">
+          <div class="hero">
+            <small>CHANNEL PREVIEW</small>
+            <h2 id="feature"></h2>
+          </div>
+          <div id="tiles" class="tilegrid"></div>
+        </div>
+      </section>
+      <div class="controls"><button id="home">Return home</button></div>
+      <output id="result" aria-live="polite"></output>
+      <footer><a href="index.html">All interface studies</a></footer>
+    </main>
+    <script>
+      const el = (id) => document.getElementById(id);
+
+      const names = [
+        "Lunar atlas",
+        "Night jazz",
+        "City archive",
+        "Ocean light",
+        "Slow cinema",
+        "Field notes",
+      ];
+      let cursor = 0,
+        opened = null;
+      function update() {
+        el("feature").textContent = opened || names[cursor];
+        el("feature").parentElement.dataset.channel = String(cursor);
+        [...el("tiles").children].forEach((b, i) => {
+          b.tabIndex = i === cursor ? 0 : -1;
+          b.classList.toggle("current", i === cursor);
+          b.disabled = !!opened;
+        });
+        el("home").disabled = !opened;
+        el("result").textContent = opened
+          ? "Playing " + opened + "."
+          : "Focused: " + names[cursor] + ". Use arrows to browse and Enter to open.";
+      }
+      names.forEach((name, i) => {
+        const b = document.createElement("button");
+        b.textContent = name;
+        b.onfocus = () => {
+          cursor = i;
+          update();
+        };
+        b.onclick = () => {
+          opened = name;
+          update();
+          el("home").focus();
+        };
+        b.onkeydown = (e) => {
+          let next = i;
+          if (e.key === "ArrowRight" && i % 3 < 2) next++;
+          if (e.key === "ArrowLeft" && i % 3 > 0) next--;
+          if (e.key === "ArrowDown" && i < 3) next += 3;
+          if (e.key === "ArrowUp" && i >= 3) next -= 3;
+          if (e.key.startsWith("Arrow")) {
+            e.preventDefault();
+            el("tiles").children[next].focus();
+          }
+        };
+        el("tiles").append(b);
+      });
+      function home() {
+        opened = null;
+        update();
+        el("tiles").children[cursor].focus();
+      }
+      el("home").onclick = home;
+      document.onkeydown = (e) => {
+        if (opened && e.key === "Escape") home();
+      };
+      update();
+    </script>
+  </body>
+</html>

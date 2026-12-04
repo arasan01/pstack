@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Cashbook · Interface studio</title>
+    <link rel="stylesheet" href="studio/workspace.css" />
+    <style>
+      .sheet {
+        background: #fcf7e9;
+      }
+      .metric {
+        color: #205340;
+        font:
+          46px Georgia,
+          serif;
+      }
+      #ledger {
+        margin-top: 15px;
+      }
+      #ledger p {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 9px 0;
+        border-top: 1px solid #b6bbab;
+      }
+      #ledger strong {
+        font: 15px monospace;
+      }
+    </style>
+  </head>
+  <body class="light">
+    <main>
+      <header>
+        <h1>Cashbook</h1>
+        <small>Personal ledger / June</small>
+      </header>
+      <section class="stage" aria-label="Financial tracker workspace">
+        <div class="sheet">
+          <span class="tiny">CLEARED BALANCE</span><b class="metric" id="balance"></b>
+          <div id="ledger"></div>
+        </div>
+      </section>
+      <div class="controls">
+        <label><input id="pending" type="checkbox" checked /> Include pending in projection</label
+        ><button id="settle">Clear grocery purchase</button>
+      </div>
+      <output id="result" aria-live="polite"></output>
+      <footer><a href="index.html">All interface studies</a></footer>
+    </main>
+    <script>
+      const el = (id) => document.getElementById(id);
+
+      let cleared = false;
+      function draw() {
+        const balance = cleared ? 15440 : 20000;
+        const money = (c) => "$" + (c / 100).toFixed(2);
+        el("balance").textContent = money(balance);
+        el("ledger").replaceChildren();
+        for (const [name, status, amount] of [
+          ["Opening balance", "Cleared", "+$200.00"],
+          ["Groceries", cleared ? "Cleared" : "Pending", "−$45.60"],
+        ]) {
+          const row = document.createElement("p");
+          const label = document.createElement("span"),
+            v = document.createElement("strong");
+          label.textContent = name + " · " + status;
+          v.textContent = amount;
+          row.append(label, v);
+          el("ledger").append(row);
+        }
+        el("settle").disabled = cleared;
+        el("result").textContent =
+          "Projected balance " +
+          money(balance - (!cleared && el("pending").checked ? 4560 : 0)) +
+          " · " +
+          (cleared ? "all entries cleared." : "one pending purchase.");
+      }
+      el("pending").onchange = draw;
+      el("settle").onclick = () => {
+        cleared = true;
+        draw();
+      };
+      draw();
+    </script>
+  </body>
+</html>

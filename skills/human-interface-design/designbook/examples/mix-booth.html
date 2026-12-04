@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Mix booth · Interface studio</title>
+    <link rel="stylesheet" href="studio/workspace.css" />
+    <style>
+      .pair article {
+        background: #272c37;
+        text-align: center;
+        border-top: 3px solid #72bfda;
+        padding: 9px;
+      }
+      .pair article:nth-child(2) {
+        border-color: #e8aa75;
+      }
+      .pair h2 {
+        font:
+          20px Georgia,
+          serif;
+      }
+      .platter {
+        margin: 8px auto;
+        width: min(68%, 96px);
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background:
+          radial-gradient(circle, #ded9c9 0 3%, #748c96 4% 17%, transparent 18%),
+          repeating-radial-gradient(#222 0 2px, #414851 3px 4px);
+      }
+      article:nth-child(2) .platter {
+        filter: sepia(0.6);
+      }
+      .levels {
+        display: flex;
+        height: 8px;
+      }
+      .levels i:first-child {
+        background: #72bfda;
+      }
+      .levels i:last-child {
+        background: #e8aa75;
+      }
+      .cue {
+        font-size: 12px;
+        color: #ffe9b2;
+        margin-top: 4px;
+      }
+    </style>
+  </head>
+  <body class="dark">
+    <main>
+      <header>
+        <h1>Mix booth</h1>
+        <small>Two-deck rehearsal</small>
+      </header>
+      <section class="stage" aria-label="DJ workstation workspace">
+        <div class="sheet pair">
+          <article>
+            <small>DECK A</small>
+            <h2>Night drive</h2>
+            <div class="platter"></div>
+            <strong>122 BPM</strong>
+            <div id="cueA" class="cue">Headphones</div>
+          </article>
+          <article>
+            <small>DECK B</small>
+            <h2>North line</h2>
+            <div class="platter"></div>
+            <strong>126 BPM</strong>
+            <div id="cueB" class="cue">Headphones</div>
+          </article>
+        </div>
+        <div class="levels"><i id="a"></i><i id="b"></i></div>
+      </section>
+      <div class="controls">
+        <label>Crossfader A to B <input id="fade" type="range" min="0" max="100" value="0" /></label
+        ><label
+          >Headphone cue
+          <select id="phones">
+            <option value="A">Deck A</option>
+            <option value="B">Deck B</option>
+          </select></label
+        >
+      </div>
+      <output id="result" aria-live="polite"></output>
+      <footer><a href="index.html">All interface studies</a></footer>
+    </main>
+    <script>
+      const el = (id) => document.getElementById(id);
+
+      function mix() {
+        const b = Number(el("fade").value),
+          a = 100 - b;
+        for (const deck of ["A", "B"])
+          el("cue" + deck).style.visibility = el("phones").value === deck ? "visible" : "hidden";
+        el("a").style.width = a + "%";
+        el("b").style.width = b + "%";
+        el("result").textContent =
+          "Master routing: A " +
+          a +
+          "% / B " +
+          b +
+          "% · headphones: deck " +
+          el("phones").value +
+          ".";
+      }
+      el("fade").oninput = mix;
+      el("phones").onchange = mix;
+      mix();
+    </script>
+  </body>
+</html>

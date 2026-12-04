@@ -8,6 +8,10 @@ Search Inbox for Juniper and select both results. The dates and totals disambigu
 
 ![Juniper search with two distinct receipts checked and a scoped Review move command](../assets/library/find.webp)
 
+## Make the identifying evidence carry the composition
+
+The repeated filename originally occupied the strongest line. The revised ledger leads with the merchant, keeps the date beneath it, and gives the amount a fixed trailing edge. Review and Expenses preserve that order. With only one of two matches checked, the listed total still describes both results and the action bar describes the one selected. At narrow widths, let the small paper motif disappear before sacrificing the date. [Design record](examples/DESIGN.md)
+
 ## Interrupt at the point where a wrong action matters
 
 Restore the Juniper selection and choose Review move. Reload before committing. The destination, target identities and read-only indication should survive while the files remain in Inbox. In the dialog expand Study controls and simulate a library update. A look-alike with the same merchant, amount and filename arrives, and the May 12 receipt disappears.

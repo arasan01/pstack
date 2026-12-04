@@ -1,0 +1,264 @@
+:root {
+  color-scheme: light;
+  --paper: #fbf7ec;
+  --ground: #e8e1d2;
+  --ink: #292d31;
+  --accent: #804322;
+  --line: #a9a79c;
+  --soft: #eee7d7;
+  --display: Georgia, serif;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font:
+    16px/1.5 "Instrument Sans",
+    system-ui,
+    sans-serif;
+}
+main {
+  width: min(100% - 32px, 820px);
+  margin: clamp(18px, 5vh, 56px) auto;
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+header {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 22px 0 16px;
+  border-bottom: 3px solid var(--accent);
+}
+h1 {
+  margin: 0;
+  font: 500 clamp(30px, 5vw, 46px) / 1.05 var(--display);
+  letter-spacing: -0.035em;
+}
+header p,
+h2,
+figure,
+p {
+  margin: 0;
+}
+header p {
+  font:
+    600 12px/1.6 ui-monospace,
+    monospace;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+}
+.surface {
+  margin-top: 14px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: clamp(14px, 3%, 26px);
+}
+h2,
+legend {
+  font-size: 16px;
+  font-weight: 650;
+}
+fieldset {
+  min-width: 0;
+  margin: 0;
+  border: 0;
+  padding: 0;
+}
+.stage {
+  margin: 10px 0 16px;
+  min-width: 0;
+}
+.stage > svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  max-height: 250px;
+}
+.controls,
+.choices,
+.metrics {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.controls {
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+  max-width: 100%;
+}
+button,
+select,
+input[type="text"],
+input[type="number"] {
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--paper);
+  padding: 6px 10px;
+}
+button {
+  cursor: pointer;
+  min-height: 38px;
+}
+button:hover:enabled {
+  border-color: var(--ink);
+}
+button[aria-pressed="true"],
+.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: white;
+}
+button:disabled {
+  opacity: 0.62;
+  cursor: default;
+}
+input[type="range"] {
+  accent-color: var(--accent);
+  width: min(200px, 100%);
+}
+:focus-visible {
+  outline: 3px solid #346ec7;
+  outline-offset: 2px;
+}
+output,
+.status {
+  display: block;
+  margin-top: 15px;
+  color: var(--accent);
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+footer {
+  margin-top: 16px;
+  font-size: 14px;
+}
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.panel {
+  padding: 14px;
+  background: var(--soft);
+  border-radius: 5px;
+  min-width: 0;
+}
+.panel small,
+.label {
+  font:
+    600 12px ui-monospace,
+    monospace;
+  letter-spacing: 0.035em;
+}
+.panel strong {
+  display: block;
+  font: 500 clamp(18px, 3vw, 28px) / 1.2 var(--display);
+  margin-top: 6px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr));
+  gap: 5px;
+}
+.cell {
+  display: grid;
+  place-items: center;
+  min-height: 42px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--soft);
+  font:
+    600 14px ui-monospace,
+    monospace;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+th,
+td {
+  text-align: left;
+  padding: 8px;
+  border-bottom: 1px solid var(--line);
+}
+th {
+  font-size: 13px;
+}
+td:last-child,
+th:last-child {
+  text-align: right;
+}
+.readout {
+  font:
+    600 clamp(23px, 5vw, 42px) ui-monospace,
+    monospace;
+  letter-spacing: -0.05em;
+}
+.trace {
+  height: 16px;
+  background: var(--soft);
+  overflow: hidden;
+  border-radius: 3px;
+}
+.trace span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+.instructions {
+  margin: 6px 0 12px;
+  font-size: 14px;
+}
+@media (max-width: 500px) {
+  main {
+    width: calc(100% - 20px);
+  }
+  .pair {
+    gap: 6px;
+  }
+  .panel {
+    padding: 9px;
+  }
+  .controls label {
+    display: block;
+  }
+  .cell {
+    min-height: 38px;
+  }
+}
+@media (forced-colors: active) {
+  button[aria-pressed="true"] {
+    outline: 2px solid Highlight;
+  }
+  .trace span {
+    background: Highlight;
+  }
+}
+.controls label {
+  max-width: 100%;
+}
+.controls input[type="text"] {
+  width: 168px;
+  min-width: 126px;
+}
+.controls input[type="range"] {
+  width: 10rem;
+  vertical-align: middle;
+}

@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Interface studio</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f5f2e9;
+        color: #20352e;
+        font:
+          16px/1.45 system-ui,
+          sans-serif;
+      }
+      main {
+        width: min(100% - 32px, 1020px);
+        margin: 32px auto 60px;
+      }
+      header {
+        padding: 24px 0;
+        border-block: 1px solid #889487;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font:
+          normal clamp(38px, 7vw, 72px) / 1 Georgia,
+          serif;
+        letter-spacing: -0.045em;
+      }
+      header p {
+        margin-top: 12px;
+        color: #47594e;
+      }
+      h2 {
+        margin: 26px 0 10px;
+        font-size: 17px;
+      }
+      .deck {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 176px), 1fr));
+        gap: 9px;
+      }
+      .card {
+        display: block;
+        text-decoration: none;
+        color: inherit;
+        background: #fffcf4;
+        border: 1px solid #c5cabd;
+        border-radius: 6px;
+        overflow: hidden;
+      }
+      .card:hover,
+      .card:focus-visible {
+        outline: 2px solid #235e4d;
+        outline-offset: 1px;
+      }
+      .preview {
+        height: 108px;
+        background: #e7e9dd;
+        display: grid;
+        place-items: center;
+        border-bottom: 1px solid #d4d7ca;
+        padding: 6px;
+      }
+      .preview img {
+        width: 100%;
+        height: 96px;
+        object-fit: contain;
+      }
+      .caption {
+        padding: 12px;
+      }
+      .caption small {
+        color: #4c6155;
+        font-size: 11px;
+        font-weight: 650;
+      }
+      .caption h3 {
+        font:
+          normal 22px/1.15 Georgia,
+          serif;
+        margin: 3px 0 7px;
+      }
+      .caption p {
+        font-size: 13px;
+      }
+      nav {
+        display: flex;
+        gap: 14px;
+        margin-top: 15px;
+        flex-wrap: wrap;
+      }
+      nav a {
+        color: #2b5446;
+        text-underline-offset: 0.2em;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Interface studio</h1>
+        <p>34 working studies. Explore a workspace or try a single design decision.</p>
+      </header>
+      <nav aria-label="Studio sections">
+        <a href="#workspaces">16 application families</a><a href="#tasks">Industry tasks</a>
+      </nav>
+      <div id="workspaces">
+        <section>
+          <h2>Edit an object in context</h2>
+          <div class="deck">
+            <a class="card" href="sketch-plane.html"
+              ><div class="preview">
+                <img alt="" width="260" height="112" src="studio/previews/sketch-plane.webp" />
+              </div>
+              <div class="caption">
+                <small>CAD</small>
+                <h3>Sketch plane</h3>
+                <p>Which dimension changes the bracket without moving its origin?</p>
+              </div></a
+            ><a class="card" href="room-plan.html"
+              ><div class="preview">
+                <img alt="" width="260" height="112" src="studio/previews/room-plan.webp" />
+              </div>
+              <div class="caption">
+                <small>Interior simulator</small>
+                <h3>Room plan</h3>
+                <p>Does turning the sofa preserve the passage beside it?</p>
+              </div></a
+            ><a class="card" href="image-light.html"
+              ><div class="preview">
+                <img alt="" width="260" height="112" src="studio/previews/image-light.webp" />
+              </div>
+              <div class="caption">
+                <small>Image editor</small>
+                <h3>Light table</h3>
+                <p>Can the original be compared without losing the adjustment?</p>
+              </div></a
+            ><a class="card" href="scene-tree.html"
+              ><div class="preview">
+                <img alt="" width="260" height="112" src="studio/previews/scene-tree.webp" />
+              </div>
+              <div class="caption">
+                <small>Game editor</small>
+                <h3>Scene tree</h3>
+                <p>Does the inspector change only its selected entity?</p>
+              </div></a
+            >
+          </div>
+        </section>
+        <section>
+          <h2>Work against time</h2>
+          <div class="deck">
+            <a class="card" href="beat-grid.html"
+              ><div class="preview">
+                <img alt="" width="260" height="112" src="studio/previews/beat-grid.webp" />
+              </div>
+              <div class="caption">
+                <small>Music production</small>
+                <h3>Beat grid</h3>
+                <p>Which hits fall on the offbeat?</p>
+              </div></a
+            ><a class="card" href="cut-room.html"
+              ><div class="preview">
+                <img alt="" width="260" height="112" src="studio/previews/cut-room.webp" />
+              </div>
+              <div class="caption">
+                <small>Video editor</small>
+                <h3>Cut room</h3>
+                <p>How does a ripple trim affect the next cut and total duration?</p>
+              </div></a
+            ><a class="card" href="mix-booth.html"
+              ><div class="preview">
+                <img alt="" width="260" height="112" src="studio/previews/mix-booth.webp" />
+              </div>
+              <div class="caption">
+                <small>DJ workstation</small>
+                <h3>Mix booth</h3>
+                <p>Can headphones preview deck B while the audience hears only A?</p>
+              </div></a
+            ><a class="card" href="cue-desk.html"
+              ><div class="preview">
+                <img alt="" width="260" height="112" src="studio/previews/cue-desk.webp" />
+              </div>
+              <div class="caption">
+                <small>Broadcast production</small>
+                <h3>Cue desk</h3>
+                <p>Which scene will reach the audience?</p>
+              </div></a
+            >
+          </div>
+        </section>
+        <section>
+          <h2>Read and transform records</h2>
+          <div class="deck">
+            <a class="card" href="margin-notes.html"
+              ><div class="preview">
+                <img alt="" width="260" height="112" src="studio/previews/margin-notes.webp" />
+              </div>
+              <div class="caption">
+                <small>Text editor</small>
+                <h3>Margin notes</h3>
+                <p>Can one occurrence change while the identical phrase beside it survives?</p>
+              </div></a
+            ><a class="card" href="file-bay.html"
+              ><div class="preview">
+                <img alt="" width="260" height="112" src="studio/previews/file-bay.webp" />
+              </div>
+              <div class="caption">
+                <small>File manager</small>
+                <h3>File bay</h3>
+                <p>Can a copy preserve the source and avoid a name collision?</p>
+              </div></a
+            ><a class="card" href="cohort-lens.html"
+              ><div class="preview">
+                <img alt="" width="260" height="112" src="studio/previews/cohort-lens.webp" />
+              </div>
+              <div class="caption">
+                <small>Data analyzer</small>
+                <h3>Cohort lens</h3>
+                <p>Does the highest count also have the highest conversion rate?</p>
+              </div></a
+            ><a class="card" href="cell-book.html"
+              ><div class="preview">
+                <img alt="" width="260" height="112" src="studio/previews/cell-book.webp" />
+              </div>
+              <div class="caption">
+                <small>Spreadsheet</small>
+                <h3>Cell book</h3>
+                <p>Which source value changes the extended total?</p>
+              </div></a
+            >
+          </div>
+        </section>
+        <section>
+          <h2>Navigate and reconcile</h2>
+          <div class="deck">
+            <a class="card" href="orbit-tv.html"
+              ><div class="preview">
+                <img alt="" width="260" height="112" src="studio/previews/orbit-tv.webp" />
+              </div>
+              <div class="caption">
+                <small>TV launcher</small>
+                <h3>Orbit TV</h3>
+                <p>Does moving remote focus accidentally launch a channel?</p>
+              </div></a
+            ><a class="card" href="pocket-home.html"
+              ><div class="preview">
+                <img alt="" width="260" height="112" src="studio/previews/pocket-home.webp" />
+              </div>
+              <div class="caption">
+                <small>Smartphone home launcher</small>
+                <h3>Pocket home</h3>
+                <p>Can a favorite change slots without opening it?</p>
+              </div></a
+            ><a class="card" href="cashbook.html"
+              ><div class="preview">
+                <img alt="" width="260" height="112" src="studio/previews/cashbook.webp" />
+              </div>
+              <div class="caption">
+                <small>Financial tracker</small>
+                <h3>Cashbook</h3>
+                <p>How does a pending purchase affect the projected balance?</p>
+              </div></a
+            ><a class="card" href="service-queue.html"
+              ><div class="preview">
+                <img alt="" width="260" height="112" src="studio/previews/service-queue.webp" />
+              </div>
+              <div class="caption">
+                <small>SaaS operations</small>
+                <h3>Service queue</h3>
+                <p>Does assigning a ticket remove only that ticket from the unassigned queue?</p>
+              </div></a
+            >
+          </div>
+        </section>
+      </div>
+      <div id="tasks"></div>
+      <section>
+        <h2>Prepare and commit</h2>
+        <div class="deck">
+          <a class="card" href="receipt-library.html"
+            ><div class="preview">
+              <img alt="" width="260" height="112" src="studio/previews/receipt-library.webp" />
+            </div>
+            <div class="caption">
+              <small>Expense management</small>
+              <h3>Receipt library</h3>
+              <p>Which receipts belong in Expenses?</p>
+            </div></a
+          >
+
+          <a class="card" href="seat-plan.html"
+            ><div class="preview">
+              <img alt="" width="260" height="112" src="studio/previews/seat-plan.webp" />
+            </div>
+            <div class="caption">
+              <small>Performing arts</small>
+              <h3>House seats</h3>
+              <p>Can two guests sit together in row B?</p>
+            </div></a
+          >
+          <a class="card" href="pick-face.html"
+            ><div class="preview">
+              <img alt="" width="260" height="112" src="studio/previews/pick-face.webp" />
+            </div>
+            <div class="caption">
+              <small>Warehouse operations</small>
+              <h3>Pick face</h3>
+              <p>Which bin fills the order without a short pick?</p>
+            </div></a
+          >
+          <a class="card" href="table-book.html"
+            ><div class="preview">
+              <img alt="" width="260" height="112" src="studio/previews/table-book.webp" />
+            </div>
+            <div class="caption">
+              <small>Hospitality</small>
+              <h3>Table book</h3>
+              <p>Can this party be seated at one available table?</p>
+            </div></a
+          >
+        </div>
+      </section>
+      <section>
+        <h2>Compare measurements</h2>
+        <div class="deck">
+          <a class="card" href="gauge-bench.html"
+            ><div class="preview">
+              <img alt="" width="260" height="112" src="studio/previews/gauge-bench.webp" />
+            </div>
+            <div class="caption">
+              <small>Precision manufacturing</small>
+              <h3>Gauge bench</h3>
+              <p>Is the part within the specified diameter?</p>
+            </div></a
+          >
+          <a class="card" href="type-proof.html"
+            ><div class="preview">
+              <img alt="" width="260" height="112" src="studio/previews/type-proof.webp" />
+            </div>
+            <div class="caption">
+              <small>Editorial design</small>
+              <h3>Type proof</h3>
+              <p>Will the headline fit the print column?</p>
+            </div></a
+          >
+          <a class="card" href="connection-board.html"
+            ><div class="preview">
+              <img alt="" width="260" height="112" src="studio/previews/connection-board.webp" />
+            </div>
+            <div class="caption">
+              <small>Rail operations</small>
+              <h3>Connection board</h3>
+              <p>Does the transfer still clear the walking allowance?</p>
+            </div></a
+          >
+          <a class="card" href="split-clock.html"
+            ><div class="preview">
+              <img alt="" width="260" height="112" src="studio/previews/split-clock.webp" />
+            </div>
+            <div class="caption">
+              <small>Competitive swimming</small>
+              <h3>Split clock</h3>
+              <p>On which length did the swimmer lose time?</p>
+            </div></a
+          >
+          <a class="card" href="subtitle-fit.html"
+            ><div class="preview">
+              <img alt="" width="260" height="112" src="studio/previews/subtitle-fit.webp" />
+            </div>
+            <div class="caption">
+              <small>Localization</small>
+              <h3>Subtitle fit</h3>
+              <p>Can the caption be read in its allotted time?</p>
+            </div></a
+          >
+        </div>
+      </section>
+      <section>
+        <h2>Inspect the object</h2>
+        <div class="deck">
+          <a class="card" href="condition-map.html"
+            ><div class="preview">
+              <img alt="" width="260" height="112" src="studio/previews/condition-map.webp" />
+            </div>
+            <div class="caption">
+              <small>Museum conservation</small>
+              <h3>Condition map</h3>
+              <p>Where was the surface mark observed?</p>
+            </div></a
+          >
+          <a class="card" href="map-layers.html"
+            ><div class="preview">
+              <img alt="" width="260" height="112" src="studio/previews/map-layers.webp" />
+            </div>
+            <div class="caption">
+              <small>Cartography</small>
+              <h3>Map layers</h3>
+              <p>Which crossing connects the trail across the river?</p>
+            </div></a
+          >
+          <a class="card" href="onion-view.html"
+            ><div class="preview">
+              <img alt="" width="260" height="112" src="studio/previews/onion-view.webp" />
+            </div>
+            <div class="caption">
+              <small>Animation</small>
+              <h3>Onion view</h3>
+              <p>Where is the current pose relative to the prior frame?</p>
+            </div></a
+          >
+          <a class="card" href="sprite-proof.html"
+            ><div class="preview">
+              <img alt="" width="260" height="112" src="studio/previews/sprite-proof.webp" />
+            </div>
+            <div class="caption">
+              <small>Game art</small>
+              <h3>Sprite proof</h3>
+              <p>Does the key remain recognizable on the level background?</p>
+            </div></a
+          >
+          <a class="card" href="take-log.html"
+            ><div class="preview">
+              <img alt="" width="260" height="112" src="studio/previews/take-log.webp" />
+            </div>
+            <div class="caption">
+              <small>Film production</small>
+              <h3>Take log</h3>
+              <p>Which take is circled for editorial?</p>
+            </div></a
+          >
+        </div>
+      </section>
+      <section>
+        <h2>Compose a pattern</h2>
+        <div class="deck">
+          <a class="card" href="loom-card.html"
+            ><div class="preview">
+              <img alt="" width="260" height="112" src="studio/previews/loom-card.webp" />
+            </div>
+            <div class="caption">
+              <small>Textile design</small>
+              <h3>Loom card</h3>
+              <p>How does a four-end repeat read across the cloth?</p>
+            </div></a
+          >
+
+          <a class="card" href="fold-proof.html"
+            ><div class="preview">
+              <img alt="" width="260" height="112" src="studio/previews/fold-proof.webp" />
+            </div>
+            <div class="caption">
+              <small>Print finishing</small>
+              <h3>Fold proof</h3>
+              <p>Which two pages share this sheet face?</p>
+            </div></a
+          >
+          <a class="card" href="shelf-plan.html"
+            ><div class="preview">
+              <img alt="" width="260" height="112" src="studio/previews/shelf-plan.webp" />
+            </div>
+            <div class="caption">
+              <small>Ceramics studio</small>
+              <h3>Shelf plan</h3>
+              <p>Will the next piece fit on this display shelf?</p>
+            </div></a
+          >
+          <a class="card" href="tile-course.html"
+            ><div class="preview">
+              <img alt="" width="260" height="112" src="studio/previews/tile-course.webp" />
+            </div>
+            <div class="caption">
+              <small>Interior architecture</small>
+              <h3>Tile course</h3>
+              <p>How wide are the cuts at the ends of this course?</p>
+            </div></a
+          >
+        </div>
+      </section>
+    <footer><p>Earthrise photograph: NASA / Apollo 8 / Bill Anders.</p></footer>
+    </main>
+  </body>
+</html>

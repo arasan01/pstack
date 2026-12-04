@@ -23,6 +23,8 @@ For a new application, begin with a task in the user’s own words and the evide
 
 | When | Read |
 | --- | --- |
+| Identify what distinguishes CAD, DAW, video, DJ, editors, launchers, data tools, broadcast or SaaS workspaces | [Sixteen application families](designbook/workspace-families.md) |
+| Prototype one industry decision and evaluate it through actual input | [Industry studio and acceptance tasks](designbook/industry-studio.md) |
 | Design the navigation model, search scope, or empty states | [Findability and object identity](foundations/findability.md) |
 | Carry one task from retrieval through interruption, changed data, bulk action and undo | [Runnable receipt-library case](designbook/receipt-library.md) |
 | Diagnose why people cannot discover an action, predict its scope, or judge its result | [Interaction models](foundations/interaction-models.md) |
@@ -69,6 +71,8 @@ For example, an OBS filter with metering needs the host OS chapter + OBS + the m
 3. **Choose the layout and controls.** Compare alternatives only where the choice changes the workflow. Preserve useful conventions and use native or existing components first. Keep information needed for the next decision visible. Let input method, task frequency, scanability, and available space determine density.
 4. **Refine the presentation.** Use typography, contrast, grouping, and semantic tokens to reinforce the hierarchy. Add decoration and motion only when they clarify, express a requested character, or give useful feedback. Keep precision and access paths intact when restyling.
 5. **Prove the task works.** Use the relevant checks in [Evaluation](tips/evaluation.md). Judge a screenshot and a task walkthrough separately. Report what passed, what failed, and what could not be exercised.
+
+For a visual redesign, render the changed component in its default, selected, interrupted, and result states with the same real content. Compare the current and previous captures at viewing size, then operate the primary path. A polished list can still lose its visual hierarchy in a modal or lose its last successful undo after an ineligible action. Carry verified decisions into [the project design record](designbook/design-md.md).
 
 Before handing off a broad design task, try to disprove your strongest assumption. Choose the smallest realistic change that could make the next action wrong: an identically named item appears, focus moves during an update, an operation partly succeeds, or a filter hides a selected target. Follow the outcome into the next screen. Fix the highest-impact failure you observe and repeat that path. State what you exercised and what still depends on an actual device or user.
 

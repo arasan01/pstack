@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Gauge bench · Interface studies</title>
+    <link rel="stylesheet" href="studio/studio.css" />
+    <style>
+      :root {
+        --paper: #eef5f2;
+        --ground: #dbe6e2;
+        --ink: #143f42;
+        --soft: #d4e6df;
+        --accent: #284d57;
+        --display: system-ui, sans-serif;
+      }
+      .gauge {
+        position: relative;
+        height: 24px;
+        background: linear-gradient(to right, #e6c5ac 25%, #88baaa 25% 75%, #e6c5ac 75%);
+        margin: 16px 4px 3px;
+      }
+      .gauge span {
+        position: absolute;
+        top: -5px;
+        height: 34px;
+        border-left: 3px solid #192c28;
+      }
+      .ends {
+        display: flex;
+        justify-content: space-between;
+        font: 13px monospace;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <p>Precision manufacturing</p>
+          <h1>Gauge bench</h1>
+        </div>
+      </header>
+      <section class="surface" aria-label="Gauge bench">
+        <h2>Is the part within the specified diameter?</h2>
+        <div class="stage">
+          <div class="readout" id="diameter"></div>
+          <div class="gauge"><span id="needle"></span></div>
+          <div class="ends"><span>19.90 mm</span><span>20.10 mm</span></div>
+        </div>
+        <div class="controls">
+          <label
+            >Sample diameter <input id="reading" type="range" min="1990" max="2010" value="2004"
+          /></label>
+        </div>
+        <output id="result" aria-live="polite"></output>
+      </section>
+      <footer><a href="index.html">All interface studies</a></footer>
+    </main>
+    <script>
+      const byId = (id) => document.getElementById(id);
+      function inspect() {
+        const raw = Number(byId("reading").value);
+        byId("diameter").textContent = (raw / 100).toFixed(2) + " mm";
+        byId("needle").style.left = (raw - 1990) * 5 + "%";
+        byId("result").textContent =
+          (raw < 1995 ? "Below tolerance" : raw > 2005 ? "Above tolerance" : "Within tolerance") +
+          " · limits 19.95–20.05 mm inclusive.";
+      }
+      byId("reading").oninput = inspect;
+      inspect();
+    </script>
+  </body>
+</html>
