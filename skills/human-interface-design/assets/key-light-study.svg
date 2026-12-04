@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="510" height="140" viewBox="0 0 510 140" role="img" aria-labelledby="title desc">
+  <title id="title">Gain key lighting study</title>
+  <desc id="desc">Matched examples isolate a flat face, a raised satin cap with a lit rim and broad shadow, and a depressed cap with a darker rim and short shadow.</desc>
+  <defs>
+    <linearGradient id="satin" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#a8acaa"/><stop offset=".25" stop-color="#999e9b"/><stop offset="1" stop-color="#777e7a"/></linearGradient>
+    <linearGradient id="pressed" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#79807c"/><stop offset=".3" stop-color="#888e8a"/><stop offset="1" stop-color="#777d79"/></linearGradient>
+  </defs>
+  <rect width="510" height="140" rx="8" fill="#262b2b"/>
+  <g fill="#171b1b"><rect x="20" y="28" width="134" height="70" rx="9"/><rect x="188" y="28" width="134" height="70" rx="9"/><rect x="356" y="28" width="134" height="70" rx="9"/></g>
+  <rect x="25" y="32" width="124" height="56" rx="6" fill="#909692"/>
+  <rect x="193" y="38" width="124" height="56" rx="6" fill="#0f1313"/>
+  <rect x="193" y="32" width="124" height="58" rx="6" fill="#545c58"/>
+  <rect x="193" y="30" width="124" height="56" rx="6" fill="url(#satin)"/>
+  <path d="M197 32 Q198 31 201 31 H309 Q313 31 314 33" fill="none" stroke="#d6dad7"/>
+  <rect x="361" y="37" width="124" height="57" rx="6" fill="#414844"/>
+  <rect x="361" y="36" width="124" height="56" rx="6" fill="url(#pressed)"/>
+  <g font-family="system-ui,sans-serif" text-anchor="middle">
+    <g fill="#111716" font-size="15" font-weight="600"><text x="87" y="66">GAIN</text><text x="255" y="64">GAIN</text><text x="423" y="70">GAIN</text></g>
+    <g fill="#e3e8e6" font-size="13"><text x="87" y="122">Flat reference</text><text x="255" y="122">Satin · raised</text><text x="423" y="122">Satin · pressed</text></g>
+  </g>
+</svg>
