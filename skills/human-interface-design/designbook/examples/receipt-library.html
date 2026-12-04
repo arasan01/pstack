@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Receipt library · Interface study</title>
+<style>
+* { box-sizing: border-box }
+body { margin: 0; color: #202c2a; background: #f6f5f0; font: 16px/1.45 system-ui, sans-serif }
+main { max-width: 800px; margin: auto; padding: 20px }
+h1 { margin: 0; font: 32px/1.2 Georgia, serif }
+header, nav, .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px }
+header { justify-content: space-between; margin-bottom: 18px }
+button, input { font: inherit; color: inherit }
+button { border: 1px solid #87958b; background: white; border-radius: 5px; padding: 5px 10px; cursor: pointer }
+button:disabled { opacity: .55; cursor: default }
+:focus-visible { outline: 3px solid #3266a2; outline-offset: 2px }
+[aria-pressed=true], .primary { background: #215643; color: white }
+label.search { display: block; font-weight: 600; margin: 14px 0 4px }
+input[type=search] { width: 100%; border: 1px solid #87958b; border-radius: 5px; padding: 7px }
+ul { padding: 0; list-style: none }
+li label { display: flex; align-items: center; gap: 12px; padding: 10px; cursor: pointer; background: white; border-bottom: 1px solid #c3cbc2 }
+li label:has(:checked) { background: #e4eee5 }
+li input { width: 18px; height: 18px; accent-color: #215643; flex-shrink: 0 }
+.meta { display: block; font-size: .875rem; color: #44554c }
+.stamp { border: 1px solid #aca28f; background: #faf4df; width: 62px; padding: 7px 3px; text-align: center; font: bold 13px/1.2 Georgia,serif; flex-shrink: 0 }
+.actions { border-top: 1px solid #b5bfb5; padding-top: 12px }
+.actions span { flex: 1; min-width: 9em }
+#receipt:not(:empty) { margin-top: 16px; padding: 12px; background: #e8ede6; border-left: 4px solid #477052 }
+dialog { max-width: min(30rem, 94vw); border: 1px solid #506859; border-radius: 8px; padding: 20px }
+dialog h2 { margin: 0; font: 24px Georgia,serif } dialog::backdrop { background: #13251f78 }
+</style>
+<main>
+<header><h1>Receipt library</h1><nav aria-label="Folders"><button id="inbox">Inbox</button><button id="expenses">Expenses</button></nav></header>
+<label class="search" for="query">Search this folder</label><input id="query" type="search" placeholder="Merchant, date or filename">
+<ul id="items" aria-label="Receipts"></ul><div id="empty"></div>
+<div class="actions"><span id="count"></span><button id="review" class="primary">Review move</button></div>
+<section id="receipt" aria-label="Last move"></section><p id="notice" role="status"></p>
+<dialog id="confirm" aria-labelledby="prompt"><h2 id="prompt">Move to Expenses?</h2><p id="summary"></p><ul id="targets"></ul><details><summary>Study controls</summary><button id="updateReview">Simulate library update</button></details><div class="actions"><button id="cancel" autofocus>Cancel</button><button id="move" class="primary">Move to Expenses</button></div></dialog>
+<details><summary>Study controls</summary><button id="sync">Simulate a library update</button> <button id="reset">Reset example</button></details>
+</main>
+<script>
+const originals = [
+  {id: 'r1', name: 'Receipt.jpg', merchant: 'Juniper Cafe', date: 'May 12', amount: '$18.40'},
+  {id: 'r2', name: 'Receipt.jpg', merchant: 'North Rail', date: 'May 13', amount: '$42.00'},
+  {id: 'r3', name: 'Receipt.jpg', merchant: 'Juniper Cafe', date: 'May 14', amount: '$11.80', locked: true},
+  {id: 'r4', name: 'Invoice.jpg', merchant: 'Studio Supply', date: 'May 14', amount: '$26.50'}
+];
+const initial = { folder: 'Inbox', query: '', selected: [], moved: [], last: null, updated: false, pending: null };
+const storageKey = 'pstack.receipt-study.v1';
+let state = structuredClone(initial);
+try { state = JSON.parse(sessionStorage.getItem(storageKey)) || state } catch {}
+function library() {
+  if (!state.updated) return originals;
+  return [{id: 'r5', name: 'Receipt.jpg', merchant: 'Juniper Cafe', date: 'May 15', amount: '$18.40'}, ...originals.filter(r => r.id !== 'r1')];
+}
+const el = id => document.getElementById(id);
+function save() { try { sessionStorage.setItem(storageKey, JSON.stringify(state)) } catch {} }
+function description(r) { return [r.name, r.merchant, r.date, r.amount].join(' · ') }
+function visible() {
+  return library().filter(r => state.moved.includes(r.id) === (state.folder === 'Expenses') &&
+    description(r).toLowerCase().includes(state.query.toLowerCase().trim()));
+}
+function selected() { return visible().filter(r => state.selected.includes(r.id)) }
+function setCount() {
+  const n = selected().length;
+  el('count').textContent = n ? n + ' selected in ' + state.folder : 'No receipts selected';
+  el('review').disabled = !n;
+  el('review').hidden = state.folder !== 'Inbox';
+}
+function changeFolder(folder) {
+  if (state.folder === folder) return;
+  state.folder = folder; state.query = ''; state.selected = [];
+  el('notice').textContent = ''; render(); save();
+}
+function render() {
+  for (const name of ['Inbox', 'Expenses']) el(name.toLowerCase()).setAttribute('aria-pressed', String(state.folder === name));
+  el('query').value = state.query;
+  const rows = visible(); el('items').replaceChildren();
+  for (const r of rows) {
+    const li = document.createElement('li');
+    if (state.folder === 'Expenses') {
+      li.textContent = description(r); el('items').append(li); continue;
+    }
+    const label = document.createElement('label');
+    const check = document.createElement('input'); check.type = 'checkbox'; check.checked = state.selected.includes(r.id);
+    check.onchange = () => {
+      state.selected = state.selected.filter(id => id !== r.id);
+      if (check.checked) state.selected.push(r.id);
+      setCount(); save();
+    };
+    const amount = document.createElement('span'); amount.className = 'stamp'; amount.textContent = r.amount;
+    const title = document.createElement('span'); title.textContent = r.name;
+    const meta = document.createElement('span'); meta.className = 'meta';
+    meta.textContent = r.merchant + ' · ' + r.date + (r.locked ? ' · Shared copy' : '');
+    title.append(meta); label.append(check, amount, title); li.append(label); el('items').append(li);
+  }
+  el('empty').replaceChildren();
+  if (!rows.length) {
+    el('empty').append(state.query ? 'No matching receipts. ' : 'No receipts in this folder.');
+    if (state.query) {
+      const clear = document.createElement('button'); clear.textContent = 'Clear search';
+      clear.onclick = () => { el('query').value = ''; el('query').dispatchEvent(new Event('input')); el('query').focus() };
+      el('empty').append(clear);
+    }
+  }
+  setCount(); el('count').hidden = state.folder !== 'Inbox';
+  const receipt = el('receipt'); receipt.replaceChildren();
+  if (state.last) {
+    receipt.append(state.last.done.length + ' moved to Expenses. ');
+    for (const id of state.last.failed) {
+      const r = originals.find(item => item.id === id);
+      receipt.append(r.merchant + ' (' + r.date + ') stayed in Inbox. Shared copy is read-only. ');
+    }
+    if (state.last.done.length) {
+      const undo = document.createElement('button'); undo.textContent = 'Undo last move';
+      undo.onclick = () => {
+        state.moved = state.moved.filter(id => !state.last.done.includes(id));
+        state.last = null; render(); save(); el('query').focus();
+        el('notice').textContent = 'Moved receipts returned to Inbox.';
+      };
+      receipt.append(undo);
+    }
+  }
+}
+el('query').oninput = () => {
+  state.query = el('query').value;
+  const before = state.selected.length;
+  state.selected = selected().map(r => r.id);
+  el('notice').textContent = before === state.selected.length ? '' : 'Receipts outside the search were deselected.';
+  render(); save();
+};
+el('inbox').onclick = () => changeFolder('Inbox');
+el('expenses').onclick = () => changeFolder('Expenses');
+function openReview() {
+  const targets = state.pending;
+  const available = visible().map(r => r.id);
+  const missing = targets.filter(r => !available.includes(r.id));
+  el('move').disabled = missing.length > 0;
+  el('summary').textContent = missing.length ? 'The library changed. Cancel and review your selection before moving.' : targets.length + ' selected in Inbox. Shared read-only copies will stay here.';
+  el('targets').replaceChildren(...targets.map(r => {
+    const li = document.createElement('li'); li.textContent = description(r) + (!available.includes(r.id) ? ' · No longer available' : r.locked ? ' · Read-only' : ''); return li;
+  }));
+  if (!el('confirm').open) el('confirm').showModal();
+}
+el('review').onclick = () => { state.pending = selected(); save(); openReview() };
+function dismissReview() {
+  state.pending = null;
+  save();
+  el('confirm').close();
+  if (el('review').disabled) el('query').focus();
+}
+el('confirm').oncancel = event => { event.preventDefault(); dismissReview() };
+el('sync').onclick = () => {
+  state.updated = true;
+  const before = state.selected.length;
+  state.selected = selected().map(r => r.id);
+  render(); save();
+  el('notice').textContent = before !== state.selected.length ? 'Library updated. The May 12 receipt is no longer available. Review the remaining selection.' : 'Library updated.';
+};
+el('reset').onclick = () => { state = structuredClone(initial); render(); save(); el('notice').textContent = 'Example reset.'; el('query').focus() };
+
+el('updateReview').onclick = () => {
+  el('sync').click(); openReview();
+};
+el('cancel').onclick = dismissReview;
+el('move').onclick = () => {
+  const targets = selected();
+  const done = targets.filter(r => !r.locked).map(r => r.id);
+  const failed = targets.filter(r => r.locked).map(r => r.id);
+  state.pending = null; state.moved.push(...done); state.last = {done, failed}; state.selected = [];
+  el('confirm').close(); render(); save(); el('query').focus();
+  el('notice').textContent = done.length + ' moved. ' + failed.length + ' remained in Inbox.';
+};
+render();
+if (state.pending) openReview();
+</script>
+</html>

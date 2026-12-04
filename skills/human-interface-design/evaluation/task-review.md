@@ -11,6 +11,10 @@
 
 Screenshots establish visual hierarchy. Input handling, focus, recovery, and host integration require an interaction record. [Review checks](../tips/evaluation.md)
 
+## Break the assumption behind a passing task
+
+In a bulk move, a count of two after resuming can conceal a substituted object. Insert a look-alike ahead of the selected row, remove the original during review, and assert the two exact identities at the destination. Repeat with one read-only item and verify both folders after undo. The [receipt-library walkthrough](../designbook/receipt-library.md) supplies a runnable fixture and expected outcomes. Capture the wrong transition before adjusting spacing, color, or copy.
+
 ## Measure color contrast
 
 The [contrast calculator](../scripts/contrast.mjs) measures two opaque sRGB colors and compares their ratio with the AA threshold for normal-size text. Run `node skills/human-interface-design/scripts/contrast.mjs 767676 ffffff`. For transparency, images, and gradients, sample the composited background. Judge large text and nontext controls against their applicable criteria. [WCAG 2.2 · Contrast Minimum](https://www.w3.org/TR/WCAG22/#contrast-minimum)
