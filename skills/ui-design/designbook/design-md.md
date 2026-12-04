@@ -24,4 +24,4 @@ For a project using Google's DESIGN.md format, follow its [format specification]
 >
 > **Compact layout.** Keep the channel name, mute state and peak reading visible at the minimum supported dock width. Move routing details into the inspector. Verify by switching channels while one is muted.
 
-Pair that rule with the [inspector example](catalog.md) or a crop of the actual mixer. For handoff, trace one component from the document to its implementation and test one alternate state. In review mode, report drift and a proposed document or implementation change.
+Pair that rule with the [official platform examples](catalog.md) or a crop of the actual mixer. For handoff, trace one component from the document to its implementation and test one alternate state. In review mode, report drift and a proposed document or implementation change.
