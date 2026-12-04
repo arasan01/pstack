@@ -67,3 +67,37 @@ Follow a single node to its frequency on the horizontal axis. Compare the colore
 ![Matched flat, raised satin, and pressed satin gain keys](../assets/key-light-study.svg)
 
 Compare the upper rim and the contact shadow while holding the control shape constant. Trace the light direction, then distinguish physical travel from a persistent on/off value. [Lighting decisions and acceptance exercise](../visual-design/material-light.md)
+
+## Original interface studies
+
+These rendered examples isolate one decision at a time. Their dimensions and state labels belong to the examples.
+
+### Channel selection and keyboard focus
+
+![Music selected in a three-channel mixer, with focus on Muted and Music named in the inspector](../assets/studies/mixer.webp)
+
+Identify the row, the focused button, and the signal source independently. [Design decisions](design-md.md)
+
+### Reflow without splitting a pair
+
+![Wide and narrow time range inspectors keeping the same two time values side by side](../assets/studies/inspector.webp)
+
+Find the same two endpoints after the label moves. [Design decisions](../visual-design/composition.md)
+
+### Precision across inputs
+
+![Pointer and touch editors for the same EQ band, both set to 1,250 Hz](../assets/studies/frequency.webp)
+
+Compare the paths for stepping a value and entering an exact frequency. [Design decisions](../interaction/input-feedback.md)
+
+### Pending signal routes
+
+![Source-by-destination matrix with Mic 2 to Broadcast pending while other routes remain on or off](../assets/studies/routing.webp)
+
+Follow one source to one destination while confirmation is outstanding. [Design decisions](../components/patterns.md)
+
+### Recovery without retyping
+
+![Rename form before saving and after a connection failure with Room tone 02 retained and Retry available](../assets/studies/rename.webp)
+
+Compare the draft and the available action before and after a failed save. [Design decisions](../interaction/states.md)

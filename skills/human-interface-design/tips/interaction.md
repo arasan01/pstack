@@ -4,6 +4,10 @@
 
 Use when continuous parameters need both sweep and precision. Make pointer drag effective at normal speed, provide a slower movement if the host conventions support it, and keep a visible or discoverable exact path. Document keyboard steps, reset and edit cancellation. Parse and display user units deliberately. Long drags and pointer capture must end or cancel on interruption without leaving a stuck gesture. Check typed, dragged, automated, and reopened values at endpoints and on nonlinear scales.
 
+![Pointer and touch editors for the same EQ band, both set to 1,250 Hz](../assets/studies/frequency.webp)
+
+Starting at 1,250 Hz, ask for 1,260 Hz, then 1,253 Hz. The touch stepper covers the first edit in one tap. Direct entry covers the second on either surface. Check that both paths affect Bell 2 and share its undo history.
+
 ## Focus, panes and drag alternatives
 
 Place focus by task order, not paint order. Return it to a meaningful control when a popover closes or its owner disappears. Restore a predictable target after pane collapse and distinguish focus from selection. Use drag for arrangement when it maps to the work, but provide an equivalent command for moving or reordering items. Add a shortcut only if it does not conflict with the platform or host. Test dock changes, zoom, selection, and shortcuts with keyboard only.

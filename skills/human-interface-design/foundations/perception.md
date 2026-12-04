@@ -14,6 +14,10 @@ An unusual color or orientation can stand out quickly. If red marks warnings, se
 
 Recognizing a visible candidate places different demands on memory from recalling it unaided. Making someone memorize a route ID on one screen and enter it on the next makes them carry system state. Keeping input and output names together helps users spot a wrong pair visually. Practiced shortcuts have value too: listing a shortcut beside its menu item gives users a path from recognition to fast recall.
 
+![Windows NavigationView showing an icon rail with destination names hidden](../assets/screenshots/windows-compact.webp)
+
+Try naming the third rail destination before revealing its label in the [expanded reference](../designbook/platforms/windows.md). The compact view preserves position and shape, but a new user may need the missing word to recognize the destination. [Microsoft NavigationView](https://learn.microsoft.com/en-us/windows/apps/develop/ui/controls/navigationview)
+
 ## Fitts's law and the steering law
 
 Time to acquire a single pointing target depends on starting distance D and effective width W along the direction of approach. A common model is T = a + b log₂(1 + D/W), with a and b specific to the device and conditions. At D = 240 and W = 12 the difficulty term is about 4.39. At W = 24 it drops to about 3.46. These are comparative indices, not seconds. Enlarging the painted knob while leaving its effective width at 12 does not change the input geometry.

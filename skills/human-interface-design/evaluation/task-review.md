@@ -14,3 +14,7 @@ Screenshots establish visual hierarchy. Input handling, focus, recovery, and hos
 ## Measure color contrast
 
 The [contrast calculator](../scripts/contrast.mjs) measures two opaque sRGB colors and compares their ratio with the AA threshold for normal-size text. Run `node skills/human-interface-design/scripts/contrast.mjs 767676 ffffff`. For transparency, images, and gradients, sample the composited background. Judge large text and nontext controls against their applicable criteria. [WCAG 2.2 · Contrast Minimum](https://www.w3.org/TR/WCAG22/#contrast-minimum)
+
+![Rename form before saving and after a connection failure with Room tone 02 retained and Retry available](../assets/studies/rename.webp)
+
+Give the participant a rename task, interrupt the save, and restore connectivity. Compare their screen with the right-hand state. Record whether they can identify the unsaved draft and complete the retry, then reopen the item to verify persistence.

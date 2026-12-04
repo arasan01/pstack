@@ -22,6 +22,10 @@ Put `−9.9`, `−10.0`, `−∞`, and `Disconnected` in the same panel. A compo
 
 **Calibration sequence.** Inspect one magnified row, all 16 at actual size, and the panel in motion with real data. Check glyph shapes and focus edges in the first view, vertical scanning in the second, and flicker and tracking in the third. Record the inspection scale. Revert an attractive close-up change if it causes misattribution of warnings several columns away at actual size.
 
+![Music selected in a three-channel mixer, with focus on Muted and Music named in the inspector](../assets/studies/mixer.webp)
+
+Start at the pre-mute peak column and move down without following the row labels. Then trace Music across to the inspector. Column alignment supports comparison across channels, while the repeated name supports inspection of one channel.
+
 ## Identical-looking graphs can imply different decisions
 
 Compare temperatures A = 20→21°C and B = 20→30°C. If each panel independently autoscales from its minimum to its maximum, both lines rise at the same angle. To answer “Which changed faster?”, use the same time range, vertical scale, and plot height. Make the start and end values readable. Autoscaling can reveal small fluctuations in A's detail view. Label that axis range and avoid carrying the zoom into the comparison view.

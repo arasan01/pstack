@@ -11,3 +11,7 @@ Before drawing the screen, identify the target, edit buffer, committed value, an
 | Cancel or finish | Restore the appropriate committed value and return focus to a meaningful target. | After deletion, focus must not remain on an unusable control. |
 
 Trim this table to the actual task. For an audio parameter, specify gesture begin/end and automation updates from the host in place of a confirmation button. [Precision controls and meters](../tips/interaction.md)
+
+![Rename form before saving and after a connection failure with Room tone 02 retained and Retry available](../assets/studies/rename.webp)
+
+Compare the typed value before submission and after failure. The second form keeps the draft, names the failure and offers Retry. Confirm separately that cancellation restores the original and that retry sends only one save.

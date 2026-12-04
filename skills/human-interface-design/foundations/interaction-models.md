@@ -23,3 +23,7 @@ An OBS dock labeled “Scene B's Mic” suggests a microphone exclusive to B. If
 ## Slips and mistakes
 
 A slip occurs when the goal and plan are sound but execution goes astray. A mistake originates in the interpretation or plan. Muting an adjacent channel suggests a slip: inspect target spacing, unexpected row reordering, and ease of undo. Pressing the intended button to mute monitoring and accidentally silencing the broadcast suggests a mistake: enlarging the control leaves the scope mismatch intact. Make the target, route, and state understandable before activation.
+
+![Source-by-destination matrix with Mic 2 to Broadcast pending while other routes remain on or off](../assets/studies/routing.webp)
+
+Predict what changing the intersection of Mic 2 and Broadcast would do. The headers establish direction, while Pending explains why the output might still sound unchanged. A lit square alone would leave both the destination and the timing open to interpretation.

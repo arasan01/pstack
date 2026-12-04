@@ -10,6 +10,10 @@ A mouse cursor can approach a tiny EQ handle without covering the curve, and hov
 | Make a fine adjustment | Drag from the grabbed position. Offer the platform's discoverable fine-adjust modifier where appropriate. | After selection, provide a larger adjustment surface or a field for exact entry. Avoid requiring a second finger or a hidden long press for precision. | Enter the same exact frequency both ways, then undo. |
 | Navigate a scrollable control bank | Wheel over a value field can compete with page scrolling. Follow host conventions and make accidental changes reversible. | Keep a scrolling lane or use an explicit editing surface when vertical parameter adjustment and vertical scrolling compete. | Start a scroll on and beside a control. Check for unintended edits and trapped scrolling. |
 
+![Pointer and touch editors for the same EQ band, both set to 1,250 Hz](../assets/studies/frequency.webp)
+
+Compare the ways to change 1,250 Hz. A pointer can drag the value. The touch version exposes discrete steps outside the value, so the finger can lift between changes and leave the readout visible. Check acquisition and accidental repeats on hardware.
+
 Keep visual size independent from effective target size. Invisible expansion works only while neighboring targets remain distinguishable. For a dense mixer, increasing all hit regions until they overlap shifts the ambiguity into hit testing. Use a selected-channel detail view or a touch density option when the layout cannot accommodate separate targets. Retain keyboard activation, visible focus, and a route to exact entry across input changes.
 
 ## Why a button feels pressed
