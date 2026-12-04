@@ -1,9 +1,9 @@
 ---
-name: ui-design
+name: human-interface-design
 description: "Design, redesign, implement, or review app UI and interactions for iOS, iPadOS, macOS, Android, Windows, KDE/Qt, web, OBS docks, and DAW or audio plugins. Create, apply, review, and update a project DESIGN.md and illustrated UI catalogs. Use for workflows, layouts, dense workspaces, design systems, accessibility, or visual polish."
 ---
 
-# UI design
+# Human interface design
 
 Design for the work users do, the inputs they have, and the state they need to trust. A desktop mixer, a touch form, and a plugin editor do not share a density or navigation default.
 

@@ -13,4 +13,4 @@ Screenshots establish visual hierarchy. Input handling, focus, recovery, and hos
 
 ## Measure color contrast
 
-The [contrast calculator](../scripts/contrast.mjs) measures two opaque sRGB colors and compares their ratio with the AA threshold for normal-size text. Run `node skills/ui-design/scripts/contrast.mjs 767676 ffffff`. For transparency, images, and gradients, sample the composited background. Judge large text and nontext controls against their applicable criteria. [WCAG 2.2 · Contrast Minimum](https://www.w3.org/TR/WCAG22/#contrast-minimum)
+The [contrast calculator](../scripts/contrast.mjs) measures two opaque sRGB colors and compares their ratio with the AA threshold for normal-size text. Run `node skills/human-interface-design/scripts/contrast.mjs 767676 ffffff`. For transparency, images, and gradients, sample the composited background. Judge large text and nontext controls against their applicable criteria. [WCAG 2.2 · Contrast Minimum](https://www.w3.org/TR/WCAG22/#contrast-minimum)

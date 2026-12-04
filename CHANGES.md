@@ -4,7 +4,7 @@ This file is the release changelog, with one `## <version> - <title>` entry per 
 
 ## 0.11.3 - design app interfaces across platforms
 
-- Added `/skill:ui-design` for UI design and review across mobile, desktop, web, OBS, and DAW plugins. The designbook covers platform and host conventions, while targeted tips cover high-density layouts, precise controls, and verification.
+- Added `/skill:human-interface-design` for UI design and review across mobile, desktop, web, OBS, and DAW plugins. The designbook covers platform and host conventions, while targeted tips cover high-density layouts, precise controls, and verification.
 
 ## 0.11.2 - fix the first start of the PR tools
 

@@ -24,11 +24,11 @@ const repoRoot = fileURLToPath(new URL("..", import.meta.url));
 const skillsDir = join(repoRoot, "skills");
 
 describe("shared Agent Skills tree", () => {
-  test("public skills include poteto-mode and ui-design but exclude every principle leaf", () => {
+  test("public skills include poteto-mode and human-interface-design but exclude every principle leaf", () => {
     const skills = agentSkills(skillsDir);
     const pub = publicSkills(skillsDir);
     expect(pub).toContain("poteto-mode");
-    expect(pub).toContain("ui-design");
+    expect(pub).toContain("human-interface-design");
     for (const name of pub) {
       expect(name.startsWith("principle-")).toBe(false);
     }
