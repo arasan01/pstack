@@ -35,6 +35,9 @@ Read the foundation and the matching platform chapter. Add a domain chapter when
 | Tighten typography, spacing, alignment, and density | [Visual techniques](tips/visual.md) |
 | Refine focus, value controls, timelines, and real-time displays | [Interaction techniques](tips/interaction.md) |
 | Review a design or specify how to verify it | [Evaluation](tips/evaluation.md) |
+| Choose an aesthetic direction, compare visual character, or budget whitespace | [Composition and beauty](visual-design/composition.md) |
+| Adapt controls for touch, mouse, or pen and design press feedback | [Input and feedback](interaction/input-feedback.md) |
+| Use light, shadow, and material finish to convey depth or luxury | [Material and light study](visual-design/material-light.md) |
 | Set hierarchy, density, theme or motion | [Visual design](visual-design/system.md) |
 | Model editing, cancellation or external changes | [Interaction states](interaction/states.md) |
 | Choose a control and specify its behavior | [Component patterns](components/patterns.md) |

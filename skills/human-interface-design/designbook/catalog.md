@@ -37,3 +37,9 @@ Horizontal movement changes frequency. Moving a bell band vertically changes gai
 <a href="https://obsproject.com/kb/obs-studio-overview"><img width="420" alt="OBS Studio Mode displaying Preview and Program simultaneously in the official guide" src="https://i.imgur.com/rhS1Yjv.png?2"></a>
 
 Prepare the next scene on the left and monitor current output on the right. **Try it.** Record both scene names after selecting a different preview and immediately after triggering Transition. Operators must be able to identify the current output even when the next scene is obvious. [Designing for OBS](obs.md)
+
+## Material study · When does a key look pressed?
+
+![Matched flat, raised satin, and pressed satin gain keys](../assets/key-light-study.svg)
+
+Compare the upper rim and the contact shadow while holding the control shape constant. Trace the light direction, then distinguish physical travel from a persistent on/off value. [Lighting decisions and acceptance exercise](../visual-design/material-light.md)
