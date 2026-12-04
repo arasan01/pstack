@@ -2,6 +2,10 @@
 
 This file is the release changelog, with one `## <version> - <title>` entry per release, newest first.
 
+## 0.11.2 - fix the first start of the PR tools
+
+- `watch-pr` and `ship-pr` now start after installing their dependencies on first use. Previously, Bun could fail to find `commander` until you ran the command again.
+
 ## 0.11.1 - read the poteto-mode skill before working
 
 - The `poteto-mode` rule now tells the main session to read `/skill:poteto-mode` before following its workflow.

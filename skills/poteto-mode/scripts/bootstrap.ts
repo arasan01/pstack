@@ -59,4 +59,13 @@ export function ensureDependenciesInstalled(): void {
   }
 
   writeFileSync(installKeyPath, `${installKey}\n`);
+
+  // Bun can still fail to resolve packages installed after this process started.
+  if (process.platform !== "win32" && process.execve) {
+    return process.execve(process.execPath, process.argv, process.env);
+  }
+  const restart = Bun.spawnSync(process.argv, {
+    stdio: ["inherit", "inherit", "inherit"],
+  });
+  process.exit(restart.exitCode);
 }
