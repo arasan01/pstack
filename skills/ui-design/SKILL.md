@@ -1,11 +1,15 @@
 ---
 name: ui-design
-description: "Design, redesign, implement, or review app UI and interactions for mobile, desktop, web, OBS docks, and DAW or audio plugins. Use for workflows, layouts, dense workspaces, design systems, accessibility, or visual polish. UI設計、操作設計、高密度UIのレビューにも使う。"
+description: "Design, redesign, implement, or review app UI and interactions for mobile, desktop, web, OBS docks, and DAW or audio plugins. Create, apply, review, and update a project DESIGN.md and illustrated UI catalogs. Use for workflows, layouts, dense workspaces, design systems, accessibility, or visual polish. UI設計、操作設計、高密度UIのレビューにも使う。"
 ---
 
 # UI design
 
 Design for the work users do, the inputs they have, and the state they need to trust. A desktop mixer, a touch form, and a plugin editor do not share a density or navigation default.
+
+## Use the project DESIGN.md
+
+Start UI work by locating the applicable DESIGN.md and reading the sections for the target surface. Use its tokens, component states, and platform decisions when designing or reviewing. When asked to create or revise DESIGN.md, follow the [document workflow](designbook/design-md.md) and include small visual references where they clarify layout or behavior. For review, identify discrepancies and their user impact. Use the [illustrated UI catalog](designbook/catalog.md) to select or create a concrete example.
 
 ## Route by surface and problem
 
