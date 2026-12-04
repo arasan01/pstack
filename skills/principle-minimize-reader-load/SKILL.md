@@ -6,10 +6,10 @@ hide: true
 
 # Minimize Reader Load
 
-Reader load is the work a reader must do to understand code. It has two independent axes: layers to trace between the question and the answer, and hidden or mutable state to hold in their head. Guard both.
+Reader load is the work a reader must do to understand code. Consider two costs separately: how many layers the reader must trace to answer a question, and how much hidden or mutable state the reader must track.
 
-- Collapse layers that only forward: wrappers with one caller, adapters with no second implementation, pass-through methods. Inline them.
-- Shrink state scope: returns over mutations, locals over fields, fields over module state, module state over globals. Derive instead of sync.
+- Inline layers that only forward calls: wrappers with one caller, adapters with no second implementation, and pass-through methods.
+- Prefer return values to mutations. Prefer locals to fields, fields to module state, and module state to globals. Derive values instead of keeping copies in sync.
 - Name an invariant once at the boundary, not in every consumer.
 
-The test: can a new reader answer "where does X come from?" and "what can change X?" in under 30 seconds? If not, cut layers or cut state.
+Can a new reader answer "where does X come from?" and "what can change X?" in under 30 seconds? If not, remove layers or state.

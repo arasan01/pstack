@@ -6,4 +6,4 @@ hide: true
 
 # Exhaust the Design Space
 
-It also applies to product design decisions where user experience depends on feel, not logic.
+Compare competing prototypes for product design decisions too, when the right choice depends on how the interaction feels to the user rather than on logic alone.

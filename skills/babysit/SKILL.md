@@ -7,13 +7,13 @@ description: Watch an open PR, fix failing CI, handle straightforward review com
 
 Maintain a single PR using `gh` and the current session's tools.
 
-Inside poteto-mode, the **Babysit** playbook ([`../poteto-mode/playbooks/babysit.md`](../poteto-mode/playbooks/babysit.md)) supersedes this skill: it owns mode declaration, the merge frontier, stack safety, and the `watch-pr` watcher. This skill stays the standalone `/babysit` entry point for a single PR outside a poteto-mode run.
+Use the **Babysit** playbook ([`../poteto-mode/playbooks/babysit.md`](../poteto-mode/playbooks/babysit.md)) instead when working inside poteto-mode. The playbook owns mode declaration, the merge frontier, stack safety, and the `watch-pr` watcher. Outside poteto-mode, `/babysit` is the standalone entry point for one PR.
 
 ## When to use
 
-- There's an open PR and the user explicitly wants it kept green, and you are not already inside a poteto-mode run (the playbook owns that case).
+- Outside poteto-mode, use this skill when the user explicitly asks you to keep an open PR's checks passing.
 - The user invokes `/babysit` directly.
-- A subagent that opens a PR does NOT babysit — return to the parent and let the parent decide.
+- If you are a subagent that opens a PR, return to the parent without starting this workflow. The parent decides whether to start it.
 
 ## Steps
 
@@ -25,32 +25,32 @@ Inside poteto-mode, the **Babysit** playbook ([`../poteto-mode/playbooks/babysit
 
 2. **Triage in priority order.**
    - Merge conflicts (`mergeStateStatus == DIRTY`): run the **fix-merge-conflicts** skill. Force-push only if the branch is yours and not shared.
-   - Failing checks (`statusCheckRollup` entries with `conclusion: FAILURE`): run the **fix-ci** skill. Root-cause the failure; fix the underlying code or test; commit; push.
-   - Review comments: run the **get-pr-comments** skill for the summary, then act only on feedback you actually agree with. When a comment has a single mechanical answer — a rename, a guard clause, a formatting nit — make the edit and quote the comment in the commit message. When it hinges on a judgement call, or you can't tell what's being asked, don't guess: leave it and reply with what you would have done.
-   - Review-bot comments (Bugbot and similar automation): classify fix/dismiss/ask before acting, per [`bugbot-triage.md`](../poteto-mode/references/bugbot-triage.md). Ask by default on security, data, and high-severity findings.
+   - Failing checks (`statusCheckRollup` entries with `conclusion: FAILURE`): run the **fix-ci** skill. Find the root cause. Fix the underlying code or test, then commit and push.
+   - Review comments: run the **get-pr-comments** skill for the summary. Act only on feedback you agree with. If a comment has one mechanical answer, such as a rename, a guard clause, or a formatting change, make the edit and quote the comment in the commit message. If the comment calls for a judgment or the request is unclear, leave it unresolved and reply with what you would have done.
+   - Review-bot comments (Bugbot and similar automation): decide whether to fix, dismiss, or ask before you act. Follow [`bugbot-triage.md`](../poteto-mode/references/bugbot-triage.md). Ask by default on security, data, and high-severity findings.
 
-3. **Loop.** Monitor PR progress. Pick the check strategy from what you're watching:
-   - Active CI run: use `gh pr checks --watch` (it blocks until checks finish).
-   - Awaiting reviewer: 20–30 min heartbeat.
-   - Idle but want to catch new comments: periodic check.
+3. **Loop.** Choose how to check progress based on what is pending:
+   - While CI runs, use `gh pr checks --watch`. The command blocks until checks finish.
+   - While waiting for a reviewer, check every 20 to 30 minutes.
+   - If no jobs or reviews are pending but you want to catch new comments, check periodically.
 
 4. **When to stop.**
-   - Build is green, every comment resolved, branch merges cleanly → call it ready.
-   - You've run three rounds of fix → push → recheck and it still isn't fully green → stop, summarise what's still broken, and hand control back.
-   - The next fix would force a design choice → pause and put it to the user directly in chat.
+   - If the build is green, every comment is resolved, and the branch merges cleanly, report that the PR is ready.
+   - If checks are still not fully green after three rounds of fixing, pushing, and rechecking, stop. Summarize what is still broken and hand control back to the user.
+   - If the next fix requires a design decision, pause and ask the user in chat.
 
-5. **Report.** Summarize fixes applied, comments addressed, comments deferred (with reason), current PR status. Cite each commit by SHA.
+5. **Report.** List fixes, comments addressed, comments deferred and why, and the current PR status. Cite each commit by SHA.
 
 ## Hard rules
 
-- Don't rewrite history on a branch others may have pulled. If a rebase or force-push looks necessary, clear it with the user first.
-- Don't tweak a test's expected values just to get a pass. Only change an assertion when the behaviour genuinely changed and the assertion was pinned to the old behaviour.
+- Do not rewrite history on a branch others may have pulled. If a rebase or force-push looks necessary, get the user's approval first.
+- Do not change a test's expected values just to make it pass. Change an assertion only when behavior has changed and the assertion still expects the old behavior.
 - Never skip hooks (`--no-verify`).
 - Never bypass a failing check by marking it as not required.
-- `gh pr ready` only when all checks are green and no unresolved review comments remain.
+- Run `gh pr ready` only when all checks are green and no unresolved review comments remain.
 
 ## Cross-refs
 
-- Opening a PR does not start a babysit; inside poteto-mode the Babysit playbook owns the request and starts only when asked.
-- Use `interrogate` before opening if the diff is contested; once open, babysit takes over.
-- Use `unslop` on any prose you write here (PR comments, commit messages, status reports).
+- Opening a PR does not start this workflow. Inside poteto-mode, start the Babysit playbook only when asked.
+- If the diff is contested, use `interrogate` before opening the PR. After opening, use Babysit if the user asks for ongoing maintenance.
+- Use `unslop` on PR comments, commit messages, and status reports.

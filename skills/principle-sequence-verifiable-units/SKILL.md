@@ -6,8 +6,8 @@ hide: true
 
 # Sequence work into verifiable units
 
-Order work as small units that each end in a state you can check, and do not advance until the current one is green.
+Break the work into small units, each with a checkable result. Do not advance until the current unit passes its check.
 
-In a sweep, migration, or run of similar edits, each unit is a bracket: known-good state, one change, run the check, proceed. Run the per-unit check even when a tool does the edits.
+For a sweep, migration, or series of similar edits, start each unit in a known-good state. Make one change and run the check before moving on. Run the check even when a tool makes the edits.
 
-Deliver in the order that proves the work: the failing test first, then the fix. The subtraction before the reshape. The baseline before the treatment. Each commit lands on its own.
+Deliver the failing test before the fix, the removal before the redesign, and the baseline before the change you want to measure. Each commit must be able to land on its own.

@@ -7,22 +7,22 @@ description: Summarize authored commits over a user-specified time period into a
 
 ## Trigger
 
-Need a short, high-signal summary of work completed in a specific time range (for example: yesterday, last 3 days, or last week).
+Use when the user asks for a short summary of work completed in a specific time range (for example: yesterday, last 3 days, or last week).
 
 ## Workflow
 
-1. Resolve the requested time window into concrete dates.
-2. Read commits authored by the current git user email within that range.
+1. Determine the dates covered by the request.
+2. Read commits within that range whose author email matches the current Git user's email.
 3. Exclude merge commits and uncommitted changes.
-4. Synthesize the most important shipped changes into a concise status update.
-5. Include the actual date range used in the final summary.
+4. Summarize the most important shipped changes in a short status update.
+5. State the date range you used.
 
 ## Guardrails
 
-- Be extremely concise and information-dense.
+- Keep the summary as short as possible without losing important details.
 - Prioritize substantial behavior or architecture changes.
 - Omit cosmetic-only changes (formatting, imports, minor renames).
-- Do not infer intent or motivation. Describe changes functionally.
+- Describe what changed. Don't infer intent or motivation.
 
 ## Output
 

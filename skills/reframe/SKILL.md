@@ -3,13 +3,13 @@ name: reframe
 description: "Teach the expert words for what the operator is building, borrow words from neighboring fields that solved the same problem, then rewrite their description with them. Use for /skill:reframe."
 ---
 
-Teach the operator the expert words for what they are building. Start from their own files, code and description, not a summary.
+Teach the operator the terms experts use for what the operator is building. Start with the operator's files, code, and description, not a summary.
 
-If their description could name more than one problem, first list the two or three problems it could be, each with the one term that names it and the sign that would tell it apart from the others. Then teach the words for the most likely one and say why you picked it.
+If the description could refer to more than one problem, list the two or three possibilities first. For each, give the term that names the problem and one sign that distinguishes it from the others. Explain the terms for the most likely problem and say why you chose it.
 
-1. Give 8 to 12 terms, ranked by how much each would change what gets built. For each, give the word and its meaning in one plain sentence, the part of their description it names, one real project, paper or system that uses it that way, with a link, and what it lets them ask an agent for.
-2. Pick 2 or 3 neighboring fields that solved the same shape of problem under other names. For each, say what carries over, where the analogy breaks, and which terms come back.
-3. Name what they didn't mention but should care about.
+1. Give 8 to 12 terms. Rank them by how much each would change what the operator builds. For each term, define it in one plain sentence and point to the part of the description it names. Link to one real project, paper, or system that uses the term in that sense. Say what the term lets the operator ask an agent to do.
+2. Pick 2 or 3 related fields that solved a problem with the same structure under different names. For each, explain what applies here, where the comparison stops, and which terms the operator can use.
+3. Name important points the operator left out.
 4. Rewrite their description with the new words.
 
 Open every link and confirm it uses the term that way. Cut any citation you can't confirm. No padding.

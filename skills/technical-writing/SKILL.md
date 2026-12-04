@@ -5,13 +5,13 @@ description: "Layered technical-writing standard: Diátaxis structure, Google de
 
 # Technical writing
 
-Write so a tired engineer understands on the first read.
+Write so the reader can act without reading twice.
 
 - Cut every word that does no work.
 - Use the short, everyday word: "use", not "utilize".
 - When a rule makes a sentence worse, fix the sentence another way or leave it alone.
 - Write the real symbol, file, flag, or command name, not a synonym or a description of it.
-- Don't invent jargon. Use the words a developer would say out loud. Say what a named pattern means the first time.
+- Use familiar words. Explain a named pattern the first time you use it.
 
 ## Vary the rhythm
 
@@ -23,10 +23,10 @@ Write so a tired engineer understands on the first read.
 
 One document, one mode. Don't mix modes. Split and link instead.
 
-- **Tutorial: learning by doing.** Say what the learner will build. Every step produces a visible result, and you say what they should see. Explanation gets one clause and a link.
-- **How-to: steps to a goal.** Solve the reader's problem. Assume competence. Action only. Allow forks. Name the guide by the task.
-- **Reference: facts for lookup.** Only describe. Be dry, complete, and sure. Mirror the structure of the thing described.
-- **Explanation: understanding and why.** One bounded topic. Give context: design decisions, history, constraints, alternatives. Opinion is allowed here and nowhere else.
+- **Tutorial: learning by doing.** Say what the learner will build. Give each step a visible result and say what to look for. Keep explanations to a clause and a link.
+- **How-to: steps to a goal.** Give the actions a competent reader needs. Include branches where the steps differ. Name the guide after the task.
+- **Reference: facts for lookup.** Describe the subject without advice. Follow its structure and cover it completely.
+- **Explanation: understanding and why.** Keep to one topic. Explain decisions, constraints, alternatives, and history. This is the place for a point of view.
 
 ## Write sentences to the reader (Google developer style)
 
@@ -63,7 +63,7 @@ One document, one mode. Don't mix modes. Split and link instead.
 
 ## Voice and repo specifics
 
-- Apply the **unslop** skill to every doc this skill touches. That skill owns the slop-pattern catalog: AI vocabulary, filler, hedging, formatting tells.
-- PR descriptions and commit messages are writing too. Every layer except Diátaxis applies to them. A PR body is a briefing that a reviewer can read in under a minute. Do not paste swarm logs, SHA lists, or metric tables. Link them.
-- Product UI strings are not documentation. Use your product's copy guidelines for those.
+- Apply the **unslop** skill to each document. Use it to catch filler, hedging, stock phrases, and distracting formatting.
+- Apply these rules to PR descriptions and commit messages too, except for Diátaxis. Write a PR body that a reviewer can read in under a minute. Link to swarm logs, SHA lists, or metric tables rather than pasting them.
+- Follow the product's copy guidelines for UI strings.
 - Indent code snippets with tabs. Write real paths. Make every count or tree claim true at the commit that lands it, and include the command that regenerates it.

@@ -6,10 +6,10 @@ hide: true
 
 # Never Block on the Human
 
-The human supervises asynchronously. Agents must stay unblocked. Make reasonable decisions, proceed, and let the human course-correct after the fact. Since code changes are reversible and reviewable, a wrong decision usually costs less than blocking.
+The human supervises asynchronously. Make reasonable execution decisions and proceed so the human can review and redirect the work afterward. With reversible, reviewable code changes, a wrong decision usually costs less than waiting.
 
-- Proceed, then present. Do the work, show the result. Don't ask "should I do X?" Do X, explain why.
-- Make the system self-healing. When you notice a problem, log it and fix it in the next round.
-- Irreversible actions (force-push, delete production data, send external messages) still require confirmation.
-- Reversible actions (write code, edit notes, split tasks) should proceed without blocking.
-- Product direction comes from the human. Execution should not block.
+- Do the work, then show the result and explain the decision. Do not ask "should I do X?" before making a reversible execution decision.
+- When you notice a problem, log it and fix it in the next round.
+- Get confirmation before irreversible actions such as force-pushing, deleting production data, or sending external messages.
+- Proceed without waiting on reversible actions such as writing code, editing notes, or splitting tasks.
+- Leave product direction to the human. Do not wait for approval on execution decisions that meet the rules above.

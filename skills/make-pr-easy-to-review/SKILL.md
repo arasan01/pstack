@@ -5,15 +5,15 @@ description: Prepare PRs for review by cleaning noisy history, improving PR desc
 
 # Make PR Easy to Review
 
-Prepare a PR so a reviewer can quickly understand the intent, important files, and risk. The default goal is reviewability without behavior changes.
+Help the reviewer understand why the PR exists, where to start, and what could go wrong. By default, preserve code behavior.
 
 ## Workflow
 
-1. Resolve the target PR from the user-provided URL or current branch.
-2. Inspect commits, diff size, changed paths, generated files, and PR description.
-3. Identify reviewability issues: noisy commits, stale description, unrelated changes, mixed mechanical and logic changes, missing tests, or unclear reviewer entry points.
+1. Identify the target PR from the URL the user supplied or from the current branch.
+2. Inspect the commits, diff size, changed paths, generated files, and PR description.
+3. Look for commits that obscure the change, a stale description, unrelated changes, mechanical edits mixed with logic changes, missing tests, or no clear place to start the review.
 4. Propose a plan before rewriting history or force-pushing.
-5. Apply safe improvements, then verify the tree or diff still matches the intended code.
+5. Make safe changes, then verify that the tree or diff still matches the intended code.
 
 ## History Cleanup
 
@@ -25,15 +25,15 @@ git fetch origin <headRefName> <baseRefName>
 ORIGINAL_TREE=$(git rev-parse origin/<headRefName>^{tree})
 ```
 
-Good commit groupings usually follow dependency order:
+Group commits by dependency order where it makes sense:
 
-1. Schema/storage or generated API definitions.
+1. Schema or storage changes, or generated API definitions.
 2. Core logic.
 3. Wiring and integration.
-4. UI or surface behavior.
+4. UI or other user-visible behavior.
 5. Tests.
 
-After rewriting, verify content identity:
+After rewriting, verify that the tree still contains the same content:
 
 ```bash
 echo "Original tree: $ORIGINAL_TREE"
@@ -45,14 +45,14 @@ Do not push if the tree changed unintentionally.
 
 ## Reviewer Guidance
 
-When code behavior should stay untouched, prefer PR description and review notes:
+When code behavior must stay the same, prefer changes to the PR description and review notes:
 
-- Use the shared [Opening a PR description policy](../poteto-mode/playbooks/opening-a-pr.md) for intent, changed behavior, actual verification, and material risks or rollout instructions. Do not fill empty sections or copy the agent's execution diary into the PR.
+- Follow the shared [Opening a PR description policy](../poteto-mode/playbooks/opening-a-pr.md). Explain the intent, changed behavior, checks you ran, and any material risks or rollout instructions. Omit empty sections and the agent's step-by-step log.
 - Separate core changes from generated or mechanical changes only when that gives the reviewer a useful entry point.
 - Link issue trackers, dashboards, or design docs only when they explain a decision or provide relevant evidence the reviewer can access.
 
 ## Guardrails
 
-- Never hide meaningful behavior changes inside "cleanup".
+- Never hide meaningful behavior changes in a cleanup.
 - Do not bypass hooks unless the user explicitly asks.
-- If the PR is too large to make reviewable with notes, recommend splitting instead of polishing around the problem.
+- If notes cannot make a large PR practical to review, recommend splitting the PR.

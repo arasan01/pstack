@@ -5,11 +5,11 @@ description: Cut AI tells from any writing.
 
 # Unslop
 
-Edit text to remove AI patterns. Scan for the patterns below, then rewrite. Preserve meaning and match the intended tone.
+Look for the patterns below. Rewrite only where the change preserves the meaning and fits the intended tone.
 
-For Japanese text, also apply [deslop's Japanese prose rules](../deslop/references/japanese-prose.md). Read the reference directly; do not start a code-cleanup pass for a writing request.
+For Japanese prose, read and apply [deslop's Japanese prose rules](../deslop/references/japanese-prose.md). Do not run code cleanup for a writing request.
 
-Rule numbers are stable ids that other skills cite. A removed rule leaves a gap.
+Other skills cite these rule numbers. If you remove a rule, leave its number unused.
 
 - **3.** No trailing "-ing" phrases that add no fact ("highlighting...", "ensuring...").
 - **5.** No vague attributions ("experts believe"). Name the source or delete.

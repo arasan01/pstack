@@ -6,8 +6,8 @@ hide: true
 
 # Foundational Thinking
 
-Get the data shape right before writing logic. Define core types early, trace every access pattern, and choose structures that match the dominant paths. DRY the structure, not every line.
+Define core types before writing logic. Trace every access pattern and choose data structures that fit the most common paths. Deduplicate the structure, not every line.
 
-Before sharing state between actors, ask what happens if another actor modifies it concurrently. If the answer is not "nothing", isolate.
+Before sharing state between actors, ask what happens if another actor modifies that state at the same time. If the answer is anything other than "nothing", isolate the state.
 
-Scaffold first. Whatever helps every later phase (CI, tests, shared types) goes first, after removing dead code. Keep commits small and single-purpose.
+Remove dead code first. Then set up what every later phase needs, such as CI, tests, and shared types. Keep commits small and single-purpose.

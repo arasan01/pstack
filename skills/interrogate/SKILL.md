@@ -7,39 +7,39 @@ description: "Use for \"interrogate\", \"adversarial review\", \"multi-model rev
 
 Use the shared guidance in `skill:poteto-mode` within the accepted brief. Reading it does not start another workflow or select an agent or model.
 
-Independent adversaries try to break a change or design. Keep proven findings, report blocked risks separately, and do not apply fixes.
+Independent reviewers look for failures in a change or design. Report proven findings. List serious risks that cannot be tested in a separate section. Do not apply fixes.
 
 ## Frame
 
 Review what the user names. Otherwise, review the branch diff from its merge base with the base branch through the working tree, including relevant untracked files.
 
-State the intent in one paragraph from the user's message, commits, and PR description. Resolve uncertainty from available context before asking the user. Preserve the requested scope and stopping boundary. A review does not authorize fixes or a PR.
+Use the user's message, commits, and PR description to state the intent in one paragraph. Resolve uncertainty from available context before asking the user. Stay within the requested scope and stop where the brief says to stop. A review does not authorize fixes or a PR.
 
-The accepted brief and native policy determine responsibility, not invocation type. For an assigned review, reuse the parent's plan and valid grounding, review only the requested scope, and return the verdict without duplicating whole-task todos. A narrower brief does not grant permissions.
+Follow the accepted brief and native policy regardless of how the review started. For an assigned review, use the parent's plan and evidence that still applies. Review only the assigned scope and return a verdict without duplicating the parent's task list. A narrower brief does not grant permissions.
 
 ## Fan out
 
-Use arena Phase A steps 3 and 4 and Phase B to choose native runners and isolated output locations. Copy the scoped uncommitted changes into each worktree so every adversary reviews the same state. Keep the source tree read-only. If worktrees are unavailable, use isolated temporary outputs without modifying the source tree.
+Use arena Phase A steps 3 and 4 and Phase B to choose native runners and isolated output locations. Copy the scoped uncommitted changes into each worktree so every reviewer sees the same state. Keep the source tree read-only. If worktrees are unavailable, use isolated temporary outputs without modifying the source tree.
 
-Launch independent adversaries in one `task` call with entries in `tasks[]`, using `agent: "reviewer"` or user-configured review agents. Preserve native `modelRoles`, agent settings, `task.agentModelOverrides`, precedence, permissions, and fallback policy. Default to configured selection. Use a supported model override only for an explicit model comparison or named-model request after resolving available selectors. Disclose when distinct model families cannot be confirmed.
+Launch independent reviewers in one `task` call with entries in `tasks[]`. Use `agent: "reviewer"` or user-configured review agents. Preserve native `modelRoles`, agent settings, `task.agentModelOverrides`, precedence, permissions, and fallback policy. Use the configured selection by default. Override the model only for an explicit model comparison or a request for a named model, and only after checking which selectors are available and supported. Disclose when you cannot confirm that the reviewers used distinct model families.
 
-Give every adversary the scope, intent, relevant context paths, its isolated output path, and this brief:
+Give each reviewer the scope, intent, paths to relevant context, a path for isolated output, and this brief:
 
-> Break this change. Prove each finding against the real code with a failing test, repro, or command output. For a design or plan, run an isolated prototype or probe the current tree. Keep source files read-only and repros in your assigned worktree or temporary output. Do not apply fixes. Respect execution restrictions and do not touch unsafe or production environments.
+> Look for failures in the change. Prove each finding against the real code with a failing test, a reproduction, or command output. For a design or plan, run an isolated prototype or run a check against the current tree. Keep source files read-only and store reproductions in your assigned worktree or temporary output location. Do not apply fixes. Respect execution restrictions. Do not use unsafe or production environments.
 >
-> Report each finding with a title, code location, exact command and relevant setup, observed output, expected output required by the intent, and why the difference matters. Do not rerun an operator-reported failure just to confirm it. Cite the operator's execution evidence instead. Exclude preferences, speculative future failures, and claims without execution evidence. No findings is valid.
+> For each finding, give the title, code location, exact command and relevant setup, observed output, and output expected under the stated intent. Explain why the difference matters. Do not rerun an operator-reported failure just to confirm it. Cite the operator's execution evidence instead. Exclude preferences, speculative future failures, and claims without execution evidence. A report may have no findings.
 >
 > If a concrete, serious risk cannot be tested safely or execution is prohibited, report it separately as Unverified. Include its code path, impact, missing evidence, and blocker. Do not present it as a proven finding.
 
 ## Verify
 
-The root reviewer checks every finding's evidence and traces the failure to the intent. Do not accept a subagent's verdict or reviewer agreement as proof.
+The root reviewer checks the evidence for each finding and explains how the failure conflicts with the stated intent. Do not accept a subagent's verdict or reviewer agreement as proof.
 
-When safe and permitted, reproduce the failure in isolation with the reported command or an equivalent check that exercises the same behavior. Record the command actually run, observed output, and expected output. Treat operator-reported failures as ground truth. Inspect their evidence and code path without rerunning merely for confirmation.
+When safe and permitted, reproduce the failure in isolation. Use the reported command or an equivalent check of the same behavior. Record the command you ran, observed output, and expected output. Treat operator-reported failures as ground truth. Inspect the evidence and code path without rerunning the failure just to confirm it.
 
-Keep only findings whose execution evidence proves a failure that breaks the intent. Merge findings with the same root cause, preserving their evidence and adversary attribution. Drop incorrect, irrelevant, or unsupported claims with a reason. Keep concrete serious risks blocked by safety, permissions, or unavailable prerequisites under Unverified, never Findings.
+Keep only findings with execution evidence of a failure that conflicts with the intent. Merge findings with the same root cause. Keep their evidence and credit the reviewers who found them. Give a reason for dropping any incorrect, irrelevant, or unsupported claim. Put concrete, serious risks under Unverified, never Findings, when safety, permissions, or missing prerequisites prevent execution.
 
-Skip arena Phases C, D, and E. Keep every proven root cause rather than selecting one adversary's list. Stop after the report. Do not apply fixes.
+Skip arena Phases C, D, and E. Include every proven root cause, regardless of who found it. Stop after the report. Do not apply fixes.
 
 ## Output
 
