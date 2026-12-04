@@ -1,0 +1,40 @@
+---
+name: ui-design
+description: "Design, redesign, implement, or review app UI and interactions for mobile, desktop, web, OBS docks, and DAW or audio plugins. Use for workflows, layouts, dense workspaces, design systems, accessibility, or visual polish. UI設計、操作設計、高密度UIのレビューにも使う。"
+---
+
+# UI design
+
+Design for the work users do, the inputs they have, and the state they need to trust. A desktop mixer, a touch form, and a plugin editor do not share a density or navigation default.
+
+## Route by surface and problem
+
+Read the foundation and the matching platform chapter. Add a domain chapter when the task calls for it. Open only the tips relevant to the decision.
+
+| When | Read |
+| --- | --- |
+| Define tasks, hierarchy, states, component contracts, or accessibility | [Foundations](designbook/foundations.md) |
+| Design for iOS, iPadOS, Android, or foldables | [Mobile](designbook/mobile.md) |
+| Design for macOS, Windows, KDE, or a compact Qt/Fusion-style desktop | [Desktop](designbook/desktop.md) |
+| Design a browser application, dashboard, or data table | [Web](designbook/web.md) |
+| Build an OBS dock, source, filter, or live production surface | [OBS](designbook/obs.md) |
+| Build a DAW editor, audio plugin, mixer, or parameter surface | [DAW and plugins](designbook/daw.md) |
+| Derive patterns from how expert applications are used | [Pro workspace case studies](designbook/pro-workspaces.md) |
+| Tighten typography, spacing, alignment, and density | [Visual techniques](tips/visual.md) |
+| Refine focus, value controls, timelines, and real-time displays | [Interaction techniques](tips/interaction.md) |
+| Review a design or specify how to verify it | [Evaluation](tips/evaluation.md) |
+| Compare external skills or trace a recommendation back to its source | [Source notes](designbook/sources.md) |
+
+For example, an OBS filter with metering needs Desktop + OBS + the metering tip. A web-based DAW editor needs Web + DAW + the relevant host contract, not mobile navigation by default.
+
+## Work the task
+
+1. **Ground it.** Identify the main task, current design system, platform and host, smallest usable surface, inputs, and consequences of a wrong action. For an existing UI, inspect the relevant screen and its implementation. Mark behavior you cannot observe as unverified.
+2. **Design the flow and states.** Trace a normal task and its interruption or recovery path. Specify what users can see, edit, commit, and undo. Identify the owner of each state, especially when preview, live output, host automation, or a remote session can disagree.
+3. **Choose the layout and controls.** Compare alternatives only where the choice changes the workflow. Preserve useful conventions and use native or existing components first. Keep information needed for the next decision visible. Let input method, task frequency, scanability, and available space determine density.
+4. **Refine the presentation.** Use typography, contrast, grouping, and semantic tokens to reinforce the hierarchy. Add decoration and motion only when they clarify, express a requested character, or give useful feedback. Keep precision and access paths intact when restyling.
+5. **Prove the task works.** Use the relevant checks in [Evaluation](tips/evaluation.md). Judge a screenshot and a task walkthrough separately. Report what passed, what failed, and what could not be exercised.
+
+For design, return the task flow, important states, layout or control decisions, and how to verify them. For review, give the most consequential findings first, each with the observed evidence, user impact, and a proposed fix. Implement only when the request includes it.
+
+This skill owns UI structure, behavior, appearance, and usability. [Architect](../architect/SKILL.md) covers software boundaries and data ownership beyond the UI. [Deslop](../deslop/SKILL.md) covers code and prose cleanup, not the merits of a visual direction.
