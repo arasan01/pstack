@@ -6,7 +6,6 @@ hide: true
 
 # Guard the Context Window
 
-**Why:** Context overflow degrades reasoning quality, creates compression artifacts, and halts progress.
+When context overflows, reasoning quality drops, compression can distort information, and work can stop.
 
-**Pattern:**
-- **Size phases and cap scope.** Limit files per phase, set turn budgets, account for mechanism costs.
+Limit the number of files and turns per phase. Account for the context each mechanism consumes.

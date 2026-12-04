@@ -9,11 +9,11 @@ Draw how a TLA+ system moves between states or how a Lean 4 proof works. Use wor
 
 ## Run
 
-Replace `<skill dir>` with the installed skill's directory. On macOS or Linux, the launcher picks Node 22.18 to 22.x, Node 23.6 or later, Bun 1.1.5 or later, or Deno 2.0 or later from `PATH`. The first positional argument selects Lean 4 mode if it ends in `.lean`. Otherwise, pass a `.tla` file.
+Replace `<skill dir>` with the installed skill's directory. On macOS or Linux, the launcher picks Node 22.18 to 22.x, Node 23.6 or later, Bun 1.1.5 or later, or Deno 2.0 or later from `PATH`. Pass a `.lean` file as the first positional argument for Lean 4 mode. Otherwise, pass a `.tla` file.
 
-Use a new or empty output folder. On native Windows, the folder must not exist, and you run `statechart.ts` directly with Bun or Node.
+Use a new or empty output folder. On native Windows, choose a folder that does not exist and run `statechart.ts` directly with Bun or Node.
 
-Run only trusted inputs and dependencies when the request authorizes execution. Lean elaboration, Lake setup, and `--view` modules can run code. A scratch directory keeps output out of the repository; it does not isolate execution. For a read-only explanation of untrusted input, inspect the source without running the compiler or view.
+Run only trusted inputs and dependencies when the request authorizes execution. Lean elaboration, Lake setup, and `--view` modules can run code. A scratch directory keeps output out of the repository. It does not isolate execution. For a read-only explanation of untrusted input, inspect the source without running the compiler or view.
 
 ### TLA+ models
 
@@ -30,13 +30,13 @@ bun "<skill dir>/scripts/statechart.ts" SPEC.tla [--config FILE] [--view FILE] [
 node --disable-warning=ExperimentalWarning "<skill dir>/scripts/statechart.ts" SPEC.tla [--config FILE] [--view FILE] [--out DIR]
 ```
 
-Without `--config`, the command uses `SPEC.cfg` beside the spec. Without `--out`, it writes to `SPEC-chart` beside the spec. `--tactics` applies only to Lean 4 and exits `2` on a TLA+ input.
+Without `--config`, the command uses `SPEC.cfg` beside the spec. Without `--out`, it writes to `SPEC-chart` beside the spec. Use `--tactics` only with Lean 4. The command exits `2` if you pass it with a TLA+ input.
 
 If TLC or Java is missing, the command installs both with mise and needs network access. To use an existing installation, set `TLA2TOOLS` to the path of `tla2tools.jar` and, if Java is not on `PATH`, set `JAVA` to the Java executable.
 
 ### Lean 4 proofs
 
-Run against a `.lean` file pinned to Lean `v4.34.1`, or a standalone `.lean` file with no `lean-toolchain`. On macOS or Linux, run:
+Use a `.lean` file pinned to Lean `v4.34.1` or a standalone `.lean` file with no `lean-toolchain`. On macOS or Linux, run:
 
 ```sh
 "<skill dir>/scripts/statechart" FILE.lean THEOREM [--view FILE] [--tactics] [--out DIR]
@@ -49,10 +49,10 @@ bun "<skill dir>/scripts/statechart.ts" FILE.lean THEOREM [--view FILE] [--tacti
 node --disable-warning=ExperimentalWarning "<skill dir>/scripts/statechart.ts" FILE.lean THEOREM [--view FILE] [--tactics] [--out DIR]
 ```
 
-- `THEOREM` takes a full declaration name or a unique dotted suffix in `FILE.lean`. Unsafe declarations and declarations that are not theorems exit `2`.
+- `THEOREM` takes a full declaration name or a unique dotted suffix in `FILE.lean`. The command exits `2` if the declaration is unsafe or is not a theorem.
 - Point `--out` at a scratch folder outside the repo. By default, the command writes to `<short-theorem>-proof` beside `FILE.lean`.
 - `--view FILE` labels `lemmas.mmd` and `proof.mmd`. `--tactics` shows raw Lean tactic lines inside `proof.mmd` boxes.
-- `--config` applies only to TLA+ and exits `2` on a Lean 4 input.
+- Use `--config` only with TLA+. The command exits `2` if you pass it with a Lean 4 input.
 - The runner checks `LEAN_SYSROOT` first, then `lean` and `lake` on `PATH` from the package root. On macOS and Linux with x64 or ARM64, it can then install the pinned release with mise `http:lean`. On native Windows, provide Lean and Lake through `LEAN_SYSROOT` or `PATH`. The runner rejects any other Lean pin or version.
 - For a Lake package, copy the package to a temporary folder first. The runner calls `lake setup-file` in the package, which writes `.lake/` and may create `lake-manifest.json` if the package has no manifest.
 
@@ -74,7 +74,7 @@ Put the reader's state labels, arrow labels, phases, colors, and title in a `--v
 
 Label each state with what the reader can see or cares about, such as "Paying" or "Lease held, write pending". Keep variable names out of labels. In `vars`, a TLA+ sequence is an object with keys from 1, so `v.pc[1]` is `pc[1]`. A set is an array.
 
-Export `step(action, from, to)` to label arrows from the TLC action name and the before and after `vars`. Write what the reader sees happen, such as "you press play" or "the connection fails". Leave code and TLA+ action names out of labels. Give actions the same label when they produce the same chart transition so they share one arrow.
+Export `step(action, from, to)` to label arrows. The function takes the TLC action name and the `vars` before and after the step. Describe what the reader sees, such as "you press play" or "the connection fails". Leave code and TLA+ action names out of labels. Give actions the same label when they produce the same chart transition so they share one arrow.
 
 When a step requires a condition, append it in the reader's words in brackets, such as `you press play [while the file loads]`. In a regions chart, omit brackets for other regions. The command adds those conditions, such as `[when Offline]`, and custom brackets replace them. When an unlabeled value decides the target state, name the outcome, such as "the roster read fails".
 
@@ -86,9 +86,9 @@ The view can also export these:
 
 Make `state()`, `group()`, and `step()` depend only on their arguments. The command calls `state()` and `group()` at most once per model state and `step()` at most once per step. It reuses those answers in the chart and `report.md`.
 
-The chart does not draw a step that stays in one label. Split a label when the reader must see such a step.
+The chart omits steps whose start and end states have the same label. Split a label when the reader must see such a step.
 
-Aim for 20 arrows or fewer. First use coarser `state()` labels. Merge values that behave alike and drop details the reader does not need, such as a pending call whose return changes nothing. Keep every bug-path state and every mark. Never turn `breaks` into `mayBreak` or merge states that break different rules. If the chart is still too busy, return `null` from `step()` for unneeded steps, such as a reset from every state or a step that duplicates another arrow. When you hide steps, follow these rules:
+Aim for 20 arrows or fewer. First use coarser `state()` labels. Merge values that behave alike and drop details the reader does not need, such as a pending call whose return changes nothing. Keep every bug-path state and every mark. Never turn `breaks` into `mayBreak` or merge states that break different rules. If the chart still has too many arrows, return `null` from `step()` for unneeded steps, such as a reset from every state or a step that duplicates another arrow. When you hide steps, follow these rules:
 
 - Keep each chart state reachable by arrows from a start state.
 - Keep at least one arrow out of each chart state that has a step out in the model.
@@ -98,7 +98,7 @@ Aim for 20 arrows or fewer. First use coarser `state()` labels. Merge values tha
 ### Read the TLA+ report
 
 - A state gets `breaks` when every model state behind it breaks a rule, and `mayBreak` when only some do. The Legend can list several rules under one mark. In the hand-off, say which state breaks which rule. In a regions chart, a state gets a mark when every combination of region states that includes it can break a rule. When a combination can break a rule and none of its states has a mark, every state in that combination gets a mark.
-- TLC explores beyond states that break rules, so the chart can show what happens after a bug. An unbounded model can run without end. Keep constants small or add a `CONSTRAINT`.
+- TLC explores beyond states that break rules, so the chart can show what happens after a bug. TLC might never finish exploring an unbounded model. Keep constants small or add a `CONSTRAINT`.
 - With `VIEW` or `SYMMETRY`, TLC counts equivalent states as one representative. An arrow may point to that representative rather than the state the step reaches. `report.md` notes when it does.
 - TLC checks rules on states beyond a `CONSTRAINT` or `ACTION_CONSTRAINT`, but does not explore those states or check them for deadlock. The chart shows an out-of-bound state only when a shortest bug path ends there, and `report.md` gives that path. TLC also checks rules after a step that `ACTION_CONSTRAINT` excludes, even when another path reaches the next state. The chart shows an excluded step only when a shortest bug path ends with it.
 - The command runs TLC with one worker on the config as written. When a rule breaks, it drops that rule and runs TLC again until no rule breaks. Each rerun stops at 100,000 distinct states. If a rerun reaches that limit or stops on an error, `report.md` lists unchecked rules under "Rules not checked" and the chart leaves them unmarked. Those rules may hold or break. Remove broken rules from the config or shrink the model to check them. The module that enforces the limit changes TLC's variable order, so a `PROPERTY` rerun can find a different counterexample.
@@ -142,7 +142,7 @@ Only exits `0` and `1` write output files. Tactic extraction elaborates package 
 
 Show `chart.mmd` for TLA+, or `lemmas.mmd` first and `proof.mmd` when the reader needs the tactic breakdown for Lean 4. Show Mermaid text in `mermaid` code blocks.
 
-The TLA+ chart has a budget of 500 states, counted by TLC on the config as written. Above 500 states, the command draws only bug paths. When no rule breaks, it writes no `chart.mmd`. It still checks the rules, and `report.md` gives the state count and any bug paths. Shrink the model to draw the whole graph.
+The full TLA+ chart is limited to 500 states, as counted by TLC on the config as written. Above 500 states, the command draws only bug paths. If no rule breaks above that limit, it writes no `chart.mmd`. The command still checks the rules, and `report.md` gives the state count and any bug paths. Shrink the model to draw the whole graph.
 
 When the reader asks for an image or the chart is too large to read as text, [render it with Pele](references/render.md). Use another renderer only if the reader asks for it.
 

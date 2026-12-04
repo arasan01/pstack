@@ -8,9 +8,9 @@ hide: true
 
 When two or more fixes that share one premise have failed the same gate, suspect the premise, not the fixes.
 
-- Write the premise down: the one sentence every failed fix assumed.
+- Write down the premise as one sentence that states what every failed fix assumed.
 - Test it before the next fix. Choose an observation that would differ if the premise were false.
-- If the evidence contradicts the premise, look for what the failures share that it did not predict. If the evidence points to the cause, remove it instead of compensating for it.
+- If the evidence contradicts the premise, look for a pattern common to the failures that the premise did not predict. If the evidence points to the cause, remove the cause instead of compensating for it.
 
 Do not start the next fix before the premise is written down and tested.
 

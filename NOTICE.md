@@ -2,13 +2,13 @@
 
 This package is a port of upstream MIT-licensed work. The port's modifications and additions are (c) 2026 Michael Denyer and are also released under the [MIT license](LICENSE). All upstream copyright notices and license terms are preserved.
 
-This distribution is maintained as the private [arasan01/pstack](https://github.com/arasan01/pstack) hard fork, canonicalized as an installable Oh My Pi (OMP) package. The original port's and upstream projects' copyright notices and licenses remain unchanged.
+The [arasan01/pstack](https://github.com/arasan01/pstack) hard fork packages pstack for Oh My Pi (OMP). The original port's and upstream projects' copyright notices and licenses remain unchanged.
 
 ## Upstream sources
 
 | Component | Upstream | Copyright | License | License file |
 | --- | --- | --- | --- | --- |
-| `skills/poteto-mode/`, `skills/architect/`, `skills/arena/`, `skills/automate-me/`, `skills/figure-it-out/`, `skills/how/`, `skills/interrogate/`, `skills/reflect/`, `skills/show-me-your-work/`, `skills/tdd/`, `skills/typescript-best-practices/`, `skills/unslop/`, `skills/why/`, `skills/principle-*/` | [cursor/plugins/pstack @ e46364b](https://github.com/cursor/plugins/tree/e46364b8be46000b7df0f260550cd712afbb8d36/pstack) | (c) 2026 Lauren Tan | MIT | [LICENSE](LICENSE) |
+| `skills/poteto-mode/`, `skills/architect/`, `skills/arena/`, `skills/better-days/` (combines `automate-me` and `reflect`), `skills/figure-it-out/`, `skills/how/`, `skills/interrogate/`, `skills/show-me-your-work/`, `skills/tdd/`, `skills/typescript-best-practices/`, `skills/unslop/`, `skills/why/`, `skills/principle-*/` | [cursor/plugins/pstack @ e46364b](https://github.com/cursor/plugins/tree/e46364b8be46000b7df0f260550cd712afbb8d36/pstack) | (c) 2026 Lauren Tan | MIT | [LICENSE](LICENSE) |
 | `skills/deslop/` | [cursor/plugins/cursor-team-kit/skills/deslop @ e46364b](https://github.com/cursor/plugins/tree/e46364b8be46000b7df0f260550cd712afbb8d36/cursor-team-kit/skills/deslop) | (c) 2026 Cursor | MIT | [LICENSE-cursor-team-kit](LICENSE-cursor-team-kit) |
 | `skills/nuclear-code-quality-review/` | [cursor/plugins/cursor-team-kit/skills/thermo-nuclear-code-quality-review @ e46364b](https://github.com/cursor/plugins/tree/e46364b8be46000b7df0f260550cd712afbb8d36/cursor-team-kit/skills/thermo-nuclear-code-quality-review), consolidated with the matching local `nuclear-code-quality-review` rubric | (c) 2026 Cursor | MIT | [LICENSE-cursor-team-kit](LICENSE-cursor-team-kit) |
 | `skills/make-pr-easy-to-review/` | [cursor/plugins/cursor-team-kit/skills/make-pr-easy-to-review @ e46364b](https://github.com/cursor/plugins/tree/e46364b8be46000b7df0f260550cd712afbb8d36/cursor-team-kit/skills/make-pr-easy-to-review) | (c) 2026 Cursor | MIT | [LICENSE-cursor-team-kit](LICENSE-cursor-team-kit) |

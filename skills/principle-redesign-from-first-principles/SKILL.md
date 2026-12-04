@@ -6,11 +6,11 @@ hide: true
 
 # Redesign From First Principles
 
-When integrating a change, don't bolt it onto the existing design. Redesign as if the requirement had been a foundational assumption from the start.
+Treat the new requirement as part of the original design instead of adding it as an exception to the current design.
 
-- Read all affected files and understand the current design
-- Ask: "if we were writing this from scratch with this new requirement, what would we build?"
-- Propagate the change through every reference: types, docs, examples, rationale sections
-- Think about the whole redesign, then deliver it incrementally
+- Read all affected files and understand the current design.
+- Ask what you would build from scratch if the new requirement had always applied.
+- Update every affected reference, including types, docs, examples, and rationale sections.
+- Plan the whole redesign before delivering it in increments.
 
-This is the method for preserving option value when integrating changes into an existing design.
+This keeps future design choices open when you change an existing system.

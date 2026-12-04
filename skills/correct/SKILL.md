@@ -5,27 +5,27 @@ description: "Find the mistakes agents keep repeating in this repo and make each
 
 # Correct
 
-The operator keeps correcting agents in this repo for the same mistakes. Change the repo so the next agent can't make them.
+When the operator corrects agents for the same mistakes, change the repository so agents cannot repeat them.
 
-Assume every contributor is an agent that sees only the files it opened, copies the nearest example, and takes the shortest path that compiles. Design the repo so a change that looks right from one file is right for the whole repo.
+Assume every contributor is an agent that sees only the files it opens, copies the nearest example, and takes the shortest path that compiles. Make the change that looks right from one file correct for the whole repository.
 
 ## Find the mistake classes
 
-First, read recent commits, reverts, review comments, agent instruction files, and comments that explain workarounds. Group the mistakes into classes. A class counts once it has happened twice.
+Read recent commits, reverts, review comments, agent instruction files, and comments that explain workarounds. Group similar mistakes. Count a class only after you find two instances.
 
 ## Fix each class at the highest level that works
 
-1. **Eliminate it with architecture.** Give each piece of state one owner and each task one supported way. Hide internals so the wrong import fails. Replace hand-synced lists with one source of truth. Delete old ways and dead code an agent would copy.
-2. **Enforce it with types so the bad state can't be written.** If bad code still compiles, add a lint or CI check whose error names the file, type, or function to use instead. If the pattern is already common, fail only when a change adds more.
-3. **Test the behavior.** Fix or delete any test that still passes when the behavior it checks breaks, or that fails when only the internals change.
-4. **Write docs or agent rules last, only for judgment calls.** Nothing fails when an agent skips them.
+1. **Eliminate the mistake through architecture.** Give each piece of state one owner and each task one supported method. Hide internals so incorrect imports fail. Replace lists that need manual synchronization with one authoritative list. Delete obsolete methods and dead code that an agent might copy.
+2. **Use types to make invalid states impossible to express.** If incorrect code still compiles, add a lint or CI check. The error must name the file, type, or function to use instead. If the pattern is already common, fail only when a change adds more instances.
+3. **Test the behavior.** Fix or delete tests that pass when the behavior breaks or fail when only the internals change.
+4. **Write docs or agent rules last, and only for judgment calls.** Skipping prose instructions does not cause a check to fail.
 
 ## Fix and prove
 
-Then fix the most frequent classes now, one commit each. Prove each new check fails on a real past mistake. Run the same command locally and in CI. Exceptions go on the offending line with a reason, an expiry date, and a human's approval.
+Fix the most frequent classes now. Make one commit per class. Prove that each new check fails on a real past mistake. Run the same command locally and in CI. Put exceptions on the offending line and include a reason, an expiry date, and a human's approval.
 
 ## Keep the rule table
 
-Last, keep a table in the agent instruction file that pairs each rule with what enforces it. When the operator corrects you, fix the mistake and add the rule. If the rule was already there and nothing enforces it, that's a repeat, so fix it at the highest level in the same change. Drop a rule once its mistake can't happen.
+Keep a table in the agent instruction file that pairs each rule with its enforcement. When the operator corrects you, fix the mistake and add the rule. If the rule already exists and nothing enforces it, treat the mistake as a repeat. Fix it at the highest level that works in the same change. Remove a rule once the mistake it describes cannot happen.
 
-**Reply:** each class with its evidence, the level you picked, and why a higher level didn't work.
+Report each class, its evidence, the level you chose, and why a higher level did not work.

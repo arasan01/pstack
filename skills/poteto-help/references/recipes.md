@@ -1,52 +1,56 @@
-# Prompts worth copying
+# プロンプト例
 
-Swap in the real paths, skills, and done checks. Informal wording works.
+`<…>` は実際のパスやスキル名、完了の条件に置き換えてください。普段の言葉で頼んでかまいません。
 
-## Understand
+## 調査と理解
 
-- `/poteto-mode read <thread>. restate the underlying issue in your own words, in plain english.`
-- `/in-your-own-words <long or messy ask>`
-- `/sharpen <the prompt you're about to send>`
-- `/poteto-mode investigate why <symptom>. give me what we know, what data you used, and your best hypotheses. don't change any code yet.`
-- `use /how to understand <subsystem>. then use /why to find out why it broke recently.`
-- `/recall my work on <topic> from last week, then read <issue>.`
-- `/teach me why you implemented it this way and not <other way>. what did you trade off?`
-- `/poteto-mode take over this branch. read the decision log, find what's done, and continue. don't redo finished work.`
+- `/skill:poteto-mode <スレッド> を読んで。結局どこが問題なのか、自分の言葉で分かりやすく説明して。`
+- `/skill:in-your-own-words <うまくまとまっていない依頼文>`
+- `/skill:sharpen <これから送るプロンプト>`
+- `/skill:poteto-mode <症状> の原因を調べて。分かったこと、調査に使ったデータ、有力な仮説を教えて。コードはまだ変えないで。`
+- `/skill:how <サブシステム> の動きを調べて。そのあと skill:why で、なぜ最近動かなくなったのか調べて。`
+- `/skill:recall 先週 <話題> について何をしていたか確認してから、<Issue> を読んで。`
+- `/skill:teach なぜ <別のやり方> を選ばず、この方法で実装したのか教えて。何を優先して、何を諦めた？`
+- `/skill:poteto-mode このブランチの作業を引き継いで。判断の記録を読んで、終わった分はやり直さず続きから進めて。`
 
-## Build
+## 実装と修正
 
-- Bug: `/poteto-mode <symptom>. repro first, then fix and verify.`
-- Bug in an app: `/poteto-mode repro this with /verify. if it repros on main, fix it and show me a video as proof.`
-- Bug with a cheap test: `/poteto-mode repro <bug> first. if there's a cheap test path, /tdd it. then fix and rerun.`
-- Feature: `/poteto-mode add <behavior>. <current output> stays byte-identical. verify both.`
-- Refactor: `/poteto-mode move <code> into one module, zero behavior change. record the current output first and prove it's unchanged after.`
-- Perf: `/poteto-mode <operation> takes <time> on <fixture>. trace it, fix the measured cause, show me before and after.`
+- 不具合: `/skill:poteto-mode <症状> をまず再現してから、修正して動作を確認して。`
+- アプリの不具合: `/skill:poteto-mode skill:verify でこの不具合を再現して。main で再現したら直して、修正後の動きを動画で見せて。`
+- すぐ試せる不具合: `/skill:poteto-mode まず <不具合> を再現して。手元ですぐ確かめられるなら、skill:tdd で先に失敗するテストを書いて。修正したら同じテストをもう一度実行して。`
+- 機能追加: `/skill:poteto-mode <追加したい動作> を実装して。<既存の出力> は1バイトも変えず、新しい動作と既存の出力を両方確かめて。`
+- リファクタリング: `/skill:poteto-mode <コード> を1つのモジュールにまとめて。動作は変えないで。変更前の出力を記録して、変更後も同じことを確認して。`
+- 性能: `/skill:poteto-mode <テストデータ> だと <操作> に <時間> かかる。どこに時間がかかっているか測って原因を直し、修正前後の測定結果を見せて。`
 
-## Design and plan
+## 設計と計画
 
-- `/poteto-mode prototype a few options for <feature>. take screenshots or videos for me to compare.`
-- `/poteto-mode we need <feature>. /architect it first, and answer open questions with prototypes. let me review before proceeding.`
-- `/poteto-mode write a tutorial for how i would use <new package> first. then /teach me why it beats the current one.`
-- `ask /arena for a second opinion on this thread and our approach.`
-- `/poteto-mode turn this design into a plan. small verifiable PRs, each with its own verification steps.`
-- `/poteto-mode plan the migration of <library> to <target>. small verifiable PRs. the result must match the original exactly, bugs included.`
+- `/skill:poteto-mode <機能> の試作をいくつか作って。見比べられるようにスクリーンショットか動画を見せて。`
+- `/skill:poteto-mode <機能> を追加したい。まず skill:architect で設計して、判断がつかないところは試作で確かめて。実装は始めず、先に設計を見せて。`
+- `/skill:poteto-mode まず <新しいパッケージ> の使い方をチュートリアルにして。そのあと skill:teach で、今のパッケージよりどこが良いのか説明して。`
+- `/skill:arena このスレッドと今の進め方について、別の視点から意見を聞かせて。`
+- `/skill:poteto-mode この設計を実装計画にして。小さなPRに分けて、PRごとに何をどう確認するか書いて。`
+- `/skill:poteto-mode <ライブラリ> を <移行先> に移す計画を立てて。PRごとに確認できるように分けて。既存の不具合も含めて、移行前とまったく同じ動作にして。`
 
-## Review and ship
+## レビューとマージ
 
-- `/interrogate the whole branch, but skeptically. don't change anything yet. no nitpicks unless it's a real bug or regression.` Read Intent, the execution-backed Findings, and the Dropped list. Treat Unverified risks as unproven, not as verified bugs. Any reproduction that writes files belongs in an isolated worktree or temporary output, not the reviewed repo.
-- `/create-formal-verification-skill prove <property> holds in <module>, even when <steps> interleave or retry.` After merges or refactors in that code: `/maintain-formal-verification-skill`.
-- `/swarm check every package under <dir> against its check script. one worker per package. one report.`
-- `/poteto-mode open the pr. small ordered commits, evidence in the description.`
-- `/poteto-mode babysit this pr. get it green.` For status only: `/poteto-mode check on pr <number>. anything outstanding?`
-- `/poteto-mode land the stack.`
+- `/skill:interrogate このブランチの差分を全部レビューして。コードはまだ変えないで。実際の不具合やデグレにつながる指摘に絞って。` 何を確かめるかは `Intent`、実行で裏づけが取れた指摘は `Findings`、除外した指摘は `Dropped` に出ます。`Unverified` は未検証です。再現でファイルを書き出すなら、レビュー対象のリポジトリ外にある隔離した作業ツリーか一時ディレクトリを使います。
+- `/skill:create-formal-verification-skill <モジュール> で <手順> が入り交じったり再試行されたりしても、<性質> が成り立つことを証明して。` 対象コードをマージやリファクタリングで変えたあとは `/skill:maintain-formal-verification-skill` を使います。
+- `/skill:swarm <ディレクトリ> の全パッケージで、それぞれの検証スクリプトを実行して。1パッケージを1エージェントに任せて、結果は1つにまとめて。`
+- `/skill:poteto-mode PRを作って。コミットは小さく分けて順序を整え、PR本文に検証結果を載せて。`
+- `/skill:poteto-mode このPRを Babysit で追って、CIが通るところまで進めて。` 状況だけ知りたいときは `/skill:poteto-mode PR <番号> の今の状況を教えて。まだ対応が必要なことはある？`
+- `/skill:poteto-mode このPRスタックを順番にマージして。`
 
-## Away and back
+## 離席と再開
 
-- `/poteto-mode im going to bed. <goal> in a fresh worktree off <base>. done means <checks>. keep a decision log. don't ask me before committing. keep going until done. if you're truly stuck after a few hours, stop and write up why.`
-- `/show-me-your-work catch me up on what you did last night.` Read its Attention section first.
-- `/ketchup` catches you up on this chat since your last message and lists every call that waits on you.
-- `/ketchup-video` catches you up in a silent video with a short subtitle below each slide. The waiting calls stay as text under the video.
-- `/poteto-mode full autopilot on this queue. each item is independent.`
-- `/poteto-mode autopilot these changes but stack them, don't ship. i'll land the stack.`
-- `/reflect capture what we learned so the next run doesn't repeat it.` Approve only edits that change a future decision.
-- `/bro` restates the last reply in plain words.
+- `/skill:poteto-mode 少し離席する。<ベース> から新しい作業ツリーを作って、<目標> を実現して。<確認項目> が全部通ったら完了。判断は記録して、コミット前に聞かなくていい。完了まで続けて。数時間進めても行き詰まっていたら、理由を書いて止めて。`
+- `/skill:show-me-your-work 昨晩の作業がどこまで進んだか教えて。` 先にスキルの `Attention` 節を読みます。
+- `/skill:ketchup` は、前のメッセージから何が変わったかと、自分の判断を待っていることをまとめます。
+- `/skill:ketchup-video` は同じ振り返りを、スライドに短い字幕を付けた無音動画で見せます。判断待ちの項目は動画の下に書き出します。
+- `/skill:poteto-mode この作業一覧を Autopilot-full で進めて。各項目は独立している。`
+- `/skill:poteto-mode この変更を Autopilot-stack で積んで。マージは自分でやるので、そちらではしないで。`
+- `/skill:bro` は直前の返答を分かりやすい言葉で言い直します。
+
+## 個人スキルの見直し
+
+- 普段は `/skill:better-days` だけで使えます。今の会話と最近の関連作業を読み返し、あとで役立つ知識や対処法を拾います。関連スキルがあれば修正案を出し、なければ `~/.agents/skills/better-days-<topic>/` に新しく作る案を出します。保存は承認後です。
+- `arasan01/pstack` に反映したいときは `/skill:better-days better-days-<topic> を upstream に反映して` と頼みます。この場合だけ、バージョンを上げてPRを作ります。

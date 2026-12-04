@@ -5,19 +5,17 @@ description: "Spawn the comment-sicko subagent, fix accepted findings, and offer
 
 # No comments
 
-Spawn comment-sicko. Act on accepted findings.
-
-Defer to comment-sicko's fresh perspective.
+Ask comment-sicko for an independent review and give weight to its judgment. Act only on findings you accept.
 
 ## Scope
 
-Use the caller's files or diff. Otherwise use the current diff against the base branch, default `main`, including the working tree.
+Review the files or diff the caller supplied. Otherwise, review the current diff against the base branch, including the working tree. Use `main` if no base branch is specified.
 
 ## Steps
 
-1. Spawn native `task` with `agent: "comment-sicko"` when that specialist is exposed. Otherwise use `agent: "reviewer"` with the portable instructions at `skill://poteto-mode/references/agents/comment-sicko.md`. Resolve that URI through native `read`, not a path relative to the target project's working directory. Pass the scope and an explicit report-only, no-edits brief. Do not restate its rules.
-2. Inspect the report and reject edits outside the assigned scope or deletions without evidence. A keep survives only when its constraint is current and outside our control. Trace the named symbol or call; use `skill:why` when keeping it depends on the decision history. Check missed lint and TypeScript suppressions and retain actionable `MUST KILL` flags for code that hides correctness or safety issues. Restore only exact exceptions proven in scope, then rerun one rejected report on a narrower brief if needed.
-3. Fix trivial accepted flags directly by deleting a dead path, dropping a parameter, or using the real API. If any fix needs a shape, run `/architect` once for the accepted set and surrounding code. Stop at the sketch. Architect shapes. Step 4 implements.
-4. Implement the smallest root-cause fix in scope. Remove every named workaround. If the root cause is out of scope, land the smallest in-scope fix and report the rest open. The **principle-fix-root-causes** and **principle-redesign-from-first-principles** skills guide intent only. Neither authorizes widening the fence nor fixing instances outside it. Never bolt on symptom guards.
-5. Constraint comments say `do not remove`, `do not change wording`, or `talk to X before changing`. Leave keeps about things we cannot change. Offer the cheapest in-scope type, runtime, test, or CI lint. Wait for interactive approval. Unattended and eval require caller pre-approval. If approved, encode then delete. Otherwise delete, report the constraint open, and sketch out-of-scope work.
-6. Report the deletion count, restored comments, reruns, architect sketch, fixes, encoding offers, encodings, unenforced constraints, and other open work.
+1. Call native `task` with `agent: "comment-sicko"` if that specialist is available. Otherwise, use `agent: "reviewer"` with the instructions at `skill://poteto-mode/references/agents/comment-sicko.md`. Open the URI with native `read`. Do not resolve it relative to the target project's working directory. Give the reviewer the scope and explicitly ask for a report without edits. Do not restate the reviewer's rules.
+2. Inspect the report. Reject edits outside the assigned scope and deletions that lack evidence. Keep a comment only if it describes a current constraint you cannot control. Trace the named symbol or call. Use `skill:why` if deciding whether to keep it depends on the decision history. Check for lint and TypeScript suppressions the reviewer missed. Retain actionable `MUST KILL` flags for code that hides correctness or safety issues. Restore only the exact exceptions you can prove within scope. If needed, rerun one rejected review with a narrower brief.
+3. Fix straightforward accepted findings by deleting a dead path, dropping a parameter, or using the API directly. If any fix needs a design, run `/architect` once for the accepted findings and the surrounding code. Stop the architecture work after the sketch. Implement the fix in step 4.
+4. Implement the smallest root-cause fix within scope. Remove every named workaround. If the root cause is outside scope, make the smallest fix you can within scope and report what remains open. Use **principle-fix-root-causes** and **principle-redesign-from-first-principles** as guidance, not permission to expand the scope or fix instances outside it. Do not add guards that only mask symptoms.
+5. Constraint comments include `do not remove`, `do not change wording`, or `talk to X before changing`. Keep comments that describe constraints you cannot change. Offer the least costly way to enforce the constraint within scope: a type, a runtime check, a test, or a CI lint rule. In interactive runs, wait for approval. Unattended runs and evals require the caller's approval in advance. If approved, enforce the constraint before deleting the comment. Otherwise, delete the comment, report that the constraint remains unenforced, and outline any work outside scope.
+6. Report the deletion count, restored comments, reruns, architecture sketch, fixes, proposed and implemented enforcement, unenforced constraints, and other open work.

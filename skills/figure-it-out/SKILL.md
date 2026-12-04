@@ -7,49 +7,49 @@ description: "Design an auditable playbook when no narrower one fits: a large mi
 
 Use the shared guidance in `skill:poteto-mode` within the accepted brief. Reading it does not start another workflow or select an agent or model.
 
-When the task matches no playbook, design one. The deliverable before any code is the workflow itself: a sequence of phases that scales rigor to the task, runs the scientific method, and leaves a decision trail a human can audit after stepping away.
+When no playbook fits the task, design one before writing code. Define phases with checks suited to the risk. Test each hypothesis and record the decisions so a reviewer can audit the work later.
 
 ## Start
 
-Read the Principles section of **poteto-mode**. The accepted brief and native policy determine which work you coordinate or perform. Reflect that work in the existing plan. For an assigned subtask, reuse the parent plan and grounding, and design or execute only the assigned part without duplicating whole-task todos. Invocation type grants no additional authority or permissions.
+Read the Principles section of **poteto-mode**. The accepted brief and native policy determine which work you coordinate or perform. Record that work in the existing plan. If you have an assigned subtask, reuse the parent's plan and grounding. Design or execute only your assigned part without duplicating whole-task todos. The invocation type does not grant additional authority or permissions.
 
 ## Phase A: Frame
 
-Ground first, then commit. Don't start the run until you can state:
+Investigate the current state before committing to the run. Do not start until you can state all of the following:
 
-- The definition of done as a falsifiable predicate (the **prove-it-works** principle skill).
-- Scope, quantified: rough units and effort, plus the blockers grounding surfaced.
-- The rigor level, biased high. One-way doors and high blast radius get more. Reversible low-stakes steps get less. Rigor is gates and artifacts, not "try harder".
+- A testable condition that can show whether the work is done or not, per the **prove-it-works** principle skill.
+- An estimate of the units of work and effort, plus any blockers you found.
+- The required checks and artifacts. Default to more rigor. Use stricter checks for irreversible decisions and changes with wide effects. Use fewer checks for reversible, low-risk steps.
 
-Present the framing and tradeoffs before committing to a long run. Reversible work proceeds (the **never-block-on-the-human** principle skill), but a multi-hour run earns one checkpoint.
+Present the framing and tradeoffs before committing to a long run. Proceed with reversible work per the **never-block-on-the-human** principle skill, but include one checkpoint for a run that takes several hours.
 
 ## Phase B: Design the workflow
 
-Decompose into atomic, independently-landable units. Sequence riskiest-unknown-first. Scaffold and verification come before features (the **foundational-thinking** principle skill).
+Split the work into self-contained units that can land independently. Investigate the riskiest unknown first. Set up the foundation and verification before adding features, per the **foundational-thinking** principle skill.
 
-For a program spanning several PRs, name the dependency order, the owner and acceptance evidence for each unit, and which publication or landing actions the operator authorized. Inspect the current artifact, head, and base before accepting a unit. Keep those records in the existing plan and PRs.
+For work that spans several PRs, state the dependency order, the owner and acceptance evidence for each unit, and which actions the operator authorized for publication or landing. Inspect the current artifact, head, and base before accepting a unit. Keep those records in the existing plan and PRs.
 
-- Build the verification harness before the work, with the baseline captured from the pre-change state, so the check reads as "old value vs new value".
-- For one-way-door decisions, use `skill:architect` and compare alternatives through `skill:arena` when the choice is large or contested. Skip a design round when the shape is already settled.
-- Decide what fans out. Parallelize only across seams, and give each worker its own worktree or branch (the **separate-before-serializing-shared-state** principle skill). Don't over-fan. Subagent delegation follows native agent policy.
-- Write the designed phase list down. That list is what the human reviews.
+- Set up the verification tools and record the baseline before starting the work. Compare the old and new values.
+- For irreversible decisions, use `skill:architect`. Compare alternatives through `skill:arena` when the choice is large or contested. Skip the design round when the design is already settled.
+- Run only independent units in parallel. Give each worker its own worktree or branch, per the **separate-before-serializing-shared-state** principle skill. Use only as many workers as the work needs. Follow native agent policy for delegation.
+- Record the phases you designed so the human can review them.
 
-When execution is authorized, add the designed steps to the existing plan. Run the assigned units under the Phase C loop discipline, and weave the Phase D log through them, a row as each step lands. A workflow-design-only request returns the designed playbook and stops.
+When execution is authorized, add the steps to the existing plan. Run the assigned units as described in Phase C and add a Phase D log row as each step lands. For a workflow-design-only request, return the playbook and stop.
 
 ## Phase C: Run the loop
 
-Each unit is an experiment. State the hypothesis, make the smallest change, measure against the predicate on the real artifact, keep it if it advanced, revert it if it didn't. Apply the **sequence-verifiable-units** principle skill, verifying each unit before starting the next instead of batching checks at the end.
+For each unit, state the hypothesis and make the smallest change. Check the completion condition against the real artifact. Keep the change if it moves the work toward that condition. Otherwise, revert it. Verify each unit before starting the next, per the **sequence-verifiable-units** principle skill.
 
-- Verify by inspecting the artifact, never a self-report. When something passes too easily, suspect the observation method before the system.
-- Pair delegated work with a judge. If a worker games the gate, reset and harden the contract. If the gate itself is wrong, fix the gate in its own change rather than routing around it.
-- A verdict is VERIFIED, NOT VERIFIED, or INCONCLUSIVE. Inconclusive is not a pass. Don't hide a negative.
+- Check the artifact itself rather than relying on a self-report. If a check passes unexpectedly easily, question the measurement before drawing conclusions about the system.
+- Assign a judge to delegated work. If a worker satisfies the check without meeting the requirement, reset the work and tighten the contract. If the check itself is wrong, fix it in a separate change. Do not bypass it.
+- Record one verdict: VERIFIED, NOT VERIFIED, or INCONCLUSIVE. An inconclusive result does not count as a pass. Report negative results.
 
 ## Phase D: Keep the audit trail
 
-Log the run via the **show-me-your-work** skill. figure-it-out's work is usually ambitious enough to commit the trail so the reviewer can read it in the PR. The trail plus the diff is what lets the human come back and trust the work.
+Log the run with the **show-me-your-work** skill. Work that uses this playbook usually warrants committing the log so the reviewer can read it in the PR. The log explains the decisions behind the diff.
 
 ## Phase E: Verify and hand back
 
-Check the whole against the Phase A predicate on the real product, not just the harness. Encode any recurring correction as a gate, a lint rule, a check, or a script (the **encode-lessons-in-structure** principle skill).
+Check the Phase A completion condition on the whole product, not only on the verification tools. If the same correction recurs, enforce it with a gate, a lint rule, a check, or a script, per the **encode-lessons-in-structure** principle skill.
 
-**Reply:** the playbook you designed, the rigor level and why, the decision-trail path, what's verified against the predicate, and what's still open.
+Return the playbook, the chosen level of rigor and why, and the path to the decision log. State which parts of the completion condition you verified and what remains open.

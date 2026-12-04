@@ -4,10 +4,10 @@ import { mkdirSync, mkdtempSync, rmSync, symlinkSync, utimesSync, writeFileSync 
 import { tmpdir } from "node:os";
 import { basename, dirname, join } from "node:path";
 
-import { candidates, findTranscript, openingPrompt } from "../skills/reflect/scripts/find-transcript.mjs";
+import { candidates, findTranscript, openingPrompt } from "../skills/poteto-mode/scripts/find-transcript.mjs";
 import { removeDuring } from "./remove-during.mjs";
 
-const script = join(import.meta.dir, "../skills/reflect/scripts/find-transcript.mjs");
+const script = join(import.meta.dir, "../skills/poteto-mode/scripts/find-transcript.mjs");
 const noNode = spawnSync("node", ["--version"]).status !== 0;
 
 const ompHeader = (cwd = process.cwd(), id = "s-1") =>
@@ -25,7 +25,7 @@ afterEach(() => {
 });
 
 function tempDir() {
-  const dir = mkdtempSync(join(tmpdir(), "reflect-"));
+  const dir = mkdtempSync(join(tmpdir(), "find-transcript-"));
   fixtures.push(dir);
   return dir;
 }

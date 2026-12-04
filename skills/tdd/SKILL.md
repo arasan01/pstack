@@ -5,16 +5,16 @@ description: "Use only when the user explicitly asks for TDD, a failing test, or
 
 # TDD Bug Fix
 
-When fixing a bug with a clear, cheap test path, make the broken behavior executable before changing production code. The goal is a focused regression test that fails before the fix and passes after it.
+When you can reproduce a bug with a focused, inexpensive test, write a regression test before editing production code. The test must fail before the fix and pass after it.
 
-Do not force a test when it would be impractical. If the available test would require broad harness setup, brittle mocks, slow end-to-end infrastructure, production-only state, vague reproduction steps, or large unrelated fixture churn, skip adding a new test and use the closest useful verification instead.
+If a test would require extensive setup, brittle mocks, slow end-to-end infrastructure, production-only state, unclear reproduction steps, or large unrelated fixture changes, do not add it. Use the closest useful verification instead.
 
 ## Workflow
 
 1. **Understand the bug.** Identify the intended behavior, current behavior, affected path, and smallest observable reproduction.
-2. **Choose the narrowest executable check.** Prefer the closest unit, component, integration, or regression test already used for that codepath. If no practical test path is obvious, do not create one from scratch just to satisfy the workflow.
+2. **Choose the narrowest executable check.** Prefer the closest unit, component, integration, or regression test the code path already uses. If no practical option is obvious, do not create a test setup just to follow this workflow.
 3. **Write the failing test first.** Add the smallest focused test that would have caught the bug. The test should encode intended behavior, not mirror the current implementation.
-4. **Run the new test before fixing.** Confirm it fails for the intended reason. Quote the failure content, not the assertion line: an exception, an empty result against a literal, and the predicted mismatch all print red, and only the last one proves the test measures the bug. If it passes or fails for an unrelated reason, correct the test or reproduction before editing the implementation.
+4. **Run the new test before fixing.** Confirm it fails for the intended reason. Quote the actual error or mismatch rather than the assertion line. An unexpected exception or an unrelated empty result can fail the same assertion. Only the predicted mismatch proves that the test measures the bug. If the test passes or fails for another reason, correct the test or reproduction before editing the implementation.
 5. **Fix the bug.** Make the smallest production change that satisfies the intended behavior while preserving nearby contracts.
 6. **Rerun the regression test.** Confirm the test now passes.
 
@@ -29,13 +29,13 @@ Prefer no new test over a bad test. A bad test is one that mostly tests mocks, e
 - Do not change tests merely to match a wrong implementation.
 - Do not weaken existing assertions unless the expected behavior has genuinely changed and the reason is clear.
 - Keep the regression test focused on the bug. Avoid broad fixture churn or unrelated coverage expansion.
-- If the bug is flaky, make the test deterministic where possible and document the signal being locked down.
-- If the bug exposes a broader class of failures, first land the focused regression path, then consider additional sibling coverage.
+- If the bug is flaky, make the test deterministic if possible. Document the observable result the test checks.
+- If the bug exposes a broader class of failures, land the focused regression check first. Then consider covering related cases.
 
 ## Final Response
 
-Report the evidence, not just the outcome:
+Report the verification evidence:
 
-- Name the failing-before test or executable check and quote the failure it produced, trimmed to the diff.
-- Name the passing-after test run and any nearby validation performed.
-- If failing-before evidence could not be demonstrated, state why and describe the closest regression check used instead.
+- Name the test or executable check that failed before the fix. Quote the relevant part of its failure.
+- Name the test run that passed after the fix and any nearby validation you performed.
+- If you could not show a failure before the fix, explain why and describe the closest regression check you used instead.

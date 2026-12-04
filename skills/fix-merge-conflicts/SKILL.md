@@ -7,15 +7,15 @@ description: Resolve merge conflicts non-interactively, validate build and tests
 
 ## Trigger
 
-Branch has unresolved merge conflicts and needs a reliable path to a buildable state.
+Use this skill when a branch has unresolved merge conflicts and needs to build again.
 
 ## Workflow
 
-1. Detect all conflicting files from git status and conflict markers.
-2. Resolve each conflict with minimal, correctness-first edits.
-3. Prefer preserving both sides when safe. Otherwise, choose the variant that compiles and keeps public behavior stable.
-4. Regenerate lockfiles with package manager tools instead of hand-editing.
-5. Run compile, lint, and relevant tests.
+1. Identify every conflicting file from git status and the conflict markers.
+2. Make the smallest correct edit to resolve each conflict.
+3. Preserve changes from both sides when safe. Otherwise, choose the version that compiles and keeps public behavior stable.
+4. Use the package manager to regenerate lockfiles instead of editing them by hand.
+5. Compile the code, run the linter, and run the relevant tests.
 6. Stage resolved files and summarize key decisions.
 
 ## Guardrails
