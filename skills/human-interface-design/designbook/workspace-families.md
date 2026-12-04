@@ -142,4 +142,6 @@ Subject lines can repeat across customers. Keep customer and ticket ID at the co
 
 Compare the professional examples to the studies above. Resolve’s edit page groups viewers and timeline around a cut. Mixxx describes deck waveforms, cue points and the track overview. Android TV documents focus treatments for remote navigation. Godot documents how the Inspector presents the properties of the selected object. These products provide context for the design questions; the miniatures use local fixture behavior. [DaVinci Resolve](https://www.blackmagicdesign.com/products/davinciresolve/edit) · [Mixxx](https://mixxx.org/features/) · [Android TV focus](https://developer.android.com/design/ui/tv/guides/styles/focus-system) · [Godot Inspector](https://docs.godotengine.org/en/stable/tutorials/editor/inspector_dock.html)
 
-The Earthrise photograph used in Cut room, Light table and Orbit TV is credited to NASA / Apollo 8 / Bill Anders. The orbital image is a source asset and the application screens are original compositions. [NASA image AS08-14-2383](https://images.nasa.gov/details/as08-14-2383)
+The Earthrise photograph available in Cut room, Light table and Orbit TV is credited to NASA / Apollo 8 / Bill Anders. The orbital image is a source asset and the application screens are original compositions. [NASA image AS08-14-2383](https://images.nasa.gov/details/as08-14-2383)
+
+The studio also includes NASA Apollo archive frames and the Webb Carina image from NASA, ESA, CSA and STScI. [Photograph and font credits](examples/studio/media/credits.html)

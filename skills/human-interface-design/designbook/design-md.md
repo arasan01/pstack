@@ -1,24 +1,18 @@
 # Working with DESIGN.md
 
-## Read and apply
+## Format and scope
 
-Locate the document governing the screen (repository root, app, or package), its theme tokens, and one implemented component. Identify the screen's surface, theme and density. Reuse documented semantic names. When the document and implementation disagree, record the exact token or behavior, its scope, and the evidence for each. If the discrepancy changes the requested result and authority is unclear, surface the decision.
+DESIGN.md refers to the [Google format specification](https://github.com/google-labs-code/design.md/blob/main/docs/spec.md). Use it to communicate a product's visual identity to another designer or agent. A title, screenshots, and a record of UX decisions alone cannot supply reusable token values. Keep acceptance tests and interaction histories in the walkthrough and link them where they explain a component.
 
-## Create or update
+## Read, author and verify
 
-For an explicit DESIGN.md task, write the document in the project's existing format and location, or at the app root for a new single-app project. Start from real components, approved designs, and theme definitions. Label proposed changes. For a revision, change the affected sections and keep unrelated product decisions intact.
+1. Identify the product and theme governed by the file. Read machine-readable YAML from front matter and any interleaved YAML blocks. Each top-level schema key occurs at most once across the document. Trace a component reference such as `{colors.primary}` to its declared value.
+2. Derive values from the implementation or an approved design. Give colors, typography, spacing, corners and component properties their actual types. Use the version of the format selected by the project. The [receipt example](examples/DESIGN.md) declares `version: alpha` and uses front matter. A legacy prose file can supply evidence for conversion.
+3. Write the applicable level-two sections in specification order. The current order is Overview, Colors, Typography, Layout, Elevation & Depth, Shapes, Motion & Micro-interaction, Voice & Content Strategy, Components, and Do's and Don'ts. Omit irrelevant sections according to the spec. Describe how and when each design choice is applied.
+4. Run the official checker on the actual file, for example `npx @google/design.md lint path/to/DESIGN.md`. Inspect warnings as well as errors. The CLI can report missing YAML as a warning. For a token-bearing deliverable, also export with `npx @google/design.md export --format dtcg path/to/DESIGN.md` and inspect the resulting values and aliases.
+5. Compare the exported roles to a rendered component in its normal and alternate states. Check fonts at actual size, composited color pairs and the spacing on the governing surface. Report tool version, findings, and any visual drift separately. Passing token checks does not establish visual quality.
 
-| Section | What another designer needs to reproduce |
-| --- | --- |
-| Purpose and scope | Primary task, target surfaces, input methods, themes and scope of exceptions |
-| Visual foundations | Semantic colors, type roles, spacing, borders, elevation and density, with links to authoritative tokens |
-| Components and states | Anatomy, hierarchy, focus, selection, unavailable and error states with named examples |
-| Platform adaptations | What survives resize, what moves, host-owned interactions and differences by input |
-| Visual references and checks | Small annotated examples, their source or provenance, and an observable acceptance task |
-
-For a project using Google's DESIGN.md format, follow its [format specification](https://github.com/google-labs-code/design.md/blob/main/docs/spec.md) for structured YAML tokens and Markdown rationale. Keep the project's token names and value types. For a prose-based document, link to the existing token definitions to keep values traceable.
-
-## Example excerpt for a live mixer
+## Component rationale for a live mixer
 
 ![Music selected in a three-channel mixer, with focus on Muted and Music named in the inspector](../assets/studies/mixer.webp)
 
@@ -32,4 +26,4 @@ Pair that rule with the [official platform examples](catalog.md) or a crop of th
 
 ## Capture a visual decision that another team can reproduce
 
-For a selected channel with a held clip, specify the surface, warning foreground, focus treatment and their simultaneous appearance in each theme. Attach the [light/dark comparison](../visual-design/color.md), name the actual project tokens, and record which adjacent pairs were measured. For a graph, record units, scale, gap policy, and measurement point. For a moving item, record its final focus and reduced-motion behavior. Link each rule to the smallest reproducible example and the task that would fail if the rule changed.
+For a selected channel with a held clip, specify the surface, warning foreground and focus treatment together. Attach the [light/dark comparison](../visual-design/color.md) beside the component rationale and map its values to the appropriate tokens. Keep the contrast measurements, fault injection, graph gap policy and focus trace in the evaluation material. Link the two where a reader needs to reproduce the visual decision.
