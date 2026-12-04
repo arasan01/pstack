@@ -1,27 +1,29 @@
 modelRoles:
   task: openai-codex/gpt-6.2-sol:medium
   slow: openai-codex/gpt-6.2-sol:max
-  designer: openai-codex/gpt-6.2-sol:high
-  plan: openai-codex/gpt-6.2-astra:high
-  cyber: openai-codex/gpt-6.2-astra:xhigh
-  smol: openai-codex/gpt-6.2-sol:low
+  designer: openai-codex/gpt-6.2-sol:xhigh
+  plan: openai-codex/gpt-6.2-sol:max
+  cyber: openai-codex/gpt-6.2-sol:max
+  smol: openai-codex/gpt-6.1-terra:high
   advisor: openai-codex/gpt-6-luna:medium
-  tiny: openai-codex/gpt-6.2-sol:low
+  tiny: openai-codex/gpt-6-luna:xhigh
   vision: openai-codex/gpt-6.2-sol:low
   commit: openai-codex/gpt-6.2-sol:low
   memory: openai-codex/gpt-6.2-sol:low
   default: openai-codex/gpt-6.2-sol:high
   judge: openai-codex/gpt-6-luna:medium
+  dictation: local/whisper-large-v3-turbo
 modelRoleStorage: global
 task:
   eager: default
   enableEffort: false
   agentModelOverrides:
-    security-reviewer: openai-codex/gpt-6.2-astra:xhigh
-    architect: openai-codex/gpt-6.2-astra:xhigh
+    reviewer: openai-codex/gpt-6.2-sol:xhigh
+    security-reviewer: openai-codex/gpt-6.2-sol:max
+    architect: openai-codex/gpt-6.2-astra:high
   disabledAgents: []
   maxConcurrency: 32
-  maxRecursionDepth: 2
+  maxRecursionDepth: 3
   showResolvedModelBadge: true
   structured: true
 symbolPreset: nerd
@@ -49,15 +51,14 @@ compaction:
   methodOrder:
     - remote
     - snapcompact
-    - soft
     - shake
-    - handoff
+    - soft
   idleEnabled: false
 github:
   enabled: true
 security:
   enabled: true
-hideThinkingBlock: true
+hideThinkingBlock: false
 personality: none
 advisor:
   enabled: true
@@ -73,7 +74,7 @@ statusLine:
   compactThinkingLevel: false
   separator: powerline
   preset: default
-  contextLine: "off"
+  contextLine: percentage
   sessionAccent: true
 terminal:
   showProgress: false
@@ -84,7 +85,7 @@ commands:
   enableOpencodeProject: false
   enableClaudeProject: false
 providers:
-  autoThinkingMaxEffort: xhigh
+  autoThinkingMaxEffort: max
 cycleOrder:
   - smol
   - default
@@ -95,7 +96,7 @@ composer:
   tokenRate: true
   predictions: true
 dev:
-  autoqaConsent: granted
+  autoqaConsent: denied
   autoqa: false
   autoqaPush:
     endpoint: ""
@@ -122,6 +123,14 @@ retry:
   modelFallback: true
   fallbackOn: any
   fallbackChains:
+    openai-codex/gpt-6.2-sol:
+      - github-copilot/gpt-6.2-sol
+    openai-codex/gpt-6-sol:
+      - github-copilot/gpt-6-sol
+    openai-codex/gpt-6.1-terra:
+      - github-copilot/gpt-6.1-terra
+    openai-codex/gpt-6-luna:
+      - github-copilot/gpt-6-luna
     web:
       - web/tavily
       - web/duckduckgo
@@ -133,8 +142,6 @@ mcp:
   notifications: true
 secrets:
   enabled: "on"
-ida:
-  enabled: false
 magicKeywords:
   jevify: true
 ttsr:
