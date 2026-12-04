@@ -1,25 +1,25 @@
-# macOS · ナビゲータ、書類、インスペクタの役割
+# macOS · Navigator, document, and inspector
 
-Apple HIG は Keynote を、中央の編集領域をスライドナビゲータ・発表者ノート・インスペクタが補う例として挙げる。左のスライド選択は編集するページを変える。中央で図形を選ぶと、右側にはその図形の書式が現れる。左右を同じ「サイドバー」と考えると、どの選択が何を変えるかを取り違えやすい。
+Apple's HIG uses Keynote to illustrate how a slide navigator, presenter notes, and inspector support a central editing canvas. Selecting a slide on the left changes the page being edited. Selecting a shape on the canvas exposes that shape's formatting on the right. Calling both sides “sidebars” obscures which selection drives each change.
 
-**適用**　マルチトラック編集なら、左にプロジェクト内の移動先、中央に時間軸、右に選択クリップのプロパティを置く。複数選択した場合は共通値と混在値を区別し、値の変更対象を示す。対象なしのときは書類全体に作用する設定へ黙って切り替えない。
+**Application.** In a multitrack editor, put project navigation on the left, the timeline in the center, and selected clip properties on the right. For multiple selections, distinguish shared and mixed values and show which objects an edit affects. An empty selection must not silently redirect clip commands to the document.
 
-**ウィンドウ**　中央の作業を広げたい人が補助ペインを閉じられるようにし、メニューやツールバーから復元できるようにする。メニューの有効状態とショートカットは最前面の書類とキーフォーカスに合わせる。テキスト編集中の削除キーが選択クリップを削除したら誤り。
+**Windows.** Let people hide auxiliary panes to enlarge the canvas and restore them from a menu or toolbar. Match menu enablement and shortcuts to the front document and keyboard focus. Delete in a text field should edit text rather than delete a selected clip.
 
-**確認**　異なる書類を2枚開き、インスペクタを閉じる → 対象を変更 → 再表示 → 値を変更 → 取り消す。編集対象と Undo の対象が同じ書類か確かめる。
+**Check.** Open two documents. Hide the inspector, change the target, reopen the inspector, edit a value, and undo. Check that the edit and Undo affect the same document.
 
-[Apple HIG · Split views（macOS）](https://developer.apple.com/design/human-interface-guidelines/split-views) · [Keynote の表示切替](https://support.apple.com/guide/keynote/change-the-working-view-tanae4979928/mac) · [Keynote のインスペクタ](https://support.apple.com/en-ca/guide/keynote/tan391376b09/mac)
+[Apple HIG · Split views on macOS](https://developer.apple.com/design/human-interface-guidelines/split-views) · [Keynote working views](https://support.apple.com/guide/keynote/change-the-working-view-tanae4979928/mac) · [Keynote inspectors](https://support.apple.com/en-ca/guide/keynote/tan391376b09/mac)
 
-## インスペクタで「3項目の音量」を編集する
+## Editing gain for three selected clips
 
-3クリップのゲインを A = −12、B = −6、C = 0 dB とする。単一の数値欄に平均値 −6 を出すと、Bだけの値と全体の代表値を見分けられない。数値欄は「複数の値」、バイパスの真偽値が混在するチェックボックスは AppKit の mixed 表示にする。項目数はインスペクタの見出しで示し、各欄には単位と編集可能な意味を残す。[AppKit の mixed state](https://developer.apple.com/documentation/appkit/nscontrol/statevalue/mixed)
+Set clip gains to A = −12, B = −6, and C = 0 dB. Displaying their average, −6, would make a representative value indistinguishable from B's actual gain. Show “Multiple values” in the numeric field and use AppKit's mixed checkbox state for differing bypass values. Put the count in the inspector heading and keep units and edit semantics at the field. [AppKit mixed state](https://developer.apple.com/documentation/appkit/nscontrol/statevalue/mixed)
 
-| ユーザーの意図 | コマンドの表現 | 実行後の A / B / C |
+| User intent | Command | Result for A / B / C |
 | --- | --- | --- |
-| 3つを同じ値にそろえる | 「ゲインを設定」で −3 dB と入力 | −3 / −3 / −3 |
-| 元のバランスを保って持ち上げる | 「ゲインを相対調整」で +3 dB | −9 / −3 / +3 |
-| 確認だけして閉じる | 混在欄にフォーカスし、無編集で離れる | −12 / −6 / 0 |
+| Set all three to one value | Enter −3 dB in Set Gain | −3 / −3 / −3 |
+| Raise them while preserving their balance | Enter +3 dB in Adjust Gain Relatively | −9 / −3 / +3 |
+| Inspect and leave | Focus the mixed field and leave without editing | −12 / −6 / 0 |
 
-**編集の境界。** この作例では Enter で1回確定、Escape で取消。対象ID集合と各元値を編集開始時に保持し、1回の Undo で3つの別々の元値へ戻す。入力中に対象が削除されたら対象数を黙って減らして適用しない。編集を中断し、残った項目数を示してやり直せるようにする。相対調整で上限を超える場合、個別クランプでは相対差が壊れる。差の保存を約束する操作なら全員が移動できる差分に制限し、その上限を表示する。
+**Edit boundary.** In this example Enter commits once and Escape cancels. Capture target IDs and original values at edit start so one Undo restores three distinct gains. If a target disappears mid-edit, interrupt and show the remaining count before restarting. Per-clip clamping at an upper limit would change the balance. If the command promises to preserve differences, restrict the delta to what every clip can accept and show that limit.
 
-**合否を分ける操作**　A・B・C 選択 → 相対 +3 → 選択をCだけにする → Undo。C以外も元に戻ること。Undo が現在選択中の項目だけに作用するなら、編集対象を確定時に記録できていない。
+**Acceptance exercise.** Select A, B, and C, adjust by +3, select only C, and undo. A and B must also return to their original values. Undo that affects only the current selection indicates that the edit did not retain its targets.

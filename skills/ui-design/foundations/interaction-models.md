@@ -1,25 +1,25 @@
-# 操作できることと、操作の結果を理解できること
+# Discovering actions and understanding their results
 
-## アフォーダンス、シグニファイア、マッピング、フィードバック
+## Affordances, signifiers, mapping, and feedback
 
-録音編集画面の波形に縦線が1本あるとする。これを見ただけでは、再生位置を表す線か、ドラッグで動かせる編集境界かは判定できない。この問題を分解すると、修正すべき場所を絞れる。
+A vertical line on a waveform could indicate playback position or a draggable trim boundary. Its appearance may not reveal which. Separate these questions to identify what needs to change.
 
-| 概念 | 意味 | 波形エディタでどう現れるか |
+| Concept | Meaning | Waveform editor example |
 | --- | --- | --- |
-| アフォーダンス | 人の能力・入力手段と対象の性質の組み合わせが可能にする行為 | 境界にポインタでつかめる範囲があり、左右に動かしてトリムできる。細線にしか当たり判定がないと、指では同じ行為が難しい |
-| シグニファイア | どこで何をできるかを人に知らせる手掛かり | 線端のハンドル、選択時の「開始点」、ポインタの形。つまみの絵だけ足しても当たり判定は広がらない |
-| マッピング | 操作の方向・量・配置と、起きる変化との対応 | 左端を右へ動かすと開始点が遅くなる。残る範囲と除外範囲を塗り分けると、短くなる側が予測できる |
-| フィードバック | システムが何を受け付け、どう変わったかを操作後に返す情報 | ドラッグ中に開始時刻・残る長さ・波形が連動する。書き出し中は要求受理とファイル生成完了を区別する |
-| 制約 | その時点で意味を持たない操作や成立しない状態を作れなくする仕組み | 選択範囲の開始点が終了点を追い越せない設計なら、境界で止める。追い越すと役割を反転する製品なら、ラベルとフォーカスも追従させる |
+| Affordance | An action made possible by the relationship between a person's capabilities, input method, and an object. | A pointer can grab the boundary and move it to trim. If the hit region is only a hairline wide, the same action is difficult with a finger. |
+| Signifier | A cue that indicates where and how to act. | A handle on the line, a “Start” label on selection, or a changed cursor. Drawing the handle alone does not enlarge the hit region. |
+| Mapping | The relationship between a control's direction, magnitude, or placement and its effect. | Moving the left boundary right advances the start. Distinguish retained and excluded regions so users can predict which side gets shorter. |
+| Feedback | Information about what the system accepted and what changed. | Start time, remaining duration, and waveform update together during dragging. During export, distinguish request acceptance from file completion. |
+| Constraint | A mechanism that prevents an inapplicable action or invalid state. | If the start cannot pass the end, stop at the boundary. If crossing exchanges their roles, update the labels and focus accordingly. |
 
-**実行の淵と評価の淵。** 「冒頭の無音を削りたい」人が、目標を画面で実行できる操作へ翻訳するまでの隔たりが実行の淵。操作後の表示から、目標を達成できたかを読み解くまでの隔たりが評価の淵。境界をつかめなかった人には操作前の手掛かりと入力領域を調べる。つかめたのに「元ファイルまで削れたのか」と不安になった人には、非破壊編集の範囲、結果の試聴、取り消しを調べる。「もっと分かりやすく」という同じ感想でも、必要な変更は異なる。
+**Gulfs of execution and evaluation.** For someone removing leading silence, the gulf of execution is the gap between their goal and knowing how to act on the waveform. The gulf of evaluation is the gap between seeing the result and knowing whether the goal was achieved. If users cannot grab the boundary, inspect cues and hit geometry. If they succeed but fear they deleted part of the original file, inspect how the UI communicates nondestructive scope, auditioning, and undo. Both may say “make it clearer” while needing different changes.
 
-## メンタルモデルと概念モデル
+## Mental and conceptual models
 
-メンタルモデルは、利用者が「これをすると次はこうなる」と予測するために持つ理解。設計側の概念モデルは、製品が利用者に示す対象、関係、操作の一貫した説明。内部実装に同じクラス名があるだけでは、画面からその関係を学べない。
+A mental model is a user's understanding of how an action will affect the system. A conceptual model is the coherent account of objects, relationships, and operations that the interface presents. Matching class names in the implementation does not teach those relationships.
 
-OBSのドックに「シーン B の Mic」と表示すると、「B 専用のマイク」という理解を誘う。同じ入力を本番シーン A も参照しているなら、ラベルを「入力 Mic」、作用範囲を「A・Bで共有」と分ける。「B 内でこのシーン項目を隠す」と「入力そのものをミュートする」では影響する対象が違う。**検証**は、操作前に「今これを押すと配信側の音はどうなるか」を予測してもらい、その理由を画面のどこから読み取ったかを聞く。正答でも勘なら、次の画面へ転用できる理解が形成されたとは限らない。
+An OBS dock labeled “Scene B's Mic” suggests a microphone exclusive to B. If live scene A references that input too, label it “Input Mic” and show “Shared by A and B.” Hiding a scene item in B and muting the input affect different objects. Ask what will happen to broadcast audio before pressing the button, then ask which visible cue supported the prediction. A correct guess may not carry over to the next screen.
 
-## スリップとミステイク
+## Slips and mistakes
 
-スリップは目標や操作方針は合っていたが実行を取り違えた失敗。ミステイクは、状況の解釈や方針そのものが誤っていた失敗。隣のチャンネルのミュートを押したならスリップが疑われる。隣接ターゲットの間隔、操作中に行が並び替わらないこと、取り消しの速さを調べる。正しいボタンを押したのに「試聴だけ消すつもりが本番も消えた」ならミステイクが疑われる。ボタンを大きくしても意図と作用の食い違いは残る。対象・経路・状態を操作前に読めるようにする。
+A slip occurs when the goal and plan are sound but execution goes astray. A mistake originates in the interpretation or plan. Muting an adjacent channel suggests a slip: inspect target spacing, unexpected row reordering, and ease of undo. Pressing the intended button to mute monitoring and accidentally silencing the broadcast suggests a mistake: enlarging the control leaves the scope mismatch intact. Make the target, route, and state understandable before activation.

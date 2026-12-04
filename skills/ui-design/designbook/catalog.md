@@ -1,39 +1,39 @@
-# 画面例から設計判断を読む
+# Reading design decisions from real interfaces
 
-画像を押すと公式の説明と原寸の例を確認できる。各項目の「試す」は、自分の製品に取り入れたときの検証課題。画像は各提供元の公式資料を参照して表示する。
+Open an image for the publisher's explanation and full-size example. Each exercise tests how the documented pattern would work in your product. Images are served by their original sources.
 
-## Windows · ラベルを畳むと、何を覚える必要が生まれるか
+## Windows · What must users remember when labels collapse?
 
-| 左ペインを展開 | 左ペインをコンパクトに表示 |
+| Expanded left pane | Compact left pane |
 | --- | --- |
-| <a href="https://learn.microsoft.com/en-us/windows/apps/design/controls/navigationview"><img width="300" alt="Microsoft NavigationView の展開表示。アイコンの横に目的地名が並ぶ" src="https://learn.microsoft.com/en-us/windows/apps/develop/ui/controls/images/displaymode-left.png"></a> | <a href="https://learn.microsoft.com/en-us/windows/apps/design/controls/navigationview"><img width="300" alt="同じ NavigationView のコンパクト表示。目的地のラベルが畳まれる" src="https://learn.microsoft.com/en-us/windows/apps/develop/ui/controls/images/displaymode-leftcompact.png"></a> |
+| <a href="https://learn.microsoft.com/en-us/windows/apps/design/controls/navigationview"><img width="300" alt="Expanded Microsoft NavigationView with destination names beside their icons" src="https://learn.microsoft.com/en-us/windows/apps/develop/ui/controls/images/displaymode-left.png"></a> | <a href="https://learn.microsoft.com/en-us/windows/apps/design/controls/navigationview"><img width="300" alt="The same NavigationView in compact mode with destination labels collapsed" src="https://learn.microsoft.com/en-us/windows/apps/develop/ui/controls/images/displaymode-leftcompact.png"></a> |
 
-左端の幅と、コンテンツに戻った横幅を見比べる。ラベルを畳むと作業面は広がる一方、似たアイコンの識別には名前を確認する経路が要る。**試す**　初めて使う人が、ウィンドウを狭めた状態で目的地を特定し、ペインを展開して現在地を確認できるか。[判断の手順](platforms/windows.md)
+Compare the width of the leading pane with the space reclaimed for content. Collapsing labels gives the page more room, but similar icons still need a way to reveal their names. **Try it.** Ask a first-time user to find a destination in a narrow window, expand the pane, and identify the current page. [Windows design decisions](platforms/windows.md)
 
-## KDE · Dolphin でフォルダ移動とファイル選択を見分ける
+## KDE · Distinguish the current folder from the selected file in Dolphin
 
-<a href="https://apps.kde.org/dolphin/"><img width="420" alt="KDE公式のDolphin。場所を選ぶサイドパネルとフォルダの内容を扱うファイルビュー" src="https://cdn.kde.org/screenshots/dolphin/dolphin.png"></a>
+<a href="https://apps.kde.org/dolphin/"><img width="420" alt="KDE Dolphin with a Places panel for navigation and a file view for the contents of the current folder" src="https://cdn.kde.org/screenshots/dolphin/dolphin.png"></a>
 
-左の Places、現在位置を示すパス、中央のファイルを順に見る。「どこにいるか」と「どれを変更するか」が別の領域から読み取れる。**試す**　フォルダ A でファイルを選択し、Places からフォルダ B へ移動する。名前変更コマンドが A のファイルに作用しないか。[KDEで設計する](platforms/kde.md)
+Read Places, the current path, and the file selection in that order. Different regions answer “Where am I?” and “What will I change?” **Try it.** Select a file in folder A, then navigate to folder B through Places. Check that Rename cannot act on the file in A. [Designing for KDE](platforms/kde.md)
 
-## Apple · Keynote の左右の選択を追う
+## Apple · Follow the two selections in Keynote
 
-[Apple 公式の Keynote 操作例を開く](https://support.apple.com/guide/keynote/change-the-working-view-tanae4979928/mac)。Navigator でサムネイルをクリックすると中央に別のスライドが開く。同じサムネイルをドラッグすると順序が変わる。次にスライド内のオブジェクトを選び、[Format インスペクタ](https://support.apple.com/en-ca/guide/keynote/tan391376b09/mac)の対象を確認する。**試す**　左の選択を保って右側の編集対象だけを切り替えられるか。[macOSで設計する](platforms/macos.md)
+[Open Apple's Keynote walkthrough](https://support.apple.com/guide/keynote/change-the-working-view-tanae4979928/mac). Clicking a slide thumbnail in Navigator changes the slide on the canvas. Dragging the thumbnail changes slide order. Now select an object on the slide and inspect the target of the [Format inspector](https://support.apple.com/en-ca/guide/keynote/tan391376b09/mac). **Try it.** Can you change the inspector's target while keeping the slide selection? [Designing for macOS](platforms/macos.md)
 
-## Android · 何を選ぶと、隣のペインが変わるか
+## Android · Which selection changes the adjacent pane?
 
-<a href="https://developer.android.com/develop/adaptive-apps/guides/canonical-layouts"><img width="380" alt="Android公式のlist-detail構成例。リスト側の項目と詳細領域の対応" src="https://developer.android.com/static/develop/ui/compose/images/layouts/adaptive/canonical-layouts/list-detail_wireframe.png"></a>
+<a href="https://developer.android.com/develop/adaptive-apps/guides/canonical-layouts"><img width="380" alt="Official Android list-detail layout showing the relationship between a list item and the detail pane" src="https://developer.android.com/static/develop/ui/compose/images/layouts/adaptive/canonical-layouts/list-detail_wireframe.png"></a>
 
-これは Android のレイアウト仕様図。自分の画面上で左右それぞれを実際のオブジェクト名で呼んでみる。「録音一覧 → 選んだ録音」なら list-detail、「編集中の波形とツール」なら主従関係が異なる。[Androidで設計する](platforms/android.md)
+This Android layout diagram represents a relationship. Name both sides using actual objects in your app. “Recordings and the selected recording” fits list-detail. “Waveform under edit and its tools” has a different dependency. [Designing for Android](platforms/android.md)
 
-## オーディオ · グラフ上の点と操作対象の対応
+## Audio · Match a graph handle to the parameter being edited
 
-<a href="https://www.fabfilter.com/help/pro-q/using/eqdisplay"><img width="420" alt="FabFilter Pro-Q の実画面。周波数軸、バンドの操作点、EQの応答曲線" src="https://www.fabfilter.com/help_pages/pro-q/images/eqdisplay@2x.jpg"></a>
+<a href="https://www.fabfilter.com/help/pro-q/using/eqdisplay"><img width="420" alt="FabFilter Pro-Q showing the frequency axis, editable band handles, and EQ response curve" src="https://www.fabfilter.com/help_pages/pro-q/images/eqdisplay@2x.jpg"></a>
 
-横軸に沿った移動で周波数、ベル型バンドの上下移動でゲインが変わる。点の移動が聴感の変化と曲線の変化に対応する。**試す**　隣り合う2バンドの片方だけを選び、数値入力後にどの点が動いたかを確認する。[DAWプラグインで設計する](daw.md)
+Horizontal movement changes frequency. Moving a bell band vertically changes gain. A handle links a listening adjustment to the resulting change in the curve. **Try it.** Select one of two nearby bands, enter an exact value, and check which handle moves. [Designing DAW plugins](daw.md)
 
-## OBS · 切替の前後で視聴者に何が届くか
+## OBS · What reaches the audience before and after a transition?
 
-<a href="https://obsproject.com/kb/obs-studio-overview"><img width="420" alt="OBS公式ガイドのStudio Mode。PreviewとProgramを同時に表示した配信画面" src="https://i.imgur.com/rhS1Yjv.png?2"></a>
+<a href="https://obsproject.com/kb/obs-studio-overview"><img width="420" alt="OBS Studio Mode displaying Preview and Program simultaneously in the official guide" src="https://i.imgur.com/rhS1Yjv.png?2"></a>
 
-左側に次のシーンを準備し、右側で現在の出力を監視する。**試す**　現在と異なるシーンをプレビューに選んだ時点と、Transition を実行した直後で、それぞれのシーン名を記録する。次の配信先が明確でも、現在の配信先が読めなければ監視画面として不足する。[OBSで設計する](obs.md)
+Prepare the next scene on the left and monitor current output on the right. **Try it.** Record both scene names after selecting a different preview and immediately after triggering Transition. Operators must be able to identify the current output even when the next scene is obvious. [Designing for OBS](obs.md)

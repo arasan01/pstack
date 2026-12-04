@@ -1,31 +1,31 @@
-# 視覚階層を組み立てる
+# Establish visual hierarchy
 
-実データの一画面を選び、ユーザーが最初に見つける対象、判断に必要な周辺情報、必要時に読む補助情報を指定する。たとえば入力監視では、クリップ発生チャンネル、メーター、経過時間の順。全ラベルを強調すると異常と通常の差が消える。
+Choose a screen with real data. Identify what users must find first, what context supports that decision, and what detail they can consult later. For input monitoring, that might be the clipping channel, its meter, and elapsed time. Giving all labels equal emphasis makes exceptions harder to distinguish.
 
-1. 白黒で並べ、見出し・数値・単位・操作の順序を文字サイズ、太さ、整列でつくる。値を横断比較する行は桁と単位を固定する。
-2. グループ内外の余白を変えて境界を伝える。行ごとにカードが必要かは、背景を外しても読み間違えないかで判断する。
-3. 色を意味に対応付ける。状態・選択・フォーカスは同時に発生するので、1つの背景色で兼用すると情報が消える。暗色・明色・高コントラストで組み合わせを確認する。
-4. 動きは出発点と到達点の関係や処理中の区別に使う。高速に反復する操作では、アニメーション完了を次の入力条件にしない。動きを減らした設定でも意味が残るか確認する。
+1. Work in grayscale first. Use size, weight, and alignment to establish the reading order of headings, values, units, and commands. For cross-row comparison, stabilize the positions of digits and units.
+2. Vary spacing within and between groups. Remove the row backgrounds temporarily to see whether separate cards are needed to prevent misreading.
+3. Assign colors to meanings. Status, selection, and focus can coincide. If all three use the same background, information disappears. Exercise combinations in light, dark, and high-contrast appearances.
+4. Use motion to explain origin, destination, or ongoing work. Keep repeated actions responsive while animations finish. Verify that reduced motion preserves meaning.
 
-光学補正、日本語と数字の混植、端数倍率の罫線は[視覚の小技](../tips/visual.md)。測定結果を比較するときは、下記の温度トレンドの例で軸と欠測処理を点検する。
+For optical correction, Japanese text mixed with numerals, and hairlines at fractional scales, see [Visual techniques](../tips/visual.md). Use the temperature example below to inspect axes and missing data in comparison views.
 
-## 行のリズムを作る — 16chミキサーの数値表示を校正する
+## Calibrate numeric rhythm in a 16-channel mixer
 
-同じパネルに `−9.9`、`−10.0`、`−∞`、`未接続` が現れる。最も短い正常値だけでコンポーネント幅を決めると、閾値をまたぐたびに桁が揺れ、隣のミュートボタンまで動く。色を決める前に、この4状態を同じ画面に並べる。
+Put `−9.9`, `−10.0`, `−∞`, and `Disconnected` in the same panel. A component sized only for the shortest normal value can shift digits and the neighboring Mute target at a threshold crossing. Include all four states before choosing colors.
 
-| 観察 | 手を入れる場所 | 修正後に壊れやすい条件 |
+| Observation | Adjustment | Conditions to retest |
 | --- | --- | --- |
-| −9.9 → −10.0 で小数点が動く | 固定小数桁、tabular figures、右揃えの数値領域を組み合わせる。右端は単位の直前で固定 | 負号、正号、小数点がカンマのロケール、代替フォント。等幅数字だけでは単位や符号の幅は固定できない |
-| 16行すべての dB が縦縞のように見える | 共通の単位を列見出しに上げる。読み上げ値や切り離されたツールチップには単位を含める | チャンネルごとに異なる測定量が混在するときは列を分ける。dBFSとLUFSを同じ見出しに押し込まない |
-| 選択行でクリップ警告が読めない | 選択は行の面、キーフォーカスは操作部品の輪郭、クリップはメーター端の固定マークに割り当てる | 選択・フォーカス・クリップが同時の状態。ダークテーマの半透明選択面は合成後の色で確認 |
-| 右端のピーク値が高速に変わり読めない | 現時値とピーク保持値のどちらを判断に使うか選び、保持・解除の挙動と測定位置を示す | 保持値だけが残った停止状態や切断状態を「現在も過大」と誤読しないか |
+| The decimal point shifts at −9.9 → −10.0 | Use a fixed number of decimal places, tabular figures, and a right-aligned numeric region ending immediately before the unit. | Minus and plus signs, decimal-comma locales, and fallback fonts. Tabular digits alone do not stabilize signs or units. |
+| Sixteen repeated dB labels form a distracting stripe | Put the shared unit in the column header. Retain it in accessible values and standalone tooltips. | Separate columns for different measurements. Do not merge dBFS and LUFS under one heading. |
+| A clip warning disappears on the selected row | Use row fill for selection, an outline on the control for keyboard focus, and a persistent marker at the end of the meter for clipping. | Selection, focus, and clipping occurring together. Check contrast against the composited selection surface in dark mode. |
+| The peak value at the right changes too fast to read | Decide whether the task needs instantaneous or held peaks. Specify hold/reset behavior and where in the signal chain the value is measured. | Ensure a held value after stopping or disconnecting cannot be read as a current overload. |
 
-**校正の手順**　1行の拡大図、16行の原寸、実データで動かした状態を順に見る。1行では字形とフォーカス境界、16行では縦方向の走査、動作中にはチラつきと値の追跡を評価する。どの倍率で直したかを記録する。拡大時に美しくても、原寸で3列先の警告と取り違える変更は戻す。
+**Calibration sequence.** Inspect one magnified row, all 16 at actual size, and the panel in motion with real data. Check glyph shapes and focus edges in the first view, vertical scanning in the second, and flicker and tracking in the third. Record the inspection scale. Revert an attractive close-up change if it causes misattribution of warnings several columns away at actual size.
 
-## グラフの見た目が同じでも、判断が逆転する例
+## Identical-looking graphs can imply different decisions
 
-2本の温度トレンドを並べて比較する。A は20→21°C、B は20→30°C。各パネルが独立に最小値から最大値まで軸を自動調整すると、どちらの線も左下から右上に同じ角度で伸びる。「どちらが急変したか」を答える画面なら、同じ時間範囲・縦軸・図の高さで並べ、開始値と終了値を直接読めるようにする。Aの微小変動を調べる個別詳細なら自動調整が役に立つ。その場合は範囲を軸に表示し、拡大中であることを比較画面まで持ち越さない。
+Compare temperatures A = 20→21°C and B = 20→30°C. If each panel independently autoscales from its minimum to its maximum, both lines rise at the same angle. To answer “Which changed faster?”, use the same time range, vertical scale, and plot height. Make the start and end values readable. Autoscaling can reveal small fluctuations in A's detail view. Label that axis range and avoid carrying the zoom into the comparison view.
 
-値が来なかった10秒間は線を途切れさせる。ゼロで埋めると急冷に見え、直線でつなぐと変化を観測できていたように見える。警戒温度が28°Cなら実データと同じ座標に閾値を置く。「赤い線」だけで意味を伝えず、線のそばに閾値名と単位を記す。
+Break the line across a 10-second interval with no samples. Filling it with zero implies sudden cooling. Joining the endpoints suggests continuous observation. If the warning threshold is 28°C, draw it in data coordinates and label its name and unit beside the line so color alone does not carry its meaning.
 
-**試作を判定する問い**　「Bが閾値を初めて超えた時刻」「欠測の間に超えたか」「AとBの変化量の比」を図から答えてもらう。欠測区間は不明と答えられることも正解に含める。すべての値にラベルを足す前に、問いに必要な比較を妨げている軸・縮尺・単位・欠測処理を直す。
+**Prototype questions.** Ask when B first crossed the threshold, whether it crossed during the gap, and how the two temperature changes compare as a ratio. “Unknown” is a valid answer for the missing interval. Before labeling every point, fix axes, scales, units, or missing-data treatment that obstruct the required comparison.

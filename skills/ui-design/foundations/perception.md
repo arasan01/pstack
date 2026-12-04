@@ -1,25 +1,25 @@
-# 視覚探索、記憶、運動の負担
+# Visual search, memory, and motor effort
 
-## 近接・類同・共通領域
+## Proximity, similarity, and common region
 
-人は余白、整列、形、背景の境界から「どれとどれが同じ組か」を推定する。ラベルが上下2つのノブのちょうど中間にあると、文言を読めても所属が曖昧になる。ラベルを対象側へ寄せると近接が手掛かりになる。同じ形のノブを縦に揃えると類同によって同種の入力と認識しやすくなる。一方、背景の囲みが別の列までまたがると共通領域が別のまとまりを主張する。余白を一律に増やす前に、この3つが同じ関係を示しているかを見る。
+People infer grouping from space, alignment, shape, and enclosing boundaries. A label halfway between two knobs can be readable yet ambiguous. Moving it closer to its knob supplies a proximity cue. Aligning knobs of the same shape helps readers recognize related inputs through similarity. A background enclosure spanning a different set of columns can suggest a conflicting group. Check whether these cues agree before increasing spacing everywhere.
 
-**観察課題**　EQの「周波数・ゲイン・Q」を4バンド分並べる。「Band 3 を調整」が主なら同じバンド内を近づける。「各バンドのゲインを比較」が主ならゲインを同一列に揃える。両方が頻繁なら行をバンド、列をパラメータとし、選択行を示す。何を横断比較するかがレイアウトの軸を決める。
+**Observation exercise.** Lay out frequency, gain, and Q for four EQ bands. If the task is adjusting Band 3, group its controls. If the task is comparing gains, align gains in one column. When both are frequent, use rows for bands, columns for parameters, and mark the selected row. Required comparisons determine the layout axes.
 
-## 視覚探索と注意の競合
+## Visual search and competing demands on attention
 
-周囲と際立って違う色や方向は見つけやすい。ところが赤が警告・選択・録音・装飾のすべてに使われると、赤を発見した後で凡例と場所を読み直す必要がある。異常を探す画面では、通常時の彩度や動きを抑え、異常の場所に安定した印と理由を残す。短いピークを一瞬だけ赤くすると、その瞬間に別の場所を見ていた人には届かない。保持表示を採るなら、現在の状態と過去の発生履歴を区別する。変化を見せ続けることと、変化に後で気づけることは別の課題。
+An unusual color or orientation can stand out quickly. If red marks warnings, selection, recording, and decoration, finding red still leaves the user to decode its position and meaning. In monitoring views, subdue routine motion and saturation and leave a stable indicator and reason at the affected location. Someone looking elsewhere during a brief red peak may miss it entirely. With peak hold, distinguish current state from a previous event. Continuous animation and evidence users can find later serve different tasks.
 
-## 再認、想起、外部記憶
+## Recognition, recall, and external memory
 
-候補を見て識別する再認と、手掛かりのない状態で思い出す想起では負担が異なる。ルーティング先のIDを覚えて次の画面へ入力させると、ユーザーが作業中の記憶装置になる。入力名と出力名を同じ確認面に残せば、誤った組み合わせを目で検出できる。一方、熟練者が確実に覚えたショートカットには大きな価値がある。メニュー上でショートカットを併記すると、再認から高速な想起へ移行する道になる。
+Recognizing a visible candidate places different demands on memory from recalling it unaided. Making someone memorize a route ID on one screen and enter it on the next makes them carry system state. Keeping input and output names together helps users spot a wrong pair visually. Practiced shortcuts have value too: listing a shortcut beside its menu item gives users a path from recognition to fast recall.
 
-## Fittsの法則とSteering Law
+## Fitts's law and the steering law
 
-ポインタで単一の標的を獲得する時間は、開始点からの距離 D と、進行方向に沿った有効幅 W に依存する。代表的なモデルは T = a + b log₂(1 + D/W)。a と b は装置や条件に依存する。D = 240、W = 12 なら難易度項は約4.39、W = 24 なら約3.46。これは秒数ではなく、同じ条件で設計案を比較する尺度。つまみを大きく描いても有効幅が12のままなら入力側の難しさは変わらない。
+Time to acquire a single pointing target depends on starting distance D and effective width W along the direction of approach. A common model is T = a + b log₂(1 + D/W), with a and b specific to the device and conditions. At D = 240 and W = 12 the difficulty term is about 4.39. At W = 24 it drops to about 3.46. These are comparative indices, not seconds. Enlarging the painted knob while leaving its effective width at 12 does not change the input geometry.
 
-サブメニューへの移動では、最終項目を押せる幅だけでなく、途中でメニューが閉じない経路の幅が問題になる。狭い廊下に沿ってカーソルを誘導し続ける操作を扱うのが Steering Law。等幅の経路では長さと幅の比が効く。斜め移動で隣のメニューに飛ぶ症状なら、最終項目の文字を大きくするより、開いたメニューまで許容する経路や開閉の猶予を見直す。ポインタ・トラックパッドの両方で斜めに横断し、脱落回数を測る。
+Reaching a submenu also requires the pointer to stay in a corridor that keeps it open. The steering law describes movement constrained along such a path. For a constant-width corridor, the ratio of length to width matters. If diagonal travel opens an adjacent menu, examine the allowed path and opening or closing delay before enlarging the final item's font. Traverse diagonally with a mouse and trackpad and count unintended exits.
 
-## 選択肢の数と探索時間
+## Number of choices and search time
 
-Hick–Hymanの法則は、既知の選択肢から刺激に対応する応答を選ぶ状況で、選択の不確かさと反応時間の関係を扱う。未知の設定項目を読んで意味を理解する時間や、慣れたコマンドを位置の記憶で選ぶ時間を、項目数だけから予測する道具ではない。20個のアクションを5個ずつのサブメニューに分けると、意味分類が明快なら探しやすいが、分類名を推測する往復も増えうる。「録音を書き出す」を初めて探す課題と、熟練者が繰り返し呼ぶ課題を分けて比較する。
+The Hick–Hyman law relates response time to choice uncertainty when choosing a known response to a stimulus. Item count alone cannot predict time spent interpreting unfamiliar settings or selecting a practiced command by spatial memory. Dividing 20 actions into submenus of five can help if the categories are clear, or add round trips if users have to guess them. Compare first-time discovery of Export Recording with repeated expert use.

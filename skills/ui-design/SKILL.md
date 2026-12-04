@@ -1,11 +1,13 @@
 ---
 name: ui-design
-description: "Design, redesign, implement, or review app UI and interactions for iOS, iPadOS, macOS, Android, Windows, KDE/Qt, web, OBS docks, and DAW or audio plugins. Create, apply, review, and update a project DESIGN.md and illustrated UI catalogs. Use for workflows, layouts, dense workspaces, design systems, accessibility, or visual polish. UI設計、操作設計、高密度UIのレビューにも使う。"
+description: "Design, redesign, implement, or review app UI and interactions for iOS, iPadOS, macOS, Android, Windows, KDE/Qt, web, OBS docks, and DAW or audio plugins. Create, apply, review, and update a project DESIGN.md and illustrated UI catalogs. Use for workflows, layouts, dense workspaces, design systems, accessibility, or visual polish."
 ---
 
 # UI design
 
 Design for the work users do, the inputs they have, and the state they need to trust. A desktop mixer, a touch form, and a plugin editor do not share a density or navigation default.
+
+Write skill documentation, captions, and examples in English. Use text in another language only when the script or wording is needed to demonstrate localization or typography.
 
 ## Use the project DESIGN.md
 

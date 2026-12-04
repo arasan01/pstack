@@ -1,20 +1,20 @@
-# 部品を選ぶときの設計契約
+# Choosing controls and specifying their behavior
 
-| 課題 | 選ぶ根拠 | 実装前に決める動作 |
+| Task | Why this control fits | Behavior to settle before implementation |
 | --- | --- | --- |
-| 少数の相互排他的な選択肢 | 同時に読み比べるならラジオ、頻度が低く選択肢が多いなら選択メニュー | 初期値、未選択が許されるか、変更が即時反映か確定待ちか |
-| 2状態の設定 | 即時に切り替える設定はスイッチ、複数項目を最後にまとめて適用する設定はチェックボックスが候補。対象OSの規約を優先 | 失敗時の復元、変更中表示、ラベルが肯定形で読めるか |
-| 複数項目の一括編集 | 表で対象を選び、選択件数と作用範囲をコマンドのそばに表示 | フィルタ変更後も選択が残るか、混在値の扱い、取り消しの単位 |
-| 連続量の調整 | フェーダーは並んだ値の比較、ノブは省スペース、入力欄は既知の正確な値に向く | 単位・範囲・刻み・既定値・粗調整と微調整・文字入力の確定と取消 |
-| 画面を塞ぐ判断 | 閉じるまで元の作業を続けられない理由がある場合にダイアログを使う | 初期フォーカス、Esc、破壊的操作の結果、閉じた後のフォーカス |
-| 一時的な通知 | 同時に作業できる完了報告は軽い通知。回復に操作が必要なら対象の近くに情報を残す | 読み上げ頻度、再試行、通知が消えた後に結果を見つける経路 |
+| Choose one of several options | Radio buttons expose the choices for comparison. A menu works for a longer list used infrequently. | Initial value, whether no selection is valid, and whether changes apply immediately or on confirmation. |
+| Toggle a setting | A switch suits an immediate change. Checkboxes can collect several settings for one Apply action. Follow the target OS conventions. | Recovery after failure, pending state, and an affirmative label that reads naturally in both states. |
+| Edit several items | Let users select records in a table. Put the selection count and scope beside the command. | Selection after filtering, mixed values, and the unit of undo. |
+| Adjust a continuous value | Faders support comparison across channels, knobs save space, and fields support exact entry. | Units, range, step, default, coarse and fine adjustments, and how typing commits or cancels. |
+| Require a decision to continue | Use a dialog when the underlying task must wait for an answer. | Initial focus, Escape, consequences of destructive actions, and focus after dismissal. |
+| Notify the user | A transient notice suits completion while work continues. Keep actionable failures near the affected item. | Announcement frequency, retry, and where to find the result after the notice disappears. |
 
-**例**　再接続中の入力デバイスを「音量ゼロ」として扱うと、操作者はフェーダーを上げてしまう。接続状態をデバイスの属性として示し、音量の操作可否と、最後に観測した値の時刻を別々に決める。切断・復帰・同名の別デバイスへの差し替えで確認する。
+**Example.** If a reconnecting input device appears to have zero gain, an operator may raise its fader. Show connection state as a device property. Specify independently whether gain can be edited and when the last value was observed. Exercise disconnection, recovery, and replacement by a different device with the same name.
 
-## 操作前に結果が予測できるようにする — ルーティング行列
+## Predicting the result of a routing change
 
-4入力×4出力の交点を押して接続する画面で、列見出しを A/B/C/D、行見出しを 1/2/3/4 だけにすると、点灯の意味を覚えていても接続方向が読めない。行に「入力元」とポート名、列に「出力先」とバス名を付ける。交点にフォーカスしたときは「入力 Mic 2 → 配信用バス、未接続」と読めるようにする。狭幅で横スクロールしても両軸を同時に特定できるよう、見出しを残す。
+In a 4-input by 4-output matrix, columns A–D and rows 1–4 give little indication of signal direction, even if users know what a lit cell means. Label rows with the source port and columns with the destination bus. Focusing a cell should reveal “Input Mic 2 to broadcast bus, disconnected.” Retain both headers when the matrix scrolls horizontally.
 
-応答待ちのある装置では、押した瞬間から成功色で点を塗ると、未接続・要求中・接続済みの区別が消える。要求中は対象の交点に状態を出し、確定通知で接続済みにする。失敗時にはその交点を戻し、接続元と接続先を含む再試行操作を示す。別の交点をその間に変更したときは、それぞれの要求と結果を対応付ける。
+If the device acknowledges changes asynchronously, coloring a cell as connected on press obscures the difference between disconnected, pending, and confirmed. Mark that cell as pending and update it on acknowledgment. On failure, restore its previous state and offer a retry naming both endpoints. Match replies to their individual requests even if another cell changes meanwhile.
 
-**選択基準**　現場で「この入力はどこへ行くか」「このバスに何が来るか」の両方向を繰り返し確かめるなら、行列の密度が役立つ。1つの入力を初めて設定する人なら、入力名を固定した上で出力先を名前から選ぶフォームのほうが対象を読み違えにくい。両方を用意するなら片方で外した接続がもう片方でどう表れるかを検証する。
+**Selection criterion.** A matrix earns its density when operators repeatedly ask both “Where does this input go?” and “What feeds this bus?” For initial setup of one input, a form that holds its name in view and lists destinations can reduce targeting errors. If both views exist, disconnect a route in one and check how it appears in the other.

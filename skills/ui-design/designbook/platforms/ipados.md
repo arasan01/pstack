@@ -1,24 +1,24 @@
-# iPadOS · ウィンドウ幅が変わっても作業を継続する
+# iPadOS · Preserve work as the window changes width
 
-Apple HIG の split view は、親の選択が隣の列の内容を決める構造。Mail のメールボックス → メッセージ一覧 → 本文のように、どの列がどの選択に従属するかを先に書く。選択の階層を同時に見せると、別の項目への移動と比較が速くなる。
+In an Apple HIG split view, the parent selection determines the contents of the adjacent column. Map dependencies first, as in Mail's mailbox, message list, and message body. Showing these levels together speeds up moving between and comparing items.
 
-**設計例**　録音の分類では、広い幅でコレクション・録音一覧・波形を表示する。中間幅でまずコレクション列を畳む。狭い幅で波形に集中しても、一覧に戻ると同じ録音が選ばれているようにする。各列で使える幅と、ユーザーが次に見る情報を根拠に畳む順序を選ぶ。
+**Example.** A wide recording organizer displays collections, recordings, and a waveform. At an intermediate width, collapse the collections column first. At compact widths, give the waveform room, then restore the selected recording when returning to the list. Choose the collapse order from usable column widths and the information needed for the next decision.
 
-**入力**　ドラッグで別コレクションに移せるなら「移動先を選択」も用意する。外付けキーボードでは、一覧内の選択移動と本文にフォーカスを移す操作を分ける。
+**Input.** If dragging moves a recording to another collection, also provide a Choose Destination command. With an external keyboard, distinguish moving selection within the list from moving focus into the detail.
 
-**確認**　録音 B の名前を編集したままウィンドウを縮小・拡大し、下書き、選択、戻り先を確かめる。サイズの往復で同じ詳細画面が履歴に二重登録されないかも見る。
+**Check.** Narrow and widen the window while renaming recording B. Trace the draft, selection, and return destination. Resizing twice should not insert duplicate detail entries in navigation history.
 
 [Apple HIG · Split views（iPadOS）](https://developer.apple.com/design/human-interface-guidelines/split-views) · [Sidebars](https://developer.apple.com/design/human-interface-guidelines/sidebars)
 
-## 幅をまたいでドラフトが生き残る経路
+## Trace a draft through a column collapse
 
-3列の録音編集で、選択を collectionID / recordingID、編集内容を recordingID に結びついた draft として記述する。列の表示状態はこれらと別に持つ。SwiftUI の preferredCompactColumn は折り畳み時に前面になる列を指定できる。これを使う場合でも「最後に編集した対象」は別途必要になる。[NavigationSplitViewColumn](https://developer.apple.com/documentation/swiftui/navigationsplitviewcolumn)
+In a three-column editor, represent selection with collectionID and recordingID. Associate the draft with recordingID and track column visibility separately. SwiftUI's preferredCompactColumn can specify which column comes to the front when the view collapses. The editor still needs the identity of the last edited object. [NavigationSplitViewColumn](https://developer.apple.com/documentation/swiftui/navigationsplitviewcolumn)
 
-| 操作 | 表示 | 保持されるもの |
+| Action | Presentation | State to preserve |
 | --- | --- | --- |
-| 広幅で集合 X → 録音 B → 名前を入力 | 3列。詳細 B に入力中 | X、B、元の名前、ドラフト |
-| 入力途中で狭幅へ | 詳細 B を前面に維持 | 同じドラフト、可能なら挿入位置。保存イベントは発行しない |
-| 戻る操作で一覧を見る | X の一覧で B を識別可能 | この作例では B のドラフトを保持。破棄方針を採る場合はここを明示 |
-| 再び広げて B を選ぶ | 既存の詳細を表示 | B のドラフトが1つだけあり、元の名前を上書きしていない |
+| In a wide window, select collection X, select recording B, and type a name | Three columns, with B being edited in detail | X, B, original name, and draft |
+| Narrow the window while typing | Detail B remains in front | Same draft and, where possible, insertion point. Do not issue a save. |
+| Go back to the list | B is identifiable in collection X | This example retains B's draft. If the product discards it, specify that behavior here. |
+| Widen again and select B | Show its existing detail | Exactly one draft for B. The original name has not been overwritten. |
 
-失敗例は、列の破棄を「ユーザーが編集をキャンセルした」イベントとして扱う実装。UIレビューでは最後の画面だけで判定せず、幅を狭くした瞬間の保存回数と、Bへ戻った直後の入力値も照合する。
+A common failure is treating a column's disappearance as user cancellation. Inspect the number of saves when the window narrows and the input value immediately after returning to B. The final wide screenshot alone cannot distinguish correct restoration from a lost or prematurely committed draft.
