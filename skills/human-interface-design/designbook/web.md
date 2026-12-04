@@ -2,6 +2,10 @@
 
 Treat a browser editor, dashboard, or admin screen as an application, not as a landing page. Start with what must survive navigation, refresh, narrow windows, or a slow request.
 
+![Firefox Responsive Design Mode showing a narrow Mozilla Hacks page within a wider browser window](../assets/screenshots/web.webp)
+
+The page heading wraps inside the narrow viewport while the surrounding browser stays wide. When testing your own app, resize that viewport with an editor open and check whether the focused field, its label, and its save action remain reachable. [Mozilla · Responsive Design Mode](https://firefox-source-docs.mozilla.org/devtools-user/responsive_design_mode/)
+
 - Use semantic HTML first. A read-only data table remains a table even when it can sort via header buttons. Choose an interactive grid only when the work actually needs cell navigation, editing, or selection and you can implement the corresponding keyboard and focus model.
 - Preserve meaningful URL, history, and deep links for navigable views when appropriate. Keep selection and draft ownership explicit. A direct link to a record should make sense without replaying the path that produced it.
 - Let the content and container width determine layout changes. Keep essential comparisons available. A dense table may need a dedicated scroll area, persistent headers, or a focused detail view instead of turning every row into a card. Ensure sticky chrome does not cover keyboard focus.

@@ -2,6 +2,10 @@
 
 In an Apple HIG split view, the parent selection determines the contents of the adjacent column. Map dependencies first, as in Mail's mailbox, message list, and message body. Showing these levels together speeds up moving between and comparing items.
 
+![Keynote on iPad with an outline on the left and a column of slide previews on the right](../../assets/screenshots/ipados.webp)
+
+Compare this with the iPhone example. The slide previews now form a column beside the text. Ask which slide should stay in view when the window narrows while someone is editing its third bullet. [Apple · Keynote on iPad](https://support.apple.com/guide/keynote-ipad/tan317e80e8c/ipados)
+
 **Example.** A wide recording organizer displays collections, recordings, and a waveform. At an intermediate width, collapse the collections column first. At compact widths, give the waveform room, then restore the selected recording when returning to the list. Choose the collapse order from usable column widths and the information needed for the next decision.
 
 **Input.** If dragging moves a recording to another collection, also provide a Choose Destination command. With an external keyboard, distinguish moving selection within the list from moving focus into the detail.

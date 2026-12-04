@@ -2,6 +2,12 @@
 
 Microsoft's NavigationView supports an expanded left pane, compact icon rail, minimal view, and top navigation. Choose using the narrowest supported window, destination name lengths, hierarchy, and how reliably users recognize the icons. Compare the official expanded and compact examples in the [catalog](../catalog.md).
 
+| Expanded pane | Compact rail |
+| --- | --- |
+| ![Expanded NavigationView with labels](../../assets/screenshots/windows-expanded.webp) | ![Compact NavigationView with the same icons](../../assets/screenshots/windows-compact.webp) |
+
+Compare the leading edge in both views. The rail saves horizontal space while keeping the icons in order. Cover the expanded view and try to name the third destination. Use that result to decide which labels must be recoverable. [Microsoft · NavigationView](https://learn.microsoft.com/en-us/windows/apps/develop/ui/controls/navigationview)
+
 **Example.** Library, Devices, and Settings are destinations in a recording manager. Rescan Devices is an action on the Devices page. Putting it in navigation conflates the selected page with a running operation. Start scanning from a page command and show scanning, completion, and no devices found in the list.
 
 **Back and focus.** Specify hierarchy expansion, page selection, and history independently. Loading a heavy page on every arrow-key focus change makes it costly to pass through destinations. Decide whether selection follows focus based on switching cost. When labels collapse, preserve accessible names and a way to expand the pane.

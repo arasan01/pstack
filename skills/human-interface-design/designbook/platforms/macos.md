@@ -2,6 +2,10 @@
 
 Apple's HIG uses Keynote to illustrate how a slide navigator, presenter notes, and inspector support a central editing canvas. Selecting a slide on the left changes the page being edited. Selecting a shape on the canvas exposes that shape's formatting on the right. Calling both sides “sidebars” obscures which selection drives each change.
 
+![CotEditor showing README.md selected in the file browser beside its Markdown source](../../assets/screenshots/macos.webp)
+
+Read the selected filename in the sidebar, then find it again in the window title. The row identifies the open document even when the insertion point moves far from the top of the text. Try hiding the sidebar and check which cue survives. [CotEditor · File Browser](https://coteditor.com/)
+
 **Application.** In a multitrack editor, put project navigation on the left, the timeline in the center, and selected clip properties on the right. For multiple selections, distinguish shared and mixed values and show which objects an edit affects. An empty selection must not silently redirect clip commands to the document.
 
 **Windows.** Let people hide auxiliary panes to enlarge the canvas and restore them from a menu or toolbar. Match menu enablement and shortcuts to the front document and keyboard focus. Delete in a text field should edit text rather than delete a selected clip.

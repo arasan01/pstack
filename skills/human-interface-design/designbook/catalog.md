@@ -1,42 +1,66 @@
 # Reading design decisions from real interfaces
 
-Open an image for the publisher's explanation and full-size example. Each exercise tests how the documented pattern would work in your product. Images are served by their original sources.
+These compact screenshots are bundled with the skill. Compare one interaction at a time. Each credit links to the publisher’s full example. Screenshots belong to their respective publishers.
 
-## Windows · What must users remember when labels collapse?
+## iOS · Navigate an outline without covering the text
 
-| Expanded left pane | Compact left pane |
-| --- | --- |
-| <a href="https://learn.microsoft.com/en-us/windows/apps/design/controls/navigationview"><img width="300" alt="Expanded Microsoft NavigationView with destination names beside their icons" src="https://learn.microsoft.com/en-us/windows/apps/develop/ui/controls/images/displaymode-left.png"></a> | <a href="https://learn.microsoft.com/en-us/windows/apps/design/controls/navigationview"><img width="300" alt="The same NavigationView in compact mode with destination labels collapsed" src="https://learn.microsoft.com/en-us/windows/apps/develop/ui/controls/images/displaymode-leftcompact.png"></a> |
+![Keynote on iPhone with the selected slide above its editable outline](../assets/screenshots/ios.webp)
 
-Compare the width of the leading pane with the space reclaimed for content. Collapsing labels gives the page more room, but similar icons still need a way to reveal their names. **Try it.** Ask a first-time user to find a destination in a narrow window, expand the pane, and identify the current page. [Windows design decisions](platforms/windows.md)
+Follow the blue slide thumbnail into the outline below. Horizontal swiping can reveal another slide while the outline keeps the width it needs for typing. A tap on an outline row and a swipe across the thumbnails have different targets. [Apple · Keynote on iPhone](https://support.apple.com/guide/keynote-iphone/tan317e80e8c/ios) · [Platform decisions](platforms/ios.md)
 
-## KDE · Distinguish the current folder from the selected file in Dolphin
+## iPadOS · Keep the same edit visible across two panes
 
-<a href="https://apps.kde.org/dolphin/"><img width="420" alt="KDE Dolphin with a Places panel for navigation and a file view for the contents of the current folder" src="https://cdn.kde.org/screenshots/dolphin/dolphin.png"></a>
+![Keynote on iPad with an outline on the left and a column of slide previews on the right](../assets/screenshots/ipados.webp)
 
-Read Places, the current path, and the file selection in that order. Different regions answer “Where am I?” and “What will I change?” **Try it.** Select a file in folder A, then navigate to folder B through Places. Check that Rename cannot act on the file in A. [Designing for KDE](platforms/kde.md)
+Compare this with the iPhone example. The slide previews now form a column beside the text. Ask which slide should stay in view when the window narrows while someone is editing its third bullet. [Apple · Keynote on iPad](https://support.apple.com/guide/keynote-ipad/tan317e80e8c/ipados) · [Platform decisions](platforms/ipados.md)
 
-## Apple · Follow the two selections in Keynote
+## macOS · Trace a file selection into its editor
+
+![CotEditor showing README.md selected in the file browser beside its Markdown source](../assets/screenshots/macos.webp)
+
+Read the selected filename in the sidebar, then find it again in the window title. The row identifies the open document even when the insertion point moves far from the top of the text. Try hiding the sidebar and check which cue survives. [CotEditor · File Browser](https://coteditor.com/) · [Platform decisions](platforms/macos.md)
 
 [Open Apple's Keynote walkthrough](https://support.apple.com/guide/keynote/change-the-working-view-tanae4979928/mac). Clicking a slide thumbnail in Navigator changes the slide on the canvas. Dragging the thumbnail changes slide order. Now select an object on the slide and inspect the target of the [Format inspector](https://support.apple.com/en-ca/guide/keynote/tan391376b09/mac). **Try it.** Can you change the inspector's target while keeping the slide selection? [Designing for macOS](platforms/macos.md)
 
-## Android · Which selection changes the adjacent pane?
+## Windows · Compare the same destinations at two widths
 
-<a href="https://developer.android.com/develop/adaptive-apps/guides/canonical-layouts"><img width="380" alt="Official Android list-detail layout showing the relationship between a list item and the detail pane" src="https://developer.android.com/static/develop/ui/compose/images/layouts/adaptive/canonical-layouts/list-detail_wireframe.png"></a>
+| Expanded pane | Compact rail |
+| --- | --- |
+| ![Expanded NavigationView with labels](../assets/screenshots/windows-expanded.webp) | ![Compact NavigationView with the same icons](../assets/screenshots/windows-compact.webp) |
 
-This Android layout diagram represents a relationship. Name both sides using actual objects in your app. “Recordings and the selected recording” fits list-detail. “Waveform under edit and its tools” has a different dependency. [Designing for Android](platforms/android.md)
+Compare the leading edge in both views. The rail saves horizontal space while keeping the icons in order. Cover the expanded view and try to name the third destination. Use that result to decide which labels must be recoverable. [Microsoft · NavigationView](https://learn.microsoft.com/en-us/windows/apps/develop/ui/controls/navigationview) · [Platform decisions](platforms/windows.md)
 
-## Audio · Match a graph handle to the parameter being edited
+## KDE · Separate the current folder from a command target
 
-<a href="https://www.fabfilter.com/help/pro-q/using/eqdisplay"><img width="420" alt="FabFilter Pro-Q showing the frequency axis, editable band handles, and EQ response curve" src="https://www.fabfilter.com/help_pages/pro-q/images/eqdisplay@2x.jpg"></a>
+![Dolphin with a Places sidebar, current path and grid of file thumbnails](../assets/screenshots/kde.webp)
 
-Horizontal movement changes frequency. Moving a bell band vertically changes gain. A handle links a listening adjustment to the resulting change in the curve. **Try it.** Select one of two nearby bands, enter an exact value, and check which handle moves. [Designing DAW plugins](daw.md)
+Follow the path above the grid, then find Places on the left. Navigating to a place replaces the grid. Selecting a thumbnail sets a target inside it. Before enabling Rename, identify which item the command would affect. [KDE · Dolphin](https://apps.kde.org/dolphin/) · [Platform decisions](platforms/kde.md)
 
-## OBS · What reaches the audience before and after a transition?
+## Android · Follow the mailbox selection in Reply
 
-<a href="https://obsproject.com/kb/obs-studio-overview"><img width="420" alt="OBS Studio Mode displaying Preview and Program simultaneously in the official guide" src="https://i.imgur.com/rhS1Yjv.png?2"></a>
+![Reply on a large Android display with Inbox selected in a permanent navigation drawer beside message cards](../assets/screenshots/android.webp)
 
-Prepare the next scene on the left and monitor current output on the right. **Try it.** Record both scene names after selecting a different preview and immediately after triggering Transition. Operators must be able to identify the current output even when the next scene is obvious. [Designing for OBS](obs.md)
+The highlighted Inbox is a mailbox. The cards on the right are messages inside it. Keeping mailbox names visible makes switching folders cheap, but this screen still needs an explicit transition for opening one message. Sketch where Back should return. [Android Developers · Adaptive navigation codelab](https://developer.android.com/codelabs/basic-android-kotlin-compose-adaptive-navigation-for-large-screens) · [Platform decisions](platforms/android.md)
+
+For a proposed list-detail layout, name both sides using actual objects in your app. “Recordings and the selected recording” fits list-detail. “Waveform under edit and its tools” has a different dependency. [Designing for Android](platforms/android.md)
+
+## Web · Separate the viewport from browser controls
+
+![Firefox Responsive Design Mode showing a narrow Mozilla Hacks page within a wider browser window](../assets/screenshots/web.webp)
+
+The page heading wraps inside the narrow viewport while the surrounding browser stays wide. When testing your own app, resize that viewport with an editor open and check whether the focused field, its label, and its save action remain reachable. [Mozilla · Responsive Design Mode](https://firefox-source-docs.mozilla.org/devtools-user/responsive_design_mode/) · [Platform decisions](web.md)
+
+## OBS · Distinguish the prepared scene from live output
+
+![OBS Studio Mode showing Be Right Back on the left and a different live scene on the right](../assets/screenshots/obs.webp)
+
+Read the two images before looking at Transition. An operator can prepare the break card while the audience still sees the other scene. Review a custom dock by asking what a scene-selection click would change at this instant. [OBS Project · Studio overview](https://obsproject.com/kb/obs-studio-overview) · [Platform decisions](obs.md)
+
+## DAW plugins · Read one band against the combined response
+
+![FabFilter Pro-Q EQ display with multiple filter nodes, a spectrum and a band popover](../assets/screenshots/daw.webp)
+
+Follow a single node to its frequency on the horizontal axis. Compare the colored band with the combined curve where neighboring bands overlap. A precise parameter edit should leave the selected node identifiable even when the spectrum is moving. [FabFilter · EQ display](https://www.fabfilter.com/help/pro-q/using/eqdisplay) · [Platform decisions](daw.md)
 
 ## Material study · When does a key look pressed?
 
