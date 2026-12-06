@@ -70,11 +70,11 @@ components:
 
 ## Overview
 
-The [Connection Board example](full-app/index.html) runs in Interface Studio and as a standalone local page. Plan, ticketing, and EasyRide use local fixtures. They do not verify the live service or the exact native checked-in screen.
+The [Connection Board example](full-app/index.html) runs in Interface Studio and as a standalone local page. Plan, ticketing, and EasyRide use local fixtures. The example does not verify the live service or the exact native checked-in screen.
 
 A traveler at Bern needs to know when the incoming train arrives, which platform to cross to, and whether the next departure is still reachable. The summary, station map, leg rail, and transfer card should all agree on the trip and its times. Leave the arrival in place when comparing an alternative.
 
-The 13:38–14:56 fixture in Plan and **Your journey** share a scheduled arrival at Bern at 14:14 and departure at 14:22. The delayed arrival and alternate departure belong to the journey comparison, not to the scheduled legs in Plan.
+In the 13:38–14:56 fixture, Plan and **Your journey** both show a scheduled arrival at Bern at 14:14 and a departure at 14:22. Show the simulated delay and alternative departure only in the journey comparison. Leave the scheduled legs in Plan unchanged.
 
 ## Colors
 
@@ -88,7 +88,7 @@ Use the shell's `-apple-system`, `BlinkMacSystemFont`, `Helvetica Neue`, `Arial`
 
 The [shell](full-app/shell.css) centers a phone up to 390 px wide in a wider review window. The phone fills the viewport at 430 px and below. Its bottom navigation retains six destinations. Scroll the active pane instead of covering it with controls.
 
-Above 340 px, the transfer decision gives its map `clamp(137px, 21vh, 186px)` of height. At 340 px and below, use 132 px for the decision map and 30 px for the visible leg rail buttons. The map buttons have 44 px targets and a smaller 35 px disc in the decision state. In the delayed fixture, the train arrives at 14:22 on 1A–D, the alternative departs at 14:42 on 7, and the reach time is 14:26.
+Above 340 px, set the transfer map height to `clamp(137px, 21vh, 186px)`. At 340 px and below, use 132 px for the map height and 30 px for the visible leg rail buttons. In the transfer decision, each map button has a 44 px target and a 35 px disc. In the delayed fixture, the train arrives at 14:22 on 1A–D. The alternative departs at 14:42 on 7, and the traveler can reach that platform at 14:26.
 
 ## Elevation & Depth
 
@@ -106,9 +106,9 @@ Use times, platforms, and the train direction before explanatory text. State whe
 
 - **Trip summary and leg rail.** The [phone entry](full-app/index.html) hosts the scroll pane `#screen`. In `.trip-step-rail`, each segment names a leg and `aria-current` identifies the inspected leg. The selection mark and focus outline mean different things.
 - **Transfer card.** `.trip-arrival` names the incoming train's time and platform. `.trip-departure` names the next service. The step-free control's pressed state is underlined and bold. A positive margin belongs to `.trip-alert.available`; a missed or tight connection remains in the adjacent amber band.
-- **Recovery.** The reopened journey retained the inbound leg when switching to the 14:42 alternative. Compare original changes the departure comparison before the separate restore action resets the delay.
+- **Recovery.** In the reopened journey, switching to the 14:42 alternative kept the inbound leg. Compare original changes the departure in the comparison. The delay stays in effect until the separate restore action resets it.
 
-**Acceptance check.** Open the 13:38–14:56 connection in Plan, expand its legs, and open **Your journey**. At 390 × 844 and 320 × 667, require both views to show the same scheduled legs, including 14:14 and 14:22 at Bern. Then apply the +8-minute delay and select the 14:42 alternative. The actual arrival must remain 14:22 while the boarding margin becomes 16 minutes. Restoring the original schedule must restore the original arrival and departure.
+**Acceptance check.** Open the 13:38–14:56 connection in Plan. Expand its legs, then open **Your journey**. At 390 × 844 and 320 × 667, check that both views show the same scheduled legs, including the 14:14 arrival and 14:22 departure at Bern. Apply the +8-minute delay and select the 14:42 alternative. The delayed arrival must stay at 14:22 while the boarding margin becomes 16 minutes. Restore the original schedule and check that both the arrival and departure return to their original times.
 
 ## Do's and Don'ts
 

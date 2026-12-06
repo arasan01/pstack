@@ -2,7 +2,7 @@
 
 ## Same parameter, different acquisition problem
 
-A mouse user can point at a small EQ handle without covering the curve. Hover can show the value before a click. A finger covers the target, may land off-center, and may be starting a scroll. On a trackpad, two-finger scroll or pinch can compete with app gestures. Check whether the pen supports hover or only direct contact. Choose behavior based on the current input and its capabilities. A user can switch from mouse to touch on the same laptop.
+A mouse user can point at a small EQ handle without covering the curve. Hover can show the value before a click. A finger covers the target and may land off-center. The same contact can start a scroll. On a trackpad, a two-finger scroll or pinch can compete with app gestures. Check whether the pen supports hover or only direct contact. Choose behavior based on what the current input method supports. A user can switch from mouse to touch on the same laptop.
 
 | Task | Pointer path | Direct-touch path | Shared proof |
 | --- | --- | --- | --- |
@@ -12,17 +12,17 @@ A mouse user can point at a small EQ handle without covering the curve. Hover ca
 
 ![Pointer and touch editors for the same EQ band, both set to 1,250 Hz](../assets/studies/frequency.webp)
 
-Both EQ editors show 1,250 Hz. The pointer editor lets the user drag the value. The touch editor places step buttons beside the readout so the user can lift their finger between changes and see the new value. On the target device, check whether the intended control responds and whether a single tap produces an extra step.
+Both EQ editors show 1,250 Hz. The pointer editor lets the user drag the value. In the touch editor, the user can tap a step button and lift their finger to read the new value. On the target device, check that the intended control responds and that one tap produces only one step.
 
 Set the hit area independently of the visible control. Expand the hit area only while adjacent targets remain distinct. If separate targets do not fit in a dense mixer, show a detail view for the selected channel or offer a touch layout. Keep keyboard activation, visible focus, and a way to enter exact values when users switch input methods.
 
-In the [metered fader study](../designbook/examples/index.html#app=monitor-mix), the narrow cap shows gain, but the fader’s hit area covers both meter rails. Start a drag on a rail beside the cap. Check that the fader responds and the neighboring channel’s value stays the same. If the work area can scroll, swipe in the gap between channels. The work area should scroll without changing either fader.
+In the [metered fader study](../designbook/examples/index.html#app=monitor-mix), the narrow cap shows gain, but the fader's hit area covers both meter rails. Start a drag on a rail beside the cap. Check that the fader responds and the neighboring channel's value stays the same. If the work area can scroll, swipe in the gap between channels. The work area should scroll without changing either fader.
 
 Keep the position mark and the full fader hit area available at rest. Emphasize the mark when the pointer approaches or keyboard focus reaches the fader. Show the cap when the user drags and update gain from the point they grabbed. After release or cancellation, restore the monitoring view without moving neighboring controls. Check that touch contact alone does not move the fader.
 
 ## Why a button feels pressed
 
-Give a press an immediate local response. A mouse switch supplies a physical click, but glass offers little mechanical travel. Show that the button registered contact without implying that the command has completed. Give a pending command a different cue.
+Give a press an immediate cue on the button. A mouse switch supplies a physical click, but glass offers little mechanical travel. Show that the button registered the press without implying completion. If the command is pending, use a different cue.
 
 | Event in a live mute control | Visible or tactile cue | What the application owns |
 | --- | --- | --- |
@@ -35,4 +35,4 @@ Start with the platform button's activation behavior. Keyboard and assistive act
 
 Where the platform supports haptics, use them for a meaningful event, such as passing a detent. Check whether the native control already emits a pulse. Do not add a second pulse for the same step. If you add sound, tie it to the same event and check whether it interferes with recording or monitoring. Turn off haptics, sound, and motion. The visible state and accessible value must still show the result. [Apple HIG: Playing haptics](https://developer.apple.com/design/human-interface-guidelines/playing-haptics).
 
-Delay host acknowledgment in a fixture. Press the control and drag out. Check that the pressed cue disappears and no command is sent. Activate the control once and have the host reject the command. Record the first visual response, command count, pending cue, and final state. A recording can reveal a one-frame jump. Use a real touch device to judge how much the finger covers and when the user feels a pulse. Repeat with the keyboard and with touch immediately after using the mouse.
+Delay host acknowledgment in a fixture. Press the control, drag outside it, and release there. Check that the pressed cue disappears and that the app sends no command. Activate the control once and have the host reject the command. Record the first visual response, command count, pending cue, and final state. A recording can reveal a one-frame jump. Use a real touch device to check how much the user's finger covers and when the user feels a pulse. Repeat with the keyboard. Then use the mouse and switch immediately to touch.

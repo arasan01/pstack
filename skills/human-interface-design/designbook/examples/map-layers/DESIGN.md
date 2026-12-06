@@ -62,13 +62,13 @@ components:
 
 ## Overview
 
-[Map Layers](full-app/index.html) is a published map reader, not a map editor. A reader compares the same crossing under two sources or identifies the access route for a named feature. The fictional Greywater map and data are local.
+[Map Layers](full-app/index.html) lets readers inspect published maps without editing them. Readers can compare the same crossing in two sources or identify the access route for a named feature. The fictional Greywater map and data are local.
 
-The historical publication compares a paper survey and a night map. The flood publication pairs a modern map and independently ordered blue inundation layers. The thematic publication opens with a legend and no swipe. Keep these alternatives distinct. Joining all their tools would hide which publication and source the reader is inspecting.
+The historical publication compares a paper survey with a night map. The flood publication pairs a modern map with independently ordered blue inundation layers. The thematic publication opens with a legend and no swipe. Give each publication its own controls so readers can tell which publication and source they are inspecting.
 
 ## Colors
 
-A warm paper survey sits against a dark modern map with shared geographic registration. Olive land and teal water separate the same geography in the modern flood publication. The thematic publication uses green for **Controlled** and amber for **Spreading**, with names and matching legend swatches. These colors belong to the map or its categories, not the default window widgets. See `themes`, `categories`, and `layers` in [the atlas](full-app/atlas.js).
+Align the warm paper survey and the dark modern map to the same geographic coordinates. In the modern flood publication, use olive for land and teal for water. In the thematic publication, use green for **Controlled** and amber for **Spreading**, with names and matching legend swatches. Reserve these colors for the map and its categories rather than the default window widgets. See `themes`, `categories`, and `layers` in [the atlas](full-app/atlas.js).
 
 Reader tools use white and dark ink outside the historical publication. The historical title and tools use dark panels and pale text. Tool focus uses `#007bc2` in the light reader and `#47b4f6` in the historical reader. See the [reader styles](full-app/reader.css). The swipe grip uses a separate inset focus ring.
 
@@ -78,31 +78,31 @@ Use the reader's `Avenir Next`, `Segoe UI`, `Arial`, `sans-serif` stack for cont
 
 ## Layout
 
-Fill the viewport with cartography. Keep the map camera centered on the same world point whether the sidebar controls are open or closed. At wide widths, leave the map visible between edge controls, anchored or docked feature details, and a separate layer list. At 560 px and below, inset edge tools by 10 px and let the title wrap. Bookmarks and feature details can occupy a bounded bottom sheet rather than making a second map column.
+Fill the viewport with the map. Opening or closing the sidebar controls must keep the camera centered on the same world point. At wide widths, leave the map visible between edge controls, anchored or docked feature details, and a separate layer list. At 560 px and below, inset edge tools by 10 px and let the title wrap. Bookmarks and feature details can open in a bounded bottom sheet instead of taking up a second map column.
 
 ## Elevation & Depth
 
-Treat reader controls as overlays over one map. An anchored popup has a small tail pointing at the projected feature. Docking or the narrow layout removes the need for an anchored tail. Borders and a short local shadow separate controls from map detail; do not add a decorative drop shadow or independent scale to either comparison plane.
+Place reader controls over a single map. An anchored popup has a small tail pointing at the projected feature. Omit the tail when the popup is docked or the layout is narrow. Use borders and a short local shadow to separate controls from map detail. Do not add a decorative drop shadow or independent scale to either comparison plane.
 
 ## Shapes
 
 Show a 2 px divider and a 32 px grip within a 48 px pointer target. The dark historical grip has 2 px corners and parallel marks. The light grip is circular, with a direction glyph. Keyboard focus adds a 2 px `#191919` band and a 2 px white band inside the grip. The inner white band remains distinct on the night map, and the dark band remains distinct against the paper survey. In forced colors, use a 2 px inset `Highlight` outline. See the [viewport styles](full-app/map-viewport.js#L25).
 
-Keep the ring within the 32 px grip at either end. It must not change the divider position or the pointer target.
+At either end of the divider's travel, keep the focus ring inside the 32 px grip. The ring must not change the divider position or the pointer target.
 
 ## Motion & Micro-interaction
 
-[The viewport](full-app/map-viewport.js) sends the same camera transform to both map planes. The divider moves a screen-space clip, not a map. Pan and reveal follow input without a transition. Keyboard reveal moves the same clip, independent of the camera.
+[The viewport](full-app/map-viewport.js) applies the same camera transform to both map planes. Moving the divider changes only the screen-space clip. Pan and reveal follow input without a transition. Keyboard reveal moves the same clip without changing the camera.
 
 ## Voice & Content Strategy
 
-Name sites and layers. Use the exact depth in a layer label, and pair a thematic color with a category name. If current location cannot be obtained, keep the current map and suggest named search. Mark the data as fictional in the attribution.
+Name sites and layers. Include the exact depth in each depth layer's label. Pair each thematic color with its category name. If the reader cannot get the current location, leave the map view unchanged and suggest searching by name. Mark the data as fictional in the attribution.
 
 ## Components
 
-- **Registered comparison.** `.map-swipe-grip` is a horizontal slider with `Home`, `End`, and arrow steps. The viewport applies one camera transform to both planes. Map **Home** resets the camera without changing the reveal position.
-- **Layers and legend.** `.reader-panel-layers` shows named visibility and reorder controls in the flood publication. The thematic publication uses `.reader-panel-legend` to explain its polygon colors, not to offer another reveal. See [reader controls](full-app/reader-controls.js).
-- **Feature details.** `.reader-popup` names the feature and keeps attributes together. A selection uses one stable ID for the marker and detail. The [reader](full-app/reader.js) restores the committed camera, divider, layer order and visibility, feature, and popup state after Back or reload.
+- **Registered comparison.** `.map-swipe-grip` is a horizontal slider with `Home`, `End`, and arrow steps. Map **Home** resets the camera without changing the reveal position.
+- **Layers and legend.** `.reader-panel-layers` shows named visibility and reorder controls in the flood publication. In the thematic publication, `.reader-panel-legend` explains the polygon colors without adding a reveal control. See [reader controls](full-app/reader-controls.js).
+- **Feature details.** `.reader-popup` shows the feature name and groups its attributes. Use one stable ID for the selected feature's marker and details. After Back or reload, the [reader](full-app/reader.js) restores the committed camera, divider, layer order and visibility, selected feature, and popup state.
 
 ## Do's and Don'ts
 

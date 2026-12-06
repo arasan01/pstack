@@ -45,7 +45,7 @@ components:
 
 ## Overview
 
-The switcher operator prepares a shot in Preview while keeping Program visible. Picture and audio output change through the live controls, not when the operator browses the scene dock or edits a scene item in Preview. [Open the working study](experience/index.html).
+The switcher operator prepares a shot in Preview while keeping Program visible. The operator changes picture and audio output through the live controls. Browsing the scene dock or editing a scene item in Preview does not take the prepared shot live. [Open the working study](experience/index.html).
 
 Keep picture framing neutral and put the live marker beside the scene name, outside the picture. [OBS Studio Mode](https://obsproject.com/kb/obs-studio-overview#studio-mode) informs the left Preview, right Program, and separate transition. [OBS projectors](https://obsproject.com/kb/power-of-projectors) inform Multiview.
 
@@ -71,11 +71,11 @@ Keep the picture frames square, the regular controls at a 3 px radius, and the s
 
 ## Motion & Micro-interaction
 
-A Cut swaps the bus identities and changes the Program picture immediately. A Fade blends pictures for the chosen duration; the default quick Fade is 300 ms. Keep labels stable through the blend until the result commits. Motion represents the actual transition, rather than a decorative acknowledgement running over the picture. Under reduced motion, keep the same visible bus identities and an explicit Cut available.
+A Cut swaps the bus identities and changes the Program picture immediately. A Fade blends the pictures for the chosen duration. The default quick Fade is 300 ms. Keep labels stable until the transition commits. Show the transition itself without an extra animation to acknowledge it. Under reduced motion, keep the same visible bus identities and an explicit Cut available.
 
 ## Voice & Content Strategy
 
-Use **Preview** and **Program** in captions. Use **Transition**, **Cut**, **Fade**, and **T-bar** for their specific controls. Do not call Program a preview or imply any external stream is running. The browser study records a local result without connecting to streaming services or production hardware.
+Use **Preview** and **Program** in captions. Use **Transition**, **Cut**, **Fade**, and **T-bar** for their specific controls. Do not call Program a preview. The browser study records the result locally. It does not connect to streaming services or production hardware, so do not imply that an external stream is running.
 
 ## Components
 

@@ -86,7 +86,7 @@ components:
 
 Paper Ledger describes the [Receipt Library example](experience/index.html) in Interface Studio. The documents and connections are local fixtures. The example does not upload documents or connect to a financial service.
 
-The bookkeeper reads the original document to settle a question about the filing record. The queue identifies the filing record and its state. The paper shows what was printed. The inspector holds extracted values and actions. Keep those three sources distinct when the supplier, amount, and date agree but the printed receipt numbers do not.
+The bookkeeper checks the original document against the filing record. The queue identifies the filing record and its state. The paper shows the printed evidence. The inspector shows extracted values and available actions. Keep the three views distinct when the supplier, amount, and date agree but the printed receipt numbers differ.
 
 ## Colors
 
@@ -94,7 +94,7 @@ White keeps the queue and inspector readable. The slate viewer makes the edge of
 
 ## Typography
 
-Use system sans for the workspace title, columns, fields, and actions. The shell title is 22px wide and 18px at the compact breakpoint. Queue rows are 12px; amounts and tax use right-aligned tabular numerals. The inspector's section titles and field labels are 12px in `@experience/review.css`. `.rv-printed pre` keeps the printed fields in monospace, at `clamp(12px,1.4vw,20px)` before zoom. At compact width the base changes to 14px. Both values scale with `--rv-zoom`. Do not give extracted values the typography of the original.
+Use system sans for the workspace title, columns, fields, and actions. The shell title uses 22px text in the wide layout and 18px at the compact breakpoint. Queue rows use 12px text. Right-align amounts and tax and use tabular numerals. The inspector's section titles and field labels are 12px in `@experience/review.css`. `.rv-printed pre` uses monospace at `clamp(12px,1.4vw,20px)` before zoom. At compact width the base size is 14px. Both sizes scale with `--rv-zoom`. Do not style extracted values like printed text.
 
 ## Layout
 
@@ -114,11 +114,11 @@ Use 4px corners on shell controls and 7px on `.shell-dialog`. The warning is a 2
 
 ## Motion & Micro-interaction
 
-The core shell, queue, and review CSS has no transition, animation, or separate reduced-motion rule. The viewer uses rotation and zoom transforms to show the chosen view, not to announce a filing change. The compact comparison switches with `display: none` on the other paper. The decision, filing badge, and history update are the feedback. This describes the core source, not observed motion on every destination.
+The core shell, queue, and review CSS defines no transitions, animations, or separate reduced-motion rules. Rotation and zoom change the document view without changing the filing state. In the compact comparison, `display: none` hides the paper that is not selected. The decision, filing badge, and history update show the result. These statements describe the core styles, not observed motion on every destination.
 
 ## Voice & Content Strategy
 
-Name the evidence and effect. Use **Possible duplicate** for a flag. Ask whether both papers describe the same purchase. Distinguish **Delete image** from attaching an image to the original. Use **Restore** for the affected item in history. Avoid calling a suspected duplicate confirmed before the decision.
+Use **Possible duplicate** when flagging an item for review. Ask whether the two papers describe the same purchase. Distinguish **Delete image** from attaching an image to the original. Use **Restore** for the affected item in history. Do not describe the duplicate as confirmed before the bookkeeper decides.
 
 ## Components
 

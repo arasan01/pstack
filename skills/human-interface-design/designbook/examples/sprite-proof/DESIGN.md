@@ -62,7 +62,7 @@ Use 13 px system type for workspace labels and 11 px type for zoom and timeline 
 
 ## Layout
 
-Give the editor the center and the timeline the bottom rail. Anchor the independent Preview to a lower corner of the editor. Keep its zoom and playback controls with the preview image. At compact widths and high zoom, the Preview can cover editable pixels. Keep its compact and close controls available so the artist can regain that area without changing the sprite.
+Center the editor and place the timeline in the bottom rail. Anchor the independent Preview to a lower corner of the editor. Keep its zoom and playback controls with the preview image. At compact widths and high zoom, the Preview can cover editable pixels. Keep its compact and close controls available so the artist can reach those pixels without changing the sprite.
 
 ## Elevation & Depth
 
@@ -74,12 +74,12 @@ Keep artwork edges square at integer zoom. Distinguish the selected cel, editor 
 
 ## Motion & Micro-interaction
 
-Editor zoom and Preview zoom change independently. The sprite uses pixelated rendering rather than interpolating between scales. Stop the animated selection dashes under reduced motion and leave the selection outline visible. Preview playback stays a deliberate transport action.
+Editor zoom and Preview zoom change independently. Use pixelated rendering without interpolation between scales. Under reduced motion, stop the animated selection dashes and leave the selection outline visible. Preview playback stays a deliberate transport action.
 
 ## Components
 
 - **Editor zoom.** In the 32 × 32 Lamp Courier fixture, 400% shows a 128 × 128 canvas and 800% shows a 256 × 256 canvas. Keep the edit frame and pixel coordinates when zoom changes.
-- **Preview.** At 100%, show that raster at 32 × 32 CSS pixels. A pixel edit must appear in both views if they show the edited frame. Zooming must not change the pixel, frame, or edit history.
+- **Preview.** At 100%, show that raster at 32 × 32 CSS pixels. When both views show the edited frame, both must show the pixel edit. Zooming must not change the pixel, frame, or edit history.
 
 ## Do's and Don'ts
 

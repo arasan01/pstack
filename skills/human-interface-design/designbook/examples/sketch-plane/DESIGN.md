@@ -60,19 +60,19 @@ In [standalone Sketch Plane](experience/index.html), a drafter can inspect and e
 
 ## Colors
 
-Reserve the darkest area for `#stage`, the model view. Use a light edge on an ordinary face and cyan on a selected one (`.face.selected`). `.face.target` uses a brighter, thicker edge when the face owns the active command. Keep amber for a picked measurement point, not a selected face. Use a separate 2 px inset focus ring on the active control. In paper space, keep the viewport boundary solid and the printable margin dashed. Do not reuse the face accent for regular page marks.
+Reserve the darkest area for `#stage`, the model view. Use a light edge for an ordinary face and cyan for a selected face (`.face.selected`). Use the brighter, thicker `.face.target` edge for the face the active command acts on. Use amber only for a picked measurement point, not for a selected face. Give the active control a separate 2 px inset focus ring. In paper space, keep the viewport boundary solid and the printable margin dashed. Do not reuse the face accent for regular page marks.
 
 ## Typography
 
-Use the 12 px system stack in `workspace.css` for tools, tabs, and the Inspector. Set the command area in Consolas or the local monospace fallback. Its light text on the command backing has 7.78:1 contrast. The status text on `#status` has 8.84:1. Keep `mm` visible when entering a command distance or reporting a model dimension.
+Use the 12 px system stack in `workspace.css` for tools, tabs, and the Inspector. Set the command area in Consolas or the local monospace fallback. The light command text has 7.78:1 contrast against its background. The status text on `#status` has 8.84:1. Keep `mm` visible when the operator enters a command distance or reads a model dimension.
 
 ## Layout
 
-Put the ribbon and drawing tabs above the model and the command line and model or paper tabs below. Keep the view cube and camera controls on the model. Keep the face name and layer near the lower edge, apart from the command prompt. At 580 px and below, the ribbon is 75 px high and scrolls across groups. The navigation widget scales to 73%. At 390 × 844 the model measured 390 by 591 px with the command area and status strip visible. The Properties palette overlays the right side at that width. It does not replace the model or change the active drawing.
+Put the ribbon and drawing tabs above the model. Put the command line and model or paper tabs below it. Keep the view cube and camera controls on the model. Keep the face name and layer near the lower edge, apart from the command prompt. At 580 px and below, the ribbon is 75 px high and scrolls across groups. The navigation widget scales to 73%. At 390 × 844, the model measured 390 by 591 px with the command area and status strip visible. At that width, the Properties palette overlays the right side without replacing the model or changing the active drawing.
 
 ## Elevation & Depth
 
-The model uses projected contours, face shading, and grid lines to show depth. The source profile and reference geometry support inspection without looking like solid faces. Section inspection changes the displayed cut, not the solid's saved dimensions. Paper space uses a drop shadow on `.sp-sheet` against the gray surround to separate the page from the workspace. It has its own printable margin and model viewport.
+Show model depth with projected contours, face shading, and grid lines. Keep the source profile and reference geometry distinguishable from solid faces during inspection. Section inspection changes the displayed cut without changing the solid's saved dimensions. In paper space, use a drop shadow on `.sp-sheet` to distinguish the page from the gray surround. Give the page its own printable margin and model viewport.
 
 ## Shapes
 
@@ -80,16 +80,16 @@ Use 2 px radii on the tools and input fields in `workspace.css`. Use the view cu
 
 ## Motion & Micro-interaction
 
-Orbit changes the projected outline but leaves face height and Undo unchanged. On **Presspull**, show the active face and update the shape when the operator enters a distance. End the command without another geometry change. Undo restores shape at the current camera angle. Keep that distinction when the motion preference is set to reduce. The camera redraw is input feedback, not a transition that delays selection.
+Orbit changes the projected outline without changing face height or the Undo history. In **Presspull**, show the active face. Update the shape when the operator enters a distance. Ending the command does not change the geometry again. Undo restores the shape at the current camera angle. Keep that behavior when the motion preference is set to reduce. Redraw the camera view in response to input without delaying selection.
 
 ## Voice & Content Strategy
 
-Identify selected objects by face and layer, such as **Top face · SOLID**. In the command area, name the command, the distance applied, and the resulting size. For example, the command reports **PRESSPULL +6 mm · Height 36 mm. Enter to end.** Keep cursor coordinates in the status strip so they cannot be read as the edited length.
+Identify selected objects by face and layer, such as **Top face · SOLID**. In the command area, name the command, the distance applied, and the resulting size. For example, the command reports **PRESSPULL +6 mm · Height 36 mm. Enter to end.** Keep cursor coordinates in the status strip so the operator can distinguish them from the edited length.
 
 ## Components
 
-- **Projected face.** In `viewport.js`, each selectable SVG face carries its `data-face` and `data-layer`. A camera change recalculates the path. The selection uses a 1.9 px `face-selected` edge (`#AAE8FF`). The command target uses a 2.5 px `face-target` edge (`#C5F4FF`). Keep the identity linked to the layer and command feedback even as the face changes position on screen.
-- **Command area.** `.command` holds the named prompt, the editable value, and the result. Keep the draft separate from the committed geometry. The distance field can take an exact typed value without dragging a face. Undo updates the bracket and the command result, without moving the view cube.
+- **Projected face.** In `viewport.js`, each selectable SVG face carries its `data-face` and `data-layer`. When the camera moves, recalculate the path without changing the face's identity. The selection uses a 1.9 px `face-selected` edge (`#AAE8FF`). The command target uses a 2.5 px `face-target` edge (`#C5F4FF`). Keep the same layer and command feedback tied to the face as it moves on screen.
+- **Command area.** `.command` holds the named prompt, the editable value, and the result. Keep the draft separate from the committed geometry. The operator can type an exact distance instead of dragging a face. When the operator uses Undo, update the bracket and the command result without moving the view cube.
 - **Paper drawing.** `.sp-printable`, `.sp-viewport-boundary`, and `.sp-viewport-target` distinguish the printable margin, the model window on paper, and its hit area. Use `paper-viewport-edge` (`#292E34`) for the model window. The page and plot preview use drawing scale rather than the on-screen size of the model.
 
 ## Do's and Don'ts

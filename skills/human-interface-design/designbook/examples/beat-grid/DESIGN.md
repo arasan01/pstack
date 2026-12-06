@@ -44,13 +44,13 @@ components:
 
 ## Overview
 
-A producer works on an arrangement above and edits its selected pattern below. Give the pattern a quiet, opaque field so the producer can follow one instrument and one time column while the preview runs. [Open the working study](experience/index.html).
+A producer works on the arrangement above and edits the selected pattern below. Use a neutral, opaque background for the pattern so the producer can follow one instrument and one time column during preview. [Open the working study](experience/index.html).
 
 Keep the frame neutral so blue controls and instrument colors can carry state without competing with the arrangement. [Logic Pro Step Sequencer](https://support.apple.com/en-us/102117) informs the kit rows, parameter subrows, and local Preview control, which sits apart from project playback.
 
 ## Colors
 
-Use blue in the project chrome and light blue for keyboard focus in the step editor. Keep the selected row neutral and mark the selected step with an amber inset. A dashed pale amber inset belongs to an unfinished edit. Use instrument color for the programmed note and white for the playhead edge. The Preview Pattern button turns green while preview runs. Do not give that button the focus color or reuse it to mark an edit.
+Use blue in the project chrome and light blue for keyboard focus in the step editor. Keep the selected row neutral and mark the selected step with an amber inset. Use a dashed pale amber inset for an unfinished edit. Use instrument color for the programmed note and white for the playhead edge. The Preview Pattern button turns green while preview runs. Use a different color for keyboard focus and do not use green to mark an edit.
 
 ## Typography
 
@@ -58,7 +58,7 @@ Use compact system type in the sequencer. Set exact step values in 10 px tabular
 
 ## Layout
 
-Keep the project transport above the arrangement and Preview Pattern in the lower editor toolbar. Align each value row or subrow with the parent steps. The sticky row header reduces from 260 px to 157 px at compact widths. At 390 px, the observed velocity cells were about 27–29 × 30 px. Scroll the step grid sideways rather than squeezing the note values further.
+Keep the project transport above the arrangement and Preview Pattern in the lower editor toolbar. Align each value row or subrow with the parent steps. At compact widths, reduce the sticky row header from 260 px to 157 px. At 390 px, the observed velocity cells were about 27–29 × 30 px. Scroll the step grid sideways rather than squeezing the note values further.
 
 ## Elevation & Depth
 
@@ -79,8 +79,8 @@ Name the two actions **Preview Pattern** and **Play project**. A velocity cell n
 ## Components
 
 - **Step editor.** Put On/Off and Velocity / Value in the editor. Keep a velocity adjustment on the same instrument and step, without changing its gate or the project transport.
-- **Precision editor.** Keep the edit tied to its pattern. A switch away from the pattern must not transfer an unfinished value to the new pattern.
-- **Pattern preview.** Show the running state on the local control and in the grid. Leave project Play unpressed when only the pattern runs.
+- **Precision editor.** Keep each edit tied to its pattern. If the producer switches patterns before finishing an edit, do not apply the unfinished value to the new pattern.
+- **Pattern preview.** Show that the pattern is running on the local control and in the grid. Leave project Play unpressed when only the pattern runs.
 
 ## Do's and Don'ts
 

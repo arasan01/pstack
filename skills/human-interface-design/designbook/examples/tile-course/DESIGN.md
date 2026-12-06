@@ -43,15 +43,15 @@ components:
 
 ## Overview
 
-In [Tile Course](experience/index.html), a tile planner moves the starting point and identifies the pieces that become too short. [ViSoft Premium Tile Region](https://faq.visoft.de/docs/tile-region-optimize-tiling/) is the workflow reference for moving a starting point in 3D and locating whole, cut, and critical pieces on the floor. The study's measured labels and cut threshold do not specify native ViSoft behavior.
+In [Tile Course](experience/index.html), a tile planner moves the starting point and identifies which pieces become too short. [ViSoft Premium Tile Region](https://faq.visoft.de/docs/tile-region-optimize-tiling/) is the workflow reference for moving the starting point in 3D and finding whole, cut, and critical pieces on the floor. The measured labels and cut threshold describe this study, not native ViSoft behavior.
 
 ## Colors
 
-Use pale panels and square controls around the floor. Muted orange marks the active tool. On the floor, distinguish whole, cut, and critical pieces with green, yellow, and red. Reinforce critical pieces in plan with hatch, leaders, and numeric labels. Keep the warm region outline distinct from short-piece marks and the 2 px blue keyboard focus outline.
+Use pale panels and square controls around the floor. Muted orange marks the active tool. Use green for whole pieces, yellow for cut pieces, and red for critical pieces. In plan, also mark critical pieces with hatching, leaders, and numeric labels. Keep the warm region outline distinct from short-piece marks and the 2 px blue keyboard focus outline.
 
 ## Typography
 
-Use tabular numerals in cut tables. Match each short piece to a width in centimetres. The plan sets measurement labels to 13 px at wide sizes and 17 px at widths up to 740 px. The SVG projection can change the painted size. Keep both leaders legible where two cuts meet at a corner.
+Use tabular numerals in cut tables. Show the width of each short piece in centimetres. Set plan measurement labels to 13 px at wide sizes and 17 px at widths up to 740 px. The SVG projection can change how large the labels appear. Keep both leaders legible where two cuts meet at a corner.
 
 ## Layout
 
@@ -59,7 +59,7 @@ Keep Floor, Wall, and 3D above the working view. At desktop widths, put the insp
 
 ## Elevation & Depth
 
-Let wall edges, the door swing, grout, and cut polygons describe the room. Keep the plan grid faint. Distinguish physical edges and openings from region and cut annotations. Do not put a raised card between a piece and its measurement.
+Show the room with wall edges, the door swing, grout, and cut polygons. Keep the plan grid faint. Distinguish physical edges and openings from region and cut annotations. Do not put a raised card between a piece and its measurement.
 
 ## Shapes
 
@@ -67,13 +67,13 @@ Keep toolbar controls square. Draw the warm region outline with a `6 3` dash pat
 
 ## Motion & Micro-interaction
 
-Redraw the pieces against the same doorway and room boundary as the starting point moves. Keep the camera separate from the edit so Undo restores the previous pattern without moving the camera.
+As the starting point moves, redraw the pieces without changing the doorway or room boundary. Keep camera changes separate from edits to the tile pattern. Undo restores the previous pattern without moving the camera.
 
 ## Components
 
-**Critical piece.** In Tile, select Floor 1 and move its starting point. Update the cut counts with the floor preview. Put each short width beside its piece, and distinguish the proposed starting point from the saved one.
+**Critical piece.** In Tile, select Floor 1 and move its starting point. Update the cut counts as the floor preview changes. Show each short piece's width beside the piece. Distinguish the proposed starting point from the saved one.
 
-**Installation drawing.** Keep the region title, seam notes, door marks, and cut widths separate where they share a sheet. Keep two-digit quantities on one line in the part table. At 390 px, keep the room table within its 370 px work area so installers can read dimensions without horizontal scrolling.
+**Installation drawing.** On a shared sheet, keep the region title, seam notes, door marks, and cut widths distinct. Keep two-digit quantities on one line in the part table. At 390 px, keep the room table within its 370 px work area so installers can read dimensions without horizontal scrolling.
 
 ## Do's and Don'ts
 

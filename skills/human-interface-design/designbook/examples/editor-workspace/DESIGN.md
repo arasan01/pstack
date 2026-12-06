@@ -63,15 +63,15 @@ components:
 
 ## Overview
 
-Split Buffer is a dark workbench for a developer who regularly switches between related files, search, and local changes. Make the editing target legible even when multiple groups show the same file. Copies share file contents, but each group keeps its own selection and scroll position.
+Split Buffer is the dark theme for Editor Workspace. The workbench lets developers switch between related files, search, and local changes without losing track of the editor they are using. When multiple groups show the same file, they edit one shared buffer. Each group keeps its own selection and scroll position.
 
 Adjacent dark neutrals and thin dividers separate editor groups without competing with the source. Compact labels and a cool blue-gray active cue leave room for code and keep the current group identifiable.
 
-[Official workflow reference: the Visual Studio Code workbench](https://code.visualstudio.com/docs/editing/getting-started/userinterface) informs the Activity Bar, Explorer, working tabs, editor groups, and tools. Open the [standalone entry](index.html) or the same workbench inside [Interface Studio](../index.html#app=editor-workspace). Detachment is inside the workbench, not an operating-system window. The local project does not connect to external services.
+The [Visual Studio Code workbench](https://code.visualstudio.com/docs/editing/getting-started/userinterface) is the reference for the Activity Bar, Explorer, tabs, editor groups, and other tools. Open the [standalone entry](index.html) or choose **Code Editor** in [Interface Studio](../index.html#app=editor-workspace). A detached group stays inside the workbench. It does not open an operating-system window. The local project does not connect to external services.
 
 ## Colors
 
-Use near-black source, a slightly lighter sidebar, and quiet text for paths and metadata. Give the Explorer's current file a blue-gray fill. Reserve the brighter blue edge for the active group and the light-blue outline for keyboard focus. A dirty dot sits in the tab control; a file-change mark sits in the sidebar. A circular breakpoint and triangular execution pointer remain distinguishable without red and yellow.
+Use a near-black editor background, a slightly lighter sidebar, and muted text for paths and metadata. Give the Explorer's current file a blue-gray fill. Reserve the brighter blue edge for the active group and the light-blue outline for keyboard focus. Put the dirty dot in the tab control and the file-change mark in the sidebar. The round breakpoint and triangular execution pointer remain distinct without color.
 
 Opaque token pairs in Chromium: selected file text on its fill is 11.23:1. Muted text on the sidebar is 7.34:1. The focus color against the editor is 11.28:1. This sample does not cover every syntax token or state.
 
@@ -81,9 +81,9 @@ Use 13px system text for commands and Explorer rows and 12px for the file path. 
 
 ## Layout
 
-On desktop, put the 48px Activity Bar beside the 226px primary sidebar. Keep the 37px tab rail and 32px breadcrumb row in each group, beside or above the local source. A lower Panel and Secondary Side Bar open only when needed. The 24px status bar reports the current workspace or editor position. Support up to four groups, with rows, columns, or a grid. Keep each group's identity at its header and use a 2px visible divider inside an 8px resize target.
+On desktop, put the 48px Activity Bar beside the 226px primary sidebar. Keep each group's 37px tab rail and 32px breadcrumb row next to its source view. Open the lower Panel and Secondary Side Bar only when needed. The 24px status bar reports workspace status or the current editor position. Support up to four editor groups in rows, columns, or a grid. Identify each group in its header and use a 2px visible divider inside an 8px resize target.
 
-At 880px and below, replace the live grid with an **Editor groups** switcher and show the active group. At 640px and below, move the Activity Bar to a horizontal row, give file rows 30px, and give group controls 40px. Preserve the active filename, path, and the detached indication at narrow width. A hidden detached group still has a route back through **Editor groups**.
+At 880px and below, replace the live grid with an **Editor groups** switcher and show only the active group. At 640px and below, move the Activity Bar to a horizontal row. Use 30px file rows and 40px group controls. Keep the active filename, path, and detached indicator visible. Use **Editor groups** to reopen a hidden detached group.
 
 ## Elevation & Depth
 
@@ -95,12 +95,12 @@ Use 3px utility buttons and 5px sidebar corners. Keep tab rails and group divide
 
 ## Motion & Micro-interaction
 
-Split, hide, show, and reattach change the layout without a pane fly-in. Use the active edge, group name, and focus position to show where the next input goes. While moving an editor tab, underline the destination group rather than using a full-panel effect. The reduced-motion narrow workbench preserves the same group and keyboard path.
+Split, hide, show, and reattach groups without animating the layout. The active edge and group name identify the current group. The focus indicator shows which control receives keyboard input. While moving an editor tab, underline the destination group rather than highlighting the whole panel. The compact workbench preserves group access and keyboard navigation with reduced motion.
 
 ## Components
 
-- **Explorer and Activity Bar.** The pressed view selects which tool the sidebar shows. The current file row gives the open file identity. Changing the view must not put a new document under the existing caret.
-- **Tab, path, and group.** Combine filename with path and group. Distinguish preview, kept-open, dirty, current in this group, and active group. Put the dirty dot where the close icon normally sits. Reveal the close action on hover or keyboard focus.
+- **Explorer and Activity Bar.** The pressed Activity Bar control identifies the tool shown in the sidebar. The current Explorer row identifies the open file. Switching sidebar tools must not replace the document under the caret.
+- **Tab, path, and group.** Show the filename, path, and group together. Distinguish preview and kept-open tabs. Mark unsaved changes, the current tab in each group, and the active group separately. Put the dirty dot where the close icon normally sits. Reveal the close action on hover or keyboard focus.
 - **Detached group.** Keep the group number and **Detached** visible. Keep **Hide Detached Group** and **Reattach to Grid** separate. Restore the same editor and selection on reopen or reattach; the next edit still acts on the shared file buffer.
 
 ## Do's and Don'ts

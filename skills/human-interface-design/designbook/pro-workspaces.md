@@ -1,6 +1,6 @@
 # Pro workspace case studies
 
-Use the documented workflow to decide what to try in your own app. Public manuals describe the behavior in the first column. The other columns explain why the behavior may help and how to test an adaptation. They do not describe the products' internal implementation.
+Use these workflows to decide what to try in your own app. The first column summarizes behavior from public manuals. The other columns explain why you might adapt the behavior and how to test your adaptation. The cases do not describe the products' internal implementation.
 
 | Case and documented behavior | Why it helps | Transfer and check |
 | --- | --- | --- |
@@ -15,9 +15,9 @@ Use the documented workflow to decide what to try in your own app. Public manual
 
 1. Pick a real task. Capture the interface before, during, and after the task. Include one interruption. Record the platform, version, and input mode if you know them.
 2. Identify the primary task, available commands, active context, output, and recovery path. Record the constraints and what the user can see when they make a decision.
-3. Separate what the source documents or the interface does from what you infer or propose. A screenshot alone does not establish state ownership, accessibility, performance, or host behavior.
+3. Separate documented and observed behavior from inferences and proposals. A screenshot alone does not establish state ownership, accessibility, performance, or host behavior.
 4. Identify one interaction you can adapt. State when it would be a poor fit. Write a test that would expose that mismatch.
 
 ![OBS Studio Mode with a break card in preview and another scene in program](../assets/screenshots/obs.webp)
 
-The break card in **Preview** and the different scene in program show only what each monitor displays at the moment of capture. To check when your own dock puts a scene on air, select another scene and capture both monitors. Trigger the transition and capture them again. [OBS Project](https://obsproject.com/kb/obs-studio-overview)
+The screenshot shows a break card in **Preview** and a different scene in Program. It does not show what changes when you select another scene. To check your own dock, select another scene and capture both monitors before the transition. Trigger the transition and capture both monitors again. [OBS Project](https://obsproject.com/kb/obs-studio-overview)

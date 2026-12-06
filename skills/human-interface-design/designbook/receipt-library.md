@@ -2,28 +2,28 @@
 
 Open [Receipt library](examples/index.html#app=receipt-library) in a browser from a local checkout. The walkthrough uses the sample **Foxbridge Studio** business. No files leave the browser. The study does not perform real optical character recognition, make payments, or sync accounting records.
 
-If you've already changed the sample records, open the Studio in a fresh browser session to start with the fixtures below. Reloading can restore the previous state.
+If you've already changed the sample records, open the Studio in a fresh browser session to start with the records below. Reloading in the same session can restore the previous state.
 
 ## Keep two purchases with the same total
 
 1. Open **Costs**. At narrow widths, use **Show navigation** first. In the **Inbox**, enter `Elm` in **Search Costs** and press Enter. Find item `2191550120`.
 2. Open its **Possible duplicate** warning and choose **Review item**. Compare item `2191550120` with the original `2191550110`. If you see one original at a time, switch with **View original** and **View duplicate**.
 3. Read the printed time and receipt number on each original. Both totals are £140.00. The later purchase says `08:29:05` and `EH-0893`. The first original says `08:24:19` and `EH-0821`.
-4. Choose **No, it's a different purchase**. Check that `2191550120` stays in Costs. Search **Submission history** for the original if you need to check both IDs. The choice keeps both records.
+4. Choose **No, it's a different purchase** to keep both records. Check that `2191550120` stays in Costs. To check both IDs, also look up the original in **Submission history**.
 
 Lead with the merchant and date in the register. Align the amounts so the operator can scan them. When those details match, place both originals beside the decision. A repeated filename or a matching total cannot establish identity.
 
 ## Confirm and restore a duplicate
 
 1. Return to **Costs**. Open **Review item** on the warning for item `2191550130`. The printed time and receipt number match the original `2191550110`.
-2. Open **Yes, it's the same purchase** and choose **Delete image**. Check that `2191550130` leaves the Inbox. This action marks the item as a confirmed duplicate in the local register.
+2. Open **Yes, it's the same purchase** and choose **Delete image**. The local register marks `2191550130` as a confirmed duplicate. Check that the item leaves the Inbox.
 3. Open **Submission history** and choose **Costs and sales**. Enter `2191550130` in **Search submission history** and press Enter. Use **Restore** on that row. Check that `2191550130` returns to the Inbox and the other two records stay put.
 
-The decision applies to one item ID, not to the supplier or all rows with the same amount. Search filters the register; filtering does not move records. After you restore an item, report where it went and which other records stayed put. Test keyboard focus on **Review item**, the decision controls, and **Restore** separately from the result announcement.
+The decision applies to one item ID. It does not apply to the supplier or other rows with the same amount. Search filters the register without moving records. After you restore an item, report where it returned and verify which other records stayed in place. Test keyboard focus on **Review item**, the decision controls, and **Restore** separately from the result announcement.
 
 ## Check the original file
 
-Upload a PDF you can use as sample data. Find the submission in **Submission history** and use **Download original**. With browser storage available, reload and download it again. Compare both downloads with the uploaded file. The original bytes should match. File preview, the editable receipt fields, and the downloaded original are separate.
+Upload a PDF you can use as sample data. Find the submission in **Submission history** and use **Download original**. If browser storage is available, reload and download it again. Compare both downloads with the uploaded file. The bytes should match. The file preview and editable receipt fields are separate from the downloaded original.
 
 ## Trace the comparison through the code
 

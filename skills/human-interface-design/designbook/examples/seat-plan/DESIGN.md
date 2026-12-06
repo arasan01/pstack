@@ -112,9 +112,9 @@ components:
 
 ## Overview
 
-This specification describes the fictional Cedar Concert Hall booking rehearsal in [Seat Plan](../index.html#app=seat-plan). The [standalone experience](experience/index.html) uses the same local fixture. The rehearsal includes seat selection, order review, confirmation, and a receipt. It does not connect to a ticketing service, represent a verified live checkout, hold real seats, accept payment, or issue valid tickets.
+[Seat Plan](../index.html#app=seat-plan) rehearses a booking for the fictional Cedar Concert Hall. The [standalone experience](experience/index.html) uses the same local fixture. The rehearsal includes seat selection, order review, confirmation, and a receipt. It does not connect to a ticketing service or demonstrate a verified live checkout. It cannot hold real seats, accept payment, or issue valid tickets.
 
-A patron comparing two nearby seats at the same price needs to see the stage from each seat before choosing. The seat map locates the seat. The view shows what the patron can see. The cart and receipt show what the patron selected and confirmed. Give each of those jobs its own visible result.
+A patron comparing two nearby seats at the same price needs to see the stage from each seat before choosing. Show where the seat is on the map and what the patron can see in the view. Use the cart for the patron's draft selection and the receipt for the confirmed rehearsal order.
 
 ## Colors
 
@@ -144,7 +144,7 @@ Use circles for map marks, a small corner radius for the anchored seat card, and
 
 ## Motion & Micro-interaction
 
-Camera movement updates the projection in response to input. `.venue-map-controls` acts on the map. The controls inside `.venue-view` act on the 3D seat viewpoint. The two poses are separate. Opening, panning, and closing the viewpoint does not add a seat or change the map pose. See `cameraInput` and `closeInspect` in [venue-workspace.js](experience/venue-workspace.js) for input and focus behavior and [venue-hall.js](experience/venue-hall.js) for the local 3D model. [app.css](experience/app.css) removes workspace animation, transitions, and smooth scrolling for reduced motion. The rehearsal clock changes only when the patron advances it. It is not a live deadline.
+Camera movement updates the projection in response to input. `.venue-map-controls` moves the map camera. The controls inside `.venue-view` move a separate 3D seat camera. Opening, panning, or closing the viewpoint leaves the map camera and the draft unchanged. See `cameraInput` and `closeInspect` in [venue-workspace.js](experience/venue-workspace.js) for input and focus behavior and [venue-hall.js](experience/venue-hall.js) for the local 3D model. [app.css](experience/app.css) removes workspace animation, transitions, and smooth scrolling for reduced motion. The rehearsal clock changes only when the patron advances it. It is not a live deadline.
 
 ## Voice & Content Strategy
 
@@ -153,7 +153,7 @@ Use **Virtual View** to inspect, **Select Seat** to add to the draft, **Seats Se
 ## Components
 
 - **Seat card and virtual view.** `drawInspection`, `drawViewActions`, and `priceControl` in [venue-workspace.js](experience/venue-workspace.js) pair seat identity and sightline with a distinct selection button. A confirmed seat retains its inspectable view when the filters include it. In the card and view, the action is disabled and labeled **Rehearsal Order**. A confirmed seat exposes no eligible price control. Only the explicit action on an available seat adds a draft line.
-- **Draft and receipt.** [booking-state.js](experience/booking-state.js) keeps the draft and confirmed orders separate by performance and seat. [order.js](experience/order.js) renders the cart, review, and receipt separately. Confirmation clears the draft and produces a local receipt. Advancing the rehearsal clock affects only the unconfirmed draft. When the hold expires, **Browse released seats** returns to the map and confirmed receipts remain available.
+- **Draft and receipt.** [booking-state.js](experience/booking-state.js) keeps the draft and confirmed orders separate by performance and seat. [order.js](experience/order.js) renders the cart, review, and receipt separately. Confirmation clears the draft and produces a local receipt. Advancing the rehearsal clock affects only the unconfirmed draft. When the hold expires, **Browse released seats** returns the patron to the map. Confirmed receipts remain available.
 - **Focus and recovery.** Closing the view returns focus to the originating seat when present, or to a venue fallback. Closing the compact selected-seat summary returns to its trigger. Neither action changes the price, seat, or camera state.
 
 ## Do's and Don'ts

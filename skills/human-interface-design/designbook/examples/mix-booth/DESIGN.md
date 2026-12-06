@@ -64,7 +64,7 @@ Use graphite behind waveforms, track names, and shared controls. Use amber on th
 
 ## Typography
 
-Set track names in compact 14 px semibold type at wide sizes. Use lower-contrast metadata below the track name. Use tabular figures for tempo and elapsed time. Keep the deck letter and what the operator is adjusting visible when secondary metadata drops out at narrow widths.
+Set track names in compact 14 px semibold type at wide sizes. Place lower-contrast metadata below the track name. Use tabular figures for tempo and elapsed time. At narrow widths, keep the deck letter and the control being adjusted visible even when secondary metadata is hidden.
 
 ## Layout
 
@@ -84,12 +84,12 @@ Make latched Cue feedback immediate. The waveform moves with its own deck positi
 
 ## Voice & Content Strategy
 
-Use **Headphone CUE** for the channel toggle, **Headphone MIX** and **Headphone VOL** for the listening controls, and **Crossfader** for the Master mix control. Name the deck in accessible labels. Distinguish the deck transport's **CUE** from the headphone command. **Listen to Headphones Cue** selects what this browser plays; it does not prove two physical outputs are attached.
+Use **Headphone CUE** for the channel toggle, **Headphone MIX** and **Headphone VOL** for the listening controls, and **Crossfader** for the Master mix control. Name the deck in accessible labels. Distinguish the deck transport's **CUE** from the headphone command. **Listen to Headphones Cue** selects what the browser plays. The selection does not show whether two physical outputs are connected.
 
 ## Components
 
 - **Headphone CUE.** Show the latched state on each deck's own channel. Keep the label readable and the active state distinct from the resting state while the pointer is over the key.
-- **Crossfader.** Keep the assignment buttons beside the slot and the balance readout close to the cap. A change here is a Master mix change, not a headphone routing change.
+- **Crossfader.** Keep the assignment buttons beside the slot and the balance readout close to the cap. Moving the crossfader changes the Master mix without changing headphone routing.
 - **Output selector.** Label actual listening choices. Keep monitoring distinct from Master recording and from loading or preparing a track.
 
 ## Do's and Don'ts

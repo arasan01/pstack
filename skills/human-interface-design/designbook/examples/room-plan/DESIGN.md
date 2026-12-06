@@ -65,9 +65,9 @@ In [standalone Room Plan](experience/index.html), a home planner can find, move,
 
 ## Colors
 
-Use `paper` for the measured area (`.rp-map`) and `field` around the 3D view (`.rp-perspective`). The floor and furniture keep their material colors. The selected table row uses a pale blue fill (`.rp-furniture-table tr[data-selected=true]`), the plan draws a darker outline and white handles, and the 3D view draws a blue wire box around the model. The row and its text have 10.83:1 contrast. Keep the selected shape visible without painting the furniture solid blue.
+Use `paper` for the measured area (`.rp-map`) and `field` around the 3D view (`.rp-perspective`). Keep the floor and furniture in their material colors. Fill the selected table row with pale blue (`.rp-furniture-table tr[data-selected=true]`). Outline its footprint with a darker stroke and white handles, and draw a blue wire box around the selected object in 3D. The row and its text have 10.83:1 contrast.
 
-Use a separate focus outline on the actual control. The 3D canvas uses `.rp-view-canvas:focus-visible`, a 2 px inset outline, rather than the object's wire box. A pressed toolbar control uses `--studio-selection`. A focused pane uses the thinner `--studio-accent` edge.
+Show focus on the control that has it. Give the 3D canvas a 2 px inset outline with `.rp-view-canvas:focus-visible`. Do not use the object's wire box for focus. A pressed toolbar control uses `--studio-selection`. A focused pane uses the thinner `--studio-accent` edge.
 
 ## Typography
 
@@ -75,11 +75,11 @@ Keep the interface in the system stack from `studio.css`. Set the furniture tabl
 
 ## Layout
 
-`.studio-workspace` puts the Catalog and furniture schedule to the left and the Plan above the 3D view to the right. The vertical divider between columns is 7 px and the horizontal divider is 6 px. `.rp-map` reserves 25 px for the vertical ruler and 22 px for the horizontal ruler. At 740 px and below, stack Plan and 3D at full width. **Panes** opens the library as an overlay instead of dropping either view. Close it before judging their correspondence. At 390 × 844, the two panes measured about 351 px and 375 px high. The selected sofa's readout used two lines; below 520 px the readout can scroll within 44 px.
+In `.studio-workspace`, put the Catalog and furniture schedule on the left. On the right, put the Plan above the 3D view. The vertical divider between columns is 7 px, and the horizontal divider is 6 px. `.rp-map` reserves 25 px for the vertical ruler and 22 px for the horizontal ruler. At 740 px and below, stack Plan and 3D at full width. **Panes** opens the library as an overlay without removing either view. Close the overlay before comparing the views. At 390 × 844, the two panes measured about 351 px and 375 px high. The selected sofa's readout used two lines. Below 520 px, the readout can scroll within 44 px.
 
 ## Elevation & Depth
 
-The plan has no perspective. Use the 3D view for occlusion, item height, and the position of furniture relative to walls. The model draws the selection as a box in the scene, not in screen space. Give depth to floating menus and the compact library, where shadows clarify overlap. Keep the plan, schedule, and view rectangular and flush with their dividers.
+The plan has no perspective. Use the 3D view to check which objects obscure others, how tall each object is, and where furniture sits relative to walls. Draw the selection box in the 3D scene rather than in screen space. Use shadows on floating menus and the compact library to show which pane they overlap. Keep the plan, schedule, and view rectangular and flush with their dividers.
 
 ## Shapes
 
@@ -87,17 +87,17 @@ Use 3 px corners on level tabs and 4 px corners on toolbar buttons. Keep the cam
 
 ## Motion & Micro-interaction
 
-**Turn right** changes the rendering angle, not the selected furniture or its coordinates. A furniture edit updates the footprint, clearance readout, and model. **Undo** restores the furniture edit without restoring the earlier view. Show the result on the object as the view changes. Keep the `look` and `move` cursor states distinct on `.rp-view-canvas`; movement feedback must not imply a camera change.
+**Turn right** changes the camera angle without changing the selected furniture or its coordinates. A furniture edit updates the footprint, clearance readout, and 3D model. **Undo** restores the furniture's state before the edit and leaves the current view in place. Show the result on the object as the view changes. Keep the `look` and `move` cursor states distinct on `.rp-view-canvas` so furniture movement does not look like a camera change.
 
 ## Voice & Content Strategy
 
-Use the selected piece and its coordinates in `.rp-plan-readout`. Name the neighbor in the clearance text so a distance does not look like a room-wide minimum. Use `.rp-view-scope` for camera mode and level scope. Use `#studio-status` for the last command result, such as **Undid: Modify Sofa**. Do not put edit confirmation in the camera scope label.
+In `.rp-plan-readout`, name the selected piece and show its coordinates. Name the neighboring object in the clearance readout so the distance does not look like a room-wide minimum. Use `.rp-view-scope` for camera mode and level scope. Use `#studio-status` for the last command result, such as **Undid: Modify Sofa**. Do not put edit confirmation in the camera scope label.
 
 ## Components
 
 - **Furniture row and footprint.** The furniture row and the SVG footprint share the item ID, such as `sofa`. The table exposes `aria-pressed`, the plan adds an outline and handles, and the 3D canvas names the selected piece. In `plan-editor.js`, the plan selection outline uses a 1.6 px non-scaling stroke in `primary` (`#1769B5`).
-- **3D navigation.** `.rp-view-tools` is the camera control group. In `perspective.js`, the renderer, ray picking, and the selection box use the same object geometry. The exact edit can also be entered in **Modify furniture** without dragging the model.
-- **Edit result.** `plan-editor.css` keeps the numeric readout next to the plan. A sofa moved from X 195 cm to X 215 cm showed a clearance change from 81.2 cm to 75.8 cm against the Coffee table. Undo brought both original values back.
+- **3D navigation.** `.rp-view-tools` groups the camera controls. In `perspective.js`, the renderer, ray picking, and the selection box use the same object geometry. You can enter an exact edit in **Modify furniture** instead of dragging the model.
+- **Edit result.** `plan-editor.css` places the numeric readout next to the plan. When the sofa moved from X 195 cm to X 215 cm, its clearance from the Coffee table went from 81.2 cm to 75.8 cm. Undo restored the original position and clearance.
 
 ## Do's and Don'ts
 

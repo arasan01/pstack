@@ -64,7 +64,7 @@ components:
 
 ## Overview
 
-[Orbit TV](full-app/index.html) is a launcher. A viewer can open an installed app, choose a program in a provider channel, or resume a film in **Watch Next**. This browser study uses local fixtures; it does not establish physical-device behavior. An app icon, a channel placement, and a resume position do not represent the same action.
+[Orbit TV](full-app/index.html) is a launcher. Each placement has a different action. An app icon opens an installed app, a provider channel entry opens a program, and a **Watch Next** entry resumes a film from its saved position. The browser study uses local fixtures and does not verify behavior on a physical device.
 
 ## Colors
 
@@ -92,13 +92,13 @@ Home eases row opacity, cover transform, and cover shadow over 150 ms. Reduced m
 
 ## Voice & Content Strategy
 
-Name rows by their contents. **TV Apps** contains app shortcuts. A provider name identifies its channel. **Watch Next** identifies available resume entries and includes the saved position in each resume control's name. Keep the settings wording **Programs per channel** distinct from **Programs per app**. Do not use marketing calls to action in the launcher.
+Name rows by their contents. **TV Apps** contains app shortcuts. A provider name identifies its channel. **Watch Next** identifies the resume entries. Include the saved position in each resume control's name. Keep the settings wording **Programs per channel** distinct from **Programs per app**. Do not use marketing calls to action in the launcher.
 
 ## Components
 
-- **Directional focus.** [The shell](full-app/shell.js) routes arrows, Select, and Back through the active layer; [Home](full-app/home.js) keys focus by shelf and item. Up and Down move among rows, Left and Right among cards. A nominal Chromium replay moved through Bracken, Folio, Music, a Watch Next resume entry, and the Pelagic provider program without using a schedule. Back restores the prior placement or the nearest surviving card.
+- **Directional focus.** [The shell](full-app/shell.js) routes arrows, Select, and Back through the active layer. [Home](full-app/home.js) keys focus by shelf and item. Up and Down move among rows. Left and Right move among cards. A nominal Chromium replay moved through Bracken, Folio, Music, a Watch Next resume entry, and the Pelagic provider program without using a schedule. Back restores the prior placement or the nearest surviving card.
 - **Provider channel.** In `entries()`, the provider supplies its own program list, visibility, and limit. Select opens the selected program through that provider. Changing **Visible** for Local Video does not hide the installed app or remove any saved playhead.
-- **Watch Next.** `entries()` reads a separate resume ledger and `activate()` calls the resume command. The same film can occur in both rows without making the two placements or actions interchangeable. Finishing a film removes only its resume entry.
+- **Watch Next.** `entries()` reads a separate resume ledger and `activate()` calls the resume command. A film can appear in both rows. The provider channel opens the program through its provider, while Watch Next resumes it. Finishing a film removes only its resume entry.
 
 ## Do's and Don'ts
 

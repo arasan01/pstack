@@ -95,7 +95,7 @@ components:
 
 Dispatch Desk describes the [Service Queue example](experience/index.html) in Interface Studio. Its assignments, comments, and replies change only local fixtures and do not send messages.
 
-A dispatcher can open a case to find out who needs which file before assuming ownership. The list selects a conversation. The owner and disposition controls act on that conversation independently. **Reply** writes to a customer; **Add internal comment** writes to teammates. Keep the dispatch decision in the header and the two writing actions with their audiences.
+A dispatcher can open a case to see who needs which file before taking ownership. The list selects a conversation. Keep independent controls for owner and disposition in the header. In the local thread, **Reply** addresses the customer and **Add internal comment** addresses teammates.
 
 ## Colors
 
@@ -111,9 +111,9 @@ The interface uses the platform sans stack at 14px. Result rows use 13px, previe
 
 ## Layout
 
-The wide view keeps the conversation list and selected thread side by side. `#sq-shell` uses a 46px product rail and an inbox sidebar; `#sq-workspace` places the scoped search above both panes. Search hides the inbox sidebar and lets the result column grow. The right tools column expands for context; at container widths up to 1100px the open context panel overlays the thread instead.
+The wide view keeps the conversation list and selected thread side by side. `#sq-shell` uses a 46px product rail and an inbox sidebar. `#sq-workspace` places the scoped search above both panes. Search hides the inbox sidebar to make room for results. The context panel expands in the right tools column. At container widths up to 1100px, the open panel overlays the thread instead.
 
-At 860px and below, the product navigation, results, conversation, and context panel each take a turn in the same workspace. `#sq-compact` keeps the way back at the top. If the conversation itself is 420px or narrower, `.sq-c-headline` wraps so its subject can span a full line above the actions. Sender and recipients get their own full-width lines. Do not keep both search results and a squeezed thread at this width. Recheck that Back restores the result context and that the comment and reply targets are still distinct.
+At 860px and below, show product navigation, results, the conversation, and the context panel one at a time in the same workspace. `#sq-compact` keeps Back at the top. If the conversation itself is 420px or narrower, `.sq-c-headline` wraps so the subject can span a full line above the actions. Sender and recipients get separate full-width lines. Do not fit search results beside a squeezed thread at this width. Check that Back restores the result context and that the comment and reply targets remain distinct.
 
 ## Elevation & Depth
 
@@ -125,11 +125,11 @@ Use 6px corners on conversation controls, 7px on the selected result, and 9px on
 
 ## Motion & Micro-interaction
 
-The shell, navigation, conversation, and context CSS declares no transition or animation for the core dispatch path. Compact panes change by grid placement and visibility. The owner label, row context, history, and notice report outcomes. There is no separate reduced-motion treatment in these styles. Do not animate assignment so that it resembles a new message arriving.
+The shell, navigation, conversation, and context CSS defines no transition or animation for the core dispatch path. Compact panes change by grid placement and visibility. The owner label, row context, history, and notice show the results of dispatch actions. These styles have no separate reduced-motion treatment. Do not animate an assignment like an incoming message.
 
 ## Voice & Content Strategy
 
-Use **Assign** until the case has an owner, then show the owner's name. Keep **Open**, **Waiting**, and **Resolved** in the separate disposition control. Write **Reply** on the customer message and **Add internal comment** with the team-visibility hint under the thread. Do not call a claim a reply, or imply that merely reading a result took ownership.
+Use **Assign** until the case has an owner, then show the owner's name. Keep **Open**, **Waiting**, and **Resolved** in the separate disposition control. Put **Reply** on the customer message. Put **Add internal comment** with the team-visibility hint under the thread. Do not describe taking ownership as a reply or imply that opening a result changes the owner.
 
 ## Components
 

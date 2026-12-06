@@ -1,6 +1,6 @@
 # Directing light on a control surface
 
-Use light and shadow to show a control's shape, finish, and height above the panel. A highlight marks a face turned toward the light. A contact shadow shows where the control meets its support. Brushed metal spreads reflections differently along and across the grain. A color or gradient alone does not make a control look luxurious. First decide whether the control should look machined, satin, polished, or flat.
+Use light and shadow to show a control's shape, finish, and height above the panel. A highlight marks a face turned toward the light. A contact shadow shows where the control meets its support. Brushed metal spreads reflections differently along and across the grain. Choose a finish, such as machined, satin, polished, or flat, before choosing colors or gradients. Color or a gradient alone does not make a control look luxurious.
 
 ![Three Gain keys with identical On indicators. The raised satin key catches light on its upper-left rim. The pressed key sits deeper and casts a shorter shadow.](../assets/key-light-study.svg)
 
@@ -16,9 +16,9 @@ Use spatial depth when the shape of the object matters. A cylinder's shading can
 
 Use acrylic to separate an overlay from the map, photo, or wallpaper below it. Keep the surrounding content recognizable. Do not add a background gradient just to make the blur visible. Keep dense text on an opaque background. Compare the overlay over bright, dark, and busy regions. Provide an opaque fallback when blur is unavailable or the user requests less transparency. See [Apple's materials guidance](https://developer.apple.com/design/human-interface-guidelines/materials).
 
-Turn on reduced transparency while the overlay is open. Check each translucent layer over a contrasting background. On the web, inspect the computed background opacity and backdrop filter, not just the design tokens. Check that the background no longer shows through and that the controls remain readable. Turn the preference off and verify that translucency returns without resetting the task.
+Turn on reduced transparency while the overlay is open. Check each translucent layer over a contrasting background. On the web, inspect the computed background opacity and backdrop filter as well as the design tokens. Check that the background no longer shows through and that the controls remain readable. Turn the preference off and verify that translucency returns without resetting the task.
 
-Compare the treatment with a plain version at the same size and state. Keep the treatment if it makes a position, layer, or action clearer. Specify the chosen material and its limits in the project's `DESIGN.md`. Do not force the same treatment on neighboring tools with different tasks.
+Compare the treatment with a plain version at the same size and state. Keep the treatment if it helps users identify a control's position, distinguish layers, or recognize an action. Specify the chosen material and where to use it in the project's `DESIGN.md`. Do not force the same treatment on neighboring tools with different tasks.
 
 ## Build the material in passes
 

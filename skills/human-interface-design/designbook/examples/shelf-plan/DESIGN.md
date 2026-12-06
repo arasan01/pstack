@@ -45,15 +45,15 @@ components:
 
 ## Overview
 
-[Shelf Plan](experience/index.html) helps a retail merchandiser adjust a planogram and check whether the proposed placement fits before committing it. The workspace connects the store plan, product catalog, editor, and local publication.
+In [Shelf Plan](experience/index.html), a retail merchandiser adjusts a planogram and checks whether a proposed placement fits before committing it. The workspace connects the store plan, product catalog, editor, and local publication.
 
 Use white and pale gray for the editor and compact corners around controls. Reserve orange for active navigation and Save, and keep blue on selection and keyboard focus.
 
-**Workflow reference.** [PlanoHero's manual layout guide](https://helpdesk.planohero.com/en/article/manual-product-layout-2q79ez/#3-how-to-place-a-product-on-a-shelf) shows the product list, numbered shelf, and Top view. Exact rejection measurements and edit-only Undo are behavior in the local study, not claims about the commercial editor.
+**Workflow reference.** [PlanoHero's manual layout guide](https://helpdesk.planohero.com/en/article/manual-product-layout-2q79ez/#3-how-to-place-a-product-on-a-shelf) shows the product list, numbered shelf, and Top view. The exact measurements on rejected placements and the edit-only Undo describe this study, not the commercial editor.
 
 ## Colors
 
-Keep navigation dark and most of the editor white. Use blue at the selected footprint and its row in the product table. Draw the rejected outline and its measured message in `#9b281d`, without recoloring the committed package. Invalid-fit text on white is 7.73:1. Use the dashed black footprint focus ring to distinguish keyboard focus from the solid blue selection.
+Keep navigation dark and most of the editor white. Use blue for the selected footprint and its row in the product table. Use `#9b281d` for the rejected outline and for the message that gives the measurement. Leave the committed package's color unchanged. Invalid-fit text on white has 7.73:1 contrast. Use a dashed black ring for keyboard focus and a solid blue outline for selection.
 
 ## Typography
 
@@ -61,11 +61,11 @@ Use the compact editor size for package identity, facings, and distances. Keep `
 
 ## Layout
 
-Keep the catalog beside the shelf on wide screens. At widths of 680 px or less, open the catalog on demand, and keep the view switch, the selected footprint, and the offset editor in the same flow. At 390 px, the measured From back field is 78.25 × 36 CSS px. The fixture boundary and its BACK and FRONT labels stay above the editor.
+Keep the catalog beside the shelf on wide screens. At widths of 680 px or less, open the catalog on demand. Keep the view switch, the selected footprint, and the offset editor in the same flow. At 390 px, the From back field measured 78.25 × 36 CSS px. Keep the fixture boundary and its BACK and FRONT labels above the editor.
 
 ## Elevation & Depth
 
-Shade the original package shapes to make forms distinguishable. Keep the shelf field plain and use a solid back rail to locate depth. In Top view, the package's outside edges and their distance to the rail matter more than its illustrated face. Keep the catalog flat and reserve shadow for the compact catalog overlay and dialogs.
+Shade the original package shapes so they are distinguishable. Keep the shelf field plain and mark the back with a solid rail. In Top view, emphasize the package's outside edges and their distance to the rail over its illustrated face. Keep the catalog flat and reserve shadow for the compact catalog overlay and dialogs.
 
 ## Shapes
 
@@ -75,13 +75,13 @@ Round the top corners of the measured board by 4 px. Keep product footprints squ
 
 Redraw the geometry with the current input. Do not animate the package into an invalid position. Keep orbit and projection changes out of placement history.
 
-Keep the projection and its pointer-to-shelf scale stable through a placement gesture, including when a selection first reveals the inspector.
+During a placement gesture, keep the projection and the scale that maps pointer movement to shelf distance fixed, even if the initial selection reveals the inspector.
 
 ## Components
 
-**Shelf placement.** Keep the same package selected across Orbit, Front, and Top. In Sparkling water, the Cola Zero footprint on Shelf 5 starts 22 mm from the left and 165 mm from the back. A draft 16 mm past the back edge marks the overhang and disables **Apply** without moving the package. After a fitting move, **Undo** restores the original placement without changing the view.
+**Shelf placement.** Keep the same package selected across Orbit, Front, and Top. In Sparkling water, the Cola Zero footprint on Shelf 5 starts 22 mm from the left and 165 mm from the back. A draft 16 mm past the back edge shows the overhang and disables **Apply**. The committed package stays where it is. After a move that fits, **Undo** restores the original placement without changing the view.
 
-**Pick from shelf.** Keep the visible package and its direct hit tied to the actual projected face. When a face is too small or occluded, offer a separate row for each placement on the selected shelf. Show the SKU and its X and depth coordinates before selection. Rows are 44 CSS px high at both 390 and 1200 px. Choosing a row selects the same placement as the direct hit. It does not move the package or add an undo entry.
+**Pick from shelf.** Use the actual projected face as the package's direct pointer target. When a face is too small or occluded, offer a separate row for each placement on the selected shelf. Show the SKU and its X and depth coordinates before selection. Rows are 44 CSS px high at both 390 and 1200 px. Picking a row and picking its projected face select the same placement. Neither action moves the package or adds an undo entry.
 
 **Revisions.** Keep the working edit, the saved revision, and the published snapshot distinct. **Layout** shows the published revision. **Control** compares evidence with that same revision's position mask. An edit or Undo in the editor does not change a published snapshot.
 

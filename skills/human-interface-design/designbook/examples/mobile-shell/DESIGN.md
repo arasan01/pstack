@@ -69,14 +69,14 @@ components:
 
 ## Overview
 
-Frosted Dock describes the Pearl host in [Interface Studio](../index.html). A visitor opens a study, leaves an edit to inspect another view, and comes back to the same live window. The host owns window placement and presentation. The study owns the document, draft, and editing controls. Desktop and compact mode share the window stack.
+Frosted Dock describes Pearl, the shared window host in [Interface Studio](../index.html). You can leave a draft open, inspect another study, and return to the same live window. Pearl manages window placement and presentation. Each study manages its own documents, drafts, and editing controls. Desktop and compact mode share the window stack.
 
 Pearl uses a pale periwinkle ground, a fine rim light, and acrylic at the edges of the work. Blue marks focus and placement. Rounded controls distinguish the Dock and sheets from the flat study catalog.
 
-- **Compact workflow.** The [iPhone Home Screen](https://support.apple.com/guide/iphone/move-apps-and-widgets-on-the-home-screen-iphd2fc8ce30/26/ios/26) distinguishes arranging apps from launching them. The [iPhone App Library](https://support.apple.com/guide/iphone/find-and-use-your-apps-in-app-library-iph87abad19a/26/ios/26) separates browsing and searching from placing favorites. The [iPhone App Switcher](https://support.apple.com/guide/iphone/switch-between-open-apps-iph1a1f981ad/ios) previews an existing app before it resumes. Pearl offers the catalog through **Search**. Home scrolls and has an explicit edit command. Running has both swipe and labeled controls.
-- **Desktop workflow.** The [ChromeOS shelf](https://support.google.com/chromebook/answer/3113576) informs a stable launch and pin area near the working windows. [ChromeOS desks](https://support.google.com/chromebook/answer/9594869) show how a window can remain identifiable in a larger work area. Pearl borrows the separation of controls and work, not multiple desks or a ChromeOS material specification.
+- **Compact workflow.** The [iPhone Home Screen](https://support.apple.com/guide/iphone/move-apps-and-widgets-on-the-home-screen-iphd2fc8ce30/26/ios/26) distinguishes arranging apps from launching them. The [iPhone App Library](https://support.apple.com/guide/iphone/find-and-use-your-apps-in-app-library-iph87abad19a/26/ios/26) separates browsing and searching from placing favorites. The [iPhone App Switcher](https://support.apple.com/guide/iphone/switch-between-open-apps-iph1a1f981ad/ios) previews an existing app before it resumes. In Pearl, open **Search** to browse the catalog and **Edit Home** to rearrange the scrolling Home grid. In Running, swipe or use the labeled controls to browse live windows.
+- **Desktop workflow.** The [ChromeOS shelf](https://support.google.com/chromebook/answer/3113576) is the reference for launching and pinning studies near the working windows. [ChromeOS desks](https://support.google.com/chromebook/answer/9594869) show how to keep a window identifiable in a larger work area. Pearl separates window controls from study controls. It does not reproduce multiple desks or ChromeOS materials.
 
-Open the same host at a wide or compact width, or follow a deep link such as [Project Workspace](../index.html#app=project-workspace). The host runs locally in a browser. It is not an iPhone or Chromebook hardware test.
+Open the same host at a wide or compact width, or follow a deep link such as [App IDE](../index.html#app=project-workspace), which opens the Project Workspace study. Pearl runs locally in a browser. This does not test the design on iPhone or Chromebook hardware.
 
 The [desktop chrome](../studio/desktop-chrome.css) and [Home layout](../studio/home-layout.css) define the rendered colors and geometry. The [window controller](../studio/desktop-shell.js) and [study bridge](../studio/app-bridge.js) keep focus recovery separate from placement.
 
@@ -93,10 +93,10 @@ Use system UI type. Compact Home labels are 0.72rem, or 11.52px at the default r
 ## Layout
 
 - **Home.** Show named study tiles in a scrolling grid. At 390px the grid uses four columns. At a workspace container width of 510px or more it can use six. Keep **Edit Home** in the header. At rest, keep Search and Running separate beneath the placement area.
-- **Search.** The Search sheet is the catalog browser. An empty query shows available studies. A query and category filter reduce that set, not the Home placements. Use ordered rows with a distinct app icon, name, and category.
-- **Running.** Show an existing live window in a selected card with a name, step count, and separate close control. The card resumes that window. Previous and Next change the preview, not the active edit.
+- **Search.** Open Search to browse the catalog. An empty query shows the available studies for the selected category. A query or category filter narrows the result list without changing Home placements. Each row shows an icon, study name, and category. Activate a result to open the study or resume its existing window.
+- **Running.** The selected card previews a live window and shows its name, step count, and a separate close control. Activate the card to resume that window. Previous and Next change only the preview, without resuming the window or editing its document.
 - **Dock.** Keep up to four placements under the grid and above navigation. Hide an empty Dock outside layout editing. Show the empty drop position while editing if a study can be added. Keep 47px icon boxes inside larger hit targets. Home and Dock tiles have 71px and 64px minimum heights, respectively.
-- **Desktop.** Use a 56px shelf and a 44px launcher control below movable windows. Keep pinned launch points and running windows identifiable on the shelf. Use the title rail, not a study's toolbar, to move, park, or close the window. The desktop shelf and compact Dock do not share their placements.
+- **Desktop.** Use a 56px shelf and a 44px Launcher control below the movable windows. Keep pinned launch points and running windows identifiable on the shelf. Activate a Launcher result to open the study or resume its existing window. Use the title rail, not the study toolbar, to move, park, or close the window. The desktop shelf and compact Dock have separate placements.
 
 ## Elevation & Depth
 
@@ -115,9 +115,9 @@ A return to Home can move the active study mark toward its Home position over 14
 ## Components
 
 - **Placement editing.** Open **Edit Home** before changing placement. Drag a tile or pick it and choose an available spot. **Done** saves the arrangement. **Cancel** restores the previous arrangement. Opening a study does not place it. The layout draft is separate from any open document draft.
-- **Running preview.** Move the preview between live windows without changing the study document or its controls. Resume the named window with focus and selection restored. Keep **Close** separate so a visitor does not end a session while trying to resume it.
-- **Focus handoff.** On explicit resume, keep the window visible and show **Returning to your work** while waiting for the study to confirm it restored focus. Keep the shell controls available. A deliberate Tab or pointer action can interrupt the restore. If confirmation does not arrive, give Tab or click guidance without moving focus or replaying keystrokes.
-- **Search.** Give the field a persistent label and a 44px minimum target. Return the result set and match count within the sheet. Search uses the same study registry and does not place a study or start a second collection of live windows.
+- **Running preview.** Browse live windows without changing their documents or controls. When a study supports focus restoration, resume the named window at the saved focus target and selection. Keep **Close** separate from the action that resumes a window.
+- **Focus handoff.** On explicit resume, keep the window visible. Show **Returning to your work** while the host waits for the study to confirm that it restored focus. Keep shell controls available. A deliberate Tab or pointer action can interrupt the restore. If the study does not confirm, show how to enter the window with Tab or a click without moving focus or replaying keystrokes.
+- **Search.** Give the field a persistent label and a 44px minimum target. Show results and the match count in the sheet. Search uses the same study registry as Home. Opening a result neither adds a Home placement nor creates another window for an already running study.
 
 ## Do's and Don'ts
 

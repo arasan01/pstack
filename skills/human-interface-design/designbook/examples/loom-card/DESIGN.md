@@ -52,11 +52,11 @@ In [Loom Card](experience/index.html), a drafter edits a rectangular motif array
 
 ## Colors
 
-Keep Model space darker than the ribbon. Use blue for the array and its selection accents. Mark keyboard focus with a separate 2 px gold outline. Keep neutral grid lines dimmer than the motif, construction dimensions gold, and the source block violet.
+Keep Model space darker than the ribbon. Use blue for the array and its selection accents. Mark keyboard focus with a separate 2 px gold outline. Keep neutral grid lines dimmer than the motif. Use gold for construction dimensions and violet for the source block.
 
 ## Typography
 
-Use the UI face in menus and tool groups. Right-align the monospaced entries and totals in the Array ribbon. Keep `mm` beside the pitch and span. Preserve the distinction between a count and a length in both Properties and the ribbon.
+Use the UI face in menus and tool groups. Right-align the monospaced entries and totals in the Array ribbon. Keep `mm` beside the pitch and span so both Properties and the ribbon distinguish lengths from counts.
 
 ## Layout
 
@@ -64,11 +64,11 @@ Keep Model space between the ribbon and the command line. Put Properties to the 
 
 ## Elevation & Depth
 
-Use flat panels in the drafting area. The grid and two-dimensional linework show the geometry. Separate Model from the paper layout through the sheet and its viewport, not by adding perspective or shadow to the motif.
+Use flat panels in the drafting area. Show the geometry with a grid and two-dimensional linework. Use the sheet and its viewport to distinguish the paper layout from Model. Do not add perspective or shadow to the motif.
 
 ## Shapes
 
-Use square numeric fields and align the Rows and Columns groups. Keep the outline of the picked motif distinct from the whole array envelope. Blank space between strokes is not a pick target.
+Use square numeric fields and align the Rows and Columns groups. Distinguish the outline of the picked motif from the boundary of the whole array. Blank space between strokes is not a pick target.
 
 ## Motion & Micro-interaction
 
@@ -76,7 +76,7 @@ Pan and zoom change the view, not the model. A count edit adds or removes repeat
 
 ## Components
 
-**Rectangular array.** Changing Columns from 5 to 4 in Meridian Specimen changes the model and Properties from 20 to 16 items. Column span drops from 208 to 156 mm, while the 52 mm pitch stays fixed. Changing pitch from 52 to 60 mm moves the repeats and changes the five-column span from 208 to 240 mm. Show the same pitch in the model, sheet, plot preview, and exported drawing. Pitch measures corresponding points, not the gap between motif edges.
+**Rectangular array.** In Meridian Specimen, changing Columns from 5 to 4 reduces the array from 20 to 16 items in both the model and Properties. The column span drops from 208 to 156 mm, while the 52 mm pitch stays fixed. With five columns, changing pitch from 52 to 60 mm moves the repeats and changes the span from 208 to 240 mm. Show the same pitch in the model, sheet, plot preview, and exported drawing. Pitch measures the distance between corresponding points, not the gap between motif edges.
 
 ## Do's and Don'ts
 

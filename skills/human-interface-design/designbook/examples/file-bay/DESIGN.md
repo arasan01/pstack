@@ -51,9 +51,9 @@ components:
 
 ## Overview
 
-[File Bay](full-app/index.html) is a file workspace for inspecting a source before a copy, distinguishing it from a same-named destination file, and choosing which operation to commit. Open it in [Interface Studio](../index.html#app=file-bay) to switch between running workspaces.
+In [File Bay](full-app/index.html), inspect the source file before copying it. If the destination has a file with the same name, compare the two before choosing an operation. Choose **File Manager** in [Interface Studio](../index.html#app=file-bay) to open File Bay alongside other running workspaces.
 
-The window shows one folder or search result at a time. When a copy would overwrite a same-named file, the conflict sheet shows the existing destination file and incoming source file side by side. Each fact occupies a shared row.
+The window shows one folder or set of search results at a time. If the destination already contains a file with the same name, the conflict sheet shows the existing destination file and incoming source file side by side. Each comparison row shows the same fact for both files.
 
 ## Colors
 
@@ -61,11 +61,11 @@ Keep dense file rows flat on a white workspace. Use a pale sheet and thin rules 
 
 ## Typography
 
-Use the system stack at 13 px for file work and 16 px for the decision heading. In `.fb-operation-comparison`, use 12 px tabular figures. Emphasize size and modification values instead of the repeated filename. Wrap complete paths in both evidence columns. Do not imply which object a duplicated name refers to without its parent.
+Use the system stack at 13 px for the file workspace and 16 px for the decision heading. In `.fb-operation-comparison`, use 12 px tabular figures. Emphasize size and modification values instead of the repeated filename. Wrap the complete path in each comparison column so the parent folder identifies each file.
 
 ## Layout
 
-At 1200 px, the selected Delivery row and Preview remain visible behind the sheet. At 704 px, the sheet keeps Existing and Incoming on the same row, with **Stop**, **Replace**, and **Keep Both** visible. The window compacts auxiliary toolbar controls at 920 px and reduces sidebar and Preview widths at 740 px. Below 560 px, the window becomes one main grid column. The dialog's own rule at 520 px reduces padding to 14 px and gives actions and fields a 36 px minimum height. Do not describe the separate Preview pane as an inventory of the source.
+At 1200 px, the selected Delivery row and Preview remain visible behind the sheet. At 704 px, the sheet keeps Existing and Incoming side by side and shows **Stop**, **Replace**, and **Keep Both**. The window compacts auxiliary toolbar controls at 920 px and narrows the sidebar and Preview at 740 px. Below 560 px, the window uses one main grid column. At 520 px, the dialog itself reduces padding to 14 px and gives actions and fields a 36 px minimum height. Preview shows the selected item, not an inventory of the clipboard source.
 
 ## Elevation & Depth
 
@@ -73,11 +73,11 @@ The window edge and sidebar separate navigation from the file list. The 15 px de
 
 ## Motion & Micro-interaction
 
-The conflict, name validation, and completed copy change without a transition in [operation styles](full-app/operations.css). There is no arrival animation for the copied file and no reduced-motion variant for this flow. On **Stop**, focus returns without writing the copy. **Keep Both** focuses the newly named row after commit.
+The conflict sheet, name validation, and completed copy appear without transitions in [operation styles](full-app/operations.css). The copied file has no arrival animation, and the copy flow has no separate reduced-motion variant. **Stop** returns focus without writing the copy. After a successful **Keep Both**, focus moves to the newly named row.
 
 ## Voice & Content Strategy
 
-Name the destination folder in the heading. Label its file **Existing** and the source file **Incoming**. Use an explicit verb for each outcome. An invalid proposal keeps the entered name and explains how to correct it. Do not imply a disk or cloud operation from a local fixture.
+Name the destination folder in the heading. Label its file **Existing** and the source file **Incoming**. Use an explicit verb for each outcome. If the proposed name is invalid, keep it in the field and explain how to correct it. The local fixture does not copy files on disk or in the cloud.
 
 ## Components
 

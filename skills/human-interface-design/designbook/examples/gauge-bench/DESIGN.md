@@ -53,7 +53,7 @@ Use pale panels with gray dividers and steel-blue commands. Keep the teal graphi
 
 ## Colors
 
-Use pale chrome around a teal graphic display. Steel-blue command ink against the panel is 8.08:1. On the part, outline the active aperture in `#fff450`, and identify accepted contacts with pale dots edged in `#185b6b`. A focus outline belongs around the viewport or control, not around the measured feature. The routine and Results keep the feature ID readable without color.
+Use pale chrome around a teal graphic display. Steel-blue command text against the panel has 8.08:1 contrast. On the part, outline the active aperture in `#fff450`. Mark accepted contacts with pale dots edged in `#185b6b`. Draw the focus outline around the viewport or control that has focus, not around the measured feature. Keep the feature ID readable in the routine and Results without relying on color.
 
 ## Typography
 
@@ -61,23 +61,23 @@ Use the UI face for labels and inputs. Use monospace for routine commands so fea
 
 ## Layout
 
-Place the routine, Graphic Display, and strategy beside one another at desktop widths. Under 520 px, stack Graphic Display, strategy, and routine in that order. At 390 px the measured graphic display canvas is 376 × 252 CSS px. Keep orbit controls in the display corner so the feature stays visible while the operator changes the view.
+At desktop widths, place the routine, Graphic Display, and strategy side by side. Under 520 px, stack Graphic Display, strategy, and routine in that order. At 390 px, the graphic display canvas measured 376 × 252 CSS px. Keep orbit controls in the display corner so the feature stays visible as the operator changes the view.
 
 ## Elevation & Depth
 
-Use shaded wall geometry to show the inside of each bore. Render contacts at their corresponding points on the model, not on a separate results overlay with no spatial anchor. A teal radial field separates the steel part from the work area. Keep gradients in the surrounding chrome shallow enough that the part and its contact marks read first.
+Shade the walls to show the inside of each bore. Draw contacts at their corresponding points on the model rather than on an overlay disconnected from the geometry. A teal radial field separates the steel part from the work area. Keep gradients in the surrounding chrome subtle so the part and its contact marks stand out.
 
 ## Shapes
 
-Use 2 px toolbar corners and thin pane edges. Keep the aperture contour separate from the small circular marks for recorded samples. Hold callouts outside the feature where needed, and connect them with a leader.
+Use 2 px toolbar corners and thin pane edges. Keep the aperture contour distinct from the small circular marks for recorded samples. If a callout needs to sit outside the feature, connect it with a leader.
 
 ## Motion & Micro-interaction
 
-Orbit moves the projection of the feature and its contact marks together. It does not change fitted values or run the routine again. In the compact reduced-motion review, the canvas had no CSS transition.
+Orbit changes how the feature and its contact marks project onto the screen. It does not change fitted values or rerun the routine. In the compact reduced-motion review, the canvas had no CSS transition.
 
 ## Components
 
-**Measured circle.** Create adds the command, while Run Offline fits prepared contacts. In the reviewed Flange Inspection routine, CIR4 showed six contact marks and an actual diameter of 12.018 mm beside the 12.000 mm nominal. After orbit, the display still reported CIR4 as measured. These marks show simulated positions on the aperture, not live probe telemetry.
+**Measured circle.** Create adds the command. Run Offline fits the prepared contacts. In the reviewed Flange Inspection routine, CIR4 showed six contact marks and an actual diameter of 12.018 mm beside the 12.000 mm nominal diameter. After orbit, the display still reported CIR4 as measured. The contact marks show simulated positions on the aperture, not live probe telemetry.
 
 ## Do's and Don'ts
 

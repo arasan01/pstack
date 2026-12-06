@@ -102,7 +102,7 @@ A bookkeeper must match a bank statement line without mistaking an equal amount 
 
 ## Colors
 
-Blue identifies actions, links, and navigation, not a valid match. The selected row and its summary have separate pale blue fills. Mint also appears on a suggested match, so a green surface alone cannot mean a reconciliation was posted. Read the checkbox, the difference text, and the transaction status for those three distinct states. `:where(:focus-visible)` draws a 2px blue outline with a 2px offset. The menu moves the outline inside its row.
+Blue identifies actions, links, and navigation, not match validity. The selected row and its summary have separate pale blue fills. A suggested match can also be mint, so color alone does not show that a reconciliation has been posted. The checkbox shows the draft selection. The difference text shows whether it balances, and the transaction status shows whether it was posted. `:where(:focus-visible)` draws a 2px blue outline with a 2px offset. The menu places the outline inside the row.
 
 See `@experience/base.css` for root colors and controls. In `@experience/bank.css`, `.bank-statement-slip`, `.bank-chosen`, `.bank-selected-at-line`, `.bank-suggestion`, and `.bank-status` assign the colors to different records and states.
 
@@ -112,7 +112,7 @@ Use regular body text for transaction evidence and 12px bold text for ruled tabl
 
 ## Layout
 
-The wide `.bank-pair` places the statement beside the matching controls in `0.88fr` and `1.12fr` columns. Search, selected records, and the difference sit below in three numbered stages. Keep the reference in the statement, candidate table, and selected-record review. The amount difference is not a substitute for those references.
+The wide `.bank-pair` places the statement beside the matching controls in `0.88fr` and `1.12fr` columns. Below, three numbered stages show search, selected records, and the difference. Show the reference on the statement, in the candidate table, and in the selected-record review. A zero difference does not establish that the references match.
 
 At a bank container width of 520px or less, the pair takes equal columns and bank controls grow to 44px minimum height. The comparison stacks at 285px or less. The 500px candidate table scrolls inside `.bank-scroll`. The selected-record review presents each selected date, reference, and amount together outside the scrolling table.
 
@@ -132,7 +132,7 @@ Finding and matching records changes the totals and row state without a match an
 
 **Statement slip and selected records.** In `@experience/model.js`, the Northline statement is for $1,248.00 on November 24, 2026, with reference `SET-4831`. The matching $800.00 and $448.00 payments share that date and reference. The $1,248.00 decoy is dated November 23 and uses `SET-4827`. `bindWorksheet` in `@experience/bank.js` keeps the statement separate from the selected records and puts the exact difference beside **Reconcile**.
 
-**Difference and recovery.** **Reconcile** requires a nonempty selection and a valid allocation that balances. It does not require matching references. The bookkeeper compares the reference, date, and amount to identify the right records before posting. A short or over amount and an invalid allocation have explicit text. Cancel clears the draft and returns to **Find & Match**. On a linked account transaction, **Options → Unreconcile** removes only the reconciliation link after confirmation. The independent check found the same statement back in the queue and the account transaction still present with the same amount. **Remove & Redo** is a different operation that can remove an account transaction.
+**Difference and recovery.** **Reconcile** requires at least one selected transaction and a valid allocation that balances. It does not check whether the references match. Before posting, the bookkeeper compares the reference, date, and amount to identify the right records. The interface states whether the amount is short or over or the allocation is invalid. Cancel clears the draft and returns to **Find & Match**. On a linked account transaction, **Options → Unreconcile** removes only the reconciliation link after confirmation. In the independent check, the same statement returned to the queue and the account transaction remained with its original amount. **Remove & Redo** can remove an account transaction.
 
 ## Do's and Don'ts
 

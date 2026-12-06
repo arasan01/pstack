@@ -91,7 +91,7 @@ components:
 
 Worksheet Graphite describes the [Cell Book example](experience/index.html) in Interface Studio.
 
-The worksheet is the work area. Use a pale ribbon and axes around white paper so a user can follow an arrow back to its source cell without leaving the grid. Keep the workbook title, sheet tab, Name Box, and Formula Bar as separate cues for scope and selection.
+Use a pale ribbon and axes around the white worksheet. Keep trace arrows on the grid so users can follow them back to the source cell. Keep the workbook title and sheet tab distinct from the Name Box and Formula Bar so users can tell where they are working and which cell they selected.
 
 ## Colors
 
@@ -107,7 +107,7 @@ Use the 13px Segoe UI stack for chrome and the 13px Aptos stack for default work
 
 At wide widths, keep the title bar, ribbon, Name Box, Formula Bar, grid, and sheet tabs in that order. The 34px minimum formula band starts with a 92px address column. The worksheet scroll container keeps its axis row and column sticky. Keep the Formula Auditing commands above the result they describe.
 
-At 650px or less the chrome narrows and a task pane overlays the worksheet instead of subtracting width from it. The ribbon scrolls horizontally and exposes a sticky command jump at 960px or less. At worksheet widths up to 599px, the address column is 70px and the formula band is at least 40px high. At 300px or less the Formula Bar moves to a second row. The worksheet remains a grid. Follow coordinates within the grid rather than moving formulas into summary cards.
+At 650px or less, narrow the chrome and overlay the task pane on the worksheet so the pane does not reduce the grid width. At 960px or less, let the ribbon scroll horizontally and show a sticky command jump. At worksheet widths up to 599px, use a 70px address column and a formula band at least 40px high. At 300px or less, move the Formula Bar to a second row. Keep coordinates and formulas in the grid rather than moving them into summary cards.
 
 When a resize would hide the selected cell, the grid scrolls that cell back into view if it was visible before the resize. The selection and formula do not change.
 
@@ -125,11 +125,11 @@ Trace and clear replace the overlay without a CSS transition or keyframe animati
 
 ## Components
 
-**Formula bar, grid, and trace.** On **Workshop Estimate → Estimate**, `D10` displays `$1,982.50`; the Formula Bar shows `=ROUND(SUM(B9,C8),2)`. `B9` and `C8` feed the total. `D9` has the same amount but is not a direct precedent. The fixture shows two direct arrows, eight after expansion, two after removing one level, and none after clearing. The amount and active cell do not change when you clear arrows.
+**Formula bar, grid, and trace.** On **Workshop Estimate → Estimate**, `D10` displays `$1,982.50` and the Formula Bar shows `=ROUND(SUM(B9,C8),2)`. `B9` and `C8` feed the total. `D9` has the same amount but is not a direct precedent. The fixture shows two direct arrows. Expanding the trace shows eight arrows. Removing one level leaves two, and clearing the trace leaves none. Clearing arrows leaves the amount and active cell unchanged.
 
 When **Remove Arrows** clears the last trace, that command becomes unavailable and keyboard focus returns to **Trace Precedents**. The selection and formula survive.
 
-**Draft and validation.** A `C7` draft can survive a switch to a narrower view without updating the total. Enter commits the edit. `.ws-formula:focus`, `.ws-cell-editor:focus`, and `.ws-inline-error` keep the focused input and validation text separate from the blue trace. Tables, charts, and pivots use their own task panes and dialogs without replacing the grid selection.
+**Draft and validation.** A user can switch to a narrower view with an uncommitted edit in `C7` and keep the draft without updating the total. Enter commits the edit. `.ws-formula:focus`, `.ws-cell-editor:focus`, and `.ws-inline-error` keep the focused input and validation text separate from the blue trace. Tables, charts, and pivots use their own task panes and dialogs without replacing the grid selection.
 
 `writePivotOutput` in `@experience/workareas.js` measures generated headings such as **Sum of Amount** and **Grand Total** and widens their columns.
 

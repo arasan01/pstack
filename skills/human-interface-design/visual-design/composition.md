@@ -16,7 +16,7 @@ To compare two visual treatments, keep the content, wording, and behavior the sa
 
 ## Budget space by relationship
 
-Use different gaps to attach a label to a control, separate operations, and leave room to operate a control. In a stereo channel strip, equal gaps above and below **Pan** can leave two knobs equally close to the label. Use a smaller gap between the label and its knob than between that pair and the next control. Cover the enclosing borders and check whether users can still tell which knob **Pan** labels. Keep baselines and scales aligned across channels, even when one label wraps.
+Use smaller gaps within a group than between groups. Leave enough room to operate each control. In a stereo channel strip, equal gaps above and below **Pan** can leave two knobs equally close to the label. Move the label closer to its knob. Cover the enclosing borders and check whether users can still tell which knob **Pan** labels. Keep baselines and scales aligned across channels, even when one label wraps.
 
 ![Wide and narrow time range inspectors keeping the same two time values side by side](../assets/studies/inspector.webp)
 
@@ -24,11 +24,11 @@ Both widths show the same selection. The narrow panel puts the label above the v
 
 **Worked width budget.** In a 360-unit asset inspector, reserve 16 units at each edge, 96 for each value field, and 8 between the fields. The remaining 128 units must fit the label and its trailing gap. A 12-unit gap leaves 116 for the label. Measure a translated label at the supported text size. If it needs 144 units, the row is 28 units short. Move the label above the fields to keep their values side by side. Shrinking the fields instead may cut off a sign or unit. In a table, where readers compare values across rows, put shared labels in the header so the columns still align. These dimensions describe the example, not platform targets.
 
-Check spacing inside controls, between controls, and between regions. Inside a control, check the glyph and the hit area separately. Between controls, check which label belongs to each control and whether people activate a neighbor by mistake. Between regions, check which information the user needs in view at the same time. Inspect the visible gap as well as the layout boxes. Font ascent, icon padding, and borders affect what the eye sees. Test the shortest, longest, and two-line labels at actual size. Check populated and empty views before making a spacing choice a shared token.
+Inside a control, check the glyph and the hit area separately. Between controls, check which label belongs to each control and whether people activate a neighboring control by mistake. Between regions, check which information the user needs in view at the same time. Inspect visible gaps as well as the distances between layout boxes. Font ascent, icon padding, and borders can make equal distances look different. Test the shortest, longest, and two-line labels at actual size. Check populated and empty views before making a spacing choice a shared token.
 
 ## Layer cues on one instrument
 
-Use the same area when monitoring and adjustment call for different cues. At rest, the [mixer](../designbook/examples/index.html#app=monitor-mix) shows the fader position as a thin mark. While you drag, the opaque cap covers the part of both input meters it crosses, and changing numerical readouts recede. Judge the adjustment by listening rather than aligning the cap with the bars. Release to return to the monitoring view without changing the gain again.
+Let monitoring and adjustment use the same space. At rest, the [mixer](../designbook/examples/index.html#app=monitor-mix) shows the fader position as a thin mark. While you drag, the opaque cap covers part of both input meters, and the changing numbers become less prominent. Judge the adjustment by listening rather than aligning the cap with the bars. Release the cap to return to the monitoring view without changing the gain again.
 
 ![Music's fader cap obscures part of its two input meters; the other channels stay visible.](../assets/studies/mixer-adjusting.webp)
 

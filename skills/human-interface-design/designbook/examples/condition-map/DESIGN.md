@@ -102,7 +102,7 @@ Give the photograph the largest uninterrupted area in the image editor. Keep its
 
 ## Colors
 
-Use white and report ink for the work area. The dark header marks app navigation. Teal identifies available report and image actions. White text on the report primary and image primary fills has a calculated contrast of 4.70:1 and 4.85:1, respectively. These are CSS color pairs, not claims about text over photographs.
+Use white and report ink for the work area. The dark header marks app navigation. Teal identifies available report and image actions. The calculated contrast for white text is 4.70:1 on the report primary fill and 4.85:1 on the image primary fill. Neither calculation covers text over photographs.
 
 The report uses neutral gray for the current history row's **This version** badge, cream for **Draft**, and gray for historical and read-only states. The changed value column uses pale teal. Pair the fill with **Changed** beside the field name. Use `#15787f` for report focus and `#096873` for image focus. Both use a 2 px outline with a 2 px offset. The header has its own light focus color, `#b9f7ff`. See [report states](experience/report.css) (`.cm-r-status`, `.cm-r-history-current`) and [comparison rows](experience/handoff.css) (`.cm-h-changed`).
 
@@ -124,7 +124,7 @@ Use hairlines between history items. The report section has a subtle `0 2px 8px 
 
 Use 4 px control corners and 10 px report section corners. In the editor, `.cmi-source` and `.cmi-overlay` share `.cmi-plane`. Mark outlines do not scale with zoom. `.cmi-selected` adds a heavier outline, a dashed box, and handles. Keep the numbered mark and its note name available on variable backgrounds.
 
-On the photo, give the focused annotation a black 6 px backing and a white 2 px stroke, separate from the category stroke and the selection handles. The [image styles](experience/report-images.css) show `.cmi-marker-focus` only on keyboard focus. In the independent Chromium retest at 390 × 844, the rendered black and white measured 21:1. Enter selected **Chip**; Tab moved the focus ring to **Scratch** without changing selection, and Shift+Tab returned focus to **Chip**. The measurements apply to the tested photo and positions.
+On the photo, give the focused annotation a black 6 px backing and a white 2 px stroke, separate from the category stroke and the selection handles. The [image styles](experience/report-images.css) show `.cmi-marker-focus` only on keyboard focus. In the independent Chromium retest at 390 × 844, the rendered black and white measured 21:1 at the tested positions on that photo. Enter selected **Chip**. Tab moved focus to **Scratch** without changing selection, and Shift+Tab returned focus to **Chip**.
 
 **Acceptance criterion.** Keep keyboard focus distinct from selection on the photo. Repeat the same keyboard path over light and dark areas. Pass when the focus indicator is visible on the artwork itself and contrasts at least 3:1 with the adjacent photo or with its own contrasting backing.
 
@@ -134,18 +134,18 @@ The [image editor](experience/report-images.js) schedules overlay redraws with `
 
 ## Voice & Content Strategy
 
-Name the evidence and its status: **Unsaved image edits**, **Historical version**, and **V1 · Intake** say different things. Keep a check row distinct from a submitted report row. Use **Added**, **Removed**, or **Changed** on image comparisons as well as the image label. Do not imply that the local share preview delivered a report to an external recipient.
+Name the evidence and its status. Use **Unsaved image edits** for pending edits, **Historical version** for a past version, and **V1 · Intake** to identify the version. Keep a check row distinct from a submitted report row. In image comparisons, show **Added**, **Removed**, or **Changed** alongside the image label. Do not imply that the local share preview delivered a report to an external recipient.
 
 ## Components
 
 | Component | Current implementation |
 | --- | --- |
 | Image evidence | [Image editor and gallery](experience/report-images.js), `.cmi-stage`, `.cmi-marker`, and `.cmi-detail-photo` in [image styles](experience/report-images.css). The selected overlay points to an observation and its detail images without changing the underlying source. **Save note** and the image editor's **Save** are separate actions. |
-| Report history | [Report views](experience/report.js) and `.cm-r-history` in [report styles](experience/report.css). An examination has its own icon and row. Version 2, the examination, and Version 1 have separate entries. |
+| Report history | [Report views](experience/report.js) and `.cm-r-history` in [report styles](experience/report.css). Version 2, the examination, and Version 1 each have a separate row. The examination also has its own icon. |
 | Submitted-version comparison | [Comparison renderer](experience/handoff.js) (`comparedFields`, `compareImages`) and `.cm-h-compare-table`, `.cm-h-image-difference` in [handoff styles](experience/handoff.css). Each selected version retains its field values, photos, marks, and captions. Selection and the **Changes only** filter do not edit either version. |
 
 ## Do's and Don'ts
 
-Keep the image name, selected mark, note, and submitted version available in the view each belongs to. Publish state from the report workflow, not from the image editor. Use row rules without adding a separate decorative card for each item.
+Keep the image name, selected mark, and note in the image view. Keep the submitted version visible in the report. Publish through the report workflow, not the image editor. Separate rows with rules rather than cards.
 
 Do not tint the source photograph or put controls over the area the technician needs to inspect.

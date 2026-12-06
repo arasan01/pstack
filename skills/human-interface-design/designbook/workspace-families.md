@@ -6,7 +6,7 @@ Open [Interface Studio](examples/index.html) from a local checkout. Each study o
 
 ### CAD · Sketch plane
 
-In [Sketch plane](examples/index.html#app=sketch-plane), use **Solid** to section the same part at 15 mm, 74 mm, and 0 mm. Compare a closed contour, no intersection, and a different contour. Use the closed section to make a plane in **Surface**, then undo it. The source solid stays in place. In **Visualize**, change the projection and then the light direction. Only the second change should alter the lighting. Compare the workspace structure with [Autodesk AutoCAD](https://help.autodesk.com/cloudhelp/2027/ENU/AutoCAD-GettingStarted/files/GUID-5B6347C1-B458-4336-AB2A-C16AF161B755.htm).
+In [Sketch plane](examples/index.html#app=sketch-plane), use **Solid** to section the same part at 15 mm, 74 mm, and 0 mm. Expect a closed contour at 15 mm, no intersection at 74 mm, and a different contour at 0 mm. Use the closed section to make a plane in **Surface**. Undo the plane creation and check that the source solid stays in place. In **Visualize**, change the projection and then the light direction. Only the second change should alter the lighting. Compare the workspace structure with [Autodesk AutoCAD](https://help.autodesk.com/cloudhelp/2027/ENU/AutoCAD-GettingStarted/files/GUID-5B6347C1-B458-4336-AB2A-C16AF161B755.htm).
 
 ### Interior simulator · Room plan
 
@@ -14,7 +14,7 @@ In [Room plan](examples/index.html#app=room-plan), open **Maple duplex** and add
 
 ### Image editor · Light table
 
-In [Light table](examples/index.html#app=image-light), place the comparison divider at 58%. Change exposure from +0.35 to +2.00, then undo. The original pixels do not change, and Undo restores the developed pixels without moving the divider. Add an adjustment layer and paint a mask. Open a different variant and return to the first mask to continue editing. The mask and divider have different jobs: one changes the adjustment, and the other compares its result.
+In [Light table](examples/index.html#app=image-light), place the comparison divider at 58%. Change exposure from +0.35 to +2.00, then undo. The original pixels do not change. Undo restores the developed pixels without moving the divider. Add an adjustment layer and paint a mask. Open a different variant and return to the first mask to continue editing. Use the mask to control the adjustment and the divider to compare the result.
 
 ### Game editor · Scene tree
 
@@ -40,7 +40,7 @@ In [Cue desk](examples/index.html#app=cue-desk), start a recording with **Studio
 
 ### Audio monitoring · Monitor mix
 
-In [Monitor mix](examples/index.html#app=monitor-mix), audition **Night Drive** and place it on **Fills**. Type `12` for the start in beats, but do not commit it. Visit **Mixer** to check **Speech**, then return: the field contains the draft, while the committed position is still zero beats. In the Mixer, stop only **Music**'s **Broadcast** send while the song plays. Music still reaches Master and Speech still reaches Broadcast. Restore the Music send with the keyboard. Compare that per-channel decision with what you hear in the Broadcast WAV.
+In [Monitor mix](examples/index.html#app=monitor-mix), audition **Night Drive** and place it on **Fills**. Type `12` for the start in beats, but do not commit it. Visit **Mixer** to check **Speech**, then return. Check that the field still shows `12` and the committed position is still zero beats. In the Mixer, stop only **Music**'s **Broadcast** send while the song plays. Music still reaches Master and Speech still reaches Broadcast. Restore the Music send with the keyboard. Compare that per-channel decision with what you hear in the Broadcast WAV.
 
 ## Read and transform records
 
@@ -64,7 +64,7 @@ In [Cell book](examples/index.html#app=cell-book), open **Workshop Estimate** an
 
 ### TV launcher · Orbit TV
 
-In [Orbit TV](examples/index.html#app=orbit-tv), use the arrow keys to reach **Folio**. Open it, then press Escape to return focus to its card. Open **Pelagic** in **Watch Next**, play a little further, and leave. Reopen that card to resume. In settings, hide the **Local Video** recommendation row. The Local Video app, Bracken, and Watch Next stay available. Compare the remote focus behavior with the [Android TV navigation guide](https://developer.android.com/design/ui/tv/guides/foundations/navigation-on-tv).
+In [Orbit TV](examples/index.html#app=orbit-tv), use the arrow keys to reach **Folio**. Open it, then press Escape to return focus to its card. Open **Pelagic** in **Watch Next**, play a little further, and leave. Reopen that card and check that playback resumes. In settings, hide the **Local Video** recommendation row. The Local Video app, Bracken, and Watch Next stay available. Compare the remote focus behavior with the [Android TV navigation guide](https://developer.android.com/design/ui/tv/guides/foundations/navigation-on-tv).
 
 ### Financial tracker · Cashbook
 
@@ -82,9 +82,9 @@ In [Channel Chat](examples/index.html#app=channel-chat), join **Lounge**. Choose
 
 ### Xcode · Project Workspace
 
-In [Project Workspace](examples/index.html#app=project-workspace), use **Jump to Symbol** in the Jump Bar to open `loadSavedWalks`. Make an unsaved edit, visit another symbol, then choose **Go Back**. In **Find in Workspace**, search for `loadSnapshot` and use the result's **Open in New Tab** action. Return to your draft, cursor, and scroll position.
+In [Project Workspace](examples/index.html#app=project-workspace), use **Jump to Symbol** in the Jump Bar to open `loadSavedWalks`. Make an unsaved edit, visit another symbol, then choose **Go Back**. In **Find in Workspace**, search for `loadSnapshot` and use the result's **Open in New Tab** action. Return to the original tab and check that the draft, cursor, and scroll position are as you left them.
 
-In **Workspace Commands**, choose **Product › Archive**, then **Validate App**. Follow the mismatch to `Configuration/Release.xcconfig` with **Open Release Configuration**. Change only the deployment target value from `17.0` to `18.0`. Archive again and validate the new record. The old archive remains a snapshot. The example checks a local rule. It does not build, sign, or distribute an Xcode project.
+In **Workspace Commands**, choose **Product › Archive**, then **Validate App**. Follow the mismatch to `Configuration/Release.xcconfig` with **Open Release Configuration**. Change only the deployment target value from `17.0` to `18.0`. Archive again and validate the new record. Check that the old archive remains unchanged. The example validates a local rule. It does not build, sign, or distribute an Xcode project.
 
 ### Visual Studio Code · Editor Workspace
 
@@ -94,6 +94,6 @@ In [Editor Workspace](examples/index.html#app=editor-workspace), edit `src/map/o
 
 Pocket Home is integrated into the [shared Studio shell](examples/index.html), not a separate app. Narrow the browser to phone width. Choose **Edit Home**, move an app between the grid and the four-slot Dock, and press Escape to cancel. Repeat the move and choose **Done**. Use the Dock to open the actual app. The desktop Shelf order does not change.
 
-In File bay, start a **Copy As** draft and select part of the name. Return to **Home**, then resume the window from the Dock or **Running**. Type without selecting the name again. Widen the window and finish the copy. The shell reuses the app window rather than starting a new copy. See the [Mobile Shell visual specification](examples/mobile-shell/DESIGN.md). Browser checks do not establish native iPhone gesture or screen reader behavior.
+In File bay, start a **Copy As** draft and select part of the name. Return to **Home**, then resume the window from the Dock or **Running**. Type without selecting the name again. Widen the window and finish the copy. The shell reuses the existing app window instead of opening another one. See the [Mobile Shell visual specification](examples/mobile-shell/DESIGN.md). Browser checks do not establish native iPhone gesture or screen reader behavior.
 
 For the other task families, see the [industry exercises](industry-studio.md). To trace which code owns the state that survives a view switch, start with the [source-reading examples](design-md.md#trace-a-control-through-the-source).

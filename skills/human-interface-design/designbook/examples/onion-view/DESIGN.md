@@ -52,7 +52,7 @@ components:
 
 ## Overview
 
-[Onion View](./index.html) pairs the drawing stage with its exposure timing. [Toon Boom Harmony's frames and drawings modes](https://docs.toonboom.com/help/harmony-27/advanced/paperless-animation/select-drawings-by-frames-or-drawings-onion-skin.html) inform the work. Neutral tool surfaces leave cyan for focus and red and green for the neighboring drawings.
+[Onion View](./index.html) pairs the drawing stage with its exposure timing. [Toon Boom Harmony's frames and drawings modes](https://docs.toonboom.com/help/harmony-27/advanced/paperless-animation/select-drawings-by-frames-or-drawings-onion-skin.html) inform how the operator chooses neighboring drawings. Keep the tools neutral so cyan can mark focus and red and green can mark neighboring drawings.
 
 ## Colors
 
@@ -68,7 +68,7 @@ Keep the Camera or Drawing view above the timing area and place onion controls i
 
 ## Elevation & Depth
 
-Ghosts are transparent overlays of other drawings, not a shadow or another editable layer. Keep the timing controls opaque and give the active drawing its own selection outline.
+Show ghosts as transparent overlays of other drawings. Do not present them as shadows or editable layers. Keep the timing controls opaque and give the active drawing its own selection outline.
 
 ## Shapes
 
@@ -81,7 +81,7 @@ Update the ghosts as soon as the frame, extent, or mode changes. Do not crossfad
 ## Components
 
 - **Current frame.** Mark the ruler column and the related exposure cell. Keep the frame indicator separate from the drawing identifier and keyframe marks.
-- **Onion Skin mode.** Name both modes and keep the source readout beside the mode. Show the actual neighbors, including a held drawing when it is the neighboring frame.
+- **Onion Skin mode.** Name both modes and keep the source readout beside the mode. Show the actual neighbors. If a neighboring frame holds the same drawing, show that drawing in the readout.
 
 ## Do's and Don'ts
 

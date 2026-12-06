@@ -114,7 +114,7 @@ components:
 
 ## Overview
 
-Service Slate describes the [Table Book example](experience/index.html) in Interface Studio. A host keeps the guest rail and the room geometry in view during a busy shift. The floor shows where a party might fit. The waitlist records who still needs a table, while the seating status records who has been seated. Keep those decisions visible on the same named visit. All bookings in this example are local fixtures.
+Service Slate describes the [Table Book example](experience/index.html) in Interface Studio. A host keeps the guest rail and floor plan in view during a busy shift. The floor plan shows where a party might fit. The waitlist shows who still needs a table. Seating status shows who already has one. Keep this information tied to the same named visit. All bookings in this example are local fixtures.
 
 ## Colors
 
@@ -130,7 +130,7 @@ The shell uses system sans serif at 14px with 1.35 line height and tabular numer
 
 ## Layout
 
-At 740px or wider, place the guest rail next to the floor or timeline. Its width is `clamp(246px, 28vw, 344px)`. Put guest search and compact sort and filter controls above the queues. Place the assignment strip above the work area, with the party and count beside its table candidate, fit message, **Cancel**, and **Done**. Below the floor, keep the cover strip separate from the table symbols. In the Noor Patel fixture, table 114 remains available while it has the blue candidate outline. Plotting changes both the table and the guest row to **WAIT**.
+At 740px or wider, place the guest rail next to the floor or timeline. Its width is `clamp(246px, 28vw, 344px)`. Put guest search and compact sort and filter controls above the queues. Put the assignment strip above the work area. Show the party and count alongside the candidate table, fit message, **Cancel**, and **Done**. Keep the cover strip below the floor, separate from the table symbols. In the Noor Patel fixture, the blue candidate outline does not change table 114's availability. Plotting the visit changes both the table and guest row to **WAIT**.
 
 Below 740px, switch between **Guests** and **Floor Plan** instead of squeezing the rail against the map. Preserve the chosen party and table as the pane changes. Scroll the map within its own viewport. The floor has a 500px minimum width and 415px minimum height. On coarse pointers those minima are 680px and 600px. The 390 × 844 plotted view keeps **114 WAIT**, the named party, and the status command visible without page-level horizontal scroll. At 650px or less, stack the reservation picker and editor. See `.compact-navigation`, `.service-workspace`, `.sf-floor-viewport`, `.sf-floor-map`, and `.rg-editor-body` in `@experience/table-book.css`, `@experience/service-floor.css`, and `@experience/reservation-guest.css`.
 
@@ -144,17 +144,17 @@ Keep table geometry recognizable. `.sf-table-object` distinguishes the square, l
 
 ## Motion & Micro-interaction
 
-Selection, warnings, waiting, seating, and completion change in place. The stylesheets declare no CSS animation, transitions, or smooth scroll for these changes. They do not need a separate reduced-motion variant. The focus reveal scheduled by `@experience/table-book.js` on resize is not a transition. The 500ms Timeline press-and-hold in `wire` in `@experience/service-floor.js` is an input threshold, not a visual effect. Do not delay the occupancy words or replace them with a transient animation.
+Selection, warnings, waiting, seating, and completion change in place. The stylesheets define no CSS animation, transition, or smooth scrolling for these changes, so they need no separate reduced-motion variant. On resize, `@experience/table-book.js` schedules a focus reveal, not a transition. The 500ms Timeline press-and-hold in `wire` in `@experience/service-floor.js` is an input threshold, not a visual effect. Do not delay the occupancy words or replace them with a transient animation.
 
 ## Voice & Content Strategy
 
-Name the party, table number, and size where the host checks fit. Explain an invalid fit in terms of available seats or the existing booking. In the assignment strip, **Done** records the plot only for a waitlist visit. The table and row use **WAIT** until the host chooses **Seated** in the status menu. After seating, **Done** in the status menu completes the visit and frees the table. Do not treat the two **Done** buttons as the same command.
+Name the party, table number, and size where the host checks fit. Explain a refused fit in terms of available seats or the existing booking. In the assignment strip, **Done** plots the table for the waitlist visit without seating the party. The table and row show **WAIT** until the host chooses **Seated** in the status menu. After seating, **Done** in the status menu completes the visit and frees the table.
 
 ## Components
 
 - **Assignment strip and table.** `assignmentStrip` and `chooseTable` in `@experience/service-floor.js` render a candidate without changing occupancy. `selectionProblem` checks the actual table and service slot. Cancel or Escape dismisses the candidate. A valid **Done** calls `saveAssignment`. The party stays in the waitlist, and **WAIT** replaces the candidate-only treatment as the persistent occupancy label. A table click outside assignment inspects it without changing the visit.
-- **Seating and completion.** `presentation` draws the table status from the visit rather than the current selection. `changeStatus` calls `transitionVisit` in `@experience/service-state.js`. Committing seating moves the guest to **SEATED** and changes the table. Completing clears the table while History retains assignment, seating, and completion on the same visit. The disabled-by-default **Auto-seat by dragging from the reservation list to a table** setting is a separate direct commit path. **Seat Walk-In** is also an explicit direct commit. Neither is a table-fit preview.
-- **Reservation draft.** The Timeline can open the dark `.rg-layer-booking`. A draft keeps the table, time, note, and field focus when the host switches to **Inspect service** and back. The light `.rg-confirm` names the reservation before commit and requires a staff selection. It does not imply anyone is seated. See `@experience/reservation-guest.js` and `@experience/reservation-guest.css`.
+- **Seating and completion.** `presentation` draws the table status from the visit rather than the current selection. `changeStatus` calls `transitionVisit` in `@experience/service-state.js`. Committing seating moves the guest to **SEATED** and updates the table. Completing the visit frees the table. History keeps the assignment, seating, and completion on the same visit. **Auto-seat by dragging from the reservation list to a table** is off by default. When enabled, the drag commits seating directly. **Seat Walk-In** also commits seating directly. Neither action previews table fit.
+- **Reservation draft.** The Timeline can open the dark `.rg-layer-booking`. When the host switches to **Inspect service** and back, the draft retains the table, time, note, and field focus. The light `.rg-confirm` names the reservation and requires the host to select a staff member before confirming. Confirmation does not seat the party. See `@experience/reservation-guest.js` and `@experience/reservation-guest.css`.
 
 ## Do's and Don'ts
 

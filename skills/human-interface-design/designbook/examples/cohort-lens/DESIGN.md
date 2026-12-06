@@ -103,7 +103,7 @@ A product analyst checks whether equal conversion rates represent comparable sam
 
 ## Colors
 
-`@experience/base.css` assigns violet to primary actions, active controls, and the normal 2px keyboard outline. White results and muted navigation separate by rule, not shadow. `@experience/reports.css` adds a violet inset rule and fill to an active table mark. SVG marks use a 2.5px stroke for hover or selection and a 3.5px stroke for keyboard focus. The legend strikes through a hidden series in addition to dimming its dot.
+`@experience/base.css` assigns violet to primary actions, active controls, and the normal 2px keyboard outline. A rule, not a shadow, separates the white results area from the muted navigation. `@experience/reports.css` adds a violet inset rule and fill to the active mark in the table. SVG marks use a 2.5px stroke for hover or selection and a 3.5px stroke for keyboard focus. When a series is hidden, the legend strikes through its name and dims its dot.
 
 The series palette belongs to the data. `plotRows` and `color` in `@experience/reports.js` assign the same index across related marks and legend items. Do not make a hue a permanent alias for a channel or for good or bad conversion.
 
@@ -113,7 +113,7 @@ The default 13px system stack is for chrome and settings. The report title is 21
 
 ## Layout
 
-At wide widths, `.cl-report-work` puts results to the left of a `minmax(232px, 282px)` Query/Chart column. Results contain the date controls, legend, chart, selected result, and Data table in that order. At 1100px or less the Query column is 228px. At 760px or less it stacks below results, and the **Query** and **Results** jumps appear. Navigation also moves behind a compact control at 760px.
+At wide widths, `.cl-report-work` puts results to the left of a `minmax(232px, 282px)` Query/Chart column. Results contain the date controls, legend, chart, selected result, and Data table in that order. At 1100px or less, the Query column is 228px wide. At 760px or less, the Query column moves below the results, **Query** and **Results** jumps appear, and navigation moves behind a compact control.
 
 In the compact layout, the plot and Data table scroll in `.cl-report-scroll`. The table pins the series name and **Total conv.** so both stay beside the step data during horizontal scrolling. The compact chart keeps its own plot width rather than shrinking all the rate labels to fit.
 
@@ -131,9 +131,9 @@ The funnel does not animate marks on a query change or on selection in the exper
 
 ## Components
 
-**Funnel Steps.** The **Checkout health → First purchase** report uses **Product Viewed → Add to Cart → Purchase Completed**. In the 30-day, 7-day-window, unique-user seed data, Email reaches `4 → 4 → 2` and Organic reaches `120 → 80 → 60`. Both have 50% total conversion. At the last step, Email is `2 / 4` or 50%, and Organic is `60 / 80` or 75%. The final bar uses the configured rate base. Its adjacent rate caption uses previous-step reach regardless of the bar's base. The previous-step option changes the bar's last-step value without changing total conversion.
+**Funnel Steps.** The **Checkout health → First purchase** report uses **Product Viewed → Add to Cart → Purchase Completed**. In the seed data, the report covers 30 days and counts unique users within a 7-day conversion window. Email reaches `4 → 4 → 2` and Organic reaches `120 → 80 → 60`. Both have 50% total conversion. At the last step, Email is `2 / 4` or 50%, and Organic is `60 / 80` or 75%. The final bar uses the configured denominator. The caption next to the bar always uses the number of users who reached the previous step. Choosing the previous-step option changes the last bar's rate without changing total conversion.
 
-**Data and exact evidence.** `rateCell`, `table`, and `markTitle` in `@experience/reports.js` produce the plotted rates, table labels, and accessible mark names. In **Funnel Steps**, the table places **Total conv.** beside the counts and step rates. The total rate uses reach at the starting event of its selected pair. The step rate uses reach at the immediately preceding event. An unavailable ratio is not `0%`. At both checked widths, the final Organic result's hover title, accessible name, and selected-result detail report 60 users reached, 75% from the previous step (60 of 80), and 50% from the first step (60 of 120). These names preserve the two denominators when the plot uses only one of them.
+**Data and exact evidence.** `rateCell`, `table`, and `markTitle` in `@experience/reports.js` produce the plotted rates, table labels, and accessible mark names. In **Funnel Steps**, the table places **Total conv.** beside the counts and step rates. For the total rate, the denominator is the number of users who reached the first event of the selected pair. For the step rate, it is the number who reached the immediately preceding event. Do not show an unavailable ratio as `0%`. At both checked widths, the final Organic result's hover title, accessible name, and selected-result detail report 60 users reached, 75% from the previous step (60 of 80), and 50% from the first step (60 of 120). All three include both denominators even when the plot uses only one.
 
 ## Do's and Don'ts
 

@@ -2,7 +2,7 @@
 
 ## Proximity, similarity, and common region
 
-People infer which controls belong together from spacing, alignment, shape, and enclosing boundaries. If a label sits halfway between two knobs, move it closer to the knob it names. Align knobs of the same shape if they adjust related inputs. If a background encloses a different set of columns, it may suggest a conflicting group. Check these cues before increasing spacing across the layout.
+People infer which controls belong together from spacing, alignment, shape, and enclosing boundaries. If a label sits halfway between two knobs, move it closer to the knob it names. Align knobs of the same shape if they adjust related inputs. If a background encloses a different set of columns, it may suggest a conflicting group. Check how these cues group the controls before adding space throughout the layout.
 
 Lay out frequency, gain, and Q for four EQ bands. For a task that adjusts Band 3, group its controls. For a task that compares gains, align gains in one column. If both tasks occur often, use a row for each band and a column for each parameter. Mark the selected row. Check whether users can find Band 3's controls and compare gains without losing track of the selected band.
 
@@ -12,7 +12,7 @@ An unusual color or orientation can draw attention. If red marks warnings, selec
 
 ## Recognition, recall, and external memory
 
-Recognizing a visible candidate and recalling one unaided place different demands on memory. Keep input and output names together so users can spot the wrong pair without memorizing a route ID between screens. List a shortcut beside its menu item so users can look it up before they learn it by repetition.
+Recognizing an option on screen takes different effort than recalling it without a cue. Keep input and output names together so users can spot the wrong pair without memorizing a route ID between screens. List a shortcut beside its menu item so users can look it up before they learn it by repetition.
 
 ![Windows NavigationView showing an icon rail with destination names hidden](../assets/screenshots/windows-compact.webp)
 
@@ -22,7 +22,7 @@ The rail in Microsoft's example repeats the same icon for each destination. Comp
 
 The time to acquire one target depends on the starting distance D and the effective target width W in the direction of approach. A common model is T = a + b log₂(1 + D/W). The coefficients a and b depend on the device and test conditions. At D = 240 and W = 12, the difficulty term is about 4.39. At W = 24, it drops to about 3.46. Compare these indices as measures of difficulty, not seconds. A larger drawing with the same effective width of 12 leaves the input geometry unchanged.
 
-Reaching a submenu requires the pointer to follow a path that keeps the submenu open. The steering law describes movement through a constrained path. In a corridor of constant width, its length relative to its width matters. Prefer native menu behavior if available. For a custom menu, you can project a triangle from the pointer's last position on the parent item to the two nearest submenu corners. While the pointer moves toward the submenu inside that triangle, defer hover activation of sibling items. Do not block clicks. Check that the submenu stays open on a diagonal approach, that aiming away switches to a sibling promptly, and that keyboard navigation works without pointer movement.
+To reach a submenu, the pointer must follow a path that keeps the submenu open. The steering law describes movement through a constrained path. For a corridor of constant width, the relevant measure is its length divided by its width. Prefer native menu behavior if available. For a custom menu, you can project a triangle from the pointer's last position on the parent item to the two nearest submenu corners. While the pointer moves toward the submenu inside that triangle, defer hover activation of sibling items. Do not block clicks. Move the pointer diagonally into the submenu and check that it stays open. Then aim away from it toward a sibling item and check that the menu switches promptly. Test keyboard navigation without moving the pointer.
 
 ## Number of choices and search time
 

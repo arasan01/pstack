@@ -91,13 +91,13 @@ components:
 
 ## Overview
 
-[Channel Chat](experience/index.html) models voice and screen sharing with local samples. This specification covers its default dark appearance.
+[Channel Chat](experience/index.html) models voice and screen sharing with local samples. In the Interface Studio Launcher, choose **Chat App**. This specification covers the default dark appearance.
 
-The server rail locates a community. The channel list locates a room. The room and thread each own their composer. The account panel reports an active voice connection even after the user navigates to text. Inbox is a temporary inspection layer for unread conversations and mentions. It is not the active conversation or an indication that the operator is connected to voice.
+Use the server rail to choose a community and the channel list to choose a room. The room and each thread have separate composers. The account panel continues to show an active voice connection after you switch to text. Open Inbox to review unread conversations and mentions without changing the active conversation. Inbox does not indicate a voice connection.
 
 ## Colors
 
-Use the steps in `@experience/chat.css` from the dark server rail to the brighter channel list and then to the reading pane. `--raised` and `--composer` set the lighter control surfaces. Pale text is reserved for reading and identifying the active or unread destination. Keep the body and time contrast distinct without masking secondary information. `@experience/preferences.css` has alternate light and dark settings, higher contrast, and density overrides. The default values above do not describe those modes.
+In `@experience/chat.css`, the server rail is darkest, the channel list is lighter, and the reading pane is lighter still. Use the lighter `--raised` and `--composer` fills for controls. Reserve pale text for reading and for active or unread destinations. Use less contrast for timestamps than for message text, but keep both readable. `@experience/preferences.css` defines alternate light and dark settings, higher contrast, and density overrides. The default values above do not describe those modes.
 
 `.rail-button.selected::before` has a long marker. `.rail-button.unread::before` has a short one. The selected `.location` has a fill, while `.location.unread` uses a small left marker and stronger text. Red supports counts and the timeline's unread boundary, not selection. The text label and connection icon in `#voice-status` use green. An inset 2px `#aeb7ff` outline identifies keyboard focus in chat. Voice controls use `#aeb9ff` instead. Both outlines differ from the `#ffffff13` pane and composer borders.
 
@@ -107,9 +107,9 @@ Use the platform sans stack to keep navigation and conversation in the same fami
 
 ## Layout
 
-The wide shell uses a 72px server rail and 242px default channel pane, with a divider for adjusting the latter. The center holds the channel timeline and composer. A thread opened from a message can sit beside the channel at `clamp(340px,38%,460px)` before narrower overrides. A thread opened from the sidebar uses `data-mode="solo"` in `@experience/chat.js` and replaces the channel even at wide widths. The account panel stays under the two left panes. With active sharing, `.ss-pip` sits above the lower right of the text workspace while the connection strip remains on the left.
+The wide shell uses a 72px server rail and a 242px default channel pane. Drag the divider to resize the channel pane. The center holds the channel timeline and composer. On a wide layout, a thread opened from a message can sit beside the channel at `clamp(340px,38%,460px)`. A thread opened from the sidebar uses `data-mode="solo"` in `@experience/chat.js` and replaces the channel even at wide widths. The account panel stays below both left panes. During sharing, `.ss-pip` floats at the lower right of the text workspace, and the connection strip stays on the left.
 
-At 1100px and 865px the side panes contract. At 740px and below, navigation opens over one conversation pane; a thread takes that pane rather than squeezing the channel. The thread title and source channel travel with its composer. Inbox spans the shell with a 5px margin on either side. The compact preview is at most 184px wide. At the narrow view, use the thread heading, Back, and the composer label to distinguish a thread draft from the channel draft. See `@experience/chat.css` and `@experience/server-spaces.css` for the compact layout.
+At 1100px and 865px, the side panes narrow. At 740px and below, navigation opens over one conversation pane. A thread replaces the channel in that pane and keeps its title and source channel beside its composer. Inbox spans the shell with a 5px margin on either side. The compact preview is at most 184px wide. Use the thread heading, Back, and the composer label to distinguish a thread draft from the channel draft. See `@experience/chat.css` and `@experience/server-spaces.css` for the compact layout.
 
 ## Elevation & Depth
 
@@ -121,9 +121,9 @@ Server targets are 44px square with 14px corners. The channel row uses 5px corne
 
 ## Motion & Micro-interaction
 
-The primary rail, room, thread, and Inbox styles switch state without durations. Message tools appear on hover or focus and are visible without hover on touch-like inputs. The default visual cue for voice is the state and the source name, not a repeating attention animation.
+The server rail, room, thread, and Inbox change state without transitions. Message tools appear on hover or focus and stay visible on touch-like inputs. Show voice connection state and the source name rather than using a repeating animation.
 
-`@experience/personal-catalog.css` animates the optional profile preview with `pc-profile-effect` at 1950ms ease-out and disables that animation on the system or in-app reduced-motion preference. `@experience/preferences.css` shortens CSS animation and transition durations to 0.001ms and removes smooth scrolling when the local setting is enabled. `@experience/local-share.js` advances the sample every 2100ms in a visible page and every 4200ms with either reduced-motion preference. It does not freeze the sample. That progression shows which picture is being shared; it is separate from navigation and voice-connection state.
+`@experience/personal-catalog.css` animates the optional profile preview with `pc-profile-effect` at 1950ms ease-out. Either the system or the in-app reduced-motion preference disables that animation. When the in-app setting is enabled, `@experience/preferences.css` shortens CSS animation and transition durations to 0.001ms and removes smooth scrolling. On a visible page, `@experience/local-share.js` advances the sample every 2100ms. Either reduced-motion preference slows it to every 4200ms without stopping it. As the sample advances, it shows which picture is being shared. Its progression is separate from navigation and voice-connection state.
 
 ## Voice & Content Strategy
 

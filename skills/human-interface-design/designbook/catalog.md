@@ -1,6 +1,6 @@
 # Reading design decisions from real interfaces
 
-Compare one interaction at a time in these screenshots. The screenshots belong to their respective publishers. Each credit links to the publisher's example.
+Compare one interaction at a time. The screenshots belong to their respective publishers, and each credit links to the publisher's example.
 
 Open [Interface Studio](examples/index.html) from a local checkout to try 37 apps in a shared window system. Use the [application family guide](workspace-families.md) or the [industry exercises](industry-studio.md) to find a workflow. Pocket Home is part of the [Mobile Shell](examples/mobile-shell/DESIGN.md), which has its own specification.
 
@@ -42,13 +42,13 @@ Compare the navigation pane in both views. The compact rail uses less space and 
 
 ![Dolphin with a Places sidebar, current path and grid of file thumbnails](../assets/screenshots/kde.webp)
 
-Read the current path above the grid. Choose a location in **Places** to change what the grid shows. Select a thumbnail to target one item in the grid. Before enabling **Rename**, check which item the command would rename. [KDE · Dolphin](https://apps.kde.org/dolphin/) · [Platform decisions](platforms/kde.md)
+Read the current path above the grid. Choose a location in **Places** to show its contents. Select a thumbnail, then check which item **Rename** would act on before enabling the command. [KDE · Dolphin](https://apps.kde.org/dolphin/) · [Platform decisions](platforms/kde.md)
 
 ## Android · Follow the mailbox selection in Reply
 
 ![Reply on a large Android display with Inbox selected in a permanent navigation drawer beside message cards](../assets/screenshots/android.webp)
 
-**Inbox** is the selected mailbox. The cards on the right are messages in that mailbox. Visible mailbox names let people switch folders without opening the drawer. Opening a message still needs a separate action. Decide where **Back** should take the reader from an open message. [Android Developers · Adaptive navigation codelab](https://developer.android.com/codelabs/basic-android-kotlin-compose-adaptive-navigation-for-large-screens) · [Platform decisions](platforms/android.md)
+**Inbox** is selected, and the cards on the right show its messages. The visible mailbox names let you switch folders without opening the drawer. Opening a message takes a separate action. Decide where **Back** should take the reader from an open message. [Android Developers · Adaptive navigation codelab](https://developer.android.com/codelabs/basic-android-kotlin-compose-adaptive-navigation-for-large-screens) · [Platform decisions](platforms/android.md)
 
 Before choosing a list-detail layout, name what each pane shows. A list of recordings beside the selected recording fits the pattern. A waveform beside its editing tools does not: the tools act on the waveform rather than list other waveforms to select. [Designing for Android](platforms/android.md)
 
@@ -170,4 +170,4 @@ Find the armed channel in each view. [Accent decisions](../visual-design/color.m
 
 ## Distinguish two purchases with the same total
 
-The same merchant, date, and amount can describe two purchases. Compare the printed times and receipt numbers in the [Receipt library walkthrough](receipt-library.md). Then discard an actual duplicate and restore only that record from submission history. Check the record ID, not the number of rows.
+The same merchant, date, and amount can describe two purchases. Compare the printed times and receipt numbers in the [Receipt library walkthrough](receipt-library.md). Then discard an actual duplicate and restore only that record from submission history. Verify the restored record by ID rather than by counting rows.

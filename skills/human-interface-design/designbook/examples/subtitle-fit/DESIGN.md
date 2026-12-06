@@ -68,7 +68,7 @@ Use 13 px system text for controls, 12 px for cue rows, and 11 px for the frame 
 
 ## Layout
 
-Keep the edit fields with the cue grid. Keep the picture clock and frame controls with the picture. The waveform displays timing, not which row receives text input. At 650 px and below, stack the work regions and keep the picture transport immediately next to its output.
+Keep the edit fields with the cue grid. Keep the picture clock and frame controls with the picture. Use the waveform to show cue timing. Use the selected row to show which cue receives text input. At 650 px and below, stack the work regions and keep the picture transport next to the picture.
 
 ## Elevation & Depth
 
@@ -76,7 +76,7 @@ Keep the editing fields and waveform opaque. Reserve text shadow for the caption
 
 ## Shapes
 
-A solid row fill marks selection. The 3 px inset bar at the start of the on-frame row marks playback. The narrow mark can coexist with the selected-row fill if both refer to the same cue. Preserve the frame clock and visible caption as independent cues.
+A solid row fill marks selection. The 3 px inset bar at the start of the on-frame row marks playback. When the selected cue is also on the current frame, show both marks on that row. Keep the frame clock and caption visible as separate cues.
 
 ## Motion & Micro-interaction
 
@@ -84,7 +84,7 @@ Update the caption for the presented frame. Do not fade a caption past its Out p
 
 ## Components
 
-- **Cue grid.** The selected row owns the editing fields and keeps its blue fill while the picture moves. Indicate the on-frame cue independently where it exists.
+- **Cue grid.** The text fields edit the selected cue. Its row keeps the blue fill as the picture moves. If a cue is on the current frame, mark its row independently.
 - **Picture and transport.** In Last Ferry, cue 2 can remain selected at F095 with an empty picture caption. One frame forward, F096 shows cue 3, **[Latch clicks]**, without selecting it. One frame back clears the caption again.
 
 ## Do's and Don'ts

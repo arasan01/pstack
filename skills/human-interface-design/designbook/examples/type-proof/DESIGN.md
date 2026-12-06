@@ -75,7 +75,7 @@ components:
 
 ## Overview
 
-Paper Register describes the [admitted copy desk](experience/index.html). A production editor fits a checked-out story to a fixed frame and checks what a reader will get. Warm paper and serif publication type distinguish the composed page from compact sans commands. A dark desktop surround keeps editing controls legible without painting the proof with interface colors.
+Paper Register is the theme for Type Proof, the [admitted copy desk](experience/index.html). In the Interface Studio Launcher, choose **Copyfit Editor**. A production editor fits a checked-out story to a fixed frame, then checks the reader proof of the checked-in revision. The composed page uses warm paper and serif type. Compact sans-serif commands stay in the dark surround so interface colors do not carry over to the proof.
 
 ## Colors
 
@@ -83,13 +83,13 @@ Keep chrome and its raised tab strip opaque. Use white for the editable Galley a
 
 ## Typography
 
-Use the 12px Segoe UI stack for desktop chrome. The 11px Copyfit meter uses weight 650 and tabular numerals. Layout stock has 13px Georgia as its default, but headline and body frames use the story's composition settings. In the fixture, the headline uses Georgia and takes its applied size. Proof of source uses 15px Georgia at 1.55, with a 25px bold title and smaller sans line numbers. Do not apply the chrome type scale to the publication.
+Use the 12px Segoe UI stack for desktop chrome. The 11px Copyfit meter uses weight 650 and tabular numerals. Layout stock defaults to 13px Georgia. The headline and body frames use the story's composition settings instead. In the fixture, the headline uses Georgia at the applied size. The source proof uses 15px Georgia at a line height of 1.55, with a 25px bold title and smaller sans-serif line numbers. Do not apply the chrome type scale to the publication.
 
 ## Layout
 
-Keep **Galley**, **Story**, and **Layout** above one scrollable view; the Copyfit meter stays below it. Galley follows the composed line boundaries and can show a 104px style and line-number gutter. Story wraps against the working width and has a 74px style gutter. At 460px and below these gutters reduce to 73px and 58px. At 720px the side panel becomes a narrow rail with an overlay when opened. The page and its frame coordinates do not reflow when the viewport shrinks. Layout scrolls, and zoom changes only the scale. See `.workspace-modes`, `#workspace-view`, and `.tp-pasteboard`.
+Keep **Galley**, **Story**, and **Layout** above one scrollable view. Keep the Copyfit meter below it. Galley follows the composed line breaks and can show a 104px gutter for styles and line numbers. Story wraps to the working width and has a 74px style gutter. At 460px and below, the Galley gutter narrows to 73px and the Story gutter to 58px. At 720px, the side panel becomes a narrow rail and opens as an overlay. Narrowing the viewport does not reflow the page or move its frames. Scroll to see the rest of Layout. Zoom changes only the scale. See `.workspace-modes`, `#workspace-view`, and `.tp-pasteboard`.
 
-At 390 × 844, independent visual replay found that the open Character panel covered the Layout frame and overset port while **OVER: 1 LINE** remained visible. After applying a size, use **Collapse panel** to inspect the frame and port directly without losing the fit state. The replay did not establish simultaneous compact adjustment and direct inspection.
+At 390 × 844, an independent replay found that the open Character panel covered the Layout frame and overset port, but **OVER: 1 LINE** remained visible. After applying a size, use **Collapse panel** to see the frame and port without changing the fit state. The replay did not verify direct inspection of the frame and port while adjusting the size at that width.
 
 ## Elevation & Depth
 
@@ -107,7 +107,7 @@ The selected tab, composition, and overset cues change without an authored trans
 
 **Copyfit boundary.** `.tp-copyfit-break` marks the limit in the source. A 3px `#ad343e` left rule marks overrun rows. In the 240px Night ferry fixture at 54px, the editable story still contains **Evening edition**. Only **Evening** fits in the Layout frame. The bottom Copyfit meter reports **OVER: 1 LINE** in a cell with a 104px minimum width, and the frame shows its overset port. At 34px both words fit. The port points to the source location, not to text that would print.
 
-**Reader proof and source proof.** Use the checked-in revision for both. The reader proof composes only the fitted text and omits the port, frame outlines, rulers, and editor chrome. Source proof still shows the full checked-in copy, with optional line numbers, notes, or change marks where enabled. Neither proof consumes a checked-out draft. `@experience/proof.js` generates the proof, and `@experience/views.css` and `@experience/proof.css` supply the screen and print treatments.
+**Reader proof and source proof.** Generate both proofs from the checked-in revision, not the checked-out draft. The reader proof shows only the text that fits and omits the port, frame outlines, rulers, and editor chrome. The source proof includes the full checked-in copy and shows line numbers, notes, or change marks when enabled. `@experience/proof.js` generates the proof, and `@experience/views.css` and `@experience/proof.css` supply the screen and print treatments.
 
 ## Do's and Don'ts
 

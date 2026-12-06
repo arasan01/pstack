@@ -49,7 +49,7 @@ components:
 
 ## Overview
 
-[Cut Room](./index.html) is a local editing workspace for judging the frame on each side of a cut. [DaVinci Resolve Edit](https://www.blackmagicdesign.com/products/davinciresolve/edit) informs the roll: it changes both clip boundaries without changing timeline length. A near-black surround keeps attention on the two frames.
+[Cut Room](./index.html) is a local editing workspace for judging the frame on each side of a cut. [DaVinci Resolve Edit](https://www.blackmagicdesign.com/products/davinciresolve/edit) informs the roll, which changes both clip boundaries and leaves the timeline length unchanged. A near-black surround keeps attention on the two frames.
 
 ## Colors
 
@@ -57,7 +57,7 @@ Keep toolbars and panels close to neutral so the frames carry the color. Mark th
 
 ## Typography
 
-Use the system sans stack at 12 px for workspace text. Use monospaced timecodes so digit changes do not shift the reading position. The two trim labels use 10 px, reduced to 9 px with a 16 px label rail at compact width.
+Use the system sans stack at 12 px for workspace text. Use monospaced timecodes so digit changes do not shift the reading position. Set the two trim labels at 10 px. At compact widths, use 9 px labels and a 16 px label rail.
 
 ## Layout
 
@@ -69,7 +69,7 @@ Use opaque monitor wells and ruled track bounds. Limit layering to the cut marke
 
 ## Shapes
 
-Leave the picture square-cornered. The roll target is wider than the visible boundary. Its center target spans the upper 55% of the cut hit region and the two side targets occupy the lower 45% in **Trim Edit**. The glyph appears on hover, focus, or selection.
+Leave the picture square-cornered. The roll target extends beyond the visible boundary. In **Trim Edit**, the center target spans the upper 55% of the cut hit region. The two side targets occupy the lower 45%. The glyph appears on hover, focus, or selection.
 
 ## Motion & Micro-interaction
 

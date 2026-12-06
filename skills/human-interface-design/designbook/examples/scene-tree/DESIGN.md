@@ -68,37 +68,37 @@ In the [standalone Scene Tree workspace](workspace-extension/index.html), a leve
 
 ## Colors
 
-Keep the editor chrome dark. Use `dock` for side panels and `inset` for numeric wells and the central viewport frame. `.node-row[aria-pressed=true]` uses a neutral gray fill and white text (9.29:1). The renderer in `experience/viewport.js` uses gold for the selected mesh. Do not use gold for keyboard focus. Keep a 2 px blue focus outline on the active control and use `viewport-focus` on `.scene-view-canvas:focus-visible`. On `.axis-field input[aria-invalid=true]`, the error border remains separate from focus and the mesh cue.
+Keep the editor chrome dark. Use `dock` for side panels and `inset` for numeric wells and the central viewport frame. `.node-row[aria-pressed=true]` uses a neutral gray fill and white text (9.29:1). The renderer in `experience/viewport.js` uses gold for the selected mesh. Keep a separate 2 px blue focus outline on the active control and use `viewport-focus` on `.scene-view-canvas:focus-visible`. Distinguish the error border on `.axis-field input[aria-invalid=true]` from both keyboard focus and the mesh outline.
 
 ## Typography
 
-Use 13 px system type for the editor and tabular numerals in `.axis-field input`. Put the axis letters next to the values. Group Position, Rotation, and Scale under their own legends. At 760 px and below, make transform input text 16 px. Use 12 px for `#selection-overlay` with 12.91:1 text contrast against its own backing.
+Use 13 px system type for the editor and tabular numerals in `.axis-field input`. Put the axis letters next to the values. Give Position, Rotation, and Scale separate legends. At 760 px and below, make transform input text 16 px. Use 12 px text in `#selection-overlay`, with 12.91:1 contrast against the overlay background.
 
 ## Layout
 
-`.dock-layout` uses three columns with 3 px gaps: Scene and FileSystem at left, workspace in the middle, Inspector at right. The Inspector reserves at least 210 px. At 760 px and below, **Scene**, **FileSystem**, and **Inspector** can each open one dock above the viewport. The mesh, gizmo, and selection readout remain below. Rows grow from a 24 px minimum to 31 px. A short hierarchy does not need a separate summary card.
+`.dock-layout` uses three columns with 3 px gaps. Put Scene and FileSystem on the left, the workspace in the middle, and the Inspector on the right. Reserve at least 210 px for the Inspector. At 760 px and below, each of **Scene**, **FileSystem**, and **Inspector** can open a dock above the viewport. The mesh, gizmo, and selection readout remain below. Increase the minimum row height from 24 px to 31 px. A short hierarchy does not need a separate summary card.
 
 ## Elevation & Depth
 
-Keep dock dividers flat. Inside the 3D viewport, the grid and shaded faces show how geometry relates to the floor and neighboring meshes. The selection contour follows the projected mesh. Its gizmo uses world axes rather than screen directions. Keep Output and Debugger in the lower dock so scene diagnostics do not hide the projection by default.
+Keep dock dividers flat. In the 3D viewport, use the grid and shaded faces to show how geometry relates to the floor and neighboring meshes. The selection contour follows the projected mesh. The gizmo uses world axes rather than screen directions. Keep Output and Debugger in the lower dock so scene diagnostics do not hide the projection by default.
 
 ## Shapes
 
-Give docks, buttons, and numeric fields a 3 px radius. Indentation and node icons communicate hierarchy; the selected row spans its width. Keep the axis labels, widget geometry, and viewport outline distinct. They describe an axis, a manipulation target, and keyboard focus, respectively.
+Give docks, buttons, and numeric fields a 3 px radius. Use indentation and node icons to show hierarchy. Extend the selection fill across the row. The axis labels name the axes, the gizmo marks where the operator can manipulate the object, and the viewport outline marks keyboard focus.
 
 ## Motion & Micro-interaction
 
-An orbit redraws the scene. It does not move ExitGate or enter scene history. An Inspector transform changes the selected node. Undo restores that edit with the current orbit intact. In the Animation dock, playing a preview changes the shown pose without overwriting the saved base pose. Do not use playback animation as feedback for an Inspector edit.
+Orbit redraws the scene without moving ExitGate or adding a scene history entry. An Inspector transform edits the selected node. Undo restores the prior transform without changing the current orbit. In the Animation dock, preview playback changes the displayed pose without overwriting the saved base pose. Do not use playback animation as feedback for an Inspector edit.
 
 ## Voice & Content Strategy
 
-Use the same node name in the tree, viewport overlay, and Inspector. The viewport identifies the object and current world X; the Inspector carries all coordinates and units. Report a committed result or recovery in the live status, such as **Undo: ExitGate: Position X**, rather than repeating camera turns there.
+Use the same node name in the tree, viewport overlay, and Inspector. Show the node name and current world X in the viewport. Show all coordinates and units in the Inspector. Use the live status for committed edits and recovery, such as **Undo: ExitGate: Position X**, rather than for camera turns.
 
 ## Components
 
 - **Scene tree.** `.node-row[data-node]` names the selected node. `aria-pressed` exposes the selection. Group the hierarchy by parent so similarly shaped objects remain distinguishable.
-- **3D viewport.** `#viewport` reports its focus independently of the object's `geometry-selection` outline (`#F4BA4B`). `#selection-overlay` names the node at the lower left of the view. It does not consume pointer input. Use shaded faces and ray picking to determine which mesh is under the pointer rather than relying on a bounding rectangle.
-- **Inspector.** `#position-x` and the other `[data-transform-field]` inputs accept an exact edit of the selected node. Enter commits. Escape cancels the draft. The selected object's coordinate readout in the view and the input must agree after commit and Undo.
+- **3D viewport.** `#viewport` shows focus separately from the object's `geometry-selection` outline (`#F4BA4B`). `#selection-overlay` names the node at the lower left of the view without intercepting pointer input. Show the mesh with shaded faces. Use ray picking rather than a bounding rectangle to determine which mesh is under the pointer.
+- **Inspector.** `#position-x` and the other `[data-transform-field]` inputs accept an exact edit of the selected node. Enter commits the edit. Escape cancels the draft. After commit and Undo, the selected object's coordinate readout in the viewport must match the input.
 
 ## Do's and Don'ts
 

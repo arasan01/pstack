@@ -63,7 +63,7 @@ Use the system sans stack at 12 px for tools and image tags. Fit the percentage 
 
 ## Layout
 
-The browser identifies the variant. The tools change its adjustments. The viewer compares the two renderings in one coordinate space. At 560 px and below, stack the tools and viewer rather than assigning separate image columns to Before and After in split mode.
+The browser identifies the variant. Use the tools to adjust it and the viewer to compare both renderings in one coordinate space. At 560 px and below, stack the tools and viewer. Keep both renderings in the same split view instead of putting Before and After in separate columns.
 
 ## Elevation & Depth
 
@@ -75,7 +75,7 @@ Draw a 1.5 px white divider inside a 40 px horizontal hit area. Keep the 38 px h
 
 ## Motion & Micro-interaction
 
-Move the clipping boundary under the pointer or arrow keys without shifting either image. Keep the two renderings at the same position and scale through pan, zoom, and divider movement. Keep image registration independent of the system motion setting.
+Move the clipping boundary with the pointer or arrow keys without shifting either image. Keep the two renderings at the same position and scale when the photographer pans, zooms, or moves the divider. Keep the images aligned regardless of the system motion setting.
 
 ## Components
 

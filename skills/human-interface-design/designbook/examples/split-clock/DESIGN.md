@@ -93,17 +93,17 @@ components:
 
 ## Overview
 
-The [Split Clock example](experience/index.html) runs in Interface Studio. A swim coach marks observable race events in a video, checks a lap, and compares that measurement with a pace target. The source time identifies a video frame. Race elapsed time depends on the start mark. Official finish belongs to the race record. The plan does not change any of them. The bundled race and technique clips are original local fixtures.
+The [Split Clock example](experience/index.html) runs in Interface Studio. A swim coach marks race events in a video, checks a lap, and compares the lap time with a pace target. Source time identifies a video frame. Race elapsed time depends on the start mark. The official finish time comes from the race record. Applying the plan changes none of these three readouts. The bundled race and technique clips are original local fixtures.
 
 Keep the video and measurements on adjacent dark panels. Translucent edge controls leave the center of the picture available for inspection. Use amber on the active lap and turn or finish marks. Use the white playhead to locate the source frame. Reserve pale blue for the principal save action and keyboard focus.
 
 ## Colors
 
-Give **Save** a pale blue fill with dark ink. Keyboard focus uses the same blue as a 2 px outline with a 2 px offset. The ruler gets a separate 3 px outline offset via `:focus-within`, and lap buttons use a 2 px inset outline so the scroll area does not clip it. Selection uses an amber rail, a warm row fill, and a pressed lap button. The selected ruler mark is taller than the ordinary marks. The white playhead is distinct from both.
+Give **Save** a pale blue fill with dark ink. Keyboard focus uses the same blue as a 2 px outline with a 2 px offset. The ruler uses `:focus-within` with a separate 3 px outline offset. Lap buttons use a 2 px inset outline so the scroll area does not clip it. An amber rail, a warm row fill, and a pressed lap button mark the selected lap. The selected ruler mark is taller than the other marks. A separate white playhead shows the source position.
 
 Keep the official result labeled **Official**, even though its text is tinted blue. Its CSS color pair on the transport has a calculated contrast of 10.71:1. The unit style on the results panel has a calculated contrast of 8.00:1 against the base panel fill. The warning strip pairs a left rule with text. An invalid pace field gets a tinted border and a correction message. See [timing styles](experience/timing.css) (`.sc-time`, `.sc-ruler`, `.sc-marker-strip`, `.sc-active-lap`, `.sc-status.sc-warning`).
 
-At 390 × 844, rejecting a pace restores focus to the invalid field and reveals the complete correction above the [persistent tabs](experience/app.css). The independent Chromium and WebKit retest applied `31.0` for the 150 m lap of **Harbor Invitational**, then rejected `40.0` using both **Apply** and Enter. Neither path needed another scroll or changed the applied pace, playhead, or official time.
+At 390 × 844, the independent Chromium and WebKit retest applied `31.0` for the 150 m lap of **Harbor Invitational**, then tried `40.0` with **Apply** and with Enter. On both attempts, rejection returned focus to the invalid field and showed the complete correction above the [persistent tabs](experience/app.css) without another scroll. The applied pace, playhead, and official time did not change.
 
 **Acceptance criterion.** Repeat both input paths at 390 × 844. Pass when the input and the complete correction text are visible above the tabs immediately after rejection, without another scroll. The previous applied plan, playhead, and official time must remain unchanged.
 
@@ -127,7 +127,7 @@ Use a 40 px circular Play control and 5 px corners for timing fields and ordinar
 
 ## Motion & Micro-interaction
 
-The [timing implementation](experience/timing.js) updates the ruler during playback and stops its frame updates on pause. Ruler scrubbing and exact seek change the frame directly. The plan and selected-lap cues do not depend on a transition. No dedicated reduced-motion rule is present in the timing styles. Source footage can contain a starter strobe, which is measurement evidence. Use pause, exact seek, or frame-step to inspect it without continuous replay. No reduced-motion or flash-safety claim is made for the footage.
+The [timing implementation](experience/timing.js) updates the ruler during playback and stops its frame updates on pause. Ruler scrubbing and exact seek change the frame directly. The plan and selected-lap cues do not depend on a transition. The timing styles have no dedicated reduced-motion rule. The source footage can include a starter strobe used as measurement evidence. Use pause, exact seek, or frame-step to inspect it without continuous replay. This specification makes no reduced-motion or flash-safety claim for the footage.
 
 ## Voice & Content Strategy
 

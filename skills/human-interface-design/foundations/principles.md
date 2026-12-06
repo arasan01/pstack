@@ -15,7 +15,7 @@ Write one sentence that says what the user must do and how to tell when the task
 
 ## Specify a component as behavior
 
-Record what the component affects, its role and name, and how it presents state visually and to assistive technology. Specify the value and units, supported inputs, where focus enters and goes next, when edits commit, what counts as valid input, and how users recover. A gain field might show dB, accept typing, cancel on Escape, and commit one undoable edit. The meter beside the field reports a value. It does not accept input.
+Record what the component affects and what name and role it has. Describe how the component shows its state on screen and reports it to assistive technology. Specify the value, units, valid inputs, and input methods. Say where focus enters and goes next, when an edit commits, and how the user can recover. In a gain field, for example, a user might see dB, type a value, press Escape to cancel, or commit one undoable edit. The meter beside the field reports a value. It does not accept input.
 
 Specify only states that can occur. Distinguish empty from loading, partial from failed, disabled from read-only, stale from current, and draft from committed. Keep useful context when a request fails or the user retries it. If a control is unavailable, explain why and show how to recover if a recovery path exists.
 
@@ -38,7 +38,7 @@ Sources: [NN/g usability heuristics](https://www.nngroup.com/articles/ten-usabil
 | Which take will be sent? | The selected take and the take currently playing | Distinguish playback from the selection. Show the name and duration of the take the user will send. |
 | Can I resume after interruption? | Last take compared and playback position | Decide which filters, selection, and playback position to restore. |
 
-Opening detail for every audition requires a return to the list each time the user switches takes. Inline playback avoids that step, but a touch user may open a take or start playback by accident. A search task that gives the user a date and filename misses that tradeoff. Use takes with similar names and durations but different opening sounds. Have the user change selection during playback and finish sending. Check which take they expect to send and which one the interface sends.
+If auditioning a take opens its detail view, users have to return to the list to audition another. Inline playback avoids that step, but a touch user may open a take or start playback by accident. A search task that gives the user a date and filename misses that tradeoff. Use takes with similar names and durations but different opening sounds. Ask the user to select another take while one is playing, then complete the send. Check which take the user expects to send and which one the interface sends.
 
 ![OBS Studio Mode with a break card in preview and another scene in program](../assets/screenshots/obs.webp)
 
@@ -46,7 +46,7 @@ In the OBS Studio Mode capture, the break card is in preview and a different sce
 
 ## Carry one principle through all four passes
 
-In [Monitor mix](../designbook/examples/index.html#app=monitor-mix), stop Music from reaching Broadcast without muting the track. Apply **recognition over recall** at each pass. The operator should not have to remember which signal they are looking at or where it stops.
+In [Monitor mix](../designbook/examples/index.html#app=monitor-mix), stop Music from reaching Broadcast without muting the track. Apply **recognition over recall** at each pass. Show the operator which signal they are looking at and where it stops.
 
 | Pass | Decision | Check |
 | --- | --- | --- |

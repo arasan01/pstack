@@ -61,7 +61,7 @@ Use cool gray for the instrument faces and reserve lime for signal and route mar
 
 ## Colors
 
-Keep the work area cool gray. Lime marks active signal or a connected route, depending on the mark's shape and location. Use the pale hold line for the retained peak, not the moving fill. The selected insert is also named and indicated in its strip. Keep the keyboard outline separate from the selection and the cable.
+Keep the work area cool gray. Use lime for both active signal and connected routes, and distinguish the two by shape and location. Use the pale line for the held peak and the moving fill for the current level. Show the selected insert's name and mark the selection in its strip. Keep the keyboard outline separate from the selection and the cable.
 
 ## Typography
 
@@ -81,17 +81,17 @@ A connected send has a continuous 1.3 px cable. A connected send at zero level u
 
 ## Motion & Micro-interaction
 
-Update the path and named edge as soon as the send switch changes. The current meter continues to update as long as its selected source supplies a signal. Do not animate a disconnect by draining the source meter. Keep the peak hold and cap position readable in reduced motion. Stop the meters when the signal stops, rather than using motion to suggest ongoing playback.
+Update the path and named edge as soon as the operator changes the send switch. Keep updating the Current meter while the selected source supplies a signal. Do not drain the source meter to animate a disconnect. Keep the peak hold and cap position readable in reduced motion. Stop the meters when the signal stops, rather than using motion to suggest ongoing playback.
 
 ## Voice & Content Strategy
 
-Use **Music to Broadcast send** for the connection and **Mute Music track** for the different action on the strip. Label **Current** as post-fader stereo peak and hold in `dBFS` for the selected strip. It is upstream of the destination send switch, but it is not a raw input meter. Name **Broadcast output** separately from the per-edge level.
+Use **Music to Broadcast send** for the connection and **Mute Music track** for the different action on the strip. Label **Current** as the selected strip's post-fader stereo peak and hold in `dBFS`. The meter reads before the destination send switch. Do not describe it as a raw input meter. Name **Broadcast output** separately from the per-edge level.
 
 ## Components
 
 - **Selected insert.** Keep the name, stereo meter, held peaks, pan, and fader associated with the same insert. Show exact gain on hover or keyboard focus without covering an adjacent strip.
 - **Destination switch.** Toggle the selected source's connection to that named destination. Disconnecting Music from Broadcast leaves Music to Master and Speech to Broadcast intact. The Current meter still reports Music while it has signal.
-- **Route inspector.** Keep each named edge value separate from the Broadcast output aggregate. A disconnected edge reads **Disconnected**, not zero or silence. The browser study routes and exports local audio; it does not send to external broadcast hardware.
+- **Route inspector.** Keep each named edge value separate from the Broadcast output aggregate. A disconnected edge reads **Disconnected**, not zero or silence. The browser study routes and exports audio locally. It does not send audio to external broadcast hardware.
 
 ## Do's and Don'ts
 
