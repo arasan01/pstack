@@ -28,7 +28,7 @@ Inside a control, check the glyph and the hit area separately. Between controls,
 
 ## Layer cues on one instrument
 
-Let monitoring and adjustment use the same space. At rest, the [mixer](../designbook/examples/index.html#app=monitor-mix) shows the fader position as a thin mark. While you drag, the opaque cap covers part of both input meters, and the changing numbers become less prominent. Judge the adjustment by listening rather than aligning the cap with the bars. Release the cap to return to the monitoring view without changing the gain again.
+In the earlier mixer pictured below, monitoring and adjustment shared space. At rest, a thin mark showed the fader position. During a drag, the cap covered part of both input meters so the operator could adjust by ear rather than line up the bars. Releasing the cap restored the monitoring view without another gain change. [Current Monitor Mix](../designbook/examples/monitor-mix/DESIGN.md#elevation--depth) uses separate meter and fader zones.
 
 ![Music's fader cap obscures part of its two input meters; the other channels stay visible.](../assets/studies/mixer-adjusting.webp)
 

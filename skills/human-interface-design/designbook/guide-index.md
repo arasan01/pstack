@@ -4,14 +4,15 @@
 
 | Decision | Guide |
 | --- | --- |
-| Understand a task and its application conventions | [Application families](workspace-families.md) and [professional workspace cases](pro-workspaces.md) |
-| Define a state owner, component, or access path | [Design principles](../foundations/principles.md), [interaction states](../interaction/states.md), and [component patterns](../components/patterns.md) |
-| Explain why a control is hard to find, understand, or reach | [Findability](../foundations/findability.md), [interaction models](../foundations/interaction-models.md), and [perception](../foundations/perception.md) |
-| Choose grouping, density, typography, or icons | [Composition](../visual-design/composition.md), [density](../visual-design/density-direction.md), [typography and icons](../visual-design/typography-icons.md), and [visual techniques](../tips/visual.md) |
-| Choose color, contrast, material, or motion | [Color](../visual-design/color.md), [material and light](../visual-design/material-light.md), [motion](../visual-design/motion.md), and [visual design](../visual-design/system.md) |
-| Set axes, thresholds, units, missing data, or route state | [Data presentation](../visual-design/data-display.md), [quantitative examples](../visual-design/system.md), and [routing matrix behavior](../components/patterns.md) |
-| Design a control for touch, mouse, pen, or keyboard | [Input and feedback](../interaction/input-feedback.md) and [interaction techniques](../tips/interaction.md) |
-| Find a working example | [Illustrated catalog](catalog.md), [Studio tasks](industry-studio.md), and [Receipt library walkthrough](receipt-library.md) |
+| Understand how an app organizes the task | [Application families](workspace-families.md) and [professional workspaces](pro-workspaces.md) |
+| Decide who owns state, how a component behaves, or how users reach an action | [Principles](../foundations/principles.md), [interaction states](../interaction/states.md), and [component patterns](../components/patterns.md) |
+| Find why users miss or misread a control | [Findability](../foundations/findability.md), [interaction models](../foundations/interaction-models.md), and [perception](../foundations/perception.md) |
+| Arrange content and controls | [Composition](../visual-design/composition.md), [density](../visual-design/density-direction.md), [type and icons](../visual-design/typography-icons.md), and [visual techniques](../tips/visual.md) |
+| Use color, material, or motion | [Color and contrast](../visual-design/color.md), [material and light](../visual-design/material-light.md), [motion](../visual-design/motion.md), and [visual systems](../visual-design/system.md) |
+| Choose an appearance for a new `DESIGN.md` | [Visual baselines](baselines/index.md) |
+| Set axes, thresholds, units, missing values, or route states | [Data presentation](../visual-design/data-display.md), [quantitative examples](../visual-design/system.md), and [routing matrices](../components/patterns.md) |
+| Design for touch, pointer, pen, or keyboard | [Input and feedback](../interaction/input-feedback.md) and [interaction techniques](../tips/interaction.md) |
+| Find a screen to study or a task to perform | [Example catalog by task](catalog.md#choose-a-studio-example-for-a-visual-reference), [catalog by design question](catalog.md#choose-a-studio-example-by-design-question), and [Studio walkthroughs](industry-studio.md) |
 
 ## Platform and host guides
 

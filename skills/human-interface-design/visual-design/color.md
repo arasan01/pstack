@@ -4,6 +4,8 @@ Imagine that Mic 2 is selected, its last peak clipped, and keyboard focus is on 
 
 ![The same selected Mic 2 row in light and dark appearances, with a labeled clip warning and a focus ring around Reset](../assets/appearance/themes.webp)
 
+For the overall look of an app, start with a [visual baseline by impression and working conditions](../designbook/baselines/index.md). The ramps below serve a different purpose. They encode the values in a chart, level, or measurement.
+
 ## Assign colors to pairs
 
 | Decision | Role in the example | What to check |
@@ -19,7 +21,7 @@ For web content, [WCAG 2.2 SC 1.4.3](https://www.w3.org/WAI/WCAG22/Understanding
 
 ## Control the area and intensity of an accent
 
-**Choose what people should notice first.** In a launcher, give the app name and its icon more emphasis than the category label. When a warning needs action, put it beside the affected value and let it stand out. Keep secondary information readable. Don't lower necessary text below its minimum contrast to make another element stand out.
+Apply the [priority principle](../../interface-design-principle-prioritize-decision-cues/SKILL.md) before choosing an accent. In a launcher, give the app name and icon more emphasis than the category label. Put a warning that requires action beside the affected value.
 
 Compare the screen at rest with the same screen when the user needs to act. Look at both versions in grayscale at the intended size. Check whether you can identify the first target without relying on hue. Measure contrast separately against the colors that actually appear, including the lightest and darkest areas behind a translucent panel.
 

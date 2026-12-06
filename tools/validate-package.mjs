@@ -69,8 +69,8 @@ export function agentSkills(skillsDir) {
     }
 
     const hidden = front.hide === true;
-    if (name.startsWith("principle-") && !hidden) {
-      throw new Error(`${skillPath}: principle leaves must specify hide: true`);
+    if (/^(?:principle-|interface-design-(?:principle|workflow)-)/.test(name) && !hidden) {
+      throw new Error(`${skillPath}: internal principles and workflows must specify hide: true`);
     }
 
     skills.push({ name, description, hidden, filePath: skillPath });

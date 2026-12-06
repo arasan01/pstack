@@ -61,7 +61,7 @@ The default answer is `/poteto-mode`, which runs most of the others when its ste
 | Catch up on what changed in this chat since their last message, in plain words and small visuals, with every item waiting on them listed and decidable from the reply alone | [`/ketchup`](../ketchup/SKILL.md) |
 | Catch up like `/ketchup`, in a short silent subtitled video of slides, with the waiting calls as text under it | [`/ketchup-video`](../ketchup-video/SKILL.md) |
 | Know what a small diff could break outside itself | [`/blast-radius`](../blast-radius/SKILL.md) |
-| Design or review an app screen, work through input and focus behavior, or create or review a project’s `DESIGN.md` | [`/skill:human-interface-design`](../human-interface-design/SKILL.md) |
+| Design or implement UI, review an interface, build a worked example, or work with a `DESIGN.md` | [`/skill:human-interface-design`](../human-interface-design/SKILL.md). See [which interface workflow to use](#choose-an-interface-workflow). |
 | Settle types and module shape before code that crosses a function boundary | [`/architect`](../architect/SKILL.md) |
 | Get several attempts at one brief, merged into the best one | [`/arena`](../arena/SKILL.md) |
 | Run parallel checks over slices, or race workers | [`/swarm`](../swarm/SKILL.md) |
@@ -101,6 +101,14 @@ Not in pstack:
 
 - There is no bundled product-specific driver. Use the project verification skill and native tools for the actual app, service, CLI, or library per poteto-mode's Non-negotiables.
 
+### Choose an interface workflow
+
+Recommend [`/skill:human-interface-design`](../human-interface-design/SKILL.md) for focused UI work. Use `/poteto-mode` when the work needs a broader engineering playbook. Open the [workflow for the user's request](../human-interface-design/SKILL.md#choose-the-workflow) before explaining it.
+
+Explain where the work stops. A new visual direction starts with the project's `DESIGN.md` and an example image. The user can try an HTML preview before approving production edits. A review alone reports findings. A specification check does not verify the whole task. A full-app example covers the workflow across workspaces and uses read-only research.
+
+Give the user a prompt that names their task and what must stay unchanged. Adapt an [interface prompt](references/recipes.md#設計と計画). If they ask for help rather than work, give them the prompt without running it.
+
 ## Playbooks and principles
 
 Playbooks are steps inside `/poteto-mode`. They have no slash commands of their own. Describe the task to select a playbook, or use one of these phrases:
@@ -114,9 +122,9 @@ Playbooks are steps inside `/poteto-mode`. They have no slash commands of their 
 
 Without `/poteto-mode`, a phrase such as "babysit this pr" can start pstack's standalone [`/babysit`](../babysit/SKILL.md) skill instead. The [Playbooks section](../poteto-mode/SKILL.md#playbooks) lists every playbook and when it applies. Read [Babysit](../poteto-mode/playbooks/babysit.md) or [Shipping](../poteto-mode/playbooks/shipping.md) for the PR workflow.
 
-pstack has no planning skill. For work that spans phases or stacked PRs, asking `/poteto-mode` for a plan runs the [Multi-phase plan playbook](../poteto-mode/playbooks/multi-phase-plan.md), which writes the plan and doesn't implement it. For an interface question, read [human-interface-design](../human-interface-design/SKILL.md) and explain the relevant platform or host guidance using the user’s task. For example, an OBS dock review examines whether operators can identify which actions affect live output. For a software structure question, use `skill:architect`. The Prototype playbook fits a request to try a design in code.
+pstack has no planning skill. For work that spans phases or stacked PRs, asking `/poteto-mode` for a plan runs the [Multi-phase plan playbook](../poteto-mode/playbooks/multi-phase-plan.md), which writes the plan and doesn't implement it. Use `skill:architect` for software structure. Use the [Prototype playbook](../poteto-mode/playbooks/prototype.md) to try a design in code without starting the production implementation.
 
-Principles are one-rule skills that `/poteto-mode` reads and cites in its replies. The user rarely invokes one. They steer with the names instead, as in "apply prove it works. show me the real output." The [Principles index](../poteto-mode/SKILL.md#principles) lists them.
+The [general principles index](../poteto-mode/SKILL.md#principles) lists rules that apply across tasks. The [interface principle index](../human-interface-design/foundations/principles.md#choose-a-principle-for-the-decision) starts with UI decisions. Users can name the principle they want to steer by, such as "apply Prove It Works and show me the real output." They do not need to invoke each internal skill.
 
 ## Fix a run that went wrong
 

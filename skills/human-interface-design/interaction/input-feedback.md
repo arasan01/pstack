@@ -14,11 +14,11 @@ A mouse user can point at a small EQ handle without covering the curve. Hover ca
 
 Both EQ editors show 1,250 Hz. The pointer editor lets the user drag the value. In the touch editor, the user can tap a step button and lift their finger to read the new value. On the target device, check that the intended control responds and that one tap produces only one step.
 
-Set the hit area independently of the visible control. Expand the hit area only while adjacent targets remain distinct. If separate targets do not fit in a dense mixer, show a detail view for the selected channel or offer a touch layout. Keep keyboard activation, visible focus, and a way to enter exact values when users switch input methods.
+Use the [hit-area principle](../../interface-design-principle-separate-hit-area-from-appearance/SKILL.md) when setting target boundaries. If separate targets do not fit in a dense mixer, show a detail view for the selected channel or offer a touch layout. Keep keyboard activation, visible focus, and a way to enter exact values when users switch input methods.
 
-In the [metered fader study](../designbook/examples/index.html#app=monitor-mix), the narrow cap shows gain, but the fader's hit area covers both meter rails. Start a drag on a rail beside the cap. Check that the fader responds and the neighboring channel's value stays the same. If the work area can scroll, swipe in the gap between channels. The work area should scroll without changing either fader.
+An earlier mixer study put the narrow fader cap over the meters and included both meter rails in its hit area. In that layout, start a drag on a rail beside the cap and check that only that channel changes. If the bank can scroll, swipe between channels and check that neither fader moves. The [current Monitor Mix specification](../designbook/examples/monitor-mix/DESIGN.md#elevation--depth) uses separate fader and meter zones.
 
-Keep the position mark and the full fader hit area available at rest. Emphasize the mark when the pointer approaches or keyboard focus reaches the fader. Show the cap when the user drags and update gain from the point they grabbed. After release or cancellation, restore the monitoring view without moving neighboring controls. Check that touch contact alone does not move the fader.
+For an overlapping fader, keep its position mark and hit area available at rest. Emphasize the mark on pointer approach or keyboard focus. Show the cap during a drag and update gain from the point the user grabbed. On release or cancel, restore the monitoring view without moving neighboring controls. Check that touch contact alone does not move the fader.
 
 ## Why a button feels pressed
 

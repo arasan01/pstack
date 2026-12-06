@@ -24,18 +24,15 @@ const repoRoot = fileURLToPath(new URL("..", import.meta.url));
 const skillsDir = join(repoRoot, "skills");
 
 describe("shared Agent Skills tree", () => {
-  test("public skills include poteto-mode and human-interface-design but exclude every principle leaf", () => {
+  test("public skills include poteto-mode and human-interface-design but exclude internal principles and workflows", () => {
     const skills = agentSkills(skillsDir);
     const pub = publicSkills(skillsDir);
     expect(pub).toContain("poteto-mode");
     expect(pub).toContain("human-interface-design");
-    for (const name of pub) {
-      expect(name.startsWith("principle-")).toBe(false);
-    }
-    const principles = skills.filter((s) => s.name.startsWith("principle-"));
-    expect(principles.length).toBeGreaterThan(0);
-    for (const p of principles) {
-      expect(p.hidden).toBe(true);
+    const internal = skills.filter(({ name }) => /^(?:principle-|interface-design-(?:principle|workflow)-)/.test(name));
+    expect(internal.length).toBeGreaterThan(0);
+    for (const { name } of internal) {
+      expect(pub).not.toContain(name);
     }
   });
 
@@ -140,6 +137,15 @@ describe("agentSkills reads frontmatter as YAML", () => {
   test("string visibility is rejected instead of exposing a supposedly hidden skill", () => {
     expect(() => readSkill("hidden", '---\nname: hidden\ndescription: d\nhide: "true"\n---\n')).toThrow(/YAML boolean/);
   });
+
+  test.each(["principle-behavior", "interface-design-principle-behavior", "interface-design-workflow-behavior"])(
+    "%s cannot be registered as a public skill",
+    (name) => {
+      expect(() => readSkill(name, `---\nname: ${name}\ndescription: d\n---\n`)).toThrow(
+        /internal principles and workflows must specify hide: true/,
+      );
+    },
+  );
 
   test("foreign visibility metadata cannot silently expose a skill", () => {
     expect(() => readSkill("hidden", "---\nname: hidden\ndescription: d\nuser-invocable: false\n---\n")).toThrow(/legacy user-invocable/);

@@ -1,5 +1,7 @@
 # Motion, continuity, and interruption
 
+Use the [motion principle](../../interface-design-principle-tie-motion-to-state/SKILL.md) to decide whether to animate. These examples show what to inspect during a transition and after it is interrupted.
+
 ![Room tone moves from second to third in the queue and stays selected. Interview moves up.](../assets/appearance/motion.webp)
 
 The selected recording, Room tone, moves from second to third. If the highlight stays on the second row, Interview appears selected instead. Keep focus and selection attached to the recording rather than its position. When motion is enabled, move Room tone and its highlight together as Interview moves up. The images show the start and end positions. Use a running prototype to inspect the movement and timing.

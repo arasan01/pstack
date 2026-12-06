@@ -2,19 +2,11 @@
 
 ## Format and scope
 
-Use the [Google DESIGN.md format specification](https://github.com/google-labs-code/design.md/blob/main/docs/spec.md) to describe a product's visual identity for another designer or agent. Declare reusable token values. Screenshots and UX decisions are references, not token definitions. Keep acceptance tests and interaction histories in the walkthrough. Link to them where they explain a component.
-
-If the project already has a `DESIGN.md`, read the sections for the target screen before editing the screen. Check the tokens, component states, and platform decisions against the implementation.
+Use the [visual specification workflow](../../interface-design-workflow-visual-specification/SKILL.md) to read, author, and verify a `DESIGN.md`. The studio studies below declare `version: alpha`.
 
 When an image supports a rule, include the smallest capture that shows what the reader needs to notice and say how to check it. Use matched captures for changes in state, input, or layout. Credit product captures and identify original studies. Find examples in the [illustrated catalog](catalog.md).
 
-## Read, author and verify
-
-1. Identify the product and theme the file describes. Read the YAML in the front matter and in any blocks between sections. Each top-level schema key can appear only once in the document. Trace references such as `{colors.primary}` to their declared values.
-2. Use values from the implementation or an approved design. Declare colors, typography, spacing, corners, and component properties with their schema types. Use the format version selected by the project. The studio specifications declare `version: alpha`. If you are converting a prose file, use its documented values as evidence.
-3. Write the applicable level-two sections in specification order. The current order is Overview, Colors, Typography, Layout, Elevation & Depth, Shapes, Motion & Micro-interaction, Voice & Content Strategy, Components, and Do's and Don'ts. Omit sections that do not apply. Explain where and when to use each design choice.
-4. Run the official checker on the actual file: `npx @google/design.md lint path/to/DESIGN.md`. Read both warnings and errors. Missing YAML may produce a warning rather than a failure. If the file declares tokens, run `npx @google/design.md export --format dtcg path/to/DESIGN.md`. Inspect the exported values and aliases.
-5. Compare the exported roles to the rendered component in its normal and alternate states. Check text at its actual size, color pairs as they appear together, and spacing in the intended layout. Report the tool version, checker findings, and visual differences separately. Passing token checks does not verify the rendered design.
+To start a project without a visual specification, [choose a reusable DESIGN.md by impression](baselines/index.md). The baselines are separate from the study specifications below.
 
 ## Study specifications
 

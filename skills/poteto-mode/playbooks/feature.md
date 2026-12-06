@@ -2,6 +2,10 @@
 
 **You own the design. Plan, review, verify.** Delegate implementation. Stay in the lead.
 
+**Route before planning.** If the deliverable is a standalone UI preview for feedback, use [Prototype](prototype.md) and stop at the runnable preview. Do not treat the preview as a production feature.
+
+For a production interface feature, follow the [interface design workflow](../../interface-design-workflow-design/SKILL.md#track-the-design-in-omp-todo) before planning or delegating visual work. Include its design items in the existing `todo` list. Get [HTML preview approval](../../interface-design-workflow-design/SKILL.md#agree-on-the-design-direction) before editing production UI for a new look and feel.
+
 1. Trace the affected subsystem using [pre-change grounding](../SKILL.md#before-choosing-a-change).
 2. Use `skill:architect` for the proposed design. Carry forward the current-state sketch and its constraints.
 3. Write the throughput checkpoint as four todo items. A dimension that genuinely does not apply (single file, no fan-out) keeps its item with `n/a: <reason>` rather than being dropped:

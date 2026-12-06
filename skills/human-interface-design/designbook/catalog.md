@@ -1,8 +1,40 @@
 # Reading design decisions from real interfaces
 
-Compare one interaction at a time. The screenshots belong to their respective publishers, and each credit links to the publisher's example.
+Compare one interaction at a time. Start with a local Studio example for the work. The platform captures below link to their publishers' examples.
+
+- [Find a primary reference by task](#choose-a-studio-example-for-a-visual-reference).
+- [Study a design question in a particular screen state](#choose-a-studio-example-by-design-question).
 
 Open [Interface Studio](examples/index.html) from a local checkout to try 37 apps in a shared window system. Use the [application family guide](workspace-families.md) or the [industry exercises](industry-studio.md) to find a workflow. Pocket Home is part of the [Mobile Shell](examples/mobile-shell/DESIGN.md), which has its own specification.
+
+## Choose a Studio example for a visual reference
+
+Choose a screen by the task and how people carry it out. Open the actual example in [Interface Studio](examples/index.html) and look at the state where the user identifies a target, acts, or checks the result. If you cannot run it, open its local capture. Use a still for the visible relationships, not as proof of the interaction. Find other workflows in the [Studio task index](industry-studio.md).
+
+| Work to support | Open this Studio example |
+| --- | --- |
+| How can someone using a handheld identify one of several similar physical targets and confirm work on the right one? | [Warehouse Picking](examples/index.html#app=pick-face). Open **Pick**, choose `P00442`, and switch between `A-01-01` and `A-01-02`. The [captured handheld picking screen](../assets/worked-examples/warehouse-picking-mobile.png) shows the selected bin in the list, its separate detail, and the action that stays near the detail. |
+| How can operators compare live signals without looking away from routing controls? | [Monitor Mix](examples/index.html#app=monitor-mix). Inspect the adjacent strips, selected input, and named destination while a send is disconnected. The [captured mixer workspace](../assets/worked-examples/monitor-mix-workspace.webp) shows the real app with Music selected. |
+| How can a workspace hold several panes without burying the main work? | [Code Editor](examples/index.html#app=editor-workspace). Inspect the file tree, active editor groups, and panel after opening a file. |
+| How can the map, the selected object, and its inspection stay related? | [Seat Booking](examples/index.html#app=seat-plan). Inspect a seat's sightline with the cart still unchanged. The [captured venue map](../assets/worked-examples/seat-booking-map.webp) shows the section choice before any seat is selected. |
+| How can the operator tell two similar records apart before changing only one? | [Receipt Manager](examples/index.html#app=receipt-library). In Costs, [compare two receipts with the same amount](receipt-library.md#keep-two-purchases-with-the-same-total). The [captured comparison](../assets/worked-examples/receipt-library-compare-originals.png) keeps readable originals beside the decision on the targeted record. |
+| How can someone change one amount and see its contribution to an overall total? | [Cashbook](examples/index.html#app=cashbook). Open **New invoice**, change the unit price, and check the row amount and draft total without submitting. The [captured draft](../assets/worked-examples/cashbook-invoice-totals.png) keeps editable amounts aligned and the resulting total in the same work area. |
+
+## Choose a Studio example by design question
+
+Use this index when you need to make a specific design decision. Open the given state and check the relationship in the last column. For a new app, keep the task-matched example as your primary reference. An example that answers only one design question is a secondary reference.
+
+| Design question | Open this state | What to observe |
+| --- | --- | --- |
+| Where should the eye go first while comparing changing values? | [Monitor Mix](examples/index.html#app=monitor-mix). Open **Mixer**, select Music, and inspect its meter, fader, and Broadcast send. | A stable channel arrangement supports comparison. Selection and routing cues identify the current channel and its destination without making every control equally prominent. |
+| How can a dense screen distinguish two similar numbers? | [Split Clock](examples/index.html#app=split-clock). At the 150 m wall of **Harbor Invitational**, change the 50 m target. | Compare the split and the running total. Notice what shares an alignment and what keeps its own label, unit, or sign. |
+| How can people tell what is staged and what has taken effect? | [Cue Desk](examples/index.html#app=cue-desk). Stage a scene in **Preview**, observe **Program**, then cut. | Preparation and commitment are distinct. Watch which state changes at each action and which stays in place. |
+| What should persist when someone switches tasks? | [Art Inspection](examples/index.html#app=condition-map). Start a photo draft, visit another object, then return. | The same pin, viewport, and draft text form one working context. Switching objects does not discard that context. |
+| How should tabs and panes behave when the same work is open twice? | [Code Editor](examples/index.html#app=editor-workspace). Leave an edit unsaved, split the group, then open another file in the second group. | Follow where text, focused tab, and cursor position belong. The document and each view of it do not own the same state. |
+| When should a 3D gesture change the view rather than the work? | [Fold Proof](examples/index.html#app=fold-proof). Fold to 90°, orbit, then reset the camera. | The fold changes the object. Orbit and reset change only the camera. Returning to a familiar view must not undo the work. |
+| When does a change in the view leave the active edit alone? | [Onion View](examples/index.html#app=onion-view). At frame 6, switch onion skins from neighboring frames to neighboring drawings. | Reference exposures change around the active drawing. Its identity and edit target stay put. |
+| Which surface should be translucent, and which should stay solid? | [Interface Studio's shell](examples/index.html). Open the launcher over the desktop and compare a focused app window with the compact Home view. | Layering can show the launcher belongs to the shell. Keep the controls and text inside the working app readable over the wallpaper. |
+| Where should keyboard focus return after leaving a screen? | [Orbit TV](examples/index.html#app=orbit-tv). Move with the arrows to **Folio**, open it, then press Escape. | Follow the focus indicator back to the card. Distinguish the current keyboard target from the content or playback state. |
 
 ## iOS · Navigate an outline without covering the text
 

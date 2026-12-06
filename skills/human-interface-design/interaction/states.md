@@ -1,6 +1,6 @@
 # Design states and input behavior
 
-Before drawing the screen, identify the item the user edits, its draft value, and its last saved value. Name the system that owns the saved value. If another window or system can change the item during editing, specify how the interface responds.
+Name the work object and the system that owns each value. Specify its component name, role, value, units, valid inputs, and how each state is shown. Use the [action-effect principle](../../interface-design-principle-make-action-effects-predictable/SKILL.md) for what commits and the [task continuity principle](../../interface-design-principle-preserve-task-continuity/SKILL.md) for what resumes.
 
 | Rename event | Visible behavior | Check |
 | --- | --- | --- |
@@ -10,7 +10,9 @@ Before drawing the screen, identify the item the user edits, its draft value, an
 | Another window updates the target | Detect that the saved value changed while the draft was open. | Before the user chooses **Apply** or **Reload**, check whether they can tell which value each command keeps. |
 | Cancel or finish | After cancellation, show the saved value. After a successful save, show the new saved value. Return focus to an available control. | Delete the item. Check that focus moves to a usable target when the original control disappears. |
 
-Specify only events that can occur in the task. For an audio parameter, specify when a gesture begins and ends. Define what happens if host automation updates the value during that gesture. Do not assume there is a confirmation button. See [precision controls and meters](../tips/interaction.md).
+For an audio parameter, specify when a gesture begins and ends. Define what happens if host automation updates the value during that gesture. Do not assume there is a confirmation button. See [precision controls and meters](../tips/interaction.md).
+
+Keep only states that can occur. Distinguish empty from loading, partial from failed, disabled from read-only, and stale from current. If a control is unavailable, say why and show the next step when recovery is possible. A gain field accepts input in dB and may allow canceling or one undoable commit. A meter reports a measured value and does not accept input.
 
 ![Rename form before saving and after a connection failure with Room tone 02 retained and Retry available](../assets/studies/rename.webp)
 

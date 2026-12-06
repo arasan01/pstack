@@ -37,6 +37,9 @@ function references(text) {
     found.push({ kind: "principle", name: m[1].startsWith("principle-") ? m[1] : `principle-${m[1]}` });
   }
   for (const m of text.matchAll(/\(\*\*(principle-[a-z0-9-]+)\*\*\)/g)) found.push({ kind: "principle", name: m[1] });
+  for (const m of text.matchAll(/\[`skill:([a-z][a-z0-9-]*)`\]\((?:\.\.?\/)+[^)\s]+\/SKILL\.md\)/g)) {
+    found.push({ kind: "native skill", name: m[1] });
+  }
   for (const m of text.matchAll(/`\/([a-z][a-z0-9-]*)`/g)) {
     if (!BUILT_IN_SLASH.has(m[1])) found.push({ kind: "slash", name: m[1] });
   }

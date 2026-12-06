@@ -9,7 +9,7 @@ Ask the participant to locate the noisy input in a 16-channel broadcast, mute on
 | Vary the conditions | Where relevant, repeat with keyboard only, larger text, a narrow window, or an interruption. Note what changes. |
 | Assess the result | Record the reproduction steps and user impact. List the suspected cause, proposed fix, and conditions for the retest separately from what you observed. |
 
-Use screenshots to document visual hierarchy. Record the interaction to show how the app handles input, where focus moves, how the user recovers, and how the host responds. See the [review checks](checks.md).
+Use screenshots to document visual hierarchy. Record the interaction to show how the app handles input, where focus moves, how the user recovers, and how the host responds. For inspection without participants, use [the evaluation workflow](../../interface-design-workflow-evaluate/SKILL.md).
 
 ## Break the assumption behind a passing task
 
