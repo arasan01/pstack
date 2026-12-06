@@ -9,12 +9,14 @@ Operate the task before judging the appearance. Record the browser or host, inpu
 | Appearance and layout | Inspect the normal and minimum sizes. Try long text, relevant themes, and simultaneous states. | Matched images and the specific cue you could or could not find. |
 | Host and real time | Reopen, resize, reconnect, or apply an external update when the task requires it. Use representative data for real-time work. | The host version, observed state, and limits of the fixture. |
 
+When the launch method is a requirement, verify that method. If users open local HTML without a server, test from `file://`. When layouts switch without ending the task, start a draft, switch layouts, and return. Verify that the same open item and draft remain.
+
 ## Agree on the design direction
 
 1. Reuse the project's HTML design review shell or create a separate local HTML index. Add a named, openable preview to it. Keep the preview outside production routes and assets. For a native target, use HTML to agree on direction, not to prove native behavior.
-2. Show the main task with sample content at the intended size. Make the deciding interaction operable. Include the current design or a second candidate when a choice matters. Compare the same content, viewport, and task state.
+2. Show the main task with sample content at the intended size. Make the deciding interaction operable. Include the current design or a second candidate when a choice matters. Compare the same content, viewport, and task state. For a visual-only browser change, reuse the working interface when you can isolate it. Switch candidates without clearing open windows, selection, or drafts.
 3. Open the preview in a browser before sharing it. Point to the differences the user can see or try, such as how a control presses, how a layer overlaps a window, or where focus returns. State which behavior is simulated and which behavior must stay unchanged.
-4. Share the HTML entry point and ask for the design decision. Record the approved preview and the agreed constraints. If the user asks for changes, revise the preview and show it again. Do not start production edits while the direction is unapproved. Approval of a preview does not replace verification of the implementation.
+4. Share the HTML entry point and ask for the design decision. Record the approved candidate, target platforms, and agreed constraints. Ask again before applying the candidate to an unapproved platform or changing the approved direction. If the user asks for changes, revise the preview and show it again. Do not start production edits while the direction is unapproved. Approval of a preview does not replace verification of the implementation.
 
 ## Reject a pattern for an observed failure
 
@@ -47,13 +49,11 @@ Compare [Muttoni's collected dashboards](https://mutto.fyi/posts/2026/10/ai-slop
 
 ## Redesign a worked example
 
-1. **Define the user and task.** Name the input, task frequency, and what the user already knows. State the desired result and one object that must not change.
-2. **Choose what to show.** Keep the evidence users compare in one view when space allows. Use a scale, position, or connection to show change or comparison. Keep exact values available when precision matters. Explain rare or consequential choices in plain language.
-3. **Define the interaction states.** Show what changes at rest, on approach, during an action, and after release or cancellation. Keep the effective target large enough to operate without enlarging the artwork. Preserve keyboard access and do not change unrelated data to create feedback.
-4. **Review each visible cue.** Compare the scene with and without an accent, extra gap, or larger label. Keep the cue if it helps identify a target, understand a state, or make an action. Use a familiar shape when it clearly conveys the control.
-5. **Replay and revise.** Capture the original and revision at the same size and state. Inspect both images yourself at their display size. Operate one boundary or wrong-action case and check one invariant. If the revision still fails, change the cause, replay the task, and capture the result before replacing the preview.
+Use the [four design passes](../SKILL.md#design-and-verify-a-task). Name the rule the example teaches and choose the action that exposes it. Use the actual work object and representative data. Do not replace the deciding state with explanatory copy.
 
-Name the rule the example teaches. Show which action reveals the rule and what the screen must do. Keep that evidence with the example so a reader can repeat the check. A product that looks similar does not teach the rule if the deciding state is absent.
+Capture the original and revision at the same size and state. Inspect both at their display size. Replay a boundary case or likely wrong action and check one thing that must remain unchanged. If the revision fails, fix the cause and run the case again before replacing the preview.
+
+Keep the action, expected result, and evidence with the example so a reader can repeat the check. A product that looks similar does not teach the rule if the deciding state is absent.
 
 ### Examples of a deciding cue
 
@@ -61,6 +61,7 @@ Name the rule the example teaches. Show which action reveals the rule and what t
 - **One-time seat reservation:** Show which seats are adjacent and explain what a hold commits before confirmation.
 - **Mixer fader:** The solid cap crosses both stereo meters during a drag. The whole instrument accepts input. When the cap recedes, the operator can read the meter again without a layout change.
 - **Print proof:** Open the native select at the minimum width. A declared target height does not prove that the control can be reached or that its value is readable. See [Fold proof](../designbook/examples/index.html#app=fold-proof).
+- **Spatial editing:** Change the camera, select the object in the 3D view, and make one edit. Check the linked view or measurement, then undo the edit without moving the camera.
 
 ### Compare with a reference
 
@@ -75,6 +76,8 @@ Review one example at a time. Inspect the idle view, the active operation, and a
 ### Report the evidence
 
 For each finding, name the scope, reproduction steps, observed result, user impact, proposed change, and retest. Put incorrect commits, lost work, and inaccessible actions before visual polish.
+
+When you delegate a redesign, give each design owner the user’s task, the relevant guides, and the reasons for earlier design decisions or rejections. The person who accepts the work operates the deciding interaction. For a set of examples, record separately which ones opened, which passed visual review, and which passed task and recovery checks.
 
 A fixed fixture cannot prove real-time readability. A browser walkthrough cannot prove that a new user recognizes an icon or that a target works well on physical hardware. Report these limits separately from the checks you ran.
 

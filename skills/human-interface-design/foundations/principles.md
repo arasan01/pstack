@@ -43,3 +43,16 @@ Opening detail for every audition requires a return to the list each time the us
 ![OBS Studio Mode with a break card in preview and another scene in program](../assets/screenshots/obs.webp)
 
 In the OBS Studio Mode capture, the break card is in preview and a different scene is live. Before arranging the controls, ask what the operator needs to know: "Which picture will reach the audience if I transition now?" Keep both the preview and the live scene visible. [OBS Project](https://obsproject.com/kb/obs-studio-overview).
+
+## Carry one principle through all four passes
+
+In [Monitor mix](../designbook/examples/index.html#app=monitor-mix), stop Music from reaching Broadcast while keeping its input readable. Apply **recognition over recall** at each pass. The operator should not have to remember which signal they are looking at or where it stops.
+
+| Pass | Decision | Check |
+| --- | --- | --- |
+| Work | Mute one channel's send, not its input or the entire broadcast. | After mute, the Music input still registers. Music stops reaching Broadcast, and neighboring sends do not change. |
+| Workspace | Keep the channel name, input meters, mute control, and send path in the same strip. | At the minimum width, trace Music from its name to the point where the route stops without reading another strip. |
+| Behavior and access | Focus can move to **Mute Music** without changing the send. Activating it toggles only that send. | Use the keyboard to focus the control, activate it, and activate it again to restore the starting state. |
+| Visual and motion cues | Break the path after the mute button rather than dimming the input. Keep the focus outline distinct from the pressed state. | Inspect the muted and focused states together. Identify the signal stop without relying on color. |
+
+If muting also stops the input meter, fix the state change before changing any colors. If the right signal stops but the operator cannot tell where, check the grouping before strengthening the cue. After each correction, replay the same mute and restore sequence.

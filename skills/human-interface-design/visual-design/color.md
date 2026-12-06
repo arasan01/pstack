@@ -31,6 +31,8 @@ Hue can distinguish categories. Lightness separates a mark from its background. 
 
 For a warm or cool theme, tint adjacent neutrals slightly in the same direction and keep the differences in lightness visible. For a task accent, first try a small mark in a hue that differs from the surrounding neutrals. Complementary hues can still be hard to distinguish when their lightness is similar and their edges are thin. Establish lightness contrast between text and background before adjusting hue. Compare the same accent on the canvas, the selected row, and an elevated panel. Neighboring colors can change how it looks even when its value stays the same. Record the chosen foreground and background and how much area the accent covers.
 
+In a launcher that relies on recognizable icons, keep the wallpaper, shelf, and icon backplates quieter than the app icons. Keep focus and selection distinct from the icon colors. Compare the full launcher with the same icons before applying a wallpaper tint to more than one layer.
+
 **Remove a color before replacing it.** Capture the same state with and without the cue. In an earlier [mixer](../designbook/examples/index.html#app=monitor-mix) treatment, matching track bands suggested groups, but the interface had no group names or group actions. Removing the bands preserved track names, selection, and routing. If your tool has groups, put a swatch beside a group name. Ask an operator to identify a group and distinguish it from the selected track before adding more emphasis.
 
 ## Choose the palette from the variable

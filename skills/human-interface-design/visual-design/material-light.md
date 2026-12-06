@@ -16,6 +16,8 @@ Use spatial depth when the shape of the object matters. A cylinder's shading can
 
 Use acrylic to separate an overlay from the map, photo, or wallpaper below it. Keep the surrounding content recognizable. Do not add a background gradient just to make the blur visible. Keep dense text on an opaque background. Compare the overlay over bright, dark, and busy regions. Provide an opaque fallback when blur is unavailable or the user requests less transparency. See [Apple's materials guidance](https://developer.apple.com/design/human-interface-guidelines/materials).
 
+Turn on reduced transparency while the overlay is open. Check each translucent layer over a contrasting background. On the web, inspect the computed background opacity and backdrop filter, not just the design tokens. Check that the background no longer shows through and that the controls remain readable. Turn the preference off and verify that translucency returns without resetting the task.
+
 Compare the treatment with a plain version at the same size and state. Keep the treatment if it makes a position, layer, or action clearer. Specify the chosen material and its limits in the project's `DESIGN.md`. Do not force the same treatment on neighboring tools with different tasks.
 
 ## Build the material in passes
