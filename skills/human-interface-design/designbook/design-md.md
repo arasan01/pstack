@@ -16,6 +16,8 @@ Use the [Google DESIGN.md format specification](https://github.com/google-labs-c
 
 Each of the 37 apps in [Interface Studio](examples/index.html) has a visual specification. The [Mobile Shell specification](examples/mobile-shell/DESIGN.md) is separate. It covers the shared Home, Dock, and window handoff. Pocket Home is part of the shell.
 
+The Launcher and Home use names that describe the work, such as **Video Editor** and **Chat App**. The specifications below retain the study names used in the source, such as **Cut room** and **Channel Chat**.
+
 The specification describes the local design. The product reference shows comparable work. It does not attest to native parity. Some visual themes adapt references from [Oh My Design](https://github.com/kwakseongjae/oh-my-design). For the local controls, use the [application family guide](workspace-families.md) and [industry exercises](industry-studio.md).
 
 | Study specification | Product reference | Design question |

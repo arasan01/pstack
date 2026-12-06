@@ -226,7 +226,6 @@ html[data-shell="mobile"] {
   border-radius: 0;
 }
 [data-shell="mobile"] #directory .entry > .app-icon { font-size: 40px; }
-[data-shell="mobile"] #directory .caption { flex-direction: column; }
 [data-shell="mobile"] #directory .caption strong { font-size: .9375rem; }
 [data-shell="mobile"] #directory .caption small { font-size: .75rem; }
 [data-shell="mobile"] #directory footer { display: none; }

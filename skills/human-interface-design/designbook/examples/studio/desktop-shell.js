@@ -149,9 +149,11 @@
     const id = entry.hash.slice('#app='.length);
     const entryPath = entry.dataset.entry;
     const name = entry.querySelector('strong').textContent;
+    const detail = entry.querySelector('small').textContent;
+    const searchText = `${name} ${name.replaceAll(' ', '')} ${detail} ${entry.dataset.keywords}`.toLowerCase();
     entry.dataset.app = id;
     entry.prepend(glyph(glyphs[id], id));
-    const app = { id, name, entry, entryPath, win: null, task: null };
+    const app = { id, name, searchText, entry, entryPath, win: null, task: null };
     apps.set(id, app);
     entry.addEventListener('click', (event) => {
       if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -184,7 +186,7 @@
     for (const app of apps.values()) {
       const { entry } = app;
       entry.hidden = !((filter === filters[0] || filter.textContent === entry.dataset.category) &&
-        terms.every((term) => entry.dataset.text.includes(term)));
+        terms.every((term) => app.searchText.includes(term)));
       if (!entry.hidden) {
         matches++;
         if (searching) searchMatches.push(app);
