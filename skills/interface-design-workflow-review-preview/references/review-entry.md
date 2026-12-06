@@ -9,7 +9,7 @@ Keep the review outside production routes. Put the working preview, reference im
 | `referenceStudy.action` | The operation you performed in the example. |
 | `referenceStudy.observed` | The result you saw and what stayed unchanged. |
 | `referenceStudy.source` | The file and symbol you read to explain the result. |
-| `reference` | The relationship you will reuse and the visual quality you intend to match. |
+| `reference` | The parts of the example design you will keep and what the new task or platform requires you to change. |
 | `referenceCheck` | Where the chosen screen meets or falls short of that standard. |
 | `chosen`, `rejected` | One `{ "image": "file.png", "observation": "..." }` per layout. Describe what you saw that decided the choice. |
 | `blockers` | An array of unresolved findings. Use an empty array only after [`skill:interface-design-workflow-review-appearance`](../../interface-design-workflow-review-appearance/SKILL.md) finds no remaining blockers. |

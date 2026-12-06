@@ -9,7 +9,7 @@ Open [Interface Studio](examples/index.html) from a local checkout to try 37 app
 
 ## Choose a Studio example for a visual reference
 
-Choose a screen by the task and how people carry it out. Open the actual example in [Interface Studio](examples/index.html) and look at the state where the user identifies a target, acts, or checks the result. If you cannot run it, open its local capture. Use a still for the visible relationships, not as proof of the interaction. Find other workflows in the [Studio task index](industry-studio.md).
+Choose an example by the task and how people carry it out. Open it in [Interface Studio](examples/index.html) at the state where the user identifies a target, acts, or checks the result. Use the example's layout, styling, and behavior where they fit. If an example will not run, choose another runnable example. Use still images as secondary references.
 
 | Work to support | Open this Studio example |
 | --- | --- |

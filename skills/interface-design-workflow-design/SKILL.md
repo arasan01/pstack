@@ -31,6 +31,8 @@ Read [`skill:interface-design-workflow-visual-specification`](../interface-desig
 
 Run [`skill:interface-design-workflow-study-reference`](../interface-design-workflow-study-reference/SKILL.md) to operate the primary example, read its source, and record what the design should match. Finish both steps before sketching, writing interface code, or assigning implementation.
 
+Before writing interface code, update `DESIGN.md` with the reference's surface, text, selection, and action colors where they fit. Carry over the spacing within and between work groups. For each change, name the task or platform constraint that requires it. Keep a starter palette provisional until you have seen it beside the reference.
+
 ## Work through four design passes
 
 Before sketching, read the applicable [platform and host guides](../human-interface-design/designbook/guide-index.md#platform-and-host-guides). Open the [principle](../human-interface-design/foundations/principles.md#choose-a-principle-for-the-decision) or [guide](../human-interface-design/designbook/guide-index.md#guides-by-design-decision) for the decision at hand. Reapply it when a later pass revisits that decision.
@@ -47,7 +49,7 @@ Before writing HTML or CSS, record what the user must notice first and what the 
 
 Place the work object, evidence, actions, and results using [Organize around the work](../interface-design-principle-organize-around-the-work/SKILL.md). For a full app, map how users move between workspaces and resume work. Use [Prioritize the cues for the next decision](../interface-design-principle-prioritize-decision-cues/SKILL.md) to decide which text, badges, and frames belong there.
 
-For a new visual direction, render two ways to arrange the work at the smallest size. Use the same data and task state. Use the current design as one option if it exists. Changing only the palette does not count. Share task logic if both layouts run. Only the chosen layout needs full behavior.
+For a new visual direction, render two ways to arrange the work at the smallest size. Base one layout on the worked example. If the project already has a layout, use it as the other option. Use the same data and task state. Changing only the palette does not count. Share task logic if both layouts run. Only the chosen layout needs full behavior.
 
 Choose the layout that keeps the target and the evidence for the next decision together. Keep a capture of the rejected layout and say what it made harder. Give space freed by removing a container or heading to the work itself.
 

@@ -25,4 +25,4 @@ For a new interface or look and feel, use the checkpoints in [`skill:interface-d
 
 - Use the [principle index](foundations/principles.md) to choose a rule for the decision at hand.
 - Look up constraints and techniques in the [platform, host, and topic guides](designbook/guide-index.md).
-- Find a comparable task in the [example catalog](designbook/catalog.md) and try it in [Interface Studio](designbook/examples/index.html).
+- Find a comparable task in the [example catalog](designbook/catalog.md) and try it in [Interface Studio](designbook/examples/index.html). Use the worked example as a starting design. Keep the parts that fit.

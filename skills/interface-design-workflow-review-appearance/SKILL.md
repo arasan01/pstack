@@ -10,13 +10,15 @@ hide: true
 
 Open the actual screens before reading the author's rationale. Use the normal and smallest sizes. Put the reference and the chosen layout side by side. If a layout was revised or rejected, compare the versions with the same data, size, and state. Include long labels or a busy state when they affect the work. Read the project `DESIGN.md` for the agreed direction and exceptions.
 
-Use the primary worked example as the minimum standard. Name a relationship the reference makes clear. Check whether the new design is at least as clear for its own task and as precise in type, spacing, and state changes. Beating the rejected layout is not enough. Do not copy the reference's theme or unrelated features.
+Use the primary worked example as the minimum standard. Check that the new design keeps the layout, styling, and behavior that fit the task. For each change that affects the work, name what the change improves. Send the design back if a change makes the task harder or lowers the quality of type, spacing, or state changes. Beating the rejected layout is not enough.
+
+Look at each screen at working size before reading labels or notes. Point to what draws your eye first. If an accent, border, or empty area competes with the work object or a cue the user needs now, capture the same state with less emphasis. Keep the quieter version if users can still find the action and distinguish its state. Judge the full screen, including colored content. Check text contrast separately.
 
 If no comparable reference is available, report visible defects and leave the reference comparison unverified.
 
 | Look for | Send the design back if |
 | --- | --- |
-| First glance | A heading, badge, chart, or panel competes with the evidence needed for the next decision. Check both initial and active states. |
+| First glance | The first thing you notice is not the evidence or action needed in that state. Check the initial screen and a state where action is needed. |
 | App identity | The working screen starts with a [branding header](../interface-design-principle-prioritize-decision-cues/SKILL.md) instead of the task or workspace. Small icons and labels still count. |
 | Task-specific character | Hiding the title makes it hard to tell what the tool does. Make the timeline, waveform, ledger, spatial view, or other work object identifiable. |
 | Fit and finish | Alignment, color, type, material, or motion makes the content or a state harder to read. Inspect realistic values and long labels. |

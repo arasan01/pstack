@@ -17,7 +17,7 @@ Before sketching a new visual direction, find the app's project directory. In a 
 1. If a `DESIGN.md` applies, read the parts for the target screen. Keep the file and trace its tokens to their rendered roles, states, and platform choices.
 2. If no specification applies, [choose a baseline](../human-interface-design/designbook/baselines/index.md) for the intended impression, platform, and hardest working conditions. If none fits, write a project specification.
 3. Put the file at the project root before sketching. To install a baseline, run `node <human-interface-design-directory>/scripts/init-design.mjs <baseline-id> <project-directory>`. Resolve the script from `skill:human-interface-design`. The command leaves existing files untouched.
-4. For a setup-only request, report the path and stop. Otherwise, adapt the specification as you inspect the preview. Remove roles and components that do not apply.
+4. For a setup-only request, report the path and stop. Otherwise, use the [design workflow](../interface-design-workflow-design/SKILL.md#prepare-a-new-visual-direction) to align the specification with the worked example before implementation. Remove roles and components that do not apply.
 
 ## Write and check tokens
 
