@@ -4,6 +4,10 @@
 
 Use the [Google DESIGN.md format specification](https://github.com/google-labs-code/design.md/blob/main/docs/spec.md) to describe a product's visual identity for another designer or agent. Declare reusable token values. Screenshots and UX decisions are references, not token definitions. Keep acceptance tests and interaction histories in the walkthrough. Link to them where they explain a component.
 
+If the project already has a `DESIGN.md`, read the sections for the target screen before editing the screen. Check the tokens, component states, and platform decisions against the implementation.
+
+When an image supports a rule, include the smallest capture that shows what the reader needs to notice and say how to check it. Use matched captures for changes in state, input, or layout. Credit product captures and identify original studies. Find examples in the [illustrated catalog](catalog.md).
+
 ## Read, author and verify
 
 1. Identify the product and theme the file describes. Read the YAML in the front matter and in any blocks between sections. Each top-level schema key can appear only once in the document. Trace references such as `{colors.primary}` to their declared values.
