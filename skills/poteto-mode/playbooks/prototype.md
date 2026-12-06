@@ -2,7 +2,7 @@
 
 **You own the design decision, not the code. The prototype is a throwaway instrument. The real build follows Feature.**
 
-**Runnable UI preview.** Read the [interface design workflow](../../interface-design-workflow-design/SKILL.md#track-the-design-in-omp-todo) before creating design items in `todo`. If the list already exists, add the workflow items it is missing. For a first-reply preview, make the design decisions and build without waiting for a separate approval. Verify the review entry and stop before production edits.
+**Runnable UI preview.** Use [`skill:interface-design-workflow-design`](../../interface-design-workflow-design/SKILL.md). Add missing checkpoints to the existing `todo` list. For a preview in the first reply, design and build the preview without waiting for approval. Use [`skill:interface-design-workflow-review-preview`](../../interface-design-workflow-review-preview/SKILL.md) to verify and share it. Stop before production edits.
 
 **Other prototypes.** Use the lightest implementation that can settle the question. An experiment about timing or behavior does not need production polish. For a UI direction, the rendered hierarchy and appearance are part of the result, not optional polish.
 

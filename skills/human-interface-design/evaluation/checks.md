@@ -10,6 +10,7 @@ Use these cases after [`skill:interface-design-workflow-evaluate`](../../interfa
 | Selection, focus, and warning compete or depend on color alone. | Put each cue on the object it describes. Remove one accent at a time. | Show all three states at once. Identify each in the normal view and in grayscale. |
 | Users cannot reach the state in the image with a supported input. | Start in the running app. Use the same input and size that produced the failure. | Reach the state without extra help. Check what is visible before scrolling. |
 | A reference supplies colors or shapes but loses the relation between action and result. | Name the useful relation. Try a different layout that preserves it. | Repeat the same task and data in both layouts. Prefer the layout with the clearer action and result. |
+| A warning names an object that did not cause the problem. | Attribute the warning to the object that caused it. If no single object caused a shared limit to be exceeded, show the warning at the shared level. | Change a different object. Check that the warning follows the cause rather than the currently selected object. |
 
 Reject a design for the task it fails. A list can help someone find a named item. A table can help compare fixed values. A strip can keep each channel's controls and state together. If more than one layout works, record when each fits. Judge legibility, proportion, and character separately from task success.
 

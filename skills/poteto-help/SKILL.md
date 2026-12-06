@@ -103,9 +103,9 @@ Not in pstack:
 
 ### Choose an interface workflow
 
-Recommend [`/skill:human-interface-design`](../human-interface-design/SKILL.md) for focused UI work. Use `/poteto-mode` when the work needs a broader engineering playbook. Open the [workflow for the user's request](../human-interface-design/SKILL.md#choose-the-workflow) before explaining it.
+Recommend [`/skill:human-interface-design`](../human-interface-design/SKILL.md) for focused UI work or `/poteto-mode` when the task needs a broader engineering playbook. Read the workflow the request calls for before explaining it.
 
-Explain where the work stops. A new visual direction starts with the project's `DESIGN.md` and an example image. The user can try an HTML preview before approving production edits. A review alone reports findings. A specification check does not verify the whole task. A full-app example covers the workflow across workspaces and uses read-only research.
+Explain where the work stops. For a new visual direction, the designer reads the project `DESIGN.md`, operates a worked example, and reads the code behind that operation. The user can try an HTML preview before approving production edits. A review alone reports findings. A specification check does not verify the whole task. A full-app example covers the agreed journey across workspaces and researches live products without changing them.
 
 Give the user a prompt that names their task and what must stay unchanged. Adapt an [interface prompt](references/recipes.md#設計と計画). If they ask for help rather than work, give them the prompt without running it.
 

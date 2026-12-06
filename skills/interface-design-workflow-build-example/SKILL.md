@@ -6,25 +6,25 @@ hide: true
 
 # Build a worked example
 
-Choose one design decision the reader can verify by doing the work.
+Choose what readers should learn by using the example. If the brief calls for a full app, keep the full journey. Use the design lesson to decide what to explain, not what to cut.
 
 ## Plan the task
 
-Start with the [design workflow](../interface-design-workflow-design/SKILL.md#prepare-a-new-visual-direction) and the example's own `DESIGN.md`. Open a [task-matched Studio reference](../interface-design-workflow-design/SKILL.md#look-at-worked-examples-before-sketching) for layout and interaction. For an example based on a product, [research that product read-only](../interface-design-workflow-design/SKILL.md#research-a-comparable-product) to learn the workflow and conventions.
+Follow [`skill:interface-design-workflow-design`](../interface-design-workflow-design/SKILL.md) with the example's own `DESIGN.md`. When the brief names another product, use [`skill:interface-design-workflow-study-reference`](../interface-design-workflow-study-reference/SKILL.md) to research that product without changing it.
 
-For a full app, map the workspaces and how users move between them. Let readers start a task, commit a result, and resume unfinished work after an interruption. List any journeys that the brief leaves out before review. Connect controls to the work they affect. For example, a video trim changes both the picture and timecode. Cancel restores both.
+For a full app, map how users move between workspaces. Let readers start the task, commit a result, and resume after an interruption. List any journeys outside the brief before review. Connect each control to its result. A video trim changes both the picture and the timecode. Cancel restores both.
 
-Use sample data or a simulated backend when the task does not need live input. If the example must run without a build, use plain HTML, CSS, and JavaScript. Split files when it makes the link between a control, its state, and its result easier to trace. If readers use `file://`, verify that entry point.
+Use local sample data or a simulated backend when the task does not need live input. If the example must run without a build, use plain HTML, CSS, and JavaScript. Split files when that makes the link between an input, its state, and its result easier to trace. If readers use `file://`, verify that entry point.
 
 ## Assign a collection
 
-For a collection of full apps, assign a project manager to each app. The manager reads [Human interface design](../human-interface-design/SKILL.md), briefs contributors on the user's task, constraints, and earlier corrections, selects principles, and arranges an independent check. Send each contributor the reference image and the layout decision before sketching. Review the sketch with its reference before accepting an implementation. Do not reduce the agreed scope when assigning work.
+For a collection of full apps, assign a project manager to each app. Give the manager [`skill:human-interface-design`](../human-interface-design/SKILL.md), the user brief, and earlier corrections. The manager briefs implementers, checks their reference study before clearing them to build, reviews their sketches, and arranges an independent check. Keep the agreed scope when assigning work.
 
 ## Accept one example at a time
 
-Follow the [HTML approval procedure](../interface-design-workflow-design/SKILL.md#agree-on-the-design-direction) before replacing the version readers open. The person accepting the example must perform its key interaction using [`skill:interface-design-workflow-evaluate`](../interface-design-workflow-evaluate/SKILL.md). If the example hides a relationship the task depends on, shows the wrong result, or shows a state readers cannot reach, fix the cause and repeat the check.
+Use [`skill:interface-design-workflow-review-preview`](../interface-design-workflow-review-preview/SKILL.md) before replacing the example readers open. The person accepting the example uses [`skill:interface-design-workflow-evaluate`](../interface-design-workflow-evaluate/SKILL.md) to perform the task and check appearance. If the brief requires visual fidelity to a named product, inspect the equivalent state in that product. A similar Studio example does not establish that match.
 
-Record separately whether the example opens, matches its visual direction, and passes the task and recovery checks. Include the action, expected result, and evidence so readers can repeat the check. Keep a local example that meets the brief even if live behavior cannot be verified. Do not claim that it matches behavior you did not observe.
+Record whether the example opens, meets the visual standard, and passes task and recovery checks. Repeat failed checks after a fix. Keep a local example that meets the brief even if you cannot verify a live product. Do not claim parity with behavior you did not observe.
 
 ## Examples of a deciding cue
 

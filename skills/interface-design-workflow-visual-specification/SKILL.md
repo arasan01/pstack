@@ -6,18 +6,18 @@ hide: true
 
 # Work with a visual specification
 
-Use the [Google DESIGN.md format](https://github.com/google-labs-code/design.md/blob/main/docs/spec.md) for visual identity. Keep acceptance checks and interaction histories in the task guide. Use a screenshot as evidence of appearance, not as a token declaration.
+Use the [Google DESIGN.md format](https://github.com/google-labs-code/design.md/blob/main/docs/spec.md) to record visual decisions. Keep task acceptance and interaction history in the task guide. A screenshot shows appearance. It does not declare tokens.
 
-A review does not authorize editing `DESIGN.md`. A specification request does not authorize changing the interface.
+A request to review a specification does not authorize edits to it. A request for a specification does not authorize UI changes.
 
 ## Initialize the project specification
 
 Before sketching a new visual direction, find the app's project directory. In a monorepo, follow the existing specification and directory conventions.
 
-1. If a `DESIGN.md` applies, read the parts for the target screen. Keep the existing specification instead of replacing it with a preset. Trace the tokens to rendered roles, component states, and platform choices.
-2. If no specification applies, [choose one baseline](../human-interface-design/designbook/baselines/index.md) by the desired impression, platform, and least favorable working conditions. If none fits, write a project-specific `DESIGN.md`.
-3. Place the file at the target project root before planning adaptations. For a baseline, run `node <human-interface-design-directory>/scripts/init-design.mjs <baseline-id> <project-directory>`. Resolve the script from `skill:human-interface-design`. It leaves an existing file untouched.
-4. If the request stops at setup, report the file and stop. Otherwise, adapt the draft with the preview. Remove roles and components that do not apply. The file does not replace the example image or approve production changes.
+1. If a `DESIGN.md` applies, read the parts for the target screen. Keep the file and trace its tokens to their rendered roles, states, and platform choices.
+2. If no specification applies, [choose a baseline](../human-interface-design/designbook/baselines/index.md) for the intended impression, platform, and hardest working conditions. If none fits, write a project specification.
+3. Put the file at the project root before sketching. To install a baseline, run `node <human-interface-design-directory>/scripts/init-design.mjs <baseline-id> <project-directory>`. Resolve the script from `skill:human-interface-design`. The command leaves existing files untouched.
+4. For a setup-only request, report the path and stop. Otherwise, adapt the specification as you inspect the preview. Remove roles and components that do not apply.
 
 ## Write and check tokens
 
@@ -27,4 +27,4 @@ Before sketching a new visual direction, find the app's project directory. In a 
 4. Run `npx @google/design.md lint path/to/DESIGN.md`. Read warnings and errors, including warnings about missing YAML. If the file declares tokens, run `npx @google/design.md export --format dtcg path/to/DESIGN.md` and inspect the values and aliases.
 5. Compare the declared roles and values with normal and alternate states in the rendered UI. Inspect actual text size, foregrounds against their real backgrounds, and spacing. Report the tool version, checker findings, and rendered differences separately.
 
-Use the [illustrated specification index](../human-interface-design/designbook/design-md.md) for examples and capture guidance. Use [`skill:interface-design-workflow-evaluate`](../interface-design-workflow-evaluate/SKILL.md) to verify the task. A token check cannot tell you whether the interface uses the tokens or whether the task works.
+See the [illustrated specification index](../human-interface-design/designbook/design-md.md) for examples and capture guidance. To verify the task, use [`skill:interface-design-workflow-evaluate`](../interface-design-workflow-evaluate/SKILL.md). A token check alone does not show how the interface renders or behaves.
