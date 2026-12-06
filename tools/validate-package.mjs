@@ -106,7 +106,7 @@ function destination(raw) {
   return out;
 }
 
-function markdownTargets(text) {
+export function markdownTargets(text) {
   const targets = [];
   for (const [, raw] of text.matchAll(/\]\(([^)\n]*)\)/g)) targets.push(destination(raw));
   for (const [, raw] of text.matchAll(/^\s{0,3}\[(?!\^)[^\]\n]+\]:\s*(.+)$/gm)) {

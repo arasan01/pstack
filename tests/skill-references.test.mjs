@@ -5,9 +5,9 @@
 import { describe, expect, test } from "bun:test";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join, relative } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
-import { agentSkills, markdownFiles } from "../tools/validate-package.mjs";
+import { agentSkills, markdownFiles, markdownTargets } from "../tools/validate-package.mjs";
 
 const skillsDir = fileURLToPath(new URL("../skills", import.meta.url));
 const names = new Set(agentSkills(skillsDir).map((s) => s.name));
@@ -58,12 +58,13 @@ describe("prose skill references", () => {
   });
 });
 
-test("every studio launcher entry opens a local app with an indexed visual specification", async () => {
+test("Studio launcher entries and Markdown links resolve to local apps with visual specifications", async () => {
   const designbook = join(skillsDir, "human-interface-design", "designbook");
   const examples = join(designbook, "examples");
   const index = readFileSync(join(designbook, "design-md.md"), "utf8");
   const apps = new Set();
-  const studio = await Bun.file(join(examples, "index.html")).text();
+  const launcher = pathToFileURL(join(examples, "index.html"));
+  const studio = await Bun.file(launcher).text();
   new HTMLRewriter()
     .on("#directory a.entry", {
       element(element) {
@@ -84,4 +85,17 @@ test("every studio launcher entry opens a local app with an indexed visual speci
   const expected = [...apps, "mobile-shell"].map((id) => `examples/${id}/DESIGN.md`);
   expect(specs.sort()).toEqual(expected.sort());
   expect(specs.filter((path) => !existsSync(join(designbook, path)))).toEqual([]);
+
+  const repo = fileURLToPath(new URL("../", import.meta.url));
+  const broken = [];
+  for (const file of markdownFiles(repo)) {
+    const base = pathToFileURL(file);
+    for (const target of markdownTargets(readFileSync(file, "utf8"))) {
+      if (!/#app=[a-z-]+$/.test(target)) continue;
+      const url = new URL(target, base);
+      if (url.protocol !== "file:" || url.host !== launcher.host || url.pathname !== launcher.pathname) continue;
+      if (!apps.has(url.hash.slice("#app=".length))) broken.push(`${relative(repo, file)} -> ${target}`);
+    }
+  }
+  expect(broken).toEqual([]);
 });
