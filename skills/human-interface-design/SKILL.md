@@ -20,6 +20,8 @@ Read the [design principles](foundations/principles.md) and the relevant platfor
 
 **Agree on the direction in HTML before implementation.** For a new design or a redesign that changes the look or feel, add a preview to a separate [HTML design review shell](tips/evaluation.md#agree-on-the-design-direction). Open it and show it to the user. Agree on what the interface should look like, how its main interaction should feel, and what must stay unchanged. Wait for explicit approval before editing production UI. A design request or silence is not approval of a specific preview.
 
+Link to the working example and say whether it already replaces the version readers use. After approval, use the reviewed code when it meets the agreed requirements. Verify it from the entry point readers will use.
+
 **Verify in the real host.** Follow the [evaluation checks](tips/evaluation.md). For a redesign, compare the original and revision at the same size, data, and task state. Apply the [AI slop checks](tips/evaluation.md#reject-ai-slop-in-working-screens) before visual approval. Operate the main task and the recovery case. Inspect the images yourself. Report what passed, what failed, and what you could not verify. A screenshot does not prove that an action works.
 
 For a design, report the task, the important states, the reason for the layout, and the verification steps. For a review, lead with the most consequential findings. Give the evidence, user impact, and proposed fix for each one. Implement a fix only when the request includes implementation.

@@ -9,7 +9,9 @@ Operate the task before judging the appearance. Record the browser or host, inpu
 | Appearance and layout | Inspect the normal and minimum sizes. Try long text, relevant themes, and simultaneous states. | Matched images and the specific cue you could or could not find. |
 | Host and real time | Reopen, resize, reconnect, or apply an external update when the task requires it. Use representative data for real-time work. | The host version, observed state, and limits of the fixture. |
 
-When the launch method is a requirement, verify that method. If users open local HTML without a server, test from `file://`. When layouts switch without ending the task, start a draft, switch layouts, and return. Verify that the same open item and draft remain.
+When the launch method is a requirement, verify that method. If users open local HTML without a server, test from `file://`.
+
+When an app must resume after a layout or window switch, start a real edit before switching. Check that the same item, draft, selection, and focus return. Send the next input without clicking the editor again. Check that the input reaches the intended control and does not commit work early.
 
 ## Agree on the design direction
 
@@ -51,6 +53,10 @@ Compare [Muttoni's collected dashboards](https://mutto.fyi/posts/2026/10/ai-slop
 
 Use the [four design passes](../SKILL.md#design-and-verify-a-task). Name the rule the example teaches and choose the action that exposes it. Use the actual work object and representative data. Do not replace the deciding state with explanatory copy.
 
+When the brief calls for a full app example, map its workspaces and the routes between them. Build tasks that use more than one workspace. Let the reader start a task, commit a result, and resume unfinished work after an interruption. Record which workflows are out of scope before review.
+
+For examples that must run without a build step, use plain HTML, CSS, and JavaScript. Split files by responsibility when that makes the code easier to follow. From a visible control, show where to find its event handler, the state it changes, and the code that displays the result.
+
 Capture the original and revision at the same size and state. Inspect both at their display size. Replay a boundary case or likely wrong action and check one thing that must remain unchanged. If the revision fails, fix the cause and run the case again before replacing the preview.
 
 Keep the action, expected result, and evidence with the example so a reader can repeat the check. A product that looks similar does not teach the rule if the deciding state is absent.
@@ -65,7 +71,9 @@ Keep the action, expected result, and evidence with the example so a reader can 
 
 ### Compare with a reference
 
-For a reference example, examine a leading product that performs the same task. Use a working interface, an official demonstration, or an image of the actual controls. Record the product, task, and visible behavior. A marketing page that does not show the operation is not evidence.
+Choose a product for how well it supports the same task. Compare how users find the next action, see its result, and recover from a mistake. Use public documentation, demonstrations, or read-only views that show the actual operation. Do not place live holds, make bookings, or submit transactions to learn how the interface works. If you cannot tell whether an action changes live state, skip it.
+
+Use sample data to test the choices, outcomes, and recovery in the example. Record what you observed in the reference separately from what you verified in the example. If a local example meets the brief, keep it even when live behavior is unverified. Do not claim parity for the unverified behavior.
 
 Match the task, content type, and interaction state before comparing. Identify the domain convention that makes the action or result clear. Carry that convention into the example. Use sample data or a simulated backend when live input is not needed. Connect each control to the displayed result. When a trim changes the last frame, update the picture as well as the timecode. When the operator cancels, restore both. Do not add motion that is unrelated to the action.
 
@@ -77,7 +85,9 @@ Review one example at a time. Inspect the idle view, the active operation, and a
 
 For each finding, name the scope, reproduction steps, observed result, user impact, proposed change, and retest. Put incorrect commits, lost work, and inaccessible actions before visual polish.
 
-When you delegate a redesign, give each design owner the user’s task, the relevant guides, and the reasons for earlier design decisions or rejections. The person who accepts the work operates the deciding interaction. For a set of examples, record separately which ones opened, which passed visual review, and which passed task and recovery checks.
+When you delegate a redesign, give each design owner the user's task, the relevant guides, and the reasons for earlier design decisions or rejections. For a set of examples, record separately which ones opened, which passed visual review, and which passed task and recovery checks.
+
+For a collection of app examples, assign each project manager the whole app. Have each manager read this skill, brief their contributors on the user's constraints and corrections, and arrange an independent check. Do not reduce the agreed scope when dividing the work. The person who accepts the work still operates the deciding interaction.
 
 A fixed fixture cannot prove real-time readability. A browser walkthrough cannot prove that a new user recognizes an icon or that a target works well on physical hardware. Report these limits separately from the checks you ran.
 
