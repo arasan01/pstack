@@ -1,101 +1,590 @@
 <!doctype html>
 <html lang="en" data-set="records" data-tool="sprite-proof">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Sprite proof · Interface studies</title>
-    <link rel="stylesheet" href="studio/studio.css" />
-    <style>
-      :root {
-        --paper: #fcf6ef;
-        --ground: #ede2dc;
-        --ink: #382d37;
-        --soft: #f0e1e5;
-        --accent: #853b5b;
-        --display: Georgia, serif;
-      }
-      .sprite-stage {
-        display: grid;
-        place-items: center;
-        padding: 22px;
-      }
-      .sprite-stage > div {
-        display: grid;
-        grid-template-columns: repeat(9, 9px);
-        width: max-content;
-      }
-      .sprite-stage i {
-        width: 9px;
-        height: 9px;
-      }
-    </style>
-    <link rel="stylesheet" href="studio/finish.css" />
-  </head>
-  <body>
-    <main>
-      <header>
-        <div>
-          <p>Game art</p>
-          <h1>Sprite proof</h1>
-        </div>
-      </header>
-      <section class="surface" aria-label="Sprite proof">
-        <h2>Does the key remain recognizable on the level background?</h2>
-        <div class="stage">
-          <div class="sprite-stage" id="back"><div id="sprite" aria-label="Pixel key"></div></div>
-        </div>
-        <div class="controls">
-          <label
-            >Key color
-            <select id="fill">
-              <option value="#e8b867">Brass</option>
-              <option value="#303948">Slate</option>
-            </select></label
-          ><label
-            >Level
-            <select id="scene">
-              <option value="#303948">Cavern</option>
-              <option value="#e8b867">Sand</option>
-            </select></label
-          ><label><input id="edge" type="checkbox" /> Outline</label>
-        </div>
-        <output id="result" aria-live="polite"></output>
-      </section>
-      <footer><a href="index.html">All interface studies</a></footer>
-    </main>
-    <script>
-      const byId = (id) => document.getElementById(id);
-      const mask = ["011100000", "110110000", "110111111", "011100101", "000000101"];
-      function sprite() {
-        const fill = byId("fill").value,
-          ground = byId("scene").value,
-          edge = byId("edge").checked;
-        byId("back").style.background = ground;
-        byId("sprite").replaceChildren();
-        mask.forEach((row) =>
-          Array.from(row, (ch) => {
-            const cell = document.createElement("i");
-            cell.style.background = ch === "1" ? fill : "transparent";
-            byId("sprite").append(cell);
-          }),
-        );
-        const stroke = ground === "#303948" ? "#fff5da" : "#20232c";
-        byId("sprite").style.filter = edge
-          ? ["1px 0", "-1px 0", "0 1px", "0 -1px"]
-              .map((offset) => "drop-shadow(" + offset + " 0 " + stroke + ")")
-              .join(" ")
-          : "none";
-        byId("result").textContent =
-          fill === ground && !edge
-            ? "Silhouette disappears into this level."
-            : edge
-              ? "Outlined silhouette."
-              : "Silhouette separated by fill.";
-      }
-      byId("fill").onchange = sprite;
-      byId("scene").onchange = sprite;
-      byId("edge").onchange = sprite;
-      sprite();
-    </script>
-  </body>
+<head>
+<meta charset="utf-8">
+<script>
+const embedded=self!==top&&new URLSearchParams(location.search).get('studio')==='1';
+if(embedded)document.documentElement.dataset.studio='';
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sprite proof · Interface studies</title>
+<link rel="stylesheet" href="studio/forced-colors.css">
+<style>
+:root {
+  color-scheme: light;
+  --shell: #e8e8e6; --surface: #fafaf8; --well: #424543; --line: #bbbdb9;
+  --frame: #858984; --ink: #292c2a; --muted: #555a56; --accent: #923345;
+  --focus: #354eb1; --warn: #774718; --trial: #874337;
+  --pair-gap: 12px; --well-pad: 12px;
+  font: 13px/1.3 system-ui, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden], [data-studio] [data-standalone-only] { display: none !important; }
+body { margin: 0; background: var(--shell); color: var(--ink); }
+h1, h2, h3 { margin: 0; font-size: 14px; font-weight: 650; }
+header { min-height: 48px; padding: 0 16px; border-bottom: 1px solid var(--line); background: var(--surface); }
+a { color: var(--muted); text-underline-offset: 4px; }
+main { max-width: 1152px; margin-inline: auto; padding: 8px; }
+[data-studio] main { max-width: none; padding: 0; }
+button, select {
+  font: inherit; color: inherit; border: 1px solid var(--frame); background-color: var(--surface);
+  border-radius: 4px; min-height: 30px; padding: 0 8px;
+}
+select { height: 30px; }
+button { cursor: pointer; }
+button:not(:disabled):active { box-shadow: inset 0 2px 3px #0003; }
+:is(button,select):disabled { color: var(--muted); background-color: var(--shell); border-color: var(--line); cursor: default; }
+button[aria-pressed=true] { box-shadow: inset 0 -2px var(--accent); font-weight: 650; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: -2px; }
+canvas { display: block; image-rendering: pixelated; forced-color-adjust: none; }
+.mono { font: 11px/1.2 ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+header, .bar, .scene-head, .tools, .choice, .properties, .edits, .scene-note {
+  display: flex; align-items: center; gap: 6px;
+}
+header, .bar, .scene-head { justify-content: space-between; }
+.bar { flex-wrap: wrap; padding: 3px 8px; background: var(--shell); }
+.bar .tools { flex-wrap: wrap; }
+.workbench {
+  display: grid; grid-template-columns: minmax(0,1fr); grid-template-rows: auto auto minmax(0,1fr);
+  min-width: 0; background: var(--surface);
+}
+[data-studio] .workbench[data-fixed] { height: 100dvh; }
+.scene-work { min-width: 0; }
+.scene-pair, .loupe-pair {
+  display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--pair-gap);
+  padding-inline: 8px;
+}
+.scene { min-width: 0; display: flex; flex-direction: column; align-items: stretch; }
+.scene-head { min-width: 0; padding: 0 2px; border-bottom: 2px solid var(--line); }
+.scene-head h3::before { content: '▸ '; visibility: hidden; }
+.scene[data-active] .scene-head { border-bottom-color: var(--accent); }
+.scene[data-active] .scene-head h3::before { visibility: visible; }
+.scene-head select { min-width: 0; max-width: 66%; }
+.game {
+  display: grid; place-items: center; min-width: 0; overflow-inline: auto; background: var(--well);
+  scrollbar-width: thin;
+}
+.viewport, .sample-window { position: relative; }
+.screen { width: calc(144px * var(--scene-scale,1)); height: calc(84px * var(--scene-scale,1)); }
+.point {
+  position: absolute; left: calc(var(--left) * var(--scene-scale,1)); top: calc(var(--top) * var(--scene-scale,1));
+  translate: -50% -50%; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: white;
+}
+.point::before {
+  content: ''; position: absolute; inset: calc((44px - 14px * var(--scene-scale,1)) / 2) calc((44px - 15px * var(--scene-scale,1)) / 2);
+  pointer-events: none; border: 1px solid currentColor; box-shadow: 0 0 0 1px #272921;
+}
+.point[aria-pressed=false]:not(:focus-visible,:hover)::before {
+  inset: 50% auto auto 50%; translate: -50% -50%; width: 5px; height: 5px; transform: rotate(45deg);
+}
+.point[aria-pressed=true] { box-shadow: none; }
+.point:focus-visible { outline-color: white; }
+.scene-note { min-height: 36px; padding: 0 2px; background: var(--shell); }
+.sample {
+  display: flex; align-items: center; gap: 6px; min-height: 36px;
+  border-color: transparent; padding: 4px 3px; background: transparent; color: var(--muted);
+}
+.sample-window { outline: 1px solid var(--frame); }
+.sample canvas { width: 48px; height: 24px; }
+.scene-status { font-size: 11px; color: var(--warn); line-height: 1.1; }
+.scene-status:not(:empty)::before { content: '△ '; font-weight: 700; }
+.edit-ribbon {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 3px 12px;
+  padding: 4px 8px; border-block: 1px solid var(--line); background: var(--surface);
+}
+.edit-ribbon[data-trial] { border-top-style: dashed; border-top-color: var(--trial); }
+.properties,.edits { flex-wrap: wrap; }
+.edits { margin-inline-start: auto; }
+.choice { cursor: pointer; }
+.choice.check { min-height: 30px; }
+.choice input { accent-color: var(--accent); width: 14px; height: 14px; margin: 0; }
+#edit-state { color: var(--muted); }
+[data-trial] #edit-state { color: var(--trial); font-weight: 650; }
+.ink-swatch {
+  display: inline-block; width: 10px; height: 10px; border: 1px solid var(--frame);
+  background: var(--swatch); forced-color-adjust: none; flex: none;
+}
+.registered { min-height: 0; display: grid; grid-template-rows: auto minmax(80px,1fr); }
+.loupe-pair { min-height: 0; padding-bottom: 4px; }
+.detail { min-width: 0; min-height: 0; display: grid; grid-template-rows: auto minmax(0,1fr) auto; }
+.detail-source { padding: 2px 5px; border-top: 2px solid var(--line); overflow-wrap: anywhere; }
+.detail[data-active] .detail-source { border-top-color: var(--accent); font-weight: 650; }
+.detail[data-active] .detail-source::before { content: '▸ '; }
+.detail-frame { min-width: 0; min-height: 0; position: relative; }
+.well {
+  height: 100%; min-width: 0; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin;
+  background: var(--well); border: 1px solid var(--frame); box-shadow: inset 0 2px 4px #0005;
+}
+.workbench:not([data-fixed]) .detail-frame { height: clamp(96px,28dvh,236px); }
+.loupe-deck {
+  width: max-content; min-width: 100%; min-height: 100%; display: grid; place-items: center; padding: var(--well-pad);
+}
+.lens { position: relative; outline: 1px solid #272921; }
+.lens canvas { width: calc(13 * var(--zoom)); height: calc(12 * var(--zoom)); cursor: crosshair; touch-action: none; }
+.well[data-pan] .patch { touch-action: pan-x pan-y; }
+.registered[data-grid=true] .lens::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background-image: linear-gradient(90deg,#fff4 1px,transparent 1px), linear-gradient(#fff4 1px,transparent 1px);
+  background-size: var(--zoom) var(--zoom);
+}
+.registration { position: absolute; inset: 0; pointer-events: none; }
+.cursor-x,.cursor-y { display: none; position: absolute; background: var(--focus); box-shadow: 0 0 0 1px var(--surface); }
+[data-mark] > .registration > :is(.cursor-x,.cursor-y) { display: block; }
+.cursor-x { left: var(--cursor-x); top: -4px; width: var(--mark-w,1px); height: 3px; }
+.cursor-y { top: var(--cursor-y); right: -4px; height: var(--mark-h,1px); width: 3px; }
+.viewport .cursor-x,.viewport .cursor-y { background: white; box-shadow: 0 0 0 1px #272921; }
+.viewport .cursor-x { top: 0; }
+.viewport .cursor-y { right: 0; }
+.sample-window .cursor-x { top: -3px; height: 2px; }
+.sample-window .cursor-y { right: -3px; width: 2px; }
+.pixel-value { display: flex; align-items: center; gap: 4px; min-height: 16px; padding-inline: 3px; white-space: nowrap; }
+.pixel-value[data-empty] > * { visibility: hidden; }
+.sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 580px) {
+  :root { --pair-gap: 6px; --well-pad: 7px; }
+  main { padding: 4px 0; }
+  .scene-pair,.loupe-pair { padding-inline: 5px; }
+  .scene-head { gap: 2px; }
+  .scene-head h3 { font-size: 12px; }
+  .scene-head select { font-size: 11px; padding-inline: 2px; }
+  .scene-note { gap: 2px; }
+  .bar,.edit-ribbon { padding-inline: 5px; gap: 2px 6px; }
+  .properties,.edits,.choice { gap: 4px; }
+  button,select { padding-inline: 4px; font-size: 12px; }
+  .edit-ribbon :is(button,select,.check) { min-height: 28px; }
+  .edit-ribbon select { height: 28px; }
+  .bar { padding-block: 1px; }
+  .bar h2 { font-size: 12px; }
+  .scene-head select { height: 26px; min-height: 26px; }
+  .edit-ribbon { padding-block: 2px; }
+  .detail { grid-template-rows: minmax(0,1fr) auto; }
+  .detail-source { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  .detail-frame .cursor-x { top: -3px; height: 2px; }
+  .loupe-pair { padding-top: 3px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  button { transition: box-shadow 100ms ease; }
+}
+@media (forced-colors: active) {
+  :root { --focus: Highlight; --accent: Highlight; --warn: CanvasText; --trial: CanvasText; }
+  .cursor-x,.cursor-y { forced-color-adjust: none; }
+  button[aria-pressed=true] { border-bottom: 2px solid Highlight; }
+}
+</style>
+</head>
+<body>
+<header data-standalone-only><h1>Sprite proof</h1><a href="index.html">All interface studies</a></header>
+<main>
+<section id="actual" class="workbench" aria-label="Sprite proof in two levels">
+  <section class="scene-work" aria-labelledby="stage-title">
+    <div class="bar">
+      <h2 id="stage-title">Game proof</h2>
+      <label class="choice">Game scale <select id="scene-zoom"><option value="fit">Fit</option><option value="native">Native 1×</option></select></label>
+    </div>
+    <div class="scene-pair" id="scenes"></div>
+  </section>
+  <section class="edit-ribbon" id="editor" aria-label="Edit pickup">
+    <div class="properties">
+      <select id="asset" aria-label="Pickup"></select>
+      <label class="choice"><span>Fill</span><i class="ink-swatch" id="fill-swatch" aria-hidden="true"></i><select id="fill"><option value="#e8b867">Brass</option><option value="#303948">Slate</option><option value="#eb8a8f">Coral</option><option value="#92e1bd">Mint</option><option value="#bad7fa">Frost</option></select></label>
+      <label class="choice check"><input id="edge" type="checkbox"> 1 px outline</label>
+    </div>
+    <div class="edits">
+      <output class="mono" id="edit-state" aria-live="polite">Saved</output>
+      <button type="button" id="apply" disabled>Apply</button>
+      <button type="button" id="cancel" disabled>Cancel</button>
+      <button type="button" id="undo" disabled>Undo</button>
+    </div>
+  </section>
+  <section class="registered" id="registered" data-grid="false" aria-labelledby="loupe-title">
+    <div class="bar">
+      <h2 id="loupe-title">Registered pixels</h2>
+      <div class="tools">
+        <output id="probe-reading" class="mono" aria-live="off"></output>
+        <select id="zoom" aria-label="Inspection scale"><option value="fit">Fit</option><option value="1">Native 1×</option><option value="12">12×</option><option value="20">20×</option><option value="30">30×</option><option value="40">40×</option></select>
+        <button type="button" id="grid" aria-pressed="false">Grid</button>
+      </div>
+    </div>
+    <div class="loupe-pair" id="loupes"></div>
+    <span class="sr" id="probe-help">Use arrow keys to inspect the same relative pixel in both scenes. Press Escape to clear the reading or cancel an edit.</span>
+    <span class="sr" id="probe-announcement" aria-live="polite"></span>
+  </section>
+  <output id="result" class="sr" aria-live="polite"></output>
+</section>
+</main>
+<script src="studio/app-bridge.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const assets=[
+  ['Key pickup','Key','#e8b867',['011100000','110110000','110111111','011100101','000000101']],
+  ['Restorative heart','Heart','#eb8a8f',['0110110','1111111','1111111','0111110','0011100','0001000']],
+  ['Cave moth','Moth','#bad7fa',['100000001','111010111','111111111','011111110','001010100','000010000']],
+  ['Idol fragment','Idol','#e8b867',['0111110','0011100','0111110','1101011','1111111','0111110','0011100','0111110']],
+  ['Mana shard','Shard','#92e1bd',['0001000','0011100','0111110','1111111','1111111','0111110','0011100','0001000']]
+].map(([name,label,color,mask])=>{
+  const w=mask[0].length,h=mask.length,ink=[],rim=new Map();
+  mask.forEach((row,y)=>[...row].forEach((n,x)=>{if(n!=='1')return;ink.push([x,y]);for(const [a,b] of [[x-1,y],[x+1,y],[x,y-1],[x,y+1]])if(mask[b]?.[a]!=='1')rim.set(`${a},${b}`,[a,b]);}));
+  return {name,label,w,h,ink,rim:[...rim.values()],color,edge:false,history:[]};
+});
+const levels=[
+  {name:'Cavern',sites:[{name:'Stone ledge',x:69,y:49,color:'#303948'},{name:'Waterline',x:114,y:61,color:'#264653'}]},
+  {name:'Sand',sites:[{name:'Sunlit terrace',x:84,y:43,color:'#e8b867'},{name:'Arch shadow',x:30,y:55,color:'#7f4947'}]}
+];
+const W=144,H=84;
+const contrastFloor=1.5;
+const luminance=color=>[1,3,5].reduce((l,start,i)=>{
+  const c=parseInt(color.slice(start,start+2),16)/255;
+  return l+[.2126,.7152,.0722][i]*(c<=.04045?c/12.92:((c+.055)/1.055)**2.4);
+},0);
+const RIM='#fff5da';
+function finding(edit,site){
+  const color=edit.edge?RIM:edit.color;
+  if(color===site.color)return edit.edge?'Outline merges':'Blends into the level';
+  const fg=luminance(color)+.05,bg=luminance(site.color)+.05;
+  return Math.max(fg,bg)/Math.min(fg,bg)<contrastFloor?(edit.edge?'Low outline contrast':'Low contrast'):'';
+}
+function raster(w,h){const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;return canvas;}
+function art(sceneIndex){
+  const canvas=raster(W,H),c=canvas.getContext('2d');
+  const rect=(p,x,y,w,h)=>{c.fillStyle=p;c.fillRect(x,y,w,h);};
+  const poly=(p,points)=>{c.fillStyle=p;c.beginPath();c.moveTo(...points[0]);for(const pt of points.slice(1))c.lineTo(...pt);c.closePath();c.fill();};
+  function bricks(x,y,w,h,colors,seed){
+    rect(colors[0],x,y,w,h);
+    for(let top=0;top<h;top+=5)for(let left=(top%2?-5:0);left<w;left+=10){
+      const i=Math.abs((left*17+top*13+seed)%7);const a=Math.max(0,left), b=Math.min(w,left+9);
+      if(b>a){rect(colors[1+i%3],x+a,y+top,b-a,Math.min(4,h-top));if(i<2)rect(colors[2],x+a,y+top,Math.min(3,b-a),1);}
+    }
+  }
+  if(sceneIndex===0){
+    rect('#303948',0,0,W,H);
+    poly('#394458',[[0,52],[0,41],[13,41],[13,36],[26,36],[26,30],[41,30],[41,35],[50,35],[50,52]]);
+    poly('#394458',[[93,47],[93,34],[102,34],[102,28],[119,28],[119,33],[131,33],[131,41],[144,41],[144,52]]);
+    poly('#242a3a',[[0,0],[144,0],[144,29],[132,29],[132,23],[124,23],[124,18],[111,18],[111,15],[95,15],[95,10],[73,10],[73,14],[51,14],[51,17],[35,17],[35,22],[25,22],[25,30],[18,30],[18,43],[10,43],[10,60],[0,60]]);
+    poly('#1a1f2c',[[0,0],[144,0],[144,11],[123,11],[123,7],[100,7],[100,4],[54,4],[54,7],[32,7],[32,11],[18,11],[18,20],[9,20],[9,32],[0,32]]);
+    rect('#20323f',0,65,144,19);rect('#264653',0,61,144,5);rect('#335560',0,66,144,2);
+    for(let x=2;x<144;x+=9){rect('#42707a',x,69+(x*3)%8,3+x%7,1);rect('#2c4855',x,79+x%3,6,1);}
+    const tone=['#262c39','#474759','#515063','#383b4c'];
+    bricks(0,53,32,10,tone,3);bricks(19,58,33,10,tone,8);bricks(43,64,19,20,tone,2);
+    bricks(53,53,38,8,tone,6);bricks(61,61,22,23,tone,5);rect('#656177',53,53,38,1);
+    bricks(128,49,16,35,tone,4);bricks(119,56,11,5,tone,2);rect('#615f70',128,49,16,1);
+    [[18,49],[96,53],[133,45]].forEach(([x,y])=>{rect('#33444e',x-2,y-4,5,5);rect('#6a9c9e',x-1,y-3,3,4);rect('#ace2c7',x,y-4,1,3);});
+    [[12,33],[30,21],[47,35],[98,24],[120,33]].forEach(([x,y])=>{rect('#7c6e8a',x,y,2,1);rect('#495b69',x+3,y+3,3,1);});
+  }else{
+    rect('#e8b867',0,0,W,H);
+    rect('#f6d88f',108,9,14,17);rect('#f6d88f',106,12,18,11);rect('#fbe4aa',110,10,10,2);
+    poly('#cf9361',[[0,48],[12,48],[12,43],[25,43],[25,37],[36,37],[36,33],[46,33],[46,39],[52,39],[52,40],[61,40],[61,44],[69,44],[69,57],[0,60]]);
+    poly('#d8a066',[[99,42],[99,38],[109,38],[109,33],[120,33],[120,29],[131,29],[131,32],[142,32],[142,35],[144,35],[144,62],[100,62]]);
+    for(const [x,y] of [[8,23],[31,16],[53,29],[101,22],[133,14]]){rect('#f0c67c',x,y,12,1);rect('#efc37a',x+4,y+2,16,1);}
+    rect('#81524e',0,68,144,16);rect('#a86a54',0,64,144,6);
+    for(let x=3;x<144;x+=12){rect('#c38360',x,68+x%7,6,1);rect('#9a5e4d',x-3,75+x%3,11,2);}
+    const tone=['#8e5449','#bf835b','#e9ae72','#aa6c53'];
+    bricks(0,44,15,20,tone,3);bricks(4,31,11,13,tone,2);bricks(14,37,8,8,tone,4);
+    bricks(16,45,29,16,tone,1);
+    poly('#7f4947',[[19,61],[19,51],[22,51],[22,47],[24,47],[24,45],[37,45],[37,47],[40,47],[40,51],[42,51],[42,61]]);
+    rect('#dea373',24,44,13,1);rect('#985d50',21,51,1,9);
+    bricks(8,60,50,5,tone,3);bricks(43,55,17,5,tone,6);bricks(53,51,17,6,tone,4);
+    bricks(64,47,40,20,tone,5);rect('#f5ca8b',64,47,40,1);rect('#98604d',72,57,23,10);rect('#e5a76e',77,59,13,1);
+    bricks(102,53,25,11,tone,2);bricks(124,46,20,19,tone,4);bricks(136,31,8,15,tone,3);
+    function plant(x,y,p){rect(p,x,y-9,2,9);rect(p,x-4,y-5,4,2);rect(p,x-5,y-8,2,5);rect(p,x+2,y-6,4,2);rect(p,x+5,y-10,2,6);}
+    plant(48,66,'#756854');plant(113,57,'#7c7558');plant(129,72,'#655447');
+  }
+  for(const site of levels[sceneIndex].sites)rect(site.color,site.x-6,site.y-6,12,11);
+  return canvas;
+}
+function sprite(context,asset,x,y,edit){
+  if(edit.edge){context.fillStyle=RIM;for(const [a,b] of asset.rim)context.fillRect(x+a,y+b,1,1);}
+  context.fillStyle=edit.color;for(const [a,b] of asset.ink)context.fillRect(x+a,y+b,1,1);
+}
+const SAMPLE_W=48,SAMPLE_H=24,LOUPE_W=13,LOUPE_H=12,ORIGIN=6;
+const workbench=$('actual'),editor=$('editor'),registered=$('registered');
+const stage=$('scenes'),loupes=$('loupes'),pickup=$('asset'),fill=$('fill'),edge=$('edge');
+const announcement=$('probe-announcement'),reading=$('probe-reading'),editorNotice=$('edit-state');
+const sceneZoom=$('scene-zoom'),zoom=$('zoom'),grid=$('grid');
+const apply=$('apply'),cancel=$('cancel'),undo=$('undo');
+let selected=0,active=-1,draft=null,available=!embedded;
+let settled={x:0,y:0},probe=settled,contact=null;
+let gameScale=1,inspectionScale=1,geometry='';
+const registration=()=>'<span class="registration" aria-hidden="true"><i class="cursor-x"></i><i class="cursor-y"></i></span>';
+const scenes=levels.map((level,i)=>{
+  const node=document.createElement('section');node.className='scene';
+  node.innerHTML=`<div class="scene-head"><h3>${level.name}</h3><select aria-label="${level.name} sample point">${level.sites.map(({name},j)=>`<option value="${j}">${name}</option>`).join('')}</select></div>
+    <div class="game"><div class="viewport"><canvas class="screen" width="${W}" height="${H}" role="img"></canvas>${registration()}</div></div>
+    <div class="scene-note">
+      <button type="button" class="sample" aria-label="Inspect ${level.name} native sample, 1 CSS pixel per game pixel" aria-describedby="sample-warning-${i}">
+        <span class="mono">1×</span><span class="sample-window"><canvas width="${SAMPLE_W}" height="${SAMPLE_H}" aria-hidden="true"></canvas>${registration()}</span>
+      </button><span class="scene-status" id="sample-warning-${i}"></span>
+    </div>`;
+  const detail=document.createElement('section');detail.className='detail';
+  detail.innerHTML=`<div class="detail-source mono" id="source-${i}"></div>
+    <div class="detail-frame">
+      <div class="well" tabindex="0" role="region" aria-labelledby="loupe-title source-${i}" aria-describedby="probe-help">
+        <div class="loupe-deck"><div class="lens"><canvas class="patch" width="${LOUPE_W}" height="${LOUPE_H}" role="img"></canvas></div></div>
+      </div>${registration()}
+    </div>
+    <output class="pixel-value mono" aria-live="off"><i class="ink-swatch" aria-hidden="true"></i><span class="coordinates"></span><span class="pixel-color"></span></output>`;
+  const canvas=node.querySelector('.screen'),viewport=canvas.parentElement,picker=node.querySelector('select');
+  const stamp=node.querySelector('.sample'),sample=stamp.querySelector('canvas'),patch=detail.querySelector('canvas');
+  const well=detail.querySelector('.well');
+  const points=level.sites.map(({name,x,y},j)=>{
+    const button=document.createElement('button');button.className='point';button.type='button';
+    button.setAttribute('aria-label',`${level.name}: ${name}`);button.title=name;
+    button.style.setProperty('--left',`${x}px`);button.style.setProperty('--top',`${y}px`);
+    button.onclick=()=>inspect(i,j);viewport.append(button);return button;
+  });
+  picker.onchange=()=>inspect(i,Number(picker.value));
+  stamp.onclick=()=>inspect(i);
+  stage.append(node);loupes.append(detail);
+  return {
+    level,node,detail,canvas,picker,viewport,stamp,patch,well,points,site:0,art:art(i),
+    ctx:canvas.getContext('2d'),sampleCtx:sample.getContext('2d'),patchCtx:patch.getContext('2d',{willReadFrequently:true}),
+    frame:well.parentElement,native:sample.parentElement,note:node.querySelector('.scene-status'),
+    source:detail.querySelector('.detail-source'),value:detail.querySelector('.pixel-value'),
+    coordinates:detail.querySelector('.coordinates'),color:detail.querySelector('.pixel-color'),swatch:detail.querySelector('.ink-swatch'),
+  };
+});
+assets.forEach(({label},i)=>pickup.add(new Option(label,i)));
+function crop(ctx,source,x,y){
+  const {width,height}=ctx.canvas;
+  ctx.drawImage(source,x,y,width,height,0,0,width,height);
+  ctx.canvas.dataset.sourceX=x;ctx.canvas.dataset.sourceY=y;
+}
+function drawScene(scene){
+  const {level,ctx,site,art,canvas,sampleCtx,patchCtx}=scene;
+  const spot=level.sites[site],asset=assets[selected],edit=draft??asset;
+  ctx.drawImage(art,0,0);
+  sprite(ctx,asset,spot.x-Math.floor(asset.w/2),spot.y-Math.floor(asset.h/2),edit);
+  crop(sampleCtx,canvas,spot.x-SAMPLE_W/2,spot.y-SAMPLE_H/2);
+  crop(patchCtx,canvas,spot.x-ORIGIN,spot.y-ORIGIN);
+  const warning=finding(edit,spot);
+  scene.note.textContent=warning;scene.source.textContent=`${level.name} · ${spot.name}`;
+  scene.picker.value=site;
+  scene.points.forEach((button,j)=>button.setAttribute('aria-pressed',j===site));
+  canvas.setAttribute('aria-label',`${level.name}, ${spot.name}: ${asset.name}${warning?`. ${warning}`:''}`);
+  scene.patch.setAttribute('aria-label',`${level.name}, ${spot.name}: magnified ${asset.name}`);
+}
+function selectSource(i){
+  if(active===i)return;
+  active=i;
+  scenes.forEach((scene,j)=>{
+    scene.node.toggleAttribute('data-active',i===j);scene.detail.toggleAttribute('data-active',i===j);
+    scene.stamp.setAttribute('aria-pressed',i===j);
+  });
+}
+function warn(){
+  const message=scenes.filter(({note})=>note.textContent)
+    .map(({level,note})=>`${level.name}: ${note.textContent}.`).join(' ')||'No contrast warnings.';
+  const result=$('result');
+  if(result.textContent!==message)result.textContent=message;
+}
+function inspect(i,site=scenes[i].site){
+  cancelPreview();selectSource(i);
+  const scene=scenes[i];
+  if(site!==scene.site){scene.site=site;drawScene(scene);updateProbe();warn();}
+}
+function render(){
+  const asset=assets[selected],edit=draft??asset;
+  pickup.value=selected;pickup.disabled=Boolean(draft);
+  pickup.title=`${asset.name}, ${asset.w} × ${asset.h} px`;
+  fill.value=edit.color;edge.checked=edit.edge;
+  $('fill-swatch').style.setProperty('--swatch',edit.color);
+  editor.toggleAttribute('data-trial',Boolean(draft));
+  const status=draft?'Trial':'Saved';
+  if(editorNotice.textContent!==status)editorNotice.textContent=status;
+  apply.disabled=cancel.disabled=!draft;
+  undo.disabled=Boolean(draft)||!asset.history.length;
+  scenes.forEach(drawScene);updateProbe();warn();
+}
+function trial(patch){
+  const asset=assets[selected],{color,edge}=draft??asset;
+  const next={color,edge,...patch};
+  draft=next.color===asset.color&&next.edge===asset.edge?null:next;
+  render();
+}
+function endTrial(){
+  draft=null;render();edge.focus({preventScroll:true});
+}
+pickup.onchange=()=>{cancelPreview();selected=Number(pickup.value);render();};
+fill.onchange=()=>trial({color:fill.value});
+edge.onchange=()=>trial({edge:edge.checked});
+apply.onclick=()=>{
+  const asset=assets[selected];
+  asset.history.push({color:asset.color,edge:asset.edge});
+  Object.assign(asset,draft);endTrial();
+};
+cancel.onclick=endTrial;
+undo.onclick=()=>{
+  const asset=assets[selected];
+  Object.assign(asset,asset.history.pop());render();
+  if(undo.disabled)edge.focus({preventScroll:true});
+};
+
+function mark(node,x,y,w,h){
+  node.style.setProperty('--cursor-x',`${x}px`);node.style.setProperty('--cursor-y',`${y}px`);
+  node.style.setProperty('--mark-w',`${w}px`);node.style.setProperty('--mark-h',`${h}px`);
+}
+function bounds({well,patch}){
+  const box=well.getBoundingClientRect(),image=patch.getBoundingClientRect();
+  const vx=box.left+well.clientLeft,vy=box.top+well.clientTop;
+  const x=image.left+(probe.x+ORIGIN)*inspectionScale,y=image.top+(probe.y+ORIGIN)*inspectionScale;
+  return {x,y,vx,vy,right:vx+well.clientWidth,bottom:vy+well.clientHeight,box};
+}
+function project(scene){
+  if(!probe){scene.frame.removeAttribute('data-mark');return;}
+  const {x,y,vx,vy,right,bottom,box}=bounds(scene);
+  const left=Math.max(x,vx),top=Math.max(y,vy);
+  const w=Math.min(x+inspectionScale,right)-left,h=Math.min(y+inspectionScale,bottom)-top;
+  scene.frame.toggleAttribute('data-mark',w>0&&h>0);
+  if(w>0&&h>0)mark(scene.frame,left-box.left,top-box.top,w,h);
+}
+function updateProbe(){
+  reading.textContent=probe?`Δ ${probe.x},${probe.y}`:'—';
+  for(const scene of scenes){
+    const {level,site,value,coordinates,color,swatch,viewport,native,patchCtx}=scene;
+    viewport.toggleAttribute('data-mark',Boolean(probe));native.toggleAttribute('data-mark',Boolean(probe));
+    value.toggleAttribute('data-empty',!probe);
+    if(probe){
+      const spot=level.sites[site],{x,y}=probe;
+      mark(viewport,(spot.x+x)*gameScale,(spot.y+y)*gameScale,gameScale,gameScale);
+      mark(native,SAMPLE_W/2+x,SAMPLE_H/2+y,1,1);
+      const [r,g,b]=patchCtx.getImageData(x+ORIGIN,y+ORIGIN,1,1).data;
+      const hex=`#${((r<<16)|(g<<8)|b).toString(16).padStart(6,'0')}`;
+      coordinates.textContent=`${spot.x+x}, ${spot.y+y}`;color.textContent=hex;
+      value.title=`${level.name}: ${coordinates.textContent} · ${hex}`;
+      swatch.style.setProperty('--swatch',hex);
+    }
+    project(scene);
+  }
+}
+function show(next){
+  if(probe?.x===next?.x&&probe?.y===next?.y)return;
+  probe=next;updateProbe();
+}
+function cancelPreview(){
+  if(contact){
+    const {pointer,patch}=contact;contact=null;
+    if(patch.hasPointerCapture(pointer))patch.releasePointerCapture(pointer);
+  }
+  show(settled);announcement.textContent='';
+}
+function read(x,y,commit){
+  const next={x:Math.max(-ORIGIN,Math.min(LOUPE_W-ORIGIN-1,x)),
+    y:Math.max(-ORIGIN,Math.min(LOUPE_H-ORIGIN-1,y))};
+  if(commit)settled=next;
+  show(next);
+}
+function pointAt(e,patch,commit=false){
+  const box=patch.getBoundingClientRect();
+  read(Math.floor((e.clientX-box.left)/inspectionScale)-ORIGIN,
+    Math.floor((e.clientY-box.top)/inspectionScale)-ORIGIN,commit);
+}
+function revealPair(center=false){
+  const leader=scenes[active];
+  const {x,y,vx,vy,right,bottom}=bounds(leader),s=inspectionScale;
+  const dx=center?(2*x+s-vx-right)/2:x<vx?x-vx:Math.max(0,x+s-right);
+  const dy=center?(2*y+s-vy-bottom)/2:y<vy?y-vy:Math.max(0,y+s-bottom);
+  leader.well.scrollBy(dx,dy);
+  scenes[1-active].syncTo(leader.well.scrollLeft,leader.well.scrollTop);
+  scenes.forEach(project);
+}
+const arrows={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
+scenes.forEach((scene,i)=>{
+  const {well,patch}=scene;
+  let synced;
+  scene.syncTo=(x,y)=>{
+    const left=well.scrollLeft,top=well.scrollTop;
+    if(left===x&&top===y)return;
+    well.scrollTo(x,y);
+    if(well.scrollLeft!==left||well.scrollTop!==top)synced=[well.scrollLeft,well.scrollTop];
+  };
+  well.addEventListener('scroll',()=>{
+    const x=well.scrollLeft,y=well.scrollTop;
+    if(synced?.[0]!==x||synced[1]!==y)scenes[1-i].syncTo(x,y);
+    synced=null;project(scene);
+  },{passive:true});
+  well.onfocus=()=>selectSource(i);
+  well.onblur=cancelPreview;
+  well.onkeydown=e=>{
+    const step=arrows[e.key];
+    if(!available||!step)return;
+    e.preventDefault();selectSource(i);
+    const [dx,dy]=step,from=settled??probe;
+    read(from?from.x+dx:0,from?from.y+dy:0,true);
+    revealPair();
+    const {y,vy,bottom}=bounds(scene);
+    const top=Math.max(y,vy),end=Math.min(y+inspectionScale,bottom);
+    const dyPage=top<0?top:Math.max(0,end-innerHeight);
+    if(dyPage)window.scrollBy(0,dyPage);
+    announcement.textContent=`${reading.textContent}. ${scenes.map(s=>s.value.title).join('. ')}`;
+  };
+  const movedPastTap=e=>Math.hypot(e.clientX-contact.x,e.clientY-contact.y)>8;
+  patch.onpointerdown=e=>{
+    if(!available||!e.isPrimary||e.button!==0||contact)return;
+    const pan=e.pointerType==='touch'&&well.hasAttribute('data-pan');
+    if(!pan){well.focus({preventScroll:true});selectSource(i);}
+    contact={pointer:e.pointerId,patch,pan,x:e.clientX,y:e.clientY};
+    if(!pan)patch.setPointerCapture(e.pointerId);
+    pointAt(e,patch);
+  };
+  patch.onpointermove=e=>{
+    if(!available)return;
+    if(contact?.pointer===e.pointerId){
+      if(!contact.pan)pointAt(e,patch);
+      else if(movedPastTap(e))cancelPreview();
+    }else if(!contact&&e.pointerType==='mouse'&&e.buttons===0)pointAt(e,patch);
+  };
+  patch.onpointerup=e=>{
+    if(!available||contact?.pointer!==e.pointerId)return;
+    const {pan}=contact;
+    const tapOrPick=!pan||!movedPastTap(e);
+    contact=null;
+    if(tapOrPick&&document.elementFromPoint(e.clientX,e.clientY)===patch){
+      if(pan){well.focus({preventScroll:true});selectSource(i);}
+      pointAt(e,patch,true);revealPair();
+    }else show(settled);
+  };
+  patch.onpointerleave=()=>{if(!contact)show(settled);};
+  patch.onpointercancel=patch.onlostpointercapture=e=>{if(contact?.pointer===e.pointerId)cancelPreview();};
+});
+document.addEventListener('keydown',e=>{
+  if(!available||e.key!=='Escape'||e.defaultPrevented)return;
+  if(draft){e.preventDefault();cancelPreview();endTrial();}
+  else if(probe){settled=null;cancelPreview();announcement.textContent='Pixel reading cleared.';}
+});
+grid.onclick=()=>{
+  const on=grid.getAttribute('aria-pressed')!=='true';
+  grid.setAttribute('aria-pressed',on);registered.dataset.grid=on;
+};
+
+function layout(){
+  const width=scenes[0].node.clientWidth;
+  const maxGameHeight=embedded?Math.max(H,innerHeight-302):Math.max(H,Math.floor(innerHeight*.46));
+  const fitGame=Math.max(1,Math.floor(Math.min(width/W,maxGameHeight/H)));
+  gameScale=sceneZoom.value==='native'?1:fitGame;
+  stage.style.setProperty('--scene-scale',gameScale);
+  if(sceneZoom.options[0].textContent!==`Fit ${fitGame}×`)sceneZoom.options[0].textContent=`Fit ${fitGame}×`;
+  const remaining=innerHeight-registered.offsetTop-registered.firstElementChild.offsetHeight;
+  workbench.toggleAttribute('data-fixed',embedded&&remaining>=80);
+  const pad=parseFloat(getComputedStyle(registered).getPropertyValue('--well-pad'))*2+2;
+  const fit=Math.max(1,Math.min(40,...scenes.map(({frame})=>Math.floor(Math.min((frame.clientWidth-pad)/LOUPE_W,(frame.clientHeight-pad)/LOUPE_H)))));
+  inspectionScale=zoom.value==='fit'?fit:Number(zoom.value);
+  registered.style.setProperty('--zoom',`${inspectionScale}px`);
+  for(const {well} of scenes)well.toggleAttribute('data-pan',well.scrollWidth>well.clientWidth||well.scrollHeight>well.clientHeight);
+  if(zoom.options[0].textContent!==`Fit ${fit}×`)zoom.options[0].textContent=`Fit ${fit}×`;
+  const next=`${width}/${scenes[0].frame.clientHeight}/${gameScale}/${inspectionScale}`;
+  if(geometry!==next){
+    geometry=next;cancelPreview();updateProbe();
+    if(settled&&width)revealPair(true);
+  }
+}
+zoom.onchange=sceneZoom.onchange=layout;
+const observer=new ResizeObserver(layout);
+for(const node of [stage,editor,registered])observer.observe(node);
+window.addEventListener('resize',layout);
+selectSource(0);render();layout();
+if(embedded)StudioApp.connect({id:'sprite-proof',onState({active,visible}){
+  available=active&&visible;
+  if(!available)cancelPreview();
+}});
+</script>
+</body>
 </html>

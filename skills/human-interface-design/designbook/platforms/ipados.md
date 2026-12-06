@@ -1,28 +1,28 @@
 # iPadOS · Preserve work as the window changes width
 
-In an Apple HIG split view, the parent selection determines the contents of the adjacent column. Map dependencies first, as in Mail's mailbox, message list, and message body. Showing these levels together speeds up moving between and comparing items.
+In an iPadOS split view, the selection in one column determines what the next column shows. In Mail, the selected mailbox determines the message list, and the selected message determines the message body. Use those dependencies to choose your columns. Display related columns together when people need to move between items or compare them.
 
 ![Keynote on iPad with an outline on the left and a column of slide previews on the right](../../assets/screenshots/ipados.webp)
 
-Compare this with the iPhone example. The slide previews now form a column beside the text. Ask which slide should stay in view when the window narrows while someone is editing its third bullet. [Apple · Keynote on iPad](https://support.apple.com/guide/keynote-ipad/tan317e80e8c/ipados)
+Unlike the iPhone example, Keynote on iPad places a column of slide previews beside the outline. If the window narrows while someone edits a slide's third bullet, decide which slide stays visible. [Apple · Keynote on iPad](https://support.apple.com/guide/keynote-ipad/tan317e80e8c/ipados)
 
-**Example.** A wide recording organizer displays collections, recordings, and a waveform. At an intermediate width, collapse the collections column first. At compact widths, give the waveform room, then restore the selected recording when returning to the list. Choose the collapse order from usable column widths and the information needed for the next decision.
+**Recording example.** In a wide window, show collections, recordings, and the waveform. At an intermediate width, hide the collections column first. At compact widths, give the waveform room. Restore the recording selection when the user returns to the list. Base the collapse order on the usable width of each column and the information users need for their next decision.
 
-**Input.** If dragging moves a recording to another collection, also provide a Choose Destination command. With an external keyboard, distinguish moving selection within the list from moving focus into the detail.
+**Drag and keyboard input.** If people can drag a recording to another collection, also offer a **Choose Destination** command. With an external keyboard, distinguish changing the selection within the list from moving focus to the detail.
 
-**Check.** Narrow and widen the window while renaming recording B. Trace the draft, selection, and return destination. Resizing twice should not insert duplicate detail entries in navigation history.
+**Retest column collapse.** Start renaming recording B. Narrow the window, then widen it. Check the draft and selection at both widths. Go back and check the destination. The two resize operations must not add duplicate detail entries to navigation history.
 
-[Apple HIG · Split views（iPadOS）](https://developer.apple.com/design/human-interface-guidelines/split-views) · [Sidebars](https://developer.apple.com/design/human-interface-guidelines/sidebars)
+[Apple HIG · Split views on iPadOS](https://developer.apple.com/design/human-interface-guidelines/split-views) · [Sidebars](https://developer.apple.com/design/human-interface-guidelines/sidebars)
 
 ## Trace a draft through a column collapse
 
-In a three-column editor, represent selection with collectionID and recordingID. Associate the draft with recordingID and track column visibility separately. SwiftUI's preferredCompactColumn can specify which column comes to the front when the view collapses. The editor still needs the identity of the last edited object. [NavigationSplitViewColumn](https://developer.apple.com/documentation/swiftui/navigationsplitviewcolumn)
+In a three-column editor, track the selected collection and recording with `collectionID` and `recordingID`. Associate the draft with `recordingID` and track column visibility separately. In SwiftUI, `preferredCompactColumn` can specify which column appears when the split view collapses. Keep the ID of the recording whose name the user was editing. The visible column cannot tell you which recording owns the draft. [NavigationSplitViewColumn](https://developer.apple.com/documentation/swiftui/navigationsplitviewcolumn)
 
 | Action | Presentation | State to preserve |
 | --- | --- | --- |
-| In a wide window, select collection X, select recording B, and type a name | Three columns, with B being edited in detail | X, B, original name, and draft |
-| Narrow the window while typing | Detail B remains in front | Same draft and, where possible, insertion point. Do not issue a save. |
-| Go back to the list | B is identifiable in collection X | This example retains B's draft. If the product discards it, specify that behavior here. |
-| Widen again and select B | Show its existing detail | Exactly one draft for B. The original name has not been overwritten. |
+| In a wide window, select collection X and recording B. Type a name. | Three columns. The detail shows the draft name for B. | X, B, original name, and draft |
+| Narrow the window while typing. | The detail for B stays visible. | Keep the draft and, where possible, the insertion point. Do not save. |
+| Go back to the list. | You can identify B in collection X. | This example keeps the draft for B. If your product discards the draft at this step, document that behavior. |
+| Widen the window and select B. | The existing detail for B opens. | Keep exactly one draft for B. The original name stays unchanged. |
 
-A common failure is treating a column's disappearance as user cancellation. Inspect the number of saves when the window narrows and the input value immediately after returning to B. The final wide screenshot alone cannot distinguish correct restoration from a lost or prematurely committed draft.
+The disappearance of a column does not mean the user canceled editing. Count saves as the window narrows. Check the input value as soon as you reopen B. A screenshot of the final wide layout cannot show whether the editor lost or saved the draft too early.

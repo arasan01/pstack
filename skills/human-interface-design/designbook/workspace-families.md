@@ -1,147 +1,153 @@
 # Sixteen application families
 
-Open the [local studio](examples/index.html) to try these original, simplified applications. Each entry isolates a consequential interaction. Choose a family by what the user manipulates, the evidence that must remain visible, and when a change takes effect.
+Open [Interface Studio](examples/index.html) from a local checkout. Each study opens in an application window. Choose a study by what the user changes, what they need to see during the change, and when the change takes effect.
 
 ## Edit an object in context
 
 ### CAD · Sketch plane
 
-![Which dimension changes the bracket without moving its origin?](examples/studio/previews/sketch-plane.webp)
+![H2 is selected on the 3D bracket. The 58 mm horizontal bore pitch matches the 58 mm mating plate.](examples/studio/previews/sketch-plane.webp)
 
-The anchored corner and dimension line share a drawing plane. Change the dimension while the origin stays still. A scale-to-fit camera during every edit would conceal the size change.
+Project both bore centers onto the same scale as the mating plate. Keep the left bore fixed while the width changes. Do not rescale the drawing to fit each new width.
 
-**Try it.** Set width to 67 mm, enable 5 mm snapping and verify 65 mm with the origin fixed. Disable snapping to restore 67 mm. [Open Sketch plane](examples/sketch-plane.html)
+**Try it.** Select the mounting face, then choose **Edit Sketch 01**. Select the 58 mm plate and turn on **Snap**. Open **W 66 mm** and enter `77` in **Requested width**. The predicted width is 75 mm with a horizontal pitch of 58 mm. Press Enter, choose **Part & measure**, and select the H2 bore rim. Orbit the bracket and undo the width change. The camera and plate stay in place. [Open Sketch plane](examples/index.html#app=sketch-plane)
 
 ### Interior simulator · Room plan
 
-![Does turning the sofa preserve the passage beside it?](examples/studio/previews/room-plan.webp)
+![While the sofa turns around its fixed pivot in the 3D model, the measured plan shows the overlap and the remaining passage width.](examples/studio/previews/room-plan.webp)
 
-The passage remains shaded as the furniture turns. The overlap is a relation between two objects, so show it in plan as well as in centimeters. A dimension list alone makes the user reconstruct the room.
+Show overlap on the measured plan, next to the sofa in the 3D model. Keep the other layout's clearance visible. Rotating the sofa changes its footprint; orbiting the room does not.
 
-**Try it.** At position 210, turn the sofa through 90°. The overlap disappears while its anchored corner stays fixed. [Open Room plan](examples/room-plan.html)
+**Try it.** In layout A, choose **Rotate** and drag the blue arc on the sofa. Watch the passage narrow before it opens fully. Release at 90°, then press **Undo** to return to the original clearance. Switch to layout B and check that its sofa has not moved. [Open Room plan](examples/index.html#app=room-plan)
 
 ### Image editor · Light table
 
-![Can the original be compared without losing the adjustment?](examples/studio/previews/image-light.webp)
+![The same rock ridge crosses the divider between the original and the 140% edit. The clipping readouts sit beside the photo.](examples/studio/previews/image-light.webp)
 
-The image owns the brightest area. Comparison temporarily changes the rendering while retaining the edited value. Returning from comparison must restore exactly the same picture.
+Split view puts both versions of the photograph at the same scale and coordinates. The histogram compares the same source and edit on shared axes.
 
-**Try it.** Set brightness to 140%, compare with the original and return. The image and slider must recover the same edit. [Open Light table](examples/image-light.html)
+**Try it.** Select **Cosmic Cliffs**, turn on **Split** and **Clip warning**, and set **Brightness** to 140%. Drag the divider across the photograph. Press **Original** twice. The split and its position return, and brightness stays at 140%. [Open Light table](examples/index.html#app=image-light) · [Capture One's before and after views](https://support.captureone.com/hc/en-us/articles/360008828758-Comparing-images-with-the-Before-After-feature)
 
 ### Game editor · Scene tree
 
-![Does the inspector change only its selected entity?](examples/studio/previews/scene-tree.webp)
+![The inspector shows Exit gate's coordinates and distance to the socket while the user drags the X axis in the courtyard.](examples/studio/previews/scene-tree.webp)
 
-A scene node has three representations: tree entry, world marker and inspector value. Carry the same selection through all three. The coordinates of the other node must survive reselection.
+The tree, 3D viewport, and Inspector track the same object. The handle on the object changes its position. The control in the upper-right corner changes only the camera. **Top** and **3D** show the same world coordinates.
 
-**Try it.** Move Exit gate, reselect Player spawn, and verify that its world coordinate is still 52. [Open Scene tree](examples/scene-tree.html)
+**Try it.** Select **Exit gate**. Drag its X arrow toward the marked socket, then press Escape. Choose **Align to socket** in the Inspector. Switch to **Top**, select **Player spawn**, then press **Undo**. The gate moves back; Player spawn stays selected at X = 52. [Open Scene tree](examples/index.html#app=scene-tree)
 
 ## Work against time
 
 ### Music production · Beat grid
 
-![Which hits fall on the offbeat?](examples/studio/previews/beat-grid.webp)
+![The Hat velocity rises in its step cell. A readout above the cell shows the exact value.](examples/studio/previews/beat-grid.webp)
 
-Read time across the grid. Filled steps encode hits and the bottom marker encodes the playhead. Keep these channels independent so muting the current step does not appear to move transport. Play starts a synthesized kick loop after user activation.
+Each row controls one drum sound over two bars of sixteenth notes. The height of each active step shows its velocity. **Gate** turns a step on or off. **Velocity** changes its strength in the same cell. The playback marker does not cover the height of the step.
 
-**Try it.** Activate 1 &, advance one step, then mute that step. The playhead must stay put while Hit becomes Rest. [Open Beat grid](examples/beat-grid.html)
+**Try it.** Select **Hat** and start the loop. In **Velocity**, drag **Hat 1.1 &** down. Its note plays more quietly on the next pass. The other steps keep their levels. [Open Beat grid](examples/index.html#app=beat-grid) · [Logic Pro's Step Sequencer edit modes](https://support.apple.com/guide/logicpro/use-edit-modes-lgcpf8b9a06c/mac)
 
 ### Video editor · Cut room
 
-![How does a ripple trim affect the next cut and total duration?](examples/studio/previews/cut-room.webp)
+![In the expanded trim, the outgoing clip's end lies on the same time scale as the incoming clip and attached title.](examples/studio/previews/cut-room.webp)
 
-The viewer carries the preview time. The committed clips share one timeline scale and a dashed marker shows a proposed trim. Only Apply changes the following cut. The still-image fixture exercises edit timing without decoding video.
+Open the trim at the existing cut. The left viewer shows the last outgoing source frame; the right viewer shows the first incoming frame. Moving the outgoing end shifts the incoming clip and title on the timeline without changing the first incoming image.
 
-**Try it.** Preview 48 frames without moving the cut, apply once, then undo to the 120-frame sequence. [Open Cut room](examples/cut-room.html)
+**Try it.** At the Earthrise cut, choose **Trim…**. Drag the upper **OUT** end, or focus it and press the arrow keys. Compare the preview length with the saved length. Press Escape to discard the preview. Make the change again, choose **Apply trim**, and then press **Undo** to restore the saved cut. [Open Cut room](examples/index.html#app=cut-room)
+
+Compare the outgoing and incoming lanes with the [Final Cut Pro Precision Editor](https://support.apple.com/guide/final-cut-pro/use-the-precision-editor-verc1fac344/mac). The local study edits one side of the cut; it does not roll both ends.
 
 ### DJ workstation · Mix booth
 
-![Can headphones preview deck B while the audience hears only A?](examples/studio/previews/mix-booth.webp)
+![The Master crossfader is centered between decks A and B. The separate PFL bus still receives deck B.](examples/studio/previews/mix-booth.webp)
 
-Each deck keeps its track name and BPM beside its platter. The headphone indicator belongs to that deck, while the master blend spans both decks. The visual rehearsal uses a linear routing model and does not output audio.
+The playing loops supply the deck waveforms. The crossfader blends the **Master** output. **PFL** sends one deck to the separate headphone bus before the crossfader. Under **This device**, choose which of the two buses the browser plays. The study does not route the buses to separate hardware outputs.
 
-**Try it.** Cue B at the A endpoint and inspect unchanged master routing, then move the crossfader to the midpoint. The study visualizes routing only. [Open Mix booth](examples/mix-booth.html)
+**Try it.** Set the crossfader to **A only** and play both decks. Select deck B for **PFL** and choose **PFL** under **This device**. Seek on deck B's waveform. Move the crossfader to **Center**. The Master blend changes while PFL stays on deck B. [Open Mix booth](examples/index.html#app=mix-booth)
 
 ### Broadcast production · Cue desk
 
-![Which scene will reach the audience?](examples/studio/previews/cue-desk.webp)
+![Interview is live in Program. Studio wide has returned to Preview, but it is not armed.](examples/studio/previews/cue-desk.webp)
 
-Two equal monitors invite comparison, but preparing a scene and sending it live have different consequences. Keep their labels in fixed positions and announce the new live scene by name.
+**Program** shows what the audience sees. **Preview** shows a shot without putting it on air. After a take, the previous Program shot returns to Preview for inspection. It must be armed again before it can air.
 
-**Try it.** Prepare Interview, verify Studio wide remains on air, take once, then verify Take is unavailable. [Open Cue desk](examples/cue-desk.html)
+**Try it.** Select **Interview**, choose **Cut**, and press **Take →**. Interview goes on air, and Studio wide returns to Preview. Press **Arm 01**. Program does not change until you press **Take →** again. [Open Cue desk](examples/index.html#app=cue-desk)
+
+For live audio, open [Monitor mix](examples/index.html#app=monitor-mix) and choose **Play demo**. Unmute Music, then drag its fader by grabbing either meter rail. Press Space on Music's mute button. Music's Broadcast send stops, but its input and held peaks remain visible. The send meter estimates the selected channel's peak, not the level of the whole mix.
 
 ## Read and transform records
 
 ### Text editor · Margin notes
 
-![Can one occurrence change while the identical phrase beside it survives?](examples/studio/previews/margin-notes.webp)
+![The proposed wording sits directly below the second Rain in the document.](examples/studio/previews/margin-notes.webp)
 
-A match is a range inside the text, not an entire document. Show its actual selection before a replacement. Give identical occurrences distinct positions and keep surrounding words intact.
+Highlight the exact text the command will replace. Matches with the same wording are separate targets. A replacement must leave the surrounding text intact.
 
-**Try it.** Advance to the second Rain, replace it and verify that the first occurrence remains intact. [Open Margin notes](examples/margin-notes.html)
+**Try it.** Open **Find**, enter `Rain`, and use **Next match** to select the second occurrence. Enter `Light` in **Replace with**, then choose **Replace**. The first occurrence stays unchanged. **Undo** restores the second occurrence. [Open Margin notes](examples/index.html#app=margin-notes)
 
 ### File manager · File bay
 
-![Can a copy preserve the source and avoid a name collision?](examples/studio/previews/file-bay.webp)
+![The conflict dialog compares both Mix.wav originals and shows the proposed name GM Review.wav.](examples/studio/previews/file-bay.webp)
 
-Two panes make source and destination simultaneously inspectable. Place the collision suffix in the destination name. After Undo, compare both listings to see exactly which copy disappeared.
+Show both folder listings. Compare the same-name file and the source version before copying. Keep the source intact and allow the user to name the new copy.
 
-**Try it.** Copy Mix.wav into a folder already holding that name twice, then undo once. The original and first copy must survive. [Open File bay](examples/file-bay.html)
+**Try it.** Select `Mix.wav` in Project, then choose **Copy**. The two originals have different sizes. Enter `MIX.WAV` under **New name in Delivery**. The duplicate is rejected. Enter `GM Review.wav` and choose **Copy with new name**. **Undo** removes that copy without touching either original. [Open File bay](examples/index.html#app=file-bay)
 
 ### Data analyzer · Cohort lens
 
-![Does the highest count also have the highest conversion rate?](examples/studio/previews/cohort-lens.webp)
+![The June 15–21 table shows a tie on Mobile: Referral is 9 of 36, while Affiliates is 1 of 4.](examples/studio/previews/cohort-lens.webp)
 
-Swap the question from total conversions to conversion rate and the leading channel changes. A shared baseline reveals ranking, while the numerator and denominator explain it without making the reader estimate bar lengths.
+Compare both groups on the same scale. Include the count of signups and the number of visitors so a small group cannot pass for equally strong evidence.
 
-**Try it.** Switch from count to rate. Referral overtakes Search, and its denominator remains visible after filtering. [Open Cohort lens](examples/cohort-lens.html)
+**Try it.** Choose **Conversion rate** and rank by **Mobile**. Select **Referral**, then June 15–21. Referral and Affiliates both show 25.0% on Mobile, but the denominators differ. Clear the channel. The week stays selected, and focus returns to Referral in the table. [Open Cohort lens](examples/index.html#app=cohort-lens)
 
 ### Spreadsheet · Cell book
 
-![Which source value changes the extended total?](examples/studio/previews/cell-book.webp)
+![The editor contains an unsaved quantity. The sheet still shows the saved value and its calculated total.](examples/studio/previews/cell-book.webp)
 
-A selected cell, its stored value, a draft in an input, and a dependent formula are different things. Name the source address beside its value and identify the dependent address explicitly. Draft typing must leave committed totals untouched.
+Distinguish the selected cell, its saved value, the draft value, and the formula that uses it. Show the source address beside its value. Identify the dependent cell by address. A draft must not change the saved total.
 
-**Try it.** Edit B2 without applying and inspect the unchanged total. Apply zero and verify only D2 changes. [Open Cell book](examples/cell-book.html)
+**Try it.** Select B2, choose **Edit**, and enter `5`. Choose **Trace** to see how B2 and C2 feed D2. The projected total is $3,095.60, while the committed total is still $3,059.60. Choose **Apply**, select B3, then choose **Undo**. The quantity and total are restored without moving the selection from B3. [Open Cell book](examples/index.html#app=cell-book)
 
 ## Navigate and reconcile
 
 ### TV launcher · Orbit TV
 
-![Does moving remote focus accidentally launch a channel?](examples/studio/previews/orbit-tv.webp)
+![Orbit TV Home separates Apps, unfinished films in Play Next, and the Bracken film shelf.](examples/studio/previews/orbit-tv.webp)
 
-Focus previews a channel. Enter opens it. Use the same directional grid after returning and restore focus to the original tile. A hero image unrelated to the focused channel falsely suggests that the preview is still on the old item.
+Use the arrow keys to move focus. **Apps** opens the installed-app drawer without launching an app. A film in the Bracken shelf starts from the beginning. The same film in **Play Next** resumes at its saved position.
 
-**Try it.** Use Right then Down from Lunar atlas, open Slow cinema and return. Focus must land on the same tile. [Open Orbit TV](examples/orbit-tv.html)
+**Try it.** Open **Apps**, move focus to **Folio**, and press Enter. Open the next photograph, then press Escape. Focus returns to Folio in the drawer. Press Escape again to return to Home. Play **Pelagic** from the Bracken shelf, skip forward, and go back. Open **Pelagic** from **Play Next** to resume at that position. [Open Orbit TV](examples/index.html#app=orbit-tv)
+
+Compare the Apps drawer and Play Next with [Sony's Android TV Home walkthrough](https://services.sony.co.uk/support/en/welcome-to-android-oreo?t=Topic2#apps) and the focus treatment with the [Android TV guidelines](https://developer.android.com/design/ui/tv/guides/styles/focus-system#cards).
 
 ### Smartphone home launcher · Pocket home
 
-![Can a favorite change slots without opening it?](examples/studio/previews/pocket-home.webp)
+![Maps follows the pointer over the translucent Dock while Transit moves toward the vacant position. Neither placement is saved.](examples/studio/previews/pocket-home.webp)
 
-Location becomes learned through repeated use. Reordering must be a visible mode with different consequences for the same tap. Verify that completing an arrangement does not launch either swapped app.
+Keep the next event and its location available while the user arranges favorites. Mark the original and the potential destination separately. A swap must not open either app.
 
-**Try it.** In Arrange, swap Notes and Maps. Finish arranging, open the first slot and close it. It should now be Maps. [Open Pocket home](examples/pocket-home.html)
+**Try it.** Long-press **Maps** and choose **Edit Home Screen**. Drag Maps onto **Transit** in the Dock. The proposed exchange requires confirmation. Choose **Swap Maps and Transit**, then **Save**. Open Maps from its new position, and return to the same icon with **Back to home**. With a keyboard, choose **Edit**, then select Maps and Transit in turn. [Open Pocket home](examples/index.html#app=pocket-home)
 
 ### Financial tracker · Cashbook
 
-![How does a pending purchase affect the projected balance?](examples/studio/previews/cashbook.webp)
+![The bank statement and unpaid invoice share a date and amount, but their reference numbers differ.](examples/studio/previews/cashbook.webp)
 
-Separate settled money from a forecast. Repeat the pending amount on its transaction so the reader can reconcile the total before and after settlement. Use a stable baseline and a minus sign even if color disappears.
+Use one date axis for settled and projected balances. Align a candidate bank statement with the selected transaction before clearing it. Repeated merchant names are not enough to identify a match.
 
-**Try it.** Toggle pending off and on, then clear the purchase. Projected balance must never subtract the transaction twice. [Open Cashbook](examples/cashbook.html)
+**Try it.** Open **Find & Match** on the Harbour Editions deposit. Choose `INV-023`. Its date and amount match, but its reference does not, so **Reconcile** is unavailable. Choose `INV-022` and reconcile. The cleared balance rises without counting the deposit twice in the projection. Remove the link to restore the pending entry without deleting either record. [Open Cashbook](examples/index.html#app=cashbook)
 
 ### SaaS operations · Service queue
 
-![Does assigning a ticket remove only that ticket from the unassigned queue?](examples/studio/previews/service-queue.webp)
+![The assignee menu beside Acme's open conversation names the same case as the commit button.](examples/studio/previews/service-queue.webp)
 
-Subject lines can repeat across customers. Keep customer and ticket ID at the command boundary. When a filter removes the newly assigned ticket, name the completed target separately from the next selected ticket.
+Use a compact inbox to compare customers, deadlines, and owners. Give the selected conversation enough room to show the facts an agent needs before claiming it. An internal note belongs to its conversation. Undoing an assignment does not erase the note.
 
-**Try it.** Filter to Unassigned, assign #104 and verify #105 becomes the next target. Return to All to confirm #104’s owner. [Open Service queue](examples/service-queue.html)
+**Try it.** Select **Unassigned**, search for `Invoice export`, and open **Acme #104**. In **Assignee**, choose **You** and confirm with **Assign #104**. Acme leaves the unassigned list but its conversation stays open. Press **Next** to read **Orbit #112**, then **Undo #104**. Acme returns to the list without moving Orbit's conversation. [Open Service queue](examples/index.html#app=service-queue)
 
 ## Reference points
 
-Compare the professional examples to the studies above. Resolve’s edit page groups viewers and timeline around a cut. Mixxx describes deck waveforms, cue points and the track overview. Android TV documents focus treatments for remote navigation. Godot documents how the Inspector presents the properties of the selected object. These products provide context for the design questions; the miniatures use local fixture behavior. [DaVinci Resolve](https://www.blackmagicdesign.com/products/davinciresolve/edit) · [Mixxx](https://mixxx.org/features/) · [Android TV focus](https://developer.android.com/design/ui/tv/guides/styles/focus-system) · [Godot Inspector](https://docs.godotengine.org/en/stable/tutorials/editor/inspector_dock.html)
+Compare the studies with the documented professional workflows. [Final Cut Pro](https://support.apple.com/guide/final-cut-pro/trim-clips-ver1632dcb2/mac) documents how a cut affects adjacent clips. [Android TV](https://developer.android.com/design/ui/tv/guides/styles/focus-system) documents focus treatments for remote navigation. The [Godot Inspector](https://docs.godotengine.org/en/stable/tutorials/editor/inspector_dock.html) displays the selected object's properties. The walkthroughs above describe the local examples.
 
-The Earthrise photograph available in Cut room, Light table and Orbit TV is credited to NASA / Apollo 8 / Bill Anders. The orbital image is a source asset and the application screens are original compositions. [NASA image AS08-14-2383](https://images.nasa.gov/details/as08-14-2383)
+Cut room uses NASA's [Earthrise photograph](https://images.nasa.gov/details/as08-14-2383), credited to Bill Anders, and NASA photographs of the Apollo 8 launch and the lunar farside.
 
-The studio also includes NASA Apollo archive frames and the Webb Carina image from NASA, ESA, CSA and STScI. [Photograph and font credits](examples/studio/media/credits.html)
+See the [media and type credits](examples/studio/media/credits.html) for the other Apollo archive images, the Webb Carina image, Subtitle Fit's footage, and the bundled fonts.

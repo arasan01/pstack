@@ -1,116 +1,824 @@
 <!doctype html>
 <html lang="en" data-set="console" data-tool="mix-booth">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Mix booth · Interface studio</title>
-    <link rel="stylesheet" href="studio/workspace.css" />
-    <style>
-      .pair article {
-        background: #272c37;
-        text-align: center;
-        border-top: 3px solid #72bfda;
-        padding: 9px;
-      }
-      .pair article:nth-child(2) {
-        border-color: #e8aa75;
-      }
-      .pair h2 {
-        font:
-          20px Georgia,
-          serif;
-      }
-      .platter {
-        margin: 8px auto;
-        width: min(68%, 96px);
-        aspect-ratio: 1;
-        border-radius: 50%;
-        background:
-          radial-gradient(circle, #ded9c9 0 3%, #748c96 4% 17%, transparent 18%),
-          repeating-radial-gradient(#222 0 2px, #414851 3px 4px);
-      }
-      article:nth-child(2) .platter {
-        filter: sepia(0.6);
-      }
-      .levels {
-        display: flex;
-        height: 8px;
-      }
-      .levels i:first-child {
-        background: #72bfda;
-      }
-      .levels i:last-child {
-        background: #e8aa75;
-      }
-      .cue {
-        font-size: 12px;
-        color: #ffe9b2;
-        margin-top: 4px;
-      }
-    </style>
-    <link rel="stylesheet" href="studio/finish.css" />
-  </head>
-  <body class="dark">
-    <main>
-      <header>
-        <h1>Mix booth</h1>
-        <small>Two-deck rehearsal</small>
-      </header>
-      <section class="stage" aria-label="DJ workstation workspace">
-        <div class="sheet pair">
-          <article>
-            <small>DECK A</small>
-            <h2>Night drive</h2>
-            <div class="platter"></div>
-            <strong>122 BPM</strong>
-            <div id="cueA" class="cue">Headphones</div>
-          </article>
-          <article>
-            <small>DECK B</small>
-            <h2>North line</h2>
-            <div class="platter"></div>
-            <strong>126 BPM</strong>
-            <div id="cueB" class="cue">Headphones</div>
-          </article>
-        </div>
-        <div class="levels"><i id="a"></i><i id="b"></i></div>
-      </section>
-      <div class="controls">
-        <label
-          >Crossfader A to B <input id="fade" type="range" min="0" max="100" value="0"
-        /></label>
-        <div role="group" aria-label="Headphone cue">
-          <span>Headphone cue</span>
-          <button data-deck="A" aria-pressed="true">Deck A</button>
-          <button data-deck="B" aria-pressed="false">Deck B</button>
-        </div>
-      </div>
-      <output id="result" aria-live="polite"></output>
-      <footer><a href="index.html">All interface studies</a></footer>
-    </main>
-    <script>
-      const el = (id) => document.getElementById(id);
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mix booth · Interface studio</title>
+  <script>
+    const embedded = self !== top && new URLSearchParams(location.search).get('studio') === '1';
+    if (embedded) document.documentElement.dataset.studio = '';
+  </script>
+  <style>
+    :root {
+      color-scheme: dark;
+      font: 14px/1.25 system-ui, sans-serif;
+      --canvas: #222520;
+      --plate: #252824;
+      --edge: #454c41;
+      --ink: #ebece0;
+      --quiet: #b3b8a9;
+      --a: #a4c4e5;
+      --b: #dfb88d;
+      --pfl: #e5ca8e;
+      --master: #bacd9f;
+      --focus: #e3f8b6;
+      --wave: #171b17;
+      --playhead: #f5f2da;
+      --button: #343a32;
+      --pressed: #1b2119;
+      --rack: #20241e;
+      --rail: #181c17;
+      --cap: #646d5f;
+      --cap-line: #e2e5d6;
+      --meter: #10140f;
+      --output: #2c3229;
+      --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+      --target: 44px;
+      background: var(--canvas);
+      color: var(--ink);
+    }
+    * { box-sizing: border-box; }
+    body, h1, h2, h3, p { margin: 0; }
+    main { padding: 0 12px 12px; }
+    html[data-studio] main { padding: 0; }
+    html[data-studio] [data-standalone-only] { display: none; }
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; min-height: 52px; }
+    .toolbar h1 { font-size: 1.14rem; }
+    .toolbar a { color: var(--quiet); text-underline-offset: 3px; }
+    .icons { position: absolute; width: 0; height: 0; }
+    .icon { width: 16px; height: 16px; flex: none; stroke: currentColor; stroke-width: 1.75; fill: none; stroke-linecap: round; stroke-linejoin: round; }
 
-      let headphones = "A";
-      function mix() {
-        const b = Number(el("fade").value),
-          a = 100 - b;
-        for (const deck of ["A", "B"])
-          el("cue" + deck).style.visibility = headphones === deck ? "visible" : "hidden";
-        el("a").style.width = a + "%";
-        el("b").style.width = b + "%";
-        el("result").textContent =
-          "Master routing: A " + a + "% / B " + b + "% · headphones: deck " + headphones + ".";
+    .desk {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) clamp(246px, 27%, 310px) minmax(0, 1fr);
+      grid-template-areas: "a mixer b";
+      background: var(--plate);
+      border-bottom: 1px solid var(--edge);
+    }
+    .deck { --track: var(--a); grid-area: a; display: grid; grid-template-rows: auto minmax(175px, 1fr) auto; gap: 10px; min-width: 0; padding: 16px 14px 6px; }
+    .deck[data-side="B"] { --track: var(--b); grid-area: b; }
+    .deck-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; column-gap: 9px; min-width: 0; }
+    .deck-tag { grid-row: span 2; width: 27px; border: 1px solid currentColor; color: var(--track); font: 700 13px/25px var(--mono); text-align: center; }
+    .deck h2 { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: clamp(15px, 2vw, 26px); font-weight: 650; letter-spacing: -.025em; }
+    .track-readouts { grid-column: 2; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1px 6px; color: var(--quiet); font: 11px/1.1 var(--mono); font-variant-numeric: tabular-nums; }
+    .tempo, .clock { white-space: nowrap; }
+    .elapsed { color: var(--ink); }
+    .deck-head .play-key { grid-column: 3; grid-row: 1 / 3; min-width: 48px; color: var(--track); }
+
+    .wave {
+      --progress: 0%;
+      position: relative;
+      min-width: 0;
+      min-height: var(--target);
+      border: 1px solid #4a5043;
+      box-shadow: inset 0 2px #11140f;
+      background: var(--wave);
+      color: var(--track);
+    }
+    .wave-art {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background:
+        repeating-linear-gradient(90deg, #41473b 0 1px, transparent 1px 25%),
+        repeating-linear-gradient(90deg, #252a23 0 1px, transparent 1px 6.25%),
+        repeating-linear-gradient(90deg, #1e241d 0 1px, transparent 1px 1.5625%);
+    }
+    .wave-art svg { display: block; width: 100%; height: 100%; }
+    .wave-art .reference { stroke: #505849; vector-effect: non-scaling-stroke; }
+    .wave-art .envelope { fill: currentColor; opacity: .36; }
+    .wave-art .detail { fill: currentColor; opacity: .82; }
+    .passed { position: absolute; inset: 0 auto 0 0; width: var(--progress); background: #0d110e55; }
+    .playhead { position: absolute; inset: 0 auto 0 clamp(0px, var(--progress), calc(100% - 1px)); width: 1px; background: var(--playhead); box-shadow: 0 0 0 1px #171b17a0; }
+    .playhead::before { content: ''; position: absolute; left: -4px; border: solid transparent; border-width: 6px 4px 0; border-top-color: var(--playhead); }
+    .wave[data-drag] { border-color: var(--track); }
+    .phrases { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: -7px; }
+    button { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .phrase {
+      min-width: 0; min-height: var(--target);
+      padding: 3px 3px 3px 5px;
+      border-left: 1px solid #575d4f;
+      text-align: left;
+      font: 500 10px/1.15 var(--mono);
+    }
+    .phrase b { color: var(--track); font: inherit; }
+    .phrase small { display: block; overflow: hidden; margin-top: 3px; color: var(--quiet); font: inherit; text-overflow: ellipsis; white-space: nowrap; }
+    .phrase:hover { background: #30372d; }
+    .phrase[aria-current="true"] { background: #2f372e; box-shadow: inset 0 2px var(--track); }
+
+    .key { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: var(--target); min-height: var(--target); padding: 0 8px; }
+    .key::before {
+      content: ''; position: absolute; inset: 6px 0; pointer-events: none;
+      border: 1px solid #52604e; border-top-color: #697365; border-radius: 3px;
+      background: var(--button); box-shadow: 0 2px #191d17;
+    }
+    .key > * { position: relative; }
+    .key:hover::before { background: #41493d; }
+    .key:active::before, .key[aria-pressed="true"]::before { background: var(--pressed); border-top-color: #171a15; box-shadow: inset 0 1px 2px #11140f; }
+    .play-key .icon, #stop .icon { fill: currentColor; stroke: none; }
+    .play-key .pause, .play-key[data-playing="true"] .play { display: none; }
+    .play-key[data-playing="true"] .pause { display: block; }
+    .play-key[data-pending="true"]::before { border: 1px dashed var(--quiet); }
+
+    .mixer { grid-area: mixer; display: grid; align-content: start; gap: 9px; min-width: 0; padding: 16px 12px 9px; border-inline: 1px solid var(--edge); background: var(--rack); }
+    .mixer h3, .audition legend { color: var(--quiet); font: 600 10px/1 var(--mono); letter-spacing: .075em; text-transform: uppercase; }
+    .channels { display: flex; justify-content: space-between; align-items: center; gap: 5px; }
+    .channels h3 { text-align: center; }
+    .cue-key { min-width: 59px; padding-inline: 5px; font: 650 11px/1 var(--mono); }
+    .cue-key[data-deck="A"] { --track: var(--a); }
+    .cue-key[data-deck="B"] { --track: var(--b); }
+    .cue-key .channel-tag { color: var(--track); }
+    .cue-key .lamp { flex: none; width: 7px; height: 7px; border: 1px solid var(--quiet); border-radius: 50%; }
+    .cue-key[aria-pressed="true"] .lamp { background: var(--pfl); border-color: var(--pfl); }
+
+    .master { --blend: 0%; --thumb-inset: 16px; min-width: 0; }
+    .mix-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 3px; text-align: center; }
+    .share { color: var(--a); font: 650 11px/1 var(--mono); white-space: nowrap; }
+    .share:last-child { color: var(--b); }
+    .fader { position: relative; height: var(--target); }
+    .fader-art { position: absolute; inset: 0 var(--thumb-inset); display: grid; align-items: center; pointer-events: none; }
+    .rail { height: 8px; border: 1px solid #596152; background: var(--rail); box-shadow: inset 0 1px 2px #0f130d; }
+    .detents {
+      position: absolute; inset-inline: 0; height: 25px; border-right: 1px solid #889080;
+      background: repeating-linear-gradient(90deg, #889080 0 1px, transparent 1px 25%);
+      clip-path: polygon(0 0, 100% 0, 100% 15%, 0 15%, 0 85%, 100% 85%, 100% 100%, 0 100%);
+    }
+    .cap {
+      position: absolute; left: var(--blend); transform: translateX(-50%);
+      width: 23px; height: 30px;
+      border: 1px solid #a6ad9b; border-bottom-color: #686e61; border-radius: 3px;
+      background: var(--cap); box-shadow: 0 2px 2px #0a0e09;
+    }
+    .cap::before { content: ''; position: absolute; inset: 3px auto 3px calc(50% - 1px); width: 2px; background: var(--cap-line); }
+    .fader[data-drag] .cap { background: #7b8574; box-shadow: 0 1px #0a0e09; }
+    .wave, .fader { cursor: ew-resize; touch-action: pan-y; }
+    .fader[data-drag] { cursor: grabbing; }
+    input[type="range"] { appearance: none; position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: none; }
+    .positions { display: flex; justify-content: space-between; gap: 3px; margin-top: -3px; }
+    .position { min-width: 48px; min-height: var(--target); border-radius: 3px; color: var(--quiet); font: 600 10px/1 var(--mono); }
+    .position:hover { background: #313a2e; }
+    .position[aria-pressed="true"] { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+
+    .returns { display: grid; gap: 6px; padding-block: 8px 3px; border-top: 1px solid var(--edge); }
+    .bus, .meter-scale { display: grid; grid-template-columns: 78px minmax(0, 1fr) 4ch; align-items: center; gap: 6px; }
+    .bus { --signal: var(--master); font: 600 10px/1 var(--mono); }
+    .cue-bus { --signal: var(--pfl); }
+    .bus-name { display: flex; align-items: center; gap: 5px; white-space: nowrap; }
+    .bus .icon { width: 13px; height: 13px; color: var(--signal); }
+    #headphones { color: var(--signal); min-width: 1ch; }
+    .meter-track {
+      position: relative; height: 10px;
+      border: 1px solid #515b4a;
+      background: repeating-linear-gradient(90deg, transparent 0 calc(25% - 1px), #54604e calc(25% - 1px) 25%), var(--meter);
+    }
+    .meter-fill { position: absolute; inset: 1px auto 1px 0; width: var(--level, 0%); background: repeating-linear-gradient(90deg, var(--signal) 0 3px, transparent 3px 4px); }
+    .meter-hold { position: absolute; z-index: 1; inset: -2px auto -2px var(--held, 0%); width: 1px; opacity: var(--measuring, 0); background: var(--ink); }
+    .peak { text-align: right; color: var(--quiet); font-weight: 400; white-space: nowrap; }
+    .scale-ticks { grid-column: 2; display: flex; justify-content: space-between; color: var(--quiet); font: 9px/1 var(--mono); }
+
+    .rack-footer { display: flex; align-items: center; gap: 3px; min-width: 0; padding: 0 3px; background: var(--output); border-top: 1px solid #495144; }
+    .audition { flex: 1; position: relative; display: flex; min-width: 0; gap: 1px; margin: 0; padding: 12px 0 0; border: 0; }
+    .audition legend { position: absolute; top: 6px; left: 5px; letter-spacing: .035em; white-space: nowrap; }
+    .audition label { position: relative; display: flex; align-items: center; gap: 4px; min-height: var(--target); padding-inline: 5px; color: var(--quiet); font-size: 11px; white-space: nowrap; cursor: pointer; }
+    .audition label:has(:checked) { color: var(--ink); }
+    .audition input { appearance: none; flex: none; width: 12px; height: 12px; margin: 0; border: 1px solid #a5ad9d; border-radius: 50%; cursor: inherit; }
+    .audition input:checked { border: 3px solid #e5edda; background: var(--rack); }
+    .audition .icon { width: 13px; height: 13px; }
+    #stop { align-self: end; padding-inline: 5px; font-size: 11px; white-space: nowrap; }
+    #stop .icon { width: 11px; height: 11px; }
+    #audio-status:not(:empty) { padding: 7px 12px; color: var(--ink); background: #392c20; }
+
+    .wave:has(input:focus-visible), .fader:has(input:focus-visible), button:focus-visible, .audition label:has(:focus-visible) {
+      position: relative; z-index: 2; outline: 2px solid var(--focus); outline-offset: -2px;
+    }
+    .key:focus-visible { outline-offset: 1px; }
+
+    @media (min-width: 900px) and (min-height: 500px) {
+      .desk {
+        --seam: linear-gradient(to bottom, transparent 70px, var(--edge) 70px 71px, transparent 71px);
+        background: var(--seam), var(--plate);
       }
-      el("fade").oninput = mix;
-      const cues = document.querySelectorAll("[data-deck]");
-      for (const cue of cues)
-        cue.onclick = () => {
-          headphones = cue.dataset.deck;
-          for (const button of cues) button.setAttribute("aria-pressed", String(button === cue));
-          mix();
+      .deck { grid-template-rows: auto minmax(clamp(175px, calc(70vh - 100px), 320px), 1fr) auto; }
+      .mixer { background: var(--seam), var(--rack); }
+      .channels { margin-bottom: 6px; }
+    }
+    .audition input:focus-visible { outline: none; }
+
+    @media (max-width: 700px) {
+      main { padding-inline: 6px; }
+      .desk { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "a b" "mixer mixer"; }
+      .deck { grid-template-rows: auto clamp(54px, 15vh, 140px) auto; gap: 3px; padding: 3px 6px 1px; }
+      .deck[data-side="B"] { border-left: 1px solid var(--edge); }
+      .deck-head { column-gap: 4px; }
+      .deck-tag { width: 20px; font-size: 10px; line-height: 20px; }
+      .deck-head .play-key { min-width: var(--target); }
+      .track-readouts { font-size: 9px; }
+      .phrases { margin-top: -2px; }
+      .mixer { gap: 1px; padding: 0 7px 3px; border-inline: 0; border-top: 1px solid var(--edge); }
+      .master { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 7px; }
+      .mix-heading { grid-column: 1 / -1; }
+      .positions { margin-top: 0; }
+      .returns { padding-top: 4px; gap: 3px; }
+      .meter-track { height: 8px; }
+      .audition { padding: 0 0 0 66px; }
+      .audition legend { top: 17px; left: 4px; font-size: 9px; }
+    }
+    @media (max-width: 400px) {
+      .phrase small { display: none; }
+      .phrase { text-align: center; padding-inline: 0; }
+    }
+    @media (max-width: 310px) {
+      .master { grid-template-columns: minmax(0, 1fr); }
+      .audition { padding: 12px 0 0; }
+      .audition legend { top: 6px; }
+      .deck-tag { width: 16px; }
+      .clock .duration { display: none; }
+    }
+    @media (max-width: 275px) {
+      .deck-head { grid-template-columns: minmax(0, 1fr) auto; }
+      .deck-tag { grid-row: 1; }
+      .deck h2 { grid-column: 1; font-size: 13px; }
+      .track-readouts { grid-column: 1; }
+      .deck-head .play-key { grid-column: 2; grid-row: 1 / 4; }
+    }
+    @media (forced-colors: active) {
+      .wave-art, .meter-fill, .meter-hold, .cap::before { forced-color-adjust: none; }
+      .cue-key[aria-pressed="true"] .lamp { background: Highlight; forced-color-adjust: none; }
+      .audition input:checked { border-color: Highlight; }
+      .phrase[aria-current="true"] { text-decoration: underline; text-underline-offset: 4px; }
+      .wave:has(input:focus-visible), .fader:has(input:focus-visible), button:focus-visible, .audition label:has(:focus-visible) { outline-color: Highlight; }
+    }
+  </style>
+</head>
+<body>
+  <svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+    <symbol id="phones-icon" viewBox="0 0 24 24"><path d="M4 13v-2a8 8 0 0 1 16 0v2m-16 0h4v7H6a2 2 0 0 1-2-2v-5Zm16 0h-4v7h2a2 2 0 0 0 2-2v-5Z"/></symbol>
+    <symbol id="speaker-icon" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3V9Zm13-1a5 5 0 0 1 0 8m3-10a8 8 0 0 1 0 12"/></symbol>
+    <symbol id="play-icon" viewBox="0 0 24 24"><path d="m8 4 13 8-13 8Z"/></symbol>
+    <symbol id="pause-icon" viewBox="0 0 24 24"><path d="M7 4h4v16H7zm7 0h4v16h-4z"/></symbol>
+    <symbol id="stop-icon" viewBox="0 0 24 24"><path d="M5 5h14v14H5z"/></symbol>
+  </defs></svg>
+  <main aria-label="Mix booth">
+    <header class="toolbar" data-standalone-only>
+      <h1>Mix booth</h1>
+      <a href="index.html#app=mix-booth">Open in Interface Studio</a>
+    </header>
+    <div class="desk">
+      <section class="deck" data-side="A" aria-labelledby="deck-a-title">
+        <header class="deck-head">
+          <span class="deck-tag" aria-hidden="true">A</span><h2 id="deck-a-title">Night drive</h2>
+          <div class="track-readouts">
+            <p class="tempo" data-bpm="122">122 BPM</p>
+            <p class="clock"><span class="elapsed">0:00.0</span><span class="duration"></span></p>
+          </div>
+          <button class="key play-key" type="button" aria-label="Play deck A"><svg class="icon play" aria-hidden="true"><use href="#play-icon"/></svg><svg class="icon pause" aria-hidden="true"><use href="#pause-icon"/></svg></button>
+        </header>
+        <div class="wave">
+          <div class="wave-art" aria-hidden="true"><svg viewBox="0 0 360 64" preserveAspectRatio="none"><path class="reference" d="M0 32H360"/><path class="envelope"/><path class="detail"/></svg><div class="passed"></div><div class="playhead"></div></div>
+          <input class="seek" type="range" min="0" value="0" aria-label="Deck A playback position" title="Seek · Arrows: 0.125 s · Page Up/Down: one bar">
+        </div>
+        <div class="phrases" role="group" aria-label="Deck A phrase jumps">
+          <button class="phrase" type="button" aria-label="Deck A: jump to Intro, bar 1" title="Intro"><b>01</b><small>Intro</small></button>
+          <button class="phrase" type="button" aria-label="Deck A: jump to Bass in, bar 5" title="Bass in"><b>05</b><small>Bass in</small></button>
+          <button class="phrase" type="button" aria-label="Deck A: jump to Break, bar 9" title="Break"><b>09</b><small>Break</small></button>
+          <button class="phrase" type="button" aria-label="Deck A: jump to Drums out, bar 13" title="Drums out"><b>13</b><small>Drums out</small></button>
+        </div>
+      </section>
+      <section class="deck" data-side="B" aria-labelledby="deck-b-title">
+        <header class="deck-head">
+          <span class="deck-tag" aria-hidden="true">B</span><h2 id="deck-b-title">North line</h2>
+          <div class="track-readouts">
+            <p class="tempo" data-bpm="126">126 BPM</p>
+            <p class="clock"><span class="elapsed">0:00.0</span><span class="duration"></span></p>
+          </div>
+          <button class="key play-key" type="button" aria-label="Play deck B"><svg class="icon play" aria-hidden="true"><use href="#play-icon"/></svg><svg class="icon pause" aria-hidden="true"><use href="#pause-icon"/></svg></button>
+        </header>
+        <div class="wave">
+          <div class="wave-art" aria-hidden="true"><svg viewBox="0 0 360 64" preserveAspectRatio="none"><path class="reference" d="M0 32H360"/><path class="envelope"/><path class="detail"/></svg><div class="passed"></div><div class="playhead"></div></div>
+          <input class="seek" type="range" min="0" value="0" aria-label="Deck B playback position" title="Seek · Arrows: 0.125 s · Page Up/Down: one bar">
+        </div>
+        <div class="phrases" role="group" aria-label="Deck B phrase jumps">
+          <button class="phrase" type="button" aria-label="Deck B: jump to Drums in, bar 1" title="Drums in"><b>01</b><small>Drums in</small></button>
+          <button class="phrase" type="button" aria-label="Deck B: jump to Keys in, bar 5" title="Keys in"><b>05</b><small>Keys in</small></button>
+          <button class="phrase" type="button" aria-label="Deck B: jump to Strip, bar 9" title="Strip"><b>09</b><small>Strip</small></button>
+          <button class="phrase" type="button" aria-label="Deck B: jump to Reprise, bar 13" title="Reprise"><b>13</b><small>Reprise</small></button>
+        </div>
+      </section>
+      <section class="mixer" aria-label="Mixer">
+        <div class="channels" role="group" aria-labelledby="pfl-heading">
+          <button class="key cue-key" type="button" data-deck="A" aria-label="Deck A headphone PFL" aria-pressed="true" title="Send deck A to the headphones bus"><span class="channel-tag">A</span><svg class="icon" aria-hidden="true"><use href="#phones-icon"/></svg><span class="lamp" aria-hidden="true"></span></button>
+          <h3 id="pfl-heading" title="Pre-fader listen">PFL select</h3>
+          <button class="key cue-key" type="button" data-deck="B" aria-label="Deck B headphone PFL" aria-pressed="false" title="Send deck B to the headphones bus"><span class="channel-tag">B</span><svg class="icon" aria-hidden="true"><use href="#phones-icon"/></svg><span class="lamp" aria-hidden="true"></span></button>
+        </div>
+        <section class="master" aria-labelledby="master-heading">
+          <header class="mix-heading">
+            <p class="share" aria-hidden="true">A <strong id="master-a">100</strong>%</p>
+            <h3 id="master-heading">Master crossfade</h3>
+            <p class="share" aria-hidden="true"><strong id="master-b">0</strong>% B</p>
+          </header>
+          <div class="fader">
+            <div class="fader-art" aria-hidden="true"><div class="rail"></div><div class="detents"></div><div class="cap"></div></div>
+            <input id="fade" type="range" min="0" max="100" value="0" aria-label="Master crossfader" title="Master crossfader · Home: A only · End: B only">
+          </div>
+          <div class="positions" role="group" aria-label="Crossfader positions">
+            <button type="button" class="position" data-position="0" aria-pressed="true">A only</button>
+            <button type="button" class="position" data-position="50" aria-pressed="false">Center</button>
+            <button type="button" class="position" data-position="100" aria-pressed="false">B only</button>
+          </div>
+        </section>
+        <section class="returns" aria-label="Bus level meters">
+          <div class="bus" data-bus="master">
+            <span class="bus-name"><svg class="icon" aria-hidden="true"><use href="#speaker-icon"/></svg>Master</span>
+            <div class="meter-track" aria-hidden="true"><span class="meter-fill"></span><span class="meter-hold"></span></div>
+            <output class="peak" aria-label="Master held peak in dBFS" aria-live="off">−∞</output>
+          </div>
+          <div class="bus cue-bus" data-bus="pfl">
+            <span class="bus-name"><svg class="icon" aria-hidden="true"><use href="#phones-icon"/></svg>PFL bus <strong id="headphones" role="status" aria-label="PFL source" title="Night drive">A</strong></span>
+            <div class="meter-track" aria-hidden="true"><span class="meter-fill"></span><span class="meter-hold"></span></div>
+            <output class="peak" aria-label="PFL held peak in dBFS" aria-live="off">−∞</output>
+          </div>
+          <div class="meter-scale" aria-hidden="true"><div class="scale-ticks"><span>−40</span><span>dBFS</span><span>0</span></div></div>
+        </section>
+        <div class="rack-footer">
+          <fieldset class="audition">
+            <legend>This device</legend>
+            <label><input id="listen-master" type="radio" name="listen" value="master" checked><svg class="icon" aria-hidden="true"><use href="#speaker-icon"/></svg>Master</label>
+            <label><input id="listen-cue" type="radio" name="listen" value="pfl"><svg class="icon" aria-hidden="true"><use href="#phones-icon"/></svg>PFL</label>
+          </fieldset>
+          <button class="key" id="stop" type="button"><svg class="icon" aria-hidden="true"><use href="#stop-icon"/></svg><span>Stop all</span></button>
+        </div>
+      </section>
+    </div>
+    <p id="audio-status" role="status"></p>
+  </main>
+  <script src="studio/app-bridge.js"></script>
+  <script>
+    const el = (id) => document.getElementById(id);
+    const fade = el('fade');
+    const faderPanel = fade.closest('.master');
+    const masterA = el('master-a');
+    const masterB = el('master-b');
+    const positions = document.querySelectorAll('[data-position]');
+    const cueKeys = document.querySelectorAll('[data-deck]');
+    const audition = document.querySelector('.audition');
+    const audioStatus = el('audio-status');
+    const fixtureRate = 24000;
+    const tau = Math.PI * 2;
+    const blendTime = .008;
+    const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+    let hasWindow = !embedded;
+    const canInteract = () => hasWindow && !document.hidden;
+    let audio;
+    let pfl = 0;
+    let frame;
+
+    function makeLoop(bpm, broken) {
+      const beat = 60 / bpm;
+      const samples = new Float32Array(Math.round(64 * beat * fixtureRate));
+      let seed = 1729;
+      function noise() {
+        seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+        return seed / 2147483648 - 1;
+      }
+      function hit(at, length, voice) {
+        const start = Math.round(at * beat * fixtureRate);
+        const count = Math.round(length * fixtureRate);
+        for (let i = 0; i < count; i++) {
+          const t = i / fixtureRate;
+          samples[(start + i) % samples.length] += voice(t) * Math.min(1, t * 400, (length - t) * 200);
+        }
+      }
+      for (let bar = 0; bar < 16; bar++) {
+        const at = bar * 4;
+        const phrase = Math.floor(bar / 4);
+        const kicks = broken ? (phrase === 2 ? [0] : [0, 1.5, 2.75]) : (phrase === 2 ? [] : [0, 1, 2, 3]);
+        for (const step of kicks) {
+          hit(at + step, .26, t => (broken ? .33 : .46) * Math.exp(-13 * t) *
+            Math.sin(tau * (49 * t + 8 * (1 - Math.exp(-27 * t)))));
+        }
+        for (const step of phrase === 2 ? [3] : [1, 3]) {
+          hit(at + step, .18, t => Math.exp(-25 * t) * (.14 * noise() + .08 * Math.sin(tau * 182 * t)));
+        }
+        for (const step of (bar % 4 === 3 ? [2, 2.5, 3, 3.25, 3.5, 3.75] :
+          broken ? [.25, 1.25, 2, 3.5, 3.75] : [.5, 1.5, 2.5, 3.5])) {
+          hit(at + step, .075, t => .11 * Math.exp(-65 * t) * noise() * Math.sin(tau * 4910 * t));
+        }
+        if (broken ? phrase !== 0 : phrase === 2) {
+          const root = (broken ? [261.63, 233.08, 207.65, 233.08] : [220, 261.63, 196, 196])[bar % 4];
+          for (const [step, ratio] of (phrase === 2 ? [[0, 1], [2, 1.5]] : [[0, 1], [.75, 1.5], [2.25, 1.25], [3.5, 2]])) {
+            hit(at + step, .42, t => .14 * Math.exp(-8 * t) *
+              (.68 * Math.sin(tau * root * ratio * t) + .32 * Math.sin(tau * root * ratio * 2.01 * t)));
+          }
+        } else if (!broken && phrase === 1) {
+          const root = [55, 55, 65.41, 49][bar % 4];
+          for (const step of [.5, 1.5, 2.5, 3.5]) {
+            hit(at + step, beat * .65, t => .21 * Math.exp(-6 * t) *
+              (.7 * Math.sin(tau * root * t) + .22 * Math.sin(tau * root * 2 * t) + .08 * Math.sin(tau * root * 3 * t)));
+          }
+        }
+      }
+      return samples;
+    }
+
+    function drawOverview(panel, samples) {
+      const upper = [];
+      const lower = [];
+      const detail = [];
+      for (let x = 0; x < 360; x++) {
+        const start = Math.floor(x * samples.length / 360);
+        const end = Math.floor((x + 1) * samples.length / 360);
+        let peak = 0;
+        let energy = 0;
+        for (let i = start; i < end; i++) {
+          peak = Math.max(peak, Math.abs(samples[i]));
+          energy += samples[i] ** 2;
+        }
+        const h = Math.round(570 * peak) / 10;
+        const rms = Math.round(770 * Math.sqrt(energy / (end - start))) / 10;
+        upper.push(`${x} ${32 - h}`);
+        lower.push(`${x} ${32 + h}`);
+        detail.push(`M${x} ${32 - rms}h1v${2 * rms}H${x}z`);
+      }
+      panel.querySelector('.envelope').setAttribute('d', `M${upper.join('L')}L${lower.reverse().join('L')}Z`);
+      panel.querySelector('.detail').setAttribute('d', detail.join(''));
+    }
+
+    const clock = (seconds) => `0:${seconds.toFixed(1).padStart(4, '0')}`;
+    const decks = Array.from(document.querySelectorAll('.deck'), (panel, index) => {
+      const bpm = Number(panel.querySelector('[data-bpm]').dataset.bpm);
+      const samples = makeLoop(bpm, index === 1);
+      const wave = panel.querySelector('.wave');
+      const seek = wave.querySelector('.seek');
+      const duration = samples.length / fixtureRate;
+      seek.max = samples.length - 1;
+      drawOverview(wave, samples);
+      panel.querySelector('.duration').textContent = ` / ${duration.toFixed(1)}`;
+      return {
+        id: panel.dataset.side, title: panel.querySelector('h2').textContent, samples, duration, bpm, seek, wave,
+        transport: panel.querySelector('.play-key'), elapsed: panel.querySelector('.elapsed'),
+        phrases: panel.querySelectorAll('.phrase'), phrase: -1,
+        offset: 0, startedAt: 0, source: null, request: null,
+      };
+    });
+    const signals = Object.fromEntries(Array.from(document.querySelectorAll('[data-bus]'), row => [
+      row.dataset.bus,
+      { track: row.querySelector('.meter-track'), level: row.querySelector('.peak'), held: -Infinity, until: 0 },
+    ]));
+
+    function position(deck, now) {
+      return deck.source ? (deck.offset + (now - deck.startedAt)) % deck.duration : deck.offset;
+    }
+    function positionSample(deck, time) {
+      return Math.min(deck.samples.length - 1, Math.round(time * fixtureRate));
+    }
+    function drawPosition(deck, now) {
+      const time = position(deck, now);
+      const fraction = time / deck.duration;
+      deck.seek.value = positionSample(deck, time);
+      deck.wave.style.setProperty('--progress', `${fraction * 100}%`);
+      const phrase = Math.min(3, Math.floor(fraction * 4));
+      if (deck.phrase !== phrase) {
+        deck.phrases[deck.phrase]?.removeAttribute('aria-current');
+        deck.phrases[phrase].setAttribute('aria-current', 'true');
+        deck.phrase = phrase;
+      }
+      const text = clock(time);
+      if (text !== deck.elapsed.textContent || !deck.seek.hasAttribute('aria-valuetext')) {
+        deck.seek.setAttribute('aria-valuetext', `${time.toFixed(1)} seconds of ${deck.duration.toFixed(1)}`);
+        deck.elapsed.textContent = text;
+      }
+    }
+    function drawTransport(deck) {
+      const playing = Boolean(deck.source);
+      const pending = deck.request !== null;
+      deck.transport.dataset.playing = playing;
+      deck.transport.dataset.pending = pending;
+      const action = playing ? 'Pause' : pending ? 'Cancel playback on' : 'Play';
+      const label = `${action} deck ${deck.id}`;
+      deck.transport.title = label;
+      deck.transport.setAttribute('aria-label', label);
+      drawPosition(deck, audio?.context.currentTime);
+    }
+
+    function makeGain(context, value) {
+      const node = context.createGain();
+      node.gain.value = value;
+      return { node, from: value, to: value, at: -blendTime };
+    }
+    function ramp(gain, value, now) {
+      if (gain.to === value) return;
+      const elapsed = clamp((now - gain.at) / blendTime, 0, 1);
+      const current = gain.from + (gain.to - gain.from) * elapsed;
+      const param = gain.node.gain;
+      param.cancelScheduledValues(now);
+      param.setValueAtTime(current, now);
+      param.linearRampToValueAtTime(value, now + blendTime);
+      gain.from = current;
+      gain.to = value;
+      gain.at = now;
+    }
+
+    const monitor = () => audition.querySelector('input:checked').value;
+    function createAudio() {
+      const Context = window.AudioContext || window.webkitAudioContext;
+      const context = new Context();
+      const device = context.createGain();
+      device.gain.value = .6;
+      device.connect(context.destination);
+      const selected = monitor();
+      const buses = Object.fromEntries(Object.keys(signals).map(name => {
+        const analyser = context.createAnalyser();
+        analyser.fftSize = 4096;
+        const route = makeGain(context, name === selected ? 1 : 0);
+        analyser.connect(route.node).connect(device);
+        return [name, { analyser, route, samples: new Float32Array(analyser.fftSize), sampleAfter: 0 }];
+      }));
+      const blend = Number(fade.value) / 100;
+      for (const [index, deck] of decks.entries()) {
+        deck.buffer = context.createBuffer(1, deck.samples.length, fixtureRate);
+        deck.buffer.copyToChannel(deck.samples, 0);
+        deck.input = context.createGain();
+        deck.master = makeGain(context, index === 0 ? 1 - blend : blend);
+        deck.pfl = makeGain(context, index === pfl ? 1 : 0);
+        deck.input.connect(deck.master.node).connect(buses.master.analyser);
+        deck.input.connect(deck.pfl.node).connect(buses.pfl.analyser);
+      }
+      return { context, buses, device };
+    }
+
+    function halt(deck, now) {
+      if (!deck.source) return;
+      deck.offset = position(deck, now);
+      deck.source.stop(now);
+      deck.source.disconnect();
+      deck.source = null;
+    }
+    function start(deck, now) {
+      const source = audio.context.createBufferSource();
+      source.buffer = deck.buffer;
+      source.loop = true;
+      source.connect(deck.input);
+      const gate = deck.input.gain;
+      gate.cancelScheduledValues(now);
+      gate.setValueAtTime(0, now);
+      gate.linearRampToValueAtTime(1, now + .004);
+      source.start(now, deck.offset);
+      deck.startedAt = now;
+      deck.source = source;
+    }
+
+    const meterPosition = (db) => `${clamp((db + 40) * 2.5, 0, 100)}%`;
+    function drawSignal(bus, signal, now) {
+      let peak = 0;
+      bus.analyser.getFloatTimeDomainData(bus.samples);
+      for (const sample of bus.samples) peak = Math.max(peak, Math.abs(sample));
+      const db = Math.round(20 * Math.log10(peak));
+      signal.track.style.setProperty('--level', meterPosition(db));
+      if (db > signal.held || now >= signal.until) {
+        signal.held = db;
+        signal.until = now + 650;
+        signal.track.style.setProperty('--held', meterPosition(db));
+        signal.track.style.setProperty('--measuring', db >= -40 ? 1 : 0);
+        signal.level.value = peak ? db : '−∞';
+      }
+    }
+    function clearSignal(name, settle = 0) {
+      const signal = signals[name];
+      signal.track.removeAttribute('style');
+      signal.held = -Infinity;
+      signal.until = 0;
+      signal.level.value = '−∞';
+      if (!audio) return;
+      const { context, buses } = audio;
+      const bus = buses[name];
+      bus.sampleAfter = context.currentTime + settle + bus.samples.length / context.sampleRate;
+    }
+    function tick(now) {
+      const time = audio.context.currentTime;
+      for (const deck of decks) if (deck.source) drawPosition(deck, time);
+      if (time >= audio.buses.master.sampleAfter) drawSignal(audio.buses.master, signals.master, now);
+      if (time >= audio.buses.pfl.sampleAfter) drawSignal(audio.buses.pfl, signals.pfl, now);
+      frame = requestAnimationFrame(tick);
+    }
+    function clearSignalsWhenIdle() {
+      if (decks.some(deck => deck.source)) return;
+      cancelAnimationFrame(frame);
+      frame = undefined;
+      clearSignal('master');
+      clearSignal('pfl');
+    }
+
+    function attachSlider(input, apply, options = {}) {
+      const { inset = 0, capRadius = 0, read = () => input.valueAsNumber, keyStep } = options;
+      const surface = input.parentElement;
+      surface.title = input.title;
+      let drag;
+      const min = Number(input.min), max = Number(input.max);
+      function set(value) {
+        input.value = clamp(Math.round(value), min, max);
+        apply(input.valueAsNumber);
+      }
+      function move(event) {
+        const { left, width } = input.getBoundingClientRect();
+        const fraction = (event.clientX - drag.grab - left - inset) / (width - 2 * inset);
+        const next = Math.round(min + clamp(fraction, 0, 1) * (max - min));
+        if (next === drag.last) return;
+        drag.changed = true;
+        drag.last = next;
+        set(next);
+      }
+      function finish(restore = false) {
+        if (!drag) return;
+        const { id, initial, changed } = drag;
+        drag = null;
+        delete surface.dataset.drag;
+        if (surface.hasPointerCapture(id)) surface.releasePointerCapture(id);
+        if (restore && changed && canInteract()) set(initial);
+      }
+      surface.addEventListener('pointerdown', event => {
+        if (!canInteract() || event.button !== 0 || drag) return;
+        event.preventDefault();
+        const initial = read();
+        const { left, width } = input.getBoundingClientRect();
+        const cap = left + inset + (initial - min) / (max - min) * (width - 2 * inset);
+        const delta = event.clientX - cap;
+        drag = {
+          id: event.pointerId, initial, last: initial, changed: false,
+          x: event.clientX, y: event.clientY, tracking: event.pointerType !== 'touch',
+          grab: Math.abs(delta) <= capRadius ? delta : 0,
         };
-      mix();
-    </script>
-  </body>
+        surface.setPointerCapture(event.pointerId);
+        if (drag.tracking) {
+          input.focus({ preventScroll: true });
+          surface.dataset.drag = '';
+          move(event);
+        }
+      });
+      surface.addEventListener('pointermove', event => {
+        if (event.pointerId !== drag?.id || !canInteract()) return;
+        if (!drag.tracking) {
+          if (Math.abs(event.clientX - drag.x) <= Math.max(4, Math.abs(event.clientY - drag.y))) return;
+          drag.tracking = true;
+          input.focus({ preventScroll: true });
+          surface.dataset.drag = '';
+        }
+        move(event);
+      });
+      surface.addEventListener('pointerup', event => {
+        if (event.pointerId !== drag?.id) return;
+        if (canInteract() && (drag.tracking || Math.abs(event.clientY - drag.y) <= 4)) {
+          input.focus({ preventScroll: true });
+          move(event);
+        }
+        finish();
+      });
+      for (const type of ['pointercancel', 'lostpointercapture']) {
+        surface.addEventListener(type, event => {
+          if (event.pointerId === drag?.id) finish(true);
+        });
+      }
+      input.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && drag) {
+          event.preventDefault();
+          finish(true);
+          return;
+        }
+        if (!['ArrowLeft', 'ArrowRight', 'ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End'].includes(event.key)) return;
+        if (drag || !canInteract()) {
+          event.preventDefault();
+        } else if (keyStep && event.key !== 'Home' && event.key !== 'End') {
+          event.preventDefault();
+          const direction = ['ArrowRight', 'ArrowUp', 'PageUp'].includes(event.key) ? 1 : -1;
+          set(read() + direction * keyStep(event));
+        }
+      });
+      input.addEventListener('input', () => {
+        if (!canInteract()) return;
+        finish();
+        apply(input.valueAsNumber);
+      });
+      return finish;
+    }
+
+    function drawMaster(value) {
+      const a = 100 - value;
+      if (audio) {
+        const now = audio.context.currentTime;
+        ramp(decks[0].master, a / 100, now);
+        ramp(decks[1].master, value / 100, now);
+      }
+      masterA.textContent = a;
+      masterB.textContent = value;
+      faderPanel.style.setProperty('--blend', `${value}%`);
+      fade.setAttribute('aria-valuetext', `Deck A ${a}%, deck B ${value}%`);
+      for (const button of positions) button.setAttribute('aria-pressed', String(Number(button.dataset.position) === value));
+    }
+    const endFade = attachSlider(fade, drawMaster, { inset: 16, capRadius: 12 });
+    for (const button of positions) button.addEventListener('click', () => {
+      if (!canInteract()) return;
+      endFade();
+      fade.value = button.dataset.position;
+      drawMaster(fade.valueAsNumber);
+    });
+    drawMaster(fade.valueAsNumber);
+
+    for (const deck of decks) {
+      function seek(sample) {
+        const now = audio?.context.currentTime;
+        const playing = Boolean(deck.source);
+        halt(deck, now);
+        deck.offset = sample / fixtureRate;
+        if (playing) start(deck, now);
+        drawPosition(deck, now);
+      }
+      deck.endSeek = attachSlider(deck.seek, seek, {
+        read: () => positionSample(deck, position(deck, audio?.context.currentTime)),
+        keyStep: (event) => fixtureRate * (event.key.startsWith('Page') ? 240 / deck.bpm : event.shiftKey ? .025 : .125),
+      });
+      for (const [index, button] of deck.phrases.entries()) {
+        button.addEventListener('click', () => {
+          if (!canInteract()) return;
+          deck.endSeek();
+          seek(Math.ceil(index * deck.samples.length / 4));
+        });
+      }
+      deck.transport.addEventListener('click', async () => {
+        if (!canInteract()) return;
+        deck.endSeek();
+        if (deck.source || deck.request) {
+          deck.request = null;
+          halt(deck, audio?.context.currentTime);
+          clearSignalsWhenIdle();
+          drawTransport(deck);
+          return;
+        }
+        const request = Symbol();
+        deck.request = request;
+        audioStatus.textContent = '';
+        drawTransport(deck);
+        try {
+          audio ??= createAudio();
+          await audio.context.resume();
+          if (deck.request !== request || !canInteract()) return;
+          start(deck, audio.context.currentTime);
+          frame ??= requestAnimationFrame(tick);
+        } catch {
+          if (deck.request !== request) return;
+          audioStatus.textContent = 'Audio did not start. Press Play to retry.';
+        }
+        deck.request = null;
+        drawTransport(deck);
+      });
+      drawTransport(deck);
+    }
+
+    cueKeys.forEach((button, index) => button.addEventListener('click', () => {
+      if (!canInteract() || pfl === index) return;
+      pfl = index;
+      if (audio) {
+        const now = audio.context.currentTime;
+        ramp(decks[0].pfl, pfl === 0 ? 1 : 0, now);
+        ramp(decks[1].pfl, pfl === 1 ? 1 : 0, now);
+      }
+      clearSignal('pfl', blendTime);
+      for (const key of cueKeys) key.setAttribute('aria-pressed', String(key === button));
+      const source = el('headphones');
+      source.textContent = decks[pfl].id;
+      source.title = decks[pfl].title;
+    }));
+    audition.addEventListener('change', () => {
+      if (!canInteract() || !audio) return;
+      const selected = monitor();
+      const now = audio.context.currentTime;
+      for (const name of Object.keys(audio.buses)) {
+        ramp(audio.buses[name].route, name === selected ? 1 : 0, now);
+      }
+    });
+
+    function stopDecks(resetPosition) {
+      endFade();
+      const now = audio?.context.currentTime;
+      for (const deck of decks) {
+        deck.endSeek();
+        deck.request = null;
+        halt(deck, now);
+        if (resetPosition) deck.offset = 0;
+        drawTransport(deck);
+      }
+      clearSignalsWhenIdle();
+      audioStatus.textContent = '';
+    }
+    el('stop').addEventListener('click', () => { if (canInteract()) stopDecks(true); });
+    document.addEventListener('visibilitychange', () => { if (document.hidden) stopDecks(false); });
+    window.addEventListener('pagehide', () => stopDecks(false));
+    if (embedded) StudioApp.connect({
+      id: 'mix-booth',
+      onState({ active, visible }) {
+        hasWindow = active && visible;
+        if (!hasWindow) stopDecks(false);
+      },
+    });
+  </script>
+</body>
 </html>

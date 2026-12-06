@@ -1,769 +1,1097 @@
 <!doctype html>
 <html lang="en">
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+<head>
+  <meta charset="utf-8">
+  <script>
+    const embedded = self !== top && new URLSearchParams(location.search).get('studio') === '1';
+    if (embedded) document.documentElement.dataset.studio = '';
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Receipt library · Interface study</title>
-  <link rel="stylesheet" href="studio/type.css" />
   <style>
     :root {
       color-scheme: light;
-      --desk: #e9e6db;
-      --sheet: #fffdf6;
-      --ink: #202d29;
-      --muted: #56665e;
-      --teal: #185947;
-      --tint: #e6f0e5;
-      --line: #d5d7c9;
-      --rule: #8b978a;
-      --amber: #783c16;
-      --wash: #fff1da;
-      --focus: #25589a;
-      --sans: "DM Sans", system-ui, sans-serif;
-      --serif: "Instrument Serif", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
-      --mono: "IBM Plex Mono", ui-monospace, "DejaVu Sans Mono", monospace;
+      font: 14px/1.5 system-ui, sans-serif;
+      --ink: #242b38;
+      --muted: #545f72;
+      --line: #d6dfec;
+      --evidence-rule: #ded9cb;
+      --paper: #ffffff;
+      --sidebar: #f8faff;
+      --action: #245ad9;
+      --accent: #2864f0;
+      --selected: #ebf3ff;
+      --focus: #143a8a;
+      --attention: #883c25;
+      --bench: #dce5ee;
+      --bench-edge: #aebdce;
+      --receipt-stock: #fffaf0;
+      --invoice-stock: #ffffff;
+      --stock-edge: #b9b09e;
+      --cut-edge: #92846c;
+      --print: #252821;
+      --provenance: #46546a;
+      --difference: #f1ddca;
+      --difference-ink: #542714;
     }
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
     body {
-      margin: 0;
-      color: var(--ink);
-      background: var(--desk);
-      font: 16px/1.45 var(--sans);
-    }
-    main {
-      width: min(100% - 40px, 840px);
-      margin: clamp(20px, 6vh, 68px) auto;
-      background: var(--sheet);
-      border: 1px solid #c2c6b7;
-      box-shadow:
-        0 4px 0 -1px #f8f5e9,
-        0 5px 0 #c7c8bc,
-        0 18px 42px -28px #27392d70;
-    }
-    header {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      padding: 26px clamp(16px, 5%, 40px);
-      background: #163f35;
-      color: var(--sheet);
-    }
-    h1,
-    h2,
-    p,
-    ul {
-      margin: 0;
-    }
-    h1 {
-      font: normal clamp(29px, 5vw, 45px) / 1.08 var(--serif);
-      letter-spacing: -0.035em;
-    }
-    .mark {
-      width: 28px;
-      height: 34px;
-      background: #f2e6c4;
-      transform: rotate(-7deg);
-      clip-path: polygon(
-        0 0,
-        100% 0,
-        100% 100%,
-        83% 90%,
-        66% 100%,
-        50% 90%,
-        33% 100%,
-        17% 90%,
-        0 100%
-      );
-      position: relative;
-      flex: none;
-    }
-    .mark::before {
-      content: "";
-      position: absolute;
-      inset: 7px 6px auto;
-      height: 9px;
-      border-block: 2px solid #245041;
-    }
-    nav {
-      display: flex;
-      gap: 20px;
-      border-bottom: 1px solid var(--line);
-      padding-inline: clamp(16px, 5%, 40px);
-    }
-    button,
-    input {
-      font: inherit;
-      color: inherit;
-    }
-    button {
-      cursor: pointer;
-      background: transparent;
-      border: 1px solid var(--rule);
-      border-radius: 5px;
-      padding: 7px 12px;
-      min-height: 38px;
-    }
-    button:hover:enabled {
-      background: #edf0e7;
-    }
-    button:disabled {
-      color: #60695e;
-      background: #e4e6dc;
-      border-color: #c8cdbf;
-      cursor: default;
-    }
-    button:focus-visible,
-    input:focus-visible,
-    summary:focus-visible {
-      outline: 3px solid var(--focus);
-      outline-offset: 3px;
-    }
-    nav button {
-      border: 0;
-      border-radius: 0;
-      border-bottom: 3px solid transparent;
-      padding: 12px 2px 10px;
-      color: var(--muted);
-    }
-    nav [aria-pressed="true"] {
-      border-color: var(--teal);
-      color: var(--teal);
-      font-weight: 700;
-    }
-    nav small {
-      display: inline-block;
-      font: 12px var(--mono);
-      background: #e9ecdf;
-      border-radius: 4px;
-      padding: 2px 5px;
-      margin-left: 4px;
-    }
-    .work {
-      padding: 20px clamp(16px, 5%, 40px) 16px;
-    }
-    .searchbox {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      border: 1px solid var(--rule);
-      border-radius: 6px;
-      padding: 0 12px;
-      background: #fff;
-    }
-    .searchbox:focus-within {
-      outline: 2px solid var(--focus);
-      outline-offset: 1px;
-    }
-    .glass {
-      width: 14px;
-      height: 14px;
-      border: 1.7px solid var(--muted);
-      border-radius: 50%;
-      position: relative;
-      flex: none;
-    }
-    .glass::after {
-      content: "";
-      position: absolute;
-      width: 7px;
-      height: 1.7px;
-      background: var(--muted);
-      transform: rotate(45deg);
-      right: -5px;
-      bottom: -2px;
-    }
-    #query {
-      flex: 1;
-      min-width: 0;
-      padding: 8px 0;
-      border: 0;
-      background: transparent;
-    }
-    .scope,
-    .actions {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .scope {
-      padding: 20px 0 8px;
-      border-bottom: 2px solid var(--ink);
-      color: var(--muted);
-      font: 12px var(--mono);
-    }
-    .scope strong {
-      color: var(--ink);
-    }
-    ul {
-      padding: 0;
-      list-style: none;
-    }
-    .record {
       display: grid;
-      grid-template-columns: 20px 32px minmax(0, 1fr) auto;
-      align-items: center;
-      gap: 14px;
-      padding: 12px 8px;
-      border-bottom: 1px solid var(--line);
-    }
-    label.record {
-      cursor: pointer;
-    }
-    label.record:hover {
-      background: #f0f2e8;
-    }
-    .record:has(:checked) {
-      background: var(--tint);
-      box-shadow: inset 3px 0 var(--teal);
-    }
-    .record input {
-      width: 17px;
-      height: 17px;
+      grid-template-rows: auto auto minmax(120px, 1fr) auto;
+      height: 100dvh;
       margin: 0;
-      accent-color: var(--teal);
-    }
-    .paper {
-      grid-column: 2;
-      width: 26px;
-      height: 32px;
-      background: #f6ebcc;
-      clip-path: polygon(0 0, 100% 0, 100% 100%, 80% 93%, 60% 100%, 40% 93%, 20% 100%, 0 93%);
-      position: relative;
-    }
-    .paper::before {
-      content: "";
-      position: absolute;
-      inset: 7px 5px auto;
-      height: 11px;
-      border-top: 3px solid #83744a;
-      background: repeating-linear-gradient(to bottom, transparent 0 3px, #978c62 3px 4px);
-    }
-    .identity {
-      min-width: 0;
-      overflow-wrap: anywhere;
-    }
-    .identity strong {
-      display: block;
-      font-weight: 650;
-    }
-    .meta {
-      display: block;
-      color: var(--muted);
-      font-size: 13px;
-    }
-    .amount {
-      font: 600 15px var(--mono);
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-    }
-    .actions {
-      padding-block: 13px;
-    }
-    #count {
-      font-size: 14px;
-      color: var(--muted);
-    }
-    .primary:enabled {
-      background: var(--teal);
-      color: white;
-      border-color: var(--teal);
-    }
-    .primary:hover:enabled {
-      background: #103f33;
-    }
-    #empty:not(:empty) {
-      padding: 24px 0;
-    }
-    #receipt:not(:empty),
-    dialog.changed #summary {
-      padding: 13px 16px;
-      background: var(--wash);
-      color: var(--amber);
-      border-left: 3px solid #a15a21;
-    }
-    #receipt.success:not(:empty) {
-      background: var(--tint);
-      color: var(--teal);
-      border-color: var(--teal);
-    }
-    #receipt strong,
-    #receipt span {
-      display: block;
-    }
-    #receipt button {
-      margin-top: 8px;
-    }
-    #notice:not(:empty) {
-      margin-top: 10px;
-      font-size: 14px;
-    }
-    details {
-      color: var(--muted);
-      font-size: 13px;
-    }
-    main > details {
-      padding: 11px clamp(16px, 5%, 40px);
-      border-top: 1px dashed var(--rule);
-    }
-    summary {
-      cursor: pointer;
-      width: fit-content;
-    }
-    details button {
-      margin: 8px 4px 0 0;
-      font-size: 13px;
-    }
-    dialog {
-      width: min(440px, calc(100% - 24px));
-      max-height: 90vh;
-      overflow: auto;
-      background: var(--sheet);
       color: var(--ink);
-      border: 1px solid var(--rule);
-      border-top: 5px solid var(--teal);
-      border-radius: 8px;
-      padding: 20px;
-      box-shadow: 0 16px 56px #13271e3b;
+      background: var(--sidebar);
     }
-    dialog::backdrop {
-      background: #192a23a8;
-    }
-    dialog h2 {
-      font: normal 28px/1.2 var(--serif);
-      margin-bottom: 10px;
-    }
-    #summary {
-      color: var(--muted);
-      font-size: 14px;
-    }
-    #targets {
-      margin: 12px 0;
-    }
-    #targets .record {
-      grid-template-columns: minmax(0, 1fr) auto;
-      padding: 9px 0;
-    }
-    .flag {
-      font-size: 12px;
-      font-weight: 650;
-      color: var(--amber);
-    }
-    dialog .actions {
-      justify-content: flex-end;
-      padding-bottom: 0;
-    }
-    .sr {
-      position: absolute;
-      width: 1px;
-      height: 1px;
+    h1, h2, p, figure { margin: 0; }
+    button, input, select { font: inherit; color: inherit; }
+    button, select, summary { cursor: pointer; }
+    button:disabled { cursor: default; }
+    :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+    :is(button, input, select, a, summary, [tabindex]):focus { scroll-margin-block: 6px; }
+    [hidden] { display: none !important; }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .ic { width: 16px; height: 16px; flex: none; vertical-align: middle; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    .masthead { grid-row: 1; display: flex; align-items: center; justify-content: space-between; gap: 6px 12px; min-height: 52px; padding: 0 22px; background: var(--paper); border-bottom: 1px solid var(--line); }
+    [data-studio] [data-standalone-only] { display: none; }
+    [data-studio] .masthead { min-height: 39px; flex-wrap: wrap; padding-inline: 12px; }
+    [data-studio] .tools { margin-inline-start: auto; }
+    [data-studio] .rail-tools summary { min-height: 36px; align-content: center; }
+    .pane-switch { display: none; gap: 4px; flex-wrap: wrap; }
+    .pane-switch .text-button { min-height: 36px; padding-inline: 8px; color: var(--muted); }
+    .pane-switch [aria-pressed=true] { color: var(--action); background: var(--selected); }
+    .storage-status { grid-row: 2; padding: 4px 12px; border-bottom: 1px solid var(--line); color: var(--attention); background: var(--paper); font-size: 12px; }
+    .masthead h1 { font-size: 16px; font-weight: 700; }
+    .masthead a, summary { color: var(--muted); font-size: 12px; }
+    .masthead a { text-decoration: none; }
+    .masthead a:hover { text-decoration: underline; }
+    .tools { display: flex; align-items: center; gap: 20px; }
+    .rail-tools { position: relative; }
+    .rail-tools .study-actions { position: absolute; right: 0; top: 100%; z-index: 3; width: min(188px, calc(100vw - 24px)); padding: 6px; background: var(--paper); border: 1px solid var(--line); border-radius: 5px; }
+    .workspace { grid-row: 3; display: grid; grid-template-columns: clamp(320px, 27%, 390px) minmax(0, 1fr); min-height: 0; }
+    .work, .inspector { min-width: 0; overflow: auto; scrollbar-gutter: stable; overflow-anchor: none; }
+    .work { background: var(--sidebar); border-right: 1px solid var(--line); }
+    .folders { display: flex; align-items: center; gap: 5px; min-height: 54px; padding-inline: 16px; border-bottom: 1px solid var(--line); }
+    .folder { display: inline-flex; align-items: center; gap: 7px; min-height: 38px; padding: 4px 11px; border: 1px solid transparent; border-radius: 5px; background: none; color: var(--muted); font-weight: 700; }
+    .folder:hover { background: var(--paper); }
+    .folder[aria-current="true"] { border-color: #c7d9f7; background: var(--selected); color: var(--action); }
+    .folder .num { font-size: 11px; font-weight: 600; }
+    .toolbar { padding: 12px 12px 6px; }
+    .comparison-entries { display: flex; flex-wrap: wrap; gap: 0 9px; margin-top: 3px; }
+    .comparison-entries .text-button { min-height: 36px; }
+    .search { display: flex; align-items: center; position: relative; }
+    .search > .ic { position: absolute; left: 10px; color: var(--muted); pointer-events: none; }
+    input[type=search], select { border: 1px solid #7b8ca6; border-radius: 5px; background: var(--paper); min-height: 38px; }
+    input[type=search] { padding: 0 10px 0 34px; width: 100%; }
+    input::placeholder { color: var(--muted); }
+    .button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 38px; padding: 0 11px; border: 1px solid #7b8ca6; border-radius: 5px; background: var(--paper); font-weight: 700; white-space: nowrap; }
+    .button:hover:not(:disabled), .text-button:hover { background: var(--selected); }
+    .button:active:not(:disabled) { box-shadow: inset 0 0 0 1px currentColor; }
+    .primary { min-height: 46px; padding: 9px 16px; border-radius: 8px; color: white; background: var(--action); border-color: var(--action); font-size: 16px; }
+    .primary:hover:not(:disabled) { background: #1e4cbb; }
+    .primary:active:not(:disabled) { background: #1a43a4; box-shadow: inset 0 2px 3px #102c77; }
+    .primary:disabled { color: var(--muted); background: #edf1f7; border-color: var(--line); }
+    .text-button { background: none; border: 0; border-radius: 5px; color: var(--action); font-weight: 700; font-size: 12px; min-height: 36px; text-align: left; padding: 0 6px; }
+    table { border-collapse: collapse; width: 100%; font-size: 13px; }
+    th { text-align: left; font-weight: 620; }
+    thead { color: var(--muted); }
+    .ledger { table-layout: fixed; }
+    .ledger thead { background: #edf2fa; }
+    .ledger thead th { height: 39px; font-size: 11px; }
+    .ledger th, .ledger td { border-bottom: 1px solid var(--line); }
+    .ledger .date-col { width: 52px; }
+    .ledger .amount { width: 74px; padding-right: 14px; }
+    .check-cell { width: 44px; padding: 0; }
+    .check-target { display: grid; place-items: center; min-width: 42px; min-height: 44px; cursor: pointer; }
+    input[type=checkbox] { width: 16px; height: 16px; margin: 0; accent-color: var(--action); cursor: pointer; }
+    .ledger tbody tr:hover { background: #f0f5fc; }
+    .ledger tbody tr.selected { background: var(--selected); }
+    .ledger th[scope=row] { padding: 0; }
+    .open-record { display: flex; align-items: center; text-align: left; gap: 7px; width: 100%; min-height: 52px; padding: 4px 8px 4px 5px; border: 0; border-left: 3px solid transparent; background: none; }
+    .open-record:focus-visible { outline-offset: -3px; }
+    .open-record[aria-current=true] { border-left-color: var(--accent); }
+    .merchant { display: block; font-weight: 700; }
+    .meta { display: block; color: var(--muted); font-size: 11px; font-weight: 500; overflow-wrap: anywhere; }
+    .nowrap, .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .amount { text-align: right; font-weight: 700; }
+    .restriction, .ready { display: inline-flex; align-items: center; gap: 4px; color: var(--attention); font-size: 11px; font-weight: 650; }
+    .restriction .ic, .ready .ic { width: 13px; height: 13px; }
+    .ready { color: #245b47; }
+    .ledger tfoot td { padding: 10px 0 10px 15px; color: var(--muted); font-size: 11px; }
+    .empty, .notice:not(:empty) { padding: 14px 16px; }
+    .notice, .empty p { color: var(--muted); font-size: 12px; }
+    .inspector { display: flex; flex-direction: column; container-type: inline-size; background: var(--paper); }
+    .inspect-bar, .inspection, .move-slip, .journal { width: min(100%, 860px); margin-inline: auto; }
+    .inspect-bar { display: flex; flex: none; justify-content: space-between; align-items: center; gap: 6px 12px; min-height: 50px; padding: 5px 12px; }
+    .inspect-bar h2 { font-size: 15px; font-weight: 700; }
+    .compare-tools, .inspect-nav { display: flex; align-items: center; gap: 4px; }
+    .compare-tools { min-width: 0; }
+    .inspect-nav .button { min-width: 38px; padding: 0; }
+    .inspect-nav .button:disabled { color: var(--muted); background: transparent; border-color: var(--line); }
+    .inspect-nav .num { color: var(--muted); font-size: 11px; min-width: 34px; text-align: center; }
+    .compare-choice { position: relative; width: 210px; min-width: 0; }
+    .compare-choice select { appearance: none; width: 100%; padding: 0 23px 0 8px; font-size: 12px; color: transparent; }
+    .compare-choice option { color: var(--ink); }
+    .compare-value { position: absolute; inset: 0 23px 0 8px; display: flex; align-items: center; white-space: nowrap; pointer-events: none; font-size: 12px; }
+    .compare-choice :disabled + .compare-value { color: var(--muted); }
+    .compare-choice .ic { position: absolute; top: 50%; right: 7px; transform: translateY(-50%) rotate(90deg); pointer-events: none; }
+    .inspection { display: flex; flex: 1 0 205px; flex-direction: column; min-height: 0; }
+    .reference, .stage, .decisions { display: grid; grid-template-columns: minmax(0, 1fr); }
+    .inspection[data-pair] :is(.reference, .stage, .decisions) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .reference, .decisions { flex: none; background: var(--paper); }
+    .reference { border-block: 1px solid var(--bench-edge); }
+    .reference > div + div, .decisions > div + div { border-inline-start: 1px solid var(--bench-edge); }
+    .reference-item { display: grid; grid-template-columns: minmax(0, 1fr) 44px; }
+    .source, .zoom { min-height: 50px; border: 0; background: none; }
+    .source { display: grid; align-content: center; gap: 1px; min-width: 0; padding: 3px 7px; border-inline-start: 3px solid transparent; text-align: left; }
+    .source[aria-pressed=true] { border-inline-start-color: var(--accent); background: var(--selected); }
+    .side { margin-inline-end: 4px; color: var(--muted); font-size: 10px; }
+    .source .meta { color: var(--provenance); }
+    .source .restriction { display: block; line-height: 1.25; }
+    .source .provenance { font-size: 10px; overflow-wrap: normal; }
+    .zoom { color: var(--action); border-inline-start: 1px solid var(--line); border-block-end: 2px solid transparent; }
+    :is(.zoom, .source):hover { background: var(--selected); }
+    .zoom[aria-pressed=true] { background: var(--selected); border-block-end-color: var(--accent); }
+    :is(.source, .zoom):focus-visible, .bay:focus-visible { outline-offset: -3px; }
+    .source:active, .zoom:active { box-shadow: inset 0 0 0 1px var(--accent); }
+    .preview-empty { padding: 16px 12px; color: var(--muted); }
+    .originals { display: flex; flex: 1 1 auto; min-height: 0; }
+    .stage {
+      flex: 1;
+      min-height: 0;
       overflow: hidden;
-      clip-path: inset(50%);
-      white-space: nowrap;
+      background: linear-gradient(115deg, #e6edf4, var(--bench) 66%, #d3dfeb);
+      box-shadow: inset 0 3px 5px #2d496e25, inset 0 -1px #f5f9fc;
     }
-    @media (max-width: 480px) {
-      main {
-        width: 100%;
-        margin: 0;
-        border: 0;
-        box-shadow: none;
-        min-height: 100vh;
+    .bay { min-width: 0; min-height: 0; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; padding: 14px clamp(8px, 2vw, 22px); }
+    .bay + .bay { border-inline-start: 1px solid var(--bench-edge); }
+    .slip {
+      position: relative; width: min(100%, 300px); margin-inline: auto;
+      border: 1px solid var(--stock-edge); border-block-start-color: #fffcf2; border-block-end-color: var(--cut-edge);
+      background: var(--receipt-stock); color: var(--print);
+      box-shadow: 0 1px 1px #463a2c40, 1px 4px 7px #30496735;
+      padding: 13px 16px; font: 14px/1.35 ui-monospace, monospace; font-variant-numeric: tabular-nums;
+    }
+    .slip.roll::after {
+      content: ''; position: absolute; inset: auto 0 -1px; height: 2px; pointer-events: none;
+      background: repeating-linear-gradient(90deg, var(--cut-edge) 0 1px, var(--receipt-stock) 1px 4px);
+    }
+    .slip.invoice {
+      border-color: #b6c3d0; border-block-start-color: #fafdff; border-block-end-color: #8e9cad;
+      background: var(--invoice-stock); font-family: system-ui, sans-serif;
+      box-shadow: 0 1px #a7b4c1, 1px 3px 5px #30496738;
+    }
+    .bay[data-zoomed] .slip { width: min(100%, 370px); font-size: 18px; }
+    .slip-heading { text-align: center; }
+    .slip-heading strong { display: block; font-size: 1.1em; line-height: 1.15; text-transform: uppercase; }
+    .slip-heading small { display: block; font-size: .87em; }
+    .imprint { margin: 7px 0 5px; padding: 4px 0; border-block: 1px dashed var(--cut-edge); }
+    .slip-line { display: flex; justify-content: space-between; align-items: baseline; gap: 4px; }
+    .slip-line + .slip-line { margin-top: 2px; }
+    .slip-line > :last-child { white-space: nowrap; }
+    .imprint strong, .imprint time { font-size: 1.12em; }
+    mark { color: var(--difference-ink); background: var(--difference); padding-inline: .13em; }
+    .slip-total { margin-top: 6px; padding-top: 5px; border-top: 1px dashed var(--cut-edge); }
+    .decisions { border-block: 1px solid var(--bench-edge); }
+    .paper-choice { display: flex; align-items: stretch; min-height: 44px; }
+    .paper-choice > * { flex: 1 1 0; justify-content: center; border-radius: 0; border-block-end: 2px solid transparent; }
+    .paper-check { display: inline-flex; align-items: center; gap: 5px; min-height: 44px; padding-inline: 4px; cursor: pointer; white-space: nowrap; font-size: 12px; font-weight: 700; }
+    .paper-check:has(input:checked), .paper-choice [aria-pressed=true] { background: var(--selected); border-block-end-color: var(--accent); }
+    .paper-choice :is(button, input):focus-visible { outline-offset: -2px; }
+    .decision-outcome { display: grid; place-items: center; min-height: 44px; padding: 3px 4px; text-align: center; font-size: 12px; }
+    .decision-outcome .restriction { justify-content: center; }
+    @media (prefers-reduced-motion: no-preference) {
+      html:not([data-window-inactive]) :is(.source, .zoom, .paper-choice > *) { transition: background-color 140ms ease, border-color 140ms ease; }
+    }
+    .slip-items { padding-block: 5px; }
+    .move-slip { flex: none; min-width: 0; border: 1px solid var(--bench-edge); border-radius: 5px; }
+    .inspector[data-batch-review] :is(.inspect-bar, .inspection) { display: none; }
+    .move-head { display: flex; align-items: center; justify-content: space-between; gap: 6px 14px; flex-wrap: wrap; padding: 9px 12px; border-bottom: 1px solid var(--line); background: var(--selected); }
+    .move-head h2 { font-size: 14px; }
+    .move-route { display: flex; align-items: center; gap: 6px; color: var(--action); font-weight: 700; }
+    .move-lines { margin: 0; padding: 0; list-style: none; }
+    .move-line, .line-detail { display: grid; grid-template-rows: 0fr; }
+    .move-line { opacity: 0; transform: translateY(-3px); overflow-anchor: none; }
+    .move-line[data-listed] { grid-template-rows: 1fr; opacity: 1; transform: none; }
+    .move-line > div, .line-detail > div { min-height: 0; overflow: hidden; }
+    .line-entry { border-bottom: 1px solid var(--line); padding: 7px 12px; }
+    .move-line[data-unavailable] .line-entry { border-inline-start: 3px solid var(--attention); padding-inline-start: 9px; }
+    .line-facts { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .8fr) minmax(0, 1fr) auto; gap: 4px 12px; align-items: baseline; font-size: 13px; }
+    .line-facts .num:last-child { justify-self: end; font-weight: 700; }
+    .line-source { color: var(--provenance); font-size: 12px; }
+    .move-slip[data-reviewing] .line-detail { grid-template-rows: 1fr; }
+    .line-outcome { padding-top: 4px; font-size: 12px; }
+    .line-outcome p { color: var(--muted); }
+    .move-summary { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 8px 12px; color: var(--muted); font-size: 12px; }
+    .move-summary strong { color: var(--ink); }
+    .review-summary:not(:empty) { margin: 0 12px 8px; font-size: 12px; }
+    .review-summary.blocked { color: var(--attention); font-weight: 650; }
+    .move-controls {
+      grid-row: 4;
+      display: grid;
+      grid-template: "slip actions" auto / minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 0 8px;
+      min-width: 0;
+      padding: 7px 12px;
+      border-top: 1px solid var(--bench-edge);
+      background: var(--sidebar);
+    }
+    .filing-links { grid-area: slip; display: flex; flex-wrap: wrap; align-items: center; gap: 0 6px; }
+    .move-controls .jump-move { min-height: 36px; }
+    .move-controls .review-actions { grid-area: actions; display: flex; flex-wrap: wrap; justify-content: end; gap: 6px; }
+    .move-controls .button { min-height: 46px; white-space: normal; }
+    #cancel:focus { outline: 2px solid var(--focus); outline-offset: 2px; }
+    @media (prefers-reduced-motion: no-preference) {
+      html:not([data-window-inactive]) .inspector:not([data-batch-review]) .move-line { transition: grid-template-rows 160ms ease, opacity 120ms ease, transform 160ms ease; }
+      html:not([data-window-inactive]) .line-detail { transition: grid-template-rows 160ms ease; }
+      @starting-style {
+        html:not([data-window-inactive]) .inspector:not([data-batch-review]) .move-line[data-listed] { grid-template-rows: 0fr; opacity: 0; transform: translateY(-3px); }
       }
-      header {
-        padding-block: 19px;
-      }
-      .work {
-        padding-top: 14px;
-      }
-      .record {
-        grid-template-columns: 18px minmax(0, 1fr) auto;
-        gap: 9px;
-      }
-      .paper {
-        display: none;
-      }
-      .identity {
-        grid-column: 2;
-      }
-      #targets .identity {
-        grid-column: 1;
-      }
-      .actions button,
-      nav button {
-        min-height: 44px;
-      }
+    }
+    .journal { flex: none; border: 1px solid var(--line); border-radius: 5px; }
+    .journal-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 12px; background: #edf2fa; }
+    .journal-head h2 { font-size: 14px; }
+    .journal td, .journal th { border-top: 1px solid var(--line); padding: 8px 5px; overflow-wrap: anywhere; }
+    .journal-actions { display: flex; align-items: center; gap: 6px; }
+    .journal tr > :first-child { padding-left: 12px; }
+    .journal tr > :last-child { padding-right: 12px; }
+    @media (max-width: 820px) {
+      .workspace { grid-template-columns: minmax(0, 1fr); }
+      .work { border-right: 0; }
+      [data-compact] .pane-switch { display: flex; }
+      .pane-switch .text-button { min-height: 40px; }
+      .masthead { min-height: 40px; padding-inline: 8px; }
+      .button, input[type=search], select, summary, .folder { min-height: 44px; }
+      summary { align-content: center; }
+      .inspect-bar .button, .inspect-bar select { min-height: 40px; }
+      .inspect-nav .button { min-width: 40px; }
+    }
+    @container (min-width: 521px) {
+      .inspection[data-pair] .stage[data-zoom="left"] { grid-template-columns: 1.55fr 1fr; }
+      .inspection[data-pair] .stage[data-zoom="right"] { grid-template-columns: 1fr 1.55fr; }
+    }
+    @container (max-width: 520px) {
+      .inspect-bar { min-height: 44px; padding: 2px 6px; }
+      .inspect-bar h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      .compare-tools { flex: 1; }
+      .compare-choice { width: auto; flex: 1; }
+      .work, .inspector { scrollbar-gutter: auto; }
+      .bay { padding: 6px; }
+      .slip { padding: 8px 6px; font-size: 11px; }
+      .imprint { margin-block: 4px; }
+      .inspection[data-pair] .stage[data-zoom] { grid-template-columns: minmax(0, 1fr); }
+      .stage[data-zoom] .bay:not([data-zoomed]) { display: none; }
+      .bay[data-zoomed] { padding-inline: 14px; }
+      .bay[data-zoomed] .slip { font-size: 16px; }
+      .source { padding-inline: 5px 2px; }
+      .line-facts { gap: 4px 8px; }
+    }
+    @media (max-width: 550px) {
+      .tools { gap: 6px; }
+      .masthead a { display: none; }
+      :root:not([data-studio]) .masthead h1 { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+      .move-controls { gap: 0 4px; padding: 4px 6px; }
+      .move-controls .button { padding-inline: 7px; font-size: 12px; }
+      .move-controls .jump-move { line-height: 1.25; }
+      .study-actions .text-button { min-height: 44px; }
+      .line-facts { grid-template-columns: minmax(0, 1fr) auto; }
+      .work, .inspector { scrollbar-gutter: auto; }
+      .journal-head { flex-wrap: wrap; }
+      .journal table { table-layout: fixed; }
+      .journal :is(th, td):first-child { width: 32%; }
+      .journal :is(th, td):nth-child(2) { width: 16%; white-space: normal; }
+      .journal :is(th, td):last-child { width: 23%; white-space: normal; }
+      .journal td, .journal th { font-size: 12px; }
     }
     @media (forced-colors: active) {
-      .record:has(:checked),
-      nav [aria-pressed="true"] {
-        outline: 1px solid Highlight;
-      }
-    }
-    header {
-      position: relative;
-      isolation: isolate;
-      overflow: hidden;
-      padding-block: clamp(28px, 5vw, 52px);
-    }
-    header::after {
-      content: "";
-      position: absolute;
-      width: 38%;
-      inset: 0 0 0 auto;
-      z-index: -1;
-      opacity: 0.21;
-      background: repeating-linear-gradient(115deg, transparent 0 8px, #97bea1 8px 9px);
-    }
-    h1 {
-      font-size: clamp(40px, 6.5vw, 67px);
-      letter-spacing: -0.025em;
-    }
-    nav button {
-      font-weight: 550;
-    }
-    .paper {
-      transform: rotate(-4deg);
-    }
-    .identity strong {
-      font-weight: 650;
-      letter-spacing: -0.015em;
-    }
-    .amount {
-      font-variant-numeric: tabular-nums;
-    }
-    @media (max-width: 480px) {
-      header {
-        padding-block: 24px;
-      }
-      h1 {
-        font-size: 42px;
-      }
+      .compare-choice select { forced-color-adjust: none; background: Canvas; border-color: ButtonText; }
+      .compare-choice option { color: CanvasText; }
+      .compare-choice :disabled + .compare-value { color: GrayText; }
+      .stage, .slip, .slip.invoice { border-color: CanvasText; box-shadow: none; }
+      .slip.roll::after { background: none; border-block-end: 1px dotted CanvasText; }
+      :is(.folder, .open-record)[aria-current=true], .source[aria-pressed=true], .paper-choice [aria-pressed=true], .zoom[aria-pressed=true] { border-color: Highlight; }
+      :is(.folder, .open-record):not([aria-current=true]), .source[aria-pressed=false] { border-inline-start-color: Canvas; }
+      :focus-visible { outline-color: Highlight; }
+      #cancel:focus { outline-color: Highlight; }
+      mark { outline: 1px solid CanvasText; }
     }
   </style>
-  <main>
-    <header>
-      <span class="mark" aria-hidden="true"></span>
-      <h1>Receipt library</h1>
-    </header>
-    <nav aria-label="Folders">
-      <button id="inbox">Inbox <small id="inboxTotal"></small></button
-      ><button id="expenses">Expenses <small id="expensesTotal"></small></button>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="sr" aria-hidden="true">
+    <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M4 15 7 5h10l3 10v4H4Zm0 0h5l1 2h4l1-2h5"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6h7l2 2h9v11H3Z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><path d="M7 10V8a5 5 0 0 1 10 0v2m-5 4v2"/><rect x="5" y="10" width="14" height="11" rx="2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></symbol>
+    <symbol id="i-zoom-in" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5M7 10h6m-3-3v6"/></symbol>
+    <symbol id="i-zoom-out" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5M7 10h6"/></symbol>
+  </svg>
+  <header class="masthead">
+    <h1 data-standalone-only>Receipt library</h1>
+    <nav class="pane-switch" aria-label="Work area">
+      <button class="text-button" id="registerPane" aria-controls="register" aria-pressed="true">Register</button>
+      <button class="text-button" id="comparePane" aria-controls="inspector" aria-pressed="false">Compare</button>
     </nav>
-    <div class="work">
-      <div class="searchbox">
-        <span class="glass" aria-hidden="true"></span
-        ><label for="query" class="sr">Search this folder</label
-        ><input id="query" type="search" placeholder="Search by merchant, date or filename" />
-      </div>
-      <div class="scope">
-        <span id="scopeCount"></span><span>Listed total <strong id="sum"></strong></span>
-      </div>
-      <ul id="items" aria-label="Receipts"></ul>
-      <div id="empty"></div>
-      <div class="actions">
-        <span id="count"></span><button id="review" class="primary">Review move</button>
-      </div>
-      <section id="receipt" aria-label="Last move"></section>
-      <p id="notice" role="status"></p>
-    </div>
-    <dialog id="confirm" aria-labelledby="prompt">
-      <h2 id="prompt">Move to Expenses?</h2>
-      <p id="summary"></p>
-      <ul id="targets"></ul>
-      <details>
+    <div class="tools">
+      <details class="rail-tools" id="study">
         <summary>Study controls</summary>
-        <button id="updateReview">Simulate library update</button>
+        <div class="study-actions"><button class="text-button" id="sync">Simulate library update</button><button class="text-button" id="reset">Reset example</button></div>
       </details>
-      <div class="actions">
-        <button id="cancel" autofocus>Cancel</button
-        ><button id="move" class="primary">Move to Expenses</button>
+      <details class="rail-tools" id="reviewStudy" hidden>
+        <summary>Study controls</summary>
+        <div class="study-actions"><button class="text-button" id="updateReview">Simulate library update</button></div>
+      </details>
+      <a href="index.html" data-standalone-only>All interface studies</a>
+    </div>
+  </header>
+  <p class="storage-status" id="storageStatus" role="status" hidden></p>
+  <main class="workspace" aria-label="Receipt library">
+    <section class="work" id="register" aria-label="Receipt register">
+      <nav class="folders" aria-label="Folders">
+        <button class="folder" id="inbox"><svg class="ic" aria-hidden="true"><use href="#i-inbox"/></svg> Inbox <span class="num" id="inboxTotal"></span></button>
+        <button class="folder" id="expenses"><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg> Expenses <span class="num" id="expensesTotal"></span></button>
+      </nav>
+      <div class="toolbar">
+        <label class="search"><span class="sr">Search receipts</span><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><input id="query" type="search" placeholder="Search receipts" autocomplete="off"></label>
+        <div class="comparison-entries" id="comparisonEntries">
+          <button class="text-button" id="juniper">Find Juniper receipts</button>
+          <button class="text-button" id="matchingPair">Compare matching Elm receipts</button>
+        </div>
       </div>
-    </dialog>
-    <details>
-      <summary>Study controls</summary>
-      <button id="sync">Simulate a library update</button> <button id="reset">Reset example</button>
-    </details>
-    <footer style="padding: 12px clamp(16px, 5%, 40px); font-size: 14px">
-      <a href="index.html" style="color: var(--teal)">All interface studies</a>
-    </footer>
+      <table class="ledger" aria-label="Receipts">
+        <thead><tr><th class="check-cell" id="checkHead"><label class="check-target"><span class="sr">Select all listed receipts</span><input type="checkbox" id="all"></label></th><th scope="col">Merchant / file</th><th scope="col" class="date-col">Date</th><th scope="col" class="amount">Amount</th></tr></thead>
+        <tbody id="items"></tbody>
+        <tfoot><tr><td id="scopeCount" colspan="3"></td><td class="amount num" id="sum" aria-label="Listed total"></td></tr></tfoot>
+      </table>
+      <div class="empty" id="empty" hidden><strong id="emptyTitle"></strong><p id="emptyHint"></p><button class="text-button" id="clear">Clear search</button></div>
+      <p class="notice" id="notice" role="status"></p>
+    </section>
+    <section class="inspector" id="inspector" aria-labelledby="previewTitle">
+      <header class="inspect-bar">
+        <h2 id="previewTitle" tabindex="-1">Receipt preview</h2>
+        <div class="compare-tools" id="previewNav">
+          <div class="compare-choice">
+            <select id="compare" aria-label="Compare with receipt"></select>
+            <span class="compare-value num" id="compareValue" aria-hidden="true"></span>
+            <svg class="ic" aria-hidden="true"><use href="#i-next"/></svg>
+          </div>
+          <div class="inspect-nav"><button class="button" id="previous" aria-label="Previous receipt"><svg class="ic" aria-hidden="true"><use href="#i-prev"/></svg></button><span id="position" class="num"></span><button class="button" id="next" aria-label="Next receipt"><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button></div>
+        </div>
+      </header>
+      <div class="inspection" id="inspection">
+        <div class="reference" id="evidence"></div>
+        <div class="originals" id="originals" hidden><div class="stage" id="stage"></div></div>
+        <div class="decisions" id="decisions" aria-label="Filing decisions" hidden></div>
+      </div>
+      <section class="move-slip" id="selectionActions" aria-labelledby="slipTitle" hidden>
+        <header class="move-head">
+          <h2 id="slipTitle" tabindex="-1">Move slip</h2>
+          <p class="move-route">Inbox <svg class="ic" aria-label="to" role="img"><use href="#i-arrow"/></svg> Expenses</p>
+          <button class="text-button" data-back-to-originals>Back to originals</button>
+        </header>
+        <ul class="move-lines" id="targets" role="list" aria-label="Move targets"></ul>
+        <div class="move-summary" id="count" aria-live="polite"><span id="batchTotal"></span><strong class="num" id="batchAmount"></strong></div>
+        <p class="review-summary" id="summary" role="status"></p>
+      </section>
+      <section class="journal" id="receipt" aria-label="Last move" hidden>
+        <header class="journal-head">
+          <h2 id="resultTitle" tabindex="-1"></h2>
+          <div class="journal-actions"><button class="button" id="undo">Undo last move</button><button class="text-button" data-back-to-originals>Back to originals</button></div>
+        </header>
+        <table aria-label="Move outcomes"><tbody id="moveOutcomes"></tbody></table>
+      </section>
+    </section>
   </main>
+  <footer class="move-controls" id="moveControls" aria-label="Filing commands">
+    <div class="filing-links">
+      <button class="text-button jump-move" id="jumpMove" aria-controls="selectionActions" aria-expanded="false" hidden></button>
+      <button class="text-button jump-move" id="lastMove" aria-controls="receipt" aria-expanded="false" hidden>View last move</button>
+    </div>
+    <div class="review-actions">
+      <button class="button primary" id="review" disabled>Review move <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      <button class="button" id="cancel" hidden>Cancel</button>
+      <button class="button primary" id="move" hidden>Move to Expenses</button>
+    </div>
+  </footer>
+  <script src="studio/app-bridge.js"></script>
   <script>
-    const originals = [
-      { id: "r1", name: "Receipt.jpg", merchant: "Juniper Cafe", date: "May 12", amount: "$18.40" },
-      { id: "r2", name: "Receipt.jpg", merchant: "North Rail", date: "May 13", amount: "$42.00" },
-      {
-        id: "r3",
-        name: "Receipt.jpg",
-        merchant: "Juniper Cafe",
-        date: "May 14",
-        amount: "$11.80",
-        locked: true,
-      },
-      {
-        id: "r4",
-        name: "Invoice.jpg",
-        merchant: "Studio Supply",
-        date: "May 14",
-        amount: "$26.50",
-      },
+    const records = [
+      { id: 'r1', ref: 'RC-1042', name: 'Receipt.jpg', merchant: 'Juniper Cafe', day: 12, cents: 1840, kind: 'Sales receipt', source: 'Camera upload', lines: [['2 × Flat white', 960], ['Breakfast roll', 700], ['Sales tax', 180]] },
+      { id: 'r2', ref: 'RC-1043', name: 'Receipt.jpg', merchant: 'North Rail', day: 13, cents: 4200, kind: 'Rail ticket', source: 'Email attachment', lines: [['Central → North', 3600], ['Seat reservation', 600]] },
+      { id: 'r3', ref: 'RC-1044', name: 'Receipt.jpg', merchant: 'Juniper Cafe', day: 14, cents: 1180, kind: 'Sales receipt', source: 'Shared copy', locked: true, lines: [['Cappuccino', 450], ['Almond pastry', 620], ['Sales tax', 110]] },
+      { id: 'r4', ref: 'RC-1045', name: 'Invoice.jpg', merchant: 'Studio Supply', day: 14, cents: 2650, kind: 'Paid invoice', source: 'Email attachment', lines: [['A4 tracing pad', 1600], ['Drafting pencils', 800], ['Sales tax', 250]] },
+      { id: 'r5', ref: 'RC-1046', name: 'Receipt.jpg', merchant: 'Juniper Cafe', day: 15, cents: 1840, kind: 'Sales receipt', source: 'Camera upload', lines: [['2 × Cold brew', 1080], ['Banana bread', 600], ['Sales tax', 160]] },
+      { id: 'r6', ref: 'RC-1047', name: 'Parking.pdf', merchant: 'Municipal Parking', day: 15, cents: 875, kind: 'Parking receipt', source: 'Email attachment', lines: [['West Garage · 2 h', 800], ['City parking tax', 75]] },
+      { id: 'r7', ref: 'RC-1048', name: 'Job-614.pdf', merchant: 'Harbor Print', day: 16, cents: 9650, kind: 'Paid invoice', source: 'Email attachment', lines: [['48 × A3 proof', 7200], ['Saddle stitching', 1650], ['Sales tax', 800]] },
+      { id: 'r8', ref: 'RC-1049', name: 'Receipt.jpg', merchant: 'Elm Hardware', day: 16, cents: 2376, kind: 'Sales receipt', source: 'Camera upload', lines: [['Masking tape', 550], ['Utility blades', 849], ['Picture hooks', 799], ['Sales tax', 178]] },
+      { id: 'r9', ref: 'RC-1050', name: 'Trip-0758.pdf', merchant: 'City Taxi', day: 17, cents: 3410, kind: 'Journey receipt', source: 'Email attachment', lines: [['Metered fare', 2860], ['Station surcharge', 250], ['Tip', 300]] },
+      { id: 'r10', ref: 'RC-1051', name: 'Order-2634.pdf', merchant: 'Market Deli', day: 17, cents: 7450, kind: 'Paid invoice', source: 'Email attachment', lines: [['Lunch trays', 5760], ['Delivery', 1050], ['Sales tax', 640]] },
+      { id: 'r11', ref: 'RC-1052', name: 'Receipt.jpg', merchant: 'Parcel Counter', day: 18, cents: 1550, kind: 'Sales receipt', source: 'Camera upload', lines: [['Tracked parcel', 1320], ['Mailer', 220], ['Sales tax', 10]] },
+      { id: 'r12', ref: 'RC-1053', name: 'Receipt.jpg', merchant: 'Elm Hardware', day: 18, cents: 2376, kind: 'Sales receipt', source: 'Camera upload', lines: [['Cutting mat', 1599], ['Measuring tape', 599], ['Sales tax', 178]] },
+      { id: 'r13', ref: 'RC-1054', name: 'Receipt.jpg', merchant: 'Elm Hardware', day: 16, cents: 2376, kind: 'Sales receipt', source: 'Camera upload', lines: [['Masking tape', 550], ['Utility blades', 849], ['Picture hooks', 799], ['Sales tax', 178]] },
     ];
-    const initial = {
-      folder: "Inbox",
-      query: "",
-      selected: [],
-      moved: [],
-      last: null,
-      updated: false,
-      pending: null,
+    const byId = new Map(records.map(record => [record.id, record]));
+    const elmPair = ['r8', 'r13'];
+    const imprint = {
+      r1: ['08:16:42', 'JC-0317'],
+      r3: ['10:28:42', 'JC-0582'],
+      r5: ['08:07:52', 'JC-0646'],
+      r8: ['08:24:19', 'EH-0821'],
+      r13: ['14:37:05', 'EH-0893'],
     };
-    const storageKey = "pstack.receipt-study.v1";
-    let state = structuredClone(initial);
+    const initial = () => ({ folder: 'Inbox', query: '', selected: [], kept: [], moved: [], last: null, updated: false, pending: null, reviewPair: null, preview: 'r1', comparison: null, pane: 'register' });
+    const storageKey = 'pstack.receipt-study.v1';
+    let state = initial();
+    let storage;
+    const el = id => document.getElementById(id);
+    function storageUnavailable() {
+      storage = null;
+      const notice = el('storageStatus');
+      notice.hidden = false;
+      notice.textContent = 'Changes stay in this window and won’t be restored after reload.';
+    }
     try {
-      state = JSON.parse(sessionStorage.getItem(storageKey)) || state;
-    } catch {}
-    function library() {
-      if (!state.updated) return originals;
-      return [
-        {
-          id: "r5",
-          name: "Receipt.jpg",
-          merchant: "Juniper Cafe",
-          date: "May 15",
-          amount: "$18.40",
-        },
-        ...originals.filter((r) => r.id !== "r1"),
-      ];
+      storage = window.sessionStorage;
+      const saved = JSON.parse(storage.getItem(storageKey));
+      if (saved) state = { ...state, ...saved };
+    } catch { storageUnavailable(); }
+
+    const narrow = matchMedia('(max-width: 820px)');
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    let zoomed = null;
+    let zoomMotion = null;
+    let detailView = null;
+    const panes = { register: el('register'), compare: el('inspector') };
+    const paneScroll = { register: 0, compare: 0 };
+    function layoutPanes() {
+      const compact = narrow.matches;
+      const focused = document.hasFocus() ? document.activeElement : null;
+      document.documentElement.toggleAttribute('data-compact', compact);
+      for (const [name, pane] of Object.entries(panes)) {
+        const button = el(`${name}Pane`);
+        const hide = compact && state.pane !== name;
+        button.setAttribute('aria-pressed', String(!hide));
+        if (hide && !pane.hidden) {
+          paneScroll[name] = pane.scrollTop;
+          const needsFocus = pane.contains(focused);
+          pane.hidden = true;
+          if (needsFocus) button.focus({ preventScroll: true });
+        } else if (!hide && pane.hidden) {
+          pane.hidden = false;
+          pane.scrollTop = paneScroll[name];
+        }
+      }
+      if (!compact && focused === el('registerPane')) el('query').focus();
+      if (!compact && focused === el('comparePane')) focusActiveSource();
+      if (state.pending) syncMoveButton();
     }
-    const el = (id) => document.getElementById(id);
-    function save() {
-      try {
-        sessionStorage.setItem(storageKey, JSON.stringify(state));
-      } catch {}
+    function showPane(name) {
+      state.pane = name;
+      layoutPanes();
     }
-    function description(r) {
-      return [r.name, r.merchant, r.date, r.amount].join(" · ");
+    function needsBatchReview() {
+      return state.pending?.some(({ id }) => !state.reviewPair.includes(id)) ?? false;
     }
-    function visible() {
-      return library().filter(
-        (r) =>
-          state.moved.includes(r.id) === (state.folder === "Expenses") &&
-          description(r).toLowerCase().includes(state.query.toLowerCase().trim()),
-      );
+    function batchEvidenceVisible() {
+      return !needsBatchReview() || (detailView === 'selectionActions' && !panes.compare.hidden);
     }
-    function selected() {
-      return visible().filter((r) => state.selected.includes(r.id));
+    function setDetail(id) {
+      detailView = id;
+      const batch = id === 'selectionActions' && needsBatchReview();
+      panes.compare.toggleAttribute('data-batch-review', batch);
+      panes.compare.setAttribute('aria-labelledby', batch ? 'slipTitle' : 'previewTitle');
+      el('selectionActions').hidden = id !== 'selectionActions';
+      el('receipt').hidden = id !== 'receipt' || !state.last;
+      el('jumpMove').setAttribute('aria-expanded', String(id === 'selectionActions'));
+      el('lastMove').setAttribute('aria-expanded', String(id === 'receipt'));
+      if (!id || batch) panes.compare.scrollTop = 0;
+      if (state.pending) syncMoveButton();
     }
-    function setCount() {
-      const n = selected().length;
-      el("count").textContent = n ? n + " selected in " + state.folder : "No receipts selected";
-      el("review").disabled = !n;
-      el("review").hidden = state.folder !== "Inbox";
+    const formatter = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+    const money = cents => formatter.format(cents / 100);
+    const date = record => `May ${record.day}`;
+    const library = () => records.filter(record => record.id !== (state.updated ? 'r1' : 'r5'));
+    const inFolder = record => state.moved.includes(record.id) === (state.folder === 'Expenses');
+    const identity = record => `${record.merchant}, ${date(record)}, ${money(record.cents)}, ${record.name}, ${record.ref}`;
+    const matchesQuery = record => `${record.name} · ${record.merchant} · ${date(record)} · ${money(record.cents)} · ${record.ref}${imprint[record.id] ? ` · ${imprint[record.id].join(' · ')}` : ''}`.toLowerCase().includes(state.query.trim().toLowerCase());
+    const visible = (current = library()) => current.filter(record => inFolder(record) && matchesQuery(record));
+    const isRemoved = record => state.updated && record.id === 'r1';
+    const inspectionRows = rows => {
+      const removed = byId.get('r1');
+      return isRemoved(removed) && state.pending?.some(({ id }) => id === removed.id) && matchesQuery(removed)
+        ? [removed, ...rows] : rows;
+    };
+    const sum = rows => rows.reduce((total, record) => total + record.cents, 0);
+    const save = () => {
+      if (!storage) return;
+      try { storage.setItem(storageKey, JSON.stringify(state)); } catch { storageUnavailable(); }
+    };
+    const icon = name => `<svg class="ic" aria-hidden="true"><use href="#i-${name}"/></svg>`;
+    const fileLabel = record => `<span class="merchant">${record.merchant}</span><span class="meta">${record.name} · <span class="num">${record.ref}</span></span>`;
+    const amountCell = record => `<td class="amount num">${money(record.cents)}</td>`;
+    const dateCell = record => `<td class="nowrap">${date(record)}</td>`;
+    const warning = (name, glyph = 'lock') => `<span class="restriction">${glyph ? icon(glyph) : ''}${name}</span>`;
+    const ready = name => `<span class="ready">${icon('check')}${name}</span>`;
+
+    const slipRows = new Map();
+    function moveRow(record) {
+      let row = slipRows.get(record.id);
+      if (row) return row;
+      row = document.createElement('li');
+      row.className = 'move-line';
+      row.id = `move-${record.ref}`;
+      row.dataset.id = record.id;
+      row.innerHTML = `<div><div class="line-entry">
+        <div class="line-facts"><div><strong class="num">${record.ref}</strong><span class="meta">${record.merchant} · ${record.name}</span></div>
+          <time class="nowrap">${date(record)}</time><span class="line-source">${record.source}</span><span class="num">${money(record.cents)}</span></div>
+        <div class="line-detail" aria-hidden="true"><div><div class="line-outcome"></div></div></div>
+      </div></div>`;
+      const next = records.slice(records.indexOf(record) + 1).find(({ id }) => slipRows.has(id));
+      el('targets').insertBefore(row, next ? slipRows.get(next.id) : null);
+      slipRows.set(record.id, row);
+      return row;
     }
+
+    function drawMoveSlip(selected, current) {
+      const reviewing = state.pending !== null;
+      const targets = reviewing ? state.pending.map(({ id }) => byId.get(id)) : selected;
+      const { stale, done, failed } = assessMove(targets, current);
+      const showing = new Set(targets.map(record => record.id));
+      for (const [id, row] of slipRows) {
+        if (showing.has(id)) continue;
+        row.removeAttribute('data-listed');
+        row.setAttribute('aria-hidden', 'true');
+      }
+      for (const record of targets) {
+        const row = moveRow(record);
+        const detail = row.querySelector('.line-detail');
+        const removed = isRemoved(record);
+        row.toggleAttribute('data-unavailable', removed);
+        if (reviewing) {
+          detail.querySelector('.line-outcome').innerHTML = removed
+            ? `${warning('No longer available', '')}<p>A library update removed this original. Replacement RC-1046 (May 15) is not selected.</p>`
+            : record.locked
+              ? `${warning('Read-only · stays in Inbox')}<p>The shared copy does not allow moves.</p>`
+              : stale ? 'Not moved' : ready('Moves to Expenses');
+        }
+        detail.setAttribute('aria-hidden', String(!reviewing));
+        row.removeAttribute('aria-hidden');
+        row.setAttribute('data-listed', '');
+      }
+      el('selectionActions').toggleAttribute('data-reviewing', reviewing);
+      el('batchTotal').textContent = targets.length ? `${targets.length} ${reviewing ? 'under review' : 'selected'}` : 'No receipts selected';
+      el('batchAmount').textContent = `To move ${money(stale ? 0 : sum(done))}`;
+      el('summary').classList.toggle('blocked', stale || !done.length);
+      el('summary').textContent = !reviewing ? ''
+        : stale ? 'Nothing moved. Cancel to review the remaining selection.'
+        : !done.length ? 'All selected receipts are read-only. Cancel to choose a movable receipt.'
+        : `${done.length} to move${failed.length ? ` · ${failed.length} to leave in Inbox` : ''}`;
+      syncMoveButton({ stale, done });
+      el('review').disabled = !selected.length;
+      el('review').hidden = reviewing || state.folder !== 'Inbox';
+      el('cancel').hidden = !reviewing;
+      el('move').hidden = !reviewing;
+      el('reviewStudy').hidden = !reviewing;
+      el('study').hidden = reviewing;
+      if (!reviewing) el('reviewStudy').open = false;
+      el('jumpMove').hidden = !targets.length;
+      el('lastMove').hidden = reviewing || !state.last;
+      el('jumpMove').textContent = reviewing && stale ? 'Move slip · RC-1042 removed'
+        : reviewing ? `${needsBatchReview() ? 'View targets' : 'Move slip'} · ${done.length} to Expenses${failed.length ? `, ${failed.length} stay` : ''}`
+        : `View move slip (${targets.length})`;
+      if (!targets.length && detailView === 'selectionActions') setDetail(null);
+      return { stale, done };
+    }
+
+    function drawSelection(rows, current = library()) {
+      const selected = rows.filter(record => state.selected.includes(record.id));
+      const reviewing = state.pending !== null;
+      el('query').readOnly = reviewing;
+      el('expenses').disabled = reviewing;
+      el('inbox').disabled = reviewing;
+      el('juniper').disabled = reviewing;
+      el('matchingPair').disabled = reviewing;
+      el('clear').disabled = reviewing;
+      el('undo').disabled = reviewing;
+      el('all').checked = rows.length > 0 && selected.length === rows.length;
+      el('all').indeterminate = selected.length > 0 && selected.length < rows.length;
+      el('all').disabled = reviewing || !rows.length;
+      for (const row of el('items').rows) {
+        const check = row.querySelector('input');
+        if (!check) continue;
+        check.checked = state.selected.includes(row.dataset.id);
+        check.disabled = reviewing;
+        row.classList.toggle('selected', check.checked);
+      }
+      const { stale, done } = drawMoveSlip(selected, current);
+      for (const slot of el('decisions').children) {
+        const id = slot.dataset.id;
+        const record = byId.get(id);
+        const choice = slot.querySelector('.paper-choice');
+        const outcome = slot.querySelector('.decision-outcome');
+        if (choice) {
+          choice.hidden = reviewing;
+          choice.querySelector('input').checked = state.selected.includes(id);
+          choice.querySelector('button').setAttribute('aria-pressed', String(state.kept.includes(id)));
+        }
+        outcome.hidden = Boolean(choice) && !reviewing;
+        if (outcome.hidden) continue;
+        outcome.innerHTML = state.folder === 'Expenses' ? 'In Expenses'
+          : isRemoved(record) ? warning('No longer available', '')
+          : record.locked ? warning('Read-only · stays in Inbox')
+          : done.includes(record) ? (stale ? 'Move blocked' : ready('To Expenses'))
+          : state.kept.includes(id) ? 'Kept in Inbox' : 'Not in this move';
+      }
+    }
+
+    function documentView(record, side) {
+      const stock = record.kind.includes('invoice') ? ' invoice' : record.kind === 'Sales receipt' ? ' roll' : '';
+      const [time, number] = imprint[record.id] ?? [];
+      return `<div class="bay" id="source-${record.id}" data-side="${side}" tabindex="0" role="region" aria-label="${side ? `${side} original` : 'Original'}, ${identity(record)}">
+        <figure class="slip${stock}">
+          <figcaption class="slip-heading"><strong>${record.merchant}</strong><small>${record.kind}</small></figcaption>
+          <div class="imprint">
+            <div class="slip-line"><span>Date</span><time>${date(record)}</time></div>
+            ${time ? `<div class="slip-line"><span>Time</span><strong>${time}</strong></div><div class="slip-line"><span>Receipt #</span><strong>${number}</strong></div>` : ''}
+          </div>
+          <div class="slip-items">${record.lines.map(([name, cents]) => `<div class="slip-line"><span>${name}</span><span>${money(cents)}</span></div>`).join('')}</div>
+          <div class="slip-line slip-total"><span>Total · USD</span><strong>${money(record.cents)}</strong></div>
+        </figure>
+      </div>`;
+    }
+    const emphasize = (value, differs) => differs ? `<mark>${value}</mark>` : value;
+    function referenceView(record, side, other) {
+      return `<div class="reference-item">
+        <button class="source" data-source="${record.id}" aria-controls="source-${record.id}" title="${record.name} · ${record.source}">
+          <strong class="num">${side ? `<span class="side" aria-hidden="true">${side[0].toUpperCase()}</span>` : ''}${record.ref}</strong>
+          <span class="meta">${emphasize(date(record), other && record.day !== other.day)} · ${emphasize(money(record.cents), other && record.cents !== other.cents)}</span>
+          <span class="sr">${record.name}${record.locked ? ` · ${record.source}` : ''}</span>
+          ${isRemoved(record) ? warning('Cached original', '') : record.locked ? warning('Read-only') : `<span class="meta provenance">${record.source}</span>`}
+        </button>
+        <button class="zoom" data-zoom="${record.id}" aria-controls="source-${record.id}"></button>
+      </div>`;
+    }
+    function decisionView(record) {
+      const editable = state.folder === 'Inbox' && !isRemoved(record);
+      return `<div data-id="${record.id}">
+        ${editable ? `<div class="paper-choice" role="group" aria-label="Filing decision for ${record.ref}">
+          <button class="text-button" data-keep="${record.id}" aria-label="Keep ${record.ref} in Inbox">Keep</button>
+          <label class="paper-check"><input type="checkbox" value="${record.id}" aria-label="Include ${identity(record)} in move">Include</label>
+        </div>` : ''}
+        <div class="decision-outcome" role="status"></div>
+      </div>`;
+    }
+    function comparisonView(listed) {
+      const rows = inspectionRows(listed);
+      const index = rows.findIndex(record => record.id === state.preview);
+      const active = rows[index];
+      const alternatives = rows.filter(record => record !== active);
+      const sameFile = record => record.merchant === active.merchant && record.name === active.name;
+      const related = active && (alternatives.find(record => sameFile(record) && record.day === active.day && record.cents === active.cents) ?? alternatives.find(sameFile));
+      const comparison = state.comparison === null ? related : alternatives.find(record => record.id === state.comparison);
+      const pair = state.reviewPair ? state.reviewPair.map(id => byId.get(id))
+        : comparison ? [active, comparison].sort((a, b) => a.day - b.day || a.ref.localeCompare(b.ref))
+        : active ? [active] : [];
+      return { rows, index, alternatives, related, comparison, pair };
+    }
+    function markActive() {
+      for (const button of el('items').querySelectorAll('.open-record')) {
+        if (button.closest('tr').dataset.id === state.preview) button.setAttribute('aria-current', 'true');
+        else button.removeAttribute('aria-current');
+      }
+      for (const button of el('evidence').querySelectorAll('[data-source]')) {
+        button.setAttribute('aria-pressed', String(button.dataset.source === state.preview));
+      }
+    }
+    function setZoom(id, animate = false) {
+      const source = id ?? zoomed;
+      const paper = source && el(`source-${source}`)?.querySelector('.slip');
+      const canAnimate = paper && animate && !reducedMotion.matches && !document.documentElement.hasAttribute('data-window-inactive');
+      const before = canAnimate ? paper.getBoundingClientRect() : null;
+      zoomMotion?.cancel();
+      zoomMotion = null;
+      const stage = el('stage');
+      zoomed = id;
+      if (id) stage.dataset.zoom = el(`source-${id}`).dataset.side;
+      else delete stage.dataset.zoom;
+      for (const bay of stage.children) bay.toggleAttribute('data-zoomed', bay.id === `source-${id}`);
+      if (id) el(`source-${id}`).scrollTop = 0;
+      for (const button of el('evidence').querySelectorAll('[data-zoom]')) {
+        const open = button.dataset.zoom === id;
+        const label = `${open ? 'Fit' : 'Enlarge'} original ${byId.get(button.dataset.zoom).ref}`;
+        button.setAttribute('aria-pressed', String(open));
+        button.setAttribute('aria-label', label);
+        button.title = label;
+        button.innerHTML = icon(open ? 'zoom-out' : 'zoom-in');
+      }
+      if (before?.width) {
+        const after = paper.getBoundingClientRect();
+        zoomMotion = paper.animate([
+          { transform: `translateX(${before.left - after.left}px) scale(${before.width / after.width})`, transformOrigin: 'top left' },
+          { transform: 'none', transformOrigin: 'top left' },
+        ], { duration: 160, easing: 'ease-out' });
+      }
+    }
+    function drawChooser({ rows, index, alternatives, related, comparison, pair }) {
+      const reviewing = state.pending !== null;
+      el('previewNav').hidden = !pair.length;
+      el('previous').disabled = reviewing || index <= 0;
+      el('next').disabled = reviewing || index >= rows.length - 1;
+      el('compare').disabled = reviewing;
+      el('position').textContent = `${index + 1} / ${rows.length}`;
+      const short = record => `${record.ref} · ${date(record)}`;
+      const full = record => `${short(record)} · ${record.merchant}`;
+      const select = el('compare');
+      select.innerHTML = `<option value="">Single receipt</option>${related ? `<option value="similar">Match filename · ${full(related)}</option>` : ''}${alternatives.map(record => `<option value="${record.id}">${full(record)}</option>`).join('')}`;
+      select.value = state.comparison === null && related ? 'similar' : comparison?.id ?? '';
+      const displayed = reviewing ? pair.find(record => record.id !== state.preview) : comparison;
+      el('compareValue').textContent = displayed ? short(displayed) : 'Single receipt';
+    }
+    function drawPreview(listed, current = library()) {
+      const view = comparisonView(listed);
+      const { pair } = view;
+      drawChooser(view);
+      el('previewTitle').textContent = pair.length === 2 ? 'Compare receipts' : 'Receipt preview';
+      el('inspection').toggleAttribute('data-pair', pair.length === 2);
+      el('originals').hidden = el('decisions').hidden = !pair.length;
+      const side = index => pair.length < 2 ? '' : index === 0 ? 'left' : 'right';
+      el('stage').innerHTML = pair.map((record, i) => documentView(record, side(i))).join('');
+      el('evidence').innerHTML = pair.length ? pair.map((record, i) => referenceView(record, side(i), pair[1 - i])).join('')
+        : '<p class="preview-empty">No receipt in view</p>';
+      el('decisions').innerHTML = pair.map(decisionView).join('');
+      markActive();
+      setZoom(null);
+      drawSelection(listed, current);
+    }
+
+    function drawJournal(current) {
+      el('receipt').hidden = detailView !== 'receipt' || !state.last;
+      if (!state.last) { el('moveOutcomes').replaceChildren(); return; }
+      const { done, failed } = state.last;
+      const row = (id, moved) => {
+        const record = byId.get(id);
+        return `<tr><th scope="row">${fileLabel(record)}</th>${dateCell(record)}<td>${moved ? ready('Moved to Expenses') : warning('Read-only · stays in Inbox')} ${current.some(item => item.id === id) ? '' : '<span class="meta">No longer available</span>'}</td>${amountCell(record)}</tr>`;
+      };
+      el('resultTitle').textContent = `${done.length} moved to Expenses${failed.length ? ` · ${failed.length} stayed in Inbox` : ''}`;
+      el('moveOutcomes').innerHTML = done.map(id => row(id, true)).join('') + failed.map(id => row(id, false)).join('');
+    }
+
+    function render() {
+      const current = library();
+      const rows = visible(current);
+      const inbox = state.folder === 'Inbox';
+      const filtering = Boolean(state.query.trim());
+      const moved = current.filter(record => state.moved.includes(record.id)).length;
+      el('inbox').setAttribute('aria-current', String(inbox));
+      el('expenses').setAttribute('aria-current', String(!inbox));
+      el('inboxTotal').textContent = current.length - moved;
+      el('expensesTotal').textContent = moved;
+      el('query').value = state.query;
+      el('checkHead').hidden = !inbox;
+      el('moveControls').hidden = !inbox && !state.last;
+      el('comparisonEntries').hidden = !inbox || filtering;
+      el('matchingPair').hidden = !elmPair.every(id => rows.includes(byId.get(id)));
+      el('items').innerHTML = rows.map(record => `<tr data-id="${record.id}">
+        ${inbox ? `<td class="check-cell"><label class="check-target"><input type="checkbox" aria-label="Select ${identity(record)}"></label></td>` : ''}
+        <th scope="row"><button class="open-record" aria-label="Preview ${identity(record)}"${state.pending ? ' disabled' : ''}><span>${fileLabel(record)}${record.locked ? warning('Read-only') : ''}</span></button></th>
+        ${dateCell(record)}${amountCell(record)}</tr>`).join('');
+      el('scopeCount').colSpan = inbox ? 3 : 2;
+      el('scopeCount').textContent = `${rows.length}${filtering ? ' matching' : ''} ${rows.length === 1 ? 'receipt' : 'receipts'} · Listed total (USD)`;
+      el('sum').textContent = money(sum(rows));
+      el('empty').hidden = rows.length > 0;
+      el('emptyTitle').textContent = filtering ? 'No matching receipts' : `No receipts in ${state.folder}`;
+      el('emptyHint').textContent = filtering ? 'Clear search to see all receipts in this folder.' : inbox ? 'All available receipts are filed.' : 'Receipts moved out of Inbox appear here.';
+      el('clear').hidden = !filtering;
+      if (!state.reviewPair?.includes(state.preview) && !inspectionRows(rows).some(record => record.id === state.preview)) state.preview = rows[0]?.id ?? null;
+      drawPreview(rows, current);
+      drawJournal(current);
+    }
+
+    function announce(message) { el('notice').textContent = message; }
     function changeFolder(folder) {
       if (state.folder === folder) return;
-      state.folder = folder;
-      state.query = "";
-      state.selected = [];
-      el("notice").textContent = "";
+      Object.assign(state, { folder, query: '', selected: [], preview: null, comparison: null });
+      setDetail(folder === 'Expenses' && state.last ? 'receipt' : null);
+      announce('');
       render();
       save();
     }
-    function textPart(tag, className, value) {
-      const part = document.createElement(tag);
-      part.className = className;
-      part.textContent = value;
-      return part;
+    function changeQuery(query) {
+      const before = state.selected.length;
+      state.query = query;
+      setDetail(null);
+      const listed = new Set(visible().map(record => record.id));
+      state.selected = state.selected.filter(id => listed.has(id));
+      announce(before === state.selected.length ? '' : 'Receipts outside the search were deselected.');
+      render();
+      save();
     }
-    function appendIdentity(row, record, flag = "") {
-      const identity = textPart("span", "identity", "");
-      identity.append(
-        textPart("strong", "", record.merchant),
-        textPart("span", "meta", record.date + " · " + record.name),
-      );
-      if (flag) identity.append(textPart("span", "flag", flag));
-      row.append(identity, textPart("span", "amount", record.amount));
+    function preview(id, rows) {
+      openSource(id, rows);
+      setDetail(null);
+      drawPreview(rows);
+      save();
     }
-    function render() {
-      for (const name of ["Inbox", "Expenses"])
-        el(name.toLowerCase()).setAttribute("aria-pressed", String(state.folder === name));
-      el("query").value = state.query;
+    function openSource(id, rows) {
+      if (id === state.preview) return;
+      if (!state.pending && comparisonView(rows).pair.some(record => record.id === id)) state.comparison = state.preview;
+      state.preview = id;
+    }
+    function stepPreview(step) {
       const rows = visible();
-      el("items").replaceChildren();
-      for (const r of rows) {
-        const li = document.createElement("li");
-        const selectable = state.folder === "Inbox";
-        const row = document.createElement(selectable ? "label" : "div");
-        row.className = "record";
-        if (selectable) {
-          const check = document.createElement("input");
-          check.type = "checkbox";
-          check.checked = state.selected.includes(r.id);
-          check.onchange = () => {
-            state.selected = state.selected.filter((id) => id !== r.id);
-            if (check.checked) state.selected.push(r.id);
-            setCount();
-            save();
-          };
-          row.append(check);
-        }
-        const paper = textPart("span", "paper", "");
-        paper.setAttribute("aria-hidden", "true");
-        row.append(paper);
-        appendIdentity(row, r, r.locked ? "Read-only copy" : "");
-        li.append(row);
-        el("items").append(li);
-      }
-      const totalMoved = library().filter((r) => state.moved.includes(r.id)).length;
-      el("expensesTotal").textContent = totalMoved;
-      el("inboxTotal").textContent = library().length - totalMoved;
-      el("scopeCount").textContent =
-        rows.length +
-        (state.query.trim() ? " matching" : "") +
-        (rows.length === 1 ? " receipt" : " receipts");
-      const cents = rows.reduce((sum, r) => sum + Number(r.amount.replace(/[$.]/g, "")), 0);
-      el("sum").textContent = new Intl.NumberFormat("en-US", {
-        style: "currency",
-        currency: "USD",
-      }).format(cents / 100);
-      el("empty").replaceChildren();
-      if (!rows.length) {
-        el("empty").append(state.query ? "No matching receipts. " : "No receipts in this folder.");
-        if (state.query) {
-          const clear = document.createElement("button");
-          clear.textContent = "Clear search";
-          clear.onclick = () => {
-            el("query").value = "";
-            el("query").dispatchEvent(new Event("input"));
-            el("query").focus();
-          };
-          el("empty").append(clear);
-        }
-      }
-      setCount();
-      el("count").hidden = state.folder !== "Inbox";
-      const receipt = el("receipt");
-      receipt.replaceChildren();
-      if (state.last) {
-        receipt.classList.toggle("success", !state.last.failed.length);
-        receipt.append(textPart("strong", "", state.last.done.length + " moved to Expenses."));
-        for (const id of state.last.failed) {
-          const r = originals.find((item) => item.id === id);
-          receipt.append(
-            textPart(
-              "span",
-              "",
-              r.merchant + " (" + r.date + ") stayed in Inbox. Shared copy is read-only.",
-            ),
-          );
-        }
-        if (state.last.done.length) {
-          const undo = document.createElement("button");
-          undo.textContent = "Undo last move";
-          undo.onclick = () => {
-            state.moved = state.moved.filter((id) => !state.last.done.includes(id));
-            state.last = null;
-            render();
-            save();
-            el("query").focus();
-            el("notice").textContent = "Moved receipts returned to Inbox.";
-          };
-          receipt.append(undo);
-        }
-      }
+      const candidates = inspectionRows(rows);
+      const target = candidates[candidates.findIndex(record => record.id === state.preview) + step];
+      if (!target) return;
+      const control = step < 0 ? el('previous') : el('next');
+      const hadFocus = document.activeElement === control;
+      preview(target.id, rows);
+      if (hadFocus && control.disabled) (step < 0 ? el('next') : el('previous')).focus();
     }
-    el("query").oninput = () => {
-      state.query = el("query").value;
+    function updateLibrary() {
+      if (state.updated) { announce('The library update has already been applied.'); return; }
       const before = state.selected.length;
-      state.selected = selected().map((r) => r.id);
-      el("notice").textContent =
-        before === state.selected.length ? "" : "Receipts outside the search were deselected.";
-      render();
-      save();
-    };
-    el("inbox").onclick = () => changeFolder("Inbox");
-    el("expenses").onclick = () => changeFolder("Expenses");
-    function openReview() {
-      const targets = state.pending;
-      const available = visible().map((r) => r.id);
-      const missing = targets.filter((r) => !available.includes(r.id));
-      const movable = targets.some((r) => !r.locked);
-      el("move").disabled = missing.length > 0 || !movable;
-      el("confirm").classList.toggle("changed", missing.length > 0);
-      el("summary").textContent = missing.length
-        ? "The library changed. Cancel and review your selection before moving."
-        : !movable
-          ? "Every selected receipt is read-only. Cancel to choose a movable receipt."
-          : targets.length + " selected in Inbox. Shared read-only copies will stay here.";
-      el("targets").replaceChildren(
-        ...targets.map((r) => {
-          const li = document.createElement("li");
-          li.className = "record";
-          appendIdentity(
-            li,
-            r,
-            !available.includes(r.id) ? "No longer available" : r.locked ? "Read-only copy" : "",
-          );
-          return li;
-        }),
-      );
-      if (!el("confirm").open) el("confirm").showModal();
-    }
-    el("review").onclick = () => {
-      state.pending = selected();
-      save();
-      openReview();
-    };
-    function dismissReview() {
-      state.pending = null;
-      save();
-      el("confirm").close();
-      if (el("review").disabled) el("query").focus();
-    }
-    el("confirm").oncancel = (event) => {
-      event.preventDefault();
-      dismissReview();
-    };
-    el("sync").onclick = () => {
       state.updated = true;
-      const before = state.selected.length;
-      state.selected = selected().map((r) => r.id);
+      state.selected = state.selected.filter(id => id !== 'r1');
+      state.kept = state.kept.filter(id => id !== 'r1');
+      if (state.pending) showReviewEvidence();
+      else if (state.comparison === 'r1') {
+        state.comparison = null;
+      }
+      announce(before !== state.selected.length ? 'The May 12 receipt is no longer available. Review the remaining selection.' : 'Library updated. The May 15 receipt replaces the May 12 receipt.');
       render();
       save();
-      el("notice").textContent =
-        before !== state.selected.length
-          ? "Library updated. The May 12 receipt is no longer available. Review the remaining selection."
-          : "Library updated.";
-    };
-    el("reset").onclick = () => {
-      state = structuredClone(initial);
-      render();
-      save();
-      el("notice").textContent = "Example reset.";
-      el("query").focus();
-    };
+    }
 
-    el("updateReview").onclick = () => {
-      el("sync").click();
-      openReview();
-    };
-    el("cancel").onclick = dismissReview;
-    el("move").onclick = () => {
-      const targets = selected();
-      const done = targets.filter((r) => !r.locked).map((r) => r.id);
-      const failed = targets.filter((r) => r.locked).map((r) => r.id);
-      state.pending = null;
-      state.moved.push(...done);
-      state.last = { done, failed };
+    function assessMove(targets, current = library()) {
+      const available = new Set(current.filter(record => !state.moved.includes(record.id)).map(({ id }) => id));
+      return {
+        stale: targets.some(record => !available.has(record.id)),
+        done: targets.filter(record => available.has(record.id) && !record.locked),
+        failed: targets.filter(record => available.has(record.id) && record.locked),
+      };
+    }
+    function syncMoveButton({ stale, done } = assessMove(state.pending.map(({ id }) => byId.get(id)))) {
+      const move = el('move');
+      const hadFocus = document.activeElement === move;
+      move.disabled = stale || !done.length || !batchEvidenceVisible();
+      if (state.pending && hadFocus && move.disabled) el('cancel').focus({ preventScroll: true });
+    }
+    function showReviewEvidence() {
+      showPane('compare');
+      setDetail(needsBatchReview() ? 'selectionActions' : null);
+    }
+    function dismissReview() {
+      state.pending = state.reviewPair = null;
+      if (state.updated && state.comparison === 'r1') state.comparison = null;
+      setDetail(null);
+      render();
+      if (el('review').disabled) {
+        showPane('register');
+        el('query').focus();
+      } else {
+        el('review').focus({ preventScroll: true });
+      }
+      save();
+    }
+    function commitMove() {
+      const { stale, done, failed } = assessMove(state.pending.map(({ id }) => byId.get(id)));
+      if (stale || !done.length || !batchEvidenceVisible()) { drawSelection(visible()); return; }
+      const ids = done.map(record => record.id);
+      state.moved.push(...ids);
+      state.last = { done: ids, failed: failed.map(record => record.id) };
       state.selected = [];
-      el("confirm").close();
+      state.pending = state.reviewPair = null;
+      setDetail('receipt');
+      announce('');
+      showPane('compare');
       render();
       save();
-      el("query").focus();
-      el("notice").textContent = done.length + " moved. " + failed.length + " remained in Inbox.";
+      el('resultTitle').focus();
+    }
+    function undoMove() {
+      const { done } = state.last;
+      const restored = library().filter(record => done.includes(record.id));
+      state.moved = state.moved.filter(id => !done.includes(id));
+      state.last = null;
+      if (state.folder !== 'Inbox') Object.assign(state, { folder: 'Inbox', query: '', selected: [], comparison: null });
+      const target = restored.find(matchesQuery);
+      if (target) state.preview = target.id;
+      setDetail(null);
+      showPane('register');
+      render();
+      save();
+      announce(restored.length === done.length ? 'Moved receipts returned to Inbox.' : `${restored.length} returned to Inbox. ${done.length - restored.length} no longer available.`);
+      focusCurrentRow();
+    }
+
+    el('query').oninput = event => changeQuery(event.currentTarget.value);
+    el('clear').onclick = () => { changeQuery(''); el('query').focus(); };
+    el('juniper').onclick = () => { changeQuery('Juniper'); el('query').focus(); };
+    el('matchingPair').onclick = () => {
+      const [left, right] = elmPair;
+      state.preview = left;
+      state.comparison = right;
+      showPane('compare');
+      preview(left, visible());
+      focusActiveSource();
     };
+    el('inbox').onclick = () => changeFolder('Inbox');
+    el('expenses').onclick = () => changeFolder('Expenses');
+    function toggleSelected(id, checked) {
+      state.selected = checked ? [...state.selected, id] : state.selected.filter(selected => selected !== id);
+      if (checked) state.kept = state.kept.filter(kept => kept !== id);
+      drawSelection(visible());
+      save();
+    }
+    el('items').onchange = ({ target }) => toggleSelected(target.closest('tr').dataset.id, target.checked);
+    el('decisions').onchange = ({ target }) => toggleSelected(target.value, target.checked);
+    el('decisions').onclick = event => {
+      const id = event.target.closest('[data-keep]')?.dataset.keep;
+      if (!id) return;
+      state.kept = state.kept.includes(id) ? state.kept.filter(kept => kept !== id) : [...state.kept, id];
+      toggleSelected(id, false);
+    };
+    el('compare').onchange = ({ target }) => {
+      state.comparison = target.value === 'similar' ? null : target.value;
+      setDetail(null);
+      drawPreview(visible());
+      save();
+    };
+    el('evidence').onclick = event => {
+      const button = event.target.closest('button');
+      if (!button) return;
+      const { source, zoom } = button.dataset;
+      if (zoom) {
+        setZoom(zoomed === zoom ? null : zoom, true);
+      } else {
+        if (zoomed && zoomed !== source) setZoom(null);
+        const rows = visible();
+        openSource(source, rows);
+        markActive();
+        drawChooser(comparisonView(rows));
+        save();
+      }
+    };
+    el('items').onclick = event => {
+      const button = event.target.closest('.open-record');
+      if (!button) return;
+      showPane('compare');
+      preview(button.closest('tr').dataset.id, visible());
+      if (narrow.matches) focusActiveSource();
+    };
+    el('all').onchange = event => {
+      const rows = visible();
+      state.selected = event.target.checked ? rows.map(record => record.id) : [];
+      if (event.target.checked) state.kept = state.kept.filter(id => !state.selected.includes(id));
+      drawSelection(rows);
+      save();
+    };
+    el('previous').onclick = () => stepPreview(-1);
+    el('next').onclick = () => stepPreview(1);
+    for (const name of Object.keys(panes)) {
+      el(`${name}Pane`).onclick = () => {
+        const returning = name === 'register' && state.pane === 'compare';
+        if (name === 'compare') setDetail(null);
+        showPane(name);
+        if (returning) focusCurrentRow();
+        save();
+      };
+    }
+    function focusCurrentRow() {
+      (el('items').querySelector('.open-record[aria-current="true"]') ?? el('query')).focus();
+    }
+    function focusActiveSource() {
+      (el('evidence').querySelector('[aria-pressed="true"][data-source]') ?? (narrow.matches ? el('comparePane') : el('query'))).focus({ preventScroll: true });
+    }
+    function openDetail(id, heading) {
+      showPane('compare');
+      setDetail(id);
+      el(heading).focus();
+      save();
+    }
+    el('jumpMove').onclick = () => openDetail('selectionActions', 'slipTitle');
+    el('lastMove').onclick = () => openDetail('receipt', 'resultTitle');
+    panes.compare.addEventListener('click', event => {
+      if (!event.target.closest('[data-back-to-originals]')) return;
+      setDetail(null);
+      focusActiveSource();
+    });
+    el('review').onclick = () => {
+      const rows = visible();
+      state.reviewPair = comparisonView(rows).pair.map(record => record.id);
+      state.pending = rows.filter(record => state.selected.includes(record.id)).map(({ id }) => ({ id }));
+      el('study').open = false;
+      showReviewEvidence();
+      drawPreview(rows);
+      save();
+      el('cancel').focus({ preventScroll: true });
+    };
+    document.addEventListener('keydown', event => {
+      if (event.key !== 'Escape' || event.defaultPrevented) return;
+      const menu = state.pending ? el('reviewStudy') : el('study');
+      if (menu.open) {
+        event.preventDefault();
+        menu.open = false;
+        menu.querySelector('summary').focus();
+      } else if (state.pending) {
+        event.preventDefault();
+        dismissReview();
+      } else if (zoomed) {
+        event.preventDefault();
+        const button = el('evidence').querySelector(`[data-zoom="${zoomed}"]`);
+        setZoom(null);
+        button.focus({ preventScroll: true });
+      }
+    });
+    el('cancel').onclick = dismissReview;
+    el('move').onclick = commitMove;
+    el('undo').onclick = undoMove;
+    el('sync').onclick = () => {
+      el('study').open = false;
+      updateLibrary();
+      el('study').querySelector('summary').focus();
+    };
+    el('updateReview').onclick = () => {
+      el('reviewStudy').open = false;
+      updateLibrary();
+      el('cancel').focus({ preventScroll: true });
+    };
+    el('reset').onclick = () => {
+      state = initial();
+      setDetail(null);
+      showPane('register');
+      el('study').open = false;
+      render();
+      save();
+      announce('Example reset.');
+      el('query').focus();
+    };
+    if (state.pending) {
+      state.pane = 'compare';
+      state.reviewPair ??= comparisonView(visible()).pair.map(record => record.id);
+      setDetail(needsBatchReview() ? 'selectionActions' : null);
+    }
+    if (state.last && !state.pending) setDetail('receipt');
     render();
-    if (state.pending) openReview();
+    layoutPanes();
+    narrow.addEventListener('change', layoutPanes);
+    if (embedded) {
+      if (window.StudioApp) document.documentElement.dataset.windowInactive = '';
+      window.StudioApp?.connect({
+        id: 'receipt-library',
+        onState({ active, visible }) {
+          document.documentElement.toggleAttribute('data-window-inactive', !active || !visible);
+          if (!active || !visible) zoomMotion?.cancel();
+        },
+      });
+    } else if (state.pending) {
+      el('cancel').focus({ preventScroll: true });
+    }
   </script>
+</body>
 </html>

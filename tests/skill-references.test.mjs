@@ -3,8 +3,8 @@
 // index, and "`/name`" slash forms. Nothing resolved them until now, so a
 // renamed directory left dangling references no tool could see.
 import { describe, expect, test } from "bun:test";
-import { readFileSync } from "node:fs";
-import { relative } from "node:path";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { agentSkills, markdownFiles } from "../tools/validate-package.mjs";
@@ -53,4 +53,19 @@ describe("prose skill references", () => {
     }
     expect(dangling).toEqual([]);
   });
+});
+
+test("every interface study has an indexed, local visual specification", () => {
+  const designbook = join(skillsDir, "human-interface-design", "designbook");
+  const examples = join(designbook, "examples");
+  const index = readFileSync(join(designbook, "design-md.md"), "utf8");
+  const studies = readdirSync(examples, { withFileTypes: true })
+    .filter((entry) => entry.isFile() && entry.name !== "index.html" && entry.name.endsWith(".html"))
+    .map((entry) => entry.name.slice(0, -5));
+
+  const specifications = [...index.matchAll(/\]\((examples\/[\w-]+\/DESIGN\.md)\)/g)].map((match) => match[1]);
+  expect(specifications.sort()).toEqual(studies.map((study) => `examples/${study}/DESIGN.md`).sort());
+
+  const missing = specifications.filter((path) => !existsSync(join(designbook, path)));
+  expect(missing).toEqual([]);
 });

@@ -1,126 +1,761 @@
 <!doctype html>
-<html lang="en" data-set="console" data-tool="cut-room">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Cut room · Interface studio</title>
-    <link rel="stylesheet" href="studio/workspace.css" />
-    <style>
-      .monitor {
-        height: 170px;
-        background: #11171c;
-        position: relative;
-        text-align: center;
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>
+    const embedded = self !== top && new URLSearchParams(location.search).get('studio') === '1';
+    if (embedded) document.documentElement.dataset.studio = '';
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cut room · Interface studio</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font: 14px/1.4 system-ui, sans-serif;
+      --mono: ui-monospace, Menlo, Consolas, monospace;
+      --base: #101114;
+      --rail: #191b20;
+      --recess: #121419;
+      --monitor-well: #090b0e;
+      --monitor-label: #171b20;
+      --glass-edge: #84919a;
+      --track-bed: #0c0f14;
+      --track-lip: #48505c;
+      --console-face: #22262e;
+      --keycap: #272d36;
+      --keycap-pressed: #14171d;
+      --line: #343840;
+      --ink: #e9ecf2;
+      --quiet: #b8bec8;
+      --cut: #e6ebf1;
+      --saved-ink: #c9ccd1;
+      --focus: #fefefe;
+      --review: #a6b2c2;
+      --leader: #777f8b;
+      --grip-face: #3b424b;
+      --grip-hover: #545e6a;
+      --clip-label: #282c34;
+      --title-fill: #363e4d;
+      --monitor-width: 960px;
+    }
+    *, ::before, ::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; background: var(--base); color: var(--ink); }
+    h1, h2, p, figure { margin: 0; }
+    a { color: var(--quiet); text-underline-offset: .25em; }
+    button, a { touch-action: manipulation; }
+    :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+    button { min-width: 44px; min-height: 44px; padding: 0 11px; border: 1px solid transparent; border-radius: 4px; color: inherit; background: transparent; font: 600 12px system-ui, sans-serif; cursor: pointer; white-space: nowrap; transition: background-color 90ms ease-out, box-shadow 90ms ease-out; }
+    button:disabled { color: #8b929e; cursor: default; }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .mast { padding: 0 24px; border-bottom: 1px solid var(--line); }
+    .mast-inner, main { max-width: 1320px; margin-inline: auto; }
+    .mast-inner { display: flex; align-items: center; gap: 10px; min-height: 44px; }
+    .mast h1 { font-size: 16px; font-weight: 400; line-height: 1; letter-spacing: -.16px; white-space: nowrap; }
+    .mast a { margin-inline-start: auto; }
+    .mast a, .footer { font-size: 11px; }
+    main {
+      --gutter: 72px;
+      --leader-height: 16px;
+      --ruler-height: 44px;
+      --v2-height: 24px;
+      --v1-height: 72px;
+      --readback-height: 18px;
+      --caption-height: 29px;
+      --program-caption-height: var(--caption-height);
+      padding: 14px 24px;
+    }
+    html[data-studio] [data-standalone-only] { display: none; }
+    html[data-studio] main { max-width: none; padding: 4px 8px; }
+    .axis { margin-inline: var(--gutter); }
+    samp, .ruler, .track-name { font: 12px var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .precision { background: var(--track-bed); box-shadow: inset 0 1px var(--track-lip), inset 0 5px 8px #0009, 0 1px #ffffff0d; }
+    main:not([data-trim]) [data-trim-only], main[data-trim] [data-assembly-only] { display: none !important; }
+    .tracks { display: grid; grid-template-areas: "ruler" "title" "picture" "opening"; }
+    [data-trim] .tracks { grid-template-areas: "ruler" "picture" "readback" "title" "incoming"; }
+    .ruler { grid-area: ruler; }
+    .title-track { grid-area: title; }
+    .assembly, .incoming-track { grid-area: picture; }
+    [data-trim] .incoming-track { grid-area: incoming; }
+    .readbacks { grid-area: readback; }
+    .opening { grid-area: opening; position: relative; }
+    .opening::before { content: ''; position: absolute; left: var(--edge); top: 0; height: 10px; border-left: 1px solid var(--leader); }
+    #open-trim {
+      position: relative; display: block; left: var(--edge); transform: translateX(-50%);
+      background: var(--keycap); border-color: var(--track-lip);
+    }
+    #open-trim:hover { background: #303743; }
+    #open-trim:active { background: var(--keycap-pressed); }
+    #edge-pick { cursor: pointer; }
+    main:has(#open-trim:focus) #edge-pick::before {
+      content: ''; position: absolute; right: 50%; top: 50%; width: 20px; height: 36px;
+      translate: 0 -50%; border: 2px solid var(--focus); border-radius: 4px;
+    }
+    .leader { position: relative; height: var(--leader-height); background: var(--rail); box-shadow: inset 0 -1px #080a0c; color: var(--leader); pointer-events: none; }
+    .leader::before, .leader::after, .leader i { content: ''; position: absolute; border-color: currentColor; }
+    .leader::before { left: 50%; inset-block: 0 50%; border-left: 1px solid; }
+    .leader::after { left: var(--edge); inset-block: 50% 0; border-left: 1px solid; }
+    .leader i { left: min(50%, var(--edge)); right: calc(100% - max(50%, var(--edge))); top: 50%; border-top: 1px solid; }
+    .track-name { position: absolute; right: 100%; width: var(--gutter); padding-left: 8px; inset-block: 0; display: flex; align-items: center; gap: 4px; color: var(--quiet); font-size: 11px; }
+    .track-name small { font: 10px system-ui, sans-serif; }
+    .ruler, .title-track, .assembly, .incoming-track, .readbacks { position: relative; }
+    .ruler {
+      height: var(--ruler-height); padding-top: 7px; color: var(--quiet); font-size: 11px;
+      display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)) 0;
+      background: repeating-linear-gradient(90deg, #565e6a 0 1px, transparent 1px calc(100% / 36)) bottom / 100% 5px no-repeat;
+      border-bottom: 1px solid var(--line);
+    }
+    .ruler .tick { position: relative; width: max-content; }
+    .ruler .tick::after { content: ''; position: absolute; top: 26px; left: 50%; height: 9px; border-left: 1px solid #777f8b; }
+    .ruler .tick:not(:first-of-type):not(:last-of-type) { transform: translateX(-50%); }
+    .ruler .tick:first-of-type::after { left: 0; }
+    .ruler .tick:last-of-type { justify-self: end; }
+    .ruler .tick:last-of-type::after { left: auto; right: 0; }
+    .scale-label { align-items: flex-start; padding-top: 8px; }
+    #scrub { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; z-index: 4; }
+    .ruler:has(#scrub:focus-visible) { outline: 2px solid var(--focus); outline-offset: -2px; z-index: 4; }
+    .axis-cut { position: absolute; left: var(--edge); top: 0; height: var(--ruler-height); border-left: 1px solid var(--leader); pointer-events: none; z-index: 2; }
+    main:has([data-program]) .leader, main:has([data-program]) .axis-cut { visibility: hidden; }
+    .title-track, .assembly {
+      background: repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px calc(100% / 6)), var(--recess);
+      border-bottom: 1px solid var(--line);
+    }
+    .title-track { height: var(--v2-height); }
+    .title-hold { position: absolute; inset: 1px auto 0 var(--edge); width: var(--hold); display: flex; align-items: center; gap: 5px; overflow: hidden; padding-inline: 6px; border-top: 1px solid #59677b; border-left: 2px solid #a4afc1; background: var(--title-fill); white-space: nowrap; font-size: 11px; }
+    [data-trim] .title-hold::after { content: ''; position: absolute; left: 0; bottom: 0; width: 5px; border-bottom: 1px solid var(--ink); }
+    .title-hold svg { width: 12px; height: 12px; flex: none; fill: currentColor; }
+    .title-hold samp { margin-left: auto; color: var(--quiet); font-size: 11px; }
+    .assembly { container-type: inline-size; border-bottom: 0; box-shadow: inset 0 -1px var(--line); }
+    .clip { position: absolute; inset-block: 0; overflow: hidden; background: #000000; border-right: 1px solid var(--line); }
+    .launch { width: var(--launch); }
+    .earth { left: var(--launch); width: calc(var(--edge) - var(--launch)); }
+    .incoming { left: var(--edge); width: var(--hold); }
+    .clip img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .launch img { object-position: center 24%; }
+    .clip-header { position: relative; z-index: 1; display: block; padding: 0 6px; height: 19px; line-height: 19px; background: var(--clip-label); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .clip img, .earth .film { position: absolute; top: 19px; height: calc(100% - 19px); }
+    .film { display: flex; height: 100%; }
+    .film svg { display: block; width: 12.5%; height: 100%; border-right: 1px solid var(--line); }
+    .earth .film { left: var(--launch-shift); width: var(--film-width); }
+    .source { position: absolute; inset: 0 auto 0 0; width: var(--source); z-index: 2; }
+    .source .film {
+      position: absolute; inset: 0;
+      clip-path: inset(0 0 0 var(--source-cut));
+      background: var(--clip-label); opacity: .42;
+    }
+    .source-end { position: absolute; left: var(--source); inset-block: 3px; border-left: 1px solid #777f8b; padding-left: 5px; display: flex; align-items: center; gap: 5px; color: var(--quiet); font-size: 11px; white-space: nowrap; pointer-events: none; }
+    .source-end samp { font-size: 11px; }
+    main:has(#out:focus-visible)[data-source-end] .source-end { border-color: var(--cut); }
+    #unused { color: var(--ink); }
+    .cut-line, .saved-line, .skim-line, .playhead { position: absolute; pointer-events: none; inset-block: 0; }
+    .cut-line { left: var(--edge); width: 2px; background: var(--cut); z-index: 3; }
+    .saved-line { display: none; left: var(--saved); border-left: 1px dashed var(--saved-ink); z-index: 2; }
+    [data-pending] .saved-line { display: block; }
+    .skim-line { left: var(--skim); border-left: 1px solid var(--review); }
+    .grip, #edge-pick { position: absolute; z-index: 5; inset-block: 0; left: var(--edge); width: 44px; transform: translateX(-50%); }
+    .grip { cursor: ew-resize; touch-action: pan-y; }
+    .grip::after, #edge-pick::after { content: ''; position: absolute; right: 50%; top: 50%; width: 14px; height: 28px; translate: 0 -50%; border: solid var(--cut); border-width: 2px 0 2px 2px; border-radius: 2px 0 0 2px; background: var(--grip-face); box-shadow: inset 1px 1px #fff3, -2px 2px 2px #000a; transition: background-color 90ms ease-out, box-shadow 90ms ease-out; }
+    .grip:hover::after, #out:focus-visible + .grip::after, #edge-pick:hover::after { background: var(--grip-hover); }
+    .grip[data-grab]::after { background: var(--cut); box-shadow: inset 1px 2px 3px #0008; transition: none; }
+    #edge-pick { transform: translateX(-100%); }
+    #edge-pick::after, main:has(#open-trim:focus) #edge-pick::before { right: 0; }
+    #out:focus:is(:focus-visible, [data-return-focus]) + .grip::before { content: ''; position: absolute; right: 50%; top: 50%; width: 20px; height: 36px; translate: 0 -50%; border: 2px solid var(--focus); border-radius: 4px; pointer-events: none; z-index: 1; }
+    .playhead { left: var(--playhead); top: 27px; height: calc(var(--ruler-height) + var(--v2-height) + var(--v1-height) - 27px); width: 1px; background: var(--review); z-index: 4; }
+    [data-trim] .playhead { height: calc(var(--ruler-height) + var(--v1-height) - 27px); }
+    .playhead::before { content: ''; position: absolute; top: -7px; left: -4px; width: 9px; height: 7px; background: inherit; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+    .assembly, .incoming-track { height: var(--v1-height); }
+    [data-trim] .incoming-track { height: var(--incoming-height, var(--v1-height)); }
+    [data-trim] .incoming-track { background: var(--recess); box-shadow: inset 0 -1px var(--line); }
+    .incoming-track { pointer-events: none; }
+    .incoming-track .clip { pointer-events: auto; }
+    .readbacks { display: grid; grid-template-rows: repeat(2, var(--readback-height)); padding-block: 3px; color: var(--quiet); font: 11px/1 var(--mono); }
+    .readout { display: flex; align-items: center; gap: 5px; position: relative; width: max-content; white-space: nowrap; }
+    .readout samp { font-size: inherit; }
+    .current-readout { left: clamp(0px, var(--edge) - 42px, 100% - 100px); }
+    .saved-readout { left: clamp(0px, var(--saved) - 37px, 100% - 84px); grid-row: 2; }
+    .current-readout #cut { color: var(--cut); }
+    #delta:empty, main:not([data-pending]) .saved-readout { visibility: hidden; }
+    .key { display: inline-block; width: 9px; border-top: 2px solid var(--cut); }
+    .saved-readout .key { border-top: 1px dashed var(--saved-ink); }
+    .toolbar { border-top: 1px solid var(--track-lip); padding-inline: 8px; background: linear-gradient(to bottom, var(--console-face), var(--rail) 14px); box-shadow: inset 0 1px #ffffff18; }
+    .transport, .review-controls, .commands, .nudges { display: flex; align-items: center; gap: 3px; }
+    .transport, .review-controls { flex-wrap: wrap; min-height: 44px; gap: 3px 10px; }
+    .transport { padding-block: 4px; }
+    .commands { margin-left: auto; }
+    .nudges button, #apply { border-color: #4c5461; }
+    .toolbar button:enabled { background: linear-gradient(130deg, #ffffff14, transparent 60%) var(--keycap); box-shadow: inset 1px 1px #ffffff1c, 0 2px 3px #0008; }
+    .toolbar button:enabled:hover { background-color: #303743; }
+    .toolbar button:enabled:active { background: var(--keycap-pressed); box-shadow: inset 1px 2px 3px #0008; }
+    #apply { transition: none; }
+    #apply:not(:disabled) { background: var(--ink); border-color: var(--ink); color: var(--base); }
+    #apply:not(:disabled):active { background: var(--saved-ink); }
+    #play { display: flex; align-items: center; gap: 6px; }
+    #play svg { width: 14px; height: 14px; fill: currentColor; }
+    .total { margin-left: auto; color: var(--quiet); display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 12px; font-size: 11px; }
+    .total span { white-space: nowrap; }
+    .total samp { color: var(--ink); }
+    .program-meta { gap: 5px; }
+    #program-name { margin-right: auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    main:not([data-pending]) .preview-total { display: none; }
+    .monitor-stage { position: relative; background: var(--monitor-well); box-shadow: inset 0 0 0 1px #252a30, inset 0 5px 12px #000a; }
+    .monitor-stage[data-program] .pair { visibility: hidden; }
+    .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; max-width: var(--monitor-width); margin-inline: auto; }
+    .frame { position: relative; aspect-ratio: 16/9; overflow: hidden; background: #000000; }
+    .monitor-stage .frame { box-shadow: 0 -1px var(--glass-edge), 1px 0 #323b43, -1px 0 #48545e, 0 1px #08090a; }
+    @media (prefers-reduced-transparency: no-preference) {
+      .monitor-stage .frame { box-shadow: 0 -1px #a8bac6bd, 1px 0 #72829254, -1px 0 #91a4b270, 0 -2px #aac6d326, 0 1px #08090a; }
+    }
+    .frame svg, .frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    figcaption, .program-meta { height: var(--caption-height); display: flex; align-items: center; justify-content: space-between; gap: 0 5px; padding-inline: 7px; color: var(--quiet); background: var(--monitor-label); box-shadow: inset 0 1px #ffffff14, inset 0 -1px #080a0c; }
+    figcaption { font-size: 11px; white-space: nowrap; }
+    .frame-name { color: var(--ink); min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+    .frame-role { font-size: 10px; letter-spacing: .35px; text-transform: uppercase; }
+    figcaption[data-skim] .frame-role { color: var(--review); }
+    figcaption samp { color: var(--ink); }
+    .caption { position: absolute; inset: auto auto 0 0; padding: .45em .65em; background: var(--rail); color: var(--ink); }
+    .caption strong { display: block; font: 600 clamp(.86rem,2vw,1.25rem) system-ui; }
+    .caption span { font: .67rem var(--mono); }
+    .program { display: grid; justify-items: center; --program-width: calc((min(100%, var(--monitor-width)) - 2px) / 2); }
+    .program .frame { width: var(--program-width); }
+    .program-meta { width: min(100%, max(var(--program-width), 256px)); height: var(--program-caption-height); }
+    [data-trim] .program { position: absolute; inset: 0; align-content: center; }
+    .footer { margin-top: 8px; color: var(--quiet); }
+    .footer summary { cursor: pointer; }
+    .footer p { margin-top: 6px; }
+    @media (max-width: 680px) {
+      main { --gutter: 24px; --v1-height: 60px; padding: 10px 8px; }
+      .mast { padding: 0 8px; }
+      .track-name { padding-left: 3px; font-size: 10px; }
+      .track-name small, .scale-label, .title-hold samp { display: none; }
+      .ruler .tick:nth-of-type(even) { visibility: hidden; }
+      .ruler .tick:nth-of-type(even)::after { visibility: visible; }
+      .clip-header { padding-inline: 4px; }
+      .launch .clip-header { padding-inline: 0; text-align: center; font-size: 9px; }
+      .source-limit { display: none; }
+      .toolbar { padding-inline: 5px; }
+      .commands button { padding-inline: 8px; }
+      figcaption { padding-inline: 3px; font-size: 10px; }
+      figcaption samp { font-size: 10px; }
+      .frame-role { font-size: 9px; }
+      .caption span { font-size: .56rem; }
+    }
+    @media (max-width: 390px) {
+      main { --caption-height: 38px; }
+      figcaption { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: repeat(2, minmax(0, 1fr)); padding-block: 4px; }
+      figcaption .frame-role { grid-row: 2; grid-column: 1 / -1; }
+      figcaption samp { grid-row: 1; grid-column: 2; }
+      .review-controls { gap: 0 4px; }
+      #play, #return { padding-inline: 5px; }
+      .total { column-gap: 7px; }
+    }
+    @media (min-height: 441px) {
+      html[data-studio] main {
+        --non-picture-height: calc(var(--caption-height) + var(--leader-height) + var(--ruler-height) + var(--v2-height) + 2 * var(--v1-height) + 2 * var(--readback-height) + 112px);
+        --monitor-width: clamp(256px, calc((100vh - var(--non-picture-height)) * 32 / 9 + 2px), 960px);
       }
-      .monitor img {
-        height: 100%;
-        max-width: 100%;
-        object-fit: contain;
+    }
+    @media (max-height: 440px) {
+      html[data-studio] main {
+        --caption-height: 24px;
+        --leader-height: 8px;
+        --v2-height: 16px;
+        --v1-height: 44px;
+        --incoming-height: 28px;
+        --readback-height: 12px;
+        --non-picture-height: calc(var(--caption-height) + var(--leader-height) + var(--ruler-height) + var(--v2-height) + var(--v1-height) + var(--incoming-height) + 2 * var(--readback-height) + 88px + 5px);
+        --monitor-width: clamp(256px, calc((100vh - var(--non-picture-height)) * 32 / 9 + 2px), 960px);
+        padding-block: 2px;
       }
-      .monitor b {
-        position: absolute;
-        bottom: 6px;
-        right: 10px;
-        color: white;
-        background: #10151ddd;
-        padding: 1px 6px;
-        font: 16px monospace;
+      html[data-studio] main:not([data-trim]) { --program-caption-height: 16px; }
+      html[data-studio] main:not([data-trim]) .program { --program-width: min(100%, 256px); }
+      html[data-studio] figcaption {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-rows: repeat(2, minmax(0, 1fr));
+        padding: 0 3px;
+        line-height: 1;
       }
-      .timeline {
-        display: flex;
-        gap: 2px;
-        padding-top: 5px;
+      html[data-studio] figcaption .frame-role { grid-row: 2; grid-column: 1 / -1; }
+      html[data-studio] figcaption samp { grid-row: 1; grid-column: 2; }
+      html[data-studio] [data-trim] .incoming img { inset-block-start: 0; height: 100%; }
+      html[data-studio] [data-trim] .incoming .clip-header {
+        position: absolute; inset: auto 0 0; height: 12px; line-height: 12px;
+        background: #171b20e6;
       }
-      .timeline span {
-        padding: 14px 2px;
-        background: #41665f;
-        border-top: 4px solid #9fd6b9;
-        overflow: hidden;
-        white-space: nowrap;
-        text-align: center;
-      }
-      .timeline span + span {
-        background: #514464;
-        border-color: #ba9ace;
-      }
-      .timeline {
-        position: relative;
-      }
-      .timeline i {
-        position: absolute;
-        top: 0;
-        bottom: 0;
-        border-left: 3px dashed #fbd480;
-        pointer-events: none;
-      }
-    </style>
-    <link rel="stylesheet" href="studio/finish.css" />
-  </head>
-  <body class="dark">
-    <main>
-      <header>
-        <h1>Cut room</h1>
-        <small>Sequence 01 / 24 fps</small>
-      </header>
-      <section class="stage" aria-label="Video editor workspace">
-        <div class="monitor">
-          <img src="studio/earthrise.webp" alt="Earth above the lunar horizon" /><b id="tc"></b>
+      html[data-studio] .readbacks, html[data-studio] .transport { padding-block: 0; }
+      html[data-studio] :is(.review-controls, .transport) { gap: 3px 4px; }
+      html[data-studio] .toolbar button { padding-inline: 5px; }
+      html[data-studio] #play { gap: 4px; }
+      html[data-studio] #play-detail { position: absolute; clip-path: inset(50%); }
+      html[data-studio] .total { flex-direction: column; line-height: 1.2; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      button, .grip::after, #edge-pick::after { transition: none; }
+    }
+    @media (forced-colors: active) {
+      .precision, .leader, .monitor-stage, .monitor-stage .frame, figcaption, .program-meta, .toolbar, .toolbar button:enabled, .toolbar button:enabled:active, .grip::after, .grip[data-grab]::after { box-shadow: none; }
+      .monitor-stage .frame { outline: 1px solid CanvasText; }
+      .toolbar { border-color: CanvasText; }
+      .toolbar button:enabled:active, .toolbar #apply:enabled:active { background: Highlight; color: HighlightText; }
+      .cut-line, .playhead, .grip::after, #edge-pick::after { forced-color-adjust: none; background: Highlight; }
+      .grip::after, #edge-pick::after, .key, .axis-cut, .leader { border-color: Highlight; color: Highlight; }
+      .title-hold, .saved-line, .saved-readout .key { border-color: CanvasText; }
+      #out:focus:is(:focus-visible, [data-return-focus]) + .grip::before { border-color: CanvasText; }
+      .ruler:has(#scrub:focus-visible) { outline-color: CanvasText; }
+    }
+  </style>
+</head>
+<body>
+  <header class="mast" data-standalone-only><div class="mast-inner"><h1>Apollo 8 / Assembly</h1><a href="index.html">All studies</a></div></header>
+  <main aria-label="Apollo 8 assembly">
+    <section class="monitor axis" aria-label="Picture monitor">
+      <div class="monitor-stage" id="stage">
+        <div class="pair" data-trim-only>
+          <figure>
+            <div class="frame"><svg id="outgoing-frame" role="img" aria-label="Earth above the lunar horizon"><use href="#earthrise-plate"/></svg></div>
+            <figcaption id="out-caption"><span class="frame-name">Earthrise</span><span class="frame-role" id="out-role">Last frame</span><samp id="outgoing-time"></samp></figcaption>
+          </figure>
+          <figure>
+            <div class="frame"><img src="studio/media/cut-room-lunar-farside.webp" alt="Overhead view of craters on the lunar farside"><p class="caption"><strong>Apollo 8</strong><span>24 DECEMBER 1968</span></p></div>
+            <figcaption><span class="frame-name">Lunar farside</span><span class="frame-role">First frame</span><samp id="incoming-time"></samp></figcaption>
+          </figure>
         </div>
-        <div class="sheet">
-          <div class="tiny">V1 · picture</div>
-          <div class="timeline">
-            <i id="trim" aria-hidden="true"></i><span id="clipA">Earthrise</span
-            ><span id="clipB">End card</span>
+        <div class="program" id="program">
+          <div class="frame">
+            <img id="program-launch" src="studio/media/cut-room-launch.webp" alt="Saturn V launch" hidden>
+            <svg id="program-earth" role="img" aria-label="Earth above the lunar horizon" hidden><use href="#earthrise-plate"/></svg>
+            <img id="program-lunar" src="studio/media/cut-room-lunar-farside.webp" alt="Overhead view of craters on the lunar farside" hidden>
+            <p class="caption" id="program-title" hidden><strong>Apollo 8</strong><span>24 DECEMBER 1968</span></p>
+          </div>
+          <div class="program-meta"><span class="frame-role">Program</span><span id="program-name"></span><samp id="program-time"></samp></div>
+        </div>
+      </div>
+    </section>
+    <div class="leader axis" data-trim-only aria-hidden="true"><i></i></div>
+    <section class="precision" aria-labelledby="precision-title">
+      <h2 class="sr" id="precision-title">Assembly timeline</h2>
+      <div class="tracks axis">
+        <div class="ruler" id="sequence-bar">
+          <div class="track-name scale-label" aria-hidden="true">24 fps</div>
+          <span class="tick" aria-hidden="true">00:00</span><span class="tick" aria-hidden="true">01:00</span><span class="tick" aria-hidden="true">02:00</span><span class="tick" aria-hidden="true">03:00</span><span class="tick" aria-hidden="true">04:00</span><span class="tick" aria-hidden="true">05:00</span><span class="tick" aria-hidden="true">06:00</span>
+          <label class="sr" for="scrub">Sequence playhead</label>
+          <input id="scrub" type="range" min="0" value="0" aria-describedby="scrub-help">
+          <i class="axis-cut" data-trim-only aria-hidden="true"></i>
+          <i class="playhead" id="playhead" aria-hidden="true"></i>
+        </div>
+        <div class="title-track" role="group" aria-label="V2 title track">
+          <span class="track-name" aria-hidden="true">V2<small>Title</small></span>
+          <div class="title-hold" role="img" aria-label="Apollo 8 title, 48 frames" title="Apollo 8 title · 48 f">
+            <svg aria-hidden="true" viewBox="0 0 12 12"><path d="M1 2h10v2H7v6H5V4H1z"/></svg><span>Apollo 8</span><samp id="title-length">48 f</samp>
           </div>
         </div>
-      </section>
-      <div class="controls">
-        <label
-          >Clip 1 out (frames) <input id="out" type="range" min="24" max="96" value="72" /></label
-        ><button id="apply">Apply ripple trim</button><button id="undo">Undo trim</button>
+        <div class="assembly" role="group" aria-label="V1 picture track">
+          <span class="track-name" aria-hidden="true"><span data-assembly-only>V1</span><span data-trim-only>OUT</span></span>
+          <div class="clip launch" title="Launch">
+            <span class="clip-header">Launch</span><img src="studio/media/cut-room-launch.webp" alt="">
+          </div>
+          <div class="clip earth" title="Earthrise">
+            <span class="clip-header">Earthrise</span><div class="film" id="film" aria-hidden="true"></div>
+          </div>
+          <div class="source" id="source" data-trim-only aria-label="Earthrise source">
+            <div class="film" id="handle-tail" aria-hidden="true"></div>
+            <i class="skim-line" id="skim-line" hidden aria-hidden="true"></i>
+          </div>
+          <div class="source-end" data-trim-only><span class="source-limit">96 f ·</span> Unused <samp id="unused"></samp></div>
+          <i class="cut-line" aria-hidden="true"></i><i class="saved-line" aria-hidden="true"></i>
+          <span id="edge-pick" data-assembly-only aria-hidden="true"></span>
+          <label class="sr" for="out">Earthrise out point</label>
+          <input class="sr" id="out" data-trim-only type="range" min="24" max="96" value="72" aria-describedby="trim-help">
+          <span class="grip" data-trim-only aria-hidden="true"></span>
+        </div>
+        <div class="incoming-track" role="group" aria-label="Incoming picture">
+          <span class="track-name" data-trim-only aria-hidden="true">IN</span>
+          <div class="clip incoming" id="incoming" title="Lunar farside">
+            <span class="clip-header">Lunar farside</span><img src="studio/media/cut-room-lunar-farside.webp" alt="">
+          </div>
+        </div>
+        <div class="opening" data-assembly-only>
+          <button id="open-trim" type="button" aria-label="Open Earthrise trim" aria-expanded="false" aria-controls="out">Trim…</button>
+        </div>
+        <div class="readbacks" data-trim-only>
+          <div class="readout current-readout"><i class="key" aria-hidden="true"></i>OUT <samp id="cut"></samp><samp id="delta"></samp></div>
+          <div class="readout saved-readout"><i class="key" aria-hidden="true"></i>Saved <samp id="saved-time"></samp></div>
+        </div>
       </div>
-      <output id="result" aria-live="polite"></output>
-      <footer><a href="index.html">All interface studies</a></footer>
-    </main>
-    <script>
-      const el = (id) => document.getElementById(id);
+      <div class="toolbar">
+        <div class="review-controls">
+          <button id="play" type="button" aria-labelledby="play-label"><svg aria-hidden="true" viewBox="0 0 16 16"><path id="play-icon" d="M4 2 14 8 4 14Z"/></svg><span id="play-label"><span id="play-verb">Play</span><span id="play-detail"> sequence</span></span></button>
+          <button id="return" type="button" hidden>Back to cut</button>
+          <button id="close-trim" type="button" data-trim-only>Close trim</button>
+          <button id="assembly-undo" type="button" data-assembly-only>Undo</button>
+          <div class="total" id="total"><span>Saved length <samp id="saved-length"></samp></span><span class="preview-total">Preview <samp id="preview-length"></samp></span><samp class="sr" id="length" aria-hidden="true"></samp></div>
+        </div>
+        <div class="transport" data-trim-only>
+          <div class="nudges"><button type="button" data-step="-1" aria-label="Shorten Earthrise by one frame">−1 f</button><button type="button" data-step="1" aria-label="Lengthen Earthrise by one frame">+1 f</button></div>
+          <div class="commands"><button id="undo" type="button">Undo</button><button id="discard" type="button" title="Escape">Discard</button><button id="apply" type="button">Apply trim</button></div>
+        </div>
+      </div>
+      <p class="sr" id="trim-help">Drag the cut, use the arrow keys, or step one frame with the buttons. Escape discards the preview.</p>
+      <p class="sr" id="scrub-help">Inspect the sequence without changing the edit. Escape returns to the cut monitor.</p>
+      <p class="sr" id="announcement" role="status"></p>
+    </section>
+    <footer class="footer" data-standalone-only><details><summary>Media credits</summary><p>NASA photographs: <a href="https://www.nasa.gov/image-detail/amf-s68-56050/">Launch</a> · <a href="https://www.nasa.gov/image-detail/amf-as08-14-2383/">Earthrise</a> · <a href="https://science.nasa.gov/3d-resources/moon-lunar-far-side/">Lunar farside</a>. Silent stills with a simulated camera move.</p></details></footer>
+  </main>
+  <svg class="sr" aria-hidden="true"><defs><image id="earthrise-plate" href="studio/earthrise.webp" width="450" height="450"/></defs></svg>
+  <script src="studio/app-bridge.js"></script>
+  <script>
+    const id = name => document.getElementById(name);
+    const main = document.querySelector('main');
+    let studioState = {active: !embedded, visible: !embedded};
+    main.inert = embedded;
+    const ruler = id('sequence-bar');
+    const grip = document.querySelector('.grip');
+    const handle = id('out');
+    const scrub = id('scrub');
+    const stage = id('stage');
+    const source = id('source');
+    const outCaption = id('out-caption');
+    const opener = id('open-trim');
+    const closeTrimButton = id('close-trim');
+    const back = id('return');
+    const program = id('program');
+    const playhead = id('playhead');
+    const fps = 24, launchFrames = 18, holdFrames = 48;
+    const minimum = Number(handle.min), sourceFrames = Number(handle.max);
+    const timelineFrames = sourceFrames + holdFrames;
+    let saved = Number(handle.defaultValue);
+    let previous = null, gesture = null, playing = null, reviewing = false, skimFrame = null, trimming = false;
 
-      let committed = 72,
-        previous = null;
-      function draw() {
-        const draft = Number(el("out").value);
-        el("clipA").style.flex = String(committed);
-        el("clipB").style.flex = "48";
-        el("tc").textContent =
-          String(Math.floor(draft / 24)).padStart(2, "0") +
-          ":" +
-          String(draft % 24).padStart(2, "0");
-        el("trim").style.left = (100 * draft) / Math.max(draft, committed + 48) + "%";
-        el("trim").hidden = draft === committed;
-        el("apply").disabled = committed === draft;
-        el("undo").disabled = previous === null;
-        el("result").textContent =
-          "Preview out " +
-          draft +
-          " f · end card starts " +
-          committed +
-          " f · sequence " +
-          (committed + 48) +
-          " f.";
+    const x = frame => `${frame * 100 / timelineFrames}%`;
+    const sourceX = frame => `${frame * 100 / sourceFrames}%`;
+    const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+    const digits = n => String(n).padStart(2, '0');
+    const time = frame => `${digits(Math.floor(frame / fps))}:${digits(frame % fps)}`;
+    function crop(frame) {
+      const t = frame / (sourceFrames - 1);
+      return `${8 + 76 * t} ${122 + 72 * t} 360 202.5`;
+    }
+    main.style.setProperty('--source', x(sourceFrames));
+    main.style.setProperty('--hold', x(holdFrames));
+    main.style.setProperty('--launch-shift', `-${launchFrames * 100 / timelineFrames}cqw`);
+    main.style.setProperty('--film-width', `${sourceFrames * 100 / timelineFrames}cqw`);
+    main.style.setProperty('--launch', x(launchFrames));
+    function drawFilm(alignment) {
+      return Array.from({length: sourceFrames / 12}, (_, i) => `<svg viewBox="${crop(i * 12 + 5)}" preserveAspectRatio="${alignment}"><use href="#earthrise-plate"/></svg>`).join('');
+    }
+    id('film').innerHTML = drawFilm('xMidYMid slice');
+    id('handle-tail').innerHTML = drawFilm('xMaxYMid meet');
+
+    function showOutgoing(frame, skim = false) {
+      id('outgoing-frame').setAttribute('viewBox', crop(frame));
+      id('outgoing-time').textContent = time(frame);
+      id('out-role').textContent = skim ? 'Source skim' : 'Last frame';
+      outCaption.toggleAttribute('data-skim', skim);
+    }
+    function clearSkim() {
+      if (skimFrame === null) return;
+      skimFrame = null;
+      id('skim-line').hidden = true;
+      showOutgoing(handle.valueAsNumber - 1);
+    }
+    function draw() {
+      const cut = handle.valueAsNumber;
+      const delta = cut - saved;
+      main.toggleAttribute('data-pending', delta !== 0);
+      main.toggleAttribute('data-source-end', cut === sourceFrames);
+      main.style.setProperty('--edge', x(cut));
+      main.style.setProperty('--saved', x(saved));
+      main.style.setProperty('--source-cut', sourceX(cut));
+      scrub.max = String(cut + holdFrames - 1);
+      if (trimming) {
+        scrub.valueAsNumber = cut - 1;
+        scrub.setAttribute('aria-valuetext', `${time(cut - 1)}, Earthrise`);
+      } else {
+        programFrame(cut - 1);
       }
-      el("out").oninput = draw;
-      el("apply").onclick = () => {
-        previous = committed;
-        committed = Number(el("out").value);
-        draw();
-      };
-      el("undo").onclick = () => {
-        committed = previous;
-        previous = null;
-        el("out").value = committed;
-        draw();
-      };
+      showOutgoing(cut - 1);
+      id('incoming-time').textContent = time(cut);
+      id('cut').textContent = time(cut);
+      id('delta').textContent = delta ? `${delta < 0 ? '−' : '+'}${Math.abs(delta)} f` : '';
+      id('saved-time').textContent = time(saved);
+      id('unused').textContent = `${sourceFrames - cut} f`;
+      id('saved-length').textContent = time(saved + holdFrames);
+      id('preview-length').textContent = time(cut + holdFrames);
+      id('length').textContent = delta ? `${time(saved + holdFrames)} → ${time(cut + holdFrames)}` : time(cut + holdFrames);
+      handle.setAttribute('aria-valuetext', `${cut} frames; ${sourceFrames - cut} unused; saved cut ${saved} frames; sequence length ${cut + holdFrames} frames`);
+      id('apply').disabled = delta === 0;
+      id('discard').disabled = delta === 0;
+      id('undo').disabled = previous === null;
+      id('assembly-undo').disabled = previous === null;
+      closeTrimButton.disabled = delta !== 0;
+    }
+    function stopPlayback() {
+      if (!playing) return;
+      cancelAnimationFrame(playing.request);
+      playing = null;
+      id('play-verb').textContent = 'Play';
+      id('play-detail').textContent = ' sequence';
+      id('play-icon').setAttribute('d', 'M4 2 14 8 4 14Z');
+    }
+    function stopReview(restoreFocus = true) {
+      stopPlayback();
+      if (!reviewing) return;
+      reviewing = false;
+      stage.removeAttribute('data-program');
+      syncMonitor();
+      if (!trimming) programFrame(handle.valueAsNumber - 1);
+      if (restoreFocus && document.activeElement === back) scrub.focus({preventScroll: true});
+    }
+    function syncMonitor() {
+      program.hidden = trimming && !reviewing;
+      playhead.hidden = program.hidden;
+      back.hidden = !reviewing;
+      closeTrimButton.hidden = reviewing;
+    }
+    function focusEditPoint() {
+      if (embedded) window.scrollTo(0, 0);
+      if (trimming) {
+        handle.setAttribute('data-return-focus', '');
+        handle.focus({preventScroll: true});
+      } else {
+        opener.focus();
+      }
+    }
+    function changeMode(expanded) {
+      if (trimming === expanded || (!expanded && handle.valueAsNumber !== saved)) return;
+      endGesture();
+      stopReview(false);
+      clearSkim();
+      trimming = expanded;
+      main.toggleAttribute('data-trim', expanded);
+      opener.setAttribute('aria-expanded', String(expanded));
+      syncMonitor();
+      if (!expanded) programFrame(handle.valueAsNumber - 1);
+      focusEditPoint();
+    }
+    function announce(message) {
+      id('announcement').textContent = `${message ? `${message} ` : ''}Out point ${handle.valueAsNumber} frames. Sequence length ${handle.valueAsNumber + holdFrames} frames.`;
+    }
+    function setCut(frame) {
+      handle.valueAsNumber = clamp(frame, minimum, sourceFrames);
       draw();
-    </script>
-  </body>
+    }
+    function conclude(message) {
+      endGesture();
+      stopReview();
+      clearSkim();
+      setCut(saved);
+      announce(message);
+      focusEditPoint();
+    }
+    handle.addEventListener('blur', () => handle.removeAttribute('data-return-focus'));
+    function programFrame(frame) {
+      const cut = handle.valueAsNumber;
+      frame = clamp(frame, 0, cut + holdFrames - 1);
+      const launch = frame < launchFrames;
+      const lunar = frame >= cut;
+      id('program-launch').hidden = !launch;
+      id('program-lunar').hidden = !lunar;
+      id('program-title').hidden = !lunar;
+      id('program-earth').toggleAttribute('hidden', launch || lunar);
+      if (!launch && !lunar) id('program-earth').setAttribute('viewBox', crop(frame));
+      const name = launch ? 'Launch insert' : lunar ? 'Lunar farside + title' : 'Earthrise';
+      id('program-name').textContent = name;
+      id('program-time').textContent = time(frame);
+      main.style.setProperty('--playhead', x(frame));
+      scrub.valueAsNumber = frame;
+      scrub.setAttribute('aria-valuetext', `${time(frame)}, ${name}`);
+    }
+    function reviewFrame(frame) {
+      if (!reviewing) {
+        reviewing = true;
+        stage.setAttribute('data-program', '');
+        syncMonitor();
+      }
+      programFrame(frame);
+    }
+    function tick(now) {
+      if (!playing) return;
+      const frame = Math.max(0, Math.floor((now - playing.start) * fps / 1000));
+      if (frame >= handle.valueAsNumber + holdFrames) return stopReview();
+      if (frame !== playing.frame) reviewFrame(frame);
+      playing.frame = frame;
+      playing.request = requestAnimationFrame(tick);
+    }
+    function endGesture(restore = false) {
+      if (!gesture) return;
+      const {target, pointerId, cut} = gesture;
+      gesture = null;
+      if (target.hasPointerCapture(pointerId)) target.releasePointerCapture(pointerId);
+      if (target === grip) {
+        grip.removeAttribute('data-grab');
+        if (restore && cut !== handle.valueAsNumber) {
+          setCut(cut);
+          announce('Drag canceled.');
+        }
+      } else if (restore) {
+        stopReview();
+      }
+    }
+    function interrupt() {
+      stopReview(false);
+      endGesture(true);
+      clearSkim();
+    }
+    window.addEventListener('resize', interrupt);
+    window.addEventListener('blur', interrupt);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) interrupt(); });
+
+    id('play').addEventListener('click', () => {
+      endGesture();
+      if (playing) return stopReview();
+      clearSkim();
+      reviewFrame(0);
+      id('play-verb').textContent = 'Stop';
+      id('play-detail').textContent = ' playback';
+      id('play-icon').setAttribute('d', 'M3 3H13V13H3Z');
+      playing = {start: performance.now(), frame: 0, request: requestAnimationFrame(tick)};
+    });
+    back.addEventListener('click', () => {
+      endGesture();
+      stopReview(false);
+      focusEditPoint();
+    });
+    function inspectSequence() {
+      endGesture();
+      stopPlayback();
+      clearSkim();
+      reviewFrame(scrub.valueAsNumber);
+    }
+    scrub.addEventListener('input', inspectSequence);
+    scrub.addEventListener('keydown', event => {
+      if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End', 'PageUp', 'PageDown'].includes(event.key)) return;
+      stopPlayback();
+      if (event.key === 'Home' && scrub.valueAsNumber === 0 && !reviewing) inspectSequence();
+    });
+    handle.addEventListener('input', () => {
+      endGesture();
+      stopReview();
+      clearSkim();
+      draw();
+    });
+    for (const button of document.querySelectorAll('[data-step]')) {
+      button.addEventListener('click', () => {
+        endGesture();
+        stopReview();
+        clearSkim();
+        setCut(handle.valueAsNumber + Number(button.dataset.step));
+        announce('');
+      });
+    }
+    source.addEventListener('pointermove', event => {
+      if (event.pointerType !== 'mouse' || gesture || reviewing) return;
+      const box = ruler.getBoundingClientRect();
+      const frame = clamp(Math.floor((event.clientX - box.x) * timelineFrames / box.width), 0, sourceFrames - 1);
+      if (skimFrame === frame) return;
+      skimFrame = frame;
+      source.style.setProperty('--skim', sourceX(frame));
+      id('skim-line').hidden = false;
+      showOutgoing(frame, true);
+    });
+    source.addEventListener('pointerleave', clearSkim);
+
+    function movePointer(clientX) {
+      const {target, cut, origin, scale} = gesture;
+      const frames = Math.round((clientX - origin) * scale);
+      if (target === scrub) {
+        const frame = clamp(frames, 0, cut + holdFrames - 1);
+        if (!reviewing || scrub.valueAsNumber !== frame) reviewFrame(frame);
+      } else {
+        const frame = clamp(cut + frames, minimum, sourceFrames);
+        if (handle.valueAsNumber !== frame) setCut(frame);
+      }
+    }
+    for (const target of [grip, scrub]) {
+      target.addEventListener('pointerdown', event => {
+        if (event.button !== 0 || !event.isPrimary) return;
+        event.preventDefault();
+        if (gesture) return;
+        const trimming = target === grip;
+        if (trimming) stopReview();
+        else stopPlayback();
+        clearSkim();
+        const box = ruler.getBoundingClientRect();
+        gesture = {target, pointerId: event.pointerId, cut: handle.valueAsNumber,
+          origin: trimming ? event.clientX : box.x, scale: timelineFrames / box.width};
+        target.setPointerCapture(event.pointerId);
+        if (trimming) {
+          handle.focus({preventScroll: true});
+          grip.setAttribute('data-grab', '');
+        } else {
+          scrub.focus({preventScroll: true});
+          movePointer(event.clientX);
+        }
+      });
+      target.addEventListener('pointermove', event => {
+        if (gesture?.pointerId === event.pointerId) movePointer(event.clientX);
+      });
+      for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+        target.addEventListener(type, event => {
+          if (gesture?.pointerId !== event.pointerId) return;
+          const changed = target === grip && gesture.cut !== handle.valueAsNumber;
+          const canceled = type !== 'pointerup';
+          endGesture(canceled);
+          if (changed && !canceled) announce('');
+        });
+      }
+    }
+    opener.addEventListener('click', () => changeMode(true));
+    id('edge-pick').addEventListener('click', () => opener.focus({preventScroll: true}));
+    id('edge-pick').addEventListener('dblclick', () => changeMode(true));
+    closeTrimButton.addEventListener('click', () => changeMode(false));
+    main.addEventListener('keydown', event => {
+      if ((event.metaKey || event.ctrlKey) && !event.shiftKey && !event.altKey && event.key.toLowerCase() === 'z') {
+        event.preventDefault();
+        undo();
+        return;
+      }
+      if (event.key !== 'Escape') return;
+      event.stopPropagation();
+      if (reviewing) {
+        endGesture();
+        stopReview(false);
+        focusEditPoint();
+      } else if (trimming) {
+        if (gesture || handle.valueAsNumber !== saved) conclude('Preview discarded.');
+        else changeMode(false);
+      }
+    });
+    id('discard').addEventListener('click', () => conclude('Preview discarded.'));
+    id('apply').addEventListener('click', () => {
+      if (handle.valueAsNumber === saved) return;
+      previous = saved;
+      saved = handle.valueAsNumber;
+      conclude('Trim applied.');
+    });
+    function undo() {
+      if (previous === null) return;
+      saved = previous;
+      previous = null;
+      conclude('Last trim undone.');
+    }
+    id('undo').addEventListener('click', undo);
+    id('assembly-undo').addEventListener('click', undo);
+    syncMonitor();
+    draw();
+    if (embedded) {
+      StudioApp.connect({
+        id: 'cut-room',
+        onState(state) {
+          const wasInteractive = studioState.active && studioState.visible;
+          studioState = state;
+          const interactive = state.active && state.visible;
+          if (wasInteractive === interactive) return;
+          if (!interactive) interrupt();
+          main.inert = !interactive;
+        },
+      });
+    }
+  </script>
+</body>
 </html>

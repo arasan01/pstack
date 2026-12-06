@@ -1,30 +1,35 @@
 # Design the route from a memory to an object
 
-Someone wants the cafe receipts from a trip. The scanner named every image Receipt.jpg. A filename search technically works and still leaves the user with the original problem. Start by asking what they remember before showing them the current interface: the merchant, approximate date, total, folder, or the appearance of the paper. Use those clues to decide what is searchable and what belongs in a result.
+Someone wants to find the cafe receipts from a trip. The scanner named every image `Receipt.jpg`, so a filename search cannot tell the receipts apart. Before you show the interface, ask what the person remembers: the merchant, approximate date, total, folder, or how the paper looked. Use those clues to decide what people can search for and what each result shows.
 
 ![Two Juniper Cafe receipts with the same filename, distinguished by amount and date in a filtered Inbox](../assets/library/find.webp)
 
-In this original study the matching merchant establishes relevance and the dates distinguish May 12 from May 14. Reading “2 selected in Inbox” alongside the folder and query tells the user where the next command will act. The amount matters here more than the file extension. A photographer choosing a frame by composition would need a thumbnail large enough to spot a gesture. Choose the preview by the distinction people must make.
+Both results show the merchant the user searched for. The dates distinguish the May 12 receipt from the May 14 receipt, and the amounts are more useful here than the file extension. The selection count, folder, and query identify the scope of the next command. For a photographer choosing a frame by composition, show a thumbnail large enough to distinguish a gesture. Choose the preview based on what users need to tell apart.
 
 ## Map places, objects, views, and actions before drawing navigation
 
 | Question | Receipt example | Consequence |
 | --- | --- | --- |
-| Where does an object live? | Inbox and Expenses are mutually exclusive folders in this study. | Moving changes location. Opening Expenses must reveal the same receipt identity. |
-| How else can it be found? | Merchant and date are properties used for retrieval. | Filtering changes what is visible. It must not silently reclassify the document. |
-| What is an alternate view? | Recent could show items across both folders. | Include the source folder in the result if the next command depends on location. |
-| What is an action? | Move changes the location of selected receipts. | Put the verb next to its scope. A destination called Expenses and an action called Expense have different implications. |
+| Where does an object live? | A receipt lives in either **Inbox** or **Expenses**, never both. | After a move, look for the same receipt in **Expenses**. |
+| How else can users find it? | Users can search by merchant and date. | A filter changes which receipts appear. It does not move them. |
+| What is an alternate view? | **Recent** could show items from both folders. | Show the source folder when a command depends on location. |
+| What is an action? | **Move** changes the folder of the selected receipts. | Put the verb next to the selection it affects. **Expenses** names a destination. **Expense** sounds like an action. |
 
-Test competing structures with the same object. In a *folder*, moving the last receipt out makes the source empty. In an *album*, adding a photo normally leaves a library copy. Ask a first-time user what they expect to find in the original location after acting. If their answer differs from the data model, changing a folder icon to an album icon is unlikely to fix it. Rename the command, show both locations, or choose the model that fits the job.
+Compare structures by asking where the item will be after the action. Moving the last receipt out of a folder leaves that folder empty. Adding a photo to an album usually leaves the photo in the library. Ask a first-time user where they expect to find the item before they act. If their prediction does not match the data model, changing the icon alone may not help. Rename the command, show both locations, or choose a model that fits the task.
 
 ## Give each empty view the right exit
 
-An empty library before the first import needs a way to add supported files and an explanation of where they will go. A previously populated Inbox with no matches needs the active query and Clear search. An empty Expenses folder after Undo can be the correct outcome. A source the app cannot read needs a way to inspect access. Treating all four as “Nothing here yet” invites unnecessary re-imports, permission prompts, and duplicate work.
+Match the next action to the reason the view is empty:
 
-For a larger library, trial two retrieval paths. Give one participant a known merchant and exact amount; give another an approximate date and no filename. Record the first place they look, how many details they open, and the evidence that makes them stop. Improve the first incorrect branch before adding more filters. If merchant names come from imperfect text recognition, retain browsing by date or visual content. A useful zero-result message cannot make an unindexed attribute searchable.
+- Before the first import, offer a way to add supported files and show where they will go.
+- If a search finds nothing in a populated **Inbox**, show the active query and offer **Clear search**.
+- If **Undo** leaves **Expenses** empty, treat the empty folder as a valid result.
+- If the app cannot read a source, offer a way to inspect access.
+
+In a larger library, ask one participant to find a receipt by merchant and exact amount. Give another participant an approximate date and no filename. Record where each person starts, how many items they open, and what tells them they found the receipt. Fix the first wrong turn before adding filters. If text recognition gets merchant names wrong, let users browse by date or appearance. A zero-result message cannot make an unindexed field searchable.
 
 ## Make navigation survive a change of presentation
 
-On a phone, store query, selection IDs, list anchor and previewed item independently before pushing detail. Back should recover the filtered list at a recognizable position. On a tablet or desktop, selecting a preview can replace the adjacent pane while leaving the same list in view. Do not make highlighting an item for preview implicitly add it to a bulk move. When a selected item disappears, return to a surviving object or meaningful list control and explain what changed.
+On a phone, store the query, selected item IDs, list anchor, and previewed item separately before opening the detail view. When the user goes back, restore the filtered list at a recognizable position. On a tablet or desktop, update the adjacent preview pane without replacing the list. Opening a preview must not add the item to a bulk move. If a selected item disappears, return focus to a remaining item or a useful list control. Explain what changed.
 
-Test interruption with a new object inserted at the top, another removed, a changed sort order, and two identical names. An array index or restored count cannot establish identity. Inspect the exact merchant and date at the commit boundary. [Run the receipt-library study](../designbook/receipt-library.md)
+Interrupt the task to insert an item at the top, remove an item, and change the sort order. Include two items with identical filenames. At confirmation, check the exact merchant and date, not the row index or selection count. [Run the receipt-library study](../designbook/receipt-library.md).

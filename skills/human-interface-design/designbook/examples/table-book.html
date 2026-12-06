@@ -1,102 +1,536 @@
 <!doctype html>
-<html lang="en" data-set="paper" data-tool="table-book">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Table book · Interface studies</title>
-    <link rel="stylesheet" href="studio/studio.css" />
-    <style>
-      :root {
-        --paper: #fffaf0;
-        --ground: #ebe2d3;
-        --ink: #302827;
-        --soft: #f1e4cc;
-        --accent: #813f25;
-        --display: Georgia, serif;
-      }
-      .tables {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        flex-wrap: wrap;
-        padding: 16px 4px;
-      }
-      .tables button {
-        border-radius: 24px;
-        min-height: 52px;
-        border-width: 2px;
-      }
-    </style>
-    <link rel="stylesheet" href="studio/finish.css" />
-  </head>
-  <body>
-    <main>
-      <header>
-        <div>
-          <p>Hospitality</p>
-          <h1>Table book</h1>
-        </div>
-      </header>
-      <section class="surface" aria-label="Table book">
-        <h2>Can this party be seated at one available table?</h2>
-        <div class="stage"><div class="tables" id="tables"></div></div>
-        <div class="controls">
-          <label
-            >Party size
-            <select id="party">
-              <option value="2">2 guests</option>
-              <option value="4">4 guests</option>
-              <option value="6">6 guests</option>
-            </select></label
-          ><button id="seat" class="primary">Seat party</button
-          ><button id="release">Clear table</button>
-        </div>
-        <output id="result" aria-live="polite"></output>
-      </section>
-      <footer><a href="index.html">All interface studies</a></footer>
-    </main>
-    <script>
-      const byId = (id) => document.getElementById(id);
-      const capacities = [2, 4, 6];
-      const seated = new Map();
-      let active = 0;
-      function refresh() {
-        const party = Number(byId("party").value),
-          occupied = seated.has(active);
-        [...byId("tables").children].forEach((b, i) => {
-          b.textContent =
-            "T" +
-            (i + 1) +
-            " · " +
-            (seated.has(i) ? seated.get(i) + " seated" : capacities[i] + " seats");
-          b.setAttribute("aria-pressed", String(i === active));
-        });
-        byId("seat").disabled = occupied || party > capacities[active];
-        byId("release").disabled = !occupied;
-        byId("result").textContent = occupied
-          ? "Table occupied."
-          : party > capacities[active]
-            ? "Party exceeds table capacity."
-            : "Ready to seat " + party + " guests at T" + (active + 1) + ".";
-      }
-      capacities.forEach((_, i) => {
-        const b = document.createElement("button");
-        b.onclick = () => {
-          active = i;
-          refresh();
-        };
-        byId("tables").append(b);
-      });
-      byId("party").onchange = refresh;
-      byId("seat").onclick = () => {
-        seated.set(active, Number(byId("party").value));
-        refresh();
-      };
-      byId("release").onclick = () => {
-        seated.delete(active);
-        refresh();
-      };
+<html lang="en">
+<head>
+<script>
+const embedded = self !== top && new URLSearchParams(location.search).get('studio') === '1';
+if (embedded) document.documentElement.dataset.studio = '';
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Table book · Interface studio</title>
+<link rel="stylesheet" href="studio/forced-colors.css">
+<style>
+:root{color-scheme:light;--paper:#fff;--ink:#222;--muted:#65655e;--rule:#e1dfda;--primary:#002d4e;--selection:#eaf1f5;--focus:#1556aa;--floor:#e5e0d5;--wall:#797368;--wood:#c7b8a0;--wood-edge:#8b7b63;--glass:#69847d;--route:#928777;--tabletop:#d6b995;--seat-line:#6e5b47;--occupied:#32494a;--chair-back:#e2e8e3;--warn:#774142;--radius:8px;font:14px/1.4 system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}body,h1,h2,h3,p,ol{margin:0}button,select{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--focus);outline-offset:3px}button[hidden], [hidden]{display:none!important}
+.top{border-bottom:1px solid var(--rule)}.top-inner{min-height:62px;max-width:1512px;margin:auto;padding:0 clamp(12px,3vw,44px);display:flex;align-items:center;gap:8px 18px}.top h1{font-size:20px;line-height:1.2;letter-spacing:-.025em;white-space:nowrap}.top p{font-size:12px;color:var(--muted)}.top time{font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}.top a{display:grid;place-items:center;min-height:44px;margin-left:auto;color:var(--muted);font-size:12px;text-underline-offset:3px}
+main{max-width:1512px;margin:auto;padding:23px clamp(12px,3vw,44px) 28px;display:grid;grid-template-columns:clamp(244px,24vw,320px) minmax(0,1fr);grid-template-rows:auto 1fr;grid-template-areas:"waiting floor" "seated floor";gap:20px 24px;align-items:start}
+.counter{grid-area:waiting;min-width:0}.ledger{grid-area:seated;min-width:0}.floor{grid-area:floor;min-width:0}.floor-head,.counter-head,.ledger-head{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:44px;margin-bottom:8px}.floor-head h2,.counter-head h2,.ledger-head h2{font-size:19px;line-height:1.16;letter-spacing:-.025em}.section-count{font-size:12px;color:var(--muted);font-weight:550;font-variant-numeric:tabular-nums;white-space:nowrap}.counter-head,.ledger-head{margin-bottom:0}.counter-title{display:flex;align-items:baseline;gap:8px}.ledger-head{border-bottom:1px solid var(--rule)}
+.queue{list-style:none;padding:0}.record{position:relative;display:grid;grid-template-columns:37px minmax(0,1fr) minmax(55px,auto);align-items:center;gap:8px;text-align:left;width:100%;min-height:48px;border:0;border-bottom:1px solid var(--rule);background:var(--paper);padding:4px 8px}.record:hover{background:#f8f7f4}.record[aria-pressed=true]{background:var(--selection);box-shadow:inset 3px 0 0 var(--primary)}.record:focus-visible{z-index:1;outline-offset:-2px}.record .when,.record .covers{font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}.record .when,.record small{color:var(--muted)}.record strong,.record small{display:block;overflow-wrap:anywhere}.record strong{font-size:14px;line-height:1.2}.record small{font-size:11px;line-height:1.3}.record .covers{text-align:right;font-weight:650}.queue li{position:relative}.empty{padding:12px 8px;border-bottom:1px solid var(--rule);color:var(--muted);font-size:13px}
+.walk-in{display:flex;align-items:center;gap:8px;min-height:52px;padding-top:4px}.walk-in-size{position:relative}.walk-in-size:has(select[hidden]){display:none}.walk-in-size::after{content:"";position:absolute;right:10px;top:50%;width:5px;height:5px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.walk-in select{appearance:none;display:block;min-height:44px;border:1px solid #8a877f;border-radius:var(--radius);background:var(--paper);padding:9px 26px 9px 8px;color:var(--ink)}
+.text-button{min-height:44px;padding:0 8px;border:0;background:none;color:var(--primary);font-size:13px;font-weight:700;text-decoration:underline;text-underline-offset:3px}.text-button:hover{background:var(--selection)}#walk-in{margin-left:-8px}#walk-in[aria-pressed=true]{text-decoration:none}
+.floor-head p{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}.legend{display:flex;gap:6px 12px;flex-wrap:wrap;justify-content:end;font-size:11px;color:var(--muted)}.legend span{display:flex;align-items:center;gap:4px;white-space:nowrap}.chip{display:inline-block;width:13px;height:9px;border:1px solid var(--seat-line);border-radius:3px;background:var(--paper)}.chip.staged{border:1.5px dashed var(--primary)}.chip.full{border-color:var(--occupied);border-radius:1px;background:var(--occupied);box-shadow:inset 0 2px var(--chair-back)}
+.map{position:relative;container-type:inline-size;width:100%;aspect-ratio:880/546;min-height:306px;isolation:isolate;background:#fdfcf9;border-block:1px solid var(--rule)}
+.arch{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.room{fill:url(#dining-stone) var(--floor);stroke:var(--wall);stroke-width:2.5;vector-effect:non-scaling-stroke}
+.millwork{fill:url(#built-in-wood) var(--wood);stroke:var(--wood-edge);stroke-width:1.3;filter:drop-shadow(0 1px 1px #46372a38)}
+.joinery{fill:none;stroke:var(--wood-edge);stroke-width:1.15}
+.window{fill:none;stroke:var(--glass);stroke-width:2;vector-effect:non-scaling-stroke}
+.door{fill:none;stroke:var(--floor);stroke-width:4;vector-effect:non-scaling-stroke}
+.swing{fill:none;stroke:var(--wall);stroke-width:1.3}
+.approach{fill:none;stroke:var(--route);stroke-width:1.2;stroke-dasharray:5 5;vector-effect:non-scaling-stroke}
+.landmark{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);font-size:clamp(9px,1.4cqw,11px);font-weight:650;color:#5b594f;pointer-events:none;white-space:nowrap}.landmark.outside{font-size:clamp(9px,1.3cqw,11px);letter-spacing:.07em;text-transform:uppercase}
+.map{--table-width:clamp(44px,14cqw,144px);--table-height:clamp(44px,9.8cqw,108px);--command-width:clamp(44px,8cqw,78px)}
+.table{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);display:grid;grid-template-rows:minmax(0,1fr) 1em;justify-items:center;align-items:center;width:var(--table-width);height:var(--table-height);padding:0;border:0;border-radius:var(--radius);background:none;line-height:1.15;font-size:clamp(10px,1.6cqw,15px);-webkit-tap-highlight-color:transparent}
+.map .map-action{position:absolute;left:calc(var(--x) + var(--table-width) / 2 + 2px);top:var(--y);transform:translateY(-50%);width:var(--command-width);height:44px;padding:0 2px;display:grid;align-content:center;justify-items:center}
+.map-action small{font-size:clamp(9px,1.15cqw,11px);line-height:1.1;white-space:nowrap}
+#undo{background:var(--paper);color:var(--primary)}
+#undo:hover,#undo:active{background:var(--selection)}
+.map-action:focus-visible{outline-offset:-3px}
+#undo[data-clear] small{margin-left:4px}
+.receipt:has(p:empty){min-height:0}
+@media(max-width:319px){
+  .map:has(.map-action:not([hidden])){margin-bottom:48px}
+  .map #seat,.map #undo{top:calc(100% + 2px);left:auto;right:0;transform:none;width:auto;padding-inline:8px}
+  .map #undo{right:auto;left:0}
+}
+.assignment{display:block;color:var(--primary);font-weight:750}
+.table[aria-pressed=true] .face{stroke:var(--primary);stroke-width:2.4}
+.furniture{width:91%;height:100%;overflow:visible;pointer-events:none}
+.face{fill:url(#table-wood) var(--tabletop);stroke:var(--seat-line);stroke-width:1.25;filter:drop-shadow(.35px .7px .25px #46352874) drop-shadow(.9px 1.7px 1.35px #43322253);transition:filter 120ms ease}
+.table:hover .face{filter:drop-shadow(.5px 1px .4px #46352880) drop-shadow(1px 2px 1.5px #43322268)}
+.table:active .face{filter:drop-shadow(.2px .4px .25px #46352874)}
+.table[data-proposed] .face{fill:var(--selection);stroke:var(--primary);stroke-dasharray:4 2}
+.table[data-kind=busy] .face{fill:var(--chair-back);stroke:var(--occupied)}
+.table[data-kind=busy][aria-pressed=true] .face{stroke-width:3}
+.chair{fill:var(--paper);stroke:var(--seat-line);stroke-width:1.15;transition:fill 160ms ease,rx 160ms ease}
+.chair:not(.preview){filter:drop-shadow(.35px .65px .45px #46352855)}
+.chair.filled{fill:var(--occupied);stroke:var(--occupied);rx:1px}.chair.preview{stroke:transparent}
+.seat-dash,.chair-back{opacity:0;transition:opacity 160ms ease}.seat-dash{fill:none;stroke:var(--primary);stroke-width:1.65;stroke-dasharray:3 1.9}.chair-back{stroke:var(--chair-back);stroke-width:1.2;stroke-linecap:round}.chair.preview+.seat-dash,.chair.filled~.chair-back{opacity:1}
+.number{font:725 20px system-ui,sans-serif;fill:var(--ink);text-anchor:middle;dominant-baseline:central}
+.tag{color:var(--occupied);font-weight:700;white-space:nowrap;display:flex;align-items:center;gap:3px;pointer-events:none}.tag svg{width:clamp(12px,1.5cqw,15px);height:clamp(14px,1.7cqw,17px);color:var(--warn);fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.table[data-kind=short] .tag{transform:translateY(-2px)}
+.dock{min-height:60px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 14px;padding:6px 8px;border-bottom:1px solid var(--rule)}.dock h3{font-size:14px;font-weight:700;line-height:1.25}.dock p{color:var(--muted);font-size:12px}.dock[data-kind=short] p{color:var(--warn)}.action{min-height:44px;padding:6px 12px;border:1px solid var(--primary);border-radius:var(--radius);background:var(--primary);color:var(--paper);font-size:13px;font-weight:700;line-height:1.2}.action:hover{background:#174563}.action:active{background:#091f30}#release{background:var(--paper);color:var(--primary)}#release:hover,#release:active{background:var(--selection)}
+.receipt{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding-inline:8px;color:var(--muted);font-size:12px}.receipt p{font-weight:600}
+@media(max-width:780px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;grid-template-areas:"waiting" "floor" "seated";gap:10px;padding-top:8px}.top-inner{min-height:52px}.top a{font-size:11px}.top h1{font-size:18px}.top p{font-size:11px}.counter-head,.ledger-head{min-height:32px}.floor-head{margin-bottom:4px;min-height:36px}.floor-head h2,.counter-head h2,.ledger-head h2{font-size:17px}.walk-in{min-height:46px;padding-top:2px}.record{min-height:44px}.map{aspect-ratio:5/3}.receipt:has(p:empty){min-height:0}.legend{gap:4px 8px}}
+@media(max-width:780px){.queue{overflow:clip}}
+@media(max-width:460px){.top-inner{gap:8px}.top p span{display:none}.top a{max-width:64px;line-height:1.15;text-align:right}.dock{gap:8px;min-height:56px}.dock h3{font-size:13px}.dock p{font-size:11px}.action{padding-inline:8px}}
+@media(prefers-reduced-motion:reduce){.face,.chair,.seat-dash,.chair-back{transition:none}}
+@media(forced-colors:active){
+  .room,.face,.chair,.millwork{fill:Canvas;stroke:CanvasText}
+  .millwork,.chair:not(.preview),.table .face{filter:none}
+  .window,.swing,.approach,.joinery{stroke:CanvasText}.door{stroke:Canvas}
+  .table[aria-pressed=true] .face{stroke:Highlight}.number{fill:CanvasText}
+  .table[data-proposed] .face,.table[data-kind=busy] .face{fill:Canvas;stroke:CanvasText}
+  .table[data-proposed][aria-pressed=true] .face,.table[data-kind=busy][aria-pressed=true] .face{stroke:Highlight}
+  #undo{border:1px solid ButtonText}
+  .chair.preview{stroke:transparent}.seat-dash{stroke:Highlight}
+  .chair.filled{fill:CanvasText;stroke:CanvasText}.chair-back{stroke:Canvas}
+  .chip.staged{border-style:dashed}.chip.full{forced-color-adjust:none;background:CanvasText;box-shadow:none}
+  .tag svg{color:CanvasText}.record[aria-pressed=true]{border-inline-start:3px solid Highlight;padding-inline-start:5px}
+}
+.service-tools,.service-clock,.book-close{display:none}
+[data-studio] [data-standalone-only]{display:none}
+[data-studio] main{padding:10px 16px 16px}
+[data-studio] .service-clock{display:inline;color:var(--muted);font-size:11px;font-variant-numeric:tabular-nums}
+[data-studio] #release{grid-column:1;grid-row:1;justify-self:start}
+[data-studio] .dock[data-kind=busy]>div{grid-column:2;grid-row:1}
+[data-studio] .dock[data-kind=busy]{grid-template-columns:auto minmax(0,1fr)}
+[data-studio]:not([data-studio-active]) :is(.face,.chair,.seat-dash,.chair-back){transition:none}
+@media(max-width:780px){
+  [data-studio] main{padding:0 8px 8px;gap:0;grid-template-areas:"tools" "waiting" "floor" "seated"}
+  [data-studio] .service-tools{grid-area:tools;display:flex;align-items:center;gap:4px;min-height:46px;padding-inline:4px}
+  .service-tools>div{flex:1;min-width:0;line-height:1.2;overflow-wrap:anywhere}
+  .service-tools strong{display:block;font-size:13px}
+  .service-tools .text-button{white-space:nowrap;min-width:44px;padding-inline:6px}
+  .service-tools .text-button[aria-expanded=true]{background:var(--selection);border-radius:var(--radius)}
+  [data-studio] .counter:not([data-open],:focus-within),[data-studio] .ledger:not([data-open],:focus-within){display:none}
+  [data-studio] :is(.counter,.ledger){padding-inline:4px;border-block:1px solid var(--rule)}
+  [data-studio] .book-close{display:inline-block}
+  [data-studio] .floor-head{position:absolute;width:1px;height:1px;min-height:0;overflow:hidden;clip-path:inset(50%)}
+  [data-studio] .map{min-height:266px;aspect-ratio:5/3}
+  [data-studio] .dock{min-height:48px;padding:2px 4px}
+  [data-studio] .dock[data-kind=busy]{column-gap:8px}
+  [data-studio] .receipt{padding-inline:4px}
+}
+</style>
+</head>
+<body>
+<header class="top" data-standalone-only><div class="top-inner"><h1>Table book</h1><p>Juniper House <span>· Dinner service</span> · <time datetime="19:18">7:18 PM</time></p><a href="index.html">All interface studies</a></div></header>
+<main aria-label="Table book">
+<div class="service-tools" aria-label="Host stand" role="group">
+  <div><strong id="current-party"></strong><time class="service-clock" datetime="19:18" aria-label="Service time, 7:18 PM">7:18 PM</time></div>
+  <button type="button" class="text-button" id="show-waiting" aria-controls="waiting-book" aria-expanded="false"></button>
+  <button type="button" class="text-button" id="show-seated" aria-controls="seated-book" aria-expanded="false"></button>
+</div>
+<section class="counter" id="waiting-book" aria-labelledby="door">
+  <header class="counter-head"><div class="counter-title"><h2 id="door">At the door</h2><p class="section-count" id="waiting-count"></p></div><button type="button" class="text-button book-close" id="close-waiting" aria-label="Close waiting list">Close</button></header>
+  <ol class="queue" id="waiting"></ol>
+  <div class="walk-in">
+    <button type="button" class="text-button" id="walk-in">Walk-in</button>
+    <div class="walk-in-size">
+      <select id="party" aria-label="Walk-in party size">
+        <option value="1">1 guest</option><option value="2">2 guests</option><option value="3">3 guests</option><option value="4" selected>4 guests</option><option value="5">5 guests</option><option value="6">6 guests</option><option value="7">7 guests</option><option value="8">8 guests</option>
+      </select>
+    </div>
+  </div>
+</section>
+<section class="floor" aria-labelledby="room">
+  <header class="floor-head"><div><h2 id="room">Dining room</h2><p><span id="summary"></span><time class="service-clock" datetime="19:18"> · 7:18 PM</time></p></div>
+    <div class="legend"><span><i class="chip" aria-hidden="true"></i>Empty chair</span><span><i class="chip staged" aria-hidden="true"></i>Proposed</span><span><i class="chip full" aria-hidden="true"></i>Seated</span></div>
+  </header>
+  <div class="map" id="plan" role="group" aria-label="Dining room floor plan">
+    <svg class="arch" viewBox="0 0 880 546" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="dining-stone" x2=".7" y2="1">
+          <stop stop-color="#f5f2e9"/><stop offset=".82" stop-color="var(--floor)"/>
+        </linearGradient>
+        <linearGradient id="built-in-wood" x2=".24" y2="1">
+          <stop stop-color="#e4d7bf"/><stop offset=".32" stop-color="var(--wood)"/><stop offset="1" stop-color="#bbae99"/>
+        </linearGradient>
+        <linearGradient id="table-wood" x2=".21" y2="1">
+          <stop stop-color="#fbecd5"/><stop offset=".095" stop-color="#efdbbf"/>
+          <stop offset=".48" stop-color="var(--tabletop)"/><stop offset=".9" stop-color="#c5a17b"/><stop offset="1" stop-color="#ad875e"/>
+        </linearGradient>
+      </defs>
+      <path class="room" d="M24 84 79 42H517l46 31h291v394H276l-30 48H89l-33-48H24Z"/>
+      <path class="window" d="M39 73 82 41h430l37 26M42 78l42-31h426l36 25M863 109v315m-8-315v315"/>
+      <path class="millwork" d="M571 75h279v23H571zM828 98h22v291h-22zM27 140h24v165H27zM292 447h180v17H292zM140 468h51l-11 30h-40z"/>
+      <path class="joinery" d="M575 83h261v301M629 75v23m61-23v23m61-23v23m61-23v23M828 158h22m-22 60h22m-22 60h22m-22 60h22M28 192h23m-23 56h23M352 447v17m60-17v17"/>
+      <path class="approach" d="M110 514v-44q0-29 29-29h143q23 0 23-23v-52q0-16 17-16h268"/>
+      <path class="door" d="M91 515h43"/><path class="swing" d="M91 515v-43a43 43 0 0 1 43 43"/>
+    </svg>
+    <span class="landmark outside" style="--x:33%;--y:4.4%">Street windows</span><span class="landmark" style="--x:80.5%;--y:15.8%">Banquette</span>
+    <span class="landmark" style="--x:18.2%;--y:88.3%">Host</span><span class="landmark" style="--x:43.4%;--y:83.4%">Service pass</span><span class="landmark outside" style="--x:12.6%;--y:97.3%">Entry ↑</span>
+    <button type="button" class="action map-action" id="seat" hidden>Seat<small></small></button>
+    <button type="button" class="action map-action" id="undo" hidden>Undo<small></small></button>
+  </div>
+  <div class="dock" id="dock">
+    <div aria-live="polite"><h3 id="target" tabindex="-1"></h3><p id="reason"></p></div>
+    <button type="button" class="action" id="release" hidden></button>
+  </div>
+  <div class="receipt"><p role="status" id="receipt" tabindex="-1"></p></div>
+</section>
+<section class="ledger" id="seated-book" aria-labelledby="seated-heading">
+  <header class="ledger-head"><div class="counter-title"><h2 id="seated-heading">Seated</h2><p class="section-count" id="seated-count"></p></div><button type="button" class="text-button book-close" id="close-seated" aria-label="Close seated list">Close</button></header>
+  <ol class="queue" id="seated"></ol>
+</section>
+</main>
+<script src="studio/app-bridge.js"></script>
+<script>
+const el = id => document.getElementById(id);
+const tables = [
+  {id:'T1', name:'Window two', capacity:2, x:13, y:29},
+  {id:'T2', name:'Central four', capacity:4, x:44, y:51},
+  {id:'T3', name:'Corner six', capacity:6, x:75, y:32},
+  {id:'T4', name:'Window four', capacity:4, x:44, y:26},
+  {id:'T5', name:'Aisle two', capacity:2, x:13, y:52},
+  {id:'T6', name:'Banquette four', capacity:4, x:75, y:57},
+  {id:'T7', name:'Large booth', capacity:6, x:23, y:74},
+  {id:'T8', name:'Entry two', capacity:2, x:58, y:75}
+];
+const people = new Map([
+  ['diaz', {name:'Diaz', count:4, arrived:'7:12', note:'High chair requested'}],
+  ['shaw', {name:'Shaw', count:2, arrived:'7:15', note:'Prefers a window'}],
+  ['sato', {name:'Sato', count:6, arrived:'7:17', note:'Whole party here'}],
+  ['patel', {name:'Patel', count:2, time:'6:42', at:'T3', note:'Mains served'}],
+  ['obrien', {name:'O’Brien', count:4, time:'6:51', at:'T4', note:'Dessert ordered'}],
+  ['avery', {name:'Avery', count:3, time:'7:00', at:'T6', note:'Dinner'}],
+  ['kim', {name:'Kim', count:2, time:'7:06', at:'T8', note:'Just seated'}]
+]);
+const clock = '7:18';
+const targets = new Map();
+const records = new Map();
+const moves = new Map();
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+let studioActive = false, studioVisible = false;
+let tableId = null, partyId = 'diaz', serial = 0, draftRevision = 0, undo;
+
+function furniture({id, capacity}) {
+  const chair = (x, y) => {
+    const position = `x="${x-7}" y="${y-4}" width="14" height="8" rx="3"`;
+    return `<g><rect class="chair" ${position}/><rect class="seat-dash" ${position}/><path class="chair-back" d="M${x-4} ${y+(y>37 ? 2 : -2)}h8"/></g>`;
+  };
+  const coords = capacity === 2 ? [[13,37],[87,37]] : capacity === 4
+    ? [[36,11],[64,11],[36,63],[64,63]] : [[25,10],[50,10],[75,10],[25,64],[50,64],[75,64]];
+  const face = capacity === 2 ? '<circle class="face" cx="50" cy="37" r="21"/>' : capacity === 4
+    ? '<rect class="face" x="21" y="18" width="58" height="38" rx="5"/>' : '<rect class="face" x="9" y="17" width="82" height="40" rx="13"/>';
+  return `<svg class="furniture" viewBox="0 0 100 74" aria-hidden="true">${coords.map(([x,y]) => chair(x,y)).join('')}${face}<text class="number" x="50" y="37">${id}</text></svg>`;
+}
+const missingGuest = '<svg viewBox="0 0 12 13" aria-hidden="true"><circle cx="6" cy="3.1" r="1.7"/><path d="M1.9 10.5v-1a4.1 4.1 0 0 1 8.2 0v1zm9-9L1.1 12"/></svg>';
+
+for (const table of tables) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'table';
+  button.dataset.table = table.id;
+  button.style.setProperty('--x', `${table.x}%`);
+  button.style.setProperty('--y', `${table.y}%`);
+  button.innerHTML = `${furniture(table)}<span class="tag" aria-hidden="true"></span>`;
+  button.onclick = () => { tableId = table.id; refresh(); };
+  el('seat').before(button);
+  targets.set(table.id, {button, chairs:button.querySelectorAll('.chair'), tag:button.querySelector('.tag')});
+}
+
+function activeParty() { return partyId ? people.get(partyId) : {name:'Walk-in',count:Number(el('party').value)}; }
+function guestLabel(count) { return `${count} ${count === 1 ? 'guest' : 'guests'}`; }
+function chooseParty(id) {
+  partyId = id;
+  draftRevision++;
+  refresh();
+}
+
+function recordFor(id) {
+  if (records.has(id)) return records.get(id);
+  const li = document.createElement('li');
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'record';
+  button.dataset.person = id;
+  button.innerHTML = '<span class="when"></span><span><strong></strong><small></small></span><span class="covers"><span class="size"></span><span class="assignment"></span></span>';
+  button.onclick = () => {
+    const person = people.get(id);
+    if (person.at) {
+      tableId = person.at;
+      if (embedded && compact.matches) setBook('seated', false);
       refresh();
-    </script>
-  </body>
+      targets.get(tableId).button.focus();
+    } else {
+      chooseParty(id);
+      if (embedded && compact.matches) returnToPlan();
+    }
+  };
+  li.append(button);
+  const row = {li, button, when:button.querySelector('.when'), name:button.querySelector('strong'), note:button.querySelector('small'), covers:button.querySelector('.size'), assignment:button.querySelector('.assignment')};
+  records.set(id, row);
+  return row;
+}
+
+function updateTable(table, current, guest) {
+  const {button, chairs, tag} = targets.get(table.id);
+  const chosen = table.id === tableId;
+  const spare = table.capacity - current.count;
+  const kind = guest ? 'busy' : spare < 0 ? 'short' : 'fit';
+  button.dataset.kind = kind;
+  button.toggleAttribute('data-proposed', chosen && kind === 'fit');
+  button.setAttribute('aria-pressed', String(chosen));
+  button.setAttribute('aria-label', `${table.id}, ${table.name}, ${table.capacity} seats. ${guest ? `${guest.name}, ${guest.count} seated` : spare < 0 ? `${-spare} seats short` : spare === 0 ? 'Exact fit' : 'Available'}`);
+  if (chosen && kind === 'short') tag.innerHTML = missingGuest.repeat(-spare);
+  else tag.textContent = guest ? `${guest.name} · ${guest.count}` : '';
+  chairs.forEach((chair, i) => {
+    chair.classList.toggle('filled', Boolean(guest) && i < guest.count);
+    chair.classList.toggle('preview', !guest && chosen && i < current.count);
+  });
+  if (!chosen) return;
+  el('dock').dataset.kind = kind;
+  const party = guest ?? current;
+  el('target').textContent = `${party.name} · ${guestLabel(party.count)} → ${table.id} ${table.name}`;
+  const fit = guest ? (guest.count < table.capacity ? 'Spare chairs unavailable' : 'Seated')
+    : spare < 0 ? `${-spare} ${spare === -1 ? 'seat' : 'seats'} short for ${guestLabel(current.count)}`
+      : spare ? `${spare} ${spare === 1 ? 'chair' : 'chairs'} spare` : 'Exact fit';
+  el('reason').textContent = party.note ? `${party.note} · ${fit}` : fit;
+  el('seat').hidden = kind !== 'fit';
+  if (kind === 'fit') positionCommand('seat', table.id, current.name, `Seat ${current.name} at ${table.id}`);
+  el('release').hidden = kind !== 'busy';
+  el('release').textContent = `Clear ${table.id}`;
+}
+
+function positionCommand(id, at, name, description) {
+  const command = el(id);
+  const {button} = targets.get(at);
+  command.style.setProperty('--x', button.style.getPropertyValue('--x'));
+  command.style.setProperty('--y', button.style.getPropertyValue('--y'));
+  command.querySelector('small').textContent = name;
+  command.setAttribute('aria-label', description);
+  command.hidden = false;
+}
+
+function refresh() {
+  const current = activeParty();
+  const seatedByTable = new Map();
+  for (const person of people.values()) if (person.at) seatedByTable.set(person.at, person);
+  if (!tableId) {
+    el('seat').hidden = true;
+    el('release').hidden = true;
+    delete el('dock').dataset.kind;
+    el('target').textContent = `${current.name} · ${guestLabel(current.count)}`;
+    el('reason').textContent = current.note ? `${current.note} · Choose a table` : 'Choose a table';
+  }
+  let fits = 0;
+  for (const table of tables) {
+    const guest = seatedByTable.get(table.id);
+    if (!guest && table.capacity >= current.count) fits++;
+    updateTable(table, current, guest);
+  }
+  el('summary').textContent = `${fits} of ${tables.length - seatedByTable.size} open tables fit`;
+  el('party').hidden = Boolean(partyId);
+  el('walk-in').textContent = partyId ? 'New walk-in' : 'Walk-in';
+  el('walk-in').setAttribute('aria-pressed', String(!partyId));
+  const waitingList = [], seatedList = [];
+  for (const [id, person] of people) {
+    if (person.done) continue;
+    const row = recordFor(id);
+    row.button.setAttribute('aria-pressed', String(person.at ? person.at === tableId : id === partyId));
+    row.when.textContent = person.at ? person.time : person.arrived;
+    row.name.textContent = person.name;
+    row.note.textContent = person.note ?? '';
+    row.note.hidden = !person.note;
+    row.covers.textContent = person.at ? `${person.at} · ${person.count}` : guestLabel(person.count);
+    const proposed = id === partyId && !el('seat').hidden && !person.at;
+    row.assignment.textContent = proposed ? `⇢ ${tableId}` : '';
+    if (proposed) row.assignment.setAttribute('aria-label', `Proposed table ${tableId}`);
+    else row.assignment.removeAttribute('aria-label');
+    if (person.at) seatedList.push({li:row.li, order:person.order ?? 0, time:person.time});
+    else waitingList.push(row.li);
+  }
+  seatedList.sort((a,b) => b.order - a.order || b.time.localeCompare(a.time));
+  updateList(el('waiting'), waitingList, 'No parties waiting.');
+  updateList(el('seated'), seatedList.map(row => row.li), 'No parties seated.');
+  el('waiting-count').textContent = `${waitingList.length} waiting`;
+  el('seated-count').textContent = `${seatedByTable.size} tables`;
+  const recovery = el('undo');
+  recovery.hidden = !undo;
+  if (undo) {
+    const name = people.get(undo.id).name;
+    const cleared = Boolean(undo.prev?.at);
+    recovery.toggleAttribute('data-clear', cleared);
+    const container = cleared ? el('receipt').parentElement : el('plan');
+    if (recovery.parentElement !== container) container.append(recovery);
+    positionCommand('undo', undo.at, name, `Undo ${cleared ? 'clearing' : 'seating'} ${name} at ${undo.at}`);
+  }
+  if (embedded) {
+    const proposal = el('seat').hidden ? '' : ` ⇢ ${tableId}`;
+    el('current-party').textContent = `${current.name} · ${current.count}${proposal}`;
+    el('show-waiting').textContent = `${waitingList.length} waiting`;
+    el('show-seated').textContent = `${seatedByTable.size} seated`;
+  }
+}
+
+function updateList(list, rows, message) {
+  if (!rows.length && list.firstElementChild?.className === 'empty') return;
+  let next = list.firstElementChild;
+  for (const row of rows) {
+    if (next === row) next = next.nextElementSibling;
+    else list.insertBefore(row, next);
+  }
+  while (next) {
+    const old = next;
+    next = next.nextElementSibling;
+    old.remove();
+  }
+  if (!rows.length) {
+    const empty = document.createElement('li');
+    empty.className = 'empty';
+    empty.textContent = message;
+    list.append(empty);
+  }
+}
+
+function stopMoves() {
+  for (const move of moves.values()) move.cancel();
+  moves.clear();
+}
+reduced.addEventListener('change', stopMoves);
+const compact = matchMedia('(max-width: 780px)');
+compact.addEventListener('change', stopMoves);
+
+function recordPosition(li, local) {
+  const {left, top, bottom} = li.getBoundingClientRect();
+  if (!local) return {left, top, bottom};
+  const list = li.parentElement.getBoundingClientRect();
+  return {left:left - list.left, top:top - list.top};
+}
+
+function moveRecords(update) {
+  if (reduced.matches || (embedded && (!studioActive || !studioVisible))) {
+    update();
+    return;
+  }
+  const local = compact.matches;
+  const before = new Map();
+  for (const {li} of records.values()) {
+    if (li.isConnected) {
+      const position = li.getClientRects().length ? recordPosition(li, local) : null;
+      before.set(li, {position, list:li.parentElement});
+    }
+  }
+  stopMoves();
+  update();
+  if (!before.size) return;
+  const moving = [];
+  for (const [li, {position, list}] of before) {
+    if (!li.getClientRects().length) continue;
+    const crossesLists = li.parentElement !== list;
+    const arrival = local && crossesLists;
+    if (!position && !arrival) continue;
+    const to = recordPosition(li, local);
+    const x = arrival ? position?.left || 8 : position.left - to.left;
+    const y = arrival ? 0 : position.top - to.top;
+    if (!x && !y) continue;
+    let clip;
+    if (!local && !crossesLists) {
+      const bounds = list.getBoundingClientRect();
+      const above = Math.max(0, bounds.top - (to.top + y));
+      const below = Math.max(0, to.bottom + y - bounds.bottom);
+      if (above || below) clip = `inset(${above}px 0 ${below}px 0)`;
+    }
+    moving.push({li, x, y, crossesLists, arrival, clip});
+  }
+  for (const {li, x, y, crossesLists, arrival, clip} of moving) {
+    const layer = crossesLists && !local ? {zIndex:3, pointerEvents:'none'} : {};
+    const move = li.animate([
+      {transform:`translate(${x}px, ${y}px)`, ...layer, ...(clip && {clipPath:clip})},
+      {transform:'translate(0, 0)', ...layer, ...(clip && {clipPath:'inset(0)'})}
+    ], {duration:arrival ? 160 : 280, easing:'cubic-bezier(.2,.7,.28,1)'});
+    moves.set(li, move);
+    move.onfinish = () => { if (moves.get(li) === move) moves.delete(li); };
+  }
+}
+
+function change(id, next, message) {
+  const prev = people.get(id);
+  undo = {id, prev, at:tableId, wasDraft:partyId === id, draftRevision};
+  moveRecords(() => {
+    people.set(id, next);
+    if (partyId === id) partyId = null;
+    el('receipt').textContent = message;
+    refresh();
+  });
+  targets.get(tableId).button.focus({preventScroll:true});
+}
+
+el('party').onchange = () => chooseParty(null);
+el('walk-in').onclick = () => { chooseParty(null); el('party').focus(); };
+el('seat').onclick = () => {
+  const current = activeParty();
+  const order = ++serial;
+  change(partyId ?? `w${order}`, {...current, at:tableId, time:clock, order}, `${current.name} · ${guestLabel(current.count)} seated at ${tableId}.`);
+};
+el('release').onclick = () => {
+  for (const [id, guest] of people) {
+    if (guest.at !== tableId) continue;
+    change(id, {...guest, at:null, done:true}, `${tableId} is open. ${guest.name} cleared.`);
+    break;
+  }
+};
+el('undo').onclick = event => {
+  if (event.detail > 1) return;
+  const {id, prev, at, wasDraft, draftRevision:beforeDraft} = undo;
+  moveRecords(() => {
+    if (prev) people.set(id, prev);
+    else {
+      people.delete(id);
+      records.get(id).li.remove();
+      records.delete(id);
+    }
+    if (wasDraft && draftRevision === beforeDraft) partyId = id;
+    undo = undefined;
+    el('receipt').textContent = prev?.at ? `${prev.name} restored to ${at}.` : prev ? `${prev.name} back on the waiting list. ${at} is open.` : `${at} is open again.`;
+    refresh();
+  });
+  const action = el(prev?.at ? 'release' : 'seat');
+  const focus = tableId === at && draftRevision === beforeDraft && !action.hidden
+    ? action : targets.get(tableId)?.button ?? el('target');
+  focus.focus({preventScroll:true});
+};
+document.addEventListener('keydown', event => {
+  if (event.key !== 'Escape' || event.defaultPrevented || !tableId || el('dock').dataset.kind === 'busy'
+      || event.target instanceof HTMLSelectElement || (embedded && (!studioActive || !studioVisible))) return;
+  event.preventDefault();
+  const previous = targets.get(tableId).button;
+  tableId = null;
+  draftRevision++;
+  refresh();
+  el('receipt').textContent = 'Table choice cleared.';
+  previous.focus({preventScroll:true});
+});
+refresh();
+if (embedded) {
+  for (const name of ['waiting', 'seated']) {
+    const toggle = el(`show-${name}`);
+    toggle.onclick = () => {
+      const opening = toggle.getAttribute('aria-expanded') === 'false';
+      setBook(name, opening);
+      if (!opening) return;
+      setBook(name === 'waiting' ? 'seated' : 'waiting', false);
+      if (name === 'seated') el('close-seated').focus();
+    };
+    el(`close-${name}`).onclick = () => {
+      setBook(name, false);
+      toggle.focus();
+    };
+  }
+  StudioApp.connect({
+    id:'table-book',
+    onState({active, visible}) {
+      studioActive = active;
+      studioVisible = visible;
+      document.documentElement.toggleAttribute('data-studio-active', active && visible);
+      if (!active || !visible) stopMoves();
+    },
+  });
+}
+
+function setBook(name, open) {
+  stopMoves();
+  el(`${name}-book`).toggleAttribute('data-open', open);
+  el(`show-${name}`).setAttribute('aria-expanded', String(open));
+}
+
+function returnToPlan() {
+  setBook('waiting', false);
+  (targets.get(tableId)?.button ?? targets.values().next().value.button).focus();
+}
+</script>
+</body>
 </html>

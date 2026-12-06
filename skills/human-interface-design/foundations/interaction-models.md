@@ -2,28 +2,28 @@
 
 ## Affordances, signifiers, mapping, and feedback
 
-A vertical line on a waveform could indicate playback position or a draggable trim boundary. Its appearance may not reveal which. Separate these questions to identify what needs to change.
+A vertical line on a waveform could mark the playhead or a trim boundary. If users cannot tell which, check what they can do, what cues they see, and what changes when they act.
 
 | Concept | Meaning | Waveform editor example |
 | --- | --- | --- |
-| Affordance | An action made possible by the relationship between a person's capabilities, input method, and an object. | A pointer can grab the boundary and move it to trim. If the hit region is only a hairline wide, the same action is difficult with a finger. |
-| Signifier | A cue that indicates where and how to act. | A handle on the line, a “Start” label on selection, or a changed cursor. Drawing the handle alone does not enlarge the hit region. |
-| Mapping | The relationship between a control's direction, magnitude, or placement and its effect. | Moving the left boundary right advances the start. Distinguish retained and excluded regions so users can predict which side gets shorter. |
-| Feedback | Information about what the system accepted and what changed. | Start time, remaining duration, and waveform update together during dragging. During export, distinguish request acceptance from file completion. |
-| Constraint | A mechanism that prevents an inapplicable action or invalid state. | If the start cannot pass the end, stop at the boundary. If crossing exchanges their roles, update the labels and focus accordingly. |
+| Affordance | What a person can do with an object using the input available to them. | A mouse user can drag the trim boundary. A hairline hit area makes the same action hard with a finger. |
+| Signifier | A cue that shows where or how to act. | Use a handle, a **Start** label on selection, or a cursor change. Drawing a handle does not enlarge the hit area. |
+| Mapping | How a control's position or movement relates to its effect. | Drag the left boundary right to move the start later. Mark the retained and excluded regions so the user can predict which part gets shorter. |
+| Feedback | What the interface shows about the input it accepted and the result. | During a drag, update the start time, remaining duration, and waveform together. During export, distinguish accepting the request from completing the file. |
+| Constraint | A rule that prevents an inapplicable action or an invalid state. | If the start cannot pass the end, stop the drag at the boundary. If the handles swap roles when they cross, update the labels and focus. |
 
-**Gulfs of execution and evaluation.** For someone removing leading silence, the gulf of execution is the gap between their goal and knowing how to act on the waveform. The gulf of evaluation is the gap between seeing the result and knowing whether the goal was achieved. If users cannot grab the boundary, inspect cues and hit geometry. If they succeed but fear they deleted part of the original file, inspect how the UI communicates nondestructive scope, auditioning, and undo. Both may say “make it clearer” while needing different changes.
+The **gulf of execution** is the gap between the user's goal and knowing how to act. If someone wants to remove leading silence but cannot grab the trim boundary, check the cues and hit area. The **gulf of evaluation** is the gap between seeing the result and knowing whether it meets the goal. If someone trims the audio but thinks they deleted part of the original file, check whether the interface explains nondestructive editing and offers a way to audition or undo the edit.
 
 ## Mental and conceptual models
 
-A mental model is a user's understanding of how an action will affect the system. A conceptual model is the coherent account of objects, relationships, and operations that the interface presents. Matching class names in the implementation does not teach those relationships.
+A mental model is what a user expects the system to do. A conceptual model is how the interface presents objects, their relationships, and the operations available on them. Implementation class names do not explain those relationships.
 
-An OBS dock labeled “Scene B's Mic” suggests a microphone exclusive to B. If live scene A references that input too, label it “Input Mic” and show “Shared by A and B.” Hiding a scene item in B and muting the input affect different objects. Ask what will happen to broadcast audio before pressing the button, then ask which visible cue supported the prediction. A correct guess may not carry over to the next screen.
+In an OBS dock, **Scene B's Mic** implies that the microphone belongs to B alone. If live scene A uses the same input, label it **Input Mic** and show **Shared by A and B**. Hiding an item in B changes that scene. Muting the shared input affects the input itself. Before a user activates the control, ask what will happen to broadcast audio and which cue supports that prediction. One correct answer does not tell you whether the user will make the same prediction on another screen.
 
 ## Slips and mistakes
 
-A slip occurs when the goal and plan are sound but execution goes astray. A mistake originates in the interpretation or plan. Muting an adjacent channel suggests a slip: inspect target spacing, unexpected row reordering, and ease of undo. Pressing the intended button to mute monitoring and accidentally silencing the broadcast suggests a mistake: enlarging the control leaves the scope mismatch intact. Make the target, route, and state understandable before activation.
+A slip occurs when a user plans the right action but carries it out incorrectly. Muting the neighboring channel suggests a slip. Check target spacing, unexpected row reordering, and how to undo the mute. A mistake starts with the wrong interpretation or plan. If a user activates the intended button to mute monitoring but silences the broadcast, making the button larger will not clarify its scope. Show which input and route the control affects and their current state before the user acts.
 
 ![Source-by-destination matrix with Mic 2 to Broadcast pending while other routes remain on or off](../assets/studies/routing.webp)
 
-Predict what changing the intersection of Mic 2 and Broadcast would do. The headers establish direction, while Pending explains why the output might still sound unchanged. A lit square alone would leave both the destination and the timing open to interpretation.
+Ask the user what changing the cell at **Mic 2** and **Broadcast** would affect. The headers identify the source and destination. **Pending** says the device has not confirmed the change, so the output may still sound the same. A lit square alone does not identify the destination or say whether the change took effect.

@@ -2,23 +2,23 @@
 
 | Task | Why this control fits | Behavior to settle before implementation |
 | --- | --- | --- |
-| Choose one of several options | Radio buttons expose the choices for comparison. A menu works for a longer list used infrequently. | Initial value, whether no selection is valid, and whether changes apply immediately or on confirmation. |
-| Toggle a setting | A switch suits an immediate change. Checkboxes can collect several settings for one Apply action. Follow the target OS conventions. | Recovery after failure, pending state, and an affirmative label that reads naturally in both states. |
-| Edit several items | Let users select records in a table. Put the selection count and scope beside the command. | Selection after filtering, mixed values, and the unit of undo. |
-| Adjust a continuous value | Faders support comparison across channels, knobs save space, and fields support exact entry. | Units, range, step, default, coarse and fine adjustments, and how typing commits or cancels. |
-| Require a decision to continue | Use a dialog when the underlying task must wait for an answer. | Initial focus, Escape, consequences of destructive actions, and focus after dismissal. |
-| Notify the user | A transient notice suits completion while work continues. Keep actionable failures near the affected item. | Announcement frequency, retry, and where to find the result after the notice disappears. |
+| Choose one of several options | Use radio buttons when users need to compare choices. Use a menu for a longer list they open infrequently. | Choose the initial value. Specify whether no selection is valid and whether changes take effect immediately or after confirmation. |
+| Toggle a setting | Use a switch for an immediate change. Use checkboxes when users apply several settings together with **Apply**. Follow the target OS conventions. | Write an affirmative label that reads naturally in both states. Define the pending state and how users recover from failure. |
+| Edit several items | Let users select records in a table. Show the selection count and scope beside the command. | Define what stays selected after filtering, how to show mixed values, and which changes one undo reverses. |
+| Adjust a continuous value | Use faders to compare channels, knobs to save space, and fields to enter exact values. | Set the units, range, step, default, and coarse and fine adjustments. Specify how a typed value commits or cancels. |
+| Require a decision to continue | Use a dialog when the task cannot continue without an answer. | Specify initial focus, what Escape does, how the dialog explains destructive actions, and where focus returns after dismissal. |
+| Notify the user | Use a temporary notice for completion when users can continue working. Keep actionable failures near the affected item. | Decide how often the notice is announced, how to retry, and where the user can find the result after the notice disappears. |
 
-**Example.** If a reconnecting input device appears to have zero gain, an operator may raise its fader. Show connection state as a device property. Specify independently whether gain can be edited and when the last value was observed. Exercise disconnection, recovery, and replacement by a different device with the same name.
+A reconnecting input can look as though its gain is zero. An operator may raise the fader in response. Show connection state on the device. Separately, show when the gain value was last read and specify whether the user can edit it. Disconnect the device, reconnect it, and replace it with another device of the same name. Check that the interface distinguishes connection state from gain at each step.
 
 ## Predicting the result of a routing change
 
-In a 4-input by 4-output matrix, columns A–D and rows 1–4 give little indication of signal direction, even if users know what a lit cell means. Label rows with the source port and columns with the destination bus. Focusing a cell should reveal “Input Mic 2 to broadcast bus, disconnected.” Retain both headers when the matrix scrolls horizontally.
+In a matrix with 4 inputs and 4 outputs, labels such as A through D and 1 through 4 do not say which way the signal goes. Label rows with source ports and columns with destination buses. When a cell receives focus, identify both endpoints and the route state. For example: "Input Mic 2 to broadcast bus, disconnected." Keep the relevant row and column headers visible during horizontal scrolling.
 
 ![Source-by-destination matrix with Mic 2 to Broadcast pending while other routes remain on or off](../assets/studies/routing.webp)
 
-Follow Mic 2 across to Broadcast. The cell says Pending and the status line repeats both endpoints. Compare it with the confirmed Playback route in the same column. If a retry is needed, keep its target this specific.
+Find **Mic 2** in the **Broadcast** column. The cell shows **Pending**, and the status line names both endpoints. The **Playback** route in the same column shows **On**. Name the same endpoints in a retry so the user knows which route the command affects.
 
-If the device acknowledges changes asynchronously, coloring a cell as connected on press obscures the difference between disconnected, pending, and confirmed. Mark that cell as pending and update it on acknowledgment. On failure, restore its previous state and offer a retry naming both endpoints. Match replies to their individual requests even if another cell changes meanwhile.
+If the device acknowledges changes asynchronously, mark the affected cell as pending until the reply arrives. Do not show the route as connected on press. If the request fails, show the previous state and offer a retry that names the source and destination. Change two cells while the requests are pending. Check that each reply updates only the cell it belongs to.
 
-**Selection criterion.** A matrix earns its density when operators repeatedly ask both “Where does this input go?” and “What feeds this bus?” For initial setup of one input, a form that holds its name in view and lists destinations can reduce targeting errors. If both views exist, disconnect a route in one and check how it appears in the other.
+Use a matrix when operators often need to answer both "Where does this input go?" and "What feeds this bus?" For initial setup of one input, a form can keep the input name visible and list its destinations. That layout can reduce the chance of changing the wrong route. If both views exist, disconnect a route in one view and check that the other shows the same route as disconnected.

@@ -1,80 +1,914 @@
 <!doctype html>
 <html lang="en" data-set="field" data-tool="sketch-plane">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Sketch plane · Interface studio</title>
-    <link rel="stylesheet" href="studio/workspace.css" />
-    <style></style>
-    <link rel="stylesheet" href="studio/finish.css" />
-  </head>
-  <body class="light">
-    <main>
-      <header>
-        <h1>Sketch plane</h1>
-        <small>Bracket / Sketch 01</small>
-      </header>
-      <section class="stage" aria-label="CAD workspace">
-        <svg
-          viewBox="0 0 540 220"
-          aria-label="Dimensioned bracket profile anchored at its lower left corner"
-          role="img"
-        >
-          <defs>
-            <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse">
-              <path d="M16 0H0V16" fill="none" stroke="#cbdad4" />
-            </pattern>
-            <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse">
-              <rect width="8" height="8" fill="#c9e4da" />
-              <path d="M-2 2l4-4M0 8l8-8m-2 10l4-4" stroke="#a3cab9" stroke-width=".8" />
-            </pattern>
-          </defs>
-          <rect width="540" height="220" fill="url(#grid)" />
-          <g transform="translate(85 175)">
-            <path d="M-30 0h380M0 20v-170" stroke="#799485" />
-            <path id="profile" fill="url(#hatch)" stroke="#21664f" stroke-width="3" />
-            <g stroke="#396358" fill="#eff5ef">
-              <circle cx="28" cy="-66" r="10" />
-              <circle id="bore" cy="-27" r="10" />
-            </g>
-            <path d="M11-66h34M28-83v34" stroke="#456e64" stroke-dasharray="5 2 1 2" />
-            <path id="axis" stroke="#456e64" stroke-dasharray="5 2 1 2" fill="none" />
-            <circle cx="0" cy="0" r="5" fill="#23392d" />
-            <path id="measure" stroke="#385e8c" fill="none" />
-            <text id="widthLabel" y="26" text-anchor="middle" fill="#254873" />
-            <text x="-20" y="-140" fill="#52665a">Y</text>
-          </g>
-        </svg>
-      </section>
-      <div class="controls">
-        <label>Width (mm) <input id="width" type="range" min="40" max="90" value="66" /></label
-        ><label><input id="snap" type="checkbox" /> Snap to 5 mm</label>
+<head>
+<script>
+  const embedded = self !== top && new URLSearchParams(location.search).get('studio') === '1';
+  if (embedded) document.documentElement.dataset.studio = '';
+</script>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Sketch plane · Angle bracket</title>
+<style>
+  :root { color-scheme:light; --sheet:#fff; --chrome:#f5f6f8; --edge:#d7dae2; --ink:#1d2028; --secondary:#535c6b; --quiet:#646c7a; --accent:#3b37bd; --accent-wash:#eeedff; --good:#1f5e48; --warning:#9b3523; --focus:#0069c8; --stock:#eef0f6; --contour:#292e3c; --gauge:#e4f1e9; --gauge-line:#38745e; --control-radius:8px; --mono:ui-monospace,SFMono-Regular,Consolas,monospace; color:var(--ink); background:var(--sheet); font:13px/1.4 system-ui,sans-serif; }
+  :root { --drawing:#f8f9fc; --stock-light:#f4f6fb; --stock-shade:#d3dae8; --bevel-light:#fff; --bevel-shade:#96a2b9; --bore-shade:#7e8aa1; --datum:#606b7e; }
+  * { box-sizing:border-box; }
+  body,main,h1,p,figure { margin:0; }
+  button,input,select { font:inherit; }
+  a { color:inherit; text-underline-offset:3px; }
+  button { color:inherit; cursor:pointer; }
+  button:disabled { cursor:default; color:var(--quiet); }
+  :focus-visible { outline:2px dashed var(--focus); outline-offset:2px; }
+  [hidden],html[data-studio] [data-standalone-only] { display:none !important; }
+  html[data-studio] body { display:flex; flex-direction:column; height:100dvh; overflow:hidden; }
+  html[data-studio] main { flex:1; min-height:0; overflow:auto; scrollbar-gutter:stable; }
+  .sr-only { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden; white-space:nowrap; }
+  .glyph { width:17px; height:17px; flex:none; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; }
+  .bar { display:flex; flex-wrap:wrap; align-items:center; gap:2px 12px; min-height:43px; padding:3px 10px; border-bottom:1px solid var(--edge); background:var(--chrome); }
+  .identity,.tools,.toggle { display:flex; align-items:center; }
+  .identity { gap:8px; }
+  h1 { font-size:15px; letter-spacing:-.015em; font-weight:650; }
+  .key { font:11px var(--mono); color:var(--quiet); white-space:nowrap; }
+  .tools { gap:2px; }
+  .tools button { display:grid; place-items:center; width:34px; height:34px; border:1px solid transparent; border-radius:var(--control-radius); background:none; }
+  .tools button:disabled .glyph { opacity:.55; }
+  .tools button:hover:not(:disabled),.tools button:active:not(:disabled) { border-color:var(--edge); background:var(--sheet); }
+  .bar a { margin-inline-start:auto; font-size:12px; }
+  .toggles { display:flex; flex-wrap:wrap; gap:2px; }
+  .toggle { gap:6px; cursor:pointer; min-height:34px; padding:0 6px; border-radius:var(--control-radius); white-space:nowrap; }
+  .toggle:hover,.toggle:has(input:checked) { background:var(--sheet); }
+  .toggle input { accent-color:var(--ink); margin:0; width:14px; height:14px; }
+  .context,.view-tools { display:flex; flex-wrap:wrap; align-items:center; gap:4px 8px; padding:4px 10px; border-bottom:1px solid var(--edge); }
+  .context { min-height:41px; background:#eceef4; }
+  .feature { flex:1 1 105px; min-width:0; overflow-wrap:anywhere; }
+  .command { min-height:32px; padding:3px 9px; border:1px solid var(--edge); border-radius:var(--control-radius); background:var(--sheet); }
+  .command:hover:not(:disabled) { border-color:#7d8594; }
+  .command:active:not(:disabled),.command[aria-pressed=true] { background:#e1e5ee; }
+  #phase-action:not(:disabled) { color:var(--sheet); background:var(--ink); border-color:var(--ink); }
+  #phase-action:hover:not(:disabled) { background:var(--contour); }
+  .view-tools { background:var(--drawing); }
+  .zoom { display:flex; align-items:center; gap:2px; }
+  .zoom .command { min-width:30px; }
+  .view-tools label { display:flex; align-items:center; gap:5px; }
+  .part-space { background:#e6ecef; }
+  .viewport { position:relative; height:clamp(166px,calc(100dvh - 194px),640px); cursor:grab; touch-action:none; user-select:none; }
+  .viewport:focus-visible { outline-offset:-4px; }
+  .viewport[data-orbiting] { cursor:grabbing; }
+  .viewport[data-hot]:not([data-orbiting]) { cursor:pointer; }
+  .viewport svg { display:block; width:100%; height:100%; }
+  .stock-face[data-hot] { filter:brightness(1.09); }
+  .stock-face[data-surface="h1"],.stock-face[data-surface="h2"] { shape-rendering:crispEdges; }
+  .scene-edge { fill:none; stroke:#405665; stroke-width:1; stroke-linejoin:round; }
+  .scene-edge[data-surface="h1"],.scene-edge[data-surface="h2"] { stroke-width:1.5; }
+  .scene-edge[data-selected] { stroke:#2e356d; stroke-width:2; }
+  .scene-overlay { pointer-events:none; fill:none; stroke:#3e5563; }
+  .scene-overlay text { fill:#233945; stroke:#f8f9fc; stroke-width:3; paint-order:stroke; font:700 11px var(--mono); }
+  .scene-overlay .datum { fill:#f8f9fc; }
+  #aim { display:none; fill:none; stroke:var(--ink); stroke-width:1.5; paint-order:stroke; }
+  .viewport:focus-visible #aim { display:inline; }
+  .scene-hint { padding:3px 10px 6px; color:#38525f; font-size:11px; background:#e6ecef; }
+  .viewport:focus-visible + .scene-hint .pointer-hint,.viewport:not(:focus-visible) + .scene-hint .keyboard-hint { display:none; }
+  #spatial-x { font:700 13px var(--mono); white-space:nowrap; }
+  #spatial-diagonal { font:11px var(--mono); color:var(--secondary); }
+  .sheet[data-bore="h1"] #fixed-center,.sheet[data-bore="h2"] #moving-center { stroke:var(--accent); stroke-width:1.8; }
+  .sheet { --origin:36px; background:var(--drawing); }
+  #sketch-view { padding-block-start:5px; }
+  .plane { position:relative; min-width:0; }
+  .plane>svg { display:block; position:absolute; inset:0; width:100%; height:100%; user-select:none; }
+  .ref { fill:none; stroke:var(--datum); stroke-width:1; }
+  .extension { fill:none; stroke:var(--datum); stroke-width:.9; stroke-dasharray:2 4; }
+  .profile { fill:url(#stock-satin); fill-rule:evenodd; stroke:var(--contour); stroke-width:2; }
+  .stock-relief { pointer-events:none; }
+  .stock-relief path { fill-rule:evenodd; }
+  .center { fill:none; stroke:var(--datum); stroke-dasharray:6 2 1 2; }
+  .point { fill:var(--drawing); stroke:var(--ink); stroke-width:1.2; }
+  .label { fill:var(--secondary); font:11px var(--mono); }
+  .label.strong,.reading { fill:var(--ink); font-weight:700; }
+  .bore-label { stroke:var(--sheet); stroke-width:3; paint-order:stroke; stroke-linejoin:round; }
+  .measure { fill:none; stroke:var(--accent); stroke-width:1.25; }
+  .active-edge { fill:none; stroke:var(--accent); stroke-width:2.7; }
+  .grip { fill:var(--sheet); stroke:var(--accent); stroke-width:1.6; }
+  #dimension-grab { position:absolute; width:32px; transform:translateX(-50%); cursor:ew-resize; touch-action:none; }
+  .sheet:has(.edit:not([hidden])) #dimension-grab { pointer-events:none; }
+  .plane:has(#dimension-grab:hover) .active-edge,.plane[data-dragging] .active-edge { stroke-width:4; }
+  .grip-draft { display:none; fill:var(--accent); stroke-linejoin:round; }
+  .plane[data-preview] #point { display:none; }
+  .plane[data-preview] .grip-draft { display:inline; }
+  .request { fill:none; stroke:var(--secondary); stroke-width:1.2; stroke-dasharray:3 4; }
+  .dim { position:absolute; left:var(--dim-x,50%); top:1px; transform:translateX(-50%); display:flex; align-items:center; gap:5px; min-height:36px; border:1px solid var(--accent); border-radius:var(--control-radius); padding:0 8px; color:var(--accent); background:var(--sheet); white-space:nowrap; font:700 17px var(--mono); }
+  .edit[hidden] + .plane .dim { top:-28px; }
+  .edit[hidden] + .plane .dim::before { content:""; position:absolute; top:calc(100% + 5px); left:50%; height:29px; border-inline-start:1px solid var(--accent); pointer-events:none; }
+  .dim span:first-child,.dim small { font:500 10px var(--mono); }
+  .dim:is(:hover,:active):not(:disabled),.plane[data-preview] .dim { background:var(--accent-wash); }
+  .dim:disabled { color:var(--accent); }
+  .preview-label { display:none; padding-left:5px; border-left:1px solid currentColor; font:600 11px system-ui,sans-serif; }
+  .plane[data-preview] .preview-label { display:block; }
+  .edit { width:max-content; max-width:calc(100% - 16px); margin:0 8px 1px clamp(8px,calc(var(--editor-x,50%) - 105px),calc(100% - 228px)); padding:3px 5px; border:1px solid var(--edge); border-radius:var(--control-radius); background:var(--chrome); display:grid; grid-template-columns:auto 48px auto 36px 36px; align-items:center; gap:2px 5px; }
+  .edit[hidden] { display:grid !important; visibility:hidden; }
+  .edit label { font-weight:650; }
+  .edit input { min-width:0; min-height:36px; padding:4px 5px; background:var(--sheet); border:1px solid #7d8594; border-radius:var(--control-radius); font-family:var(--mono); color:var(--ink); }
+  .edit button { display:grid; place-items:center; min-height:36px; border:1px solid #7d8594; border-radius:var(--control-radius); background:var(--sheet); }
+  .edit button:hover { background:#e7e9ef; }
+  .edit button[type=submit] { background:var(--ink); color:var(--sheet); border-color:var(--ink); }
+  .edit button[type=submit]:hover { background:var(--contour); }
+  .edit input[aria-invalid=true] { border-color:var(--warning); }
+  .edit .edit-meta { display:flex; flex-wrap:wrap; justify-content:space-between; gap:2px 8px; grid-column:1/-1; font-size:11px; color:var(--quiet); }
+  .edit .edit-meta p[data-error] { color:var(--warning); }
+  #width-before { color:var(--ink); font-family:var(--mono); }
+  .ledger { display:flex; align-items:center; gap:4px 9px; flex-wrap:wrap; min-height:43px; padding:5px 12px; border-top:1px solid var(--edge); background:var(--chrome); }
+  .ledger label { display:inline-flex; align-items:center; gap:6px; font-weight:650; }
+  .plate-control { position:relative; }
+  .plate-control::after { content:""; position:absolute; top:50%; right:9px; width:5px; height:5px; border:solid currentColor; border-width:0 1.5px 1.5px 0; transform:translateY(-75%) rotate(45deg); pointer-events:none; }
+  select { appearance:none; display:block; min-height:32px; max-width:100%; padding:0 21px 0 7px; color:var(--ink); border:1px solid #7d8594; border-radius:var(--control-radius); background:var(--sheet); cursor:pointer; }
+  #fit-status { font-weight:650; color:var(--good); }
+  #fit-status[data-miss] { color:var(--warning); }
+  .station-target { fill:var(--gauge); }
+  .station-limits { fill:none; stroke:var(--gauge-line); stroke-width:1.25; }
+  .station-bore { stroke:var(--contour); fill:var(--contour); }
+  .station-pitch,.station-mate { fill:none; stroke:var(--contour); stroke-width:1.35; }
+  .station-mate { stroke-dasharray:5 3; }
+  @media(min-height:300px) {
+    body:has(#part-view:not([hidden])) { display:flex; flex-direction:column; height:100dvh; overflow:hidden; }
+    main:has(#part-view:not([hidden])) { flex:1; min-height:0; display:grid; grid-template-rows:auto minmax(0,1fr); overflow:hidden; scrollbar-gutter:auto; }
+    .sheet:has(#part-view:not([hidden])) { display:grid; grid-template-rows:minmax(0,1fr) auto; }
+    .part-space { display:flex; flex-direction:column; overflow:auto; }
+    .part-space .view-tools,.part-space .scene-hint { flex:none; }
+    .part-space .viewport { flex:1 0 142px; height:auto; max-height:640px; }
+  }
+  @media(min-width:280px) {
+    .ledger:has(#spatial-x:not([hidden])) {
+      display:grid;
+      grid-template-columns:auto auto minmax(0,1fr);
+      grid-template-areas:"plate measured verdict" "tolerance diagonal diagonal";
+      justify-items:start;
+      column-gap:8px;
+      row-gap:2px;
+    }
+    .ledger label { grid-area:plate; }
+    #spatial-x { grid-area:measured; }
+    #fit-status { grid-area:verdict; }
+    #plate-tolerance { grid-area:tolerance; }
+    #spatial-diagonal { grid-area:diagonal; }
+  }
+  @media(min-width:420px) {
+    .ledger { padding-inline-start:var(--origin); }
+  }
+  @media(max-width:399px) {
+    .toggle-detail { display:none; }
+    .bar { gap:2px 5px; padding-inline:6px; }
+    .view-tools { gap:4px; padding-inline:6px; }
+    .view-tools .view-label { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden; white-space:nowrap; }
+    .ledger:has(#spatial-x:not([hidden])) { padding-inline:8px; }
+  }
+  @media(pointer:coarse) {
+    .tools button,.edit button,.toggle,select,.edit input { min-height:44px; }
+    .command,.view-tools select { min-height:44px; }
+    .zoom .command { min-width:44px; }
+    .tools button { width:44px; }
+    .edit { grid-template-columns:auto 48px auto 44px 44px; }
+    .viewport { margin-inline:10px; }
+    .dim::after { content:""; position:absolute; inset:-4px 0; }
+  }
+  @media(max-width:235px) {
+    .station-label-prefix { display:none; }
+    .edit { grid-template-columns:auto minmax(44px,1fr) auto; }
+  }
+  @media(forced-colors:active) {
+    :root { --sheet:Canvas; --drawing:Canvas; --chrome:Canvas; --stock:Canvas; --edge:CanvasText; --ink:CanvasText; --secondary:CanvasText; --quiet:CanvasText; --accent:CanvasText; --accent-wash:Canvas; --good:CanvasText; --warning:CanvasText; --contour:CanvasText; --gauge:Canvas; --gauge-line:CanvasText; --focus:Highlight; --datum:CanvasText; }
+    .profile { fill:var(--stock); }
+    .stock-relief { display:none; }
+    .stock-face { forced-color-adjust:none; fill:Canvas; }
+    .stock-face[data-selected] { fill:Highlight; }
+    .scene-edge,.scene-overlay { stroke:CanvasText; }
+    .scene-overlay text { fill:CanvasText; stroke:Canvas; }
+    .dim,.edit,.edit input,.edit button,select { background:Canvas; border-color:CanvasText; }
+    .edit button[type=submit],.edit button[type=submit]:hover { background:ButtonFace; border-color:ButtonText; color:ButtonText; }
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <symbol id="i-undo" viewBox="0 0 20 20"><path d="M7 4 3 8l4 4M3 8h9a4 4 0 0 1 0 8H9"/></symbol>
+  <symbol id="i-redo" viewBox="0 0 20 20"><path d="m13 4 4 4-4 4m4-4H8a4 4 0 0 0 0 8h3"/></symbol>
+  <symbol id="i-check" viewBox="0 0 20 20"><path d="m4 10 4 4 8-9"/></symbol>
+  <symbol id="i-cross" viewBox="0 0 20 20"><path d="m5 5 10 10m0-10L5 15"/></symbol>
+  <symbol id="i-fit" viewBox="0 0 20 20"><path d="M3 7V3h4m6 0h4v4m0 6v4h-4m-6 0H3v-4M8 8h4v4H8z"/></symbol>
+</svg>
+<header class="bar">
+  <div class="identity" data-standalone-only><h1>Angle bracket</h1><span class="key">SK–04</span></div>
+  <div class="tools" role="group" aria-label="Width history">
+    <button id="undo" type="button" aria-label="Undo" title="Undo width (⌘ / Ctrl+Z)" disabled><svg class="glyph" aria-hidden="true"><use href="#i-undo"/></svg></button>
+    <button id="redo" type="button" aria-label="Redo" title="Redo width (⌘ / Ctrl+Shift+Z)" disabled><svg class="glyph" aria-hidden="true"><use href="#i-redo"/></svg></button>
+  </div>
+  <div class="toggles" role="group" aria-label="Drafting">
+    <label class="toggle" title="Snap to 5 mm"><input type="checkbox" id="snap" aria-label="Snap to 5 mm"/><span>Snap<span class="toggle-detail"> to 5 mm</span></span></label>
+    <label class="toggle" id="constraints-control" hidden><input type="checkbox" id="constraints" aria-label="Show constraints" checked/><span><span class="toggle-detail">Show </span>Constraints</span></label>
+  </div>
+  <a href="index.html" aria-label="All interface studies" data-standalone-only>All studies</a>
+</header>
+<main>
+  <section class="context" aria-label="Part and source sketch">
+    <span class="feature" id="feature" aria-live="polite">Part 01 · Select a face or bore</span>
+    <button id="phase-action" class="command" type="button" disabled>Edit Sketch 01</button>
+  </section>
+  <section class="sheet" aria-label="Angle bracket and mounting fit" aria-describedby="geometry">
+    <p class="sr-only" id="geometry">The left corner is fixed at the origin, and bore H1 is fixed. Bore H2 follows the right edge. Both bores are 6.67 millimeters in diameter and pass through the 8 millimeter stock. The bracket height is 30.33 millimeters.</p>
+    <section class="part-space" id="part-view" aria-label="Part and measure">
+      <div class="view-tools">
+        <label for="view-preset"><span class="view-label">View</span><span class="plate-control"><select id="view-preset"><option value="iso">Iso</option><option value="top">Top</option><option value="front">Front</option><option value="right">Right</option><option value="bottom">Bottom</option><option value="custom" disabled>Custom</option></select></span></label>
+        <div class="zoom" role="group" aria-label="View scale">
+          <button id="zoom-out" class="command" type="button" aria-label="Zoom out" title="Zoom out">−</button>
+          <button id="fit-view" class="command" type="button" aria-label="Fit view" title="Fit view"><svg class="glyph" aria-hidden="true"><use href="#i-fit"/></svg></button>
+          <button id="zoom-in" class="command" type="button" aria-label="Zoom in" title="Zoom in">+</button>
+        </div>
+        <button id="measure-x" class="command" type="button" aria-pressed="false">Measure X</button>
       </div>
-      <output id="result" aria-live="polite"></output>
-      <footer><a href="index.html">All interface studies</a></footer>
-    </main>
-    <script>
-      const el = (id) => document.getElementById(id);
+      <div class="viewport" id="viewport" tabindex="0" role="group" aria-label="Bracket model" aria-describedby="scene-hint">
+        <svg aria-hidden="true">
+          <g id="solid"></g>
+          <g class="scene-overlay" id="solid-marks"></g>
+          <path id="aim" class="scene-overlay" d="M-7 0h4m6 0h4M0-7v4m0 6v4"/>
+        </svg>
+      </div>
+      <p class="scene-hint" id="scene-hint"><span class="pointer-hint">Drag to orbit · Tap or click a face or rim</span><span class="keyboard-hint">Arrows orbit · Shift + arrows aim · Enter selects</span></p>
+      <output id="aim-reading" class="sr-only" aria-live="polite"></output>
+    </section>
+    <section id="sketch-view" aria-label="Sketch 01, orthographic top view" hidden>
+    <form id="inline-editor" class="edit" novalidate hidden>
+      <label for="width-entry">Request</label>
+      <input type="text" id="width-entry" inputmode="numeric" autocomplete="off" aria-label="Requested width" aria-describedby="width-hint width-before"/>
+      <span class="key">mm</span>
+      <button type="submit" aria-label="Apply width" title="Apply width (Enter)"><svg class="glyph" aria-hidden="true"><use href="#i-check"/></svg></button>
+      <button id="cancel-edit" type="button" aria-label="Cancel width edit" title="Cancel width edit (Esc)"><svg class="glyph" aria-hidden="true"><use href="#i-cross"/></svg></button>
+      <div class="edit-meta"><p id="width-hint" aria-live="polite">40–90 mm</p><span id="width-before"></span></div>
+    </form>
+    <div class="plane" id="canvas">
+      <svg aria-hidden="true">
+        <defs>
+          <marker id="arrow" markerWidth="6" markerHeight="7" refX="5" refY="3.5" orient="auto-start-reverse"><path d="M0 0l5 3.5L0 7Z" fill="var(--accent)"/></marker>
+          <linearGradient id="stock-satin" x2="0" y2="1">
+            <stop stop-color="var(--stock-light)"/><stop offset="1" stop-color="var(--stock-shade)"/>
+          </linearGradient>
+          <linearGradient id="bore-bevel" x2="0" y2="1">
+            <stop stop-color="var(--bore-shade)"/><stop offset=".46" stop-color="var(--stock-shade)"/>
+            <stop offset="1" stop-color="var(--bevel-light)"/>
+          </linearGradient>
+        </defs>
+        <g id="world">
+          <path id="x-axis" class="ref"/><path id="y-axis" class="ref"/>
+          <text id="x-label" class="label">X</text><text id="y-label" class="label" x="7">Y</text>
+          <path id="profile" class="profile"/>
+          <g class="stock-relief">
+            <path id="lit-bevel" fill="var(--bevel-light)"/><path id="shaded-bevel" fill="var(--bevel-shade)"/>
+            <path id="fixed-bevel" fill="url(#bore-bevel)"/><path id="moving-bevel" fill="url(#bore-bevel)"/>
+          </g>
+          <path id="fixed-projection" class="extension"/><path id="projection" class="extension"/>
+          <path id="fixed-center" class="center"/><path id="moving-center" class="center"/>
+          <g id="constraint-marks">
+            <path id="height" class="ref"/><text id="height-label" text-anchor="middle" class="label">30.33</text>
+            <text id="diameter-label" class="label bore-label">Ø6.67</text>
+          </g>
+          <text id="fixed-label" class="label strong bore-label">H1<tspan id="fixed-detail"> · Fixed</tspan></text>
+          <path id="bore-leader" class="ref"/>
+          <text id="bore-label" class="label strong bore-label">H2</text>
+          <circle class="point" r="4"/><text class="label strong" y="17" x="-8" text-anchor="end">0,0</text>
+          <path id="measure-extensions" class="measure"/>
+          <path id="measure" class="measure" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+          <g id="request-guide" visibility="hidden"><path class="request"/><text class="label bore-label"/></g>
+          <path id="moving-edge" class="active-edge"/>
+          <rect id="point" class="grip" width="8" height="8" y="-4" rx="1"/>
+          <path id="draft-point" class="grip grip-draft"/>
+        </g>
+        <g id="station-plot">
+          <path id="station-pitch" class="station-pitch"/>
+          <circle id="station-fixed" class="station-bore" r="2.5" cy="23"/>
+          <circle id="station-moving" class="station-bore" r="2.5" cy="23"/>
+          <text class="label" x="6" y="38"><tspan class="station-label-prefix">Measured </tspan>ΔX <tspan id="station-span" class="reading"></tspan></text>
+          <rect id="tolerance" class="station-target" y="48" height="14"/>
+          <path id="station-mate" class="station-mate"/>
+          <path id="station-limits" class="station-limits"/>
+          <text class="label" x="6" y="69">Mating <tspan id="station-target" class="reading"></tspan></text>
+        </g>
+      </svg>
+      <div id="dimension-grab" aria-hidden="true" title="Drag the right edge. Escape cancels the width draft."></div>
+      <button id="widthLabel" type="button" class="dim" aria-controls="inline-editor" aria-expanded="false"><span>W</span><strong></strong><small>mm</small><span class="preview-label" aria-hidden="true">Preview</span></button>
+    </div>
+    </section>
+    <div class="ledger" role="group" aria-label="Mating plate and fit">
+      <label for="mate">Plate <span class="plate-control"><select id="mate" aria-label="Mating plate" aria-describedby="plate-tolerance"><option value="48">48 mm</option><option value="58">58 mm</option><option value="68">68 mm</option></select></span></label>
+      <span class="key" id="plate-tolerance">±0.5 mm</span>
+      <strong id="spatial-x" hidden></strong>
+      <small id="spatial-diagonal" title="Center-to-center distance; not used for fit" hidden></small>
+      <span class="sr-only" id="fit-reading"></span>
+      <output id="fit-status" aria-live="polite" aria-describedby="fit-reading"></output>
+    </div>
+  </section>
+  <output id="result" class="sr-only" aria-live="polite"></output>
+</main>
+<script src="studio/app-bridge.js"></script>
+<script>
+  const el = id => document.getElementById(id);
+  const canvas = el('canvas'), snap = el('snap'), mate = el('mate'), dimension = el('widthLabel');
+  const editor = el('inline-editor'), entry = el('width-entry'), hint = el('width-hint'), grab = el('dimension-grab');
+  const undo = el('undo'), redo = el('redo'), guide = el('request-guide'), verdict = el('fit-status');
+  const min = 40, max = 90, step = 5, tolerance = .5;
+  const part = { height:91/3, ledge:55/3, shoulder:44/3, radius:10/3, h1x:28/3, h1y:22, inset:23/3, h2y:9, thickness:8 };
+  const pitchOffset = part.inset + part.h1x;
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const back = [], forward = [];
+  let width = 66, shown = width, goal = width, frame = 0;
+  let view, drag, typed = false, draft = null;
+  let active = !embedded, visible = !embedded;
+  let phase = 'part', selected = null, measuring = false;
+  const sheet = canvas.closest('.sheet'), phaseAction = el('phase-action'), feature = el('feature');
+  const partView = el('part-view'), sketchView = el('sketch-view'), measureX = el('measure-x');
+  const outlineAt = w => [[0,0], [w,0], [w,part.ledge], [w-part.shoulder,part.ledge], [w-part.shoulder,part.height], [0,part.height]];
+  const boresAt = w => [[part.h1x,part.h1y], [w-part.inset,part.h2y]];
 
-      function draw() {
-        const raw = Number(el("width").value);
-        const w = el("snap").checked ? Math.round(raw / 5) * 5 : raw;
-        const end = w * 3;
-        el("bore").setAttribute("cx", end - 23);
-        el("axis").setAttribute("d", "M" + (end - 40) + " -27h34M" + (end - 23) + " -44v34");
-        el("profile").setAttribute("d", "M0 0H" + end + "V-55h-44v-36H0Z");
-        el("measure").setAttribute("d", "M0 7v8m0-4H" + end + "m0-4v8");
-        el("widthLabel").setAttribute("x", end / 2);
-        el("widthLabel").textContent = w + " mm";
-        el("result").textContent =
-          "Origin (0, 0) · constrained width " +
-          w +
-          " mm" +
-          (el("snap").checked ? " · 5 mm grid." : ".");
+  const viewport = el('viewport'), solid = el('solid'), preset = el('view-preset');
+  const poses = { iso:[Math.PI/6, Math.asin(1/Math.sqrt(3))], top:[0,Math.PI/2], front:[0,0], right:[Math.PI/2,0], bottom:[0,-Math.PI/2] };
+  const names = {
+    mounting:'Mounting face', reverse:'Reverse face', front:'Front face', end:'End face',
+    ledge:'Ledge face', shoulder:'Shoulder face', back:'Back face', datum:'Datum face',
+    h1:'H1 bore', h2:'H2 bore',
+  };
+  const sideIds = ['front','end','ledge','shoulder','back','datum'];
+  const fitDiameter = Math.hypot(max, part.height, part.thickness);
+  const aim = { x:.5, y:.5 };
+  const pointers = new Map();
+  let [azimuth, elevation] = poses.iso;
+  let zoom = 1, hover = null, mesh;
+
+  const point = ([x,y]) => `${x.toFixed(2)} ${y.toFixed(2)}`;
+  const polygon = points => `M${points.map(point).join('L')}Z`;
+  const segment = (a,b) => `M${point(a)}L${point(b)}`;
+  const circleOffsets = Array.from({ length:36 }, (_,i) => {
+    const angle = -i*Math.PI/18;
+    return [part.radius*Math.cos(angle), part.radius*Math.sin(angle)];
+  });
+
+  // Split vertical walls in plan so every orbit draws the nearer wall over the farther wall.
+  function wallTree(walls) {
+    const wall = walls[0];
+    if (!wall) return null;
+    const { a, b } = wall;
+    const dx = b[0]-a[0], dy = b[1]-a[1];
+    const side = ([x,y]) => dx*(y-a[1])-dy*(x-a[0]);
+    const left = [], right = [];
+    for (let i = 1; i < walls.length; i++) {
+      const item = walls[i], p = side(item.a), q = side(item.b);
+      if (p > 1e-7 && q < -1e-7 || p < -1e-7 && q > 1e-7) {
+        const split = p/(p-q), [x,y] = item.a;
+        const mid = [x+split*(item.b[0]-x), y+split*(item.b[1]-y)];
+        (p > 0 ? left : right).push({ ...item, b:mid, end:false });
+        (q > 0 ? left : right).push({ ...item, a:mid, start:false });
+      } else (p+q > 0 ? left : right).push(item);
+    }
+    return { wall, dx, dy, left:wallTree(left), right:wallTree(right) };
+  }
+
+  function meshAt(value) {
+    const outline = outlineAt(value), bores = boresAt(value);
+    const rings = bores.map(([x,y]) => circleOffsets.map(([dx,dy]) => [x+dx,y+dy]));
+    const walls = [];
+    function addWalls(vertices, idAt, inner) {
+      vertices.forEach((a,i) => {
+        const b = vertices[(i+1)%vertices.length], [dx,dy] = [b[0]-a[0],b[1]-a[1]];
+        const light = (.54*dx+.28*dy)/Math.hypot(dx,dy);
+        walls.push({ a, b, id:idAt(i), inner, start:true, end:true, light });
+      });
+    }
+    addWalls(outline, i => sideIds[i], false);
+    rings.forEach((ring,i) => addWalls(ring, () => i === 0 ? 'h1' : 'h2', true));
+    return { value, outline, bores, rings, tree:wallTree(walls) };
+  }
+
+  function paintSolid(value) {
+    const w = viewport.clientWidth, h = viewport.clientHeight;
+    if (!w || !h) return;
+    if (mesh?.value !== value) mesh = meshAt(value);
+    const { outline, bores, rings, tree } = mesh;
+    const t = part.thickness, ca = Math.cos(azimuth), sa = Math.sin(azimuth);
+    const ce = Math.cos(elevation), se = Math.sin(elevation), vx = sa*ce, vy = -ca*ce;
+    const heightEnvelope = Math.abs(sa*se)*max + Math.abs(ca*se)*part.height + ce*t;
+    const scale = zoom*Math.min((w-24)/fitDiameter, (h-24)/Math.max(56,heightEnvelope));
+    function project([x,y], z) {
+      x -= max/2;
+      y -= part.height/2;
+      return [w/2+(ca*x+sa*y)*scale, h/2+(sa*se*x-ca*se*y-ce*(z+t/2))*scale];
+    }
+    const faces = [];
+    function addFace(id, d, fill, edges) {
+      const state = `data-surface="${id}"${selected === id ? ' data-selected' : ''}${hover === id ? ' data-hot' : ''}`;
+      if (fill) faces.push(`<path ${state} class="stock-face" fill="${fill}" fill-rule="evenodd" d="${d}"/>`);
+      if (edges) faces.push(`<path ${state} class="scene-edge" d="${edges}"/>`);
+    }
+    function drawWalls(node) {
+      if (!node) return;
+      const { wall, dx, dy, left, right } = node;
+      const facing = dy*vx-dx*vy;
+      drawWalls(facing > 0 ? left : right);
+      if (facing > 1e-7) {
+        const { a,b,id,inner,light,start,end } = wall;
+        const p = project(a,0), q = project(b,0), r = project(b,-t), s = project(a,-t);
+        const fill = selected === id ? `hsl(234 34% ${61+light*16}%)` : `hsl(199 15% ${(inner ? 44 : 53)+light*21}%)`;
+        const edges = inner ? '' : segment(p,q)+segment(s,r)+(start ? segment(p,s) : '')+(end ? segment(q,r) : '');
+        addFace(id, polygon([p,q,r,s]), fill, edges);
       }
-      el("width").oninput = draw;
-      el("snap").onchange = draw;
-      draw();
-    </script>
-  </body>
+      drawWalls(facing > 0 ? right : left);
+    }
+    drawWalls(tree);
+    let marks = '';
+    if (Math.abs(se) > 1e-7) {
+      const top = se > 0, z = top ? 0 : -t, id = top ? 'mounting' : 'reverse';
+      const rim = rings.map(ring => polygon(ring.map(v => project(v,z))));
+      const contour = polygon(outline.map(v => project(v,z)));
+      addFace(id, contour+rim.join(''), selected === id ? '#a5abd0' : top ? '#b8cbd4' : '#a5bbc6', contour);
+      rim.forEach((d,i) => addFace(i === 0 ? 'h1' : 'h2', '', '', d));
+      if (top) {
+        const [x,y] = project(outline[0],z);
+        marks += `<circle class="datum" cx="${x}" cy="${y}" r="3"/>`;
+      }
+      if (measuring) {
+        const axis = -4, ends = bores.map(([x]) => project([x,axis],z));
+        marks += `<path d="${segment(...ends)}" stroke-width="1.5"/>`;
+        bores.forEach((bore,i) => {
+          const [x,y] = project(bore,z), [ex,ey] = ends[i];
+          marks += `<path d="${segment([x,y],ends[i])}" stroke-dasharray="3 3"/><circle cx="${ex}" cy="${ey}" r="2" fill="#3e5563"/><text x="${x+5}" y="${y-5}">H${i+1}</text>`;
+        });
+      }
+    }
+    solid.innerHTML = faces.join('');
+    el('solid-marks').innerHTML = marks;
+    updateAim(false);
+  }
+
+  function updateContext() {
+    const isPart = phase === 'part';
+    partView.hidden = !isPart;
+    sketchView.hidden = isPart;
+    el('constraints-control').hidden = isPart;
+    sheet.dataset.bore = selected ?? '';
+    text(feature, isPart
+      ? selected ? `${names[selected]} › Extrude 01` : 'Part 01 · Select a face or bore'
+      : 'Sketch 01 · Extrude 01');
+    text(phaseAction, isPart ? 'Edit Sketch 01' : 'Part & measure');
+    measureX.setAttribute('aria-pressed', String(measuring));
+  }
+
+  function pick(id) {
+    selected = id;
+    updateContext();
+    sync();
+    paintSolid(shown);
+  }
+
+  phaseAction.onclick = () => {
+    if (drag || !editor.hidden) return;
+    endOrbit();
+    phase = phase === 'part' ? 'sketch' : 'part';
+    setHover(null);
+    if (phase === 'part') measuring = true;
+    updateContext();
+    if (phase === 'sketch') {
+      layout();
+      paintWidth(shown);
+      dimension.focus();
+    } else {
+      paintSolid(shown);
+      viewport.focus();
+    }
+    sync();
+  };
+  measureX.onclick = () => {
+    measuring = !measuring;
+    updateContext();
+    render();
+    paintSolid(shown);
+  };
+
+  const clamp = (n, min, max) => Math.min(max, Math.max(min,n));
+  function changeZoom(next) {
+    const magnification = clamp(next, .55, 4);
+    if (zoom === magnification) return;
+    zoom = magnification;
+    paintSolid(shown);
+  }
+  function setPose(key) {
+    endOrbit();
+    [azimuth,elevation] = poses[key];
+    preset.value = key;
+    paintSolid(shown);
+  }
+  function orbit(dx,dy) {
+    azimuth = (azimuth+dx)%(2*Math.PI);
+    elevation = clamp(elevation+dy,-Math.PI/2,Math.PI/2);
+    preset.value = 'custom';
+    paintSolid(shown);
+  }
+  preset.onchange = () => setPose(preset.value);
+  el('zoom-out').onclick = () => changeZoom(zoom/1.25);
+  el('zoom-in').onclick = () => changeZoom(zoom*1.25);
+  el('fit-view').onclick = () => changeZoom(1);
+  viewport.addEventListener('wheel', event => {
+    if (!active || !visible || event.shiftKey) return;
+    const scrollport = embedded ? viewport.closest('main') : document.scrollingElement;
+    if (!event.ctrlKey && (partView.scrollHeight > partView.clientHeight || scrollport.scrollHeight > scrollport.clientHeight)) return;
+    event.preventDefault();
+    changeZoom(zoom*Math.exp(-event.deltaY*(event.deltaMode ? .025 : .002)));
+  }, { passive:false });
+
+  function pointedFace(x,y) {
+    const node = document.elementFromPoint(x,y);
+    return solid.contains(node) ? node.dataset.surface : null;
+  }
+  function setHover(id) {
+    if (id === hover) return;
+    hover = id;
+    viewport.toggleAttribute('data-hot', Boolean(id));
+    for (const node of solid.children) node.toggleAttribute('data-hot', node.dataset.surface === hover);
+  }
+  function updateAim(read) {
+    const x = aim.x*viewport.clientWidth, y = aim.y*viewport.clientHeight;
+    attrs('aim', { transform:`translate(${x} ${y})` });
+    if (!read) return;
+    const location = new DOMPoint(x,y);
+    for (let node = solid.lastElementChild; node; node = node.previousElementSibling) {
+      const hit = node.classList.contains('stock-face') ? node.isPointInFill(location) : node.isPointInStroke(location);
+      if (hit) {
+        text(el('aim-reading'), names[node.dataset.surface]);
+        return node.dataset.surface;
+      }
+    }
+    text(el('aim-reading'), 'No surface under the cursor.');
+    return null;
+  }
+
+  viewport.onpointerdown = event => {
+    if (event.button !== 0 || !active || !visible || pointers.size >= 2 || pointers.size && event.pointerType !== 'touch') return;
+    const { pointerId, clientX:x, clientY:y } = event;
+    pointers.set(pointerId, { x, y, face:pointedFace(x,y), moved:false });
+    viewport.setPointerCapture(pointerId);
+    if (pointers.size === 2) {
+      for (const p of pointers.values()) p.moved = true;
+      viewport.setAttribute('data-orbiting','');
+      setHover(null);
+    }
+  };
+  viewport.onpointermove = event => {
+    if (!active || !visible) return;
+    const { pointerId, clientX:x, clientY:y } = event, pointer = pointers.get(pointerId);
+    if (!pointer) {
+      if (!pointers.size && event.pointerType !== 'touch') setHover(pointedFace(x,y));
+      return;
+    }
+    if (pointers.size === 2) {
+      const other = Array.from(pointers.values()).find(p => p !== pointer);
+      const previous = Math.hypot(pointer.x-other.x,pointer.y-other.y);
+      if (previous > 4) changeZoom(zoom*Math.hypot(x-other.x,y-other.y)/previous);
+    } else {
+      const dx = x-pointer.x, dy = y-pointer.y;
+      if (!pointer.moved && Math.hypot(dx,dy) < 5) return;
+      pointer.moved = true;
+      viewport.setAttribute('data-orbiting','');
+      setHover(null);
+      orbit(dx*.012,dy*.012);
+    }
+    pointer.x = x;
+    pointer.y = y;
+  };
+  viewport.onpointerup = event => {
+    const { pointerId, clientX:x, clientY:y } = event, pointer = pointers.get(pointerId);
+    if (!pointer) return;
+    pointers.delete(pointerId);
+    if (viewport.hasPointerCapture(pointerId)) viewport.releasePointerCapture(pointerId);
+    if (!pointers.size) viewport.removeAttribute('data-orbiting');
+    const id = pointedFace(x,y);
+    if (!pointer.moved && Math.hypot(x-pointer.x,y-pointer.y) < 5 && id && id === pointer.face) pick(id);
+    if (event.pointerType !== 'touch') setHover(id);
+  };
+  function endOrbit() {
+    for (const id of pointers.keys()) {
+      pointers.delete(id);
+      if (viewport.hasPointerCapture(id)) viewport.releasePointerCapture(id);
+    }
+    viewport.removeAttribute('data-orbiting');
+  }
+  viewport.onpointercancel = viewport.onlostpointercapture = event => {
+    if (pointers.has(event.pointerId)) endOrbit();
+  };
+  viewport.onpointerleave = () => { if (!pointers.size) setHover(null); };
+  viewport.onfocus = () => updateAim(viewport.matches(':focus-visible'));
+  viewport.onkeydown = event => {
+    if (!active || !visible || event.altKey || event.ctrlKey || event.metaKey) return;
+    const arrows = { ArrowLeft:[-1,0], ArrowRight:[1,0], ArrowUp:[0,-1], ArrowDown:[0,1] };
+    if (Object.hasOwn(arrows,event.key)) {
+      const [dx,dy] = arrows[event.key];
+      if (event.shiftKey) {
+        aim.x = clamp(aim.x+dx*5/viewport.clientWidth,0,1);
+        aim.y = clamp(aim.y+dy*5/viewport.clientHeight,0,1);
+      } else orbit(dx*.16,-dy*.16);
+      updateAim(true);
+    } else if (event.key === 'Enter' || event.key === ' ') {
+      const id = updateAim(true);
+      if (id) { pick(id); phaseAction.focus(); }
+    } else if (event.key === '+' || event.key === '=') changeZoom(zoom*1.25);
+    else if (event.key === '-') changeZoom(zoom/1.25);
+    else if (event.key === 'Home') setPose('iso');
+    else return;
+    event.preventDefault();
+  };
+
+  const fmt = value => String(Math.round(value * 100) / 100);
+  const signed = value => (value < 0 ? '−' : '+') + fmt(Math.abs(value));
+  const attrs = (id, values) => { const node = el(id); for (const key in values) node.setAttribute(key, values[key]); };
+  const path = (id, d) => el(id).setAttribute('d', d);
+  const text = (node, value) => { if (node.textContent !== value) node.textContent = value; };
+  const snapped = request => snap.checked ? Math.round(request / step) * step : request;
+
+  function bore(x, y, r) {
+    return `M${x-r} ${y}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0Z`;
+  }
+  function cross(x, y, r) {
+    return `M${x-r} ${y}h${2*r}M${x} ${y-r}v${2*r}`;
+  }
+  function paintWidth(value) {
+    shown = value;
+    if (phase === 'part') { paintSolid(value); return; }
+    if (!view) return;
+    const { x, s, h1, fy, radius, top, ledge, measureY, bevel } = view;
+    const end = value*s, h2 = end-part.inset*s, my = -part.h2y*s, shoulder = end-part.shoulder*s;
+    const outline = outlineAt(value).map(([px,py]) => [px*s,-py*s]);
+    path('profile', `${polygon(outline)} ${bore(h1,fy,radius)} ${bore(h2,my,radius)}`);
+    path('lit-bevel', `M1 -1V${top+1}H${shoulder-1}L${shoulder-bevel} ${top+bevel}H${bevel}V${-bevel}Z M${shoulder-1} ${ledge+1}H${end-1}L${end-bevel} ${ledge+bevel}H${shoulder-bevel}Z`);
+    path('shaded-bevel', `M1 -1L${bevel} ${-bevel}H${end-bevel}V${ledge+bevel}L${end-1} ${ledge+1}V-1Z M${shoulder-1} ${ledge+1}L${shoulder-bevel} ${ledge+bevel}V${top+bevel}L${shoulder-1} ${top+1}Z`);
+    path('moving-bevel', `${bore(h2,my,radius+bevel)} ${bore(h2,my,radius+1)}`);
+    path('projection', `M${h2} ${my+radius+2}V23`);
+    path('moving-center', cross(h2, my, radius+3));
+    const labelX = h2-radius-7;
+    path('bore-leader', `M${labelX+2} ${my-4}H${h2-radius-1}`);
+    attrs('bore-label', { x:labelX, y:my-3, 'text-anchor':'end' });
+    attrs('diameter-label', { x:labelX, y:my+9, 'text-anchor':'end' });
+    path('moving-edge', `M${end} ${ledge}V0`);
+    path('measure-extensions', `M0 ${top-2}V${measureY-4}M${end} ${ledge-2}V${measureY-4}`);
+    path('measure', `M1 ${measureY}H${end-1}`);
+    attrs('point', { x:end-4 });
+    path('draft-point', `M${end} -5l5 5-5 5-5-5Z`);
+    grab.style.left = `${x+end}px`;
+    path('station-pitch', `M0 23H${h2-h1}`);
+    attrs('station-moving', { cx:h2-h1 });
+    canvas.style.setProperty('--dim-x', `${Math.max(65, x+end/2)}px`);
+  }
+
+  function moveWidth(next, immediate) {
+    if (immediate || reducedMotion.matches) {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      goal = next;
+      if (shown !== next) paintWidth(next);
+      return;
+    }
+    if (next === goal) return;
+    cancelAnimationFrame(frame);
+    goal = next;
+    const start = shown, began = performance.now();
+    function tick(now) {
+      const t = Math.min(1, (now-began)/140);
+      paintWidth(start+(next-start)*(1-(1-t)**3));
+      frame = t < 1 ? requestAnimationFrame(tick) : 0;
+    }
+    frame = requestAnimationFrame(tick);
+  }
+
+  function render(immediate = false) {
+    const request = drag ? drag.requested : draft;
+    const preview = request !== null;
+    const applied = preview ? snapped(request) : width;
+    const partMode = phase === 'part';
+    const pitch = applied-pitchOffset, target = Number(mate.value), error = pitch-target;
+    const fit = Math.abs(error) <= tolerance;
+    canvas.toggleAttribute('data-preview', preview);
+    text(dimension.children[0], preview ? 'W′' : 'W');
+    text(dimension.children[1], String(applied));
+    dimension.setAttribute('aria-label', preview
+      ? `Edit width. Requested ${request} millimeters. Preview ${applied} millimeters.`
+      : `Edit width. ${applied} millimeters applied.`);
+    text(el('station-span'), `${fmt(pitch)} mm`);
+    text(el('station-target'), `${target} mm`);
+    text(el('fit-reading'), `Measured horizontal pitch ${fmt(pitch)} mm. Mating pitch ${target} ±${tolerance} mm.`);
+    el('spatial-x').hidden = el('spatial-diagonal').hidden = !partMode || !measuring;
+    verdict.hidden = partMode && !measuring;
+    if (partMode && measuring) {
+      text(el('spatial-x'), `ΔX ${fmt(pitch)} mm`);
+      text(el('spatial-diagonal'), `Diagonal ${fmt(Math.hypot(pitch, part.h1y-part.h2y))} mm`);
+    }
+    text(verdict, fit ? 'Pitch matches' : `${signed(error)} mm off pitch`);
+    verdict.toggleAttribute('data-miss', !fit);
+    if (!partMode && view) {
+      const { s, ledge, measureY } = view;
+      const ghost = request*s, offset = target*s, low = offset-tolerance*s, high = offset+tolerance*s;
+      attrs('request-guide', { visibility:preview && request !== applied ? 'visible' : 'hidden' });
+      if (preview && request !== applied) {
+        guide.firstElementChild.setAttribute('d', `M${ghost} ${ledge-2}V${measureY-5}`);
+        const outside = request > applied;
+        guide.lastElementChild.setAttribute('x', ghost+(outside ? 7 : -7));
+        guide.lastElementChild.setAttribute('y', measureY+13);
+        guide.lastElementChild.setAttribute('text-anchor', outside ? 'start' : 'end');
+        text(guide.lastElementChild, String(request));
+      }
+      attrs('tolerance', { x:low, width:high-low });
+      path('station-limits', `M${low-3} 48h3v14h-3M${high+3} 48h-3v14h3`);
+      path('station-mate', `M0 55H${offset}`);
+    }
+    moveWidth(applied, immediate || Boolean(drag));
+  }
+
+  function positionEditor() {
+    editor.style.setProperty('--editor-x', `${view.x+width*view.s/2}px`);
+  }
+
+  function layout() {
+    const w = canvas.clientWidth, h = innerHeight;
+    if (phase !== 'sketch' || !w || (view?.w === w && view.h === h)) return;
+    const s = Math.min(10, (w-58)/max, Math.max(2.6,(h-350)/part.height));
+    if (s <= 0) return;
+    const x = (w-max*s)/2, top = -part.height*s, y = 56-top;
+    const h1 = part.h1x*s, fy = -part.h1y*s, radius = part.radius*s;
+    const bevel = Math.min(6, 1.5*s);
+    view = { w, h, x, s, top, h1, fy, radius, bevel, ledge:-part.ledge*s, measureY:43-y };
+    canvas.style.height = `${Math.ceil(y+75)}px`;
+    sheet.style.setProperty('--origin', `${x}px`);
+    positionEditor();
+    const transform = `translate(${x} ${y})`;
+    attrs('world', { transform });
+    grab.style.top = `${y+view.ledge}px`;
+    grab.style.height = `${-view.ledge-4}px`;
+    attrs('station-plot', { transform:`translate(${x+h1} ${y})` });
+    const axisEnd = max*s+16;
+    path('x-axis', `M-12 0H${axisEnd}m-5-3 5 3-5 3`);
+    path('y-axis', `M0 10V${top-7}m-3 5 3-5 3 5`);
+    attrs('x-label', { x:axisEnd-7, y:14 });
+    attrs('y-label', { x:6, y:top-1 });
+    path('height', `M-5 0H-22M-5 ${top}H-22M-19 0V${top}m-3 3 6-6M-22 3l6-6`);
+    attrs('height-label', { transform:`translate(-24 ${top/2}) rotate(-90)` });
+    path('fixed-projection', `M${h1} ${fy+radius+2}V55`);
+    path('fixed-bevel', `${bore(h1,fy,radius+bevel)} ${bore(h1,fy,radius+1)}`);
+    path('fixed-center', cross(h1,fy,radius+3));
+    attrs('fixed-label', { x:h1+radius+4, y:fy+4 });
+    attrs('fixed-detail', { display:s < 6 ? 'none' : 'inline' });
+    if (drag && drag.s !== s) finishDrag(true, true);
+    paintWidth(shown);
+    render();
+  }
+  new ResizeObserver(layout).observe(canvas);
+  window.addEventListener('resize', layout);
+  reducedMotion.addEventListener('change', () => render(reducedMotion.matches));
+
+  function sync(message = '', immediate = false) {
+    const locked = drag || !editor.hidden;
+    undo.disabled = Boolean(locked || !back.length);
+    redo.disabled = Boolean(locked || !forward.length);
+    phaseAction.disabled = Boolean(locked || (phase === 'part' && !selected));
+    render(immediate);
+    if (message) text(el('result'), `${message} ${width} mm applied.`);
+  }
+  function commit(next) {
+    if (next !== width) {
+      back.push(width);
+      forward.length = 0;
+      width = next;
+    }
+    sync('Width applied.');
+  }
+  function travel(from, to, button, opposite, message) {
+    if (drag || !editor.hidden || !from.length) return;
+    to.push(width);
+    width = from.pop();
+    if (!from.length && document.activeElement === button) { opposite.disabled = false; opposite.focus(); }
+    sync(message);
+  }
+  undo.onclick = () => travel(back, forward, undo, redo, 'Undone.');
+  redo.onclick = () => travel(forward, back, redo, undo, 'Redone.');
+  snap.onchange = () => {
+    if (!editor.hidden) readEntry();
+    render();
+  };
+  mate.onchange = () => render();
+  el('constraints').onchange = event => attrs('constraint-marks', { visibility:event.target.checked ? 'visible' : 'hidden' });
+
+  function readEntry(submitting = false) {
+    const raw = entry.value.trim(), value = Number(raw);
+    const valid = /^\d+$/.test(raw) && value >= min && value <= max;
+    const invalid = !valid && (submitting || raw !== '');
+    draft = typed && valid ? value : null;
+    hint.toggleAttribute('data-error', invalid);
+    if (invalid) entry.setAttribute('aria-invalid', 'true');
+    else entry.removeAttribute('aria-invalid');
+    text(hint, invalid ? 'Enter a whole number from 40 to 90.' : '40–90 mm');
+    return valid;
+  }
+  dimension.onclick = () => {
+    if (drag) return;
+    entry.value = width;
+    text(el('width-before'), `Applied ${width} mm`);
+    typed = false;
+    readEntry();
+    positionEditor();
+    editor.hidden = false;
+    dimension.disabled = true;
+    dimension.setAttribute('aria-expanded', 'true');
+    sync();
+    entry.focus();
+    entry.select();
+  };
+  function closeEditor() {
+    editor.hidden = true;
+    draft = null;
+    dimension.disabled = false;
+    dimension.setAttribute('aria-expanded', 'false');
+    dimension.focus();
+  }
+  function cancelEditor() { closeEditor(); sync('Width edit canceled.'); }
+  entry.oninput = () => { typed = true; readEntry(); render(); };
+  editor.onsubmit = event => {
+    event.preventDefault();
+    if (!readEntry(true)) { entry.focus(); return; }
+    const next = draft === null ? width : snapped(draft);
+    closeEditor();
+    commit(next);
+  };
+  el('cancel-edit').onclick = cancelEditor;
+
+  grab.onpointerdown = event => {
+    if (event.button !== 0 || !active || !visible || drag || !editor.hidden) return;
+    const { s } = view;
+    grab.setPointerCapture(event.pointerId);
+    drag = { id:event.pointerId, x:event.clientX, s, start:Math.round(shown), requested:null };
+    canvas.setAttribute('data-dragging', '');
+    cancelAnimationFrame(frame);
+    frame = 0;
+    undo.disabled = redo.disabled = phaseAction.disabled = true;
+  };
+  function track(event) {
+    const dx = Math.round((event.clientX-drag.x)/drag.s);
+    drag.requested = dx ? Math.min(max, Math.max(min, drag.start+dx)) : null;
+  }
+  function finishDrag(cancel, immediate = false) {
+    const { id, requested } = drag;
+    drag = undefined;
+    if (grab.hasPointerCapture(id)) grab.releasePointerCapture(id);
+    canvas.removeAttribute('data-dragging');
+    if (cancel || requested === null) {
+      goal = shown;
+      sync(cancel ? 'Width adjustment canceled.' : '', immediate);
+    } else commit(snapped(requested));
+  }
+  grab.onpointermove = event => {
+    if (drag?.id !== event.pointerId) return;
+    track(event);
+    render(true);
+  };
+  grab.onpointerup = event => {
+    if (drag?.id !== event.pointerId) return;
+    track(event);
+    render(true);
+    finishDrag(false);
+  };
+  grab.onpointercancel = grab.onlostpointercapture = event => {
+    if (drag?.id === event.pointerId) finishDrag(true);
+  };
+  function abortGestures() {
+    if (drag) finishDrag(true, true);
+    endOrbit();
+    setHover(null);
+  }
+  window.addEventListener('blur', abortGestures);
+  document.addEventListener('keydown', event => {
+    if (!active || !visible || !document.hasFocus() || event.isComposing || event.defaultPrevented) return;
+    if (event.key === 'Escape' && (drag || !editor.hidden)) {
+      event.preventDefault();
+      if (drag) finishDrag(true);
+      else cancelEditor();
+      return;
+    }
+    if (drag || !editor.hidden || !(event.ctrlKey || event.metaKey) || event.altKey) return;
+    const key = event.key.toLowerCase();
+    if (key === 'z' || key === 'y') {
+      event.preventDefault();
+      (key === 'z' && !event.shiftKey ? undo : redo).click();
+    }
+  });
+  updateContext();
+  new ResizeObserver(() => { if (phase === 'part') paintSolid(shown); }).observe(viewport);
+  sync();
+  if (embedded) {
+    StudioApp.connect({
+      id:'sketch-plane',
+      onState(state) {
+        ({ active, visible } = state);
+        if (!active || !visible) abortGestures();
+      },
+    });
+  }
+</script>
+</body>
 </html>

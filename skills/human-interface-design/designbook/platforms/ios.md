@@ -1,23 +1,25 @@
 # iOS · Distinguish destinations from actions
 
-In an iPhone audio library, Library and Recording History are places people revisit, so they are candidates for tabs. Start Recording changes state at the current location. If Record is a tab, distinguish opening the recording screen from pressing its Start button.
+Use tabs for destinations people revisit, such as **Library** and **Recording History** in an iPhone audio library. **Start Recording** changes recording state at the current destination. If **Record** is a tab, selecting it opens the recording screen. Pressing **Start** starts the recording.
 
 ![Keynote on iPhone with the selected slide above its editable outline](../../assets/screenshots/ios.webp)
 
-Follow the blue slide thumbnail into the outline below. Horizontal swiping can reveal another slide while the outline keeps the width it needs for typing. A tap on an outline row and a swipe across the thumbnails have different targets. [Apple · Keynote on iPhone](https://support.apple.com/guide/keynote-iphone/tan317e80e8c/ios)
+In Keynote, the blue thumbnail identifies the slide shown in the outline below. Swiping across the thumbnails can reveal another slide. Tapping an outline row targets the text instead. The outline keeps its width for typing. [Apple · Keynote on iPhone](https://support.apple.com/guide/keynote-iphone/tan317e80e8c/ios)
 
-1. Trace the one-handed path from library to recording list to recording detail. At compact widths give each step a title and a standard way back. Decide which selection and scroll position to restore.
-2. Keep the target visible when renaming it from detail. If using a sheet, specify what confirmation, cancellation, and swipe dismissal do to unsaved input.
-3. When Dynamic Type makes a title collide with its duration, move supplementary information to another line. Preserve an adequate touch area around small controls. Make the row name, duration, and selection identifiable with VoiceOver.
+- At compact widths, trace the one-handed path from the library to the recording list and then to the recording detail. Give each screen a title and a standard way back. Decide which selection and scroll position to restore on return.
+- When people rename a recording from its detail screen, keep the recording identifiable. If you use a sheet, define what confirmation, cancellation, and swipe dismissal each do to unsaved input.
+- If Dynamic Type makes a title collide with its duration, move supplementary information to another line. Keep enough space around small touch targets. Check that VoiceOver identifies the recording name, duration, and selection state.
 
-**Check.** Open a long Japanese title at a large text size and bring up the keyboard while editing. Can the user confirm, return, and find the same recording? If switching tabs starts a recording, revisit the command assignment.
+**Retest the rename flow.** At a large text size, open a recording with a long Japanese title. Start renaming it so the keyboard appears. Confirm the edit, return to the list, and find the same recording. Switch tabs and verify that the tab change does not start a recording.
 
 [Apple HIG · Tab bars](https://developer.apple.com/design/human-interface-guidelines/tab-bars) · [Sheets](https://developer.apple.com/design/human-interface-guidelines/sheets) · [Typography](https://developer.apple.com/design/human-interface-guidelines/typography)
 
 ## Reflow a recording list for Dynamic Type
 
-Populate a row containing meeting title, duration, sync state, and Play with a long Japanese title and 1:02:59. Shrinking every label to keep one line defeats the user's text-size choice. Reserve space for the playback target and margins, then measure the title and duration in what remains. If they cannot coexist, wrap the title and move duration and sync state below it. In UIKit, scale custom fonts with UIFontMetrics and enable automatic adjustment when the content size category changes. [UIKit text-size adjustment requirements](https://developer.apple.com/documentation/uikit/uicontentsizecategoryadjusting/adjustsfontforcontentsizecategory)
+Test a row with a long Japanese meeting title, a duration of 1:02:59, a sync state, and a **Play** button. Reserve space for the **Play** target and the margins. Measure the title and duration in the remaining width. If they do not fit together, wrap the title and put the duration and sync state below it. Do not shrink all the labels to fit one line. In UIKit, scale custom fonts with `UIFontMetrics`. Enable automatic adjustment when the content size category changes. [UIKit text-size adjustment requirements](https://developer.apple.com/documentation/uikit/uicontentsizecategoryadjusting/adjustsfontforcontentsizecategory)
 
-If tapping the row opens detail and its trailing button plays audio, ensure VoiceOver identifies the target of each action. Grouping the row must not hide Play. Exposing every child can make users hear the title three times. Test two recordings whose long names differ only at the end.
+If the row opens detail and its trailing button plays audio, make each action identifiable in VoiceOver. Keep **Play** reachable when you group the row. Exposing every child can make VoiceOver repeat the title three times.
 
-**Record the tradeoff.** At ordinary text sizes, right-align durations for comparison across rows. At large sizes, prioritize the distinguishing title suffix over vertical alignment of the duration column. Ask users to select and play the second recording without inadvertently opening detail.
+Right-align durations at ordinary text sizes so users can compare rows. At large sizes, show the part of the title that distinguishes the recording, even if the durations no longer align.
+
+**Retest playback with VoiceOver.** Use two recordings with long names that differ only at the end. Ask users to select and play the second recording. Check which recording plays and whether the action opens its detail screen unintentionally.

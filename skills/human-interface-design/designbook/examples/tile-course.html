@@ -1,97 +1,919 @@
 <!doctype html>
 <html lang="en" data-set="field" data-tool="tile-course">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Tile course · Interface studies</title>
-    <link rel="stylesheet" href="studio/studio.css" />
-    <style>
-      :root {
-        --paper: #eef5f2;
-        --ground: #dbe6e2;
-        --ink: #143f42;
-        --soft: #d4e6df;
-        --accent: #284d57;
-        --display: system-ui, sans-serif;
-      }
-      .course {
-        display: flex;
-        gap: 2px;
-        background: #e8dcc1;
-        padding: 6px;
-      }
-      .course span {
-        display: grid;
-        place-items: center;
-        min-height: 78px;
-        background: linear-gradient(135deg, #628779, #4c7164);
-        color: #fff;
-        font:
-          16px ui-monospace,
-          monospace;
-      }
-    </style>
-    <link rel="stylesheet" href="studio/finish.css" />
-  </head>
-  <body>
-    <main>
-      <header>
-        <div>
-          <p>Interior architecture</p>
-          <h1>Tile course</h1>
-        </div>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tile course · Interface studies</title>
+<script>
+const embedded = self !== top && new URLSearchParams(location.search).get('studio') === '1';
+if (embedded) document.documentElement.dataset.studio = '';
+</script>
+<style>
+:root {
+  color-scheme: light;
+  --paper: #fff;
+  --sheet: #f9f9f9;
+  --ink: #181b1d;
+  --muted: #4d555a;
+  --line: #cdd3d6;
+  --strong: #626d74;
+  --accent: #c8102e;
+  --accent-wash: #fff1f2;
+  --mark: #812f17;
+  --warn: #fee6cf;
+  --focus: #125aa9;
+  --glaze: #426d6b;
+  --glaze-deep: #375e5d;
+  --glaze-light: #537c79;
+  --glaze-flat: #658783;
+  --joint: #233e40;
+  --grout-floor: #172e2f;
+  --glaze-rim: #699187;
+  --glaze-edge: #203836;
+  --glaze-glint: #e3f4db73;
+  --glaze-falloff: #102a2a5c;
+  --cut-body: #b6b1a0;
+  --cut-ink: #293432;
+  --short-cut: #edae79;
+  --reveal: #e7e6e1;
+  --reading-ink: #1f3438;
+  --drawing-paper: #eef0e9;
+  --mono: ui-monospace,SFMono-Regular,Consolas,monospace;
+  font: 14px/1.45 system-ui,sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  scrollbar-gutter: stable;
+  overflow-anchor: none;
+}
+html[data-studio] { overscroll-behavior: contain; }
+html[data-studio] [data-standalone-only] { display: none; }
+*{box-sizing:border-box}body,h1,h2,p,figure,fieldset{margin:0}button,input,select{font:inherit;color:inherit}a{color:inherit;text-underline-offset:4px}button,select{cursor:pointer}button,a,input,select{border-radius:0}:focus-visible{outline:2px solid var(--focus);outline-offset:3px}button:disabled{cursor:default;color:var(--muted)}[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+.mast{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:4px clamp(14px,4vw,56px);border-bottom:1px solid var(--line);background:var(--sheet);color:var(--muted);font-size:13px}.mast a{display:inline-flex;min-height:30px;align-items:center}.mast span{font-weight:700}
+main { max-width: 1160px; margin: auto; padding: 0 clamp(10px,2.6vw,38px) 24px; }
+html[data-studio] main { padding-inline: clamp(8px,1.6vw,24px); }
+.tools,.width-controls,.datum-fields {
+  display: flex; flex-wrap: wrap; align-items: end; gap: 6px;
+}
+.tools {
+  display: grid; grid-template-columns: minmax(0,210px) auto 1fr;
+  padding-block: 6px 8px; border-bottom: 1px solid var(--line);
+}
+.datum-fields,.width-form { position: relative; }
+:is(.tools,.width-controls,.datum-fields) label { display: grid; gap: 2px; font-size: 11px; font-weight: 700; }
+:is(.tools,.width-controls,.datum-fields) :is(input,select,button) {
+  height: 34px; border: 1px solid var(--strong); background: var(--sheet);
+}
+:is(.width-controls,.datum-fields) input { width: 76px; padding-inline: 7px; font-family: var(--mono); }
+#undo { justify-self: end; }
+.tools select { width: 100%; min-width: 0; }
+:is(.tools,.width-controls) select { padding-inline: 5px; }
+:is(.tools,.width-controls,.datum-fields) button { padding-inline: 9px; font-weight: 650; white-space: nowrap; }
+:is(.tools,.width-controls,.datum-fields) :is(button,select):not(:disabled):hover { background: #e9edef; }
+:is(.width-controls,.datum-fields) input[aria-invalid=true] { border-color: var(--mark); background: var(--warn); }
+.width-controls button:not(:disabled):active { background: #dce2e5; }
+.error {
+  position: absolute; min-width: min(260px,calc(100vw - 44px)); z-index: 9; top: 100%;
+  padding: 5px 8px; color: var(--mark); background: var(--warn); border: 1px solid currentColor; font-size: 12px;
+}
+.work {
+  --plot-left: 27px; --plot-right: 18px;
+  display: grid; grid-template-columns: minmax(0,1fr); align-items: start;
+  gap: 13px 24px; padding-top: 8px;
+}
+.work > * { min-width: 0; }
+.plot { margin-inline: var(--plot-left) var(--plot-right); }
+.elevation-plot {
+  margin-inline: max(var(--plot-left),calc((100% - var(--drawing-cap))/2)) max(var(--plot-right),calc((100% - var(--drawing-cap))/2));
+}
+.folio {
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 2px 10px; min-height: 30px; border-bottom: 1px solid var(--line);
+}
+.folio h2 { font-size: 13px; line-height: 1.25; }
+.folio a { display: inline-flex; align-items: center; gap: 4px; color: var(--muted); font-size: 12px; }
+.folio a:hover { color: var(--accent); }
+.sheet {
+  --drawing-height: clamp(96px,calc(100dvh - 248px),340px);
+  --drawing-cap: calc(var(--drawing-height) * var(--wall-aspect));
+  background: var(--drawing-paper); border-bottom: 1px solid var(--line);
+}
+.sheet .folio { padding-inline: 10px; margin-bottom: 7px; }
+.drawing-id { margin-right: 6px; font: 750 12px var(--mono); }
+.folio .drawing-course,.compare .axis { color: var(--muted); font: 11px var(--mono); }
+.dimensions { position: relative; color: var(--reading-ink); }
+.dimension {
+  display: grid; grid-template-columns: minmax(0,1fr); place-items: center; min-width: 0; position: relative;
+  height: 17px; white-space: nowrap; font: 650 11px var(--mono);
+}
+.dimension::before {
+  content: ''; position: absolute; inset: 50% 0 0;
+  border: solid var(--strong); border-width: 1px 1px 0;
+}
+.dimension span { z-index: 0; padding-inline: 3px; background: var(--drawing-paper); }
+.dimension-chain { display: grid; grid-template-columns: var(--chain); }
+.dimension-chain .dimension:not(:last-child)::before { border-right: 0; }
+.wall {
+  position: relative; display: grid; grid-template-rows: repeat(10,minmax(0,1fr));
+  aspect-ratio: var(--wall-aspect); background: var(--grout-floor); outline: 1px solid var(--grout-floor);
+  --dimension-clearance: max(8px,calc((106px - 100%) / 2 + 8px));
+}
+.height-dimension {
+  position: absolute; inset: 0 auto 0 calc(100% + var(--dimension-clearance)); width: 8px; display: grid; place-items: center;
+  border-block: 1px solid var(--strong); pointer-events: none;
+  background: linear-gradient(var(--strong),var(--strong)) center/1px 100% no-repeat;
+}
+.height-dimension span { writing-mode: vertical-rl; background: var(--drawing-paper); padding-block: 2px; font: 650 10px var(--mono); }
+.course{position:relative;display:block;min-height:0;width:100%;padding:0;border:0;background:none;isolation:isolate;cursor:ew-resize;touch-action:pan-y}.course:hover{z-index:2}.course[aria-pressed=true]{z-index:3}.course:focus-visible{z-index:4;outline-offset:0}.course[aria-pressed=true]::after,.course:hover::after{content:'';position:absolute;inset:0;pointer-events:none;border-block:1px solid #fff;box-shadow:0 -1px var(--joint),0 1px var(--joint)}.course:hover:not([aria-pressed=true])::after{border-block:1px dashed #fff;box-shadow:none}
+.course{-webkit-tap-highlight-color:transparent}.course:active .tile{filter:brightness(.88)}
+.course .number{position:absolute;right:calc(100% + var(--dimension-clearance));top:50%;transform:translateY(-50%);color:var(--muted);font:10px var(--mono);white-space:nowrap}.course[aria-pressed=true] .number{color:var(--ink);font-weight:850}.course[aria-pressed=true] .number::after{content:'›';position:absolute;left:calc(100% + 2px)}
+.tile { position: absolute; inset-block: 0; display: block; }
+.tile::before {
+  content: ''; position: absolute; inset: var(--paint-inset, 0);
+  border: solid var(--joint); border-width: 0 1px 1px 0;
+  background: var(--tile-fill, var(--glaze-flat));
+}
+.tile.cut,.key.cut::before,.key.short::before {
+  --hatch: repeating-linear-gradient(143deg,var(--cut-ink) 0 1px,var(--cut-ground, var(--cut-body)) 1px 6px);
+}
+.tile.cut { --tile-fill: var(--hatch); }
+.tile.short,.key.short::before { --cut-ground: var(--short-cut); }
+.tile.short::after {
+  content: ''; position: absolute; inset: auto var(--offcut-inset, 0) 3px 0; height: 2px;
+  background: var(--cut-ink);
+}
+.wall .course:not([aria-pressed=true]) .tile.short { --cut-ground: var(--cut-body); }
+.wall .course:not([aria-pressed=true]) .tile.short::after { display: none; }
+.opening {
+  position: absolute; border: 1px solid var(--strong); z-index: 5;
+  background: var(--reveal); display: grid; place-items: center;
+}
+.wall .opening::before { content: ''; position: absolute; inset: 2px; border: 1px solid var(--strong); }
+.opening span { width: 100%; text-align: center; font: 650 10px/1.12 var(--mono); color: var(--reading-ink); }
+.datum {
+  position: absolute; z-index: 6; bottom: -12px; height: calc(24% + 12px);
+  width: 0; border-left: 2px solid var(--paper); pointer-events: none;
+}
+.datum::after { content: ''; position: absolute; inset-block: 0; left: -1px; border-left: 1px solid var(--reading-ink); }
+.datum.proposed { bottom: -23px; height: calc(24% + 23px); border-left-style: dashed; }
+.datum.proposed::after { border-left-style: dashed; }
+.datum-track { position: relative; height: 44px; }
+.grip {
+  position: absolute; z-index: 8; top: 0; transform: translateX(-50%); width: 44px; height: 44px;
+  padding: 0; border: 0; background: transparent; touch-action: none; cursor: ew-resize;
+}
+.grip span,.candidate-peg { position: absolute; left: 50%; top: 8px; width: 8px; height: 8px; transform: translateX(-50%); }
+.grip span { background: var(--reading-ink); border: 1px solid var(--drawing-paper); }
+.grip:hover span,.grip:focus-visible span { outline: 2px solid var(--focus); outline-offset: 2px; }
+.grip:focus-visible { outline: none; }
+.candidate-peg { top: 19px; z-index: 9; transform: translateX(-50%) rotate(45deg); border: 1.5px solid var(--reading-ink); background: var(--drawing-paper); pointer-events: none; }
+.origin-readout {
+  position: absolute; top: 4px; left: calc(var(--travel) + 16px);
+  display: grid; z-index: 9; white-space: nowrap;
+  font: 11px/13px var(--mono); color: var(--reading-ink); pointer-events: none;
+}
+.origin-readout #proposed { font-weight: 750; }
+.datum-fields {
+  padding: 4px 10px 6px;
+  padding-inline-start: max(10px,calc((100% - max(var(--drawing-cap),230px))/2));
+  border-block: 1px solid var(--line); background: var(--paper);
+}
+.datum-fields .error { inset-inline-start: max(10px,calc((100% - max(var(--drawing-cap),230px))/2)); }
+.datum-fields :is(button,input):not(:disabled):active { background: #dce2e5; }
+.datum-fields button:disabled { opacity: .55; }
+.compare .folio { padding-block: 4px; }
+.measurements { position: absolute; z-index: 7; inset: 0; pointer-events: none; }
+.bracket {
+  --bracket-ink: var(--reading-ink);
+  position: absolute; height: 4px;
+  box-shadow: inset 1px 0 var(--bracket-ink), inset -1px 0 var(--bracket-ink), inset 0 var(--bracket-edge,-1px) var(--bracket-ink);
+}
+.bracket.is-short { --bracket-ink: var(--mark); }
+.bracket.above { --bracket-edge: 1px; }
+.reading {
+  position: absolute; transform: translateX(-50%); white-space: nowrap; display: flex;
+  border: 1px solid var(--reading-ink); background: var(--paper); color: var(--reading-ink); font: 700 12px/1.25 var(--mono);
+}
+.reading > span { padding: 0 4px; }
+.reading.is-short { color: var(--mark); border-color: var(--mark); background: var(--warn); }
+.ref { display: inline-grid; place-items: center; min-width: 16px; background: var(--reading-ink); color: white; font: 700 11px var(--mono); }
+.leader { position: absolute; height: 1px; background: var(--strong); transform-origin: left center; }
+.leader.is-short { background: var(--mark); }
+.sheet figcaption { padding: 6px 10px 8px; color: var(--muted); font-size: 11px; display: flex; flex-wrap: wrap; gap: 1px 10px; }
+.sheet .foot { flex-basis: 100%; }
+.key { display: inline-flex; align-items: center; gap: 5px; }
+.key::before { content: ''; width: 10px; height: 10px; border: 1px solid var(--joint); background: var(--glaze-flat); }
+.key:is(.cut,.short)::before { background: var(--hatch); }
+.key.short::before { border-bottom: 2px solid var(--cut-ink); }
+.options { display: grid; }
+.option {
+  display: grid; min-width: 0; min-height: 48px; width: 100%; text-align: left;
+  border: 0; border-bottom: 1px solid var(--line); padding: 4px 0 6px; background: var(--paper);
+}
+.option:hover { background: var(--sheet); }
+.option[aria-pressed=true] { background: var(--accent-wash); box-shadow: inset 2px 0 var(--accent); }
+.option:focus-visible { z-index: 1; outline-offset: -2px; }
+.option-meta { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0 8px; }
+.choice { position: relative; font-weight: 700; font-size: 12px; }
+.option[aria-pressed=true] .choice::before { content: '✓'; position: absolute; right: calc(100% + 5px); color: var(--accent); }
+.sample {
+  display: block; position: relative; height: 14px; margin-top: 3px;
+  background: var(--sheet); outline: 1px solid var(--line);
+}
+.sample .opening { inset-block: 0; height: auto; border-block: 0; box-shadow: none; }
+.ends { font: 11px var(--mono); }
+.ends.small { color: var(--mark); font-weight: 700; }
+.side { display: grid; gap: 12px; }
+.cutlist { border-bottom: 1px solid var(--line); background: var(--sheet); }
+.side .folio,.schedule-body,.width-form { padding-inline: 9px; }
+.side .folio { padding-block: 4px; }
+.schedule-body { padding-bottom: 7px; }
+.schedule-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 7px; padding-block: 6px; border-bottom: 1px solid var(--line); }
+.schedule-meta p,.cutlist .note { font-size: 12px; color: var(--muted); }
+.schedule-meta #mode-name { color: var(--ink); font-weight: 700; }
+.cutlist table { width: 100%; border-collapse: collapse; }
+.cutlist th,.cutlist td { border-bottom: 1px solid var(--line); padding: 5px 0; text-align: left; }
+.cutlist th { font-size: 11px; font-weight: 650; color: var(--muted); }
+.cutlist td { font-size: 12px; }
+.cutlist :is(th,td):first-child { width: 28px; }
+.cutlist :is(th,td):last-child { text-align: right; font-family: var(--mono); white-space: nowrap; padding-left: 7px; }
+.cutlist .ref { width: 17px; height: 17px; }
+.cutlist [data-short] td:last-child { color: var(--mark); font-weight: 700; }
+.cutlist .note { margin-top: 5px; }
+.cutlist .note:empty,.cutlist table:has(tbody:empty) { display: none; }
+.width-form { padding-bottom: 5px; }
+.width-form .error { position: static; min-width: 0; margin-top: 4px; }
+@media(min-width: 960px) {
+  .work { grid-template-columns: minmax(0,1fr) minmax(256px,26%); }
+  .sheet { grid-column: 1 / -1; }
+}
+@media(max-width: 570px) {
+  .tools { column-gap: 6px; grid-template-columns: minmax(0,1fr) auto auto; font-size: 13px; }
+  :is(.tools,.width-controls,.datum-fields) :is(input,select,button) { height: 44px; }
+  :is(.tools,.datum-fields) button { min-width: 44px; }
+  .reading { font-size: 11px; }
+  .work { --plot-left: 23px; --plot-right: 20px; }
+  .side .folio a,.sheet .folio a { min-height: 26px; }
+  .datum-fields { align-items: center; padding-inline-start: 10px; }
+  .datum-fields .error { inset-inline: 10px; min-width: 0; }
+  .datum-fields label { display: flex; align-items: center; gap: 6px; }
+}
+@media(max-height: 440px) {
+  .sheet .folio { margin-bottom: 4px; }
+  .work { padding-top: 4px; }
+}
+@media(max-width: 360px) {
+  .folio .drawing-course { display: none; }
+}
+@media(max-width: 290px) {
+  .datum-track { height: 68px; }
+  .origin-readout { top: 32px; left: 50%; transform: translateX(-50%); text-align: center; }
+}
+
+@media screen and (forced-colors:none) and (prefers-contrast:no-preference) and (prefers-reduced-transparency:no-preference){
+  .wall .tile {
+    --offcut-inset: min(2px, 12%);
+    --paint-inset: 0 var(--offcut-inset) 2px 0;
+  }
+  .wall .tile:not(.cut)::before {
+    background: radial-gradient(ellipse 110% 170% at 12% -82%,var(--glaze-glint),transparent 82%),
+      linear-gradient(180deg,transparent 55%,var(--glaze-falloff)), var(--face, var(--glaze));
+    border: 1px solid var(--glaze-rim);
+    border-right-color: var(--glaze-edge);
+    border-bottom-color: var(--glaze-edge);
+  }
+  .wall .course:nth-of-type(odd) .tile:nth-child(4n+1),
+  .wall .course:nth-of-type(even) .tile:nth-child(4n+3) { --face: var(--glaze-deep); }
+  .wall .course:nth-of-type(odd) .tile:nth-child(4n+2),
+  .wall .course:nth-of-type(even) .tile:nth-child(4n) { --face: var(--glaze-light); }
+  .wall .opening { box-shadow: inset 2px 3px 6px #453c2a26; }
+}
+@media(forced-colors:active) {
+  .wall,.sample { outline-color: CanvasText; }
+  .tile::before { border: 1px solid CanvasText; }
+  .tile.cut::before,.key:is(.cut,.short)::before { border-style: dashed; }
+  .tile.short::after { forced-color-adjust: none; background: CanvasText; }
+  .key.short::before { border-bottom-style: solid; }
+  .course[aria-pressed=true]::after { border-top: 2px solid Highlight; }
+  .datum,.datum::after { border-color: CanvasText; }
+  .candidate-peg { border-color: CanvasText; }
+  .grip span { forced-color-adjust: none; background: CanvasText; border-color: Canvas; }
+  .height-dimension { border-inline-start: 1px solid CanvasText; }
+  .opening { background: Canvas; border-color: CanvasText; }
+  .ref { border: 1px solid CanvasText; }
+  .bracket,.bracket.is-short { --bracket-ink: CanvasText; forced-color-adjust: none; }
+  .leader { background: CanvasText; forced-color-adjust: none; }
+  .reading.is-short { border: 2px solid CanvasText; }
+  .option[aria-pressed=true] { outline: 1px solid Highlight; outline-offset: -2px; }
+}
+</style>
+</head>
+<body>
+<header class="mast" data-standalone-only><span>Tile course</span><a href="index.html">All interface studies</a></header>
+<main aria-label="Tile Course">
+  <div class="tools" role="region" aria-label="Drawing controls">
+    <label for="target-wall">Target wall<select id="target-wall"><option value="A">A–01 · Sink wall</option><option value="B">B–02 · Return wall</option></select></label>
+    <label for="course-picker">Inspect course<select id="course-picker"></select></label>
+    <button type="button" id="undo" disabled>↶ Undo</button>
+  </div>
+  <div class="work">
+    <figure class="sheet">
+      <header class="folio">
+        <h2 id="elevation" tabindex="-1"><span class="drawing-id" id="drawing-id"></span>Front elevation <span class="drawing-course" id="drawing-course"></span></h2>
+        <a href="#cut-schedule">Cut schedule <span aria-hidden="true">↗</span></a>
       </header>
-      <section class="surface" aria-label="Tile course">
-        <h2>How wide are the cuts at the ends of this course?</h2>
-        <div class="stage">
-          <div id="course" class="course" aria-label="Tile course elevation"></div>
+      <div class="plot elevation-plot">
+        <div class="dimensions">
+          <div class="dimension" id="dimension"><span></span></div>
+          <div class="dimension-chain" id="dimension-chain" aria-label="Opening dimension chain" role="group">
+            <div class="dimension"><span></span></div>
+            <div class="dimension"><span></span></div>
+            <div class="dimension"><span></span></div>
+          </div>
         </div>
-        <div class="controls">
-          <label
-            >Wall width
-            <select id="wall">
-              <option value="100">100 cm</option>
-              <option value="90">90 cm</option>
-              <option value="75">75 cm</option>
-            </select></label
-          ><label
-            >Layout
-            <select id="start">
-              <option value="edge">Start with full tile</option>
-              <option value="center">Balance cut ends</option>
-            </select></label
-          >
+        <div class="wall" id="wall" role="group" aria-label="Wall elevation, ten courses numbered from the bottom">
+          <div id="opening" class="opening" role="img"><span id="opening-label"></span></div>
+          <div class="height-dimension" aria-hidden="true"><span></span></div>
+          <div id="datum" class="datum" aria-hidden="true"></div>
+          <div id="proposed-datum" class="datum proposed" aria-hidden="true" hidden></div>
+          <div class="measurements" id="measurements" aria-hidden="true"></div>
         </div>
-        <output id="result" aria-live="polite"></output>
+        <div class="datum-track">
+          <button id="grip" class="grip" type="button" aria-label="Tile origin. Drag or use arrow keys to propose a position. Press to focus Left cut." title="Drag tilework or origin"><span aria-hidden="true"></span></button>
+          <span class="candidate-peg" id="proposed-peg" aria-hidden="true" hidden></span>
+          <div class="origin-readout"><span id="origin"></span><span id="proposed" hidden></span></div>
+        </div>
+      </div>
+      <form id="datum-form" class="datum-fields" novalidate>
+        <label for="offset">Left cut (cm)<input id="offset" type="number" min="0" max="29.95" step="0.05" required aria-describedby="datum-error"></label>
+        <button type="submit">Set</button>
+        <button id="cancel" type="button" disabled>Cancel</button>
+        <p class="error" id="datum-error" role="alert" hidden></p>
+      </form>
+      <figcaption>
+        <span class="key">Full tile</span><span class="key cut">Cut</span><span class="key short">△ Under 15 cm</span>
+        <span>30 × 10 cm · Stack bond</span>
+        <p class="foot">Dimensions in cm. Face widths exclude grout, perimeter gaps, and saw kerf. Counts are pieces, not tiles to order.</p>
+      </figcaption>
+    </figure>
+    <section class="compare" aria-labelledby="compare-title">
+      <header class="folio"><h2 id="compare-title">Compare set-outs · <span id="compare-course"></span></h2><span class="axis" id="compare-axis"></span></header>
+      <div class="options" role="group" aria-label="Set-out choices">
+        <button class="option" type="button" value="edge" aria-pressed="false"><span class="option-meta plot"><span class="choice">Full tile first</span><span class="ends"></span></span><span class="sample plot" aria-hidden="true"></span></button>
+        <button class="option" type="button" value="balance" aria-pressed="false"><span class="option-meta plot"><span class="choice">Balanced ends</span><span class="ends"></span></span><span class="sample plot" aria-hidden="true"></span></button>
+        <button class="option" type="button" value="custom" aria-pressed="true"><span class="option-meta plot"><span class="choice">Custom datum</span><span class="ends"></span></span><span class="sample plot" aria-hidden="true"></span></button>
+      </div>
+    </section>
+    <div class="side">
+      <section class="cutlist" aria-labelledby="cut-schedule">
+        <header class="folio"><h2 id="cut-schedule" tabindex="-1">Cut schedule · <span id="course-name"></span></h2><a href="#elevation"><span aria-hidden="true">↖</span> Elevation</a></header>
+        <div class="schedule-body">
+          <div class="schedule-meta"><p id="mode-name"></p><p id="tally"></p></div>
+          <table><thead><tr><th scope="col">Ref.</th><th scope="col">Location</th><th scope="col">Width</th></tr></thead><tbody id="cuts"></tbody></table>
+          <p class="note" id="schedule-note"></p>
+        </div>
       </section>
-      <footer><a href="index.html">All interface studies</a></footer>
-    </main>
-    <script>
-      const byId = (id) => document.getElementById(id);
-      function layout() {
-        const width = Number(byId("wall").value),
-          remainder = width % 30;
-        const centered = byId("start").value === "center";
-        const pieces = Array(Math.floor(width / 30)).fill(30);
-        if (remainder && centered) {
-          pieces.pop();
-          const cut = (30 + remainder) / 2;
-          pieces.unshift(cut);
-          pieces.push(cut);
-        } else if (remainder) pieces.push(remainder);
-        byId("course").replaceChildren();
-        pieces.forEach((cm) => {
-          const tile = document.createElement("span");
-          tile.style.flex = String(cm) + " 1 0";
-          tile.textContent = cm;
-          byId("course").append(tile);
-        });
-        byId("result").textContent =
-          pieces.join(" + ") + " = " + width + " cm · nominal 30 cm tile, joints excluded.";
-      }
-      byId("wall").onchange = layout;
-      byId("start").onchange = layout;
-      layout();
-    </script>
-  </body>
+      <form id="width-form" class="width-form" novalidate>
+        <div class="width-controls">
+          <label for="wall-width">Wall width (cm)<input id="wall-width" type="number" min="30" max="300" step="0.1" required aria-describedby="width-error" value="248"></label>
+          <button type="submit">Apply</button>
+          <label for="preset">Sample widths<select id="preset"><option value="" hidden>Custom</option><option value="248">248 cm</option><option value="100">100 cm</option><option value="90">90 cm</option><option value="75">75 cm</option></select></label>
+        </div>
+        <p class="error" id="width-error" role="alert" hidden></p>
+      </form>
+    </div>
+  </div>
+  <p id="announcement" class="sr" role="status"></p>
+</main>
+<script src="studio/app-bridge.js"></script>
+<script>
+const id = name => document.getElementById(name);
+const tile = 600;
+const courseHeight = 200;
+const courseCount = 10;
+const height = courseHeight * courseCount;
+const walls = {
+  A: {code:'A–01', opening:{code:'W01', left:1260, right:3060, minSpan:3600, head:400, sill:1200}, setOut:{span:4960, mode:'custom', custom:360}},
+  B: {code:'B–02', opening:{code:'W02', left:1400, right:2200, minSpan:2800, head:400, sill:1200}, setOut:{span:3600, mode:'custom', custom:200}},
+};
+const leftReturn = { ref:'A', name:'Left return' };
+const leftJamb = { ref:'B', name:'Window left jamb' };
+const rightJamb = { ref:'C', name:'Window right jamb' };
+const rightReturn = { ref:'D', name:'Right return' };
+const cm = units => String(units / 20);
+const percent = (distance,span) => `${distance/span*100}%`;
+const isShort = ({wide}) => wide < tile / 2;
+const wall = id('wall');
+const target = id('target-wall');
+const elevationPlot = wall.parentElement;
+const width = id('wall-width');
+const offset = id('offset');
+const picker = id('course-picker');
+const presets = id('preset');
+const presetWidths = new Set(Array.from(presets.options, option => option.value));
+const grip = id('grip');
+const datum = id('datum');
+const proposedDatum = id('proposed-datum');
+const proposedPeg = id('proposed-peg');
+const proposedValue = id('proposed');
+const cancel = id('cancel');
+const opening = id('opening');
+const chain = id('dimension-chain');
+const chainLabels = chain.querySelectorAll('span');
+const undo = id('undo');
+const measurements = id('measurements');
+const origin = id('origin');
+const choices = Array.from(document.querySelectorAll('.option'), button => ({
+  button, mode:button.value, name:button.querySelector('.choice').textContent,
+  sample:button.querySelector('.sample'), ends:button.querySelector('.ends')
+}));
+const names = Object.fromEntries(choices.map(({mode,name}) => [mode,name]));
+const historyStack = [];
+const rows = [];
+let activeWall = walls[target.value];
+let selected = 7;
+let draft = null;
+let gesture = null;
+let ignoreCourseClick = false;
+let foreground = !embedded;
+let drawnWall;
+let drawnSpan;
+let drawnPhase;
+
+for (let row = courseCount - 1; row >= 0; row--) {
+  const control = document.createElement('button');
+  const number = String(row + 1).padStart(2,'0');
+  const tag = document.createElement('span');
+  tag.className = 'number';
+  tag.ariaHidden = 'true';
+  tag.textContent = number;
+  const pieces = document.createElement('span');
+  pieces.ariaHidden = 'true';
+  control.dataset.row = row;
+  control.type = 'button';
+  control.className = 'course';
+  control.append(tag,pieces);
+  control.onclick = event => {
+    if (event.detail === 0 || !ignoreCourseClick) selectCourse(row);
+  };
+  wall.append(control);
+  picker.append(new Option(`C${number}`,row));
+  rows[row] = {control,pieces,number,layout:null};
+}
+
+function phaseFor(model, mode = model.mode) {
+  const remainder = model.span % tile;
+  return mode === 'edge' ? 0 : mode === 'custom' ? model.custom : remainder ? (tile + remainder) / 2 : 0;
+}
+
+function openingFor(span) {
+  const opening = activeWall.opening;
+  return span >= opening.minSpan ? opening : null;
+}
+
+function courseLayout(span, row, phase, opening) {
+  const fromTop = (courseCount - 1 - row) * courseHeight;
+  const crossesOpening = opening !== null && fromTop >= opening.head && fromTop < opening.sill;
+  const segments = crossesOpening
+    ? [[0,opening.left,leftReturn,leftJamb],[opening.right,span,rightJamb,rightReturn]]
+    : [[0,span,leftReturn,rightReturn]];
+  const pieces = [];
+  const cuts = [];
+  for (const [start,end,near,far] of segments) {
+    for (let x = Math.floor((start - phase) / tile) * tile + phase; x < end; x += tile) {
+      const left = Math.max(x,start);
+      const right = Math.min(x + tile,end);
+      const piece = {left,wide:right-left};
+      pieces.push(piece);
+      if (piece.wide === tile) continue;
+      const edge = left === start ? near : far;
+      const at = left === start && right === end ? `${near.name} to ${far.name}` : edge.name;
+      cuts.push({...piece,ref:edge.ref,at});
+    }
+  }
+  return {pieces,cuts,crossesOpening,whole:pieces.length - cuts.length};
+}
+
+function place(node,left,wide,span) {
+  node.style.left = percent(left,span);
+  node.style.width = percent(wide,span);
+  return node;
+}
+
+function tileNodes(pieces,span) {
+  return pieces.map(piece => {
+    const node = document.createElement('i');
+    node.className = piece.wide === tile ? 'tile' : isShort(piece) ? 'tile cut short' : 'tile cut';
+    return place(node,piece.left,piece.wide,span);
+  });
+}
+
+function placeOpening(node,span,{left,right}) {
+  return place(node,left,right-left,span);
+}
+
+function cutReference(ref) {
+  const tag = document.createElement('span');
+  tag.className = 'ref';
+  tag.textContent = ref;
+  return tag;
+}
+
+function cutReading(piece) {
+  return `${isShort(piece) ? '△ ' : ''}${cm(piece.wide)}`;
+}
+
+function markCuts() {
+  const {layout:{cuts},control} = rows[selected];
+  const wallBox = wall.getBoundingClientRect();
+  const plotWidth = wallBox.width;
+  if (!cuts.length || !plotWidth) {
+    measurements.replaceChildren();
+    return;
+  }
+  const above = selected < 2;
+  const rowBox = control.getBoundingClientRect();
+  const edge = (above ? rowBox.top : rowBox.bottom) - wallBox.top;
+  const fragment = document.createDocumentFragment();
+  const readings = cuts.map(piece => {
+    const {left,wide} = piece;
+    const suffix = isShort(piece) ? ' is-short' : '';
+    const bracket = document.createElement('span');
+    bracket.className = `bracket${suffix}${above ? ' above' : ''}`;
+    bracket.style.top = `${edge - (above ? 1 : 4)}px`;
+    const label = document.createElement('span');
+    label.className = `reading${suffix}`;
+    const value = document.createElement('span');
+    value.textContent = cutReading(piece);
+    label.append(value);
+    fragment.append(place(bracket,left,wide,activeWall.setOut.span),label);
+    return {label,suffix,x:(left + wide/2)/activeWall.setOut.span*plotWidth};
+  });
+  measurements.replaceChildren(fragment);
+  const room = Math.max(0,(106 - plotWidth) / 2);
+  const paper = elevationPlot.parentElement.getBoundingClientRect();
+  const labelStart = Math.max(-room,paper.left + 4 - wallBox.left);
+  const labelEnd = Math.min(plotWidth + room,paper.right - 4 - wallBox.left);
+  const lanes = [];
+  for (const reading of readings) {
+    const {label} = reading;
+    const wide = label.offsetWidth;
+    const height = label.offsetHeight;
+    const lane = lanes.at(-1);
+    if (!lane || lane.used + wide > labelEnd - labelStart) lanes.push({used:0,items:[]});
+    const current = lanes.at(-1);
+    current.items.push({...reading,wide,height});
+    current.used += wide + 4;
+  }
+  for (const [lane,{items}] of lanes.entries()) {
+    let start = labelStart;
+    for (const item of items) {
+      item.left = Math.max(start,item.x - item.wide / 2);
+      start = item.left + item.wide + 4;
+    }
+    let end = labelEnd;
+    for (let i = items.length - 1; i >= 0; i--) {
+      const item = items[i];
+      item.left = Math.min(item.left,end - item.wide);
+      end = item.left - 4;
+    }
+    for (const {label,suffix,x,left,wide,height} of items) {
+      const center = left + wide / 2;
+      const offset = (height + 4) * lane + 4;
+      const anchor = edge + (above ? -offset : offset);
+      label.style.left = `${center}px`;
+      label.style.top = `${anchor - (above ? height : 0)}px`;
+      const leader = document.createElement('span');
+      leader.className = `leader${suffix}`;
+      leader.style.left = `${x}px`;
+      leader.style.top = `${edge}px`;
+      leader.style.width = `${Math.hypot(center-x,anchor-edge)}px`;
+      leader.style.transform = `rotate(${Math.atan2(anchor-edge,center-x)}rad)`;
+      fragment.append(leader);
+    }
+  }
+  measurements.prepend(fragment);
+}
+
+function drawDimensions(span,geometry) {
+  id('drawing-id').textContent = activeWall.code;
+  id('dimension').firstElementChild.textContent = `${cm(span)} cm`;
+  elevationPlot.parentElement.style.setProperty('--wall-aspect', span / height);
+  elevationPlot.style.setProperty('--travel', percent(tile,span));
+  opening.hidden = chain.hidden = geometry === null;
+  if (geometry) {
+    const {left,right,head,sill,code} = geometry;
+    const lengths = [left,right-left,span-right];
+    chain.style.setProperty('--chain',lengths.map(length => `${length}fr`).join(' '));
+    lengths.forEach((length,index) => { chainLabels[index].textContent = cm(length); });
+    placeOpening(opening,span,geometry);
+    opening.style.top = percent(head,height);
+    opening.style.height = percent(sill-head,height);
+    id('opening-label').replaceChildren(code,document.createElement('br'),`${cm(left)}–${cm(right)} cm`);
+    opening.ariaLabel = `Window ${code}, ${cm(left)} to ${cm(right)} centimetres from the left`;
+  }
+}
+
+function drawComparison(model,layout,phase,geometry) {
+  const {span,mode} = model;
+  for (const option of choices) {
+    const candidatePhase = phaseFor(model,option.mode);
+    const candidate = candidatePhase === phase ? layout : courseLayout(span,selected,candidatePhase,geometry);
+    const narrowest = candidate.cuts.reduce((min,{wide}) => Math.min(min,wide),tile);
+    option.button.setAttribute('aria-pressed',String(mode === option.mode));
+    const nodes = tileNodes(candidate.pieces,span);
+    if (candidate.crossesOpening) {
+      const gap = document.createElement('i');
+      gap.className = 'opening';
+      nodes.push(placeOpening(gap,span,geometry));
+    }
+    option.sample.replaceChildren(...nodes);
+    option.ends.textContent = narrowest === tile
+      ? 'No cuts'
+      : `${narrowest < tile / 2 ? '△ ' : ''}Min. cut ${cm(narrowest)} cm`;
+    option.ends.classList.toggle('small',narrowest < tile / 2);
+  }
+}
+
+function draw({announce = false, keepOffset = false} = {}) {
+  const state = activeWall.setOut;
+  const model = draft ?? state;
+  const {span,mode} = model;
+  const phase = phaseFor(model);
+  const committed = phaseFor(state);
+  const geometry = openingFor(span);
+  if (!keepOffset) offset.value = cm(phase);
+  const preview = draft !== null;
+  cancel.disabled = !preview && offset.value === cm(committed) && offset.validity.valid;
+  origin.textContent = `Origin ${cm(committed)} cm`;
+  proposedValue.hidden = proposedDatum.hidden = proposedPeg.hidden = !preview;
+  proposedValue.textContent = `Proposed ${cm(phase)} cm`;
+  grip.style.left = datum.style.left = percent(committed,span);
+  proposedDatum.style.left = proposedPeg.style.left = percent(phase,span);
+  if (drawnWall !== activeWall || drawnSpan !== span) drawDimensions(span,geometry);
+  if (drawnWall !== activeWall || drawnSpan !== span || drawnPhase !== phase) {
+    for (const [row,item] of rows.entries()) {
+      const layout = item.layout = courseLayout(span,row,phase,geometry);
+      item.control.ariaLabel = `Course ${item.number}, ${layout.whole} full, ${layout.cuts.length} cut${layout.cuts.some(isShort) ? ', includes a short cut' : ''}`;
+      item.pieces.replaceChildren(...tileNodes(layout.pieces,span));
+    }
+    drawnWall = activeWall;
+    drawnSpan = span;
+    drawnPhase = phase;
+  }
+  picker.value = String(selected);
+  for (const [row,{control}] of rows.entries()) control.setAttribute('aria-pressed',String(row === selected));
+  const {layout,number} = rows[selected];
+  const {cuts} = layout;
+  markCuts();
+  const course = `C${number}`;
+  id('drawing-course').textContent = `· ${course} / cm`;
+  id('compare-course').textContent = id('course-name').textContent = course;
+  id('compare-axis').textContent = `${cm(span)} cm shared span`;
+  drawComparison(model,layout,phase,geometry);
+  id('mode-name').textContent = draft ? `${names[mode]} · Preview` : names[mode];
+  id('tally').textContent = `${layout.whole} full · ${cuts.length} cut`;
+  id('cuts').replaceChildren(...cuts.map(piece => {
+    const tr = document.createElement('tr');
+    tr.insertCell().append(cutReference(piece.ref));
+    tr.insertCell().textContent = piece.at;
+    tr.insertCell().textContent = `${cutReading(piece)} cm`;
+    if (isShort(piece)) tr.dataset.short = '';
+    return tr;
+  }));
+  id('schedule-note').textContent = cuts.some(isShort) ? '△ Under half a tile.' : cuts.length ? '' : 'No cuts in this course.';
+  undo.disabled = !historyStack.length;
+  if (announce) id('announcement').textContent = `${activeWall.code}. Origin ${cm(committed)} centimetres. Course ${number}, ${names[mode]}, ${layout.whole} full tiles. ${cuts.length
+    ? cuts.map(piece => `${piece.at}: ${cm(piece.wide)} centimetres${isShort(piece) ? ', under half a tile' : ''}`).join('; ')
+    : 'No cuts.'}`;
+}
+
+function syncWidth() {
+  target.value = Object.keys(walls).find(key => walls[key] === activeWall);
+  width.value = cm(activeWall.setOut.span);
+  presets.value = presetWidths.has(width.value) ? width.value : '';
+}
+
+function clearError(field) {
+  field.removeAttribute('aria-invalid');
+  id(field.getAttribute('aria-describedby')).hidden = true;
+}
+
+function selectCourse(row) {
+  if (!foreground) return;
+  if (row === selected) return;
+  selected = row;
+  draw({announce:true,keepOffset:true});
+}
+
+function commit(next) {
+  if (gesture) releaseGesture();
+  draft = null;
+  clearError(offset);
+  const state = activeWall.setOut;
+  const changed = next.span !== state.span || next.mode !== state.mode || next.custom !== state.custom;
+  if (changed) {
+    historyStack.push({wall:activeWall, setOut:state});
+    activeWall.setOut = next;
+  }
+  draw({announce:changed});
+}
+
+function submit(event,field,message,change) {
+  event.preventDefault();
+  if (!foreground) return;
+  if (field.validity.valid) {
+    clearError(field);
+    change(Math.round(field.valueAsNumber*20));
+    return;
+  }
+  field.setAttribute('aria-invalid','true');
+  const error = id(field.getAttribute('aria-describedby'));
+  error.textContent = message;
+  error.hidden = false;
+  field.focus();
+}
+
+function custom(value) {
+  const state = activeWall.setOut;
+  return value === phaseFor(state) ? state : {...state,custom:value,mode:'custom'};
+}
+
+id('width-form').onsubmit = event => submit(event,width,`Enter 30–300 cm in 0.1 cm steps. Drawing still uses ${cm(activeWall.setOut.span)} cm.`,span => {
+  commit({...activeWall.setOut,span});
+  syncWidth();
+});
+id('datum-form').onsubmit = event => submit(event,offset,`Enter 0–29.95 cm in 0.05 cm steps. Left cut remains ${cm(phaseFor(activeWall.setOut))} cm.`,value => commit(custom(value)));
+
+width.oninput = () => clearError(width);
+width.onkeydown = event => {
+  if (event.key !== 'Escape' || gesture) return;
+  event.preventDefault();
+  syncWidth();
+  clearError(width);
+};
+offset.oninput = () => {
+  if (!foreground) return;
+  clearError(offset);
+  const state = activeWall.setOut;
+  const next = offset.validity.valid ? custom(Math.round(offset.valueAsNumber*20)) : state;
+  draft = next === state ? null : next;
+  draw({keepOffset:true});
+};
+presets.onchange = () => {
+  if (!foreground) return;
+  clearError(width);
+  commit({...activeWall.setOut,span:Number(presets.value)*20});
+  syncWidth();
+};
+picker.onchange = () => selectCourse(Number(picker.value));
+for (const {button,mode} of choices) button.onclick = () => {
+  if (foreground) commit({...activeWall.setOut,mode});
+};
+target.onchange = () => {
+  if (!foreground) return;
+  cancelEdit();
+  activeWall = walls[target.value];
+  clearError(width);
+  syncWidth();
+  draw({announce:true});
+};
+undo.onclick = () => {
+  if (!foreground) return;
+  if (gesture) releaseGesture();
+  draft = null;
+  clearError(offset);
+  clearError(width);
+  const previous = historyStack.pop();
+  activeWall = previous.wall;
+  activeWall.setOut = previous.setOut;
+  syncWidth();
+  if (!historyStack.length) target.focus({preventScroll:true});
+  draw({announce:true});
+};
+
+function releaseGesture() {
+  const {pointer,capture} = gesture;
+  gesture = null;
+  ignoreCourseClick = true;
+  if (capture.hasPointerCapture(pointer)) capture.releasePointerCapture(pointer);
+}
+
+function cancelEdit() {
+  if (gesture) releaseGesture();
+  draft = null;
+  clearError(offset);
+  draw();
+}
+
+function beginDrag(event) {
+  if (!foreground || gesture || !event.isPrimary || event.button !== 0) return;
+  const capture = event.currentTarget;
+  const course = event.target.closest('.course');
+  if (capture === wall && !course) return;
+  ignoreCourseClick = false;
+  gesture = {
+    pointer:event.pointerId, capture, course, x:event.clientX,
+    start:phaseFor(draft ?? activeWall.setOut), moved:false, hadDraft:draft !== null,
+  };
+  capture.setPointerCapture(event.pointerId);
+  if (capture === grip && !draft) {
+    draft = activeWall.setOut;
+    draw();
+  }
+}
+
+const clampOrigin = value => Math.max(0,Math.min(tile - 1,value));
+
+function drag(event) {
+  if (gesture?.pointer !== event.pointerId) return;
+  const delta = event.clientX - gesture.x;
+  if (!gesture.moved && Math.abs(delta) < 3) return;
+  gesture.moved = true;
+  clearError(offset);
+  const factor = activeWall.setOut.span / wall.getBoundingClientRect().width;
+  const position = clampOrigin(gesture.start + 20 * Math.round(delta * factor / 20));
+  if (draft && phaseFor(draft) === position) return;
+  draft = custom(position);
+  draw();
+}
+
+function focusOffset() {
+  offset.focus();
+  offset.select();
+}
+
+for (const capture of [wall,grip]) {
+  capture.onpointerdown = beginDrag;
+  capture.onpointermove = drag;
+  capture.onpointerup = event => {
+    if (gesture?.pointer !== event.pointerId) return;
+    drag(event);
+    const {moved,course,hadDraft} = gesture;
+    releaseGesture();
+    if (moved) commit(draft);
+    else if (course) selectCourse(Number(course.dataset.row));
+    else {
+      if (!hadDraft) cancelEdit();
+      focusOffset();
+    }
+  };
+  capture.onlostpointercapture = capture.onpointercancel = event => {
+    if (gesture?.pointer === event.pointerId) cancelEdit();
+  };
+}
+grip.onclick = event => {
+  if (foreground && event.detail === 0) focusOffset();
+};
+grip.onkeydown = event => {
+  if (!foreground || gesture) return;
+  if (event.key === 'Enter' && draft) {
+    event.preventDefault();
+    commit(draft);
+  } else if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+    event.preventDefault();
+    const step = event.key === 'ArrowLeft' ? -20 : 20;
+    draft = custom(clampOrigin(phaseFor(draft ?? activeWall.setOut) + step));
+    clearError(offset);
+    draw();
+  }
+};
+cancel.onclick = () => {
+  if (!foreground) return;
+  cancelEdit();
+  focusOffset();
+};
+window.addEventListener('keydown',event => {
+  if (event.key !== 'Escape' || !(gesture || draft || event.target === offset || !cancel.disabled)) return;
+  event.preventDefault();
+  cancelEdit();
+});
+window.addEventListener('blur',() => {
+  if (gesture) cancelEdit();
+});
+new ResizeObserver(markCuts).observe(wall);
+syncWidth();
+draw();
+document.querySelector('.height-dimension span').textContent = cm(height);
+
+if (embedded) {
+  for (const link of document.querySelectorAll('.folio a[href^="#"]')) {
+    link.onclick = event => {
+      event.preventDefault();
+      if (!foreground) return;
+      const target = id(link.hash.slice(1));
+      target.focus({preventScroll:true});
+      window.scrollBy(0,target.getBoundingClientRect().top - 8);
+    };
+  }
+  StudioApp.connect({
+    id:'tile-course',
+    onState({active,visible}) {
+      if (foreground && (!active || !visible)) cancelEdit();
+      foreground = active && visible;
+    }
+  });
+}
+</script>
+</body>
 </html>

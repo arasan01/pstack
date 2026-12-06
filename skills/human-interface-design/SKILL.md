@@ -5,86 +5,65 @@ description: "Design, redesign, implement, or review app UI and interactions for
 
 # Human interface design
 
-Design for the work users do, the inputs they have, and the state they need to trust. A desktop mixer, a touch form, and a plugin editor do not share a density or navigation default.
+Use this skill to make a task understandable, operable, and verifiable in its intended environment. Write documentation and examples in English. Use another language to demonstrate localization or script behavior.
 
-Write skill documentation, captions, and examples in English. Use text in another language only when the script or wording is needed to demonstrate localization or typography.
+## Design and verify a task
 
-## Use the project DESIGN.md
+1. **Define the task.** State who uses the interface, what they already know, how often they perform the task, and what a mistake costs. Name the device, input, host application, and smallest supported view. Use the user's words to describe the goal and the result they need to see.
+2. **Trace the current behavior.** For an existing UI, open the screen, reproduce the problem, and read the implementation. Identify what the user can inspect, edit, commit, and undo. Distinguish draft changes from live output and externally owned values. Mark behavior you cannot observe as unverified.
+3. **Study a comparable product when adapting its design.** Find an actual product that supports the same task for the same kind of operator. Open its manual and its working screens or demo. Trace what the operator selects, what changes during input, what commits, and what cancel or Undo restores. Separate what you saw, what the manual describes, and what remains unknown. Use the workflow evidence to design the interaction; use a visual theme separately for color, typography, and material.
+4. **Place the action beside its result.** Keep the objects users compare and the result of their next action in view. Set [density and guidance](visual-design/density-direction.md#choose-density-for-familiarity-and-frequency) for this task. A practiced operator and a first-time visitor need different cues. Use familiar controls when they state the action clearly. In a spatial task, let the user change the view and select the actual object to inspect or edit. A view change must not change the object or enter its edit history.
+5. **Agree on the direction in HTML before implementation.** For a new design or a redesign that changes the look or feel, add a preview to a separate [HTML design review shell](tips/evaluation.md#agree-on-the-design-direction). Open it and show it to the user. Agree on what the interface should look like, how its main interaction should feel, and what must stay unchanged. Wait for explicit approval before editing production UI. A design request or silence is not approval of a specific preview.
+6. **Verify the work.** Follow the [evaluation checks](tips/evaluation.md). Review [what draws attention first](visual-design/color.md#control-the-area-and-intensity-of-an-accent) as well as minimum contrast. For new or redesigned screens, apply the [AI slop checks](tips/evaluation.md#reject-ai-slop-in-working-screens) before visual approval. Operate the main task and one error or recovery path. Inspect the images yourself. Record what passed, what failed, and what you could not verify.
 
-Use the [Google DESIGN.md format](https://github.com/google-labs-code/design.md/blob/main/docs/spec.md) for a requested DESIGN.md. Read its typed tokens and prescribed Markdown sections together. Validate new or revised files with the official CLI, then compare the resolved values with the implementation. Keep usability test logs and interaction contracts in their own guides. Start UI work by locating the applicable DESIGN.md and reading the sections for the target surface. Use its tokens, component states, and platform decisions when designing or reviewing. When asked to create or revise DESIGN.md, follow the [document workflow](designbook/design-md.md) and include small visual references where they clarify layout or behavior. For review, identify discrepancies and their user impact. For a visually consequential decision, place a small, locally bundled capture beside the rule it supports. Name the visible cue, the decision it informs, and one way to check it. Credit product captures and identify original studies. Use matched views for input, layout, or state changes. Use the [illustrated UI catalog](designbook/catalog.md) to select or create a concrete example.
+For a visual redesign, follow the [worked-example procedure](tips/evaluation.md#redesign-a-worked-example). Compare the original and revision with the same data, dimensions, and task state. Fix the cause of a visible or operational failure, then replay the task. A screenshot does not prove that an action works.
 
-![Music selected in a three-channel mixer, with focus on Muted and Music named in the inspector](assets/studies/mixer.webp)
+For a design, report the task, the important states, the reason for the layout, and the verification steps. For a review, lead with the most consequential findings. Give the evidence, user impact, and proposed fix for each one. Implement a fix only when the request includes implementation.
 
-Read this original mixer study at three levels. Which channel is selected, which control has keyboard focus, and what does the meter measure? Each answer comes from a different visible cue. Use the same method when reviewing a project screen.
+## Apply the project DESIGN.md
 
-## Start with the missing decision
+If the project has a DESIGN.md, read the sections for the target screen before changing it. Check the tokens, component states, and platform decisions against the implementation.
 
-For a new application, begin with a task in the user’s own words and the evidence they need to recognize success. For an existing application, reproduce the most consequential failure you can find. Choose a decision below, then consult the matching platform or host guide.
+If the request includes creating or revising DESIGN.md, use the [Google DESIGN.md format](https://github.com/google-labs-code/design.md/blob/main/docs/spec.md) and follow the [document workflow](designbook/design-md.md). Validate the file with the official CLI. Compare the resolved values with the running interface. Keep test logs and interaction contracts in their own guides.
 
-| When | Read |
+When an image supports a rule, bundle the smallest capture that shows the deciding cue. State what the reader should notice and how to check it. Use matched captures for a change in state, input, or layout. Credit product captures and identify original studies. Use the [illustrated catalog](designbook/catalog.md) to find an example.
+
+## Choose the guide for the decision
+
+| Decision | Guide |
 | --- | --- |
-| Identify what distinguishes CAD, DAW, video, DJ, editors, launchers, data tools, broadcast or SaaS workspaces | [Sixteen application families](designbook/workspace-families.md) |
-| Prototype one industry decision and evaluate it through actual input | [Industry studio and acceptance tasks](designbook/industry-studio.md) |
-| Design the navigation model, search scope, or empty states | [Findability and object identity](foundations/findability.md) |
-| Carry one task from retrieval through interruption, changed data, bulk action and undo | [Runnable receipt-library case](designbook/receipt-library.md) |
-| Diagnose why people cannot discover an action, predict its scope, or judge its result | [Interaction models](foundations/interaction-models.md) |
-| Resolve grouping, search, memory load, or hard-to-hit controls | [Perception and motor control](foundations/perception.md) |
-| Define tasks, hierarchy, states, component contracts, or accessibility | [Foundations](foundations/principles.md) |
-| Tighten typography, spacing, alignment, and density | [Visual techniques](tips/visual.md) |
-| Refine focus, value controls, timelines, and real-time displays | [Interaction techniques](tips/interaction.md) |
-| Review a design or specify how to verify it | [Evaluation](tips/evaluation.md) |
-| Choose an aesthetic direction, compare visual character, or budget whitespace | [Composition and beauty](visual-design/composition.md) |
-| Adapt controls for touch, mouse, or pen and design press feedback | [Input and feedback](interaction/input-feedback.md) |
-| Use light, shadow, and material finish to convey depth or luxury | [Material and light study](visual-design/material-light.md) |
-| Resolve accent, warning, selection, theme collisions, and quantitative palettes | [Color roles and palette construction](visual-design/color.md) |
-| Choose type roles, format changing values, and disambiguate toolbar symbols | [Typography and icons](visual-design/typography-icons.md) |
-| Compare cards with tables or establish a visual direction | [Density and art direction](visual-design/density-direction.md) |
-| Choose axes, thresholds, missing-data treatment, and measurement semantics | [Data presentation](visual-design/data-display.md) |
-| Specify movement, rapid reversal, and reduced motion | [Motion and continuity](visual-design/motion.md) |
-| Set hierarchy, density, theme or motion | [Visual design](visual-design/system.md) |
-| Model editing, cancellation or external changes | [Interaction states](interaction/states.md) |
-| Choose a control and specify its behavior | [Component patterns](components/patterns.md) |
-| Plan a task-based usability review | [Task review](evaluation/task-review.md) |
-| Design for comparison, uncertain data, or delayed feedback | [Quantitative displays](visual-design/system.md) and [routing matrix behavior](components/patterns.md) |
+| Identify the work and conventions of an application family | [Application families](designbook/workspace-families.md) and [professional workspace cases](designbook/pro-workspaces.md) |
+| Prototype or verify a specific interaction | [Studio tasks](designbook/industry-studio.md) and the [receipt library walkthrough](designbook/receipt-library.md) |
+| Define a task, state owner, component contract, or access path | [Foundations](foundations/principles.md), [interaction states](interaction/states.md), and [component patterns](components/patterns.md) |
+| Explain why a control is hard to find, understand, or reach | [Findability](foundations/findability.md), [interaction models](foundations/interaction-models.md), and [perception](foundations/perception.md) |
+| Choose grouping, density, typography, or icons | [Composition](visual-design/composition.md), [density](visual-design/density-direction.md), [typography and icons](visual-design/typography-icons.md), and [visual techniques](tips/visual.md) |
+| Choose color, contrast, material, or motion | [Color](visual-design/color.md), [material and light](visual-design/material-light.md), [motion](visual-design/motion.md), and [visual design](visual-design/system.md) |
+| Set axes, thresholds, units, missing data, or route state | [Data presentation](visual-design/data-display.md), [quantitative examples](visual-design/system.md), and [routing matrix behavior](components/patterns.md) |
+| Design a control for touch, mouse, pen, or keyboard | [Input and feedback](interaction/input-feedback.md) and [interaction techniques](tips/interaction.md) |
+| Evaluate a design or plan a usability session | [Evaluation](tips/evaluation.md) and [task review](evaluation/task-review.md) |
 
-For example, an OBS filter with metering needs the host OS chapter + OBS + the metering tip. A web-based DAW editor needs Web + DAW + the relevant host contract, not mobile navigation by default.
+### Platform and host guides
 
-## Platform and host guides
-
-| Surface or host | Read |
+| Platform or host | Guide |
 | --- | --- |
-| iPhone / iOS | [iPhone / iOS design decisions](designbook/platforms/ios.md) |
-| iPadOS | [iPadOS design decisions](designbook/platforms/ipados.md) |
-| macOS | [macOS design decisions](designbook/platforms/macos.md) |
-| Android / Material | [Android / Material design decisions](designbook/platforms/android.md) |
-| Windows / WinUI | [Windows / WinUI design decisions](designbook/platforms/windows.md) |
-| KDE Plasma / Qt | [KDE Plasma / Qt design decisions](designbook/platforms/kde.md) |
-| Design a browser application, dashboard, or data table | [Web](designbook/web.md) |
-| Build an OBS dock, source, filter, or live production surface | [OBS](designbook/obs.md) |
-| Build a DAW editor, audio plugin, mixer, or parameter surface | [DAW and plugins](designbook/daw.md) |
-| Derive patterns from how expert applications are used | [Pro workspace case studies](designbook/pro-workspaces.md) |
+| iOS | [iPhone](designbook/platforms/ios.md) |
+| iPadOS | [iPad](designbook/platforms/ipados.md) |
+| macOS | [macOS](designbook/platforms/macos.md) |
+| Android | [Android and Material](designbook/platforms/android.md) |
+| Windows | [Windows and WinUI](designbook/platforms/windows.md) |
+| KDE | [KDE Plasma and Qt](designbook/platforms/kde.md) |
+| Web | [Web](designbook/web.md) |
+| OBS | [OBS docks, sources, filters, and live controls](designbook/obs.md) |
+| DAW or audio plugin | [DAW and plugins](designbook/daw.md) |
 
-## Work the task
+Read both platform and host guides when the task crosses those boundaries. For example, use the Web and DAW guides for a DAW editor built with browser technology. For an OBS meter, use the host OS guide, OBS guide, and [metering guidance](tips/interaction.md).
 
-1. **Ground it.** Identify the main task, current design system, platform and host, smallest usable surface, inputs, and consequences of a wrong action. For an existing UI, inspect the relevant screen and its implementation. Mark behavior you cannot observe as unverified.
-2. **Design the flow and states.** Trace a normal task and its interruption or recovery path. Specify what users can see, edit, commit, and undo. Identify the owner of each state, especially when preview, live output, host automation, or a remote session can disagree.
-3. **Choose the layout and controls.** Compare alternatives only where the choice changes the workflow. Preserve useful conventions and use native or existing components first. Keep information needed for the next decision visible. Let input method, task frequency, scanability, and available space determine density.
-4. **Refine the presentation.** Use typography, contrast, grouping, and semantic tokens to reinforce the hierarchy. Add decoration and motion only when they clarify, express a requested character, or give useful feedback. Keep precision and access paths intact when restyling.
-5. **Prove the task works.** Use the relevant checks in [Evaluation](tips/evaluation.md). Judge a screenshot and a task walkthrough separately. Report what passed, what failed, and what could not be exercised.
+### Reproduce a boundary case
 
-For a visual redesign, render the changed component in its default, selected, interrupted, and result states with the same real content. Compare the current and previous captures at viewing size, then operate the primary path. A polished list can still lose its visual hierarchy in a modal or lose its last successful undo after an ineligible action. Carry verified decisions into [the visual identity specification](designbook/design-md.md).
+- Music has input but its Broadcast send is muted: [Monitor mix](designbook/examples/index.html#app=monitor-mix) and [metering guidance](tips/interaction.md).
+- A clipped channel is below the fold: [Qt density and slider geometry](designbook/platforms/kde.md) and [meter states](visual-design/system.md).
+- Selected clips have different gains: [absolute and relative changes](designbook/platforms/macos.md).
+- A source appears in preview and program: [OBS action scope](designbook/obs.md).
+- Automation changes a band during a drag: [EQ coordinates and gesture ownership](designbook/daw.md).
 
-Before handing off a broad design task, try to disprove your strongest assumption. Choose the smallest realistic change that could make the next action wrong: an identically named item appears, focus moves during an update, an operation partly succeeds, or a filter hides a selected target. Follow the outcome into the next screen. Fix the highest-impact failure you observe and repeat that path. State what you exercised and what still depends on an actual device or user.
-
-For design, return the task flow, important states, layout or control decisions, and how to verify them. For review, give the most consequential findings first, each with the observed evidence, user impact, and a proposed fix. Implement only when the request includes it.
-
-This skill owns UI structure, behavior, appearance, and usability. [Architect](../architect/SKILL.md) covers software boundaries and data ownership beyond the UI. [Deslop](../deslop/SKILL.md) covers code and prose cleanup, not the merits of a visual direction.
-
-## Start from a failure you can reproduce
-
-When giving a design recommendation, show the actual content, current state, user action, expected result, and the difficult case that would invalidate it. Mark invented measurements as fixture values. These worked examples give starting points:
-
-- A hidden input clips below the fold in a 16-channel mixer: [Qt density and slider geometry](designbook/platforms/kde.md) and [meter typography and states](visual-design/system.md).
-- Three selected clips have different gains: [absolute assignment, relative changes, and undo](designbook/platforms/macos.md).
-- A source is shared between preview and program: [OBS action scope](designbook/obs.md).
-- Automation arrives while a band is being dragged: [EQ coordinate mapping and gesture ownership](designbook/daw.md).
+[Architect](../architect/SKILL.md) covers software boundaries and data ownership beyond the UI. [Deslop](../deslop/SKILL.md) covers code and prose cleanup.

@@ -1,114 +1,714 @@
 <!doctype html>
 <html lang="en" data-set="console" data-tool="cue-desk">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Cue desk · Interface studies</title>
-    <link rel="stylesheet" href="studio/studio.css" />
-    <style>
-      :root {
-        --paper: #eef5f2;
-        --ground: #dbe6e2;
-        --ink: #143f42;
-        --soft: #d4e6df;
-        --accent: #284d57;
-        --display: system-ui, sans-serif;
+<head>
+  <script>
+    const embedded = self !== top && new URLSearchParams(location.search).get('studio') === '1';
+    if (embedded) document.documentElement.dataset.studio = '';
+  </script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Cue desk · Interface studies</title>
+  <style>
+    :root {
+      color-scheme:dark;
+      --shell:#0e0e10; --panel:#1b1b20; --socket:#111115; --rule:#35353e; --screen:#08080a;
+      --text:#f7f7f8; --muted:#bcbac5; --preview:#e0cffc; --staged:#262133;
+      --live-ink:#ff9e9c; --tally-plate:#232329; --tally-rim:#6e6e77;
+      --primary:#762ee0; --key-ink:#ffffff; --focus:#fff1a8;
+      --bevel:#a779f0; --key-edge:#331061; --key-pressed:#451093; --disabled-face:#292931;
+      --monitor-gap:12px; --key-target:44px; --key-travel:3px;
+      --mono:ui-monospace,monospace;
+      font:14px/1.4 system-ui,sans-serif;
+    }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--shell); color:var(--text); }
+    main { width:min(100% - 56px,1256px); margin:0 auto; }
+    h1,h2,figure,p,ol { margin:0; }
+    button { font:inherit; }
+    a { color:inherit; text-underline-offset:3px; }
+    .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+    header,footer,.rail-title { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    header { padding:16px 0 12px; border-block-end:1px solid var(--rule); }
+    h1 { font-size:16px; font-weight:650; line-height:1.2; }
+    header span,footer { color:var(--muted); font-size:12px; }
+    footer { padding:12px 0 15px; border-block-start:1px solid var(--rule); }
+    .desk { display:flex; flex-direction:column; }
+    .comparison {
+      order:-1; display:grid; grid-template-columns:minmax(0,1fr) 152px minmax(0,1fr);
+      column-gap:var(--monitor-gap); background:var(--shell);
+    }
+    .monitor { display:grid; grid-row:1/span 2; grid-template-rows:subgrid; min-width:0; }
+    #preview-feed { grid-column:1; }
+    #program-feed { grid-column:3; }
+    .meter-head {
+      display:grid; grid-template-columns:max-content minmax(0,1fr); grid-template-rows:44px auto;
+      align-items:center; align-content:start; gap:2px 1px; min-width:0; min-height:67px; padding:2px 4px 4px;
+    }
+    .shot-name { grid-area:2/1/3/-1; font-size:14px; font-weight:650; line-height:1.2; }
+    .label,.source-id,.state,.cut-id,.rail-title h2 {
+      font:650 12px/1.2 var(--mono); letter-spacing:.03em; text-transform:uppercase;
+    }
+    .meter-head .label {
+      display:inline-flex; align-items:center; gap:5px; width:max-content; min-width:86px; white-space:nowrap;
+      min-height:24px; padding:2px 4px; border:1px solid; border-radius:2px; color:var(--muted);
+    }
+    .meter-head .label::before,.state span::before { content:""; width:7px; height:7px; box-sizing:border-box; border:1px solid; flex:none; }
+    #preview-feed[data-armed] .label { color:var(--preview); background:var(--staged); }
+    #preview-feed[data-armed] .label::before,.source[data-armed] .pvw::before { background:currentColor; }
+    #arm {
+      justify-self:start; min-width:44px; min-height:44px; padding:0; border:0; background:none; color:var(--text);
+      font:650 11px/1.2 var(--mono); cursor:pointer; touch-action:manipulation;
+    }
+    #arm span { display:block; padding:4px 1px; border:1px solid var(--tally-rim); border-radius:2px; white-space:nowrap; }
+    #arm[aria-disabled="true"] { visibility:hidden; }
+    #program-feed .label {
+      color:var(--key-ink); background:var(--tally-plate); border-color:var(--tally-rim);
+    }
+    #program-feed .label::before,.state .pgm::before { border-radius:50%; background:currentColor; }
+    #program-feed .label::before {
+      width:11px; height:11px; border:1px solid var(--live-ink);
+      background:radial-gradient(ellipse at 35% 28%, #fff0d9 0 10%, #ff7067 33%, #bf2522 70%, #791719 100%);
+      box-shadow:0 0 0 1px var(--screen);
+    }
+    .aperture { position:relative; padding:7px; background:var(--screen); border:1px solid var(--rule); }
+    #preview-feed .aperture {
+      background:linear-gradient(#121217, #2d2d35); border-color:#55555e;
+      box-shadow:inset 0 3px 4px #08080a, inset 0 -1px #66666e;
+    }
+    .aperture::after { content:""; position:absolute; inset:0; pointer-events:none; }
+    #preview-feed .aperture::after {
+      border:1px solid var(--tally-rim);
+      mask:
+        linear-gradient(#000 0 0) top left / 15px 15px no-repeat,
+        linear-gradient(#000 0 0) top right / 15px 15px no-repeat,
+        linear-gradient(#000 0 0) bottom left / 15px 15px no-repeat,
+        linear-gradient(#000 0 0) bottom right / 15px 15px no-repeat;
+    }
+    #preview-feed[data-armed] .aperture::after { border-color:var(--preview); }
+    #program-feed .aperture::after { inset:auto 0 0; border-bottom:4px double var(--live-ink); }
+    .monitor-screen,.picture { aspect-ratio:16/9; min-width:0; background:var(--screen); }
+    .monitor-screen { position:relative; outline:1px solid var(--screen); isolation:isolate; }
+    .monitor-screen .incoming { position:absolute; inset:0; }
+    .picture { display:block; overflow:hidden; container-type:inline-size; }
+    .picture img { width:100%; height:100%; display:block; object-fit:cover; }
+    .graphic { display:grid; align-content:center; justify-items:center; text-align:center; gap:clamp(3px,1vw,12px); padding:4%; color:#f4ebd7; background:#172d3b; }
+    .graphic.closing { background:#3a221f; }
+    .graphic b { font:400 9.7cqw/.95 Georgia,serif; }
+    .graphic small { font:650 2.1cqw/1.3 var(--mono); text-transform:uppercase; letter-spacing:.16em; }
+    .graphic::before { content:""; width:8cqw; height:1px; background:currentColor; opacity:.65; }
+    .throw {
+      position:relative; grid-area:1/2/span 2; align-self:center; display:grid; justify-items:center;
+      grid-template-columns:1fr; gap:4px; padding:8px 4px; background:var(--panel);
+      border-block:1px solid var(--rule);
+    }
+    .methods { grid-row:1; display:flex; gap:2px; }
+    .methods button {
+      min-width:44px; min-height:44px; padding:0 3px; border:0; border-block-end:2px solid transparent;
+      background:var(--socket); color:var(--muted); cursor:pointer; touch-action:manipulation;
+    }
+    .methods button[aria-pressed="true"] { color:var(--text); border-block-end-color:var(--preview); }
+    .methods button[aria-disabled="true"] { cursor:default; }
+    .route { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+    .route path { fill:none; stroke-width:1.5px; }
+    .route .conduit { stroke:var(--tally-rim); }
+    .route .pulse { opacity:0; stroke:var(--preview); stroke-width:3px; }
+    .route-port { position:absolute; top:calc(100% - 31px); width:7px; height:7px; transform:translate(-50%,-50%); pointer-events:none; }
+    .preview-port { left:4px; border:1px solid var(--tally-rim); background:var(--socket); }
+    .comparison:has(#preview-feed[data-armed]) .preview-port { border-color:var(--preview); }
+    .program-port { left:calc(100% - 4px); border-radius:50%; background:var(--live-ink); }
+    #take {
+      grid-row:2;
+      position:relative; display:grid; min-width:96px; min-height:var(--key-target); padding:2px 3px 6px;
+      border:1px solid var(--rule); border-radius:4px; background:var(--socket);
+      font-weight:650; color:var(--key-ink); cursor:pointer; touch-action:manipulation;
+    }
+    .key-face {
+      display:grid; place-items:center; padding:3px 12px; border:1px solid var(--bevel); border-radius:2px;
+      background:var(--primary); box-shadow:0 4px var(--key-edge); pointer-events:none;
+    }
+    #take[data-pressed] .key-face {
+      transform:translateY(var(--key-travel)); background:var(--key-pressed); box-shadow:0 1px var(--key-edge);
+    }
+    #take:is(:disabled,[aria-disabled="true"]) { color:var(--muted); cursor:default; }
+    #take:is(:disabled,[aria-disabled="true"]) .key-face { background:var(--disabled-face); border-color:var(--rule); box-shadow:none; }
+    #take-hint { z-index:0; min-height:29px; font-size:12px; line-height:1.2; text-align:center; color:var(--muted); }
+    #take-state { display:block; min-height:1.2em; }
+    #take-scene { color:var(--text); font-weight:600; }
+    .rundown { min-width:0; padding:0; margin:0; border:0; }
+    .rail-title { min-height:33px; padding:5px 2px; }
+    .sources { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:4px; }
+    .source {
+      position:relative; display:grid; grid-template-columns:auto 1fr; grid-template-rows:auto 1fr; align-items:start;
+      min-width:0; min-height:56px; padding:7px; gap:4px 6px;
+      border:1px solid var(--rule); border-radius:4px; background:var(--panel); cursor:pointer;
+    }
+    .source:has(:checked) { border-color:var(--tally-rim); }
+    .source[data-armed] { background:var(--staged); border-color:var(--preview); }
+    .source[data-live] { border-block-end:3px double var(--live-ink); padding-block-end:5px; }
+    .source input { position:absolute; inset:0; width:100%; height:100%; opacity:0; margin:0; cursor:pointer; }
+    .source .picture { grid-column:1/-1; border-radius:2px; pointer-events:none; }
+    .source .graphic small,.source .graphic::before,.film .graphic small,.film .graphic::before { display:none; }
+    .source .graphic b,.film .graphic b { font-size:12cqw; }
+    .source-id { color:var(--muted); padding-top:1px; }
+    .source-title { font-size:14px; font-weight:650; line-height:1.2; overflow-wrap:anywhere; }
+    .state { grid-column:1/-1; min-height:14px; display:flex; gap:4px 8px; flex-wrap:wrap; font-size:10px; color:var(--muted); }
+    .source[data-armed] .pvw { color:var(--preview); }
+    .state span { display:inline-flex; align-items:center; gap:4px; }
+    .state .pgm { color:var(--live-ink); }
+    .continuity { min-width:0; margin-top:10px; }
+    .continuity .rail-title { border-block-end:1px solid var(--rule); }
+    .continuity h2 { color:var(--muted); }
+    .film { display:flex; gap:4px 8px; flex-wrap:wrap; padding:6px 0; list-style:none; }
+    .film button {
+      display:grid; grid-template-columns:40px minmax(0,1fr); align-items:center; gap:6px;
+      width:100%; min-height:44px; padding:4px; border:1px solid transparent; border-radius:2px;
+      background:none; color:inherit; font-size:12px; line-height:1.2; text-align:start; cursor:pointer;
+    }
+    .film button:active { background:var(--disabled-face); }
+    .cut-caption { display:grid; gap:2px; }
+    .cut-id { color:var(--muted); font-size:10px; }
+    :focus-visible,.source:has(input:focus-visible) { outline:2px solid var(--focus); outline-offset:2px; z-index:1; }
+    .source,#take,.film button { -webkit-tap-highlight-color:transparent; }
+    @media (hover:hover) {
+      #take:not(:is(:disabled,[aria-disabled="true"])):hover .key-face { border-color:var(--preview); }
+      .source:hover:not(:has(:checked)) { background:var(--disabled-face); }
+      .film button:hover { border-bottom-color:var(--muted); }
+    }
+    @media (max-width:760px) {
+      :root { --monitor-gap:8px; }
+      main { width:calc(100% - 24px); }
+      .comparison { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      #program-feed { grid-column:2; }
+      .throw {
+        grid-area:3/1/4/-1; grid-template-columns:minmax(0,1fr) 96px minmax(0,1fr);
+        align-items:start; gap:2px 4px; padding:2px 4px;
       }
-      .panel {
-        min-height: 110px;
-        background: #163e3b;
-        color: #e9f5ea;
-        border-top: 5px solid #7ea69c;
-      }
-      .panel:last-child {
-        background: #402b30;
-        border-color: #cb7c70;
-      }
-      .panel small {
-        letter-spacing: 0.12em;
-      }
-      .panel::after {
-        content: "";
-        display: block;
-        height: 46px;
-        margin-top: 12px;
-        border-radius: 2px;
-        background-color: #ded7bc;
-      }
-      .panel[data-scene="Studio wide"]::after {
-        background:
-          radial-gradient(circle at 30% 50%, #dfb699 0 8px, transparent 9px),
-          radial-gradient(circle at 70% 50%, #b48567 0 8px, transparent 9px),
-          linear-gradient(0deg, #435046 25%, transparent 25%),
-          linear-gradient(140deg, #487d70, #c9b78f);
-      }
-      .panel[data-scene="Interview"]::after {
-        background:
-          radial-gradient(circle at 47% 42%, #e0b396 0 13px, transparent 14px),
-          radial-gradient(ellipse at 48% 128%, #383f49 0 32%, transparent 33%),
-          linear-gradient(100deg, #765747, #ada086);
-      }
-      .panel[data-scene="Interval card"]::after {
-        background: repeating-linear-gradient(110deg, #dfd7ae 0 15px, #314b44 15px 30px);
-      }
-    </style>
-    <link rel="stylesheet" href="studio/finish.css" />
-  </head>
-  <body>
-    <main>
-      <header>
-        <div>
-          <p>Broadcast production</p>
-          <h1>Cue desk</h1>
+      .methods { grid-area:1/1; justify-self:end; position:relative; }
+      #take { grid-area:1/2; }
+      #take-hint { grid-area:2/1/3/-1; }
+      .route-port { top:4px; }
+      .preview-port { left:calc(25% - var(--monitor-gap) / 4); }
+      .program-port { left:calc(75% + var(--monitor-gap) / 4); }
+      .sources { grid-template-columns:repeat(3,minmax(0,1fr)); }
+      .source { padding:5px; gap:3px 5px; }
+      .source[data-live] { padding-block-end:3px; }
+    }
+    @media (max-width:480px) {
+      .source-title { font-size:12px; }
+      .film li { flex:0 0 calc(50% - 4px); }
+    }
+    html[data-studio] [data-standalone-only] { display:none; }
+    html[data-studio] main { width:100%; min-height:100vh; padding:0 8px 8px; }
+    html[data-studio][data-docked] { scroll-padding-top:var(--comparison-height); }
+    html[data-studio][data-docked] .comparison { position:sticky; top:0; z-index:2; }
+    html[data-studio] .source,html[data-studio] .film button { scroll-margin:4px; }
+    @media (prefers-reduced-motion:reduce) {
+      #take[data-pressed] .key-face { transform:none; box-shadow:0 4px var(--key-edge); }
+    }
+    @media (max-width:290px) {
+      .meter-head { grid-template-columns:1fr; grid-template-rows:24px 44px auto; }
+      #arm { grid-row:2; }
+      .shot-name { grid-row:3; }
+      .methods { grid-area:2/1/3/-1; justify-self:center; }
+      #take-hint { grid-area:3/1/4/-1; }
+    }
+    @media (forced-colors:active) {
+      #preview-feed .aperture::after { border-color:CanvasText; }
+      #program-feed .aperture::after { border-bottom-color:CanvasText; }
+      #program-feed .label { forced-color-adjust:none; color:Canvas; background:CanvasText; border-color:CanvasText; }
+      #program-feed .label::before { border-color:Canvas; background:Canvas; }
+      .source:has(:checked) { border-color:Highlight; }
+      #take,#take .key-face { border-color:ButtonText; }
+      #take[data-pressed] .key-face { forced-color-adjust:none; color:HighlightText; background:Highlight; }
+      #take:disabled,#take:disabled .key-face { color:GrayText; border-color:GrayText; }
+      .route .conduit { stroke:GrayText; }
+      .program-port { forced-color-adjust:none; background:CanvasText; }
+      .route .pulse { stroke:Highlight; }
+    }
+  </style>
+</head>
+<body>
+<main aria-label="Cue desk">
+  <header data-standalone-only><h1>Cue desk</h1><span>Apollo archive · Rehearsal</span></header>
+  <div class="desk">
+    <fieldset class="rundown" id="cue" aria-labelledby="cue-title">
+      <div class="rail-title"><h2 id="cue-title">Inputs</h2></div>
+      <div class="sources">
+        <label class="source">
+          <input type="radio" name="cue" value="Studio wide" aria-labelledby="cue-1" data-id="01" checked />
+          <span class="picture"><img src="studio/media/control-room.webp" alt="An Apollo-era control room with rows of crowded consoles" /></span>
+          <span class="source-id" aria-hidden="true">01</span><strong class="source-title" id="cue-1">Studio wide</strong><span class="state" aria-hidden="true"></span>
+        </label>
+        <label class="source">
+          <input type="radio" name="cue" value="Interview" aria-labelledby="cue-2" data-id="02" />
+          <span class="picture"><img src="studio/media/press-room.webp" alt="Apollo 11 astronauts seated at a press conference" /></span>
+          <span class="source-id" aria-hidden="true">02</span><strong class="source-title" id="cue-2">Interview</strong><span class="state" aria-hidden="true"></span>
+        </label>
+        <label class="source">
+          <input type="radio" name="cue" value="Saturn launch" aria-labelledby="cue-3" data-id="03" />
+          <span class="picture"><img src="studio/media/cut-room-launch.webp" alt="Saturn V rising from the launchpad in flame and smoke" /></span>
+          <span class="source-id" aria-hidden="true">03</span><strong class="source-title" id="cue-3">Saturn launch</strong><span class="state" aria-hidden="true"></span>
+        </label>
+        <label class="source">
+          <input type="radio" name="cue" value="Lunar farside" aria-labelledby="cue-4" data-id="04" />
+          <span class="picture"><img src="studio/media/cut-room-lunar-farside.webp" alt="The rugged far side of the Moon" /></span>
+          <span class="source-id" aria-hidden="true">04</span><strong class="source-title" id="cue-4">Lunar farside</strong><span class="state" aria-hidden="true"></span>
+        </label>
+        <label class="source">
+          <input type="radio" name="cue" value="Interval card" aria-labelledby="cue-5" data-id="05" />
+          <span class="picture graphic interval" aria-hidden="true"><small>Apollo archive</small><b>Intermission</b><small>Program resumes shortly</small></span>
+          <span class="source-id" aria-hidden="true">05</span><strong class="source-title" id="cue-5">Interval card</strong><span class="state" aria-hidden="true"></span>
+        </label>
+        <label class="source">
+          <input type="radio" name="cue" value="Closing credits" aria-labelledby="cue-6" data-id="06" />
+          <span class="picture graphic closing" aria-hidden="true"><small>Apollo archive</small><b>End of program</b><small>Photography · NASA</small></span>
+          <span class="source-id" aria-hidden="true">06</span><strong class="source-title" id="cue-6">Closing credits</strong><span class="state" aria-hidden="true"></span>
+        </label>
+      </div>
+    </fieldset>
+    <div class="comparison">
+      <figure class="monitor" id="preview-feed">
+        <figcaption class="meter-head">
+          <span class="label">Preview</span>
+          <button id="arm" type="button" aria-disabled="true"><span></span></button>
+          <span class="shot-name" id="preview"></span>
+        </figcaption>
+        <div class="aperture"><div class="monitor-screen"></div></div>
+      </figure>
+      <figure class="monitor" id="program-feed">
+        <figcaption class="meter-head"><span class="label">Program</span><span class="shot-name" id="program"></span></figcaption>
+        <div class="aperture"><div class="monitor-screen"></div></div>
+      </figure>
+      <div class="throw" role="group" aria-label="Preview to Program">
+        <svg class="route" aria-hidden="true">
+          <path class="conduit" />
+          <path class="pulse" />
+        </svg>
+        <span class="route-port preview-port" aria-hidden="true"></span>
+        <span class="route-port program-port" aria-hidden="true"></span>
+        <button id="take" type="button" aria-label="Take preview" aria-describedby="take-hint" aria-keyshortcuts="T" disabled><span class="key-face">Take →</span></button>
+        <div class="methods" role="group" aria-label="Transition method">
+          <button type="button" data-method="cut" aria-pressed="true">Cut</button>
+          <button type="button" data-method="fade" aria-pressed="false">Fade</button>
         </div>
-      </header>
-      <section class="surface" aria-label="Cue desk">
-        <h2>Which scene will reach the audience?</h2>
-        <div class="stage">
-          <div class="pair">
-            <div class="panel"><small>PREVIEW</small><strong id="preview"></strong></div>
-            <div class="panel"><small>ON AIR</small><strong id="program"></strong></div>
-          </div>
-        </div>
-        <div class="controls">
-          <label
-            >Prepare
-            <select id="cue">
-              <option value="Studio wide">Studio wide</option>
-              <option value="Interview">Interview</option>
-              <option value="Interval card">Interval card</option>
-            </select></label
-          ><button id="take" class="primary">Take preview</button>
-        </div>
-        <output id="result" aria-live="polite"></output>
-      </section>
-      <footer><a href="index.html">All interface studies</a></footer>
-    </main>
-    <script>
-      const byId = (id) => document.getElementById(id);
-      let live = "Studio wide";
-      function draw() {
-        const next = byId("cue").value;
-        byId("preview").textContent = next;
-        byId("program").textContent = live;
-        for (const [id, scene] of [
-          ["preview", next],
-          ["program", live],
-        ]) {
-          byId(id).parentElement.dataset.scene = scene;
+        <p id="take-hint"><span id="take-scene"></span><span id="take-state"></span></p>
+      </div>
+    </div>
+    <section class="continuity" aria-labelledby="cut-title">
+      <div class="rail-title"><h2 id="cut-title">Recent takes</h2></div>
+      <ol class="film" id="cuts"></ol>
+    </section>
+  </div>
+  <output class="sr" id="result" aria-live="polite"></output>
+  <footer data-standalone-only><a href="index.html">All interface studies</a><a href="studio/media/credits.html">NASA archive stills</a></footer>
+</main>
+<script src="studio/app-bridge.js"></script>
+<script>
+  const byId = id => document.getElementById(id);
+  const cue = byId('cue');
+  const take = byId('take');
+  const arm = byId('arm');
+  const methods = document.querySelectorAll('.methods button');
+  const fadeDuration = 400;
+
+  const cuts = byId('cuts');
+  const main = document.querySelector('main');
+  const comparison = main.querySelector('.comparison');
+  const route = comparison.querySelector('.route');
+  const routeLine = route.querySelector('.conduit');
+  const routePulse = route.querySelector('.pulse');
+  const previewPort = comparison.querySelector('.preview-port');
+  const programPort = comparison.querySelector('.program-port');
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+  function monitor(id) {
+    const feed = byId(`${id}-feed`);
+    return { feed, name:byId(id), screen:feed.querySelector('.monitor-screen'), current:null };
+  }
+
+  function tallyMark(text, className = '') {
+    const mark = document.createElement('span');
+    mark.textContent = text;
+    mark.className = className;
+    return mark;
+  }
+
+  const previewMonitor = monitor('preview');
+  const programMonitor = monitor('program');
+  const sources = [...cue.querySelectorAll('input')].map(input => {
+    const label = input.closest('label');
+    const picture = label.querySelector('.picture');
+    const previewFrame = picture.cloneNode(true);
+    const programFrame = picture.cloneNode(true);
+    previewFrame.removeAttribute('aria-hidden');
+    programFrame.removeAttribute('aria-hidden');
+    return { input, label, id:input.dataset.id, name:input.value, picture, previewFrame, programFrame,
+      tally:label.querySelector('.state'), pvw:tallyMark('PVW','pvw'), pgm:tallyMark('PGM','pgm'), readiness:'loading' };
+  });
+  const selected = () => sources.find(source => source.input.checked);
+  let preview = selected();
+  let program = preview;
+  let armed = false;
+  let method = 'cut';
+  let transition = null;
+  let revision = 0;
+  let cutNumber = 0;
+  let trace;
+  let pointerPress;
+  const keyPresses = new Map();
+  let active = !embedded;
+  let visible = !embedded;
+  let routeLength = 0;
+  const isForeground = () => active && visible;
+  const canPrepare = () => isForeground() && !transition;
+  const canTake = () => canPrepare() && armed && preview.readiness === 'ready';
+
+  function showFrame(monitor, source, frame) {
+    if (monitor.current === source) return;
+    monitor.current = source;
+    monitor.screen.replaceChildren(frame);
+    monitor.feed.dataset.source = source.id;
+    monitor.name.textContent = source.name;
+  }
+
+  function drawTake() {
+    const ready = armed && preview.readiness === 'ready';
+    const canArm = preview !== program && !armed && !transition;
+    take.disabled = !transition && !ready;
+    take.setAttribute('aria-disabled', String(Boolean(transition) || !ready));
+    arm.setAttribute('aria-disabled', String(!canArm));
+    arm.setAttribute('aria-label', `Arm ${preview.id} ${preview.name}`);
+    arm.firstElementChild.textContent = `Arm ${preview.id}`;
+    for (const button of methods) {
+      button.setAttribute('aria-pressed', String(button.dataset.method === method));
+      button.setAttribute('aria-disabled', String(Boolean(transition)));
+    }
+    byId('take-scene').textContent = `${preview.id} ${preview.name}`;
+    byId('take-state').textContent = transition ? 'Mixing' : preview === program ? 'On air' :
+      !armed ? 'Not armed' : preview.readiness === 'loading' ? 'Loading' :
+      preview.readiness === 'unavailable' ? 'Unavailable' : method === 'fade' ? `Fade · ${fadeDuration} ms` : 'Cut';
+  }
+
+  function draw() {
+    showFrame(previewMonitor, preview, preview.previewFrame);
+    showFrame(programMonitor, program, program.programFrame);
+    previewMonitor.feed.toggleAttribute('data-armed', armed);
+    preview.input.checked = true;
+    for (const source of sources) {
+      const inPreview = source === preview;
+      const onProgram = source === program;
+      source.label.toggleAttribute('data-armed', inPreview && armed);
+      source.label.toggleAttribute('data-live', onProgram);
+      if (inPreview && !source.pvw.parentNode) source.tally.prepend(source.pvw);
+      else if (!inPreview && source.pvw.parentNode) source.pvw.remove();
+      if (onProgram && !source.pgm.parentNode) source.tally.append(source.pgm);
+      else if (!onProgram && source.pgm.parentNode) source.pgm.remove();
+      const descriptions = [];
+      if (inPreview) descriptions.push(armed ? 'Preview armed' : 'Preview not armed');
+      if (onProgram) descriptions.push('On Program');
+      if (descriptions.length) source.input.setAttribute('aria-description', descriptions.join('. '));
+      else source.input.removeAttribute('aria-description');
+    }
+    drawTake();
+    byId('result').textContent = transition ? `Fading to ${preview.name}.` :
+      `${preview.name} in Preview${armed ? ', armed' : ', not armed'}. ${program.name} on Program.`;
+  }
+
+  function stopTrace() {
+    trace?.cancel();
+    trace = null;
+  }
+
+  function measureRoute() {
+    const bounds = route.getBoundingClientRect();
+    const point = port => {
+      const rect = port.getBoundingClientRect();
+      return [rect.left + rect.width / 2 - bounds.left, rect.top + rect.height / 2 - bounds.top];
+    };
+    const [startX, startY] = point(previewPort);
+    const [endX, endY] = point(programPort);
+    const keyBounds = take.getBoundingClientRect();
+    const keyStart = keyBounds.left - bounds.left;
+    const railY = keyBounds.bottom - bounds.top;
+    const approach = `M${startX} ${startY}V${railY}H${keyStart}`;
+    const d = `M${startX} ${startY}V${railY}H${endX}V${endY}`;
+    if (routeLine.getAttribute('d') !== approach) routeLine.setAttribute('d', approach);
+    if (routePulse.getAttribute('d') === d) return;
+    stopTrace();
+    routePulse.setAttribute('d', d);
+    routeLength = routePulse.getTotalLength();
+  }
+
+  function startTrace() {
+    stopTrace();
+    measureRoute();
+    if (reduceMotion.matches) {
+      routePulse.style.strokeDasharray = 'none';
+      trace = routePulse.animate({ opacity:[1, 1] }, { duration:280 });
+      return;
+    }
+    const dash = Math.min(40, routeLength * .13);
+    routePulse.style.strokeDasharray = `${dash}px ${routeLength * 2}px`;
+    trace = routePulse.animate([
+      { strokeDashoffset:'0px', opacity:1 },
+      { strokeDashoffset:`${dash - routeLength}px`, opacity:1, offset:.84 },
+      { strokeDashoffset:`${dash - routeLength}px`, opacity:1 }
+    ], { duration:280 });
+  }
+
+  function showContact() {
+    const pressed = pointerPress && !pointerPress.released && !pointerPress.cancelled;
+    take.toggleAttribute('data-pressed', Boolean(pressed || keyPresses.size));
+  }
+
+  function cancelPresses() {
+    revision += 1;
+    if (pointerPress) pointerPress.cancelled = true;
+    keyPresses.clear();
+    showContact();
+  }
+
+  function cueSource(source) {
+    if (!canPrepare()) return;
+    preview = source;
+    armed = source !== program;
+    cancelPresses();
+    stopTrace();
+    draw();
+  }
+
+  function appendCut(source, mode) {
+    const entry = document.createElement('li');
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.addEventListener('click', () => {
+      if (!canPrepare()) return;
+      cueSource(source);
+      if (button.matches(':focus-visible')) source.input.focus();
+    });
+    const picture = source.picture.cloneNode(true);
+    picture.setAttribute('aria-hidden', 'true');
+    const caption = document.createElement('span');
+    caption.className = 'cut-caption';
+    const index = document.createElement('span');
+    index.className = 'cut-id';
+    const ordinal = String(cutNumber).padStart(2,'0');
+    const methodName = mode === 'fade' ? 'Fade' : 'Cut';
+    index.textContent = cutNumber ? `${ordinal} · ${methodName}` : 'Start';
+    button.setAttribute('aria-label', `Re-cue ${source.name}, ${cutNumber ? `take ${cutNumber}, ${methodName}` : 'opening shot'}`);
+    caption.append(index, source.name);
+    button.append(picture, caption);
+    entry.append(button);
+    cuts.append(entry);
+    if (cuts.children.length > 4) cuts.firstElementChild.remove();
+  }
+
+  function settleTake(incoming, mode) {
+    const returnFocus = isForeground() && document.hasFocus() && document.activeElement === take;
+    const outgoing = program;
+    transition = null;
+    program = incoming;
+    preview = outgoing;
+    armed = false;
+    cutNumber += 1;
+    appendCut(program, mode);
+    draw();
+    if (returnFocus) arm.focus({ preventScroll:true });
+    if (isForeground() && !document.hidden) startTrace();
+  }
+
+  function commitTake(expectedRevision) {
+    if (expectedRevision !== revision || !canTake()) return;
+    cancelPresses();
+    stopTrace();
+    const incoming = preview;
+    if (method === 'cut' || reduceMotion.matches) {
+      settleTake(incoming, method);
+      return;
+    }
+    const frame = incoming.programFrame;
+    frame.classList.add('incoming');
+    frame.setAttribute('aria-hidden', 'true');
+    programMonitor.screen.append(frame);
+    const animation = frame.animate({ opacity:[0, 1] }, { duration:fadeDuration, fill:'both' });
+    const finish = () => {
+      if (transition?.finish !== finish) return;
+      frame.classList.remove('incoming');
+      frame.removeAttribute('aria-hidden');
+      settleTake(incoming, 'fade');
+      animation.cancel();
+    };
+    transition = { finish };
+    animation.onfinish = finish;
+    draw();
+  }
+
+  const overTake = event => take.contains(document.elementFromPoint(event.clientX, event.clientY));
+  window.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0) return;
+    pointerPress = canTake() && take.contains(event.target) ? { id:event.pointerId, revision } : null;
+    showContact();
+  }, true);
+  window.addEventListener('pointermove', event => {
+    if (pointerPress?.id === event.pointerId && !pointerPress.released && !overTake(event)) {
+      pointerPress.cancelled = true;
+      showContact();
+    }
+  });
+  window.addEventListener('pointerup', event => {
+    if (pointerPress?.id !== event.pointerId) return;
+    pointerPress.released = true;
+    if (!overTake(event)) pointerPress.cancelled = true;
+    showContact();
+  }, true);
+  window.addEventListener('pointercancel', event => {
+    if (pointerPress?.id !== event.pointerId) return;
+    pointerPress.cancelled = true;
+    showContact();
+  });
+  take.addEventListener('pointerleave', () => {
+    if (pointerPress && !pointerPress.released) {
+      pointerPress.cancelled = true;
+      showContact();
+    }
+  });
+  window.addEventListener('blur', cancelPresses);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) return;
+    cancelPresses();
+    stopTrace();
+    transition?.finish();
+  });
+  take.addEventListener('blur', () => {
+    for (const [code, press] of keyPresses) if (press.focused) keyPresses.delete(code);
+    showContact();
+  });
+
+  const hasModifier = event => event.ctrlKey || event.metaKey || event.altKey || event.isComposing;
+  window.addEventListener('keydown', event => {
+    if (hasModifier(event) || !isForeground()) return;
+    if (event.repeat && (event.key === 'Enter' || event.key === ' ')) {
+      event.preventDefault();
+      return;
+    }
+    const focused = event.target === take && (event.key === 'Enter' || event.key === ' ');
+    if (focused || event.code === 'KeyT') {
+      event.preventDefault();
+      if (!event.repeat && canTake()) {
+        keyPresses.set(event.code, { revision, focused });
+        showContact();
+      }
+    } else if (!event.repeat && /^Digit[1-6]$/.test(event.code)) {
+      event.preventDefault();
+      cueSource(sources[Number(event.code.at(-1)) - 1]);
+    } else if (event.key === 'Escape') {
+      cancelPresses();
+    }
+  });
+  window.addEventListener('keyup', event => {
+    const press = keyPresses.get(event.code);
+    if (!press) return;
+    event.preventDefault();
+    keyPresses.delete(event.code);
+    showContact();
+    if (!hasModifier(event) && (!press.focused || event.target === take)) commitTake(press.revision);
+  }, true);
+
+  take.addEventListener('click', event => {
+    if (event.pointerType || event.detail > 0) {
+      const press = pointerPress;
+      if (event.pointerId > 0 && press?.id !== event.pointerId) return;
+      pointerPress = null;
+      if (press?.released && !press.cancelled) commitTake(press.revision);
+    } else {
+      commitTake(revision);
+    }
+  });
+
+  arm.addEventListener('click', () => {
+    if (!canPrepare() || armed || preview === program) return;
+    const focused = document.activeElement === arm;
+    cueSource(preview);
+    if (focused) (take.disabled ? preview.input : take).focus({ preventScroll:true });
+  });
+  for (const button of methods) {
+    button.addEventListener('click', () => {
+      if (!canPrepare() || method === button.dataset.method) return;
+      method = button.dataset.method;
+      cancelPresses();
+      stopTrace();
+      drawTake();
+    });
+  }
+
+  cue.addEventListener('click', event => {
+    const source = sources.find(source => source.input === event.target);
+    if (!source) return;
+    if (!canPrepare()) event.preventDefault();
+    else cueSource(source);
+  });
+  cue.addEventListener('change', () => {
+    if (canPrepare() && selected() !== preview) cueSource(selected());
+    else preview.input.checked = true;
+  });
+  reduceMotion.addEventListener('change', () => {
+    stopTrace();
+    if (reduceMotion.matches) transition?.finish();
+  });
+  for (const source of sources) {
+    const previewImage = source.previewFrame.querySelector('img');
+    const programImage = source.programFrame.querySelector('img');
+    if (!programImage) {
+      source.readiness = 'ready';
+      continue;
+    }
+    Promise.all([previewImage.decode(), programImage.decode()]).then(
+      () => { source.readiness = 'ready'; },
+      () => { source.readiness = 'unavailable'; }
+    ).then(() => {
+      if (source === preview) drawTake();
+    });
+  }
+  appendCut(program);
+  draw();
+
+  measureRoute();
+  new ResizeObserver(measureRoute).observe(route);
+  if (embedded) {
+    const root = document.documentElement;
+    main.inert = true;
+    const bank = cue.querySelector('.sources');
+    const keys = bank.children;
+    const layout = () => {
+      const height = comparison.offsetHeight;
+      root.style.setProperty('--comparison-height', `${height}px`);
+      let lowerTargetHeight = 44;
+      for (const key of keys) lowerTargetHeight = Math.max(lowerTargetHeight, key.offsetHeight);
+      root.toggleAttribute('data-docked', root.clientHeight - height >= lowerTargetHeight + 8);
+    };
+    layout();
+    const dockObserver = new ResizeObserver(layout);
+    dockObserver.observe(comparison);
+    dockObserver.observe(bank);
+    window.addEventListener('resize', layout);
+    main.addEventListener('focusin', event => {
+      const control = event.target.closest('.source,.film button');
+      if (control && root.hasAttribute('data-docked')) control.scrollIntoView({ block:'nearest' });
+    });
+    StudioApp.connect({
+      id:'cue-desk',
+      onState(state) {
+        active = state.active;
+        visible = state.visible;
+        main.inert = !isForeground();
+        if (!isForeground()) {
+          cancelPresses();
+          stopTrace();
+          if (!visible) transition?.finish();
         }
-        byId("take").disabled = next === live;
-        byId("result").textContent =
-          next === live
-            ? live + " is on air. Preview matches program."
-            : next + " is ready. " + live + " remains on air.";
       }
-      byId("cue").onchange = draw;
-      byId("take").onclick = () => {
-        live = byId("cue").value;
-        draw();
-      };
-      draw();
-    </script>
-  </body>
+    });
+  }
+</script>
+</body>
 </html>

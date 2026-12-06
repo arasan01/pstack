@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audio editing interaction studies</title>
+<style>
+:root {
+  color-scheme: dark;
+  --canvas: #14191b;
+  --panel: #1c2326;
+  --well: #141b1d;
+  --line: #374347;
+  --edge: #505e62;
+  --text: #edf3f2;
+  --muted: #aab9ba;
+  --accent: #94e4cb;
+  --accent-fill: #233934;
+  --pending: #ffd08e;
+  --pending-fill: #433426;
+  --error: #ffb8ae;
+  --mono: ui-monospace, Menlo, monospace;
+  font: 14px / 1.3 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--text);
+  background: var(--canvas);
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.study { width: 720px; padding: 22px; margin: 0; background: var(--canvas); }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.study + .study { margin-top: 24px; }
+main:has(.study:target) .study:not(:target) { display: none; }
+.study:target { margin-top: 0; }
+.study h2 { font-size: 14px; font-weight: 650; margin: 0 0 9px; color: var(--muted); }
+.panel { border: 1px solid var(--line); border-radius: 8px; background: var(--panel); overflow: hidden; }
+.panel-title { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 42px; margin: 0; padding: 0 14px; border-bottom: 1px solid var(--line); }
+.panel-title strong { font-size: 15px; font-weight: 670; }
+.meta, .hint { color: var(--muted); font-size: 12px; }
+.numeric { font: 600 14px / 1.3 var(--mono); font-variant-numeric: tabular-nums; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.control { border: 1px solid var(--edge); border-radius: 5px; background: var(--well); }
+.control:hover:not(:disabled) { border-color: var(--muted); }
+input.control { min-width: 0; padding: 0 10px; }
+input::-webkit-inner-spin-button, input::-webkit-outer-spin-button { appearance: none; }
+input[type=number] { appearance: textfield; }
+svg { display: block; }
+
+.eq-chart { width: 100%; height: auto; background: var(--well); }
+.chart-ticks { fill: var(--muted); font: 11px var(--mono); }
+.chart-grid { fill: none; stroke: #344346; stroke-width: 1; }
+.chart-zero { stroke: #5c6d70; }
+.chart-cursor { stroke: #89b7aa; stroke-width: 1; stroke-dasharray: 2 3; }
+.chart-area { fill: #233b35; }
+.chart-curve { fill: none; stroke: #a1d7c5; stroke-width: 1.5; }
+.chart-marker { fill: var(--well); stroke: #90a2a4; stroke-width: 1; }
+.chart-marker.selected { fill: var(--accent); stroke: var(--accent); }
+.chart-index { fill: var(--muted); font: 600 10px var(--mono); text-anchor: middle; dominant-baseline: central; }
+.chart-index.selected { fill: #102620; }
+.eq-controls { padding: 12px 13px 11px; border-top: 1px solid var(--line); }
+.eq-label { display: flex; align-items: center; gap: 7px; margin-bottom: 8px; }
+.eq-label b { display: grid; place-items: center; width: 19px; height: 19px; background: var(--accent-fill); color: var(--accent); border-radius: 4px; font: 600 12px var(--mono); }
+.eq-label span { font-weight: 650; }
+.eq-label .meta { font-weight: 400; margin-left: auto; }
+.editor { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
+.editor.touch { grid-template-columns: 44px minmax(0, 1fr) 44px; }
+.value { position: relative; display: flex; align-items: center; justify-content: center; min-width: 0; height: 44px; gap: 7px; }
+.value button, .value input { width: 52px; height: 100%; padding: 0; border: 0; background: transparent; text-align: right; }
+.value button { cursor: ew-resize; touch-action: none; }
+.value button::before { position: absolute; inset: 0; content: ""; }
+.value:has(button:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.value button:focus-visible { outline: none; }
+.touch .value button { cursor: text; }
+.value .meta { font: 12px var(--mono); }
+.editor .step { font-size: 23px; color: var(--accent); }
+.eq-controls p { margin: 7px 0 0; }
+
+#inspector { grid-template-columns: 390px minmax(0, 1fr); }
+.clip { container-type: inline-size; }
+.clip-header { padding: 12px 13px 10px; align-items: flex-start; }
+.clip-title { display: grid; gap: 2px; }
+.clip-header .numeric { color: var(--accent); padding-top: 2px; }
+.wave-view { width: 100%; height: 56px; background: var(--well); }
+.range { display: grid; grid-template-columns: minmax(0, 1fr) 202px; align-items: end; column-gap: 10px; padding: 10px 13px 13px; border-top: 1px solid var(--line); }
+.range-title { font-weight: 650; align-self: end; padding-bottom: 8px; }
+@container (width < 356px) {
+  .range { grid-template-columns: minmax(0, 1fr); row-gap: 7px; }
+  .range-title { padding: 0; }
+}
+.range-values { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.range-values label { display: grid; gap: 4px; }
+.range-values input { width: 100%; height: 35px; }
+
+.rename form { padding: 14px; }
+.file-row { display: flex; align-items: center; gap: 9px; padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid var(--line); }
+.file-row svg { width: 25px; height: 25px; color: var(--muted); flex: none; }
+.file-id { display: grid; gap: 1px; }
+.file-id strong { font-weight: 620; }
+.rename input { width: 100%; height: 37px; margin-top: 5px; }
+.rename label { font-weight: 630; }
+.rename-note { display: flex; gap: 6px; color: var(--muted); font-size: 12px; margin: 6px 0 0; min-height: 31px; align-items: flex-start; }
+.rename-note.failed { color: var(--error); }
+.rename-note svg { flex: none; margin-top: 1px; }
+.actions { display: flex; justify-content: flex-end; gap: 8px; }
+.actions button { min-width: 67px; min-height: 33px; padding: 0 12px; }
+.actions .primary { background: #aedfcf; border-color: #aedfcf; color: #102a22; font-weight: 670; }
+.actions .primary:hover { background: #c9f0e3; }
+
+.route-panel .panel-title { padding: 0 15px; }
+.route-panel table { width: 100%; border-spacing: 0; table-layout: fixed; }
+.route-panel thead .direction { text-align: left; font-size: 12px; color: var(--muted); font-weight: 630; padding-left: 15px; }
+.route-panel th, .route-panel td { text-align: center; padding: 0; border-bottom: 1px solid var(--line); }
+.route-panel tbody :is(th, td), .route-panel thead tr:last-child th { border-right: 1px solid var(--line); }
+.route-panel :is(th, td):last-child { border-right: 0; }
+.route-panel thead th { height: 33px; background: #20292c; font-weight: 620; }
+.route-panel tbody th { text-align: left; padding-left: 15px; font-weight: 630; background: #20292c; }
+.route-panel .route-target { background: #293335; }
+.route-panel td { background: var(--well); padding: 5px 7px; }
+.route { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; height: 30px; color: var(--muted); border: 1px solid #38464a; background: transparent; border-radius: 4px; }
+.route:hover:not([aria-disabled=true]) { border-color: var(--muted); }
+.route.on { color: var(--accent); background: var(--accent-fill); border-color: #3c5951; }
+.route.pending { color: var(--pending); background: var(--pending-fill); border-color: #a98253; }
+.route[aria-disabled=true] { cursor: default; }
+.route svg { flex: none; }
+.route-status { display: flex; align-items: center; gap: 9px; margin: 0; padding: 11px 15px; }
+.route-status b { font-weight: 650; }
+.route-status svg { color: var(--pending); flex: none; }
+</style>
+<main>
+  <figure class="study pair" id="frequency" aria-label="Pointer and touch frequency editing">
+    <section class="eq" data-input="pointer" aria-labelledby="pointer-title">
+      <h2 id="pointer-title">Pointer</h2>
+      <div class="panel">
+        <h3 class="panel-title"><strong>Dialogue EQ</strong><span class="meta">Bell filters · dB</span></h3>
+        <svg class="eq-chart" viewBox="0 0 328 133" role="img" aria-label="Equalizer response with Bell 2 selected"></svg>
+        <div class="eq-controls">
+          <div class="eq-label"><b aria-hidden="true">2</b><span>Bell 2 · Frequency</span></div>
+          <div class="editor">
+            <div class="value control"><button type="button" class="numeric frequency-value" aria-label="Enter Bell 2 frequency"></button><span class="meta">Hz</span></div>
+          </div>
+          <p class="hint">Drag to adjust · Click value to type</p>
+        </div>
+      </div>
+    </section>
+    <section class="eq" data-input="touch" aria-labelledby="touch-title">
+      <h2 id="touch-title">Touch</h2>
+      <div class="panel">
+        <h3 class="panel-title"><strong>Dialogue EQ</strong><span class="meta">Bell filters · dB</span></h3>
+        <svg class="eq-chart" viewBox="0 0 328 133" role="img" aria-label="Equalizer response with Bell 2 selected"></svg>
+        <div class="eq-controls">
+          <div class="eq-label"><b aria-hidden="true">2</b><span>Bell 2 · Frequency</span><span class="meta">10 Hz per step</span></div>
+          <div class="editor touch">
+            <button class="step control" data-step="-10" type="button" aria-label="Decrease frequency by 10 Hz">−</button>
+            <div class="value control"><button type="button" class="numeric frequency-value" aria-label="Enter Bell 2 frequency"></button><span class="meta">Hz</span></div>
+            <button class="step control" data-step="10" type="button" aria-label="Increase frequency by 10 Hz">+</button>
+          </div>
+          <p class="hint">Tap − or + to step · Tap value to type</p>
+        </div>
+      </div>
+    </section>
+  </figure>
+
+  <figure class="study pair" id="inspector" aria-label="Time range inspector reflow">
+    <section class="clip" aria-labelledby="wide-title">
+      <h2 id="wide-title">Wide inspector</h2>
+      <div class="panel">
+        <h3 class="panel-title clip-header"><span class="clip-title"><strong>Room tone 01</strong><span class="meta">Mono · 48 kHz</span></span><span class="numeric duration"></span></h3>
+        <svg class="wave-view" role="img" aria-label="Selected region of the recording"></svg>
+        <div class="range">
+          <div class="range-title">Selection range</div>
+          <div class="range-values">
+            <label><span class="meta">Start</span><input class="control numeric" value="01:02.4" spellcheck="false"></label>
+            <label><span class="meta">End</span><input class="control numeric" value="01:08.6" spellcheck="false"></label>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="clip" aria-labelledby="narrow-title">
+      <h2 id="narrow-title">Narrow inspector</h2>
+      <div class="panel">
+        <h3 class="panel-title clip-header"><span class="clip-title"><strong>Room tone 01</strong><span class="meta">Mono · 48 kHz</span></span><span class="numeric duration"></span></h3>
+        <svg class="wave-view" role="img" aria-label="Selected region of the recording"></svg>
+        <div class="range">
+          <div class="range-title">Selection range</div>
+          <div class="range-values">
+            <label><span class="meta">Start</span><input class="control numeric" value="01:02.4" spellcheck="false"></label>
+            <label><span class="meta">End</span><input class="control numeric" value="01:08.6" spellcheck="false"></label>
+          </div>
+        </div>
+      </div>
+    </section>
+  </figure>
+
+  <figure class="study pair" id="rename" aria-label="Rename before save and after failure">
+    <section class="rename" data-state="draft" aria-labelledby="draft-title">
+      <h2 id="draft-title">Before saving</h2>
+      <div class="panel">
+        <h3 class="panel-title"><strong>Rename recording</strong></h3>
+        <form>
+          <div class="file-row"></div>
+          <label for="draft-name">Recording name</label>
+          <input id="draft-name" class="control" value="Room tone 02" required aria-describedby="draft-note">
+          <p id="draft-note" class="rename-note" aria-live="polite"></p>
+          <div class="actions"><button class="control cancel" type="button">Cancel</button><button type="submit" class="control primary">Save</button></div>
+        </form>
+      </div>
+    </section>
+    <section class="rename" data-state="failed" aria-labelledby="failure-title">
+      <h2 id="failure-title">After the connection drops</h2>
+      <div class="panel">
+        <h3 class="panel-title"><strong>Rename recording</strong></h3>
+        <form>
+          <div class="file-row"></div>
+          <label for="failed-name">Recording name</label>
+          <input id="failed-name" class="control" value="Room tone 02" required aria-describedby="failed-note">
+          <p id="failed-note" class="rename-note" aria-live="polite"></p>
+          <div class="actions"><button class="control cancel" type="button">Cancel</button><button type="submit" class="control primary">Retry</button></div>
+        </form>
+      </div>
+    </section>
+  </figure>
+
+  <figure class="study" id="routing" aria-label="Pending output route">
+    <section class="panel route-panel" aria-labelledby="routing-title">
+      <h3 class="panel-title" id="routing-title"><strong>Output routing</strong><span class="meta">4 sources · 4 buses</span></h3>
+      <table aria-labelledby="routing-title">
+        <colgroup><col style="width: 20%"><col span="4"></colgroup>
+        <thead>
+          <tr><th class="direction" aria-label="Sources below">Sources ↓</th><th class="direction" colspan="4">Destination buses</th></tr>
+          <tr><th></th><th scope="col">Monitor</th><th scope="col" class="route-target">Broadcast</th><th scope="col">Cue A</th><th scope="col">Archive</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <p class="route-status" aria-live="polite"></p>
+    </section>
+  </figure>
+</main>
+<script>
+const number = new Intl.NumberFormat('en-US');
+const icons = {
+  wave: 'M1 9h2l2-4 3 8 3-11 3 11 2-4h3',
+  alert: 'M7 4v3.5m0 2v.5M7 1.2 12.8 12H1.2Z',
+  pending: 'M7 3.5V7h2.5M12.5 7a5.5 5.5 0 1 0-11 0 5.5 5.5 0 0 0 11 0Z',
+  on: 'm2.5 7 3 3 6-6',
+  off: 'M4 7h6',
+};
+function icon(name, size = 14) {
+  return `<svg width="${size}" height="${size}" viewBox="0 0 ${name === 'wave' ? '20 16' : '14 14'}" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${icons[name]}"/></svg>`;
+}
+
+// RBJ peaking filters. Values and axes are identical in both initial fixtures.
+function bellResponse(frequency, center, gain, q) {
+  const amplitude = 10 ** (gain / 40);
+  const cosine = Math.cos(2 * Math.PI * center / 48000);
+  const alpha = Math.sin(2 * Math.PI * center / 48000) / (2 * q);
+  const w = 2 * Math.PI * frequency / 48000;
+  const magnitude = (b0, b2) => Math.hypot((b0 + b2) * Math.cos(w) - 2 * cosine, (b0 - b2) * Math.sin(w));
+  return 20 * Math.log10(magnitude(1 + alpha * amplitude, 1 - alpha * amplitude) /
+    magnitude(1 + alpha / amplitude, 1 - alpha / amplitude));
+}
+const xOf = hz => 35 + 281 * Math.log(hz / 40) / Math.log(500);
+const yOf = db => 51 - 6.4 * db;
+const grid = [50, 200, 1000, 5000, 10000].map(hz => {
+  const x = xOf(hz);
+  return `<path class="chart-grid" d="M${x} 11V100"/><text class="chart-ticks" x="${x}" y="117" text-anchor="middle">${hz >= 1000 ? `${hz / 1000}k` : hz}</text>`;
+}).join('') + [6, 0, -6].map(db => {
+  const y = yOf(db);
+  return `<path class="chart-grid ${db === 0 ? 'chart-zero' : ''}" d="M35 ${y}H316"/><text class="chart-ticks" x="27" y="${y + 4}" text-anchor="end">${db > 0 ? '+' : db < 0 ? '−' : ''}${Math.abs(db)}</text>`;
+}).join('') + '<text class="chart-ticks" x="319" y="117" text-anchor="end">Hz</text>';
+for (const fixture of document.querySelectorAll('.eq')) {
+  const chart = fixture.querySelector('.eq-chart');
+  const trigger = fixture.querySelector('.frequency-value');
+  let hz = 1250;
+  function render() {
+    trigger.textContent = number.format(hz);
+    trigger.setAttribute('aria-label', `Enter Bell 2 frequency, ${number.format(hz)} Hz`);
+    const bands = [[145, -3.5, 0.75], [hz, 5.8, 1.55], [2200, -4.2, 2.0]];
+    const response = f => bands.reduce((db, [center, gain, q]) => db + bellResponse(f, center, gain, q), 0);
+    const curve = Array.from({ length: 141 }, (_, i) => `${i ? 'L' : 'M'}${(35 + i * 281 / 140).toFixed(2)} ${yOf(response(40 * 500 ** (i / 140))).toFixed(2)}`).join(' ');
+    const markers = bands.map(([center], i) => {
+      const x = xOf(center);
+      const y = yOf(response(center));
+      const selected = i === 1 ? ' selected' : '';
+      return `<circle class="chart-marker${selected}" cx="${x}" cy="${y}" r="8"/><text class="chart-index${selected}" x="${x}" y="${y}">${i + 1}</text>`;
+    }).join('');
+    const x = xOf(hz);
+    chart.innerHTML = grid + `<path class="chart-area" d="${curve} L316 51 H35Z"/><path class="chart-curve" d="${curve}"/><path class="chart-cursor" d="M${x} ${yOf(response(hz)) + 8}V100"/>` + markers;
+  }
+  function update(value) {
+    hz = Math.min(20000, Math.max(40, Math.round(value)));
+    render();
+  }
+  for (const step of fixture.querySelectorAll('.step')) {
+    step.addEventListener('click', () => update(hz + Number(step.dataset.step)));
+  }
+  const touch = fixture.dataset.input === 'touch';
+  let drag;
+  if (!touch) {
+    trigger.addEventListener('pointerdown', event => {
+      if (event.button !== 0 || event.pointerType === 'touch') return;
+      drag = { start: event.clientX, hz, moved: false };
+      trigger.setPointerCapture(event.pointerId);
+    });
+    trigger.addEventListener('pointermove', event => {
+      if (!drag) return;
+      const delta = event.clientX - drag.start;
+      if (Math.abs(delta) > 2 || drag.moved) {
+        drag.moved = true;
+        update(drag.hz * 2 ** (delta / (event.shiftKey ? 420 : 84)));
+      }
+    });
+    trigger.addEventListener('pointercancel', () => {
+      if (drag?.moved) update(drag.hz);
+      drag = undefined;
+    });
+  }
+  trigger.addEventListener('click', () => {
+    const moved = drag?.moved;
+    drag = undefined;
+    if (moved) return;
+    const input = Object.assign(document.createElement('input'), {
+      type: 'number', min: 40, max: 20000, value: hz, className: 'numeric',
+    });
+    input.setAttribute('aria-label', 'Bell 2 frequency in Hz');
+    const finish = (save, focus) => {
+      if (!input.isConnected) return;
+      if (save && Number.isFinite(input.valueAsNumber)) update(input.valueAsNumber);
+      input.replaceWith(trigger);
+      if (focus) trigger.focus();
+    };
+    input.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === 'Escape') finish(event.key === 'Enter', true);
+    });
+    input.addEventListener('blur', () => finish(true, false));
+    trigger.replaceWith(input);
+    input.focus();
+    input.select();
+  });
+  render();
+}
+
+function timecode(seconds) {
+  const tenths = Math.round(seconds * 10);
+  const minutes = String(Math.floor(tenths / 600)).padStart(2, '0');
+  return `${minutes}:${String(Math.floor(tenths / 10) % 60).padStart(2, '0')}.${tenths % 10}`;
+}
+function parseTime(value) {
+  const parts = /^(\d+):([0-5]\d(?:\.\d)?)$/.exec(value);
+  return parts ? Number(parts[1]) * 60 + Number(parts[2]) : NaN;
+}
+function amplitude(t) {
+  const bursts = 5 + 6 * Math.exp(-((t - .16) ** 2) / .003) + 7 * Math.exp(-((t - .52) ** 2) / .008) + 4 * Math.exp(-((t - .81) ** 2) / .002);
+  return 2 + bursts * Math.abs(Math.sin(t * 193) * .7 + Math.sin(t * 843) * .3);
+}
+const envelope = Array.from({ length: 120 }, (_, i) => amplitude(i / 119));
+for (const clip of document.querySelectorAll('.clip')) {
+  const wave = clip.querySelector('.wave-view');
+  const fields = [...clip.querySelectorAll('input')];
+  const duration = clip.querySelector('.duration');
+  let times = fields.map(field => parseTime(field.value));
+  function draw() {
+    const width = wave.clientWidth;
+    if (!width) return;
+    const [a, b] = times.map(t => 12 + (width - 24) * (t - 60) / 12);
+    wave.setAttribute('viewBox', `0 0 ${width} 56`);
+    let quiet = '', selected = '';
+    for (const [index, h] of envelope.entries()) {
+      const x = 12 + (width - 24) * index / (envelope.length - 1);
+      const line = `M${x} ${(28 - h).toFixed(1)}V${(28 + h).toFixed(1)}`;
+      if (x >= a && x <= b) selected += line;
+      else quiet += line;
+    }
+    wave.innerHTML = `<rect x="${a}" y="6" width="${b - a}" height="44" fill="#233934"/><path d="M12 28H${width - 12}" stroke="#37474a"/><path d="${quiet}" stroke="#728485"/><path d="${selected}" stroke="#8ad5bf"/><path d="M${a} 5V51M${b} 5V51" stroke="#a2dfcc"/>`;
+    duration.textContent = `${(times[1] - times[0]).toFixed(1)} s`;
+    duration.setAttribute('aria-label', `${duration.textContent} selected`);
+  }
+  for (const [index, field] of fields.entries()) {
+    field.addEventListener('change', () => {
+      const value = parseTime(field.value);
+      if (value >= (index === 0 ? 60 : times[0]) && value <= (index === 0 ? times[1] : 72)) times[index] = value;
+      field.value = timecode(times[index]);
+      draw();
+    });
+    field.addEventListener('keydown', event => {
+      if (event.key === 'Enter') field.blur();
+      if (event.key === 'Escape') { field.value = timecode(times[index]); field.blur(); }
+    });
+  }
+  new ResizeObserver(draw).observe(wave);
+  draw();
+}
+
+for (const specimen of document.querySelectorAll('.rename')) {
+  const form = specimen.querySelector('form');
+  const input = form.querySelector('input');
+  const note = form.querySelector('.rename-note');
+  const submit = form.querySelector('.primary');
+  const file = form.querySelector('.file-row');
+  let committed = 'Room tone 01';
+  let failed = specimen.dataset.state === 'failed';
+  let firstAttempt = !failed;
+  file.innerHTML = `${icon('wave', 25)}<div class="file-id"><strong></strong><span class="meta">Original recording · 48 kHz mono</span></div>`;
+  const name = file.querySelector('strong');
+  function render(message = '') {
+    name.textContent = committed;
+    note.classList.toggle('failed', failed);
+    note.replaceChildren();
+    if (failed) note.insertAdjacentHTML('beforeend', icon('alert'));
+    note.append(failed ? 'Connection lost. Your draft is still here.' : message);
+    submit.textContent = failed ? 'Retry' : 'Save';
+  }
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    if (firstAttempt) {
+      firstAttempt = false;
+      failed = true;
+      render();
+    } else {
+      committed = input.value;
+      failed = false;
+      render('Name saved.');
+    }
+  });
+  form.querySelector('.cancel').addEventListener('click', () => {
+    input.value = committed;
+    failed = false;
+    render();
+  });
+  render();
+}
+
+const buses = ['Monitor', 'Broadcast', 'Cue A', 'Archive'];
+const sources = [
+  ['Mic 1', 'on', 'off', 'on', 'on'],
+  ['Mic 2', 'off', 'pending', 'on', 'on'],
+  ['Playback', 'on', 'on', 'off', 'off'],
+  ['Talkback', 'off', 'off', 'on', 'off'],
+];
+const status = document.querySelector('.route-status');
+// Seed one outstanding device request so it stays visible in the comparison.
+const pendingRoutes = new Set(['Mic 2 → Broadcast']);
+function report() {
+  const pending = pendingRoutes.size !== 0;
+  const endpoint = [...pendingRoutes].at(-1);
+  status.innerHTML = `${icon(pending ? 'pending' : 'on')}<b>${endpoint ?? 'All routes confirmed'}</b>${pending ? '<span class="meta">Waiting for device confirmation</span>' : ''}`;
+}
+const rows = document.querySelector('.route-panel tbody');
+for (const [source, ...states] of sources) {
+  const row = rows.insertRow();
+  row.innerHTML = `<th scope="row" ${source === 'Mic 2' ? 'class="route-target"' : ''}>${source}</th>`;
+  for (const [index, initial] of states.entries()) {
+    const destination = buses[index];
+    const endpoint = `${source} → ${destination}`;
+    const route = document.createElement('button');
+    route.type = 'button';
+    row.insertCell().append(route);
+    let state = initial;
+    let connected = initial === 'on';
+    function render() {
+      const label = state[0].toUpperCase() + state.slice(1);
+      route.className = `route ${state}`;
+      route.innerHTML = `${icon(state)}<span>${label}</span>`;
+      route.setAttribute('aria-label', `${source} to ${destination}: ${label}`);
+      route.setAttribute('aria-pressed', connected);
+      route.setAttribute('aria-disabled', state === 'pending');
+    }
+    route.addEventListener('click', () => {
+      if (state === 'pending') return;
+      state = 'pending';
+      render();
+      pendingRoutes.add(endpoint);
+      report();
+      setTimeout(() => {
+        connected = !connected;
+        state = connected ? 'on' : 'off';
+        render();
+        pendingRoutes.delete(endpoint);
+        report();
+      }, 650);
+    });
+    render();
+  }
+}
+report();
+</script>
+</html>

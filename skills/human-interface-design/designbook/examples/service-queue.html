@@ -1,106 +1,798 @@
 <!doctype html>
 <html lang="en" data-set="records" data-tool="service-queue">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Service queue · Interface studio</title>
-    <link rel="stylesheet" href="studio/workspace.css" />
-    <style>
-      .queue {
-        display: grid;
-        grid-template-columns: minmax(105px, 37%) 1fr;
-        min-height: 145px;
-      }
-      .queue > div {
-        padding: 10px;
-        background: #e7ece7;
-      }
-      .queue article {
-        padding: 14px;
-      }
-      .queue h2 {
-        font:
-          24px Georgia,
-          serif;
-      }
-      .queue button {
-        display: block;
-        width: 100%;
-        text-align: left;
-        margin-bottom: 4px;
-        font-size: 13px;
-      }
-    </style>
-    <link rel="stylesheet" href="studio/finish.css" />
-  </head>
-  <body class="light">
-    <main>
-      <header>
-        <h1>Service queue</h1>
-        <small>Customer support / Team inbox</small>
-      </header>
-      <section class="stage" aria-label="SaaS operations workspace">
-        <div class="queue">
-          <div id="tickets"></div>
-          <article id="detail"></article>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  const root = document.documentElement;
+  const embedded = self !== top && new URLSearchParams(location.search).get('studio') === '1';
+  const compact = matchMedia('(max-width:849px), (max-height:440px)');
+  const shortFrame = matchMedia('(max-width:299px), (max-height:340px)');
+  if (embedded) root.dataset.studio = '';
+  root.toggleAttribute('data-compact', compact.matches);
+  root.toggleAttribute('data-single-scroll', embedded && shortFrame.matches);
+</script>
+<title>Service queue · Interface studio</title>
+<style>
+  :root {
+    --desk:#e9efec; --ledger:#f4f7f5; --paper:#fdfefc; --seam:#edf1ef;
+    --ink:#202b2c; --quiet:#506262; --rule:#cfd8d5; --control-border:#84958f;
+    --hover:#e8eeea; --selected:#e2ede8; --selection:#216253; --deadline:#87471d;
+    --focus:#1363a4; --note:#faf4e3; --note-edge:#ae8752; --accent:#216253;
+    --inset:22px; --gutter:46px; --reading-width:680px; --action-height:38px; --owner-width:192px;
+    color:var(--ink); background:var(--desk); font:14px/1.45 system-ui,sans-serif;
+  }
+  *,*::before,*::after { box-sizing:border-box; }
+  [hidden] { display:none!important; }
+  body,h1,h2,p,ol { margin:0; }
+  body { display:grid; grid-template-rows:46px minmax(0,1fr); block-size:100dvh; min-block-size:420px; }
+  button,input,select,textarea { font:inherit; color:inherit; }
+  button { cursor:pointer; }
+  button:disabled { cursor:default; }
+  :focus-visible { outline:2px solid var(--focus); outline-offset:2px; }
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+  .num { font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .top,.workspace { width:min(100%,1180px); margin-inline:auto; }
+  .top { display:flex; align-items:center; justify-content:space-between; gap:12px; padding-inline:var(--inset); }
+  h1 { font-size:16px; line-height:1.2; font-weight:680; }
+  .top a { display:flex; align-items:center; min-height:44px; color:var(--quiet); font-size:12px; text-underline-offset:3px; }
+  .workspace { display:grid; grid-template:minmax(0,1fr) auto / minmax(254px,26%) minmax(0,1fr); min-width:0; min-height:0; border:1px solid var(--rule); background:var(--paper); }
+  html[data-studio] { background:var(--paper); }
+  html[data-studio] body { grid-template-rows:minmax(0,1fr); min-block-size:0; overflow:hidden; }
+  html[data-studio] [data-standalone-only] { display:none; }
+  html[data-studio] .workspace { width:100%; margin:0; border:0; }
+  .queue { grid-area:1/1; min-width:0; min-height:0; display:flex; flex-direction:column; background:var(--ledger); border-inline-end:1px solid var(--rule); }
+  .queue-head { display:grid; gap:8px; padding:10px 12px; border-bottom:1px solid var(--rule); }
+  .queue-head h2 { font-size:14px; font-weight:680; }
+  .scopes { display:flex; flex-wrap:wrap; gap:2px; }
+  .scope { flex:1 0 auto; min-height:var(--action-height); padding:2px 4px; border:0; border-radius:4px; background:none; font-size:11px; white-space:nowrap; }
+  .scope .num { margin-inline-start:5px; color:var(--quiet); }
+  .scope[aria-pressed=true] { background:var(--seam); box-shadow:inset 0 -2px var(--ink); font-weight:700; }
+  .scope:not([aria-pressed=true],:active):hover,.action:hover { background:var(--hover); }
+  .scope:active { background:var(--rule); }
+  .search { width:100%; display:flex; align-items:center; gap:8px; padding-inline:9px; border:1px solid var(--control-border); border-radius:4px; background:var(--paper); }
+  .search input { width:100%; min-width:0; min-height:calc(var(--action-height) - 2px); padding:0; border:0; background:none; }
+  .search:focus-within { outline:2px solid var(--focus); outline-offset:1px; }
+  .search input:focus { outline:none; }
+  .search input::placeholder { color:var(--quiet); }
+  svg { width:16px; height:16px; flex:none; vertical-align:middle; }
+  .list { flex:1; min-height:0; overflow:auto; overflow-anchor:none; scrollbar-width:thin; }
+  .row { position:relative; width:100%; min-height:64px; display:grid; align-content:center; grid-template-columns:minmax(0,1fr) auto; gap:3px 8px; padding:8px 12px; border:0; border-bottom:1px solid var(--rule); background:var(--ledger); text-align:left; }
+  .row:hover { background:var(--hover); }
+  .row:active { background:var(--seam); }
+  .row[aria-current=true] { background:var(--selected); }
+  .row[aria-current=true]::before { position:absolute; inset-block:3px; inset-inline-start:2px; width:3px; background:var(--selection); content:""; }
+  .row[aria-current=true]:active { background:#d6e5dd; }
+  .row:focus-visible { outline-offset:-3px; }
+  .account { display:flex; align-items:baseline; flex-wrap:wrap; gap:0 6px; font-size:13px; }
+  .account .num { font-size:12px; color:var(--quiet); }
+  .request { grid-column:1/-1; display:grid; gap:2px; min-width:0; font-size:13px; line-height:1.35; }
+  .request strong,.account strong { font-weight:680; }
+  .excerpt { color:var(--quiet); }
+  .commitment { grid-area:1/2; display:grid; text-align:right; align-content:start; font-size:11px; color:var(--quiet); }
+  .due { color:var(--deadline); font-weight:700; }
+  .empty { display:flex; flex-wrap:wrap; align-items:center; gap:2px 8px; padding:8px 12px; }
+  .empty h2 { font-size:14px; font-weight:650; }
+  .seam { grid-area:2/1/3/-1; display:flex; align-items:center; gap:8px; min-width:0; min-height:46px; padding:0 12px; border-top:1px solid var(--rule); background:var(--seam); font-size:12px; }
+  .inbox-label { display:none; }
+  .receipt { display:flex; align-items:center; justify-content:space-between; gap:4px; min-width:0; }
+  .receipt .action { flex-shrink:0; padding-inline:6px; text-decoration:underline; text-underline-offset:3px; }
+  .detail { grid-area:1/2; }
+  .detail,.detail-body { min-width:0; min-height:0; display:flex; flex-direction:column; }
+  .detail-body { flex:1; }
+  .case-head { position:relative; padding:12px calc(var(--inset) + var(--owner-width)) 10px var(--inset); border-bottom:1px solid var(--rule); }
+  .identity-line { display:flex; justify-content:space-between; align-items:center; gap:8px; min-height:var(--action-height); }
+  .case-id { display:flex; flex-wrap:wrap; align-items:baseline; gap:0 7px; min-width:0; line-height:1.15; overflow-wrap:anywhere; }
+  .case-id strong { font-size:22px; font-weight:680; letter-spacing:-.35px; }
+  .case-id .num { color:var(--quiet); font-size:16px; font-weight:600; }
+  .ownership { position:absolute; z-index:2; top:12px; inset-inline-end:9px; width:var(--owner-width); }
+  .owner-trigger { width:100%; display:grid; justify-items:start; align-content:center; gap:1px; text-align:start; line-height:1.25; }
+  .owner-trigger small { font-size:11px; color:var(--quiet); }
+  .owner-trigger[aria-expanded=true] { background:var(--selected); }
+  .assignment { display:grid; gap:6px; margin-top:4px; padding:8px; border:1px solid var(--rule); border-radius:5px; background:var(--paper); }
+  .assignment-fields { display:grid; gap:6px; min-width:0; }
+  .assignment h2 { font-size:14px; }
+  .assignment label { display:grid; gap:3px; font-size:12px; }
+  .assignment select { width:100%; min-height:var(--action-height); border:1px solid var(--control-border); border-radius:4px; background:var(--paper); }
+  .assignment-actions { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:2px; }
+  .assignment-actions button { padding-inline:6px; }
+  .next { white-space:nowrap; }
+  .action:disabled { color:var(--quiet); }
+  .case-meta { display:flex; flex-wrap:wrap; align-items:baseline; gap:1px 12px; margin-top:3px; }
+  #subject { font-size:15px; line-height:1.35; font-weight:680; }
+  .context { display:flex; flex-wrap:wrap; align-items:baseline; gap:1px 8px; color:var(--quiet); font-size:12px; }
+  .reader-state { color:var(--quiet); font-size:12px; margin-top:3px; }
+  .action { min-height:var(--action-height); padding:3px 10px; border:1px solid transparent; border-radius:4px; background:none; font-size:13px; font-weight:650; }
+  .action:not(.claim),.scope,.row { transition:background-color 90ms ease-out; }
+  .action:active { background:var(--rule); }
+  .claim:not(:disabled) { border-color:var(--accent); background:var(--accent); color:var(--paper); }
+  .claim:not(:disabled):hover { background:#174e41; }
+  .claim:not(:disabled):active { background:#103a31; }
+  .claim:disabled { background:var(--hover); color:var(--quiet); }
+  .back { display:none; }
+  .detail-scroll { flex:1; min-height:0; overflow:auto; overflow-anchor:none; scroll-padding-block:8px; }
+  .reading { max-width:var(--reading-width); margin-inline:var(--inset) calc(var(--inset) + var(--owner-width)); padding:10px 0 24px; }
+  .date { display:flex; align-items:center; gap:10px; margin-inline-start:var(--gutter); color:var(--quiet); font-size:11px; font-weight:600; }
+  .date::after { content:""; flex:1; border-top:1px solid var(--rule); }
+  .entries { list-style:none; padding:0; }
+  .entry { display:grid; grid-template-columns:var(--gutter) minmax(0,1fr); align-items:start; padding-block:6px; }
+  .stamp { padding-top:2px; color:var(--quiet); font-size:11px; line-height:18px; }
+  .entry-content { min-width:0; }
+  .entry header { display:flex; gap:1px 8px; align-items:baseline; flex-wrap:wrap; font-size:12px; line-height:18px; }
+  .entry .kind { font-weight:700; color:var(--deadline); }
+  .entry.note .entry-content { padding:5px 10px 6px; border-inline-start:2px solid var(--note-edge); background:var(--note); }
+  .entry.note .stamp { padding-top:7px; }
+  .entry.note header strong { color:var(--quiet); font-weight:550; }
+  .message { margin-top:2px; font-size:15px; line-height:1.5; white-space:pre-wrap; overflow-wrap:anywhere; }
+  .event { margin-inline-start:var(--gutter); padding-block:5px; border-top:1px solid var(--rule); font-size:12px; color:var(--quiet); }
+  .note-button,.editor { margin:7px 0 0 var(--gutter); }
+  .note-button,.editor textarea { border:1px solid var(--control-border); }
+  .editor label { display:block; font-weight:650; font-size:13px; }
+  .editor textarea { display:block; width:100%; min-height:88px; resize:vertical; margin:5px 0; background:var(--paper); border-radius:4px; padding:8px; }
+  html[data-compact] { --inset:12px; --gutter:37px; --action-height:44px; }
+  [data-compact] .workspace { grid-template:auto minmax(0,1fr) / minmax(0,1fr); border-inline:0; }
+  [data-compact] :is(.queue,.detail) { grid-area:2/1; border-inline-end:0; }
+  [data-compact] :is(.workspace:not([data-view=detail]) .detail,.workspace[data-view=detail] .queue) { display:none; }
+  [data-compact] .seam { grid-area:1/1; display:grid; grid-template-columns:60px minmax(0,1fr); border-top:0; border-bottom:1px solid var(--rule); }
+  [data-compact] .workspace:not([data-view=detail]) .inbox-label { display:inline; font-weight:650; }
+  [data-compact] .seam .receipt { grid-column:2; }
+  [data-compact] .workspace[data-view=detail] .back { display:inline-flex; align-items:center; justify-self:start; gap:3px; padding-inline:4px; }
+  [data-compact] .queue-head h2 { display:none; }
+  [data-compact] .scope { font-size:12px; }
+  [data-compact] .case-head { padding:6px var(--inset) 8px; }
+  [data-compact] .identity-line { padding-inline-end:112px; }
+  [data-compact] .case-id strong { font-size:19px; }
+  [data-compact] .case-meta { column-gap:8px; }
+  [data-compact] .case-head .context .due { display:none; }
+  [data-compact] .ownership { top:5px; inset-inline-end:8px; width:108px; }
+  [data-compact] .assignment { position:absolute; inset-inline-end:0; width:min(276px,calc(100vw - 24px)); box-shadow:0 8px 20px #17393026; }
+  [data-compact] .assignment { max-height:calc(100dvh - 112px); overflow:auto; }
+  [data-compact] .reading { margin-inline:var(--inset); }
+  [data-compact] .message { font-size:14px; }
+  [data-compact] .entry.note .entry-content { padding-inline:8px; }
+  [data-single-scroll] .workspace { grid-template-rows:auto auto; align-content:start; overflow:auto; overflow-anchor:none; }
+  [data-single-scroll] :is(.list,.detail-scroll) { overflow:visible; scrollbar-gutter:auto; }
+  [data-single-scroll] .identity-line { flex-wrap:wrap; gap:0 4px; }
+  [data-single-scroll] .assignment {
+    position:fixed; inset-block-start:min(52px,20dvh); inset-inline-end:8px; margin-top:0;
+    max-height:calc(100dvh - min(52px,20dvh) - 8px); grid-template-rows:minmax(0,1fr) auto;
+  }
+  [data-single-scroll] .assignment-fields { overflow:auto; padding:3px; }
+  @media(max-height:150px) {
+    [data-single-scroll] .assignment { grid-template-rows:auto auto; }
+    [data-single-scroll] .assignment-fields { overflow:visible; }
+  }
+  @media(prefers-reduced-motion:reduce) {
+    .action,.scope,.row { transition:none; }
+  }
+  @media(forced-colors:active) {
+    .row[aria-current=true]::before { background:Highlight; forced-color-adjust:none; }
+    .scope[aria-pressed=true] { border-block-end:2px solid Highlight; }
+    :focus-visible,.search:focus-within { outline-color:Highlight; }
+  }
+</style>
+<link rel="stylesheet" href="studio/forced-colors.css">
+</head>
+<body>
+<header class="top" data-standalone-only><h1>Service queue</h1><a href="index.html">All interface studies</a></header>
+<main class="workspace" data-view="queue" aria-label="Service Queue">
+  <section class="queue" aria-label="Support inbox">
+    <header class="queue-head">
+      <h2>Inbox</h2>
+      <nav class="scopes" id="scopes" aria-label="Ticket ownership"></nav>
+      <label class="search"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5"/><path d="m12 12 5 5"/></svg><span class="sr">Find by subject, customer, or ticket number</span><input id="search" type="search" placeholder="Find a ticket…" autocomplete="off"></label>
+    </header>
+    <div class="list" id="list">
+      <div class="empty" id="empty" hidden><h2 id="empty-title"></h2><button class="action" id="reset" type="button"></button></div>
+    </div>
+  </section>
+  <footer class="seam">
+    <span class="inbox-label">Inbox</span>
+    <button class="action back" id="back" type="button" aria-label="Back to inbox"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m9.5 3.5-4 4.5 4 4.5"/></svg>Inbox</button>
+    <div class="receipt"><p id="result" tabindex="-1"></p><button class="action" id="undo" type="button" hidden>Undo</button></div>
+  </footer>
+  <article class="detail" aria-labelledby="identity">
+    <div class="detail-body" id="case">
+      <header class="case-head">
+        <div class="identity-line">
+          <div class="case-id" id="identity"><strong id="customer"></strong> <span class="num" id="ticket-id"></span></div>
+          <button class="action next" id="next" type="button">Next →</button>
         </div>
-      </section>
-      <div class="controls">
-        <label
-          >Queue
-          <select id="filter">
-            <option value="all">All tickets</option>
-            <option value="free">Unassigned</option>
-          </select></label
-        ><button id="assign">Assign to me</button>
+        <div class="case-meta">
+          <h2 id="subject" tabindex="-1"></h2>
+          <p class="context" id="context"><span id="contact"></span><span id="channel"></span><strong class="due" id="deadline"></strong></p>
+        </div>
+        <p class="reader-state" id="reader-state" hidden></p>
+        <aside class="ownership" aria-label="Ticket ownership">
+          <button class="action owner-trigger" id="ownership" type="button" aria-controls="assignment" aria-expanded="false"><small>Assignee</small><span id="owner"></span><small id="affiliation"></small></button>
+          <form class="assignment" id="assignment" aria-labelledby="assignment-title" hidden>
+            <div class="assignment-fields">
+              <h2 id="assignment-title"></h2>
+              <label>New assignee<select id="recipient" aria-describedby="candidate-team"></select></label>
+              <small id="candidate-team"></small>
+            </div>
+            <div class="assignment-actions"><button class="action" id="cancel-assignment" type="button">Cancel</button><button class="action claim" id="confirm-assignment" type="submit" disabled></button></div>
+          </form>
+        </aside>
+      </header>
+      <div class="detail-scroll" id="detail-scroll" role="region" aria-label="Conversation" tabindex="0">
+        <div class="reading">
+          <p class="date">Thursday, 4 December</p>
+          <ol class="entries" id="entries" aria-label="Conversation"></ol>
+          <button class="action note-button" id="add-note" type="button" hidden>+ Internal note</button>
+          <form class="editor" id="editor" hidden>
+            <label for="note">Internal note · Visible only to your team</label>
+            <textarea id="note" required></textarea>
+            <p class="reader-state" id="note-permission" hidden>Assign this ticket to yourself to add the note.</p>
+            <button class="action claim" id="save-note" type="submit" disabled>Add note</button><button class="action" id="cancel-note" type="button">Cancel</button>
+          </form>
+        </div>
       </div>
-      <output id="result" aria-live="polite"></output>
-      <footer><a href="index.html">All interface studies</a></footer>
-    </main>
-    <script>
-      const el = (id) => document.getElementById(id);
+    </div>
+  </article>
+  <output id="announce" class="sr" aria-live="polite"></output>
+</main>
+<script src="studio/app-bridge.js"></script>
+<script>
+  const el = id => document.getElementById(id);
+  const tickets = [
+    {id:104, org:'Acme', contact:'Maya Chen', subject:'Invoice export', channel:'Email', deadline:'11:00', due:'Finance close at 11:00', hint:'Credit CM-812 missing from November CSV', messages:[
+      ['09:41','customer','Credit memo CM-812 is on invoice INV-4418 but missing from our November CSV. Finance closes the books at 11:00. Could you check whether it should be in this export?'],
+      ['09:44','customer','This is the download from Billing → Monthly export. We need the credited amount on the same file as the invoice.'],
+      ['09:48','note','Billing checked INV-4418: the credit posted on 28 November. Their CSV ran before posting. Rerun November with “Include credit notes” checked; a rerun won’t issue another invoice.','Amal Rao','Rerun November with “Include credit notes” checked'],
+      ['09:51','customer','If we rerun it, will the file show the original invoice number? That’s what our accounts team matches on.']
+    ]},
+    {id:105, org:'Orbit', contact:'Dev Singh', subject:'Invite expired', channel:'Chat', deadline:'10:30', due:'Training at 10:30', hint:'Resend without releasing the last seat', messages:[
+      ['09:33','customer','Talia opened her invitation after it expired. Her training starts at 10:30, and that pending invite is using our only free seat. Can we resend without removing her?'],
+      ['09:36','note','Seat #55 is Pending, not Active. Use Resend in Pending invitations; deleting the row releases the seat. Resending invalidates the old link.','Jamie Park','deleting the row releases the seat.'],
+      ['09:39','customer','She’ll be on talia@orbit.example. Can we keep her on the same seat if the original invite went to her old address?'],
+      ['09:42','note','Pending invitations shows talia@orbit.example already. Verify the address with Dev before resending; no seat change is needed if it matches.','Amal Rao']
+    ]},
+    {id:112, org:'Orbit', contact:'Dev Singh', subject:'Invoice export', channel:'Email', deadline:'11:30', due:'Audit handoff at 11:30', hint:'Original EUR amount next to USD settlement', messages:[
+      ['09:32','customer','Our invoice export shows the USD settlement amounts. The auditor needs the original EUR amount on the same line. Can we get both before the 11:30 handoff?'],
+      ['09:35','customer','For invoice INV-9082, the original amount is €240 and the settlement is $261.12. I need the original amount before conversion, not a USD amount converted back to EUR.'],
+      ['09:37','note','Use Billing → Reconciliation export. It keeps Original amount and Original currency alongside Settlement amount and Settlement currency. The monthly invoice CSV only includes settlement values.','Amal Rao','Reconciliation export'],
+      ['09:40','customer','Does the download include EUR and USD as separate currency codes? The auditor imports the file instead of reading the column headers.']
+    ]},
+    {id:106, org:'Harbor', contact:'Inez Cole', subject:'Invoice export', channel:'Email', hint:'ISO dates for the accounting import', owner:'Lee Park', messages:[
+      ['09:20','customer','The invoice CSV opens with the wrong date format in our accounting tool. Is there a way to export ISO dates?'],
+      ['09:24','customer','It’s the date column, not the billing period. Our importer expects YYYY-MM-DD.'],
+      ['09:28','note','Tested Harbor’s sample: locale dates are generated by the legacy exporter. Checking the ISO option in the current exporter before replying.','Lee Park']
+    ]},
+    {id:109, org:'Studio North', contact:'Anika Patel', subject:'Domain verification', channel:'Chat', hint:'TXT record found at the wrong host', messages:[
+      ['09:22','customer','We added the TXT record yesterday but the workspace still says Pending. The root domain resolves both values.'],
+      ['09:27','note','The verification value should be under _relay-verify, not the root. DNS already resolves the root; no reason to wait for its TTL.','Lee Park']
+    ]},
+    {id:108, org:'Juniper', contact:'Marco Silva', subject:'SSO sign-in loop', channel:'Email', hint:'Two accounts still use an old email alias', messages:[
+      ['09:11','customer','Two people are sent back to sign-in right after SAML. The rest of the team can get in.'],
+      ['09:16','note','Both assertions have an old email alias as NameID. Ask the identity admin if the aliases changed during yesterday’s directory update.','Amal Rao']
+    ]},
+    {id:103, org:'Fieldwork', contact:'Leo Marshall', subject:'Workspace receipt', channel:'Email', hint:'Receipt for one additional editor seat', owner:'Amal Rao', messages:[
+      ['09:04','customer','Could you send the receipt for the editor seat we added yesterday? Please send it to our accounts team, not the cardholder.'],
+      ['09:09','note','Receipt RC-2249 exists. Confirm the billing contact before forwarding.','Amal Rao']
+    ]},
+    {id:111, org:'Sparrow', contact:'Emilia Santos', subject:'Bank transfer not matched', channel:'Email', hint:'Settlement reference is missing a digit', deadline:'14:00', due:'Renewal at 14:00', messages:[
+      ['08:58','customer','We sent the renewal by bank transfer yesterday. The invoice still shows unpaid, and we renew this afternoon.'],
+      ['09:09','note','The bank reference ends in 817; the invoice is 8174. Ask for the transfer amount and currency so Finance can match it.','Lee Park']
+    ]},
+    {id:110, org:'Kiteworks', contact:'Mina Roy', subject:'Restore an archived workspace', channel:'Chat', hint:'Workspace owner can restore until Friday', messages:[
+      ['08:52','customer','We archived the wrong project this morning. Is there still a copy of the workspace and its permissions?'],
+      ['09:02','note','Archive WS-522 is still recoverable. Only the workspace owner can restore the permissions with it.','Amal Rao']
+    ]},
+    {id:102, org:'Atlas', contact:'Nora Wilk', subject:'Seat count on renewal', channel:'Email', hint:'Removing access before the renewal date', owner:'Lee Park', messages:[
+      ['08:46','customer','Three contractors leave on Friday. Which date should I remove their access to avoid paying for another month?'],
+      ['08:53','note','Renewal uses the active seat count at midnight UTC. Check their billing time zone before giving a date.','Lee Park']
+    ]},
+    {id:107, org:'Kindred', contact:'Ren Ito', subject:'Webhooks returning 410', channel:'Email', hint:'Delivery endpoint changed after migration', owner:'You', messages:[
+      ['08:40','customer','Since moving our integration the webhook attempts say HTTP 410. Can you replay the missed deliveries?'],
+      ['08:50','note','The webhook still points to /events-v1. Ask for the new endpoint before requesting a replay.','Jamie Rivera']
+    ]}
+  ];
+  const scopes = [
+    {label:'Unassigned', accepts:t => !t.owner},
+    {label:'Assigned to me', shortLabel:'Mine', accepts:t => t.owner === 'You'},
+    {label:'All tickets', shortLabel:'All', accepts:() => true}
+  ];
+  const unassigned = scopes[0], all = scopes[2];
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const workspace = document.querySelector('.workspace');
+  const queue = document.querySelector('.queue');
+  const detail = document.querySelector('.detail');
+  const list = el('list');
+  const search = el('search');
+  const empty = el('empty');
+  const reset = el('reset');
+  const scroll = el('detail-scroll');
+  const entries = el('entries');
+  const subject = el('subject');
+  const back = el('back');
+  const ownership = el('ownership');
+  const assignment = el('assignment');
+  const recipient = el('recipient');
+  const confirmAssignment = el('confirm-assignment');
+  const next = el('next');
+  const teams = new Map([['You','Support Intake'], ['Lee Park','Billing Support'], ['Amal Rao','Technical Support']]);
+  for (const name of ['', ...teams.keys()]) recipient.add(new Option(name || 'Unassigned', name));
+  const undo = el('undo');
+  const note = el('note');
+  const saveNote = el('save-note');
+  const noteButton = el('add-note');
+  const drafts = new Map();
+  const anchors = new Map();
+  const reflow = new Map();
+  const rows = new Map();
+  const byId = new Map(tickets.map(ticket => [ticket.id, ticket]));
+  const inLedgerOrder = [...tickets].sort((a,b) => (a.deadline || '99:99').localeCompare(b.deadline || '99:99'));
+  let scope = all, selected = tickets[0], matches = [], transaction, ownerEdit, result = '';
+  let editing = false, ledgerTop = 0, readingViewport, ledgerViewport;
+  let studioActive = !embedded, studioVisible = !embedded;
 
-      const tickets = [
-        { id: 104, subject: "Invoice export", team: "Acme", owner: "" },
-        { id: 105, subject: "Invite expired", team: "Orbit", owner: "" },
-        { id: 106, subject: "Invoice export", team: "Harbor", owner: "Lee" },
-      ];
-      let selected = 104;
-      function draw() {
-        const visible = tickets.filter((t) => el("filter").value === "all" || !t.owner);
-        if (!visible.some((t) => t.id === selected)) selected = visible[0]?.id;
-        el("tickets").replaceChildren();
-        visible.forEach((t) => {
-          const b = document.createElement("button");
-          b.textContent = "#" + t.id + " " + t.subject;
-          b.setAttribute("aria-pressed", String(t.id === selected));
-          b.onclick = () => {
-            selected = t.id;
-            draw();
-          };
-          el("tickets").append(b);
-        });
-        const t = tickets.find((t) => t.id === selected);
-        el("detail").replaceChildren();
-        if (t) {
-          const heading = document.createElement("h2");
-          heading.textContent = t.subject;
-          const meta = document.createElement("p");
-          meta.textContent = t.team + " · #" + t.id + " · " + (t.owner || "Unassigned");
-          el("detail").append(heading, meta);
-        } else el("detail").textContent = "No unassigned tickets.";
-        el("assign").disabled = !t || !!t.owner;
-        el("result").textContent = visible.length + " tickets in this view.";
+  const hasSingleScroll = () => root.hasAttribute('data-single-scroll');
+  const readingPort = () => hasSingleScroll() ? workspace : scroll;
+  const ledgerPort = () => hasSingleScroll() ? workspace : list;
+  const detailVisible = () => !compact.matches || workspace.dataset.view === 'detail';
+  const ledgerVisible = () => !compact.matches || workspace.dataset.view === 'queue';
+
+  const ticketLabel = t => `${t.org} #${t.id}`;
+  const nextTicket = () => {
+    const index = matches.indexOf(selected);
+    return index < 0 ? matches[0] : matches[index + 1];
+  };
+  const query = () => search.value.trim().toLowerCase();
+  function matchingTickets() {
+    const term = query();
+    return inLedgerOrder.filter(t => scope.accepts(t) && `${t.subject} ${t.org} ${t.contact} #${t.id}`.toLowerCase().includes(term));
+  }
+  function updateFilters(nextScope) {
+    saveReading();
+    scope = nextScope;
+    ledgerTop = 0;
+    renderLedger();
+    restoreLedger();
+    renderHeader();
+    restoreReading();
+  }
+  const scopeButtons = scopes.map(item => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'scope';
+    const count = document.createElement('span');
+    count.className = 'num';
+    button.append(item.shortLabel || item.label, count);
+    button.addEventListener('click', () => updateFilters(item));
+    el('scopes').append(button);
+    return {button,count};
+  });
+
+  function rowFor(t) {
+    if (rows.has(t.id)) return rows.get(t.id);
+    const row = document.createElement('button');
+    row.type = 'button';
+    row.id = `ticket-${t.id}`;
+    row.className = 'row';
+    row.innerHTML = `<span class="account"><strong>${t.org}</strong><span class="num">#${t.id}</span></span><span class="request"><strong>${t.subject}</strong><span class="excerpt">${t.hint}</span></span><span class="commitment"></span>`;
+    row.addEventListener('click', () => openTicket(t));
+    rows.set(t.id, row);
+    return row;
+  }
+  function paintSelection() {
+    for (const t of matches) {
+      const row = rows.get(t.id);
+      if (t === selected) row.setAttribute('aria-current', 'true');
+      else row.removeAttribute('aria-current');
+    }
+  }
+  function stopReflow() {
+    for (const animation of reflow.values()) animation.cancel();
+    reflow.clear();
+  }
+  function animateRow(row, frames) {
+    const animation = row.animate(frames, {duration:160, easing:'cubic-bezier(.2,.7,.3,1)'});
+    reflow.set(row, animation);
+    animation.onfinish = () => { if (reflow.get(row) === animation) reflow.delete(row); };
+  }
+  reducedMotion.addEventListener('change', stopReflow);
+  function renderLedger({animate = false} = {}) {
+    const motion = animate && studioActive && studioVisible && !document.hidden && !reducedMotion.matches && ledgerVisible();
+    // Capture the painted positions before canceling an interrupted transition.
+    const before = motion ? new Map(matches.map(t => {
+      const row = rows.get(t.id);
+      return [row, row.getBoundingClientRect().top];
+    })) : null;
+    stopReflow();
+    const next = matchingTickets();
+    for (const t of matches) {
+      if (!next.includes(t)) rows.get(t.id).remove();
+    }
+    matches = next;
+    let reference = empty;
+    for (let index = matches.length - 1; index >= 0; index--) {
+      const t = matches[index];
+      const row = rowFor(t);
+      const commitment = row.lastElementChild;
+      commitment.replaceChildren();
+      if (t.deadline) {
+        const due = document.createElement('span');
+        due.className = 'due num';
+        due.textContent = `Due ${t.deadline}`;
+        commitment.append(due);
       }
-      el("filter").onchange = draw;
-      el("assign").onclick = () => {
-        const t = tickets.find((t) => t.id === selected);
-        t.owner = "You";
-        draw();
-        el("result").textContent = "Assigned #" + t.id + " to you. " + el("result").textContent;
-        el("filter").focus();
-      };
-      draw();
-    </script>
-  </body>
+      if (t.owner) commitment.append(t.owner);
+      if (row.parentNode !== list || row.nextElementSibling !== reference) list.insertBefore(row, reference);
+      reference = row;
+    }
+    paintSelection();
+    scopes.forEach((item,index) => {
+      const {button,count} = scopeButtons[index];
+      const total = tickets.filter(item.accepts).length;
+      count.textContent = total;
+      button.setAttribute('aria-label', `${item.label}, ${total}`);
+      button.setAttribute('aria-pressed', item === scope);
+    });
+    empty.hidden = matches.length > 0;
+    el('empty-title').textContent = query() ? 'No matching tickets' : scope === unassigned ? 'No unassigned tickets' : 'No tickets assigned to you';
+    reset.textContent = query() ? 'Clear search' : 'View all tickets';
+    if (!before) return;
+    const bounds = ledgerPort().getBoundingClientRect();
+    for (const t of matches) {
+      const row = rows.get(t.id);
+      const {top,bottom} = row.getBoundingClientRect();
+      const oldTop = before.get(row);
+      if (Math.max(bottom, (oldTop ?? top) + bottom - top) <= bounds.top || Math.min(top, oldTop ?? top) >= bounds.bottom) continue;
+      if (oldTop === undefined) {
+        animateRow(row, [{clipPath:'inset(0 0 100% 0)'}, {clipPath:'inset(0)'}]);
+      } else if (Math.abs(oldTop - top) > .5) {
+        animateRow(row, [{transform:`translateY(${oldTop - top}px)`}, {transform:'translateY(0)'}]);
+      }
+    }
+  }
+
+  function viewport(port) {
+    return {port, top:port.scrollTop, width:port.clientWidth, height:port.clientHeight};
+  }
+  function sameViewport(previous, port) {
+    return previous?.port === port && previous.width === port.clientWidth && previous.height === port.clientHeight;
+  }
+
+  function readerGeometry(port) {
+    return {
+      ...viewport(port),
+      frameWidth:innerWidth,
+      frameHeight:innerHeight,
+      extent:port.scrollHeight,
+      entryWidth:entries.offsetWidth,
+      entryHeight:entries.offsetHeight,
+      origin:entries.getBoundingClientRect().top - port.getBoundingClientRect().top + port.scrollTop
+    };
+  }
+  function sameReaderGeometry(previous, current) {
+    return previous?.port === current.port &&
+      previous.width === current.width && previous.height === current.height &&
+      previous.frameWidth === current.frameWidth && previous.frameHeight === current.frameHeight &&
+      previous.extent === current.extent &&
+      previous.entryWidth === current.entryWidth && previous.entryHeight === current.entryHeight &&
+      Math.abs(previous.origin - current.origin) < 1;
+  }
+  function saveLedger() {
+    const port = ledgerPort();
+    if (!ledgerVisible() || !sameViewport(ledgerViewport, port) || !port.clientHeight) return;
+    ledgerTop = port.scrollTop;
+  }
+  function restoreLedger() {
+    if (!ledgerVisible()) return;
+    const port = ledgerPort();
+    if (!port.clientHeight) return;
+    port.scrollTop = ledgerTop;
+    ledgerViewport = viewport(port);
+  }
+
+  function saveReading() {
+    const port = readingPort();
+    if (!detailVisible() || !port.clientHeight || !readingViewport) return;
+    const current = readerGeometry(port);
+    // A new layout can clamp the offset before its resize notification arrives.
+    if (!sameReaderGeometry(readingViewport, current)) {
+      restoreReading();
+      return;
+    }
+    const top = current.top;
+    if (top === readingViewport.top) return;
+    readingViewport.top = top;
+    if (!top) {
+      anchors.delete(selected.id);
+      return;
+    }
+    const edge = port.getBoundingClientRect().top;
+    let index = 0;
+    while (index < entries.children.length - 1 && entries.children[index].getBoundingClientRect().bottom <= edge) index++;
+    anchors.set(selected.id, {index, offset:edge - entries.children[index].getBoundingClientRect().top});
+  }
+  function restoreReading() {
+    const port = readingPort();
+    if (!detailVisible() || !port.clientHeight) return;
+    const anchor = anchors.get(selected.id);
+    if (anchor) {
+      const entry = entries.children[anchor.index];
+      const offset = entry === entries.lastElementChild ? anchor.offset : Math.min(anchor.offset, entry.offsetHeight - 1);
+      port.scrollTop += entry.getBoundingClientRect().top - port.getBoundingClientRect().top + offset;
+    } else {
+      port.scrollTop = 0;
+    }
+    readingViewport = readerGeometry(port);
+  }
+  function renderHeader() {
+    const t = selected;
+    el('customer').textContent = t.org;
+    el('ticket-id').textContent = `#${t.id}`;
+    subject.textContent = t.subject;
+    subject.setAttribute('aria-label', `${t.org} #${t.id}, ${t.subject}`);
+    el('owner').textContent = `${t.owner || 'Unassigned'} ▾`;
+    el('affiliation').textContent = teams.get(t.owner) || 'Support Intake';
+    ownership.setAttribute('aria-label', `Assignee · #${t.id}: ${t.owner || 'Unassigned'}, ${el('affiliation').textContent}`);
+    el('contact').textContent = t.contact;
+    el('channel').textContent = t.channel;
+    el('deadline').hidden = !t.due;
+    el('deadline').textContent = t.due || '';
+    const candidate = nextTicket();
+    next.disabled = !candidate;
+    next.setAttribute('aria-label', candidate ? `Next: ${ticketLabel(candidate)}` : 'Next ticket');
+    const state = el('reader-state');
+    state.hidden = matches.includes(t);
+    state.textContent = matches.length ? 'Outside current inbox results' : 'No inbox results';
+    paintReceipt();
+  }
+  function entryFor(t, [time,kind,body,author,decision]) {
+    const item = document.createElement('li');
+    if (kind === 'event') {
+      item.className = 'event';
+      item.textContent = body;
+      return item;
+    }
+    item.className = kind === 'note' ? 'entry note' : 'entry';
+    item.innerHTML = `<span class="stamp">${time ? `<time class="num">${time}</time>` : ''}</span><div class="entry-content"><header>${kind === 'note' ? '<span class="kind">Internal note</span>' : ''}<strong>${author || t.contact}</strong></header><p class="message"></p></div>`;
+    const message = item.querySelector('.message');
+    if (decision) {
+      const at = body.indexOf(decision);
+      const emphasis = document.createElement('strong');
+      emphasis.textContent = decision;
+      message.append(body.slice(0,at), emphasis, body.slice(at + decision.length));
+    } else message.textContent = body;
+    return item;
+  }
+  function appendEntry(t, entry) {
+    t.messages.push(entry);
+    if (t === selected) entries.append(entryFor(t, entry));
+  }
+  function updateEditor() {
+    const draft = drafts.get(selected.id);
+    const owned = selected.owner === 'You';
+    el('editor').hidden = !editing;
+    el('note-permission').hidden = owned;
+    noteButton.hidden = editing;
+    noteButton.textContent = draft ? 'Resume internal note' : '+ Internal note';
+    saveNote.disabled = !owned || !note.value.trim();
+  }
+  function showCase(ticket) {
+    closeOwnerEditor();
+    if (selected !== ticket) {
+      saveReading();
+      saveDraft();
+      selected = ticket;
+      editing = false;
+      const draft = drafts.get(ticket.id);
+      note.value = draft?.text || '';
+      if (draft) note.setSelectionRange(draft.start, draft.end, draft.direction);
+      entries.replaceChildren(...ticket.messages.map(entry => entryFor(ticket, entry)));
+    }
+    workspace.dataset.view = 'detail';
+    paintSelection();
+    renderHeader();
+    updateEditor();
+    restoreReading();
+  }
+  function focusRow(ticket = selected) {
+    (matches.includes(ticket) ? rows.get(ticket.id) : search).focus();
+  }
+  function openTicket(ticket) {
+    saveLedger();
+    showCase(ticket);
+    if (compact.matches) subject.focus({preventScroll:true});
+    else focusRow(ticket);
+  }
+  reset.addEventListener('click', () => {
+    const nextScope = query() ? scope : all;
+    search.value = '';
+    updateFilters(nextScope);
+    search.focus();
+  });
+  search.addEventListener('input', () => updateFilters(scope));
+  scroll.addEventListener('scroll', () => {
+    if (!hasSingleScroll()) saveReading();
+  });
+  list.addEventListener('scroll', saveLedger);
+  workspace.addEventListener('scroll', () => {
+    if (!hasSingleScroll()) return;
+    saveReading();
+    saveLedger();
+  });
+  back.addEventListener('click', () => {
+    saveReading();
+    closeOwnerEditor();
+    workspace.dataset.view = 'queue';
+    restoreLedger();
+    focusRow();
+  });
+  list.addEventListener('keydown', event => {
+    if (compact.matches || !event.target.matches('.row') || !['ArrowRight','ArrowUp','ArrowDown'].includes(event.key)) return;
+    event.preventDefault();
+    const index = matches.findIndex(ticket => rows.get(ticket.id) === event.target);
+    if (event.key === 'ArrowRight') {
+      openTicket(matches[index]);
+      ownership.focus({preventScroll:true});
+      return;
+    }
+    const next = matches[index + (event.key === 'ArrowUp' ? -1 : 1)];
+    if (next) openTicket(next);
+  });
+  detail.addEventListener('keydown', event => {
+    if (!compact.matches && event.key === 'ArrowLeft' && (event.target === ownership || event.target === subject)) {
+      event.preventDefault();
+      focusRow();
+    }
+  });
+  function layoutChanged() {
+    const useSingleScroll = embedded && shortFrame.matches;
+    if (root.hasAttribute('data-compact') === compact.matches && hasSingleScroll() === useSingleScroll) return;
+    stopReflow();
+    const focused = document.activeElement;
+    if (compact.matches && detail.contains(focused)) workspace.dataset.view = 'detail';
+    root.toggleAttribute('data-compact', compact.matches);
+    root.toggleAttribute('data-single-scroll', useSingleScroll);
+    restoreLedger();
+    restoreReading();
+    if (!studioActive || !studioVisible || document.hidden) return;
+    if (!compact.matches && focused === back) focusRow();
+    else if (compact.matches && workspace.dataset.view === 'detail' && queue.contains(focused)) subject.focus({preventScroll:true});
+  }
+  compact.addEventListener('change', layoutChanged);
+  shortFrame.addEventListener('change', layoutChanged);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stopReflow(); });
+
+  function paintReceipt() {
+    el('result').textContent = result || `${matches.length} ${matches.length === 1 ? 'ticket' : 'tickets'}`;
+    undo.hidden = !transaction;
+    if (!transaction) return;
+    const ticket = byId.get(transaction.id);
+    undo.textContent = `Undo #${ticket.id}`;
+    undo.setAttribute('aria-label', `Undo ownership change for ${ticketLabel(ticket)}`);
+  }
+  function closeOwnerEditor(restoreFocus = false) {
+    if (!ownerEdit) return;
+    ownerEdit = undefined;
+    assignment.hidden = true;
+    ownership.setAttribute('aria-expanded', 'false');
+    if (restoreFocus) ownership.focus({preventScroll:true});
+  }
+  function updateRecipient() {
+    const name = recipient.value;
+    el('candidate-team').textContent = `Affiliation: ${teams.get(name) || 'Support Intake'}`;
+    confirmAssignment.textContent = `${name ? 'Assign' : 'Unassign'} #${ownerEdit.id}`;
+    confirmAssignment.disabled = (ownerEdit.owner || '') === name;
+  }
+  ownership.addEventListener('click', () => {
+    if (ownerEdit) { closeOwnerEditor(true); return; }
+    ownerEdit = selected;
+    el('assignment-title').textContent = ticketLabel(ownerEdit);
+    recipient.value = ownerEdit.owner || '';
+    updateRecipient();
+    assignment.hidden = false;
+    ownership.setAttribute('aria-expanded', 'true');
+    recipient.focus({preventScroll:true});
+  });
+  recipient.addEventListener('change', updateRecipient);
+  el('cancel-assignment').addEventListener('click', () => closeOwnerEditor(true));
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !ownerEdit) return;
+    event.preventDefault();
+    closeOwnerEditor(true);
+  });
+  next.addEventListener('click', () => {
+    const ticket = nextTicket();
+    if (ticket) { openTicket(ticket); subject.focus({preventScroll:true}); }
+  });
+  function refreshOwnership() {
+    renderLedger({animate:true});
+    renderHeader();
+    updateEditor();
+    restoreReading();
+    el('announce').textContent = result;
+  }
+  assignment.addEventListener('submit', event => {
+    event.preventDefault();
+    if (!ownerEdit || confirmAssignment.disabled) return;
+    saveReading();
+    const ticket = ownerEdit;
+    transaction = {id:ticket.id, owner:ticket.owner};
+    ticket.owner = recipient.value || undefined;
+    result = ticket.owner ? `${ticketLabel(ticket)} assigned to ${ticket.owner === 'You' ? 'you' : ticket.owner}` : `${ticketLabel(ticket)} manually unassigned`;
+    appendEntry(ticket, ['', 'event', `${result}.`]);
+    closeOwnerEditor(true);
+    refreshOwnership();
+  });
+  undo.addEventListener('click', () => {
+    if (!transaction) return;
+    const focused = document.activeElement === undo;
+    saveReading();
+    const ticket = byId.get(transaction.id);
+    ticket.owner = transaction.owner;
+    transaction = undefined;
+    result = `Undid ${ticketLabel(ticket)} · ${ticket.owner || 'Unassigned'}`;
+    appendEntry(ticket, ['', 'event', `${result}.`]);
+    if (ticket === ownerEdit) updateRecipient();
+    refreshOwnership();
+    if (focused) el('result').focus({preventScroll:true});
+  });
+  noteButton.addEventListener('click', () => {
+    editing = true;
+    workspace.dataset.view = 'detail';
+    updateEditor();
+    note.focus();
+    readingViewport = readerGeometry(readingPort());
+  });
+  function saveDraft() {
+    if (!editing) return;
+    if (note.value) {
+      drafts.set(selected.id, {text:note.value, start:note.selectionStart, end:note.selectionEnd, direction:note.selectionDirection});
+    } else drafts.delete(selected.id);
+  }
+  note.addEventListener('input', () => {
+    saveDraft();
+    saveNote.disabled = selected.owner !== 'You' || !note.value.trim();
+  });
+  note.addEventListener('select', saveDraft);
+  note.addEventListener('blur', saveDraft);
+  function closeEditor() {
+    drafts.delete(selected.id);
+    note.value = '';
+    editing = false;
+    updateEditor();
+    (noteButton.hidden ? subject : noteButton).focus();
+    readingViewport = readerGeometry(readingPort());
+  }
+  el('cancel-note').addEventListener('click', closeEditor);
+  el('editor').addEventListener('submit', event => {
+    event.preventDefault();
+    const text = note.value.trim();
+    if (!text || selected.owner !== 'You') return;
+    appendEntry(selected, ['','note',text,'Jamie Rivera']);
+    closeEditor();
+    el('announce').textContent = `Internal note added to ${selected.org} #${selected.id}.`;
+  });
+  renderLedger();
+  renderHeader();
+  entries.replaceChildren(...selected.messages.map(entry => entryFor(selected, entry)));
+  updateEditor();
+  const resize = new ResizeObserver(() => {
+    const ledger = ledgerPort();
+    const reader = readingPort();
+    if (!ledger.clientHeight) ledgerViewport = undefined;
+    else if (!sameViewport(ledgerViewport, ledger)) restoreLedger();
+    if (!reader.clientHeight) readingViewport = undefined;
+    else if (detailVisible() && !sameReaderGeometry(readingViewport, readerGeometry(reader))) restoreReading();
+  });
+  resize.observe(workspace);
+  resize.observe(list);
+  resize.observe(scroll);
+  if (embedded) {
+    window.StudioApp?.connect({
+      id:'service-queue',
+      onState({active, visible}) {
+        studioActive = active;
+        studioVisible = visible;
+        if (!active || !visible) stopReflow();
+      }
+    });
+  }
+</script>
+</body>
 </html>

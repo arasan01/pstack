@@ -1,90 +1,995 @@
 <!doctype html>
 <html lang="en" data-set="paper" data-tool="fold-proof">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Fold proof · Interface studies</title>
-    <link rel="stylesheet" href="studio/studio.css" />
-    <style>
-      :root {
-        --paper: #fffaf0;
-        --ground: #ebe2d3;
-        --ink: #302827;
-        --soft: #f1e4cc;
-        --accent: #813f25;
-        --display: Georgia, serif;
+<head>
+  <meta charset="utf-8">
+  <script>
+    const embedded = self !== top && new URLSearchParams(location.search).get('studio') === '1';
+    if (embedded) document.documentElement.dataset.studio = '';
+  </script>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Fold proof · Interface studies</title>
+  <style>
+    :root {
+      color: #222222; background: #ffffff; font: 14px/1.4 system-ui,sans-serif;
+      --rule: #c0c7d1; --light-rule: #dce0e5; --muted: #49586a; --fold: #a9400e; --trim: #34362f;
+      --stock: #fffefa; --stock-edge: #afb7c1; --contact: #7c8897;
+      --reverse-stock: #e5eaf0;
+      --ridge-light: #fff5da8c; --ridge-crest: #fffbede6; --ridge-shadow: #1b211e54;
+      --crease-shadow: #23344d55; --crease-core: #192a4473; --crease-light: #f5fbff9c;
+      --tray: #f1f2f4; --surface: #fafafa; --tool: #ffffff; --control-hover: #eef0f4;
+      --primary: #0264bf; --selection: #00529e; --selection-surface: #e9f2fb;
+      --target: 36px; --gutter: 24px;
+    }
+    * { box-sizing: border-box; }
+    body, h1, h2, h3, p { margin: 0; }
+    button, select, input { font: inherit; color: inherit; }
+    button, select, label { cursor: pointer; }
+    a { color: var(--selection); text-underline-offset: 3px; }
+    :focus-visible { outline: 2px solid var(--selection); outline-offset: 2px; z-index: 4; }
+    main { width: min(calc(100% - 48px), 1240px); margin: auto; }
+    html[data-studio] [data-standalone-only] { display: none; }
+    html[data-studio] main { width: 100%; }
+    html[data-studio] .jobbar { padding: 7px 10px; background: var(--surface); }
+    html[data-studio] .toolbar, html[data-studio] .status { padding-inline: 8px; }
+    html[data-studio] .press { border-inline: 0; }
+    .jobbar { display: flex; align-items: baseline; gap: 12px; padding: 16px 0 12px; border-bottom: 1px solid var(--rule); }
+    .jobbar h1 { font: 680 1.4rem/1.2 system-ui,sans-serif; letter-spacing: -.025em; }
+    .jobbar p { color: var(--muted); font-size: 13px; }
+    .jobbar a { margin-left: auto; font-size: 12px; }
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding-block: 8px; }
+    :is(.toolbar, .proof-views, .orbit) :is(select,button), #reset-through {
+      min-height: var(--target); padding: 4px 10px; border: 1px solid var(--rule);
+      border-radius: 4px; background: var(--tool); font-weight: 600;
+    }
+    .sheet-actions { display: flex; align-items: stretch; border: 1px solid var(--rule); border-radius: 4px; }
+    .sheet-actions select { border: 0; border-radius: 3px 0 0 3px; }
+    .sheet-actions button { min-width: 108px; border-width: 0 0 0 1px; border-radius: 0 3px 3px 0; }
+    :is(.toolbar, .proof-views, .orbit) :is(select,button):focus-visible, .map-face button:focus-visible, .reader-order button:focus-visible { position: relative; }
+    :is(.toolbar, .proof-views, .orbit) :is(select,button):is(:hover,:active), #reset-through:is(:hover,:active) { background: var(--control-hover); }
+    #detail { border-color: var(--primary); background: var(--primary); color: var(--tool); }
+    #detail:is(:hover,:active) { background: var(--selection); }
+    .display { display: flex; align-items: center; gap: 12px; margin-left: auto; }
+    .display label { display: flex; align-items: center; min-height: var(--target); gap: 6px; font-size: 13px; }
+    .display input, .compare input { accent-color: var(--primary); margin: 0; }
+    .proof-views {
+      display: flex; align-items: center; gap: 4px; padding: 4px 0;
+      border-bottom: 1px solid var(--rule); background: var(--surface);
+    }
+    html[data-studio] .proof-views { padding-inline: 8px; }
+    .proof-views [aria-pressed="true"] { box-shadow: inset 0 -3px var(--selection); color: var(--selection); }
+    .proof-view { border: 1px solid var(--rule); background: var(--tray); min-width: 0; }
+    html[data-studio] .proof-view { border-inline: 0; }
+    .proof-view .bench-heading { padding-inline: 8px; }
+    .orbit { display: flex; align-items: center; gap: 4px; }
+    .orbit span { color: var(--muted); font-size: 12px; }
+    .orbit button { min-width: var(--target); padding-inline: 6px; }
+    .fold-window {
+      position: relative; height: clamp(148px, calc(100dvh - 226px), 590px);
+      overflow: clip; touch-action: none; cursor: grab; outline-offset: -3px;
+    }
+    .fold-window[data-dragging] { cursor: grabbing; }
+    .fold-scene { position: absolute; left: 50%; top: 50%; transform: scale(var(--scene-scale, 0)); }
+    .fold-panel {
+      position: absolute; inset: 0 auto auto 0; width: 160px; height: 225px;
+      transform-origin: top left; background: var(--stock); outline: 1px solid var(--stock-edge);
+    }
+    .fold-panel[data-reverse] { background: var(--reverse-stock); }
+    .fold-panel .art-box { inset: 7.5px 6px; }
+    .fold-panel .page { height: 210px; }
+    .fold-panel .leaf-tick { display: block; left: calc(50% - 10px); bottom: 2px; }
+    .fold-panel .page-hit {
+      position: absolute; inset: 0; width: 100%; border: 0; padding: 0; background: transparent; cursor: inherit;
+    }
+    .fold-panel .page-hit:focus-visible { outline-offset: -3px; }
+    .fold-dim { position: absolute; inset: 0; background: #26343a; pointer-events: none; }
+    .fold-folio {
+      position: absolute; top: 1px; right: 1px; min-width: 18px; text-align: center;
+      background: var(--stock); color: var(--trim); font: 600 12px/1.2 ui-monospace,monospace;
+      pointer-events: none;
+    }
+    .fold-window[data-hide-folios] .fold-folio { visibility: hidden; }
+    .fold-hinge { position: absolute; top: 0; left: 0; width: 0; border-left: 2px dashed var(--fold); pointer-events: none; }
+    .fold-controls {
+      display: grid; grid-template-columns: max-content max-content minmax(0,1fr) max-content;
+      align-items: center; gap: 6px; min-height: var(--target); padding-inline: 8px;
+      border-top: 1px solid var(--light-rule); background: var(--surface);
+    }
+    .fold-controls input { width: 100%; min-height: var(--target); margin: 0; touch-action: none; accent-color: var(--primary); cursor: ew-resize; }
+    .fold-controls output { min-width: 4ch; text-align: end; font: 600 13px/1.4 ui-monospace,monospace; }
+    .fold-section { width: 32px; height: 24px; }
+    .fold-section path { stroke: var(--trim); stroke-width: 2; fill: none; }
+    .fold-section circle { fill: var(--fold); }
+    .view-note { margin: 0; padding: 4px 8px; color: var(--muted); background: var(--surface); font-size: 12px; }
+    .reader-paper {
+      display: flex; justify-content: center; width: min(100%, 576px, calc(max(156px, 100dvh - 186px) * 320 / 225));
+      margin: 12px auto; padding-inline: 8px;
+    }
+    .reader-leaf { position: relative; width: 50%; border: 1px solid var(--stock-edge); background: var(--stock); }
+    .reader-leaf + .reader-leaf { border-left: 1px dashed var(--fold); }
+    .reader-leaf .page { width: 100%; }
+    .reader-leaf .leaf-tick { display: block; left: calc(50% - 10px); bottom: -4px; }
+    .reader-paper + div { border-top: 1px solid var(--light-rule); background: var(--surface); }
+    .press { display: grid; grid-template-columns: minmax(0,1fr) clamp(248px,34vw,352px); border: 1px solid var(--rule); }
+    .press.enlarged { grid-template-columns: minmax(0,1fr); }
+    .proof-bench { min-width: 0; background: var(--tray); }
+    .bench-heading, .section-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+    .bench-heading { align-items: center; min-height: 38px; padding-inline: 14px; background: var(--surface); border-bottom: 1px solid var(--light-rule); }
+    .bench-heading h2, .section-heading h2 { font-size: 14px; font-weight: 650; }
+    .section-heading span, .turn-control { color: var(--muted); font-size: 12px; }
+    .turn-control { display: flex; align-items: center; justify-content: end; gap: 4px; min-width: 0; }
+    .turn-control input { width: clamp(66px, 12vw, 112px); min-height: var(--target); margin: 0; touch-action: none; cursor: ew-resize; accent-color: var(--primary); }
+    .turn-control output { min-width: 4ch; text-align: end; font: 600 11px ui-monospace,monospace; }
+    .board { width: min(100%, 740px); margin-inline: auto; padding: var(--gutter) var(--gutter) 4px; }
+    .enlarged .board { width: min(100%, 894px); }
+    .register { position: relative; aspect-ratio: 320 / 225; perspective: 3200px; }
+    .register::before { content: ''; position: absolute; inset: 0; outline: 1px dashed var(--rule); }
+    .turning-paper { position: absolute; inset: 0; transform: rotateY(0deg); transform-style: preserve-3d; }
+    .turning-paper[data-side="1"] { transform: rotateY(180deg); }
+    .plate {
+      position: absolute; inset: 0; background: var(--stock); outline: 1px solid var(--rule);
+      outline-offset: -1px; backface-visibility: hidden;
+    }
+    .paper-back {
+      transform: rotateY(180deg);
+      background: var(--reverse-stock);
+      --ridge-light: var(--crease-shadow);
+      --ridge-crest: var(--crease-core);
+      --ridge-shadow: var(--crease-light);
+    }
+    .plate::before {
+      content: ''; position: absolute; inset: 1px 0; z-index: 1; pointer-events: none;
+      background: linear-gradient(90deg, transparent 46%, var(--ridge-light) 49.2%,
+        var(--ridge-crest) 50%, var(--ridge-shadow) 50.8%, transparent 54%);
+    }
+    .plate::after {
+      content: ''; position: absolute; inset: 100% 1px auto; height: 3px;
+      background: linear-gradient(to bottom, var(--stock-edge) 2px, var(--contact) 2px);
+      clip-path: polygon(0 0, 100% 0, calc(100% - 2px) 100%, 2px 100%);
+    }
+    .art-box, .plate-targets { position: absolute; inset: 3.333333% 3.75%; }
+    .art-box { isolation: isolate; overflow: hidden; }
+    .spread, .plate-targets { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .ghost {
+      position: absolute; inset: 0; opacity: var(--show-through, 0); transform: scaleX(-1);
+      pointer-events: none; filter: grayscale(1) contrast(.30) brightness(1.54); mix-blend-mode: multiply;
+    }
+    .marks { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .marks path { vector-effect: non-scaling-stroke; }
+    .plate-targets { z-index: 2; }
+    .plate-targets button { position: relative; background: transparent; border: 0; padding: 0; }
+    .plate-targets button:disabled { cursor: default; }
+    .plate-targets button:focus-visible { outline-offset: -5px; }
+    .leaf-tick {
+      display: none; position: absolute; z-index: 2; bottom: 1%; width: 20px; height: 3px;
+      background: var(--selection); pointer-events: none;
+    }
+    .plate[data-half="0"] .leaf-tick { display: block; left: calc(26.875% - 10px); }
+    .plate[data-half="1"] .leaf-tick { display: block; right: calc(26.875% - 10px); }
+    .face-caption, .folio-pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .face-caption { padding: 7px 3.75% 0; color: var(--muted); }
+    .folio-pair { grid-column: 1/-1; justify-items: center; }
+    .folio-pair.invisible, .proof-bench[data-turning] .folio-pair { visibility: hidden; }
+    .folio-pair span, .map-leaves button, .reader-order button { font: 600 13px/1.4 ui-monospace,monospace; }
+    .folio-pair span { min-width: 24px; padding: 1px 3px; text-align: center; }
+    .folio-pair .tracked, .map-leaves [data-facing], .reader-order [aria-pressed="true"] { background: var(--selection); color: var(--tool); }
+    .compare { display: grid; grid-template-columns: max-content minmax(0,1fr) 3em max-content; gap: 0 8px; align-items: center; padding: 7px 14px 8px; border-bottom: 1px solid var(--light-rule); background: var(--surface); }
+    .compare label { font-weight: 600; font-size: 13px; }
+    .compare input { width: 100%; min-height: var(--target); cursor: ew-resize; }
+    .compare :is(input,button) { scroll-margin-block-start: 48px; }
+    .compare output { color: var(--selection); text-align: center; font: 600 13px/1.4 ui-monospace,monospace; }
+    #register-caption { grid-column: 1/-1; color: var(--muted); font-size: 12px; }
+    .inspection { min-width: 0; border-left: 1px solid var(--rule); background: var(--tool); }
+    .enlarged .inspection { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); border-left: 0; border-top: 1px solid var(--rule); }
+    .inspection > section { min-width: 0; padding: 12px 14px; }
+    .inspection > section + section { border-top: 1px solid var(--light-rule); }
+    .enlarged .inspection > section + section { border-top: 0; border-left: 1px solid var(--light-rule); }
+    .map-grid { margin-top: 6px; }
+    .map-row + .map-row { margin-top: 6px; }
+    .map-row h3 { font-size: 12px; font-weight: 600; color: var(--muted); }
+    .map-pair { position: relative; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 8px; padding-bottom: 12px; }
+    .map-face { min-width: 0; padding-inline: 3px; position: relative; }
+    .map-face::before { content: ''; position: absolute; inset: auto 0 0; height: 2px; background: var(--rule); }
+    .map-face:has([aria-current="true"])::before { background: var(--selection); }
+    .face-select { width: 100%; min-height: var(--target); border: 0; background: var(--tool); text-align: left; font-size: 13px; }
+    .face-select[aria-current="true"] { color: var(--selection); font-weight: 700; }
+    .face-select[aria-current="true"]::after { content: ''; display: inline-block; width: 5px; height: 5px; margin-left: 7px; background: currentColor; vertical-align: 2px; }
+    .map-leaves { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); background: var(--stock); border: 1px solid var(--rule); }
+    .map-leaves button, .reader-order button { min-height: var(--target); border: 0; padding: 0; background: var(--stock); }
+    .map-leaves button + button, .reader-spread button + button { border-left: 1px dashed var(--fold); }
+    .map-face button:hover:not([data-facing]), .reader-order button:hover:not([aria-pressed="true"]) { background: var(--control-hover); }
+    .map-leaves [data-peer], .reader-order [data-peer] { box-shadow: inset 0 0 0 2px var(--selection); background: var(--selection-surface); color: var(--selection); }
+    .leaf-link { position: absolute; inset: auto 0 0; width: 100%; height: 14px; overflow: visible; pointer-events: none; color: var(--selection); }
+    .leaf-link path { stroke: currentColor; stroke-width: 1.5; fill: none; vector-effect: non-scaling-stroke; }
+    .leaf-note { min-height: 20px; margin-top: 3px; color: var(--muted); font-size: 12px; }
+    .leaf-note[data-tracking] { color: var(--selection); font-weight: 600; }
+    .fold-stack { display: block; width: 100%; height: 76px; margin-block: 9px 2px; }
+    .fold-stack .sheet-section { stroke: var(--muted); stroke-width: 1.25; fill: var(--tray); }
+    .fold-stack .stack-active { stroke: var(--selection); stroke-width: 2; fill: var(--selection-surface); }
+    .fold-stack .spine { stroke: var(--fold); stroke-width: 1.5; stroke-dasharray: 3 3; }
+    .fold-stack .leader { stroke: var(--muted); stroke-width: 1; }
+    .fold-stack text { fill: var(--muted); font-size: 12px; }
+    .reader-title { margin-block: 3px 6px; font-size: 12px; color: var(--muted); }
+    .reader-order { display: flex; align-items: center; gap: 6px; overflow-x: auto; padding: 4px; }
+    .reader-spread { display: flex; flex: none; border: 1px solid var(--rule); }
+    .reader-order button { width: 32px; }
+    .fold-key { display: flex; align-items: center; gap: 5px; }
+    .fold-key::before { content: ''; height: 12px; border-left: 2px dashed var(--fold); }
+    .status { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 5px 12px; padding-block: 7px; color: var(--muted); font-size: 12px; }
+    .symbols { position: absolute; width: 0; height: 0; }
+    .sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    [hidden] { display: none !important; }
+    .page { container-type: inline-size; position: relative; aspect-ratio: 148/210; min-width: 0; overflow: hidden; background: #fbf8ed; color: #222c24; }
+    .paper-content { display: flex; flex-direction: column; height: 100%; padding: 9%; }
+    .paper-content .edition { border-bottom: 1px solid currentColor; padding-bottom: 4cqw; font: 650 3.5cqw/1.1 ui-monospace,monospace; letter-spacing: .085em; text-transform: uppercase; }
+    .paper-content h3 { margin-block: 6cqw 3cqw; font: 400 13.4cqw/.94 Georgia,serif; letter-spacing: -.055em; }
+    .paper-content .deck { font: italic 5cqw/1.25 Georgia,serif; }
+    .paper-content .art { display: block; flex: 1; width: 100%; min-height: 0; margin-block: 6cqw 3cqw; }
+    .paper-content .copy { margin-block: 4cqw 0; font: 400 4.3cqw/1.48 Georgia,serif; }
+    .paper-content .rule { margin-top: auto; padding-top: 3cqw; border-top: 1px solid currentColor; font: 600 3cqw/1.1 ui-monospace,monospace; }
+    .page[data-kind="cover"] { background: #213f35; color: #ffecd1; }
+    .page[data-kind="cover"] h3 { font-size: 19cqw; }
+    .page[data-kind="end"] { background: #e9a467; color: #3e2b1a; }
+    .page[data-kind="spec"] { background: #ece4d1; }
+    .page[data-kind="credits"] { background: #f7f2e6; }
+    .page[data-kind="map"] { background: #d1dab7; }
+    .page[data-kind="map"] .art { margin-block: 1cqw 3cqw; }
+    .page[data-kind="index"] .copy { border-bottom: 1px solid #666e57; padding-bottom: 3cqw; }
+    @media (min-width: 680px) {
+      html[data-studio] .press:not(.enlarged) .board {
+        --paper-width-limit: max(440px, calc((100vh - 308px) * 320 / 225));
+        max-width: calc(var(--paper-width-limit) + 2 * var(--gutter));
       }
-      #spread {
-        gap: 0;
-        background: #e7dec7;
-        padding: 10px;
-      }
-      #spread .panel {
-        border-radius: 0;
-        background: #fffdf3;
-        border: 1px solid #c7bdae;
-      }
-      #spread strong {
-        font:
-          52px Georgia,
-          serif;
-        text-align: center;
-      }
-    </style>
-    <link rel="stylesheet" href="studio/finish.css" />
-  </head>
-  <body>
-    <main>
-      <header>
-        <div>
-          <p>Print finishing</p>
-          <h1>Fold proof</h1>
+    }
+    @media (width < 680px) {
+      .press { grid-template-columns: minmax(0,1fr); }
+      .inspection { border-left: 0; border-top: 1px solid var(--rule); }
+    }
+    @media (max-width: 680px) {
+      :root { --target: 44px; --gutter: 18px; }
+      main { width: calc(100% - 24px); }
+      .jobbar { flex-wrap: wrap; gap: 4px 10px; padding-top: 12px; }
+      .toolbar :is(select,button) { padding-inline: 7px; }
+      .proof-views button { padding-inline: 8px; }
+      .orbit span { display: none; }
+      .display { margin-left: 0; }
+      .display label { padding-inline: 3px; }
+      .enlarged .board { padding-inline: 7px; }
+      .enlarged .inspection { grid-template-columns: minmax(0,1fr); }
+      .enlarged .inspection > section + section { border-top: 1px solid var(--light-rule); border-left: 0; }
+      .reader-order button { width: 44px; }
+      .status .stock-spec { flex-basis: 100%; order: 1; }
+    }
+    @media (any-pointer: coarse) {
+      :root { --target: 44px; }
+      .reader-order button { width: 44px; }
+    }
+    @media (prefers-contrast: more) {
+      .plate::before { display: none; }
+    }
+    @media (forced-colors: active) {
+      .plate, .marks { forced-color-adjust: none; }
+      .plate { outline-color: CanvasText; }
+      .fold-hinge { border-color: CanvasText; }
+      .fold-dim { display: none; }
+      .proof-views [aria-pressed="true"] { border-bottom: 3px solid Highlight; }
+      .plate::before, .plate::after { display: none; }
+      .leaf-tick, .map-face:has([aria-current="true"])::before { forced-color-adjust: none; background: Highlight; }
+      .folio-pair .tracked, .map-leaves [data-facing], .reader-order [aria-pressed="true"] { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+      .map-leaves [data-peer], .reader-order [data-peer] { outline: 2px solid Highlight; outline-offset: -3px; }
+      :focus-visible { outline-color: Highlight; }
+    }
+  </style>
+  <link rel="stylesheet" href="studio/forced-colors.css">
+</head>
+<body>
+  <main aria-label="Fold proof">
+    <header class="jobbar">
+      <h1 data-standalone-only>Fold proof</h1><p>Field Register.pdf</p>
+      <a href="index.html" data-standalone-only>All interface studies</a>
+    </header>
+    <nav class="proof-views" aria-label="Proof views">
+      <button type="button" data-mode="flat" aria-pressed="true">Flat sheet</button>
+      <button type="button" data-mode="fold" aria-pressed="false">Fold</button>
+      <button type="button" data-mode="reader" aria-pressed="false">Reader</button>
+    </nav>
+    <div class="toolbar" id="flat-tools" role="group" aria-label="Sheet controls">
+      <div class="sheet-actions">
+        <label for="sheet" class="sr">Sheet</label>
+        <select id="sheet"><option value="0">Outer sheet</option><option value="1">Inner sheet</option></select>
+        <button id="flip" type="button">Flip to back</button>
+      </div>
+      <button id="detail" type="button">Enlarge face</button>
+      <div class="display" role="group" aria-label="Proof overlays">
+        <label><input id="show-marks" type="checkbox" checked> Trim &amp; fold</label>
+        <label><input id="show-folios" type="checkbox" checked> Folios</label>
+      </div>
+    </div>
+    <section class="press" id="press" aria-label="Imposed press sheets">
+      <div class="proof-bench">
+        <header class="bench-heading">
+          <h2 id="proof-face">Outer sheet · Front</h2>
+          <div class="turn-control">
+            <label for="turn-angle">Inspect turn</label>
+            <input type="range" id="turn-angle" min="0" max="180" step="1" value="0" aria-describedby="turn-help" title="Drag to inspect. Release or press Enter to settle. Escape cancels.">
+            <output id="turn-reading" for="turn-angle" aria-hidden="true">0°</output>
+            <span class="sr" id="turn-help">Short-edge turn. Front at zero degrees, back at 180. Release or press Enter to settle. Escape cancels.</span>
+          </div>
+        </header>
+        <output class="sr" id="result" for="sheet flip"><span id="proof-pages"></span></output>
+        <div class="compare" id="compare">
+          <label for="transparency">Show through</label>
+          <input type="range" id="transparency" min="0" max="80" step="5" value="0" aria-describedby="register-caption">
+          <output id="amount" for="transparency" aria-live="off">0%</output>
+          <button type="button" id="reset-through" aria-label="Reset show through">Reset</button>
+          <span id="register-caption">Opaque stock</span>
         </div>
-      </header>
-      <section class="surface" aria-label="Fold proof">
-        <h2>Which two pages share this sheet face?</h2>
-        <div class="stage">
-          <div id="spread" class="pair">
-            <div class="panel"><small>LEFT</small><strong id="left"></strong></div>
-            <div class="panel"><small>RIGHT</small><strong id="right"></strong></div>
+        <div class="board" id="board">
+          <div class="register">
+            <div id="paper-mount"></div>
+            <div id="plate-targets" class="plate-targets" role="group" aria-label="Pages on the proof">
+              <button type="button"></button><button type="button"></button>
+            </div>
+          </div>
+          <div class="face-caption" aria-hidden="true">
+            <div class="folio-pair"><span id="left"></span><span id="right"></span></div>
           </div>
         </div>
-        <div class="controls">
-          <label
-            >Sheet
-            <select id="sheet">
-              <option value="0">Outer sheet</option>
-              <option value="1">Inner sheet</option>
-            </select></label
-          ><button id="flip" class="primary">Flip sheet</button>
+      </div>
+      <aside class="inspection" aria-label="Imposition and binding">
+        <section aria-labelledby="imposition-title">
+          <header class="section-heading">
+            <h2 id="imposition-title">Imposition</h2><span>2 sheets / 4 faces</span>
+          </header>
+          <div class="map-grid" id="map-grid"></div>
+          <p class="leaf-note" id="leaf-note" aria-live="polite">Select a page to trace its leaf.</p>
+        </section>
+        <section aria-labelledby="binding-title">
+          <header class="section-heading">
+            <h2 id="binding-title">Fold &amp; stitch</h2><span>Saddle stitch</span>
+          </header>
+          <svg class="fold-stack" viewBox="0 0 304 76" role="img" aria-label="Cross section of a folded booklet. The inner sheet nests inside the outer sheet at the center fold.">
+            <path id="fold-outer" class="sheet-section" d="M10 18 L110 61 Q115 63 120 61 L220 18 L220 24 L120 67 Q115 69 110 67 L10 24 Z"/>
+            <path id="fold-inner" class="sheet-section" d="M25 10 L110 47 Q115 49 120 47 L205 10 L205 16 L120 53 Q115 55 110 53 L25 16 Z"/>
+            <path class="spine" d="M115 35v39"/>
+            <path class="leader" d="M207 13h23 M222 22h8v14" fill="none"/>
+            <text x="236" y="17">Inner sheet</text>
+            <text x="236" y="40">Outer sheet</text>
+          </svg>
+          <p class="reader-title" id="reader-title">Reader order</p>
+          <div id="reader-dock"><div class="reader-order" id="reader-order" role="group" aria-labelledby="reader-title"></div></div>
+        </section>
+      </aside>
+    </section>
+    <section class="proof-view" id="fold-view" aria-labelledby="fold-view-title" hidden>
+      <header class="bench-heading">
+        <h2 id="fold-view-title">Outer sheet</h2>
+        <div class="orbit" role="group" aria-label="Orbit">
+          <span>Orbit</span>
+          <button type="button" id="orbit-left" aria-label="Orbit left">‹</button>
+          <button type="button" id="orbit-right" aria-label="Orbit right">›</button>
+          <button type="button" id="orbit-reset" aria-label="Reset orbit">Reset</button>
         </div>
-        <output id="result" aria-live="polite"></output>
-      </section>
-      <footer><a href="index.html">All interface studies</a></footer>
-    </main>
-    <script>
-      const byId = (id) => document.getElementById(id);
-      let back = false;
-      function draw() {
-        const inner = Number(byId("sheet").value);
-        const pages = inner ? (back ? [4, 5] : [6, 3]) : back ? [2, 7] : [8, 1];
-        byId("left").textContent = pages[0];
-        byId("right").textContent = pages[1];
-        byId("result").textContent =
-          (inner ? "Inner" : "Outer") +
-          " sheet · " +
-          (back ? "Back" : "Front") +
-          " · 8-page saddle-stitched booklet.";
+      </header>
+      <div class="fold-window" id="fold-window" tabindex="0" role="group" aria-label="Folding sheet. Drag or use the arrow keys to orbit." aria-describedby="fold-note">
+        <div class="fold-scene" id="fold-scene"><span class="fold-hinge" id="fold-hinge" aria-hidden="true"></span></div>
+      </div>
+      <div class="fold-controls">
+        <svg class="fold-section" viewBox="-24 -3 48 32" aria-hidden="true">
+          <path id="fold-profile"/><circle r="2.6"/>
+        </svg>
+        <label for="fold-angle">Fold angle</label>
+        <input id="fold-angle" type="range" min="0" max="180" step="1" value="0" aria-describedby="fold-help">
+        <output id="fold-degrees" for="fold-angle" aria-hidden="true">0°</output>
+        <span id="fold-help" class="sr">Drag or use the arrow keys. Release or press Enter to keep the angle. Escape cancels.</span>
+      </div>
+      <p class="view-note" id="fold-note"></p>
+    </section>
+    <section class="proof-view" id="reader-view" aria-labelledby="reader-view-title" hidden>
+      <header class="bench-heading">
+        <h2 id="reader-view-title">Reader spread</h2>
+        <span id="reader-caption"></span>
+      </header>
+      <div class="reader-paper" id="reader-paper"></div>
+      <div id="reader-view-dock"></div>
+      <p class="view-note" id="reader-note"></p>
+    </section>
+    <footer class="status"><span class="fold-key">Center fold</span><span class="stock-spec">Sheetwise · saddle stitch · 320 × 225 mm</span><span>Screen proof only</span></footer>
+    <template id="marks">
+      <svg class="marks" viewBox="0 0 320 225" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="none" stroke="var(--trim)" d="M12 1v4.5 M2 7.5h8 M308 1v4.5 M310 7.5h8 M12 219.5v4.5 M2 217.5h8 M308 219.5v4.5 M310 217.5h8"/>
+        <path fill="none" stroke="var(--stock)" stroke-width="3.5" d="M160 2v221"/>
+        <path fill="none" stroke="var(--fold)" stroke-width="1.5" stroke-dasharray="5 4" d="M160 2v221"/>
+      </svg>
+    </template>
+  </main>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="contours" viewBox="0 0 260 190">
+      <g fill="none" stroke="currentColor" stroke-width="1.2">
+        <path d="M-10 146C32 144 31 89 69 73S103 21 154 22s61 44 116 20M-10 156C36 153 38 104 73 86s40-53 80-53 62 47 117 18M-10 168C45 161 45 114 79 97S117 45 155 46s63 44 115 15M-10 180C49 177 52 126 88 107s38-48 67-48 63 41 115 15M-10 191C51 191 61 134 93 120s34-48 63-47 63 42 114 16M16 200c44-16 56-58 85-68s32-47 54-46 63 42 115 17M37 200c41-23 47-49 74-59s28-43 47-41 62 39 112 18M61 200c25-20 41-43 60-49s23-38 41-36 62 38 108 16M81 200c23-24 33-35 49-39s18-34 34-33 57 35 106 17M111 200c18-24 32-23 38-37s13-23 20-22 61 36 101 18M138 200c11-16 22-46 34-45s59 33 98 18M150 200c17-22 19-33 25-32s52 27 95 16"/>
+        <path d="M-10 124c39-3 34-50 72-70S104 3 150 6s54 37 120 19M-10 104c30-3 32-48 63-62S85 11 107-5m56 0c34 10 62 29 107 12M-10 84c27-5 29-37 56-53S74 2 97-6M-10 63c24-4 27-35 48-43S61 4 69-5"/>
+      </g><g fill="currentColor" font-size="9" font-family="monospace"><text x="82" y="54">640</text><text x="168" y="110">480</text><text x="32" y="163">380</text></g>
+    </symbol>
+    <symbol id="basin-contours" viewBox="0 0 260 190">
+      <g fill="none" stroke="currentColor" stroke-width="1.2">
+        <path d="M-4 56c55 10 63-39 119-49S213 21 268 7M-4 67c62 9 69-36 122-49s97 16 150 4M-4 81c65 9 74-44 128-51s93 18 144 7M-4 95c68 8 82-49 131-54s91 19 141 12M-4 107c77 8 85-51 136-54s87 20 136 17M-4 121c82 7 90-58 143-56s89 22 129 22M-4 136c89 5 100-60 148-58s77 29 124 25M-4 153c93 5 104-64 149-64s78 30 123 28M-4 169c100 4 109-68 153-66s75 31 119 30M-4 183c111 1 119-76 157-67s76 33 115 31M38 196c83-22 81-70 119-69s72 38 111 34M78 196c47-25 51-57 81-56s62 36 109 39M111 196c20-28 34-44 52-43s45 26 76 43"/>
+        <path d="M51-3c-14 19-25 27-55 28m78-28C57 23 37 39-4 42m163 154c-13-10-8-24 4-29 14-5 29 17 30 29"/>
+      </g><g fill="currentColor" font-size="9" font-family="monospace"><text x="109" y="61">520</text><text x="188" y="122">440</text><text x="32" y="145">360</text></g>
+    </symbol>
+  </svg>
+  <script src="studio/app-bridge.js"></script>
+  <script>
+    const byId = (id) => document.getElementById(id);
+    const sheets = [
+      { name: 'Outer', leaves: [[8, 7], [1, 2]] },
+      { name: 'Inner', leaves: [[6, 5], [3, 4]] },
+    ];
+    for (const sheet of sheets) {
+      const [left, right] = sheet.leaves;
+      sheet.faces = [[left[0], right[0]], [right[1], left[1]]];
+    }
+    const pages = [
+      { title: 'Front cover', headline: 'Field<br>Register', kind: 'cover', edition: 'North Range Survey / 07', deck: 'A walking atlas of the upper watershed', map: 'contours', imprint: 'Survey edition · 2025' },
+      { title: 'Colophon', kind: 'spec', edition: 'Field Register / Production', deck: 'An edition of 250, printed in two inks.', copy: ['This register collects observations from six walks along the North Fork. Distances follow the survey route rather than the river channel.', 'Set in a book serif with a monospaced coordinate face. Printed on uncoated stock and saddle stitched by the North Range field station.'], imprint: 'North Range Press · FR-07' },
+      { title: 'Field notes', kind: 'notes', edition: 'North Fork / Notebook', deck: 'Transect 03 · 16 May', copy: ['06:40. Low cloud at the crossing. The alder fringe marks the winter high-water line here.', '07:20. The shale bench gives way to exposed sandstone. Follow the flagged contour to the ridge.'], map: 'basin-contours', imprint: 'Transect 03 · 46° 19′ N' },
+      { title: 'The ridge', kind: 'map', edition: 'Survey plate / West', deck: 'West spur and approach', map: 'contours', imprint: 'Plate 04 · 20 m contours' },
+      { title: 'The basin', kind: 'map', edition: 'Survey plate / East', deck: 'Drainages below the saddle', map: 'basin-contours', imprint: 'Plate 05 · 20 m contours' },
+      { title: 'Site index', kind: 'index', edition: 'North Fork / Gazetteer', deck: 'Waypoints in walking order', copy: ['A01 — Lower crossing · 312 m', 'A02 — Alder bench · 360 m', 'A03 — West spur · 522 m', 'A04 — Basalt saddle · 608 m', 'A05 — North basin · 455 m'], imprint: 'Elevations above sea level' },
+      { title: 'Credits', kind: 'credits', edition: 'Field Register / Contributors', deck: 'North Range Survey, season seven', copy: ['Survey and cartography<br>Mara Keene, Ivo Wells', 'Field photography and notes<br>Robin Hale', 'Edition design and production<br>North Range Press'], imprint: 'North Range Survey · 2025' },
+      { title: 'Back cover', headline: 'North Fork', kind: 'end', edition: 'North Range Survey / 07', deck: '46° 19′ N   121° 42′ W', map: 'basin-contours', imprint: 'Field Register · Series 07' },
+    ];
+    const sides = ['Front', 'Back'];
+    const mount = byId('paper-mount');
+    const map = byId('map-grid');
+    const reader = byId('reader-order');
+    const sheetPicker = byId('sheet');
+    const flip = byId('flip');
+    const turnAngle = byId('turn-angle');
+    const turnReading = byId('turn-reading');
+    const detail = byId('detail');
+    const transparency = byId('transparency');
+    const plateTargets = [...byId('plate-targets').children];
+    const folios = [byId('left'), byId('right')];
+    const register = mount.parentElement;
+    const marks = byId('marks').content.cloneNode(true).firstElementChild;
+    register.append(marks);
+    const bench = register.closest('.proof-bench');
+    const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+    let canAnimate = !embedded;
+    let turn;
+    let active;
+    let enlarged = false;
+    let mode = 'flat';
+    const foldPose = { angle: 0, yaw: 38, pitch: -19 };
+    const foldWindow = byId('fold-window');
+    const foldScene = byId('fold-scene');
+    const foldHinge = byId('fold-hinge');
+    const foldAngle = byId('fold-angle');
+    const foldView = byId('fold-view');
+    const readerView = byId('reader-view');
+    const modeButtons = [...document.querySelectorAll('[data-mode]')];
+    let poseEdit;
+
+    function pageArtwork(n) {
+      const page = pages[n - 1];
+      return `<div class="page" data-kind="${page.kind}"><div class="paper-content">
+        <p class="edition">${page.edition}</p><h3>${page.headline ?? page.title}</h3><p class="deck">${page.deck}</p>
+        ${(page.copy ?? []).map(line => `<p class="copy">${line}</p>`).join('')}
+        ${page.map ? `<svg class="art" aria-hidden="true"><use href="#${page.map}"/></svg>` : ''}
+        <p class="rule">${page.imprint}</p></div></div>`;
+    }
+
+    const pageLocation = [];
+    const tools = sheets.map(({ name, faces }, sheet) => {
+      const paper = document.createElement('div');
+      paper.className = 'turning-paper';
+      paper.innerHTML = faces.map((pair, side) => `
+        <div class="plate${side ? ' paper-back' : ''}">
+          <div class="art-box">
+            <div class="spread">${pair.map(pageArtwork).join('')}</div>
+            <div class="spread ghost" aria-hidden="true">${faces[1 - side].map(pageArtwork).join('')}</div>
+          </div>
+          <div class="leaf-tick" aria-hidden="true"></div>
+        </div>`).join('');
+
+      const row = document.createElement('section');
+      row.className = 'map-row';
+      row.innerHTML = `<h3>${name} sheet</h3><div class="map-pair">
+        ${faces.map((pair, side) => `<div class="map-face">
+          <button type="button" class="face-select" aria-label="${name} ${sides[side].toLowerCase()}, pages ${pair.join(' and ')}">${sides[side]}</button>
+          <div class="map-leaves">${pair.map(page => `<button type="button" data-page="${page}" aria-label="Track page ${page}, ${pages[page - 1].title}" aria-pressed="false">${page}</button>`).join('')}</div>
+        </div>`).join('')}
+        <svg class="leaf-link" aria-hidden="true" viewBox="0 0 100 14" preserveAspectRatio="none" hidden><path/></svg>
+      </div>`;
+      const faceButtons = [...row.querySelectorAll('.face-select')];
+      faceButtons.forEach((button, side) => button.addEventListener('click', () => selectFace(sheet, side)));
+      const leaves = [...row.querySelectorAll('[data-page]')];
+      faces.forEach((pair, side) => pair.forEach((page, half) => {
+        pageLocation[page] = { sheet, side, half, peer: faces[1 - side][1 - half] };
+      }));
+      map.append(row);
+      return {
+        paper, plates: [...paper.children], faceButtons, leaves,
+        link: row.querySelector('.leaf-link'), fold: byId(`fold-${name.toLowerCase()}`),
+      };
+    });
+
+    const foldPanels = pages.map(({ title }, index) => {
+      const page = index + 1;
+      const { side, peer } = pageLocation[page];
+      const panel = document.createElement('div');
+      panel.className = 'fold-panel';
+      panel.toggleAttribute('data-reverse', side === 1);
+      panel.hidden = true;
+      panel.innerHTML = `<div class="art-box">${pageArtwork(page)}<div class="ghost" aria-hidden="true">${pageArtwork(peer)}</div></div>
+        <span class="fold-dim" aria-hidden="true"></span>
+        <span class="fold-folio" aria-hidden="true">${page}</span>
+        <span class="leaf-tick" aria-hidden="true" hidden></span>
+        <button type="button" class="page-hit" data-page="${page}" aria-label="Track page ${page}, ${title}"></button>`;
+      const target = panel.lastElementChild;
+      target.addEventListener('click', event => {
+        if (event.detail === 0) choosePage(page);
+      });
+      foldScene.append(panel);
+      return { panel, target, dim: panel.querySelector('.fold-dim'), tick: panel.querySelector('.leaf-tick') };
+    });
+
+    function choosePage(page) {
+      const { sheet, side } = pageLocation[page];
+      selectFace(sheet, side, page);
+    }
+
+    const readingOrder = [[1], [2, 3], [4, 5], [6, 7], [8]];
+    reader.innerHTML = readingOrder.map(pair => `<div class="reader-spread">${pair.map(page =>
+      `<button type="button" data-page="${page}" aria-label="Page ${page}, ${pages[page - 1].title}" aria-pressed="false">${page}</button>`
+    ).join('')}</div>`).join('');
+    const readerButtons = [...reader.querySelectorAll('button')];
+    for (const button of [...tools.flatMap(tool => tool.leaves), ...readerButtons]) {
+      button.addEventListener('click', () => {
+        choosePage(Number(button.dataset.page));
+      });
+    }
+
+    function comparison() {
+      const amount = transparency.valueAsNumber;
+      register.style.setProperty('--show-through', amount / 100);
+      foldScene.style.setProperty('--show-through', amount / 100);
+      byId('amount').textContent = `${amount}%`;
+      byId('register-caption').textContent = !amount ? 'Opaque stock'
+        : turn ? 'Mirrored reverse · short-edge turn'
+        : `${sides[1 - active.side]} mirrored behind ${sides[active.side].toLowerCase()} · short-edge turn`;
+    }
+
+    function updateLeafCue(button, page, peer, turning) {
+      const number = Number(button.dataset.page);
+      const facing = !turning && number === page;
+      button.setAttribute('aria-pressed', String(facing));
+      button.toggleAttribute('data-facing', facing);
+      button.toggleAttribute('data-peer', number === peer || (turning && number === page));
+    }
+
+    function selectFace(sheet, side, page) {
+      const newSheet = active?.sheet !== sheet;
+      if (page === undefined && !newSheet && active.page) {
+        page = side === active.side ? active.page : pageLocation[active.page].peer;
       }
-      byId("sheet").onchange = () => {
-        back = false;
-        draw();
+      const { paper } = tools[sheet];
+      const movingBetweenSides = !newSheet && side !== active.side;
+      if (newSheet) stopTurn();
+      const from = movingBetweenSides || turn?.paper ? paperAngle() : undefined;
+      active = { sheet, side, page };
+      paper.dataset.side = side;
+      if (newSheet) mount.replaceChildren(paper);
+      else if (from !== undefined) startTurn(paper, from, side * 180);
+      renderProof();
+    }
+
+    function paperAngle() {
+      if (!turn) return active.side * 180;
+      if (turn.paper) return turn.angle;
+      const { from, to, animation } = turn;
+      return from + (to - from) * (animation.effect.getComputedTiming().progress ?? 0);
+    }
+
+    function stopTurn() {
+      if (!turn) return;
+      const { animation, paper, pointerId } = turn;
+      turn = undefined;
+      if (paper) {
+        paper.style.removeProperty('transform');
+        if (pointerId !== undefined && turnAngle.hasPointerCapture(pointerId)) {
+          turnAngle.releasePointerCapture(pointerId);
+        }
+      } else animation.cancel();
+    }
+
+    function finishTurn() {
+      if (!turn) return;
+      stopTurn();
+      renderProof();
+    }
+
+    function startTurn(paper, from, to) {
+      stopTurn();
+      if (mode !== 'flat' || !canAnimate || motionPreference.matches || from === to) return;
+      const animation = paper.animate(
+        [{ transform: `rotateY(${from}deg)` }, { transform: `rotateY(${to}deg)` }],
+        { duration: 290 * Math.abs(to - from) / 180, easing: 'cubic-bezier(.45,0,.55,1)' },
+      );
+      turn = { from, to, animation };
+      animation.onfinish = () => {
+        if (turn?.animation === animation) finishTurn();
       };
-      byId("flip").onclick = () => {
-        back = !back;
-        draw();
-      };
-      draw();
-    </script>
-  </body>
+    }
+
+    function showAngle(angle, moving = false) {
+      const view = angle === 90 ? 'Edge-on' : sides[Number(angle > 90)];
+      turnAngle.value = angle;
+      turnAngle.setAttribute('aria-valuetext', moving ? `Turning toward ${view.toLowerCase()}` : `${angle} degrees, ${view}`);
+      turnReading.value = moving ? '–' : `${angle}°`;
+    }
+
+    function inspectAngle(angle, pointerId) {
+      const starting = !turn?.paper;
+      if (starting) {
+        stopTurn();
+        turn = { paper: tools[active.sheet].paper, angle, pointerId };
+      } else {
+        turn.angle = angle;
+        if (pointerId !== undefined) turn.pointerId = pointerId;
+      }
+      turn.paper.style.transform = `rotateY(${angle}deg)`;
+      if (starting) renderProof();
+      else showAngle(angle);
+    }
+
+    function settleInspection() {
+      if (!turn?.paper) return;
+      const { angle } = turn;
+      selectFace(active.sheet, angle === 90 ? active.side : Number(angle > 90));
+    }
+
+    function cancelInspection() {
+      if (turn?.paper) finishTurn();
+    }
+
+    function angleAtPointer(event) {
+      const { left, width } = turnAngle.getBoundingClientRect();
+      return Math.round(Math.min(1, Math.max(0, (event.clientX - left) / width)) * 180);
+    }
+
+    function renderProof() {
+      const { sheet, side, page } = active;
+      const { name, faces } = sheets[sheet];
+      const pair = faces[side];
+      const peer = page ? pageLocation[page].peer : undefined;
+      const frontHalf = page ? pageLocation[side === 0 ? page : peer].half : undefined;
+      const turning = turn !== undefined;
+      sheetPicker.value = sheet;
+      flip.textContent = turn?.animation ? 'Reverse turn' : `Flip to ${sides[1 - side].toLowerCase()}`;
+      showAngle(turn?.paper ? turn.angle : side * 180, Boolean(turn?.animation));
+      bench.toggleAttribute('data-turning', turning);
+      const faceName = `${name} sheet · ${turn?.paper ? 'Inspecting' : turning ? 'Turning' : sides[side]}`;
+      byId('proof-face').textContent = faceName;
+      byId('proof-pages').textContent = turning ? faceName : `${faceName}. Pages ${pair.join(' / ')}`;
+      pair.forEach((number, half) => {
+        folios[half].textContent = number;
+        folios[half].classList.toggle('tracked', number === page);
+        plateTargets[half].disabled = turning;
+        plateTargets[half].setAttribute('aria-label', turning ? 'Page selection paused during turn'
+          : `Track ${half ? 'right' : 'left'} page ${number}, ${pages[number - 1].title}`);
+        plateTargets[half].setAttribute('aria-pressed', String(!turning && number === page));
+      });
+
+      tools.forEach(({ plates, faceButtons, leaves, link, fold }, sheetIndex) => {
+        const sameSheet = sheetIndex === sheet;
+        const tracking = sameSheet && page !== undefined;
+        plates.forEach((plate, sideIndex) => {
+          const facing = sameSheet && sideIndex === side && !turning;
+          plate.setAttribute('aria-hidden', String(!facing));
+          faceButtons[sideIndex].setAttribute('aria-current', String(facing));
+          if (tracking) plate.dataset.half = sideIndex === 0 ? frontHalf : 1 - frontHalf;
+          else delete plate.dataset.half;
+        });
+        leaves.forEach(button => updateLeafCue(button, page, peer, turning));
+        link.toggleAttribute('hidden', !tracking);
+        if (tracking) link.firstElementChild.setAttribute('d', frontHalf === 0 ? 'M13 0V9H87V0' : 'M37 0V9H63V0');
+        fold.classList.toggle('stack-active', sameSheet);
+      });
+      readerButtons.forEach(button => updateLeafCue(button, page, peer, turning));
+      const note = byId('leaf-note');
+      note.toggleAttribute('data-tracking', page !== undefined);
+      note.textContent = page ? `Leaf: page ${Math.min(page, peer)} ↔ page ${Math.max(page, peer)}` : 'Select a page to trace its leaf.';
+      comparison();
+      if (mode === 'fold') renderFold();
+      else if (mode === 'reader') renderReader();
+    }
+
+    sheetPicker.addEventListener('change', () => selectFace(Number(sheetPicker.value), 0));
+    flip.addEventListener('click', () => selectFace(active.sheet, 1 - active.side));
+    turnAngle.addEventListener('pointerdown', event => {
+      if (!event.isPrimary || event.button !== 0) return;
+      event.preventDefault();
+      turnAngle.focus({ preventScroll: true });
+      turnAngle.setPointerCapture(event.pointerId);
+      inspectAngle(angleAtPointer(event), event.pointerId);
+    });
+    turnAngle.addEventListener('pointermove', event => {
+      if (turn?.pointerId === event.pointerId) inspectAngle(angleAtPointer(event));
+    });
+    turnAngle.addEventListener('pointerup', event => {
+      if (turn?.pointerId !== event.pointerId) return;
+      inspectAngle(angleAtPointer(event));
+      settleInspection();
+    });
+    for (const type of ['pointercancel', 'lostpointercapture']) {
+      turnAngle.addEventListener(type, event => {
+        if (turn?.pointerId === event.pointerId) cancelInspection();
+      });
+    }
+    turnAngle.addEventListener('input', () => inspectAngle(turnAngle.valueAsNumber));
+    turnAngle.addEventListener('keydown', event => {
+      const { key } = event;
+      const towardBack = key === 'ArrowRight' || key === 'ArrowUp';
+      if (towardBack || key === 'ArrowLeft' || key === 'ArrowDown') {
+        event.preventDefault();
+        inspectAngle(Math.min(180, Math.max(0, turnAngle.valueAsNumber + (towardBack ? 5 : -5))));
+      } else if (turn?.paper && (key === 'Enter' || key === 'Escape')) {
+        event.preventDefault();
+        if (key === 'Enter') settleInspection();
+        else cancelInspection();
+      }
+    });
+    turnAngle.addEventListener('blur', cancelInspection);
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) cancelInspection();
+    });
+    plateTargets.forEach((button, half) => button.addEventListener('click', () => {
+      selectFace(active.sheet, active.side, sheets[active.sheet].faces[active.side][half]);
+    }));
+    detail.addEventListener('click', () => {
+      enlarged = !enlarged;
+      byId('press').classList.toggle('enlarged', enlarged);
+      detail.textContent = enlarged ? 'All faces' : 'Enlarge face';
+      if (!enlarged) {
+        transparency.value = 0;
+        comparison();
+      }
+    });
+    transparency.addEventListener('input', comparison);
+    byId('reset-through').addEventListener('click', () => {
+      transparency.value = 0;
+      comparison();
+    });
+    byId('show-marks').addEventListener('change', event => {
+      marks.toggleAttribute('hidden', !event.currentTarget.checked);
+      document.querySelector('.fold-key').hidden = !event.currentTarget.checked;
+    });
+    byId('show-folios').addEventListener('change', event => {
+      document.querySelector('.folio-pair').classList.toggle('invisible', !event.currentTarget.checked);
+    });
+
+    function setMode(next) {
+      if (next === mode) return;
+      endPoseEdit(false);
+      finishTurn();
+      mode = next;
+      byId('flat-tools').hidden = byId('press').hidden = next !== 'flat';
+      foldView.hidden = next !== 'fold';
+      readerView.hidden = next !== 'reader';
+      byId(next === 'reader' ? 'reader-view-dock' : 'reader-dock').append(reader);
+      reader.setAttribute('aria-labelledby', next === 'reader' ? 'reader-view-title' : 'reader-title');
+      modeButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.mode === next)));
+      if (next !== 'flat' && !active.page) choosePage(sheets[active.sheet].faces[active.side][1]);
+      else renderProof();
+    }
+
+    const degrees = Math.PI / 180;
+    const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+
+    function renderFold() {
+      const { sheet, page } = active;
+      const { angle, yaw, pitch } = foldPose;
+      const a = angle * degrees / 2;
+      const v = yaw * degrees, p = pitch * degrees;
+      const ca = Math.cos(a), sa = Math.sin(a), cv = Math.cos(v), sv = Math.sin(v);
+      const cp = Math.cos(p), sp = Math.sin(p);
+      const top = -112.5 * cp;
+      const visible = [];
+      sheets[sheet].leaves.forEach((leaf, half) => {
+        const sign = half ? 1 : -1;
+        const dx = ca * cv + sign * sa * sv;
+        const dz = ca * sv - sign * sa * cv;
+        const side = Number(dx < 0);
+        if (Math.abs(dx) < .001 || (angle === 180 && side === 1)) return;
+        const dir = side ? -1 : 1;
+        const x = (half - 1 + side) * 160;
+        visible.push({
+          n: leaf[side], selected: leaf.includes(page), depth: sign * dz / Math.abs(dx),
+          matrix: `matrix(${dir * dx},${dir * dz * sp},0,${cp},${x * dx},${top + x * dz * sp})`,
+          shade: .14 * (1 - Math.abs(dx)),
+        });
+      });
+      visible.sort((a, b) => a.depth - b.depth);
+      foldPanels.forEach(({ panel }, index) => {
+        panel.hidden = !visible.some(({ n }) => n === index + 1);
+      });
+      visible.forEach(({ n, selected, matrix, shade }, depth) => {
+        const { panel, target, dim, tick } = foldPanels[n - 1];
+        panel.style.transform = matrix;
+        panel.style.zIndex = depth;
+        dim.style.opacity = shade;
+        tick.hidden = !selected;
+        target.setAttribute('aria-pressed', String(selected));
+      });
+      foldHinge.style.transform = `translateY(${top}px)`;
+      foldHinge.style.height = `${225 * cp}px`;
+      foldHinge.style.zIndex = visible.length;
+      const reach = 21 * ca, rise = 21 * sa;
+      byId('fold-profile').setAttribute('d', `M${-reach} ${rise} L0 0 L${reach} ${rise}`);
+      foldAngle.value = angle;
+      byId('fold-degrees').value = `${angle}°`;
+      const pose = angle === 0 ? 'Open' : angle === 180 ? 'Closed' : 'Part folded';
+      foldAngle.setAttribute('aria-valuetext', `${angle} degrees, ${pose.toLowerCase()}`);
+      byId('fold-view-title').textContent = `${sheets[sheet].name} sheet`;
+      const faces = visible.map(({ n }) => n).join(', ');
+      byId('fold-note').textContent = `${pose} · ${faces ? `Visible pages ${faces}` : 'Edge-on'} · ${leafDescription()}`;
+      foldWindow.toggleAttribute('data-hide-folios', !byId('show-folios').checked);
+    }
+
+    function leafDescription() {
+      const peer = pageLocation[active.page].peer;
+      return `Leaf ${Math.min(active.page, peer)} ↔ ${Math.max(active.page, peer)}`;
+    }
+
+    function renderReader() {
+      const { page } = active;
+      const pair = readingOrder.find(spread => spread.includes(page));
+      byId('reader-paper').innerHTML = pair.map(n => `<div class="reader-leaf">${pageArtwork(n)}
+        ${n === page ? '<span class="leaf-tick" aria-hidden="true"></span>' : ''}</div>`).join('');
+      byId('reader-caption').textContent = pair.length === 1 ? `${page === 1 ? 'Front' : 'Back'} cover · ${page}` : `Pages ${pair.join(' | ')}`;
+      const { peer } = pageLocation[page];
+      byId('reader-note').textContent = `Page ${page} · Reverse ${peer} · ${pair.length === 1 ? 'Cover' : `Faces ${pair.find(n => n !== page)}`}`;
+    }
+
+    let foldSize;
+    function sizeFoldScene() {
+      if (!foldSize) return;
+      const p = foldPose.pitch * degrees;
+      const height = 225 * Math.cos(p) + 320 * Math.abs(Math.sin(p)) + 12;
+      foldScene.style.setProperty('--scene-scale', Math.min(foldSize.width / 344, foldSize.height / height));
+    }
+    new ResizeObserver(([{ contentRect }]) => {
+      foldSize = contentRect;
+      sizeFoldScene();
+    }).observe(foldWindow);
+
+    function orbit(yaw, pitch) {
+      foldPose.yaw = ((yaw % 360) + 360) % 360;
+      foldPose.pitch = clamp(pitch, -55, 55);
+      sizeFoldScene();
+      renderFold();
+    }
+
+    function beginPoseEdit(control, event) {
+      endPoseEdit(false);
+      const before = control === foldAngle
+        ? { angle: foldPose.angle } : { yaw: foldPose.yaw, pitch: foldPose.pitch };
+      poseEdit = { control, before, pointerId: event?.pointerId, x: event?.clientX, y: event?.clientY };
+      if (event) control.setPointerCapture(event.pointerId);
+    }
+
+    function endPoseEdit(restore) {
+      if (!poseEdit) return;
+      const { control, before, pointerId } = poseEdit;
+      poseEdit = undefined;
+      foldWindow.removeAttribute('data-dragging');
+      if (pointerId !== undefined && control.hasPointerCapture(pointerId)) control.releasePointerCapture(pointerId);
+      if (restore) {
+        if (control === foldWindow) {
+          orbit(before.yaw, before.pitch);
+          return;
+        }
+        foldPose.angle = before.angle;
+        renderFold();
+      }
+    }
+
+    function scrubFold(clientX) {
+      const { left, width } = foldAngle.getBoundingClientRect();
+      foldPose.angle = Math.round(clamp((clientX - left) / width, 0, 1) * 180);
+      renderFold();
+    }
+
+    for (const control of [foldAngle, foldWindow]) {
+      control.addEventListener('pointerdown', event => {
+        if (!event.isPrimary || event.button !== 0) return;
+        event.preventDefault();
+        control.focus({ preventScroll: true });
+        beginPoseEdit(control, event);
+        if (control === foldAngle) scrubFold(event.clientX);
+        else poseEdit.page = Number(event.target.closest('.page-hit')?.dataset.page);
+      });
+      control.addEventListener('pointermove', event => {
+        if (poseEdit?.control !== control || poseEdit.pointerId !== event.pointerId) return;
+        if (control === foldAngle) scrubFold(event.clientX);
+        else {
+          const dx = event.clientX - poseEdit.x, dy = event.clientY - poseEdit.y;
+          if (!poseEdit.moved && Math.hypot(dx, dy) < 4) return;
+          poseEdit.moved = true;
+          foldWindow.dataset.dragging = '';
+          orbit(poseEdit.before.yaw + dx * .65, poseEdit.before.pitch + dy * .45);
+        }
+      });
+      control.addEventListener('pointerup', event => {
+        if (poseEdit?.control !== control || poseEdit.pointerId !== event.pointerId) return;
+        const { page, moved } = poseEdit;
+        if (control === foldAngle) scrubFold(event.clientX);
+        endPoseEdit(false);
+        if (page && !moved && Number(document.elementFromPoint(event.clientX, event.clientY)?.dataset.page) === page) choosePage(page);
+      });
+      for (const type of ['pointercancel', 'lostpointercapture']) {
+        control.addEventListener(type, event => {
+          if (poseEdit?.control === control && poseEdit.pointerId === event.pointerId) endPoseEdit(true);
+        });
+      }
+      control.addEventListener('blur', () => {
+        if (poseEdit?.control === control) endPoseEdit(true);
+      });
+      control.addEventListener('keydown', event => {
+        if (event.target !== control) return;
+        const { key } = event;
+        if (key === 'Tab' && poseEdit?.control === control && poseEdit.pointerId === undefined) endPoseEdit(false);
+        if (key === 'Enter' && poseEdit?.control === control) {
+          event.preventDefault();
+          endPoseEdit(false);
+          return;
+        }
+        if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'].includes(key)) return;
+        if (control === foldWindow && key === 'End') return;
+        event.preventDefault();
+        if (poseEdit?.pointerId !== undefined) return;
+        if (poseEdit?.control !== control) beginPoseEdit(control);
+        const delta = key === 'ArrowRight' || key === 'ArrowUp' ? 5 : -5;
+        if (control === foldAngle) {
+          foldPose.angle = key === 'Home' ? 0 : key === 'End' ? 180 : clamp(foldPose.angle + delta, 0, 180);
+          renderFold();
+        } else if (key === 'Home') orbit(38, -19);
+        else if (key === 'ArrowLeft' || key === 'ArrowRight') orbit(foldPose.yaw + delta * 2, foldPose.pitch);
+        else orbit(foldPose.yaw, foldPose.pitch + delta);
+      });
+    }
+    foldAngle.addEventListener('input', () => {
+      foldPose.angle = foldAngle.valueAsNumber;
+      renderFold();
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && poseEdit) {
+        event.preventDefault();
+        endPoseEdit(true);
+      }
+    });
+    window.addEventListener('blur', () => endPoseEdit(true));
+    document.addEventListener('visibilitychange', () => { if (document.hidden) endPoseEdit(true); });
+    byId('orbit-left').onclick = () => orbit(foldPose.yaw - 30, foldPose.pitch);
+    byId('orbit-right').onclick = () => orbit(foldPose.yaw + 30, foldPose.pitch);
+    byId('orbit-reset').onclick = () => orbit(38, -19);
+    modeButtons.forEach(button => button.addEventListener('click', () => setMode(button.dataset.mode)));
+    selectFace(0, 0);
+    motionPreference.addEventListener('change', () => {
+      if (motionPreference.matches && turn?.animation) finishTurn();
+    });
+    if (embedded) {
+      StudioApp.connect({
+        id: 'fold-proof',
+        onState({ active, visible }) {
+          canAnimate = active && visible;
+          if (!canAnimate) {
+            finishTurn();
+            endPoseEdit(true);
+          }
+        },
+      });
+    }
+  </script>
+</body>
 </html>

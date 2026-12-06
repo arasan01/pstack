@@ -1,101 +1,821 @@
 <!doctype html>
-<html lang="en" data-set="paper" data-tool="shelf-plan">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Shelf plan · Interface studies</title>
-    <link rel="stylesheet" href="studio/studio.css" />
-    <style>
-      :root {
-        --paper: #fffaf0;
-        --ground: #ebe2d3;
-        --ink: #302827;
-        --soft: #f1e4cc;
-        --accent: #813f25;
-        --display: Georgia, serif;
-      }
-      .shelf {
-        height: 100px;
-        display: flex;
-        align-items: end;
-        gap: 3.333%;
-        border-bottom: 7px solid #816950;
-        background: linear-gradient(#efe6d2, #f8f1df);
-      }
-      .shelf span {
-        height: 56px;
-        display: grid;
-        place-items: center;
-        border-radius: 12% 12% 40% 40%;
-        background: #995744;
-        color: white;
-        font-family: Georgia, serif;
-      }
-    </style>
-    <link rel="stylesheet" href="studio/finish.css" />
-  </head>
-  <body>
-    <main>
-      <header>
-        <div>
-          <p>Ceramics studio</p>
-          <h1>Shelf plan</h1>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shelf Plan · Interface Studio</title>
+<script>
+  const embedded = self !== top && new URLSearchParams(location.search).get('studio') === '1';
+  if (embedded) document.documentElement.dataset.studio = '';
+</script>
+<style>
+  :root {
+    color-scheme:light;
+    --paper:#fbfaf7; --ink:#252722; --muted:#595c53; --rule:#d3d1c8;
+    --primary:var(--ink);
+    --bench:#f2f0e9; --field:#ecece5; --selection:#e4edf0; --accent:#24546a;
+    --warning:#922f27; --hatch:#f7e7dc; --timber:#c7aa81; --hardware:#646c61;
+    --tool:36px; --radius:4px; --measure:11px; --edit-motion:145ms;
+    background:var(--paper); color:var(--ink); font:13px/1.35 system-ui,sans-serif;
+  }
+  * { box-sizing:border-box }
+  body,h1,h2,p,figure { margin:0 }
+  [hidden],html[data-studio] [data-standalone-only] { display:none!important }
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
+  :focus-visible { outline:2px solid var(--ink); outline-offset:1px; z-index:2 }
+  button,select,input { font:inherit; color:inherit; min-width:0 }
+  button { border:0; border-radius:var(--radius); background:none; cursor:pointer; padding:0 6px; font-weight:600; min-height:var(--tool) }
+  button:hover:not(:disabled) { background:var(--field) }
+  button:active:not(:disabled) { box-shadow:inset 0 0 0 1px var(--muted) }
+  button[aria-pressed=true] { color:var(--accent); background:var(--selection); box-shadow:inset 0 -2px var(--accent) }
+  button:disabled { color:var(--muted); opacity:.65; cursor:default }
+  select,input { background:var(--paper); border:1px solid var(--rule); border-radius:var(--radius); min-height:32px }
+  output,input,.level-no { font-variant-numeric:tabular-nums }
+  .shell { height:100dvh; min-height:420px; display:grid; grid-template-rows:52px minmax(0,1fr) }
+  html[data-studio] .shell { min-height:350px; grid-template-rows:minmax(0,1fr) }
+  .mast { display:flex; justify-content:space-between; align-items:center; padding-inline:14px; border-bottom:1px solid var(--rule) }
+  .mast h1 { font-size:20px; font-weight:650 }
+  .mast a { color:var(--muted); text-underline-offset:3px }
+  main { min-width:0; min-height:0; display:grid; grid-template-columns:110px minmax(0,1fr) 260px; grid-template-areas:'levels workspace tools' }
+  .levels { grid-area:levels; padding:10px 8px; display:grid; align-content:start; gap:3px; border-right:1px solid var(--rule) }
+  .levels h2,.tray h2 { margin:0 4px 5px; font-size:12px; font-weight:650 }
+  .level { display:grid; grid-template-columns:auto 1fr; align-items:center; gap:7px; text-align:left; min-height:48px; padding:4px 6px }
+  .level-no { white-space:nowrap }
+  .mini { display:block; width:100%; height:auto; overflow:visible }
+  .mini rect { fill:var(--hardware) }
+  .mini path { stroke:var(--hardware); stroke-width:1.7 }
+  .level[aria-pressed=true] .mini path { stroke:var(--accent) }
+  .workspace { grid-area:workspace; display:grid; grid-template-rows:44px minmax(0,1fr) 70px; min-width:0; min-height:0 }
+  .viewbar { display:flex; align-items:center; gap:5px; min-width:0; padding-inline:8px; border-bottom:1px solid var(--rule) }
+  .views,.orbit-controls { display:flex; align-items:center }
+  .views button { min-width:46px }
+  .icon { min-width:34px; font-size:16px }
+  .icon svg { display:block; width:17px; height:17px; margin:auto; fill:none; stroke:currentColor; stroke-width:1.55; stroke-linecap:round; stroke-linejoin:round }
+  .orbit-controls { border-left:1px solid var(--rule); padding-left:4px }
+  .bay { margin-left:auto; padding-left:4px; color:var(--muted); white-space:nowrap; font-size:11px }
+  .stage { min-height:0; position:relative; isolation:isolate; background:var(--field) }
+  canvas { display:block; width:100%; height:100%; touch-action:none; user-select:none }
+  canvas:focus-visible { outline-offset:-3px }
+  .stage-note { position:absolute; left:9px; bottom:5px; color:var(--muted); font-size:11px; pointer-events:none }
+  .measurements { display:grid; grid-template-columns:1fr 1fr; gap:14px; padding:7px 10px 8px; border-top:1px solid var(--rule) }
+  .axis { min-width:0; display:grid; grid-template-rows:auto auto 13px; gap:2px; align-content:center }
+  .axis p { display:flex; align-items:baseline; gap:3px 6px; flex-wrap:wrap; font-size:var(--measure); line-height:1.2 }
+  .axis strong { font-weight:650 }
+  .axis .unit { color:var(--muted) }
+  .axis .reading { font-weight:650; white-space:nowrap }
+  .axis .after { color:var(--accent) }
+  .axis .after[data-warning] { color:var(--warning) }
+  .scale { position:relative; height:13px; color:var(--muted); margin-inline:1px 3px; --limit:85% }
+  .scale::before { content:''; position:absolute; inset:0 auto 0 0; width:var(--limit); border-inline:1px solid currentColor; border-top:1px solid currentColor; background:repeating-linear-gradient(90deg,transparent 0 calc(25% - 1px),var(--rule) calc(25% - 1px) 25%) top/100% 3px no-repeat }
+  .scale i { display:block; position:absolute; top:5px; height:2px; left:var(--left); width:var(--span); color:var(--ink); border-top:2px solid }
+  .scale i+i { top:10px; color:var(--accent); border-top-style:dashed }
+  .scale i[data-over] { top:7px; height:6px; color:var(--warning); border:1px solid; background:repeating-linear-gradient(135deg,currentColor 0 1px,var(--hatch) 1px 4px) }
+  .tools { grid-area:tools; min-width:0; min-height:0; display:flex; flex-direction:column; border-left:1px solid var(--rule); background:var(--bench) }
+  .tray { padding:9px 8px 10px; border-bottom:1px solid var(--rule) }
+  .samples { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:2px }
+  .sample { display:grid; align-content:center; justify-items:center; min-height:68px; font-size:11px; line-height:1.1; padding:3px 0; cursor:grab; touch-action:none }
+  .sample svg { display:block; width:32px; height:27px; margin-bottom:2px; pointer-events:none }
+  .sample span,.sample small { white-space:nowrap }
+  .sample small { font-size:10px; font-weight:500; color:var(--muted); margin-top:2px }
+  .edit { padding:7px 8px; display:grid; grid-template-rows:34px 36px; gap:4px; min-width:0 }
+  .inspect,.commands,.coordinates { display:flex; align-items:center; gap:4px; min-width:0 }
+  .inspect select { width:100%; padding-inline:3px; text-overflow:ellipsis }
+  .coordinates input { width:39px; padding:0 2px 0 4px; appearance:textfield }
+  .coordinates input::-webkit-inner-spin-button { appearance:none }
+  .coordinates label { display:flex; align-items:center; gap:2px; font-size:11px; font-weight:650 }
+  .coordinates .icon { font-size:13px; min-width:50px; padding:0 3px; white-space:nowrap }
+  .commands button { padding-inline:9px }
+  .commands .primary { color:var(--paper); background:var(--primary); margin-left:auto; min-width:68px }
+  .commands .primary:hover:not(:disabled) { background:var(--accent) }
+  .commands .primary:disabled { background:var(--selection); color:var(--muted) }
+  .piece-spec { font-size:11px; color:var(--muted); padding:1px 9px 5px; min-height:20px }
+  .workspace-help { color:var(--muted); margin:auto 9px 10px; padding-top:12px; font-size:11px }
+  @media(max-width:730px) {
+    main { grid-template-columns:minmax(0,1fr); grid-template-rows:36px minmax(166px,1fr) auto; grid-template-areas:'levels' 'workspace' 'tools' }
+    .levels { grid-template-columns:repeat(4,minmax(0,1fr)); padding:0 5px; border-right:0; border-bottom:1px solid var(--rule) }
+    .levels h2,.tray h2,.workspace-help,.piece-spec { display:none }
+    .level { min-height:35px; padding:3px 5px; gap:3px; font-size:11px }
+    .mini { max-width:54px }
+    .workspace { grid-template-rows:36px minmax(0,1fr) 51px }
+    .viewbar { padding-inline:5px }
+    .measurements { gap:10px; padding:3px 7px 4px }
+    .axis { gap:2px }
+    .tools { border-left:0; border-top:1px solid var(--rule) }
+    .tray { padding:1px 5px 2px }
+    .samples { grid-template-columns:repeat(8,minmax(0,1fr)); gap:1px }
+    .sample { min-height:43px; font-size:10px }
+    .sample svg { width:24px; height:15px; margin-bottom:1px }
+    .sample small { margin-top:1px; font-size:9px }
+    .edit { padding:1px 5px 2px; grid-template-rows:32px 36px; gap:0 }
+  }
+  @media(max-height:430px) and (min-width:731px) { .workspace-help,.piece-spec { display:none } }
+  @media(max-width:350px) { .stage-note { font-size:10px } }
+  @media(forced-colors:active) {
+    button[aria-pressed=true] { border-bottom:2px solid Highlight }
+    .scale i[data-over] { forced-color-adjust:none; color:CanvasText; background:repeating-linear-gradient(135deg,CanvasText 0 1px,Canvas 1px 4px) }
+    .commands .primary:not(:disabled) { border:1px solid ButtonText }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="mast" data-standalone-only><h1>Shelf Plan</h1><a href="index.html">All interface studies</a></header>
+  <main aria-label="Shelf Plan">
+    <nav id="levels" class="levels" aria-label="Shelf levels"><h2>Bay A</h2></nav>
+    <section class="workspace" aria-label="Shelf work area">
+      <div class="viewbar" role="group" aria-label="Camera">
+        <button class="icon" id="previous" type="button" aria-label="Previous view" title="Previous view"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 4 3 9l5 5M3 9h9a4 4 0 0 1 0 8"/></svg></button>
+        <div class="views" id="views" role="group" aria-label="Projection">
+          <button type="button" data-view="3D" aria-pressed="true">3D</button><button type="button" data-view="Front" aria-pressed="false">Front</button><button type="button" data-view="Top" aria-pressed="false">Top</button>
         </div>
-      </header>
-      <section class="surface" aria-label="Shelf plan">
-        <h2>Will the next piece fit on this display shelf?</h2>
-        <div class="stage">
-          <div class="shelf" id="pieces" aria-label="Occupied shelf width"></div>
+        <div class="orbit-controls" role="group" aria-label="Orbit">
+          <button type="button" class="icon" id="orbit-left" aria-label="Orbit left" title="Orbit left">‹</button><button type="button" class="icon" id="orbit-right" aria-label="Orbit right" title="Orbit right">›</button>
         </div>
-        <div class="controls">
-          <label
-            >Piece
-            <select id="piece">
-              <option value="18">Bowl · 18 cm</option>
-              <option value="12">Cup · 12 cm</option>
-              <option value="26">Platter · 26 cm</option>
-            </select></label
-          ><button id="add" class="primary">Place piece</button
-          ><button id="undo">Remove last</button>
-        </div>
-        <output id="result" aria-live="polite"></output>
+        <span class="bay" id="bay">A01</span>
+      </div>
+      <figure class="stage">
+        <canvas id="scene" tabindex="0" aria-label="Shelf model" aria-describedby="scene-keys">Use the shelf controls, piece selector, and coordinate fields to edit the shelf.</canvas>
+        <figcaption class="stage-note" id="stage-note" aria-hidden="true"></figcaption>
+      </figure>
+      <div class="measurements" id="measurements" aria-label="Shelf fit"></div>
+    </section>
+    <section class="tools" aria-label="Ceramic placement">
+      <section class="tray" aria-label="Profiles">
+        <h2>Profiles</h2>
+        <div class="samples" id="catalog" role="group" aria-label="Ceramic profiles"></div>
       </section>
-      <footer><a href="index.html">All interface studies</a></footer>
-    </main>
-    <script>
-      const byId = (id) => document.getElementById(id);
-      const widths = [];
-      function layout() {
-        const used = widths.reduce((sum, w) => sum + w, 0) + Math.max(0, widths.length - 1) * 2;
-        const remaining = 60 - used,
-          next = Number(byId("piece").value) + (widths.length ? 2 : 0);
-        byId("pieces").replaceChildren();
-        widths.forEach((w) => {
-          const item = document.createElement("span");
-          item.style.width = (w / 60) * 100 + "%";
-          item.textContent = w;
-          byId("pieces").append(item);
-        });
-        byId("add").disabled = next > remaining;
-        byId("undo").disabled = !widths.length;
-        byId("result").textContent =
-          remaining +
-          " cm free of 60 · " +
-          (next > remaining
-            ? "Next piece is " + (next - remaining) + " cm too wide."
-            : "Next piece fits.") +
-          " Allow 2 cm between pieces.";
+      <div class="edit">
+        <div class="inspect">
+          <label class="sr" for="contents">Inspect committed ceramic</label>
+          <select id="contents" aria-label="Inspect committed ceramic"></select>
+          <div class="coordinates" id="coordinates" hidden>
+            <label title="Left edge in centimeters">X <input id="x" type="number" step="1" min="0" max="62" inputmode="numeric" aria-label="X in centimeters"></label>
+            <label title="Front edge in centimeters">D <input id="z" type="number" step="1" min="0" max="22" inputmode="numeric" aria-label="Depth in centimeters"></label>
+            <button type="button" class="icon" id="rotate" title="Rotate 90 degrees" aria-label="Rotate 90 degrees">↻ 0°</button>
+          </div>
+        </div>
+        <div class="commands" role="group" aria-label="Placement commands">
+          <button type="button" id="move" hidden>Move</button>
+          <button type="button" id="remove" hidden>Remove</button>
+          <button type="button" id="cancel" hidden>Cancel</button>
+          <button type="button" id="undo">Undo</button>
+          <button type="button" id="add" class="primary" aria-describedby="fit-status">Place</button>
+        </div>
+      </div>
+      <p class="piece-spec" id="piece-spec"></p>
+      <p class="workspace-help">Pick a profile, then position it on the shelf. Drag the 3D background to orbit.</p>
+      <p class="sr" id="scene-keys">With the model focused, use arrow keys to move a draft by one centimeter or to orbit when there is no draft. Enter commits. Escape cancels. Hold Alt and drag to orbit from anywhere in 3D. Command or Control plus Z undoes the last placement edit.</p>
+      <span class="sr" id="fit-status"></span><span class="sr" id="announcement" role="status"></span>
+    </section>
+  </main>
+</div>
+<script src="studio/app-bridge.js"></script>
+<script>
+(() => {
+  const el = id => document.getElementById(id);
+  const width = 60, depth = 22, gap = 2;
+  const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+  const profile = (name, short, tag, w, d, h, finish, color, glaze, foot, rings, handle) =>
+    ({name, short, tag, w, d, h, finish, color, glaze, foot, rings, handle});
+  // Pairs describe radius and height, from the foot up over the lip and down into the opening.
+  const profiles = {
+    bowl: profile('Bowl','Bowl','B',18,18,6,'Celadon',[130,145,123],.52,.47,[[.43,0],[.49,.11],[.55,.15],[.73,.34],[.91,.64],[1,.94],[.99,1],[.92,1],[.90,.92],[.79,.65],[.61,.39],[.42,.27],[0,.26]]),
+    cup: profile('Cup','Cup','C',12,9,9,'Honey glaze',[204,159,103],.65,.61,[[.57,0],[.64,.06],[.70,.12],[.88,.56],[1,.95],[.98,1],[.84,1],[.82,.93],[.73,.55],[.54,.17],[0,.16]],{body:.75,cx:8.4,y:.51,rx:2.91,ry:.24,r:.69}),
+    platter: profile('Platter','Platter','P',26,16,3.1,'Smoked stoneware',[108,99,91],.30,.42,[[.40,0],[.43,.13],[.54,.17],[.81,.51],[.99,.84],[1,.94],[.98,1],[.92,.98],[.89,.89],[.79,.68],[.68,.42],[.54,.36],[0,.36]]),
+    pitcher: profile('Pitcher','Pitcher','J',15,11,13.5,'Iron slip',[181,108,78],.55,.56,[[.56,0],[.67,.05],[.82,.12],[.92,.27],[.91,.47],[.79,.63],[.64,.75],[.69,.91],[.66,1],[.57,.98],[.52,.88],[.56,.74],[.58,.62],[.49,.39],[0,.23]],{body:.77,cx:10.8,y:.59,rx:3.27,ry:.29,r:.91}),
+    vase: profile('Bud vase','Vase','V',10,10,13,'Raku',[148,108,82],.23,.58,[[.54,0],[.64,.05],[.82,.15],[.98,.30],[1,.42],[.86,.55],[.63,.65],[.40,.78],[.35,.86],[.39,.98],[.35,1],[.25,1],[.24,.90],[.24,.78],[0,.73]]),
+    crock: profile('Utensil crock','Crock','K',16,16,12,'Oat glaze',[191,170,140],.38,.83,[[.81,0],[.86,.06],[.92,.09],[.96,.38],[.98,.72],[1,.94],[.98,1],[.88,1],[.86,.95],[.84,.69],[.79,.18],[0,.14]]),
+    dish: profile('Pinch dish','Dish','D',9,8,2.4,'Ash glaze',[159,146,114],.30,.48,[[.46,0],[.51,.11],[.65,.20],[.92,.67],[1,.91],[.98,1],[.87,1],[.82,.82],[.70,.47],[.46,.32],[0,.31]]),
+    bottle: profile('Oil bottle','Bottle','O',8,8,16,'Olive glaze',[108,126,106],.55,.79,[[.75,0],[.91,.06],[1,.14],[1,.53],[.96,.61],[.77,.69],[.38,.78],[.31,.83],[.32,.93],[.40,.96],[.38,1],[.24,1],[.22,.95],[.22,.83],[0,.80]])
+  };
+  let serial = 0;
+  const shelves = [[], ['pitcher','bottle','vase','crock'], ['bowl','cup','cup','dish'], ['platter','bowl','dish']].map(kinds => {
+    let x = 0;
+    return kinds.map(kind => {
+      const piece = {id:++serial, kind, x, z:0, turn:0};
+      x += profiles[kind].w + gap;
+      return piece;
+    });
+  });
+  const size = ({kind,turn}) => {
+    const {w,d} = profiles[kind];
+    return turn % 180 ? {w:d,d:w} : {w,d};
+  };
+  const bounds = piece => {
+    const {w,d} = size(piece);
+    return {left:piece.x, front:piece.z, right:piece.x+w, back:piece.z+d};
+  };
+  const tag = ({kind,id}) => `${profiles[kind].tag}${String(id).padStart(2,'0')}`;
+  const edge = (items, axis) => items.reduce((end,piece) => Math.max(end,bounds(piece)[axis]),0);
+  const inspected = () => shelves[level].find(piece => piece.id === selected);
+  function fit(piece, items) {
+    const box = bounds(piece);
+    const conflict = items.find(other => {
+      if (piece.id === other.id) return false;
+      const b = bounds(other);
+      return box.right+gap>b.left && b.right+gap>box.left && box.back+gap>b.front && b.back+gap>box.front;
+    });
+    return {x:Math.max(0,box.right-width),z:Math.max(0,box.back-depth),conflict};
+  }
+  const allowed = issue => !issue.x && !issue.z && !issue.conflict;
+  const appendX = items => items.length ? edge(items,'right')+gap : 0;
+  const draftAtEnd = (kind,items) => ({id:serial+1,kind,x:appendX(items),z:0,turn:0,mode:'add',atEnd:true});
+
+  const history = [], views = [];
+  let level = 0, selected = null, draft = null, camera = {view:'3D',yaw:-18,pitch:23};
+  let active = !embedded, visible = !embedded, gesture = null, motion = null, pendingFrame = 0;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const canvas = el('scene'), context = canvas.getContext('2d', {alpha:false});
+  const colors = getComputedStyle(document.documentElement);
+  const rgb = token => colors.getPropertyValue(token).trim().slice(1).match(/../g).map(n => parseInt(n,16));
+  const field = rgb('--field'), deckColor = rgb('--timber'), metal = rgb('--hardware');
+  const blue = rgb('--accent'), red = rgb('--warning'), hatch = rgb('--hatch');
+  const tau = Math.PI*2, radians = angle => angle*tau/360;
+  const norm = (x,y,z) => {const length = Math.hypot(x,y,z) || 1; return [x/length,y/length,z/length]};
+  const dot = (a,b) => a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+  const light = norm(-.53,.79,-.31);
+  const workRange = {right:70,back:28};
+
+  function lens(w,h,range,ratio) {
+    const perspective = camera.view === '3D', front = camera.view === 'Front';
+    const yaw = radians(perspective ? camera.yaw : 0);
+    const pitch = radians(perspective ? camera.pitch : front ? 0 : 90);
+    const ca = Math.cos(yaw), sa = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+    const right = [ca,0,sa], up = [-sa*sp,cp,ca*sp], toward = [sa*cp,sp,-ca*cp];
+    const cx = 32, cy = 4, cz = 12, distance = 145;
+    let left = Infinity, top = Infinity, rightmost = -Infinity, bottom = -Infinity;
+    let scale = 1, shiftX = 0, shiftY = 0;
+    function project(x,y,z) {
+      x -= cx; y -= cy; z -= cz;
+      const d = distance-(x*toward[0]+y*toward[1]+z*toward[2]);
+      const s = perspective ? scale*distance/d : scale;
+      return [shiftX+(x*right[0]+z*right[2])*s,shiftY-(x*up[0]+y*up[1]+z*up[2])*s,perspective ? 1/d : -d];
+    }
+    function include(x,y,z) {
+      const [u,v] = project(x,y,z);
+      left = Math.min(left,u); top = Math.min(top,v); rightmost = Math.max(rightmost,u); bottom = Math.max(bottom,v);
+    }
+    for (const x of [0,width]) for (const z of [0,depth]) include(x,-2.49,z);
+    for (const x of [6,54]) {
+      for (const z of [1,21]) include(x,-3.25,z);
+      for (const z of [19.7,21]) include(x,-8.7,z);
+    }
+    for (const x of [0,range.right]) for (const z of [0,range.back]) {
+      include(x,0,z);
+      include(x,range.high,z);
+    }
+    const topInset = Math.min(4*ratio,h*.08), bottomInset = Math.min(16*ratio,h*.2);
+    scale = Math.min(w*.92/(rightmost-left),(h-topInset-bottomInset)/(bottom-top));
+    shiftX = (w-(left+rightmost)*scale)/2;
+    shiftY = (h+topInset-bottomInset-(top+bottom)*scale)/2;
+    function floor(x,y) {
+      const u = (x-shiftX)/scale, v = (shiftY-y)/scale;
+      if (front) return v+cy>=-2.8 && v+cy<=3.0 ? [cx+u,null] : null;
+      const eye = [cx,cy,cz].map((value,i) => value+toward[i]*distance+(perspective ? 0 : right[i]*u+up[i]*v));
+      const ray = toward.map((value,i) => -value*distance+(perspective ? right[i]*u+up[i]*v : 0));
+      const t = -eye[1]/ray[1];
+      return t>=0 ? [eye[0]+t*ray[0],eye[2]+t*ray[2]] : null;
+    }
+    return {project,floor,half:norm(light[0]+toward[0],light[1]+toward[1],light[2]+toward[2])};
+  }
+  function builder() {
+    const faces = [];
+    function quad(a,b,c,d,color,glaze=0) {
+      const x = b.map((v,i) => v-a[i]), y = c.map((v,i) => v-a[i]);
+      const normal = norm(x[1]*y[2]-x[2]*y[1],x[2]*y[0]-x[0]*y[2],x[0]*y[1]-x[1]*y[0]);
+      faces.push({a,b,c,d,normal,color,glaze});
+    }
+    function block(x,y,z,w,h,d,color) {
+      const a=[x,y,z], b=[x+w,y,z], c=[x+w,y,z+d], e=[x,y,z+d];
+      const A=[x,y+h,z], B=[x+w,y+h,z], C=[x+w,y+h,z+d], E=[x,y+h,z+d];
+      quad(A,E,C,B,color); quad(a,b,c,e,color); quad(a,A,B,b,color); quad(e,c,C,E,color);
+      quad(a,e,E,A,color); quad(b,B,C,c,color);
+    }
+    return {faces,quad,block};
+  }
+  const bench = (() => {
+    const m = builder();
+    m.block(0,-2.25,0,width,2.25,depth,deckColor);
+    m.block(.1,-2.49,.12,59.8,.24,21.76,[126,105,81]);
+    const grain = (x,z,x2,z2,t,y,v) => m.quad([x,y,z],[x2,y,z2],[x2,y,z2+t],[x,y,z+t],deckColor.map(n=>n+v));
+    for (let i=0;i<38;i++) {
+      const z=.28+i*.55, offset=(i*23%17)/10;
+      grain(.22+offset,z,59.5-offset,z+Math.sin(i*9)*.12,.038,.008,i%3===0 ? -14 : 8);
+    }
+    for (let i=0;i<9;i++) {
+      const y = -.22-i*.21;
+      const col = deckColor.map(n=>n+(i%3 ? 8 : -18));
+      m.quad([.2,y-.038,-.006],[.2,y,-.006],[59.8,y,-.006],[59.8,y-.038,-.006],col);
+    }
+    for (const x of [6,51.5]) {
+      m.block(x,-3.25,1,2.5,.76,20,metal);
+      m.block(x,-8.7,19.7,2.5,5.45,1.2,metal);
+      const a=[x,-3.2,7], b=[x,-3.2,12], c=[x,-8.7,19.7], d=[x,-6.7,19.7];
+      const far = v => [v[0]+2.5,v[1],v[2]];
+      m.quad(a,d,c,b,metal); m.quad(far(a),far(b),far(c),far(d),metal);
+      m.quad(a,b,far(b),far(a),metal); m.quad(a,far(a),far(c),c,metal);
+    }
+    for (let i=0;i<=width;i+=2) {
+      const x=Math.min(59.91,i), z=i%10===0 ? 1.2 : .5;
+      m.quad([x,.03,.04],[x,.03,z],[x+.085,.03,z],[x+.085,.03,.04],[129,112,90]);
+    }
+    return m.faces;
+  })();
+  function ceramic(f,kind) {
+    const m = builder(), segments = 48, body = f.w*(f.handle?.body ?? 1);
+    const ring = ([r,y],angle) => {
+      const forward = Math.max(0,-Math.sin(angle));
+      const spout = kind==='pitcher' ? forward**14 * Math.max(0,(y-.76)/.24) : 0;
+      const scallop = kind==='dish' ? (1+.025*Math.cos(3*angle)*y)/1.025 : 1;
+      return [body*(1+r*Math.cos(angle)*scallop)/2,(y-.05*spout)*f.h,f.d*(.5 + r*Math.sin(angle)*scallop*(kind==='pitcher' ? .43 : .5)-.11*spout)];
+    };
+    const rings = f.rings.map(pair => Array.from({length:segments},(_,i)=>ring(pair,i*tau/segments)));
+    for (let j=0;j<rings.length-1;j++) {
+      const lower = rings[j], upper = rings[j+1];
+      const color = j<2 ? f.color.map(n=>n*.83+24) : f.color;
+      for (let i=0;i<segments;i++) {
+        const n=(i+1)%segments;
+        m.quad(lower[i],upper[i],upper[n],lower[n],color,f.glaze);
       }
-      byId("piece").onchange = layout;
-      byId("add").onclick = () => {
-        widths.push(Number(byId("piece").value));
-        layout();
-      };
-      byId("undo").onclick = () => {
-        widths.pop();
-        layout();
-      };
-      layout();
-    </script>
-  </body>
+    }
+    if (f.handle) {
+      const {cx,y,rx,ry,r}=f.handle;
+      const point = (a,b) => [cx+(rx+r*Math.cos(b))*Math.cos(a),f.h*y+(ry*f.h+r*Math.cos(b))*Math.sin(a),f.d/2+r*Math.sin(b)];
+      for(let i=0;i<32;i++) for(let j=0;j<10;j++) {
+        const a=i*tau/32, A=(i+1)*tau/32, b=j*tau/10, B=(j+1)*tau/10;
+        m.quad(point(a,b),point(A,b),point(A,B),point(a,B),f.color,f.glaze);
+      }
+    }
+    return m.faces;
+  }
+  const meshes = Object.fromEntries(Object.entries(profiles).map(([kind,f]) => [kind,ceramic(f,kind)]));
+
+  let pixelW = 0, pixelH = 0, frame, zbuffer, ids, solid, projection;
+  const PICK_DECK = -1, PICK_DRAFT = -2, PICK_BACKGROUND = 0;
+  function triangle(a,b,c,color,id,alpha) {
+    const minX=Math.max(0,Math.floor(Math.min(a[0],b[0],c[0]))), maxX=Math.min(pixelW-1,Math.ceil(Math.max(a[0],b[0],c[0])));
+    const minY=Math.max(0,Math.floor(Math.min(a[1],b[1],c[1]))), maxY=Math.min(pixelH-1,Math.ceil(Math.max(a[1],b[1],c[1])));
+    const dx=b[0]-a[0], dy=b[1]-a[1], ex=c[0]-a[0], ey=c[1]-a[1], det=dx*ey-dy*ex;
+    if (Math.abs(det)<.00001) return;
+    const sx=ey/det, sy=-ex/det, tx=-dy/det, ty=dx/det, dz=b[2]-a[2], ez=c[2]-a[2];
+    const pixels = frame.data, inv = 1-alpha;
+    for (let y=minY;y<=maxY;y++) {
+      const offsetY=y+.5-a[1], offsetX=minX+.5-a[0];
+      let s=offsetX*sx+offsetY*sy, t=offsetX*tx+offsetY*ty, i=y*pixelW+minX;
+      for (let x=minX;x<=maxX;x++,i++,s+=sx,t+=tx) {
+        if (s<0 || t<0 || s+t>1) continue;
+        const z=a[2]+s*dz+t*ez;
+        if (z<=zbuffer[i]) continue;
+        zbuffer[i]=z;
+        if (id!==null) ids[i]=id;
+        const j=i*4;
+        pixels[j]=alpha===1 ? color[0] : color[0]*alpha+solid[j]*inv;
+        pixels[j+1]=alpha===1 ? color[1] : color[1]*alpha+solid[j+1]*inv;
+        pixels[j+2]=alpha===1 ? color[2] : color[2]*alpha+solid[j+2]*inv;
+        pixels[j+3]=255;
+      }
+    }
+  }
+  function mesh(faces,piece,id,{lift=0,tint=null,alpha=1}={}) {
+    const f = piece ? profiles[piece.kind] : null;
+    const turn = piece?.turn ?? 0;
+    function project([x,y,z]) {
+      if (!piece) return projection.project(x,y,z);
+      if (turn===90) return projection.project(piece.x+f.d-z,y+lift,piece.z+x);
+      if (turn===180) return projection.project(piece.x+f.w-x,y+lift,piece.z+f.d-z);
+      if (turn===270) return projection.project(piece.x+z,y+lift,piece.z+f.w-x);
+      return projection.project(piece.x+x,y+lift,piece.z+z);
+    }
+    for (const {a,b,c,d,normal,color,glaze} of faces) {
+      const [nx,ny,nz] = normal;
+      const n = turn===90 ? [-nz,ny,nx] : turn===180 ? [-nx,ny,-nz] : turn===270 ? [nz,ny,-nx] : normal;
+      const lit = .69+.31*Math.max(0,dot(n,light));
+      const gloss = glaze*Math.max(0,dot(n,projection.half))**(8+24*glaze);
+      const shade = color.map((channel,i) => (tint ? channel*.28+tint[i]*.72 : channel)*lit+gloss*79);
+      const A=project(a), B=project(b), C=project(c), D=project(d);
+      triangle(A,B,C,shade,id,alpha); triangle(A,C,D,shade,id,alpha);
+    }
+  }
+  function flat(a,b,c,d,color,id=PICK_DECK) {
+    const points=[a,b,c,d].map(v=>projection.project(...v));
+    triangle(points[0],points[1],points[2],color,id,1);
+    triangle(points[0],points[2],points[3],color,id,1);
+  }
+  function strip(x,z,w,d,y,color) { flat([x,y,z],[x+w,y,z],[x+w,y,z+d],[x,y,z+d],color); }
+  function footprint(piece,issue,mode) {
+    const {left:l,right:r,front:f,back:b}=bounds(piece);
+    const color = issue && !allowed(issue) ? red : blue;
+    const horizontal = (x,z,length) => strip(x,z,length,.15,.059,color);
+    const vertical = (x,z,length) => strip(x,z,.15,length,.06,color);
+    if (mode==='selection' || mode==='remove') {
+      for (const x of [l,r-2]) for (const z of [f,b-.15]) horizontal(x,z,2);
+      for (const x of [l,r-.15]) for (const z of [f,b-2]) vertical(x,z,2);
+      return;
+    }
+    for (let x=l;x<r;x+=1.5) for (const z of [f,b-.15]) horizontal(x,z,Math.min(.85,r-x));
+    for (let z=f;z<b;z+=1.5) for (const x of [l,r-.15]) vertical(x,z,Math.min(.85,b-z));
+    function overrun(x,z,w,d) {
+      strip(x,z,w,d,.043,hatch);
+      for (let t=.6;t<w+d;t+=1.1) {
+        const begin=Math.max(0,t-d), end=Math.min(w,t);
+        const begin2=Math.max(0,t+.19-d), end2=Math.min(w,t+.19);
+        flat([x+begin,.05,z+t-begin],[x+end,.05,z+t-end],[x+end2,.05,z+t+.19-end2],[x+begin2,.05,z+t+.19-begin2],red);
+      }
+    }
+    if (issue?.x) overrun(Math.max(width,l),f,Math.min(issue.x,r-l),b-f);
+    if (issue?.z && l<width) overrun(l,Math.max(depth,f),Math.min(width,r)-l,Math.min(issue.z,b-f));
+  }
+  function shadow(piece) {
+    const f=profiles[piece.kind], body=f.w*(f.handle?.body ?? 1);
+    const {w,d}=size(piece), offset=(f.w-body)/2;
+    const x=piece.x+w/2+(piece.turn===0 ? -offset : piece.turn===180 ? offset : 0);
+    const z=piece.z+d/2+(piece.turn===90 ? -offset : piece.turn===270 ? offset : 0);
+    const shadowW=piece.turn%180 ? f.d : body, shadowD=piece.turn%180 ? body : f.d;
+    for (let band=0;band<3;band++) {
+      const spread=f.foot*.5+.09-band*.035, y=.027+band*.004;
+      const shade=deckColor.map(n=>n*(.95-band*.058));
+      const center=projection.project(x,y,z);
+      let a=projection.project(x+shadowW*spread,y,z);
+      for (let i=1;i<=20;i++) {
+        const angle=i*tau/20;
+        const b=projection.project(x+shadowW*spread*Math.cos(angle),y,z+shadowD*spread*Math.sin(angle));
+        triangle(center,a,b,shade,PICK_DECK,1);
+        a=b;
+      }
+    }
+  }
+  function rangeFor(piece,trayKind) {
+    const box=piece && bounds(piece);
+    // Keep the fit fixed while normal-size pieces move, including their settling motion.
+    let high=11.3;
+    for (const item of shelves[level]) high=Math.max(high,profiles[item.kind].h+2.2);
+    if (piece) high=Math.max(high,profiles[piece.kind].h+2.2);
+    if (trayKind) high=Math.max(high,profiles[trayKind].h+2.2);
+    if (motion) high=Math.max(high,profiles[motion.to.kind].h+2.2);
+    return {right:Math.max(workRange.right,box ? box.right+1 : 0),back:Math.max(workRange.back,box ? box.back+1 : 0),high};
+  }
+  const duration = parseFloat(colors.getPropertyValue('--edit-motion'));
+  function pose(time) {
+    if (!motion || motion.level!==level) return null;
+    const t=clamp((time-motion.start)/duration,0,1);
+    const q=1-(1-t)**3;
+    return {piece:{...motion.to,x:motion.from.x+(motion.to.x-motion.from.x)*q,z:motion.from.z+(motion.to.z-motion.from.z)*q},
+      lift:motion.fromLift+(motion.toLift-motion.fromLift)*q, alpha:motion.fromAlpha+(motion.toAlpha-motion.fromAlpha)*q, done:t===1};
+  }
+  function draw(time) {
+    pendingFrame=0;
+    const rect=canvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const scale=Math.min(devicePixelRatio||1,1.35,960/rect.width,560/rect.height);
+    const w=Math.max(1,Math.round(rect.width*scale)), h=Math.max(1,Math.round(rect.height*scale));
+    if (w!==pixelW || h!==pixelH) {
+      canvas.width=pixelW=w; canvas.height=pixelH=h;
+      frame=context.createImageData(w,h); zbuffer=new Float64Array(w*h); ids=new Int32Array(w*h);
+      solid=new Uint8ClampedArray(frame.data.length);
+    }
+    const range=gesture?.range ?? rangeFor(draft);
+    projection=lens(w,h,range,scale);
+    zbuffer.fill(-Infinity); ids.fill(PICK_BACKGROUND);
+    const pixels=new Uint32Array(frame.data.buffer);
+    pixels.fill(0xff000000 | field[2]<<16 | field[1]<<8 | field[0]);
+    mesh(bench,null,PICK_DECK);
+    const items=shelves[level];
+    const issue=draft && draft.mode!=='remove' ? fit(draft,items) : null;
+    const chosen=inspected();
+    const animation=pose(time);
+    if (animation?.done) motion=null;
+    for (const piece of items) shadow(piece);
+    if (chosen) footprint(chosen,draft?.mode==='remove' ? {x:1} : null,draft?.mode==='remove' ? 'remove' : 'selection');
+    if (issue) footprint(draft,issue,'draft');
+    for (const piece of items) {
+      if (motion && piece.id===animation?.piece.id) mesh(meshes[piece.kind],animation.piece,piece.id,{lift:animation.lift});
+      else mesh(meshes[piece.kind],piece,piece.id);
+    }
+    if (motion?.retiring && animation) {
+      solid.set(frame.data);
+      mesh(meshes[animation.piece.kind],animation.piece,null,animation);
+    }
+    if (issue) {
+      solid.set(frame.data);
+      mesh(meshes[draft.kind],draft,PICK_DRAFT,{lift:.18,tint:allowed(issue) ? blue : red,alpha:.68});
+    }
+    context.putImageData(frame,0,0);
+    if (motion) requestDraw();
+  }
+  function requestDraw() { if (!pendingFrame) pendingFrame=requestAnimationFrame(draw); }
+  function screenPoint(event) {
+    const rect=canvas.getBoundingClientRect();
+    if (event.clientX<rect.left || event.clientX>=rect.right || event.clientY<rect.top || event.clientY>=rect.bottom) return null;
+    const x=(event.clientX-rect.left)*pixelW/rect.width, y=(event.clientY-rect.top)*pixelH/rect.height;
+    return {id:ids?.[Math.floor(y)*pixelW+Math.floor(x)] ?? 0,floor:projection?.floor(x,y)};
+  }
+  function deckTarget(point) {
+    const f=point?.floor;
+    return f && f[0]>=-.5 && f[0]<=width+.5 && (f[1]===null || (f[1]>=-.5 && f[1]<=depth+.5));
+  }
+
+  const catalog=el('catalog'), contents=el('contents'), controls=el('coordinates'), add=el('add');
+  const xInput=el('x'), zInput=el('z');
+  const shelfButtons=[], swatches=new Map();
+  const viewsButtons=el('views').querySelectorAll('button');
+  const axes = [['Width',width,'right'],['Depth',depth,'back']].map(([name,limit,axis]) => {
+    const group=document.createElement('div');
+    group.className='axis';
+    group.innerHTML=`<p><strong>${name}</strong><span class="unit">${limit} cm</span></p><p><output class="reading now"></output><output class="reading after"></output></p><div class="scale" aria-hidden="true"><i></i><i></i></div>`;
+    el('measurements').append(group);
+    return {group,limit,axis,now:group.querySelector('.now'),after:group.querySelector('.after'),scale:group.lastElementChild};
+  });
+  function showAxes(items,issue) {
+    for (const {limit,axis,now,after,scale} of axes) {
+      const used=edge(items,axis);
+      const survivors=draft ? items.filter(piece=>piece.id!==draft.id) : items;
+      const target=draft && draft.mode!=='remove' ? Math.max(edge(survivors,axis),bounds(draft)[axis]) : edge(survivors,axis);
+      const range=Math.max(axis==='right' ? workRange.right : workRange.back,target+1);
+      const percentage=n=>`${100*n/range}%`;
+      const over=target>limit;
+      const remaining=limit-used;
+      now.value=axis==='right' && !remaining ? 'Now Full' : `Now ${remaining} cm`;
+      after.hidden=!draft;
+      after.value=over ? `After ${target-limit} cm over` : axis==='right' && target===limit && (!issue || allowed(issue)) && draft?.mode!=='remove' ? 'After Exact fit' : `After ${limit-target} cm`;
+      after.toggleAttribute('data-warning',over || Boolean(issue?.conflict));
+      scale.style.setProperty('--limit',percentage(limit));
+      const [actual,projected]=scale.children;
+      actual.style.cssText=`--left:${percentage(used)};--span:${percentage(remaining)}`;
+      projected.hidden=!draft;
+      projected.style.cssText=`--left:${percentage(Math.min(target,limit))};--span:${percentage(Math.abs(target-limit))}`;
+      projected.toggleAttribute('data-over',over);
+    }
+  }
+  let listed;
+  function render() {
+    const items=shelves[level], picked=inspected();
+    const placing=draft && draft.mode!=='remove';
+    const issue=placing ? fit(draft,items) : null;
+    const target=draft || picked;
+    const valid=Boolean(draft && (!issue || allowed(issue)));
+    if (listed!==items) {
+      contents.replaceChildren(new Option(items.length ? 'Shelf contents' : 'Shelf empty',''), ...items.map(piece=>new Option(`${tag(piece)} ${profiles[piece.kind].name} · X${piece.x} D${piece.z}`,String(piece.id))));
+      contents.disabled=!items.length;
+      for (let i=0;i<shelves.length;i++) {
+        const parts=shelves[i].map(piece=>{
+          const box=bounds(piece);
+          const height=Math.max(2,profiles[piece.kind].h*.56);
+          return `<rect x="${box.left}" y="${11-height}" width="${box.right-box.left}" height="${height}" rx=".9"/>`;
+        });
+        shelfButtons[i].querySelector('.mini').innerHTML=`<path d="M0 12.5h60"/>${parts.join('')}`;
+      }
+      listed=items;
+    }
+    for (let i=0;i<shelfButtons.length;i++) shelfButtons[i].setAttribute('aria-pressed',String(level===i));
+    for (const [kind,button] of swatches) button.setAttribute('aria-pressed',String(draft?.mode==='add' && kind===draft.kind));
+    for (const button of viewsButtons) button.setAttribute('aria-pressed',String(camera.view===button.dataset.view));
+    el('previous').disabled=!views.length;
+    el('bay').textContent=`A0${level+1}`;
+    contents.value=selected ? String(selected) : '';
+    contents.hidden=Boolean(placing);
+    controls.hidden=!placing;
+    if (placing) {
+      if (document.activeElement!==xInput || xInput.value!=='') xInput.value=draft.x;
+      if (document.activeElement!==zInput || zInput.value!=='') zInput.value=draft.z;
+      el('rotate').textContent=`↻ ${draft.turn}°`;
+    }
+    el('move').hidden=Boolean(draft)||!picked;
+    el('remove').hidden=Boolean(draft)||!picked;
+    el('cancel').hidden=!draft;
+    el('undo').disabled=!history.length;
+    add.textContent=draft?.mode==='move' ? 'Apply move' : draft?.mode==='remove' ? 'Confirm removal' : 'Place';
+    add.disabled=!valid;
+    const issueText=issue && [issue.x && `${issue.x} cm over width`,issue.z && `${issue.z} cm over depth`,issue.conflict && `Keep 2 cm from ${tag(issue.conflict)}`].filter(Boolean).join(' · ');
+    const dimensions=target && size(target);
+    const shortSpec=target && `${tag(target)} ${profiles[target.kind].name} · ${dimensions.w} × ${dimensions.d} cm`;
+    el('stage-note').textContent=issue?.conflict ? `Keep 2 cm from ${tag(issue.conflict)}` : draft?.mode==='remove' ? `Remove ${tag(draft)}?` : shortSpec || (camera.view==='3D' ? 'Drag the background to orbit' : 'Pick a ceramic to inspect');
+    const spec=target ? `${tag(target)} ${profiles[target.kind].name} · ${size(target).w} × ${size(target).d} cm · ${profiles[target.kind].finish}` : '';
+    el('piece-spec').textContent=spec;
+    el('fit-status').textContent=target ? `${spec}. X ${target.x}, depth ${target.z} cm. ${issueText || (valid ? 'Ready to commit.' : '')}` : 'Select a profile or a committed ceramic.';
+    showAxes(items,issue);
+    requestDraw();
+  }
+  function announce(message) { el('announcement').textContent=message; }
+  function selectPiece(id) { selected=shelves[level].some(piece=>piece.id===id) ? id : null; draft=null; render(); }
+  function openLevel(next) {
+    if (next===level) return;
+    const carry=draft?.mode==='add' ? draft.kind : null;
+    level=next; selected=null; motion=null;
+    draft=carry ? draftAtEnd(carry,shelves[level]) : null;
+    render();
+  }
+  function newDraft(kind) { selected=null; draft=draftAtEnd(kind,shelves[level]); render(); }
+  function setCoordinate(axis,value) {
+    if (!draft || draft.mode==='remove' || !Number.isFinite(value)) return;
+    draft={...draft,[axis]:clamp(Math.round(value),0,axis==='x' ? width+gap : depth),atEnd:false};
+    render();
+  }
+  function startMotion(before,after) {
+    if (!active || !visible || reduced.matches) { motion=null; return; }
+    const now=performance.now(), current=pose(now), id=(after||before).id;
+    const handover=current?.piece.id===id && !current.done;
+    motion={level,start:now,from:handover ? current.piece : before||after,to:after||before,
+      fromLift:handover ? current.lift : before ? 0 : 1.9,toLift:after ? 0 : 2.2,
+      fromAlpha:handover ? current.alpha : 1,toAlpha:after ? 1 : 0,retiring:!after};
+  }
+  function commit() {
+    if (!draft) return;
+    const focusCommit=document.activeElement===add;
+    const prior=shelves[level], old=inspected();
+    if (draft.mode!=='remove' && !allowed(fit(draft,prior))) return;
+    releaseGesture();
+    const {id,kind,x,z,turn}=draft;
+    const next=draft.mode==='remove' ? null : {id,kind,x,z,turn};
+    if (draft.mode==='move' && old.x===x && old.z===z && old.turn===turn) { draft=null; render(); return; }
+    if (draft.mode==='add') serial=id;
+    history.push({level,prior,before:old,after:next});
+    shelves[level]=!old ? [...prior,next] : next ? prior.map(piece=>piece.id===id ? next : piece) : prior.filter(piece=>piece.id!==id);
+    selected=next?.id ?? null;
+    draft=null;
+    startMotion(old,next);
+    render();
+    if (focusCommit) (next ? contents : el('undo')).focus({preventScroll:true});
+    announce(`${tag(next||old)} ${!next ? 'removed' : old ? 'moved' : 'placed'} on shelf ${level+1}.`);
+  }
+  function undo() {
+    if (!history.length) return;
+    finishGesture(true);
+    const edit=history.pop();
+    shelves[edit.level]=edit.prior;
+    if (edit.level===level) {
+      if (selected && !inspected()) selected=null;
+      if (draft?.mode==='add' && draft.atEnd) draft={...draft,x:appendX(edit.prior)};
+      if (draft && draft.mode!=='add' && !edit.prior.some(piece=>piece.id===draft.id)) draft=null;
+      startMotion(edit.after,edit.before);
+    }
+    render();
+    announce(`Undid edit on shelf ${edit.level+1}.`);
+  }
+  function changeCamera(next) {
+    if (camera.view===next.view && camera.yaw===next.yaw && camera.pitch===next.pitch) return;
+    views.push(camera); camera=next; render();
+  }
+  function turns(yaw,pitch=0) { return {view:'3D',yaw:(camera.yaw+yaw)%360,pitch:clamp(camera.pitch+pitch,5,84)}; }
+  function setDraftFromPoint(point,offsetX,offsetZ) {
+    const f=point?.floor;
+    if (!f || !draft) return;
+    const {w,d}=size(draft);
+    const range=gesture?.range ?? rangeFor(draft);
+    const x=clamp(Math.round(f[0]-offsetX),0,Math.min(width+gap,Math.floor(range.right-1-w)));
+    const z=f[1]===null ? draft.z : clamp(Math.round(f[1]-offsetZ),0,Math.min(depth,Math.floor(range.back-1-d)));
+    draft={...draft,x,z,atEnd:false};
+    render();
+  }
+  for (let i=0;i<shelves.length;i++) {
+    const button=document.createElement('button');
+    button.type='button'; button.className='level';
+    button.innerHTML=`<span class="level-no">Shelf ${i+1}</span><svg class="mini" viewBox="0 0 60 14" aria-hidden="true"></svg>`;
+    button.addEventListener('click',()=>openLevel(i));
+    el('levels').append(button); shelfButtons.push(button);
+  }
+  for (const [kind,f] of Object.entries(profiles)) {
+    const button=document.createElement('button');
+    button.type='button'; button.className='sample';
+    button.setAttribute('aria-label',f.name);
+    button.title=`${f.name}, ${f.w} × ${f.d} cm. ${f.finish}.`;
+    const tone=`rgb(${f.color.join(' ')})`;
+    const center=24, bottom=21, w=kind==='platter'?43:kind==='dish'?31:kind==='bowl'?39:kind==='bottle'?16:kind==='vase'?20:kind==='crock'?27:25;
+    const h=kind==='platter'?7:kind==='dish'?7:kind==='bowl'?13:kind==='cup'?15:22;
+    const rim=f.rings.findIndex(([,value])=>value>=.94);
+    const outline=f.rings.slice(0,rim+1).map(([r,y])=>[r*w/2,bottom-y*h]);
+    const sideA=outline.map(([r,y])=>`${center-r},${y}`), sideB=outline.map(([r,y])=>`${center+r},${y}`).reverse();
+    const [radius,y]=outline.at(-1);
+    button.innerHTML=`<svg viewBox="0 -3 48 27" aria-hidden="true">${f.handle ? `<ellipse cx="${center+w/2-1}" cy="${bottom-h*.55}" rx="6" ry="${h*.28}" fill="none" stroke="${tone}" stroke-width="2.7"/>` : ''}<path d="M${sideA.join(' L')} L${sideB.join(' L')}Z" fill="${tone}" stroke="#655b4c" stroke-width=".65"/><ellipse cx="24" cy="${y}" rx="${radius}" ry="${Math.min(2.8,radius*.18)}" fill="${tone}" stroke="#655b4c" stroke-width=".65"/><path d="M${center-radius*.65} ${y-.4}q${radius*.65} -1 ${radius*1.3} 0" fill="none" stroke="#fff7e7" stroke-opacity=".6" stroke-width=".8"/></svg><span>${f.short}</span><small>${f.w} cm</small>`;
+    button.addEventListener('pointerdown',event=>begin(event,'tray',button,kind));
+    button.addEventListener('click',event=>{
+      if (event.detail && button.dataset.dragged) { delete button.dataset.dragged; return; }
+      newDraft(kind);
+    });
+    catalog.append(button); swatches.set(kind,button);
+  }
+  function begin(event,mode,element,kind) {
+    if (!active || !visible || gesture || !event.isPrimary || event.button!==0) return;
+    delete element.dataset.dragged;
+    if (pendingFrame) { cancelAnimationFrame(pendingFrame); draw(performance.now()); }
+    const point=screenPoint(event);
+    if (mode==='canvas') {
+      canvas.focus({preventScroll:true});
+      const editing=draft && draft.mode!=='remove';
+      if (event.altKey && camera.view==='3D') mode='orbit';
+      else if (editing && (point?.id===PICK_DRAFT || (point?.id<=0 && deckTarget(point)))) mode='position';
+      else if (point?.id>0) mode='pick';
+      else if (camera.view==='3D') mode='orbit';
+      else mode='background';
+    }
+    const grabbing=mode==='position' && point.id===PICK_DRAFT && point.floor;
+    const dimensions=draft && size(draft);
+    const priorRange=rangeFor(draft);
+    const range=kind ? rangeFor(draft,kind) : priorRange;
+    gesture={pointer:event.pointerId,element,mode,kind,point,draft,selected,camera,range,startX:event.clientX,startY:event.clientY,moved:false,
+      ox:grabbing ? point.floor[0]-draft.x : (dimensions?.w??0)/2,
+      oz:grabbing && point.floor[1]!==null ? point.floor[1]-draft.z : (dimensions?.d??0)/2};
+    element.setPointerCapture(event.pointerId);
+    if (range.high>priorRange.high) requestDraw();
+  }
+  function drag(event) {
+    const g=gesture;
+    if (!g || g.pointer!==event.pointerId) return;
+    const dx=event.clientX-g.startX, dy=event.clientY-g.startY;
+    if (!g.moved && Math.hypot(dx,dy)<4) return;
+    g.moved=true;
+    if (g.mode==='orbit') {
+      camera={view:'3D',yaw:(g.camera.yaw-dx*.62)%360,pitch:clamp(g.camera.pitch+dy*.42,5,84)};
+      requestDraw();
+    } else if (g.mode==='tray') {
+      g.element.dataset.dragged='1';
+      const point=screenPoint(event);
+      if (deckTarget(point)) {
+        if (!g.trayDraft) { newDraft(g.kind); g.trayDraft=true; }
+        const dimensions=size(draft);
+        setDraftFromPoint(point,dimensions.w/2,dimensions.d/2);
+      }
+    } else if (g.mode==='position') setDraftFromPoint(screenPoint(event),g.ox,g.oz);
+  }
+  function releaseGesture() {
+    const g=gesture;
+    if (!g) return;
+    gesture=null;
+    if (g.element.hasPointerCapture(g.pointer)) g.element.releasePointerCapture(g.pointer);
+  }
+  function finishGesture(cancel,event) {
+    const g=gesture;
+    if (!g || (event && g.pointer!==event.pointerId)) return false;
+    if (!cancel) drag(event);
+    releaseGesture();
+    if (cancel || (g.mode==='tray' && g.moved && !deckTarget(screenPoint(event)))) {
+      draft=g.draft; selected=g.selected; camera=g.camera;
+    } else if (g.mode==='orbit' && g.moved) {
+      if (g.camera.yaw!==camera.yaw || g.camera.pitch!==camera.pitch) views.push(g.camera);
+    } else if (g.mode==='pick' && !g.moved && screenPoint(event)?.id===g.point.id) selectPiece(g.point.id);
+    else if (g.mode==='position' && !g.moved && deckTarget(screenPoint(event)) && g.point.id!==PICK_DRAFT) setDraftFromPoint(screenPoint(event),g.ox,g.oz);
+    render();
+    return true;
+  }
+  canvas.addEventListener('pointerdown',event=>begin(event,'canvas',canvas));
+  document.addEventListener('pointermove',drag);
+  document.addEventListener('pointerup',event=>finishGesture(false,event));
+  document.addEventListener('pointercancel',event=>finishGesture(true,event));
+  document.addEventListener('lostpointercapture',event=>finishGesture(true,event));
+  document.addEventListener('pointermove',event=>{
+    if (event.target!==canvas || gesture) return;
+    const point=screenPoint(event);
+    canvas.style.cursor=point?.id>0 ? 'pointer' : point?.id===PICK_DRAFT ? 'move' : draft && deckTarget(point) ? 'crosshair' : camera.view==='3D' ? 'grab' : 'default';
+  });
+  for (const button of viewsButtons) button.addEventListener('click',()=>changeCamera({...camera,view:button.dataset.view}));
+  el('previous').addEventListener('click',()=>{if (views.length) { camera=views.pop(); render(); }});
+  el('orbit-left').addEventListener('click',()=>changeCamera(turns(-22.5)));
+  el('orbit-right').addEventListener('click',()=>changeCamera(turns(22.5)));
+  contents.addEventListener('change',()=>selectPiece(Number(contents.value)));
+  for (const input of [xInput,zInput]) {
+    input.addEventListener('input',()=>setCoordinate(input.id,input.valueAsNumber));
+    input.addEventListener('blur',()=>{if (draft) input.value=draft[input.id];});
+  }
+  el('rotate').addEventListener('click',()=>{if (draft && draft.mode!=='remove') { draft={...draft,turn:(draft.turn+90)%360}; render(); }});
+  for (const mode of ['move','remove']) el(mode).addEventListener('click',()=>{
+    draft={...inspected(),mode,atEnd:false}; render(); (mode==='move' ? xInput : el('cancel')).focus();
+  });
+  function cancelDraft() {
+    if (finishGesture(true) || !draft) return false;
+    const button=swatches.get(draft.kind);
+    const focus=document.activeElement;
+    const recoverFocus=controls.contains(focus) || focus===el('cancel') || focus===add;
+    draft=null; render();
+    if (recoverFocus) (selected ? contents : button).focus();
+    announce('Draft canceled.');
+    return true;
+  }
+  el('cancel').addEventListener('click',cancelDraft);
+  el('undo').addEventListener('click',undo);
+  add.addEventListener('click',commit);
+  document.addEventListener('keydown',event=>{
+    if (!active || !visible) return;
+    const key=event.key;
+    if (key==='Escape' && (gesture || draft)) { event.preventDefault(); cancelDraft(); return; }
+    if ((event.metaKey || event.ctrlKey) && !event.shiftKey && key.toLowerCase()==='z' && event.target.tagName!=='INPUT') { event.preventDefault(); undo(); return; }
+    if (event.target!==canvas) return;
+    if (key==='Enter' && draft) { event.preventDefault(); commit(); return; }
+    const move={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[key];
+    if (!move) return;
+    event.preventDefault();
+    if (draft && draft.mode!=='remove' && !event.altKey) setCoordinate(move[0] ? 'x' : 'z',move[0] ? draft.x+move[0] : draft.z+move[1]);
+    else changeCamera(turns(move[0]*9,move[1]*7));
+  });
+  function interrupt() { finishGesture(true); motion=null; requestDraw(); }
+  window.addEventListener('blur',interrupt);
+  document.addEventListener('visibilitychange',()=>{if (document.hidden) interrupt();});
+  reduced.addEventListener('change',()=>{if (reduced.matches) { motion=null; requestDraw(); }});
+  new ResizeObserver(requestDraw).observe(canvas);
+  render();
+  if (embedded) StudioApp.connect({id:'shelf-plan',onState(state) {
+    active=state.active; visible=state.visible;
+    if (!active || !visible) interrupt();
+  }});
+})();
+</script>
+</body>
 </html>

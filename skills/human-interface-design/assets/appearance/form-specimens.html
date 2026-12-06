@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Interface form specimens</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e6e9e6; color: #1c2524; font: 15px/1.4 system-ui, sans-serif; }
+  figure { margin: 0 auto 32px; width: 720px; background: #f8f9f7; }
+  body:has(figure:target) figure:not(:target) { display: none; }
+  h2, h3, p { margin: 0; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; }
+  .pair > section { min-width: 0; padding: 20px 22px 24px; }
+  .pair > section + section { border-left: 1px solid #c9cfcb; }
+  .comparison-label { display: block; margin-bottom: 17px; color: #4d5d57; font-size: 13px; font-weight: 650; }
+  .title { font-size: 18px; font-weight: 680; letter-spacing: -.016em; }
+  .minor { color: #4d5d57; font-size: 14px; }
+  .value, time, .index { font-variant-numeric: tabular-nums; }
+
+  #density .comparison-label { margin-bottom: 12px; }
+  .peaks { margin-top: 14px; }
+  .peak-cards { display: grid; gap: 6px; }
+  .peak-card { display: flex; align-items: baseline; gap: 10px; padding: 10px 12px; border: 1px solid #cbd2cd; border-radius: 4px; background: #fff; }
+  .peak-card b { font-weight: 650; }
+  .peak-card .value { white-space: nowrap; }
+  .peak-table { width: 100%; border-collapse: collapse; }
+  .peak-table th, .peak-table td { text-align: left; border-bottom: 1px solid #d1d7d2; padding: 8px 5px; }
+  .peak-table th { padding-top: 0; border-bottom-color: #84928c; font-size: 13px; font-weight: 650; }
+  .peak-table :is(th, td):last-child { text-align: right; padding-right: 5px; }
+
+  #type .pair > section { padding-bottom: 26px; }
+  .type-browser { margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid #ccd3ce; }
+  .equal { display: grid; gap: 2px; font-size: 17px; }
+  .roles .record-name { font-size: 19px; font-weight: 680; letter-spacing: -.02em; }
+  .roles .minor { margin-top: 2px; }
+  .roles time { display: block; margin-top: 10px; font-size: 29px; font-weight: 680; line-height: 1.15; letter-spacing: -.026em; }
+
+  #direction { color: #29251d; background: #f1e9da; }
+  #direction .pair > section { padding-block: 23px; }
+  #direction .comparison-label { margin-bottom: 22px; }
+  .archive .comparison-label, .archive .minor { color: #5e5142; }
+  .archive .record-name { font: 36px/1.02 Georgia, serif; letter-spacing: -.04em; }
+  .archive .archive-meta { margin-top: 8px; }
+  .archive dl { margin: 20px 0 0; }
+  .archive dl > div { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid #bfb29d; padding: 7px 0; }
+  .archive dd { margin: 0; }
+  #direction .console { border-left: 0; background: #202827; color: #f4f7f2; }
+  .console .comparison-label, .console .minor { color: #bac9c0; }
+  .console .record-name { font-size: 17px; font-weight: 660; }
+  .console .console-meta { display: flex; justify-content: space-between; gap: 8px; margin-top: 4px; font-size: 13px; }
+  .console .readout { margin-top: 16px; border-top: 1px solid #65736d; padding-top: 8px; }
+  .console time { display: block; font: 530 43px/1.02 ui-monospace, monospace; letter-spacing: -.045em; }
+
+  #icons .pair > section { padding-bottom: 16px; }
+  .toolbar-file { padding-bottom: 8px; border-bottom: 1px solid #ccd3ce; }
+  .toolbar { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
+  .tool { display: inline-flex; min-width: 44px; height: 44px; align-items: center; justify-content: center; gap: 7px; padding: 0 10px; border: 1px solid #98a59e; border-radius: 4px; background: #fff; color: #1f2d29; font-size: 14px; font-weight: 620; }
+  .tool svg { display: block; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .shown-focus { outline: 2px solid #126149; outline-offset: 2px; }
+  .target { margin-top: 11px; width: 44px; text-align: center; }
+  .target::before { content: ""; display: block; height: 4px; border: 1px solid #697971; border-top: 0; }
+  .target span { display: block; margin-top: 3px; color: #45554e; font-size: 12px; }
+
+  #motion { position: relative; padding: 20px 22px 24px; }
+  #motion h2 { margin-bottom: 13px; }
+  .queue-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 54px; }
+  .queue-pair .comparison-label { margin-bottom: 6px; }
+  .queue { list-style: none; margin: 0; padding: 0; border-block: 1px solid #c4cec8; }
+  .queue li { position: relative; display: flex; align-items: center; gap: 12px; height: 39px; padding: 0 10px; }
+  .queue li + li { border-top: 1px solid #d4dad5; }
+  .index { width: 18px; color: #495a53; font-size: 13px; }
+  .queue .selected { background: #dbece3; font-weight: 650; z-index: 1; outline-offset: -2px; border-radius: 3px; }
+  .selection-label { margin-left: auto; color: #235540; font-size: 12px; }
+  .queue-arrow { position: absolute; left: 335px; top: 137px; color: #126149; }
+</style>
+
+<figure id="density" aria-label="The same input peaks in individual cards and in a table">
+  <div class="pair">
+    <section>
+      <span class="comparison-label">Per-item cards</span>
+      <h2 class="title">Input peaks</h2>
+      <div class="peaks peak-cards">
+        <div class="peak-card"><b>Dialogue</b><span class="minor value">Peak −12.1 dBFS</span></div>
+        <div class="peak-card"><b>Room</b><span class="minor value">Peak −31.0 dBFS</span></div>
+        <div class="peak-card"><b>Music</b><span class="minor value">Peak −18.4 dBFS</span></div>
+      </div>
+    </section>
+    <section>
+      <span class="comparison-label">Comparison table</span>
+      <h2 class="title">Input peaks</h2>
+      <table class="peaks peak-table">
+        <thead><tr><th scope="col">Input</th><th scope="col">Peak (dBFS)</th></tr></thead>
+        <tbody>
+          <tr><td>Dialogue</td><td class="value">−12.1</td></tr>
+          <tr><td>Room</td><td class="value">−31.0</td></tr>
+          <tr><td>Music</td><td class="value">−18.4</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+</figure>
+
+<figure id="type" aria-label="One recording with equal and differentiated type roles">
+  <div class="pair">
+    <section>
+      <span class="comparison-label">Equal weight</span>
+      <h2 class="title type-browser">Field recordings</h2>
+      <div class="equal">
+        <p>River crossing</p>
+        <p>Take 04</p>
+        <p>48 kHz · 24 bit</p>
+        <time datetime="PT39.2S">00:39.2</time>
+      </div>
+    </section>
+    <section>
+      <span class="comparison-label">Distinct roles</span>
+      <h2 class="title type-browser">Field recordings</h2>
+      <div class="roles">
+        <p class="record-name">River crossing</p>
+        <p class="minor">Take 04 · 48 kHz · 24 bit</p>
+        <time datetime="PT39.2S">00:39.2</time>
+      </div>
+    </section>
+  </div>
+</figure>
+
+<figure id="direction" aria-label="River crossing in an archive listening room and a recording console">
+  <div class="pair">
+    <section class="archive">
+      <span class="comparison-label">Archive listening room</span>
+      <h2 class="record-name">River crossing</h2>
+      <p class="archive-meta minor">Field recordings · Take 04</p>
+      <dl>
+        <div><dt class="minor">Playback</dt><dd><time datetime="PT39.2S">00:39.2</time></dd></div>
+        <div><dt class="minor">Format</dt><dd>48 kHz · 24 bit</dd></div>
+      </dl>
+    </section>
+    <section class="console">
+      <span class="comparison-label">Recording console</span>
+      <h2 class="record-name">River crossing</h2>
+      <div class="console-meta minor"><span>Field recordings · Take 04</span><span>48 kHz · 24 bit</span></div>
+      <div class="readout">
+        <span class="minor">Playback</span>
+        <time datetime="PT39.2S">00:39.2</time>
+      </div>
+    </section>
+  </div>
+</figure>
+
+<svg aria-hidden="true" width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="archive-icon" viewBox="0 0 20 20"><path d="M4 7.5h12v9H4zM2.5 3.5h15v4h-15zM8 11h4"/></symbol>
+  <symbol id="export-icon" viewBox="0 0 20 20"><path d="M10 13V3m-4 4 4-4 4 4M3.5 11v5.5h13V11"/></symbol>
+  <symbol id="share-icon" viewBox="0 0 20 20"><path d="m7 8.8 6-3.5m-6 5.9 6 3.5"/><circle cx="4.8" cy="10" r="2.4"/><circle cx="15.2" cy="4" r="2.4"/><circle cx="15.2" cy="16" r="2.4"/></symbol>
+</svg>
+<figure id="icons" aria-label="Matched file commands without and with verbs; Archive has focus in both">
+  <div class="pair">
+    <section>
+      <span class="comparison-label">Icons only</span>
+      <h2 class="title toolbar-file">Interview.wav</h2>
+      <div class="toolbar" aria-hidden="true">
+        <span class="tool shown-focus"><svg><use href="#archive-icon"/></svg></span>
+        <span class="tool"><svg><use href="#export-icon"/></svg></span>
+        <span class="tool"><svg><use href="#share-icon"/></svg></span>
+      </div>
+      <div class="target"><span>44 px</span></div>
+    </section>
+    <section>
+      <span class="comparison-label">Icons and verbs</span>
+      <h2 class="title toolbar-file">Interview.wav</h2>
+      <div class="toolbar" aria-hidden="true">
+        <span class="tool shown-focus"><svg><use href="#archive-icon"/></svg>Archive</span>
+        <span class="tool"><svg><use href="#export-icon"/></svg>Export</span>
+        <span class="tool"><svg><use href="#share-icon"/></svg>Share</span>
+      </div>
+    </section>
+  </div>
+</figure>
+
+<figure id="motion" aria-label="Room tone keeps selection and focus as it moves from position two to three">
+  <h2 class="title">Play queue</h2>
+  <div class="queue-pair">
+    <section>
+      <h3 class="comparison-label">Before move</h3>
+      <ol class="queue">
+        <li><span class="index">01</span>Opening</li>
+        <li class="selected shown-focus"><span class="index">02</span>Room tone<span class="selection-label">Selected</span></li>
+        <li><span class="index">03</span>Interview</li>
+      </ol>
+    </section>
+    <section>
+      <h3 class="comparison-label">After move</h3>
+      <ol class="queue">
+        <li><span class="index">01</span>Opening</li>
+        <li><span class="index">02</span>Interview</li>
+        <li class="selected shown-focus"><span class="index">03</span>Room tone<span class="selection-label">Selected</span></li>
+      </ol>
+    </section>
+  </div>
+  <svg class="queue-arrow" aria-hidden="true" width="50" height="49" viewBox="0 0 50 49" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 5h5c19 0 13 39 32 39h5m-5-5 5 5-5 5"/>
+  </svg>
+</figure>
+</html>

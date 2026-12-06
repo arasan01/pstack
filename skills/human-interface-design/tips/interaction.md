@@ -2,24 +2,24 @@
 
 ## Fine adjustment and exact values
 
-Use when continuous parameters need both sweep and precision. Make pointer drag effective at normal speed, provide a slower movement if the host conventions support it, and keep a visible or discoverable exact path. Document keyboard steps, reset and edit cancellation. Parse and display user units deliberately. Long drags and pointer capture must end or cancel on interruption without leaving a stuck gesture. Check typed, dragged, automated, and reopened values at endpoints and on nonlinear scales.
+Use drag to cover a continuous range at normal speed. If the host supports a fine-adjust gesture or modifier, offer a slower adjustment. Provide a visible or discoverable way to enter an exact value. Specify keyboard steps, reset behavior, how users cancel an edit, and how the control parses and displays units. If an interruption occurs during a drag, end or cancel the gesture and release pointer capture. Check that the next edit starts normally. Compare typed, dragged, automated, and reopened values at the endpoints and on nonlinear scales.
 
 ![Pointer and touch editors for the same EQ band, both set to 1,250 Hz](../assets/studies/frequency.webp)
 
-Starting at 1,250 Hz, ask for 1,260 Hz, then 1,253 Hz. The touch stepper covers the first edit in one tap. Direct entry covers the second on either surface. Check that both paths affect Bell 2 and share its undo history.
+Start at 1,250 Hz and ask the user to set 1,260 Hz, then 1,253 Hz. One tap on **+** reaches the first value in the touch editor. Direct entry reaches the second value in either editor. Check that both edits change **Bell 2**. Use the same undo history to reverse both edits and return to 1,250 Hz.
 
 ## Focus, panes and drag alternatives
 
-Place focus by task order, not paint order. Return it to a meaningful control when a popover closes or its owner disappears. Restore a predictable target after pane collapse and distinguish focus from selection. Use drag for arrangement when it maps to the work, but provide an equivalent command for moving or reordering items. Add a shortcut only if it does not conflict with the platform or host. Test dock changes, zoom, selection, and shortcuts with keyboard only.
+Move keyboard focus in task order, even when that differs from visual order. When a popover closes or its owner disappears, return focus to a control the user can still act on. Choose where focus moves when a pane collapses. Make the focus outline distinct from selection. If users arrange items by dragging, provide an equivalent command to move or reorder them. Check for platform and host conflicts before adding a shortcut. Using only the keyboard, test dock changes, zoom, selection, and shortcuts. Check where focus lands after each layout change.
 
 ## Timeline, snapping and ranges
 
-Make playhead, selected items, and time range visually distinct. Label time in the domain's units and expose snap state at the point of use. Preserve the location being edited when zooming around it. Choose snap candidates and ties deterministically. Provide an override and exact entry when precision matters. Verify a selection that crosses the visible range, a drag ending outside the viewport, and the undo behavior of one edit gesture. Don't borrow waveform controls for a task that only needs a basic range.
+Use distinct marks for the playhead, selected items, and time range. Show time in the units the task uses and put the snap state near the edit controls. When the user zooms, keep the edited location in view. Choose snap targets consistently and define how ties resolve. If precision matters, provide a way to override snapping and enter an exact value. Select a range that extends beyond the viewport and end a drag outside the viewport. Check the resulting endpoints and that one undo reverses the gesture. Use a basic range control if the task does not need a waveform.
 
 ## Metering and real-time readouts
 
-Name what is measured, where in the chain it is measured, and in which unit. Do not label peak, RMS and loudness as if they were interchangeable. Mark references, clip and hold indicators distinctly from the animation. Choose a presentation rate and decay that support the task. Preserve short peaks if the display could otherwise miss them. Distinguish silence from stopped or stale data, and offer a stable accessible readout rather than announcing every animation step. If reset clears a held indicator, make it explicit.
+Label the measurement, where it occurs in the signal chain, and its unit. Do not substitute peak, RMS, or loudness for one another. Distinguish the reference marks, clip indicator, and held peak from the live meter. Set the update rate and decay to suit what the user needs to notice. Hold short peaks if the live meter could miss them. Distinguish silence from paused or stale data. Offer a stable accessible readout without announcing every update. If a reset clears a held value, say which value it clears.
 
-Verify with known input or a fixture, silence, a short transient, a sustained overload where safe, and disconnected or paused input. Confirm that metering does not silently change its meaning when gain, mute, or mode changes.
+Use a known input or fixture. Test silence, a short transient, a sustained overload where safe, and disconnected or paused input. Check that a transient leaves a held peak and that a paused input does not look like silence. Change gain, mute, and mode. Check that the meter still reports the stated measurement and location in the signal chain.
 
 Sources: [OBS Mixer Technical Details](https://obsproject.com/kb/audio-mixer-technical-details), [Ableton automation and envelopes](https://www.ableton.com/en/manual/automation-and-editing-envelopes/), and [WCAG 2.2](https://www.w3.org/TR/WCAG22/).

@@ -2,741 +2,380 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content" />
     <title>Interface studio</title>
-    <link rel="stylesheet" href="studio/type.css" />
-    <style>
-      * {
-        box-sizing: border-box;
-      }
-      body {
-        margin: 0;
-        color: #272923;
-        background: #f7f5ed;
-        font:
-          16px/1.4 "DM Sans",
-          system-ui,
-          sans-serif;
-      }
-      main {
-        max-width: 1350px;
-        padding: 0 clamp(16px, 4vw, 62px) 48px;
-        margin: auto;
-      }
-      .top {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: 17px 0;
-        border-bottom: 1px solid #999b8d;
-        font-size: 13px;
-      }
-      .top strong {
-        font-weight: 650;
-        letter-spacing: -0.015em;
-      }
-      .glyph {
-        display: inline-block;
-        width: 16px;
-        height: 16px;
-        margin-right: 8px;
-        vertical-align: -2px;
-        background: repeating-linear-gradient(90deg, #bc482f 0 3px, transparent 3px 5px);
-        transform: skew(-14deg);
-      }
-      a {
-        color: inherit;
-      }
-      .top a {
-        font-size: 13px;
-        text-underline-offset: 3px;
-      }
-      .intro {
-        display: flex;
-        align-items: baseline;
-        flex-wrap: wrap;
-        justify-content: space-between;
-        gap: 8px;
-        padding: 22px 0 18px;
-      }
-      .intro h1 {
-        font:
-          400 clamp(58px, 9vw, 124px) / 0.94 "Instrument Serif",
-          Georgia,
-          serif;
-        letter-spacing: -0.035em;
-        margin: 0;
-      }
-      .intro p {
-        margin: 0;
-        color: #505549;
-        font-size: 15px;
-      }
-      .highlights {
-        display: grid;
-        grid-template-columns: 1.65fr 1fr;
-        grid-template-rows: 1fr 1fr;
-        gap: 8px;
-        height: clamp(300px, 38vw, 475px);
-      }
-      .card {
-        position: relative;
-        display: block;
-        text-decoration: none;
-        min-width: 0;
-        overflow: hidden;
-      }
-      .feature {
-        background: #22332b;
-        color: white;
-      }
-      .picture,
-      .picture img {
-        display: block;
-        width: 100%;
-        height: 100%;
-      }
-      .picture {
-        background: #e1e5da;
-      }
-      .picture img {
-        object-fit: contain;
-      }
-      .feature .picture {
-        position: absolute;
-        inset: 0;
-        background: #172125;
-      }
-      .feature img {
-        object-fit: cover;
-      }
-      .feature.image-light {
-        grid-row: span 2;
-      }
-      .feature.image-light .picture:after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(0deg, #181b19df, transparent 46%);
-      }
-      .feature .caption {
-        position: absolute;
-        bottom: 16px;
-        left: 18px;
-        z-index: 1;
-      }
-      .caption small {
-        display: block;
-        font-size: 11px;
-        letter-spacing: 0.07em;
-        text-transform: uppercase;
-        font-weight: 650;
-      }
-      .caption strong {
-        display: block;
-        font:
-          400 30px/1.05 "Instrument Serif",
-          Georgia,
-          serif;
-        letter-spacing: -0.01em;
-      }
-      .feature.image-light strong {
-        font-size: clamp(42px, 6vw, 76px);
-      }
-      .feature .arrow {
-        position: absolute;
-        right: 15px;
-        bottom: 16px;
-        border: 1px solid currentColor;
-        border-radius: 50%;
-        width: 32px;
-        height: 32px;
-        display: grid;
-        place-items: center;
-      }
-      .feature.room-plan .picture {
-        background: #e3d7b9;
-      }
-      .feature.room-plan .picture img {
-        width: 73%;
-        margin-left: auto;
-        object-fit: contain;
-        mix-blend-mode: multiply;
-      }
-      .feature.room-plan {
-        color: #25352b;
-      }
-      .feature.mix-booth .picture {
-        background: #1f272b;
-      }
-      .feature.mix-booth .picture img {
-        width: 75%;
-        margin-left: auto;
-        object-fit: contain;
-      }
-      .feature:not(.image-light) .caption {
-        top: 14px;
-        bottom: auto;
-        width: 38%;
-      }
-      .feature:not(.image-light) strong {
-        font-size: clamp(24px, 3.3vw, 43px);
-      }
-      #directory {
-        margin-top: 32px;
-        scroll-margin-top: 12px;
-      }
-      .tools {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 12px;
-        flex-wrap: wrap;
-        border-top: 2px solid #313b31;
-        border-bottom: 1px solid #adb3a4;
-        padding: 12px 0;
-      }
-      h2 {
-        margin: 0;
-        font:
-          400 34px "Instrument Serif",
-          Georgia,
-          serif;
-      }
-      input {
-        font: inherit;
-        border: 1px solid #939c8c;
-        background: #fffcf4;
-        color: #30372e;
-        padding: 8px 12px;
-        border-radius: 3px;
-        width: min(100%, 245px);
-      }
-      .tabs {
-        display: flex;
-        gap: 5px;
-        flex-wrap: wrap;
-        margin: 12px 0 18px;
-      }
-      .tabs button {
-        font: inherit;
-        font-size: 13px;
-        padding: 6px 11px;
-        border-radius: 18px;
-        border: 1px solid #abb2a1;
-        background: none;
-        cursor: pointer;
-      }
-      .tabs [aria-pressed="true"] {
-        color: #fff;
-        background: #344739;
-        border-color: #344739;
-      }
-      .deck {
-        display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 18px 12px;
-      }
-      .entry .picture {
-        height: 105px;
-        padding: 4px;
-      }
-      .entry .caption {
-        padding: 7px 18px 0 0;
-      }
-      .entry .caption small {
-        color: #5c6659;
-        letter-spacing: 0.025em;
-        text-transform: none;
-      }
-      .entry .caption strong {
-        font-size: 25px;
-      }
-      .entry .arrow {
-        position: absolute;
-        right: 0;
-        bottom: 2px;
-      }
-      .card:hover strong {
-        text-decoration: underline;
-        text-decoration-thickness: 1px;
-        text-underline-offset: 4px;
-      }
-      :focus-visible {
-        outline: 3px solid #315e81;
-        outline-offset: 2px;
-      }
-      .card[hidden] {
-        display: none;
-      }
-      footer {
-        margin-top: 26px;
-        border-top: 1px solid #abb2a1;
-        padding-top: 12px;
-        font-size: 12px;
-        color: #586254;
-      }
-      @media (max-width: 720px) {
-        .deck {
-          grid-template-columns: repeat(3, minmax(0, 1fr));
-        }
-        .intro p {
-          font-size: 13px;
-        }
-        .highlights {
-          height: 288px;
-        }
-        .feature .caption {
-          left: 10px;
-          bottom: 10px;
-        }
-        .feature:not(.image-light) .caption {
-          top: 7px;
-        }
-        .feature:not(.image-light) .picture img {
-          width: 88%;
-          margin-top: 10px;
-        }
-        .feature:not(.image-light) .arrow {
-          display: none;
-        }
-      }
-      @media (max-width: 500px) {
-        .intro {
-          display: block;
-        }
-        .intro p {
-          margin-top: 7px;
-        }
-        .highlights {
-          height: auto;
-          grid-template-columns: 1fr 1fr;
-          grid-template-rows: 210px 116px;
-        }
-        .feature.image-light {
-          grid-row: auto;
-          grid-column: span 2;
-        }
-        .feature:not(.image-light) .caption {
-          width: auto;
-        }
-        .feature:not(.image-light) .picture img {
-          height: 66%;
-          width: 91%;
-          position: absolute;
-          bottom: 0;
-          right: 0;
-        }
-        .deck {
-          grid-template-columns: 1fr 1fr;
-        }
-        .tools input {
-          width: 100%;
-        }
-        .tabs {
-          gap: 4px;
-        }
-        .tabs button {
-          padding: 5px 8px;
-        }
-        .entry .picture {
-          height: 80px;
-        }
-      }
-      .entry .arrow {
-        width: 20px;
-        height: 20px;
-      }
-      .arrow::before,
-      .arrow::after {
-        content: "";
-        position: absolute;
-        top: 50%;
-        left: 50%;
-      }
-      .arrow::before {
-        width: 8px;
-        height: 8px;
-        border-right: 1.5px solid;
-        border-top: 1.5px solid;
-        transform: translate(-40%, -60%);
-      }
-      .arrow::after {
-        width: 12px;
-        height: 1.5px;
-        background: currentColor;
-        transform: translate(-50%, -50%) rotate(-45deg);
-      }
-    </style>
+    <link rel="stylesheet" href="studio/desktop-shell.css" />
+    <link rel="stylesheet" href="studio/mobile-shell.css" />
+    <link rel="stylesheet" href="studio/desktop-chrome.css" />
+    <script src="studio/object-marks.js" defer></script>
+    <script src="studio/desktop-shell.js" defer></script>
   </head>
   <body>
-    <main>
-      <div class="top">
-        <strong><span class="glyph" aria-hidden="true"></span>pstack / Designbook</strong
-        ><a href="#directory">Browse the index ↓</a>
-      </div>
-      <header class="intro">
-        <h1>Interface studio</h1>
-        <p>34 working studies in application design</p>
-      </header>
-      <div class="highlights" aria-label="Featured workspaces">
-        <a
-          class="card feature image-light"
-          href="image-light.html"
-          data-category="Edit and compose"
-          data-text="light table image editor"
-          ><span class="picture"><img src="studio/media/carina.webp" alt="" /></span
-          ><span class="caption"><small>Image editor</small><strong>Light table</strong></span
-          ><span class="arrow" aria-hidden="true"></span></a
-        ><a
-          class="card feature room-plan"
-          href="room-plan.html"
-          data-category="Edit and compose"
-          data-text="room plan interior simulator"
-          ><span class="picture"><img src="studio/previews/room-plan.webp" alt="" /></span
-          ><span class="caption"><small>Interior simulator</small><strong>Room plan</strong></span
-          ><span class="arrow" aria-hidden="true"></span></a
-        ><a
-          class="card feature mix-booth"
-          href="mix-booth.html"
-          data-category="Edit and compose"
-          data-text="mix booth dj workstation"
-          ><span class="picture"><img src="studio/previews/mix-booth.webp" alt="" /></span
-          ><span class="caption"><small>DJ workstation</small><strong>Mix booth</strong></span
-          ><span class="arrow" aria-hidden="true"></span
-        ></a>
-      </div>
+    <header class="desk-bar">
+      <button type="button" id="launcher" title="Launcher" aria-controls="directory" aria-expanded="true">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h5v5H2zM9 2h5v5H9zM2 9h5v5H2zM9 9h5v5H9z"/></svg>
+        Launcher
+      </button>
+      <nav id="running" aria-label="Studio Shelf"><span class="shelf-divider" aria-hidden="true" hidden></span></nav>
+      <span class="desk-name">Interface Studio</span>
+    </header>
+    <main id="desktop" aria-label="Interface Studio desktop">
+      <div id="windows"></div>
       <section id="directory">
         <div class="tools">
-          <h2>Study index</h2>
-          <input
-            id="search"
-            type="search"
-            aria-label="Search by study or industry"
-            placeholder="Find a study or industry"
-          />
+          <h1><span class="desktop-directory-title">Studies</span><span class="mobile-only mobile-search-nameplate">Interface Studio</span></h1>
+          <div class="search-tools">
+            <label class="search-field" for="search">
+              Search by study or industry
+              <input id="search" type="search" inputmode="search" enterkeyhint="search" placeholder="Try “rail” or “music”" />
+            </label>
+            <button id="search-clear" type="button" aria-label="Clear search" title="Clear search" hidden>
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8m0-8-8 8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </button>
+            <button id="study-options" type="button" aria-haspopup="menu" aria-controls="shelf-menu" aria-expanded="false" hidden>Options</button>
+          </div>
+          <span id="search-selection" class="studio-announcement" role="status"></span>
         </div>
-        <div class="tabs" aria-label="Filter studies">
-          <button aria-pressed="true">All studies</button
-          ><button aria-pressed="false">Edit and compose</button
-          ><button aria-pressed="false">Navigate and operate</button
-          ><button aria-pressed="false">Measure and reconcile</button>
+        <div class="directory-meta">
+          <div class="tabs" role="group" aria-label="Filter studies">
+            <button type="button" aria-pressed="true">All studies</button>
+            <button type="button" aria-pressed="false">Edit and compose</button>
+            <button type="button" aria-pressed="false">Navigate and operate</button>
+            <button type="button" aria-pressed="false">Measure and reconcile</button>
+          </div>
+          <details id="mobile-filter" class="mobile-only">
+            <summary id="mobile-filter-label">Filter<span id="mobile-filter-value"></span></summary>
+            <select id="mobile-category" aria-label="Filter studies by category"></select>
+          </details>
+          <span class="result-count" id="result-count" role="status"></span>
         </div>
+        <p id="route-error" role="status" hidden>That study isn’t in the launcher. Search for a study or choose one below.</p>
         <div class="deck">
           <a
             class="card entry image-light"
-            href="image-light.html"
+            href="#app=image-light"
             data-category="Edit and compose"
             data-text="light table image editor"
-            ><span class="picture"><img src="studio/previews/image-light.webp" alt="" /></span
             ><span class="caption"><small>Image editor</small><strong>Light table</strong></span
             ><span class="arrow" aria-hidden="true"></span></a
           ><a
             class="card entry cut-room"
-            href="cut-room.html"
+            href="#app=cut-room"
             data-category="Edit and compose"
             data-text="cut room video editor"
-            ><span class="picture"><img src="studio/previews/cut-room.webp" alt="" /></span
             ><span class="caption"><small>Video editor</small><strong>Cut room</strong></span
             ><span class="arrow" aria-hidden="true"></span></a
           ><a
             class="card entry mix-booth"
-            href="mix-booth.html"
+            href="#app=mix-booth"
             data-category="Edit and compose"
             data-text="mix booth dj workstation"
-            ><span class="picture"><img src="studio/previews/mix-booth.webp" alt="" /></span
             ><span class="caption"><small>DJ workstation</small><strong>Mix booth</strong></span
             ><span class="arrow" aria-hidden="true"></span></a
           ><a
             class="card entry beat-grid"
-            href="beat-grid.html"
+            href="#app=beat-grid"
             data-category="Edit and compose"
             data-text="beat grid music production"
-            ><span class="picture"><img src="studio/previews/beat-grid.webp" alt="" /></span
             ><span class="caption"><small>Music production</small><strong>Beat grid</strong></span
             ><span class="arrow" aria-hidden="true"></span></a
           ><a
             class="card entry sketch-plane"
-            href="sketch-plane.html"
+            href="#app=sketch-plane"
             data-category="Edit and compose"
             data-text="sketch plane cad"
-            ><span class="picture"><img src="studio/previews/sketch-plane.webp" alt="" /></span
             ><span class="caption"><small>CAD</small><strong>Sketch plane</strong></span
             ><span class="arrow" aria-hidden="true"></span></a
           ><a
             class="card entry room-plan"
-            href="room-plan.html"
+            href="#app=room-plan"
             data-category="Edit and compose"
             data-text="room plan interior simulator"
-            ><span class="picture"><img src="studio/previews/room-plan.webp" alt="" /></span
             ><span class="caption"><small>Interior simulator</small><strong>Room plan</strong></span
             ><span class="arrow" aria-hidden="true"></span></a
           ><a
             class="card entry scene-tree"
-            href="scene-tree.html"
+            href="#app=scene-tree"
             data-category="Edit and compose"
             data-text="scene tree game editor"
-            ><span class="picture"><img src="studio/previews/scene-tree.webp" alt="" /></span
             ><span class="caption"><small>Game editor</small><strong>Scene tree</strong></span
             ><span class="arrow" aria-hidden="true"></span></a
           ><a
             class="card entry margin-notes"
-            href="margin-notes.html"
+            href="#app=margin-notes"
             data-category="Edit and compose"
             data-text="margin notes text editor"
-            ><span class="picture"><img src="studio/previews/margin-notes.webp" alt="" /></span
             ><span class="caption"><small>Text editor</small><strong>Margin notes</strong></span
             ><span class="arrow" aria-hidden="true"></span></a
           ><a
             class="card entry loom-card"
-            href="loom-card.html"
+            href="#app=loom-card"
             data-category="Edit and compose"
             data-text="loom card textile design"
-            ><span class="picture"><img src="studio/previews/loom-card.webp" alt="" /></span
             ><span class="caption"><small>Textile design</small><strong>Loom card</strong></span
             ><span class="arrow" aria-hidden="true"></span></a
           ><a
             class="card entry type-proof"
-            href="type-proof.html"
+            href="#app=type-proof"
             data-category="Edit and compose"
             data-text="type proof editorial design"
-            ><span class="picture"><img src="studio/previews/type-proof.webp" alt="" /></span
             ><span class="caption"><small>Editorial design</small><strong>Type proof</strong></span
             ><span class="arrow" aria-hidden="true"></span></a
           ><a
             class="card entry fold-proof"
-            href="fold-proof.html"
+            href="#app=fold-proof"
             data-category="Edit and compose"
             data-text="fold proof print finishing"
-            ><span class="picture"><img src="studio/previews/fold-proof.webp" alt="" /></span
             ><span class="caption"><small>Print finishing</small><strong>Fold proof</strong></span
             ><span class="arrow" aria-hidden="true"></span></a
           ><a
             class="card entry sprite-proof"
-            href="sprite-proof.html"
+            href="#app=sprite-proof"
             data-category="Edit and compose"
             data-text="sprite proof game art"
-            ><span class="picture"><img src="studio/previews/sprite-proof.webp" alt="" /></span
             ><span class="caption"><small>Game art</small><strong>Sprite proof</strong></span
             ><span class="arrow" aria-hidden="true"></span></a
           ><a
             class="card entry onion-view"
-            href="onion-view.html"
+            href="#app=onion-view"
             data-category="Edit and compose"
             data-text="onion view animation"
-            ><span class="picture"><img src="studio/previews/onion-view.webp" alt="" /></span
             ><span class="caption"><small>Animation</small><strong>Onion view</strong></span
             ><span class="arrow" aria-hidden="true"></span></a
           ><a
             class="card entry tile-course"
-            href="tile-course.html"
+            href="#app=tile-course"
             data-category="Edit and compose"
             data-text="tile course interior architecture"
-            ><span class="picture"><img src="studio/previews/tile-course.webp" alt="" /></span
             ><span class="caption"
               ><small>Interior architecture</small><strong>Tile course</strong></span
             ><span class="arrow" aria-hidden="true"></span></a
           ><a
             class="card entry cue-desk"
-            href="cue-desk.html"
+            href="#app=cue-desk"
             data-category="Navigate and operate"
             data-text="cue desk broadcast production"
-            ><span class="picture"><img src="studio/previews/cue-desk.webp" alt="" /></span
             ><span class="caption"
               ><small>Broadcast production</small><strong>Cue desk</strong></span
             ><span class="arrow" aria-hidden="true"></span></a
           ><a
+            class="card entry"
+            href="#app=monitor-mix"
+            data-category="Navigate and operate"
+            data-text="monitor mix audio mixer broadcast stereo routing fader"
+            ><span class="caption"><small>Audio monitoring</small><strong>Monitor mix</strong></span
+            ><span class="arrow" aria-hidden="true"></span></a
+          ><a
             class="card entry orbit-tv"
-            href="orbit-tv.html"
+            href="#app=orbit-tv"
             data-category="Navigate and operate"
             data-text="orbit tv tv launcher"
-            ><span class="picture"><img src="studio/previews/orbit-tv.webp" alt="" /></span
             ><span class="caption"><small>TV launcher</small><strong>Orbit TV</strong></span
             ><span class="arrow" aria-hidden="true"></span></a
           ><a
             class="card entry pocket-home"
-            href="pocket-home.html"
+            href="#app=pocket-home"
             data-category="Navigate and operate"
             data-text="pocket home smartphone home launcher"
-            ><span class="picture"><img src="studio/previews/pocket-home.webp" alt="" /></span
             ><span class="caption"
               ><small>Smartphone home launcher</small><strong>Pocket home</strong></span
             ><span class="arrow" aria-hidden="true"></span></a
           ><a
             class="card entry file-bay"
-            href="file-bay.html"
+            href="#app=file-bay"
             data-category="Navigate and operate"
             data-text="file bay file manager"
-            ><span class="picture"><img src="studio/previews/file-bay.webp" alt="" /></span
             ><span class="caption"><small>File manager</small><strong>File bay</strong></span
             ><span class="arrow" aria-hidden="true"></span></a
           ><a
             class="card entry service-queue"
-            href="service-queue.html"
+            href="#app=service-queue"
             data-category="Navigate and operate"
             data-text="service queue saas operations"
-            ><span class="picture"><img src="studio/previews/service-queue.webp" alt="" /></span
             ><span class="caption"
               ><small>SaaS operations</small><strong>Service queue</strong></span
             ><span class="arrow" aria-hidden="true"></span></a
           ><a
             class="card entry seat-plan"
-            href="seat-plan.html"
+            href="#app=seat-plan"
             data-category="Navigate and operate"
             data-text="house seats performing arts"
-            ><span class="picture"><img src="studio/previews/seat-plan.webp" alt="" /></span
             ><span class="caption"><small>Performing arts</small><strong>House seats</strong></span
             ><span class="arrow" aria-hidden="true"></span></a
           ><a
             class="card entry take-log"
-            href="take-log.html"
+            href="#app=take-log"
             data-category="Navigate and operate"
             data-text="take log film production"
-            ><span class="picture"><img src="studio/previews/take-log.webp" alt="" /></span
             ><span class="caption"><small>Film production</small><strong>Take log</strong></span
             ><span class="arrow" aria-hidden="true"></span></a
           ><a
             class="card entry pick-face"
-            href="pick-face.html"
+            href="#app=pick-face"
             data-category="Navigate and operate"
             data-text="pick face warehouse operations"
-            ><span class="picture"><img src="studio/previews/pick-face.webp" alt="" /></span
             ><span class="caption"
               ><small>Warehouse operations</small><strong>Pick face</strong></span
             ><span class="arrow" aria-hidden="true"></span></a
           ><a
             class="card entry map-layers"
-            href="map-layers.html"
+            href="#app=map-layers"
             data-category="Navigate and operate"
             data-text="map layers cartography"
-            ><span class="picture"><img src="studio/previews/map-layers.webp" alt="" /></span
             ><span class="caption"><small>Cartography</small><strong>Map layers</strong></span
             ><span class="arrow" aria-hidden="true"></span></a
           ><a
             class="card entry condition-map"
-            href="condition-map.html"
+            href="#app=condition-map"
             data-category="Navigate and operate"
             data-text="condition map museum conservation"
-            ><span class="picture"><img src="studio/previews/condition-map.webp" alt="" /></span
             ><span class="caption"
               ><small>Museum conservation</small><strong>Condition map</strong></span
             ><span class="arrow" aria-hidden="true"></span></a
           ><a
             class="card entry table-book"
-            href="table-book.html"
+            href="#app=table-book"
             data-category="Navigate and operate"
             data-text="table book hospitality"
-            ><span class="picture"><img src="studio/previews/table-book.webp" alt="" /></span
             ><span class="caption"><small>Hospitality</small><strong>Table book</strong></span
             ><span class="arrow" aria-hidden="true"></span></a
           ><a
             class="card entry cashbook"
-            href="cashbook.html"
+            href="#app=cashbook"
             data-category="Measure and reconcile"
             data-text="cashbook financial tracker"
-            ><span class="picture"><img src="studio/previews/cashbook.webp" alt="" /></span
             ><span class="caption"><small>Financial tracker</small><strong>Cashbook</strong></span
             ><span class="arrow" aria-hidden="true"></span></a
           ><a
             class="card entry cohort-lens"
-            href="cohort-lens.html"
+            href="#app=cohort-lens"
             data-category="Measure and reconcile"
             data-text="cohort lens data analyzer"
-            ><span class="picture"><img src="studio/previews/cohort-lens.webp" alt="" /></span
             ><span class="caption"><small>Data analyzer</small><strong>Cohort lens</strong></span
             ><span class="arrow" aria-hidden="true"></span></a
           ><a
             class="card entry cell-book"
-            href="cell-book.html"
+            href="#app=cell-book"
             data-category="Measure and reconcile"
             data-text="cell book spreadsheet"
-            ><span class="picture"><img src="studio/previews/cell-book.webp" alt="" /></span
             ><span class="caption"><small>Spreadsheet</small><strong>Cell book</strong></span
             ><span class="arrow" aria-hidden="true"></span></a
           ><a
             class="card entry receipt-library"
-            href="receipt-library.html"
+            href="#app=receipt-library"
             data-category="Measure and reconcile"
             data-text="receipt library expense management"
-            ><span class="picture"><img src="studio/previews/receipt-library.webp" alt="" /></span
             ><span class="caption"
               ><small>Expense management</small><strong>Receipt library</strong></span
             ><span class="arrow" aria-hidden="true"></span></a
           ><a
             class="card entry connection-board"
-            href="connection-board.html"
+            href="#app=connection-board"
             data-category="Measure and reconcile"
             data-text="connection board rail operations"
-            ><span class="picture"><img src="studio/previews/connection-board.webp" alt="" /></span
             ><span class="caption"
               ><small>Rail operations</small><strong>Connection board</strong></span
             ><span class="arrow" aria-hidden="true"></span></a
           ><a
             class="card entry gauge-bench"
-            href="gauge-bench.html"
+            href="#app=gauge-bench"
             data-category="Measure and reconcile"
             data-text="gauge bench precision manufacturing"
-            ><span class="picture"><img src="studio/previews/gauge-bench.webp" alt="" /></span
             ><span class="caption"
               ><small>Precision manufacturing</small><strong>Gauge bench</strong></span
             ><span class="arrow" aria-hidden="true"></span></a
           ><a
             class="card entry split-clock"
-            href="split-clock.html"
+            href="#app=split-clock"
             data-category="Measure and reconcile"
             data-text="split clock competitive swimming"
-            ><span class="picture"><img src="studio/previews/split-clock.webp" alt="" /></span
             ><span class="caption"
               ><small>Competitive swimming</small><strong>Split clock</strong></span
             ><span class="arrow" aria-hidden="true"></span></a
           ><a
             class="card entry subtitle-fit"
-            href="subtitle-fit.html"
+            href="#app=subtitle-fit"
             data-category="Measure and reconcile"
             data-text="subtitle fit localization"
-            ><span class="picture"><img src="studio/previews/subtitle-fit.webp" alt="" /></span
             ><span class="caption"><small>Localization</small><strong>Subtitle fit</strong></span
             ><span class="arrow" aria-hidden="true"></span></a
           ><a
             class="card entry shelf-plan"
-            href="shelf-plan.html"
+            href="#app=shelf-plan"
             data-category="Measure and reconcile"
             data-text="shelf plan ceramics studio"
-            ><span class="picture"><img src="studio/previews/shelf-plan.webp" alt="" /></span
             ><span class="caption"><small>Ceramics studio</small><strong>Shelf plan</strong></span
             ><span class="arrow" aria-hidden="true"></span
           ></a>
         </div>
-        <p id="empty" hidden>No matching studies.</p>
+        <div id="empty" hidden>
+          <p>No studies match this search and category.</p>
+          <button id="clear" type="button">Clear search and category</button>
+        </div>
+        <footer>
+          <a href="../design-md.md">Design specifications</a>
+          <a href="studio/media/credits.html">Image and type credits</a>
+        </footer>
       </section>
-      <footer>
-        Images from NASA’s Apollo archive and the NASA, ESA, CSA, STScI Webb collection.
-        <a href="studio/media/credits.html">Image and type credits</a>
-      </footer>
+      <section id="mobile-home" class="mobile-only" aria-labelledby="studio-home" hidden>
+        <div id="mobile-home-scroll">
+          <h1 id="studio-home" class="studio-nameplate" tabindex="-1">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m1 13 4-10h2L3 13zm4 0L9 3h2L7 13zm4 0 4-10h2l-4 10z"/></svg>
+            Interface Studio
+          </h1>
+        </div>
+      </section>
+      <section id="mobile-running" class="mobile-only" role="dialog" aria-modal="true" aria-labelledby="mobile-running-title" hidden>
+        <div class="mobile-running-sheet">
+          <div class="mobile-running-head">
+            <h1 id="mobile-running-title" tabindex="-1">Running</h1>
+            <button type="button" id="resume" class="mobile-button">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m8 4-5 5 5 5M3 9h9a4 4 0 0 1 0 8"/></svg>
+              Done
+            </button>
+          </div>
+          <div id="mobile-preview-stage">
+            <button type="button" id="resume-study" class="mobile-task" hidden>
+              <span id="preview-name"></span>
+              <span id="preview-status" hidden></span>
+            </button>
+            <p id="no-running">No studies are running.</p>
+          </div>
+          <div id="mobile-running-rail">
+            <div class="running-steps">
+              <button type="button" id="running-prev" class="mobile-button" aria-label="Previous study">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12 5-5 5 5 5"/></svg>
+              </button>
+              <span id="running-position" aria-hidden="true"></span>
+              <span id="running-selection" class="studio-announcement" role="status"></span>
+              <button type="button" id="running-next" class="mobile-button" aria-label="Next study">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg>
+              </button>
+            </div>
+            <button type="button" id="close-study" class="mobile-button">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 6 8 8m0-8-8 8"/></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+      <nav id="mobile-nav" class="mobile-only" aria-label="Studio navigation" hidden>
+        <button type="button" id="show-search" class="mobile-button" aria-controls="directory">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5"/><path d="m12 12 5 5"/></svg>
+          Search
+        </button>
+        <button type="button" id="search-home" class="mobile-button" aria-label="Studio Home" aria-controls="mobile-home" hidden>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12 4-6 6 6 6"/></svg>
+          Home
+        </button>
+        <button type="button" id="show-running" class="mobile-button" aria-controls="mobile-running">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3h11v11M3 6h11v11H3z"/></svg>
+          Running
+        </button>
+      </nav>
+      <span id="study-running-description" hidden>Running</span>
     </main>
-    <script>
-      const buttons = [...document.querySelectorAll(".tabs button")];
-      let filter = "All studies";
-      function update() {
-        let count = 0;
-        const query = document.querySelector("#search").value.trim().toLowerCase();
-        for (const card of document.querySelectorAll(".entry")) {
-          card.hidden = !(
-            card.dataset.text.includes(query) &&
-            (filter === "All studies" || filter === card.dataset.category)
-          );
-          if (!card.hidden) count++;
-        }
-        document.querySelector("#empty").hidden = count > 0;
-        for (const button of buttons)
-          button.setAttribute("aria-pressed", String(button.textContent === filter));
-      }
-      for (const button of buttons)
-        button.onclick = () => {
-          filter = button.textContent;
-          update();
-        };
-      document.querySelector("#search").oninput = update;
-    </script>
+    <div id="shelf-menu" role="menu" hidden>
+      <button id="shelf-pin" type="button" role="menuitem" tabindex="-1"></button>
+    </div>
   </body>
 </html>

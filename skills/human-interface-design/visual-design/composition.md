@@ -2,26 +2,34 @@
 
 ## Where an impression of beauty can come from
 
-Consider a mastering plugin. Before playing audio, the engineer sees a stable axis, a clear gain-reduction readout, and one large control exactly where the hand expects it. During playback, digits change without shifting the surrounding controls. Some of the perceived refinement comes from how readily the eye can interpret the surface. Processing fluency is one account of aesthetic pleasure. It does not predict everyone's preferences or prescribe a particular style. [Reber, Schwarz, and Winkielman](https://pubmed.ncbi.nlm.nih.gov/15582859/)
+In a mastering plugin, an engineer can see the scale, the gain-reduction reading, and the main control before playing audio. During playback, the digits change without shifting the controls. Part of the appeal may come from how readily the engineer can read the display. [Processing fluency](https://pubmed.ncbi.nlm.nih.gov/15582859/) offers one explanation for aesthetic pleasure. It does not predict individual preferences or prescribe a style.
 
-Three judgments can diverge. A musician might enjoy an unusual engraved dial, correctly identify it as a control, and still struggle to read its value. Judge each separately:
+A musician might like an engraved dial, recognize it as a control, and still struggle to read its value. Assess visual consistency, character, and behavior separately:
 
-| Judgment | Design lever | How to examine it |
+| Judgment | Design choice | What to check |
 | --- | --- | --- |
-| “The whole thing hangs together.” | Repeat a few alignments, edge treatments, and type roles across the surface. | Put the default, selected, and error screens side by side. Which element unexpectedly looks like it belongs to another product? |
-| “It has character.” | Choose one departure from the prevailing rhythm that reflects the product: an oversized gain dial, a carefully drawn waveform, or a distinctive title face. | Ask what people remember after the screen closes. Was the memorable feature also relevant to the task? |
-| “It feels well made.” | Keep targets steady, values aligned, edits reversible, and feedback consistent during use. | Repeat the same adjustment ten times, resize midway, then undo. Record jumps, missed inputs, and interruptions separately from preference. |
+| Visual consistency | Repeat a few alignments, edge treatments, and type roles. | Compare the default, selected, and error views. Which element looks out of place? |
+| Character | Give one feature a distinct treatment that fits the work. Try a larger gain dial, a distinctive waveform, or a different title face. | Ask what people remember after closing the screen. Did that feature help with the task? |
+| Behavior during use | Keep targets steady and values aligned. Make edits reversible and use consistent feedback. | Repeat an adjustment ten times. Resize the window during one adjustment, then undo. Record jumps, missed inputs, and interruptions separately from preferences. |
 
-For a direction review, hold content, wording, and functionality constant. Show a plain and an expressive treatment in alternating order. First ask which feels appropriate and what detail led to that judgment. Then have people find a clipping channel in each. A preferred treatment that hides the warning needs another iteration. Record both observations in DESIGN.md so functional improvements do not inadvertently erase the character people valued.
+To compare two visual treatments, keep the content, wording, and behavior the same. Alternate which treatment people see first. Ask which suits the tool and what detail led them to that answer. Then ask them to find a clipping channel in each. Revise a preferred treatment if people miss the warning. Record both observations in `DESIGN.md` so you can fix the warning without losing the detail people valued.
 
 ## Budget space by relationship
 
-A gap can attach a label to a field, separate two operations, or reserve room for the hand. Those are distinct jobs. In a stereo channel strip, equal gaps above and below a “Pan” label leave it ambiguous which knob it names. Try a smaller label-to-control gap and a larger gap before the next parameter. Then cover the enclosing borders: the label should still belong to the intended knob. For controls compared across channels, keep baselines and scales aligned even when one label wraps.
+Use different gaps to attach a label to a control, separate operations, and leave room to operate a control. In a stereo channel strip, equal gaps above and below **Pan** can leave two knobs equally close to the label. Use a smaller gap between the label and its knob than between that pair and the next control. Cover the enclosing borders and check whether users can still tell which knob **Pan** labels. Keep baselines and scales aligned across channels, even when one label wraps.
 
 ![Wide and narrow time range inspectors keeping the same two time values side by side](../assets/studies/inspector.webp)
 
-Both widths show the same selection. In the narrower panel the label moves above the pair, leaving start and end on one baseline. Compare that with wrapping only the end value, which would make the two endpoints harder to scan as a unit.
+Both widths show the same selection. The narrow panel puts the label above the values so the start and end can stay on one baseline. Wrapping only the end value makes the two endpoints harder to compare.
 
-**Worked width budget.** For a 360-unit asset inspector, reserve 16 units on each edge, 96 for each of two value fields, and 8 between them. That leaves 128 units for a label *and its trailing gap*. With a 12-unit gap the label can occupy 116. Measure a real translated label at the supported text scale. If it needs 144, the row is short by 28. Moving the label above the fields preserves numeric comparison side by side. Shrinking both fields may truncate a sign or unit. For a repeatedly scanned comparison table, moving each label above its row may instead destroy column alignment: put shared labels in the header. These dimensions are a fixture, not platform targets.
+**Worked width budget.** In a 360-unit asset inspector, reserve 16 units at each edge, 96 for each value field, and 8 between the fields. The remaining 128 units must fit the label and its trailing gap. A 12-unit gap leaves 116 for the label. Measure a translated label at the supported text size. If it needs 144 units, the row is 28 units short. Move the label above the fields to keep their values side by side. Shrinking the fields instead may cut off a sign or unit. In a table, where readers compare values across rows, put shared labels in the header so the columns still align. These dimensions describe the example, not platform targets.
 
-Tune spacing at three scales: inside the control (glyph and hit area), between controls (ownership and error rate), and between regions (workflow and simultaneous visibility). Inspect the glyph bounds as well as the layout boxes: font ascent, icon padding, and borders all contribute to the gap users actually see. Test the shortest, longest, and two-line labels at actual size. Check a densely populated surface as well as the empty state before promoting a spacing choice to a token.
+Check spacing inside controls, between controls, and between regions. Inside a control, check the glyph and the hit area separately. Between controls, check which label belongs to each control and whether people activate a neighbor by mistake. Between regions, check which information the user needs in view at the same time. Inspect the visible gap as well as the layout boxes. Font ascent, icon padding, and borders affect what the eye sees. Test the shortest, longest, and two-line labels at actual size. Check populated and empty views before making a spacing choice a shared token.
+
+## Layer cues on one instrument
+
+Use the same area when monitoring and adjustment call for different cues. At rest, the [mixer](../designbook/examples/index.html#app=monitor-mix) shows the fader position as a thin mark. While you drag, the opaque cap covers the part of both input meters it crosses, and changing numerical readouts recede. Judge the adjustment by listening rather than aligning the cap with the bars. Release to return to the monitoring view without changing the gain again.
+
+![Music's fader cap obscures part of its two input meters; the other channels stay visible.](../assets/studies/mixer-adjusting.webp)
+
+Choose the cue that fits the task. When the operator adjusts by ear, keep meter fills and numbers from dominating the adjustment. Do not snap values to round numbers for visual neatness. For a headroom check, make the meters prominent instead. Keep critical warnings available in both cases. Observe what operators attend to when adjusting by ear and when checking a level. A silent example can show which cue is most prominent, but it cannot tell you how the design affects listening.

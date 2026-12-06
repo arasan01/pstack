@@ -1,87 +1,655 @@
 <!doctype html>
 <html lang="en" data-set="console" data-tool="take-log">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Take log · Interface studies</title>
-    <link rel="stylesheet" href="studio/studio.css" />
-    <style>
-      :root {
-        --paper: #eef5f2;
-        --ground: #dbe6e2;
-        --ink: #143f42;
-        --soft: #d4e6df;
-        --accent: #284d57;
-        --display: system-ui, sans-serif;
-      }
-      .slate {
-        border-top: 11px solid transparent;
-        border-image: repeating-linear-gradient(130deg, #24332f 0 16px, #ebe6d2 16px 32px) 12;
-        background: #283632;
-        color: #fffcdf;
-        padding: 12px 20px;
-      }
-      .slate strong {
-        display: block;
-        font:
-          36px Georgia,
-          serif;
-      }
-      #log {
-        max-height: 128px;
-        overflow: auto;
-      }
-    </style>
-    <link rel="stylesheet" href="studio/finish.css" />
-  </head>
-  <body>
-    <main>
-      <header>
-        <div>
-          <p>Film production</p>
-          <h1>Take log</h1>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Take log · Interface studies</title>
+  <script>
+    const embedded = self !== top && new URLSearchParams(location.search).get('studio') === '1';
+    if (embedded) document.documentElement.dataset.studio = '';
+  </script>
+  <style>
+    :root{--frame:#e6e8e3;--edge:#b8beb4;--paper:#fdfbf3;--ink:#202620;--muted:#505951;--draft:#245b48;--review:#3a4145;--tint:#e5ebe2;--focus:#28578b;--circle:#92352a;--desk:#f2f3ef;--take-stock:#faf6eb;--draft-field:#fff;--invalid-field:#fff4f1;--track:62px;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace;font:14px/1.4 system-ui,sans-serif;color-scheme:light;scroll-padding-block:54px 8px}
+    [hidden]{display:none!important}
+    *,*::before,*::after{box-sizing:border-box}
+    body,h1,h2,h3,p,ol{margin:0}
+    body{background:var(--frame);color:var(--ink)}
+    button,input,textarea{font:inherit;color:inherit}
+    button{cursor:pointer}
+    button:disabled{cursor:default}
+    a{color:inherit}
+    :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+    html[data-studio] [data-standalone-only]{display:none}
+    .chrome{height:56px;display:flex;align-items:center;gap:13px;padding-inline:18px;border-bottom:1px solid var(--edge);background:var(--paper)}
+    .back{display:grid;place-items:center;width:44px;height:44px;text-decoration:none;font-size:23px;border-radius:4px}
+    .back:hover{background:var(--tint)}
+    .chrome h1{font-size:16px;font-weight:700}
+    .chrome h1 span{color:var(--muted);font-weight:450}
+    .revision{margin-left:auto;color:var(--muted);font:12px var(--mono)}
+    main{max-width:1280px;margin:auto;padding:12px;display:grid;grid-template-columns:minmax(0,1fr) minmax(304px,34%);gap:12px;align-items:start}
+    .paper,.desk{min-width:0;border:1px solid var(--edge)}
+    .paper{background:var(--paper)}
+    .desk{background:var(--desk)}
+    [data-studio] main{max-width:none}
+    .paper-head{min-height:44px;padding:4px 12px;display:flex;align-items:center;gap:0 10px;flex-wrap:wrap;border-bottom:1px solid var(--edge)}
+    .paper-head h2{font:700 14px/1.25 "Courier New",var(--mono)}
+    .paper-head span{color:var(--muted);font-size:11px}
+    .paper-head .jump,.paper-foot .jump{margin-inline-start:auto}
+    .lined{padding:0 6px}
+    .setups{display:flex;gap:2px;padding:0 6px}
+    .setup{min-width:44px;height:44px;background:transparent;border:0;padding:0 3px;color:var(--muted)}
+    .setup span{display:grid;place-items:center;height:26px;border:1px solid transparent;border-radius:3px;font:650 13px var(--mono)}
+    .setup:hover span,.setup[aria-pressed=true] span{background:var(--tint)}
+    .setup[aria-pressed=true] span{color:var(--draft);border-color:currentColor}
+    .rail-head,.beat{display:grid;grid-template-columns:var(--track) minmax(0,1fr) var(--track)}
+    .rail-head{position:sticky;top:0;z-index:1;align-items:center;min-height:46px;background:var(--paper);border-bottom:1px solid var(--edge)}
+    .rail-caption{min-width:0;padding:2px;text-align:center;font:600 10px/1.2 var(--mono);color:var(--draft)}
+    .rail-caption:last-child{color:var(--review)}
+    .rail-caption strong,.rail-caption span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .rail-caption strong{font-size:11px}
+    .script-title{padding:2px 8px;font-size:12px;font-weight:600}
+    .script-title b{margin-inline-end:6px;font:700 16px var(--mono)}
+    .beats{list-style:none;padding:0}
+    .beat{min-height:58px;font:clamp(14px,1.4vw,17px)/1.4 "Courier New",var(--mono)}
+    .beat[data-target]{background:var(--tint)}
+    .script-line{grid-column:2;grid-row:1;border:0;padding:8px 10px;background:none;text-align:inherit;font:inherit;min-height:44px;min-width:0;overflow-wrap:anywhere}
+    .script-line:disabled{color:var(--ink)}
+    .rail:focus-visible,.script-line:focus-visible{outline-offset:-3px}
+    .script-line strong{display:block;text-align:center}
+    .script-line .speech{display:block;max-width:32ch;margin:0 auto;text-align:left}
+    @media(hover:hover){.script-line:enabled:hover,.rail:enabled:hover{background:var(--tint)}}
+    .rail{grid-row:1;min-width:0;border:0;padding:0;background:transparent;position:relative;color:var(--draft)}
+    .rail.left{grid-column:1}
+    .rail.right{grid-column:3;color:var(--review)}
+    .rail[aria-expanded=true]{box-shadow:inset 0 0 0 1px currentColor}
+    .track{position:absolute;inset:0;visibility:hidden;pointer-events:none}
+    .rail:is([data-covered],[data-draft]:enabled) .track{visibility:visible}
+    .track svg{position:absolute;inset:0;margin:auto;width:14px;height:100%;overflow:visible}
+    .track path{fill:none;stroke:currentColor;stroke-width:2}
+    .rail[data-draft] path{stroke-dasharray:3 2}
+    .rail:not([data-covered]) path{stroke-width:1;stroke-dasharray:1 5;opacity:.55}
+    .rail[data-start] .track::before,.rail[data-end] .track::after{content:"";position:absolute;left:50%;translate:-50% 0;background:currentColor}
+    .rail[data-start] .track::before{top:0;width:7px;height:7px;border-radius:50%}
+    .rail[data-draft][data-start] .track::before{border-radius:0;rotate:45deg}
+    .rail[data-end] .track::after{bottom:0;width:12px;height:3px}
+    .rail[data-draft][data-end] .track::after{width:8px;height:7px;border:2px solid currentColor;background:var(--paper)}
+    .paper-foot{border-top:1px solid var(--edge);margin:8px 6px 0;padding:4px 6px;color:var(--muted);font-size:11px;display:flex;align-items:center;gap:2px 10px;flex-wrap:wrap}
+    .key-line{display:inline-block;width:20px;vertical-align:middle;margin-right:5px;border-top:2px solid currentColor}
+    .key-off{width:20px;height:8px;vertical-align:middle;margin-right:5px}
+    .script-index{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;flex-basis:100%;min-width:0;padding-block:4px}
+    .script-index span{padding:1px 0 1px 5px;border-inline-start:2px solid currentColor;color:var(--draft);font:600 11px/1.35 var(--mono);overflow-wrap:anywhere}
+    .script-index span:last-child{color:var(--review)}
+    .script-index [data-draft]{border-inline-start-style:dashed}
+    .desk-head,.slate,.journal-head{display:flex;justify-content:space-between;align-items:center;gap:0 8px;flex-wrap:wrap}
+    .desk-head,.slate{padding:0 12px;border-bottom:1px solid var(--edge)}
+    .desk-head h2,.journal h3{font-size:14px;font-weight:700}
+    .desk-head h2 span{font:600 11px var(--mono);color:var(--muted)}
+    .slate{padding-block:7px;justify-content:flex-start}
+    .slate h3{font-size:13px}
+    .slate p{color:var(--muted);font-size:12px}
+    .slate .context{flex-basis:100%;margin-top:3px;font:11px var(--mono)}
+    .quiet,.jump{border:0;background:none;text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:0 4px;color:var(--draft);font-size:12px}
+    .quiet:disabled{color:var(--muted);text-decoration:none}
+    .journal{min-width:0;padding:3px 12px 0;border-top:1px solid var(--edge);background:var(--take-stock)}
+    .journal-head{margin-bottom:4px}
+    table{border-collapse:collapse;text-align:left;width:100%;table-layout:fixed}
+    th,td{border-bottom:1px solid var(--edge);vertical-align:top}
+    thead th{padding:3px 4px 5px;color:var(--muted);font-size:10px;text-transform:uppercase;overflow-wrap:anywhere}
+    thead th:first-child{width:46px}
+    thead th:nth-child(2){width:clamp(99px,29%,162px)}
+    tbody tr{background-image:linear-gradient(var(--draft),var(--draft));background-size:0 2px;background-repeat:no-repeat;background-position:left bottom}
+    tbody tr:has(.review[aria-pressed=true]){background-color:var(--tint)}
+    tbody td{padding-inline:4px}
+    .pick,.review{background:none;border:0;width:100%;min-height:48px;text-align:left}
+    .pick{display:grid;place-items:center;padding:0}
+    .pick span{display:grid;place-items:center;width:30px;height:29px;border:1px solid transparent;font:640 13px var(--mono)}
+    .pick:hover span{background:var(--tint)}
+    .pick[aria-pressed=true] span{border:2px solid var(--circle);border-radius:50%;color:var(--circle);transform:rotate(-8deg)}
+    .pick:focus-visible,.review:focus-visible{outline-offset:-3px}
+    .review{font:12px/1.2 var(--mono);padding:5px 3px 5px 6px;border-inline-start:2px solid transparent;overflow-wrap:anywhere}
+    .review>span{font-weight:650;font-variant-numeric:tabular-nums}
+    .review[aria-pressed=true]{border-inline-start-color:var(--review)}
+    .review small{display:block;font:600 11px/1.4 var(--mono);color:var(--draft);margin-top:3px;text-decoration:underline;text-underline-offset:2px}
+    .take-note{font-size:12px;line-height:1.35;padding:7px 4px 6px;overflow-wrap:anywhere}
+    .take-note small{display:block;margin-top:4px;color:var(--muted);font-size:11px}
+    .take-note strong{font-weight:700;margin-right:6px}
+    .range-readback{padding:5px 12px 4px;font-size:11px;color:var(--muted);overflow-wrap:anywhere}
+    .range-readback p{display:grid;grid-template-columns:minmax(0,6.6rem) minmax(0,1fr);gap:5px;align-items:baseline;padding:3px 0}
+    .range-readback b{font:650 11px/1.4 var(--mono);color:var(--ink)}
+    .editorial-readback{border-top:1px solid var(--edge)}
+    #editorial[data-circled]{color:var(--circle)}
+    .entry{padding:5px 12px 12px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:6px 8px;align-items:start}
+    .entry h3{grid-column:1/-1;font-size:14px;font-weight:700}
+    .field{display:grid;gap:3px;min-width:0}
+    .field>span{color:var(--muted);font-size:12px;font-weight:550}
+    .field.wide,.entry-actions,.receipt{grid-column:1/-1}
+    .field input,.field textarea{width:100%;min-height:44px;border:1px solid #737d73;border-radius:3px;background:var(--draft-field);color:var(--ink);padding:7px 8px}
+    .field input{font-family:var(--mono)}
+    .field textarea{display:block;resize:vertical;max-height:180px}
+    .field input[aria-invalid=true]{border:1px dashed var(--circle);background:var(--invalid-field)}
+    #tc-hint{color:var(--circle);font-size:11px;font-weight:600}
+    .entry-actions{display:flex;justify-content:flex-end;margin-top:3px}
+    .receipt{padding:4px 8px;border-inline-start:2px solid var(--draft);font:600 12px/1.4 var(--mono);overflow-wrap:anywhere}
+    .command{min-height:44px;padding:4px 9px;background:var(--paper);border:1px solid #737d73;border-radius:3px;font-weight:650}
+    .command:hover{background:var(--tint)}
+    .command:active{box-shadow:inset 0 0 0 1px currentColor}
+    #append{min-height:48px;padding-inline:14px;background:var(--draft);color:#fff;border-color:var(--draft)}
+    #append:hover{background:#1d493a}
+    .fixture{color:var(--muted);font-size:11px;padding:7px 0 8px}
+    .position{position:fixed;z-index:2;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:6px;width:min(340px,calc(100% - 16px));overflow:hidden;padding:9px;background:var(--paper);border:1px solid #737d73;border-radius:4px;box-shadow:0 3px 8px #19231932}
+    .position h3{font-size:12px;overflow-wrap:anywhere}
+    .position p{min-height:0;max-height:9rem;overflow:auto;padding:2px;overscroll-behavior:contain;font:600 13px/1.3 "Courier New",var(--mono);overflow-wrap:anywhere}
+    .position-actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:6px}
+    @media(max-width:420px){.position-actions .command{padding-inline:5px;font-size:12px}}
+    .position-actions button:focus-visible,.position p:focus-visible{outline-offset:-3px}
+    .position[data-readonly] .position-actions{grid-template-columns:auto;justify-content:end}
+    .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+    @media(max-width:680px){main{grid-template-columns:minmax(0,1fr);padding:8px;gap:8px}}
+    @media(max-width:420px){
+      :root{--track:44px}
+      .chrome{padding-inline:8px;gap:7px}.chrome h1{font-size:14px}.revision{font-size:10px}
+      .paper-head{padding-inline:8px}
+      .paper-head h2{font-size:13px}
+      .beat{font-size:13px;line-height:1.3}
+      .script-line{padding-inline:6px}
+      .rail-caption{font-size:9px}
+      .field input,.field textarea{font-size:16px}
+      .desk-head,.slate,.range-readback,.entry,.journal{padding-inline:9px}
+    }
+    @media(max-width:280px){.entry .field{grid-column:1/-1}.back{flex:none}}
+    @media(forced-colors:active){
+      :focus-visible{outline-color:Highlight}
+      .beat[data-target] .script-line,.rail[aria-expanded=true]{outline:1px solid Highlight;outline-offset:-1px}
+      .rail{color:ButtonText;forced-color-adjust:none}
+      .rail:focus-visible{outline:3px solid Highlight;outline-offset:-3px}
+      .rail[data-draft][data-end] .track::after{background:Canvas}
+      .review[aria-pressed=true],.setup[aria-pressed=true] span,.pick[aria-pressed=true] span{border-color:Highlight}
+      .position{box-shadow:none}
+      #append{border-color:ButtonText}
+    }
+  </style>
+</head>
+<body>
+  <header class="chrome" data-standalone-only><a class="back" href="index.html" aria-label="All interface studies" title="All interface studies">‹</a><h1>Low Water <span>/ Take log</span></h1><p class="revision">SHOOT DAY 04</p></header>
+  <main aria-label="Take log">
+    <article class="paper" aria-labelledby="script-heading">
+      <header class="paper-head"><h2 id="script-heading" tabindex="-1">INT. BOAT SHED – DAY</h2><span>Low Water · Day 04 · p. 18 · Blue revision</span><button type="button" class="jump" data-jump="camera-heading">Camera log ↓</button></header>
+      <div id="setups" class="setups" role="group" aria-label="Slate coverage"></div>
+      <div class="lined">
+        <div class="rail-head">
+          <div class="rail-caption"><strong id="left-camera"></strong><span id="left-kind"></span><span id="left-clip"></span></div>
+          <p class="script-title"><b id="slate-id"></b><span id="script-shot"></span></p>
+          <div class="rail-caption"><strong id="right-camera"></strong><span id="right-kind"></span><span id="right-clip"></span></div>
         </div>
-      </header>
-      <section class="surface" aria-label="Take log">
-        <h2>Which take is circled for editorial?</h2>
-        <div class="stage">
-          <div class="slate"><span>SCENE 12B</span><strong id="take"></strong></div>
-          <ol id="log"></ol>
-        </div>
-        <div class="controls">
-          <button id="append" class="primary">Log next take</button
-          ><button id="circle">Circle latest</button>
-        </div>
-        <output id="result" aria-live="polite"></output>
+        <ol class="beats" aria-label="Scene 12 beats">
+          <li class="beat"><button class="script-line" type="button" data-beat="0">Mara shoulders the swollen door. The bottom catches. She slips through sideways, one hand still on the latch.</button></li>
+          <li class="beat"><button class="script-line" type="button" data-beat="1"><strong>MARA</strong><span class="speech">How long has it been coming in?</span></button></li>
+          <li class="beat"><button class="script-line" type="button" data-beat="2"><strong>ELI <span>(O.S.)</span></strong><span class="speech">Since before the bell.</span></button></li>
+          <li class="beat"><button class="script-line" type="button" data-beat="3">She lowers the lantern. Water creeps over the chalk line on the jamb.</button></li>
+          <li class="beat"><button class="script-line" type="button" data-beat="4"><strong>MARA</strong><span class="speech">Then get the rope.</span></button></li>
+        </ol>
+      </div>
+      <footer class="paper-foot">
+        <p class="script-index"><span id="draft-index"></span><span id="record-index"></span></p>
+        <span><i class="key-line" aria-hidden="true"></i>On camera</span>
+        <span><svg class="key-off" viewBox="0 0 20 10" aria-hidden="true"><path d="m0 5 3-2 4 4 4-4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"/></svg>Off camera</span>
+        <button type="button" class="jump" data-jump="camera-heading">Camera log ↓</button>
+      </footer>
+    </article>
+    <section class="desk" aria-labelledby="camera-heading">
+      <header class="desk-head"><h2 id="camera-heading" tabindex="-1">Camera log <span id="camera-context"></span></h2><button type="button" class="jump" data-jump="script-heading">↑ Script</button></header>
+      <div class="slate"><h3 id="shot-name"></h3><p id="shot-description"></p><p class="context">Roll <strong id="roll"></strong> · 24 FPS</p></div>
+      <div class="range-readback" aria-label="Coverage readback" role="group">
+        <p><b id="draft-caption"></b><span id="draft-range"></span></p>
+        <p><b id="record-caption"></b><span id="record-range"></span></p>
+        <p class="editorial-readback"><span>Editorial choice</span><b id="editorial"></b></p>
+      </div>
+      <form class="entry" id="entry" aria-labelledby="draft-title">
+        <h3 id="draft-title"></h3>
+        <label class="field"><span>TC in</span><input id="tc" name="timecode" required pattern="(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]:(?:[01][0-9]|2[0-3])" aria-describedby="tc-hint" spellcheck="false" autocomplete="off" /><small id="tc-hint" hidden>Invalid timecode. Use HH:MM:SS:FF. At 24 fps, frames are 00–23.</small></label>
+        <label class="field"><span>Clip</span><input id="clip" name="clip" required maxlength="20" pattern=".*\S.*" spellcheck="false" autocomplete="off" /></label>
+        <label class="field wide"><span>Take note</span><textarea id="note" name="note" rows="2" maxlength="220"></textarea></label>
+        <div class="entry-actions"><button class="command" id="append" type="submit">Log take <span id="log-number"></span></button></div>
+        <p id="receipt" class="receipt" hidden></p>
+        <div class="entry-actions" id="next-actions" hidden><button class="command" id="next" type="button">Next draft</button></div>
+      </form>
+      <section class="journal" aria-labelledby="journal-heading">
+        <header class="journal-head"><h3 id="journal-heading">Recorded takes</h3><button class="quiet" id="review-toggle" type="button">Hide review</button><button class="quiet" id="undo" type="button" disabled>Undo circle</button></header>
+        <table><thead><tr><th scope="col">Take</th><th scope="col">TC in / Clip</th><th scope="col">Continuity / Coverage</th></tr></thead><tbody id="log"></tbody></table>
+        <p class="fixture">Rehearsal data · Resets on reload</p>
       </section>
-      <footer><a href="index.html">All interface studies</a></footer>
-    </main>
-    <script>
-      const byId = (id) => document.getElementById(id);
-      let latest = 1,
-        circled = null;
-      function update() {
-        byId("take").textContent = "Take " + String(latest).padStart(2, "0");
-        byId("log").replaceChildren();
-        for (let n = 1; n <= latest; n++) {
-          const li = document.createElement("li");
-          li.textContent = "Take " + n + (n === circled ? " · Circled" : "");
-          byId("log").append(li);
-        }
-        byId("circle").disabled = latest === circled;
-        byId("result").textContent = circled
-          ? "Editorial choice: take " + circled + "."
-          : "No take circled.";
+    </section>
+  </main>
+  <div class="position" id="position" role="dialog" aria-labelledby="position-title" aria-describedby="position-excerpt" hidden>
+    <h3 id="position-title"></h3>
+    <p id="position-excerpt"></p>
+    <div class="position-actions">
+      <button class="command" id="start-here" type="button">Start here</button>
+      <button class="command" id="end-here" type="button">End here</button>
+      <button class="command" id="cancel" type="button">Cancel</button>
+    </div>
+  </div>
+  <div id="result" class="sr" role="status"></div>
+  <template id="take-row"><tr><th scope="row"><button type="button" class="pick"><span></span></button></th><td><button class="review" type="button"><span></span><small></small></button></td><td class="take-note"><span></span><small><strong></strong><span></span></small></td></tr></template>
+  <template id="track"><button class="rail" type="button"><span class="track" aria-hidden="true"><svg viewBox="0 0 8 64" preserveAspectRatio="none"><path vector-effect="non-scaling-stroke"/></svg></span></button></template>
+  <script src="studio/app-bridge.js"></script>
+  <script>
+    const $ = id => document.getElementById(id);
+    const digits = n => String(n).padStart(2, '0');
+    const takeName = n => `Take ${digits(n)}`;
+    const labels = ['Door opens', '“How long…”', '“Since before the bell.”', 'Lantern lowers', '“Then get the rope.”'];
+    const take = (tc, clip, note, start, end) => ({tc,clip,note,start,end});
+    const setups = [
+      {id:'12A',name:'Wide master',description:'Mara and Eli, doorway to workbench',camera:'A',roll:'A016',coverage:[1,1,1,1,1],takes:[take('09:46:12:03','C08','Door clears. Eli crosses behind Mara on “bell.”',0,4),take('09:48:01:14','C09','Hold the lantern at waist height before the line.',0,4),take('09:50:34:19','C10','Full action; good hand match on the lantern.',0,4)],circled:3},
+      {id:'12B',name:'Medium on Mara',description:'Mara enters and finds the water line',camera:'A',roll:'A017',coverage:[1,1,0,1,1],takes:[take('10:18:13:08','C14','Door catches on first beat',0,4)],circled:null},
+      {id:'12C',name:'Insert · lantern',description:'Lantern and chalk line at the jamb',camera:'B',roll:'B009',coverage:[null,null,0,1,null],takes:[take('10:09:05:02','C04','Flame flares as the lantern comes into frame.',2,3),take('10:10:22:16','C05','Chalk stays sharp; water reaches the cut mark.',3,3)],circled:2}
+    ];
+    let current = setups[1];
+    let position;
+    let foreground = !embedded;
+    const effects = [];
+    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const scriptButtons = [...document.querySelectorAll('[data-beat]')];
+    const scriptText = scriptButtons.map(button => {
+      const speaker = button.querySelector('strong');
+      return speaker ? `${speaker.textContent.trim()}: ${button.querySelector('.speech').textContent.trim()}` : button.textContent.trim();
+    });
+    const fields = [$('tc'),$('clip'),$('note')];
+    const form = $('entry');
+    const panel = $('position');
+    const excerpt = $('position-excerpt');
+    const railHead = document.querySelector('.rail-head');
+    const draftNumber = () => current.takes.length + 1;
+    const reviewedTake = () => current.takes[current.review - 1];
+    const announce = text => { $('result').textContent = text; };
+    const startBeat = setup => setup.coverage.findIndex(value => value !== null);
+    const endBeat = setup => setup.coverage.findLastIndex(value => value !== null);
+    const rangeText = ({start,end}) => start === end ? labels[start] : `${labels[start]} → ${labels[end]}`;
+    const takeKey = n => `${current.id}-take-${digits(n)}`;
+    const takeIndex = (n, clip) => `${takeName(n)}${clip ? ` · ${clip}` : ''}`;
+    const paths = ['M4 0 2 4 6 8 2 12 6 16 2 20 6 24 2 28 6 32 2 36 6 40 2 44 6 48 2 52 6 56 2 60 4 64', 'M4 0V64'];
+    const rails = scriptButtons.map(text => {
+      const left = $('track').content.firstElementChild.cloneNode(true);
+      const right = left.cloneNode(true);
+      left.classList.add('left');
+      right.classList.add('right');
+      text.before(left);
+      text.after(right);
+      return {left,right,text};
+    });
+
+    function cancelEffects() {
+      for (const effect of effects) effect.cancel();
+      effects.length = 0;
+    }
+    function animate(target, frames, options) {
+      if (foreground && !document.hidden && !reduceMotion.matches) effects.push(target.animate(frames, options));
+    }
+
+    function nextDraft(setup) {
+      const last = setup.takes.at(-1);
+      const [h,m,s,f] = last.tc.split(':').map(Number);
+      const seconds = (h*3600 + m*60 + s + 47) % 86400;
+      const tc = [Math.floor(seconds/3600),Math.floor(seconds/60)%60,seconds%60,f].map(digits).join(':');
+      const suffix = /^(.*?)([0-9]+)$/.exec(last.clip);
+      const clip = suffix ? suffix[1] + String(Number(suffix[2])+1).padStart(suffix[2].length,'0') : '';
+      const note = setup.id === '12B' ? (['Clean entrance; holds look','Cleaner eyeline at end'][setup.takes.length-1] ?? '') : '';
+      return take(tc, clip, note, startBeat(setup), endBeat(setup));
+    }
+    function drawEntry() {
+      const {draft,takes} = current;
+      const logged = draft === null;
+      for (const field of fields) {
+        field.closest('label').hidden = logged;
+        field.disabled = logged;
+        if (draft) field.value = draft[field.id];
       }
-      byId("append").onclick = () => {
-        latest++;
-        update();
+      $('append').parentElement.hidden = logged;
+      $('next-actions').hidden = $('receipt').hidden = !logged;
+      $('draft-title').textContent = logged ? `${takeName(takes.length)} · Logged` : `Draft ${digits(draftNumber())}`;
+      $('log-number').textContent = digits(draftNumber());
+      if (logged) {
+        const {clip,tc} = takes.at(-1);
+        $('receipt').textContent = `${clip} · ${tc}`;
+      }
+      clearError();
+    }
+    function clearError() {
+      $('tc').removeAttribute('aria-invalid');
+      $('tc-hint').hidden = true;
+    }
+    function railIdentity(side) {
+      const {draft,takes,camera,id} = current;
+      if (side === 'right') return {range: reviewedTake(), kind: `Review ${takeName(current.review)}`, camera, id};
+      if (draft) return {range: draft, kind: `Draft ${digits(draftNumber())}`, camera, id};
+      return {range: takes.at(-1), kind: `Logged ${takeName(takes.length)}`, camera, id};
+    }
+    function drawRail(button, beat, identity, editable, visible) {
+      const mode = current.coverage[beat];
+      const {range,kind,camera,id} = identity;
+      const covered = visible && mode !== null && beat >= range.start && beat <= range.end;
+      const start = covered && beat === range.start;
+      const end = covered && beat === range.end;
+      button.disabled = !covered && !(editable && mode !== null);
+      button.hidden = button.disabled;
+      button.toggleAttribute('data-draft', editable);
+      button.toggleAttribute('data-covered', covered);
+      button.toggleAttribute('data-start', start);
+      button.toggleAttribute('data-end', end);
+      if (button.disabled) return;
+      const state = covered ? [mode ? 'on camera' : 'off camera', start && 'start', end && 'end'].filter(Boolean).join(', ') : 'outside draft range';
+      button.setAttribute('aria-label', `${editable ? 'Mark' : 'Inspect'} Camera ${camera}, ${id}, ${kind}${range.clip.trim() ? `, ${range.clip.trim()}` : ''}, beat ${digits(beat + 1)}: ${labels[beat]} (${state}${editable ? '' : ', read only'})`);
+      button.querySelector('path').setAttribute('d', paths[covered ? mode : 1]);
+    }
+    function drawScript() {
+      const left = railIdentity('left');
+      const right = railIdentity('right');
+      const editable = current.draft !== null;
+      const showReview = !current.reviewHidden;
+      rails.forEach(({left: mark,right: compare,text},i) => {
+        drawRail(mark,i,left,editable,true);
+        drawRail(compare,i,right,false,showReview);
+        text.disabled = !editable || current.coverage[i] === null;
+        text.setAttribute('aria-label', `${scriptText[i]} ${text.disabled ? '' : `Mark Camera ${left.camera}, ${left.kind}, beat ${digits(i + 1)}.`}`.trim());
+      });
+      $('left-camera').textContent = `CAM ${left.camera}`;
+      $('left-kind').textContent = editable ? 'Draft' : 'Logged';
+      $('left-clip').textContent = left.range.clip.trim() || digits(draftNumber());
+      $('right-camera').textContent = showReview ? `CAM ${right.camera}` : '';
+      $('right-kind').textContent = showReview ? 'Review' : 'Hidden';
+      $('right-clip').textContent = showReview ? right.range.clip : '';
+      $('draft-index').toggleAttribute('data-draft',editable);
+      $('draft-index').textContent = `Left · ${left.camera} · ${left.kind}${left.range.clip.trim() ? ` · ${left.range.clip.trim()}` : ''}`;
+      $('record-index').textContent = showReview ? `Right · ${right.camera} · ${right.kind} · ${right.range.clip}` : 'Right · Review hidden';
+      $('draft-caption').textContent = left.kind;
+      $('draft-range').textContent = rangeText(left.range);
+      $('record-caption').textContent = takeIndex(current.review,right.range.clip);
+      $('record-range').textContent = rangeText(right.range);
+    }
+    function drawChoice() {
+      for (const button of $('log').querySelectorAll('.pick')) button.setAttribute('aria-pressed',Number(button.dataset.take) === current.circled);
+      $('editorial').textContent = current.circled === null ? 'None' : takeName(current.circled);
+      $('editorial').toggleAttribute('data-circled', current.circled !== null);
+      $('undo').disabled = current.previous === undefined;
+    }
+    function drawReview() {
+      $('review-toggle').textContent = current.reviewHidden ? 'Show review' : 'Hide review';
+      for (const button of $('log').querySelectorAll('.review')) button.setAttribute('aria-pressed',Number(button.dataset.take) === current.review);
+      drawScript();
+    }
+    function makeRow(record,n,latest) {
+      const row = $('take-row').content.firstElementChild.cloneNode(true);
+      row.id = takeKey(n);
+      const [pick,reviewButton] = row.querySelectorAll('button');
+      pick.dataset.take = n;
+      pick.setAttribute('aria-label',`Circle take ${digits(n)}`);
+      pick.setAttribute('aria-pressed', n === current.circled);
+      pick.firstElementChild.textContent = digits(n);
+      reviewButton.dataset.take = n;
+      reviewButton.setAttribute('aria-label',`Review coverage for ${current.id}, Camera ${current.camera}, ${takeIndex(n,record.clip)}, ${record.tc}: ${rangeText(record)}`);
+      reviewButton.setAttribute('aria-pressed',n === current.review);
+      reviewButton.firstElementChild.textContent = record.tc;
+      reviewButton.lastElementChild.textContent = record.clip;
+      row.querySelector('.take-note > span').textContent = record.note || '—';
+      row.querySelector('.take-note strong').textContent = latest ? 'Latest' : '';
+      row.querySelector('.take-note small span').textContent = rangeText(record);
+      return row;
+    }
+    function openSetup(setup) {
+      closePosition();
+      cancelEffects();
+      current = setup;
+      for (const button of $('setups').children) button.setAttribute('aria-pressed', button.dataset.slate === setup.id);
+      $('slate-id').textContent = setup.id;
+      $('script-shot').textContent = setup.name;
+      $('shot-name').textContent = setup.name;
+      $('shot-description').textContent = setup.description;
+      $('camera-context').textContent = `· ${setup.id} / Camera ${setup.camera}`;
+      $('roll').textContent = setup.roll;
+      $('log').replaceChildren(...setup.takes.map((record,i) => makeRow(record,i+1,i === setup.takes.length-1)).reverse());
+      drawEntry();
+      drawReview();
+      drawChoice();
+    }
+    for (const setup of setups) {
+      setup.draft = nextDraft(setup);
+      setup.review = setup.takes.length;
+      setup.reviewHidden = false;
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'setup';
+      button.dataset.slate = setup.id;
+      button.setAttribute('aria-label', `Slate ${setup.id}, ${setup.name}`);
+      const label = document.createElement('span');
+      label.textContent = setup.id;
+      button.append(label);
+      button.onclick = () => {
+        if (current !== setup) openSetup(setup);
       };
-      byId("circle").onclick = () => {
-        circled = latest;
-        update();
+      $('setups').append(button);
+    }
+    function closePosition(restoreFocus = false) {
+      if (!position) return;
+      const {button} = position;
+      position = undefined;
+      button.closest('.beat').removeAttribute('data-target');
+      button.setAttribute('aria-expanded','false');
+      panel.hidden = true;
+      if (restoreFocus) button.focus({preventScroll:true});
+    }
+    function placePosition() {
+      if (!position) return false;
+      const {button} = position;
+      const row = button.getBoundingClientRect();
+      const viewport = document.documentElement;
+      const width = viewport.clientWidth;
+      const height = viewport.clientHeight;
+      const top = Math.max(8,railHead.getBoundingClientRect().bottom + 4);
+      if (row.bottom <= top || row.top >= height) {
+        closePosition(panel.contains(document.activeElement));
+        return false;
+      }
+      const below = height - row.bottom - 12;
+      const above = row.top - top - 4;
+      const heightLimit = Math.min(height - 16,Math.max(148,above,below));
+      panel.style.removeProperty('height');
+      panel.style.removeProperty('width');
+      const panelHeight = Math.min(panel.offsetHeight,heightLimit);
+      const idealY = below >= panelHeight || below >= above ? row.bottom + 4 : row.top - panelHeight - 4;
+      const maxY = Math.max(8,height - panelHeight - 8);
+      const y = Math.max(Math.min(top,maxY),Math.min(idealY,maxY));
+      let x = button.classList.contains('right') ? row.right - panel.offsetWidth : row.left;
+      if (y < row.bottom && y + panelHeight > row.top) {
+        // Leave a strip of the trigger exposed when there is no room above or below it.
+        const rightStart = row.left + 28;
+        const leftEnd = row.right - 28;
+        const rightRoom = width - 8 - rightStart;
+        const leftRoom = leftEnd - 8;
+        const room = Math.max(leftRoom,rightRoom);
+        if (room >= 196) {
+          panel.style.width = `${Math.min(room,panel.offsetWidth)}px`;
+          x = rightRoom >= leftRoom ? rightStart : leftEnd - panel.offsetWidth;
+        }
+      }
+      const fittedHeight = Math.min(panel.offsetHeight,heightLimit);
+      panel.style.height = `${fittedHeight}px`;
+      panel.style.top = `${Math.min(y,Math.max(8,height - fittedHeight - 8))}px`;
+      panel.style.left = `${Math.max(8,Math.min(x,width - panel.offsetWidth - 8))}px`;
+      excerpt.tabIndex = excerpt.scrollHeight > excerpt.clientHeight ? 0 : -1;
+      return true;
+    }
+    function openPosition(beat, button, side) {
+      if (position?.button === button) {
+        closePosition(true);
+        return;
+      }
+      closePosition();
+      cancelEffects();
+      const {range,kind,camera,id} = railIdentity(side);
+      const editable = side === 'left' && current.draft !== null;
+      position = {beat,button,editable};
+      button.closest('.beat').setAttribute('data-target','');
+      button.setAttribute('aria-expanded','true');
+      $('position-title').textContent = `Camera ${camera} · ${id} · ${kind}${range.clip.trim() ? ` · ${range.clip.trim()}` : ''} · Beat ${digits(beat+1)}${editable ? '' : ' · Read only'}`;
+      excerpt.textContent = scriptText[beat];
+      $('start-here').hidden = $('end-here').hidden = !editable;
+      $('cancel').textContent = editable ? 'Cancel' : 'Close';
+      panel.toggleAttribute('data-readonly',!editable);
+      button.after(panel);
+      panel.hidden = false;
+      excerpt.scrollTop = 0;
+      if (placePosition()) $(editable ? 'start-here' : 'cancel').focus({preventScroll:true});
+    }
+    rails.forEach(({left,right,text},beat) => {
+      for (const button of [left,text,right]) {
+        button.setAttribute('aria-haspopup','dialog');
+        button.setAttribute('aria-controls','position');
+        button.setAttribute('aria-expanded','false');
+        button.onclick = () => openPosition(beat,button,button === right ? 'right' : 'left');
+      }
+    });
+    $('cancel').onclick = () => closePosition(true);
+    for (const edge of ['start','end']) {
+      $(`${edge}-here`).onclick = () => {
+        if (!position?.editable) return;
+        const {beat} = position;
+        closePosition(true);
+        const draft = current.draft;
+        draft[edge] = beat;
+        if (draft.start > draft.end) draft.start = draft.end = beat;
+        drawScript();
+        animate(rails[beat].left.firstElementChild,[{opacity:.45},{opacity:1}],{duration:150,easing:'ease-out'});
+        announce(`Draft ${edge} at ${labels[beat]}. Range: ${rangeText(draft)}.`);
       };
-      update();
-    </script>
-  </body>
+    }
+    document.addEventListener('keydown',event => {
+      if (!position || event.key !== 'Escape') return;
+      event.preventDefault();
+      event.stopPropagation();
+      closePosition(true);
+    });
+    document.addEventListener('focusin',event => {
+      if (position && event.target !== position.button && !panel.contains(event.target)) closePosition();
+    });
+    document.addEventListener('click',event => {
+      if (position && !position.button.contains(event.target) && !panel.contains(event.target)) {
+        closePosition(panel.contains(document.activeElement));
+      }
+    });
+    addEventListener('resize',placePosition);
+    addEventListener('scroll',placePosition,{passive:true});
+
+    $('review-toggle').onclick = () => {
+      closePosition();
+      cancelEffects();
+      current.reviewHidden = !current.reviewHidden;
+      drawReview();
+      announce(current.reviewHidden ? 'Review hidden.' : `Review shown: ${reviewedTake().clip}.`);
+    };
+    for (const button of document.querySelectorAll('[data-jump]')) {
+      button.onclick = () => {
+        closePosition();
+        const target = $(button.dataset.jump);
+        target.focus({preventScroll:true});
+        target.scrollIntoView({block:'start'});
+      };
+    }
+    $('tc').addEventListener('invalid',event => {
+      event.preventDefault();
+      closePosition();
+      cancelEffects();
+      $('tc').setAttribute('aria-invalid','true');
+      $('tc-hint').hidden = false;
+      $('tc').focus();
+    });
+    form.oninput = event => {
+      const field = event.target;
+      current.draft[field.id] = field.value;
+      if (field.id === 'tc' && field.validity.valid) clearError();
+      if (field.id === 'clip') drawScript();
+    };
+    form.onsubmit = event => {
+      event.preventDefault();
+      const {draft,takes} = current;
+      if (!draft) return;
+      closePosition();
+      cancelEffects();
+      const record = take(draft.tc,draft.clip.trim(),draft.note.trim(),draft.start,draft.end);
+      $('log').querySelector('.take-note strong').textContent = '';
+      const n = takes.push(record);
+      const row = makeRow(record,n,true);
+      $('log').prepend(row);
+      current.draft = null;
+      drawEntry();
+      drawScript();
+      $('next').focus();
+      for (let beat = record.start; beat <= record.end; beat++) {
+        const mark = rails[beat].left;
+        if (!mark.hasAttribute('data-covered')) continue;
+        animate(mark.firstElementChild,[{opacity:.5},{opacity:1}],{duration:170,easing:'ease-out'});
+        animate(mark.querySelector('path'),[{strokeDasharray:'3px 2px'},{strokeDasharray:'3px 0px'}],{duration:170,easing:'ease-out'});
+      }
+      animate(row,[{backgroundSize:'0% 2px'},{backgroundSize:'100% 2px'}],{duration:170,easing:'ease-out'});
+      announce(`${takeName(n)}, ${record.clip}, logged. ${current.circled === null ? 'No take circled.' : `${takeName(current.circled)} remains circled.`}`);
+    };
+    $('next').onclick = () => {
+      cancelEffects();
+      current.draft = nextDraft(current);
+      drawEntry();
+      drawScript();
+      $('tc').focus();
+      announce(`Draft ${digits(draftNumber())} ready.`);
+    };
+    $('log').onclick = event => {
+      const button = event.target.closest('button[data-take]');
+      if (!button) return;
+      const n = Number(button.dataset.take);
+      if (button.classList.contains('review')) {
+        closePosition();
+        cancelEffects();
+        current.review = n;
+        current.reviewHidden = false;
+        drawReview();
+        announce(`Review: Camera ${current.camera}, ${reviewedTake().clip}. ${rangeText(reviewedTake())}.`);
+        return;
+      }
+      cancelEffects();
+      current.previous = current.circled;
+      current.circled = n === current.circled ? null : n;
+      drawChoice();
+      $('result').textContent = current.circled === null ? `Circle removed from ${takeName(n)}.` : `${takeName(n)} circled for editorial.`;
+    };
+    $('undo').onclick = () => {
+      cancelEffects();
+      const target = current.previous ?? current.circled;
+      current.circled = current.previous;
+      current.previous = undefined;
+      drawChoice();
+      const circle = $(takeKey(target)).querySelector('.pick');
+      circle.focus({preventScroll:true});
+      circle.scrollIntoView({block:'nearest'});
+      $('result').textContent = current.circled === null ? 'Editorial circle removed.' : `Editorial choice restored to ${takeName(current.circled)}.`;
+    };
+    openSetup(current);
+    reduceMotion.addEventListener('change', cancelEffects);
+    document.addEventListener('visibilitychange',() => {
+      if (document.hidden) {
+        closePosition();
+        cancelEffects();
+      }
+    });
+    if (embedded) {
+      StudioApp.connect({
+        id:'take-log',
+        onState({active,visible}) {
+          foreground = active && visible;
+          if (!foreground) {
+            closePosition();
+            cancelEffects();
+          }
+        },
+      });
+    }
+  </script>
+</body>
 </html>

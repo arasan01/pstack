@@ -1,84 +1,717 @@
 <!doctype html>
 <html lang="en" data-set="field" data-tool="pick-face">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Pick face · Interface studies</title>
-    <link rel="stylesheet" href="studio/studio.css" />
-    <style>
-      :root {
-        --paper: #f3f5fa;
-        --ground: #dfe4ed;
-        --ink: #282c47;
-        --soft: #e2e7f0;
-        --accent: #474987;
-        --display: system-ui, sans-serif;
-      }
-      #bins button {
-        min-height: 74px;
-        border-top: 5px solid var(--accent);
-        font-family: ui-monospace, monospace;
-      }
-    </style>
-    <link rel="stylesheet" href="studio/finish.css" />
-  </head>
-  <body>
-    <main>
-      <header>
-        <div>
-          <p>Warehouse operations</p>
-          <h1>Pick face</h1>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pick face · Interface studies</title>
+<script>
+  const embedded = self !== top && new URLSearchParams(location.search).get('studio') === '1';
+  if (embedded) document.documentElement.dataset.studio = '';
+</script>
+<style>
+  :root {
+    --paper: #eff1ee; --surface: #fbfcf9; --ink: #263430; --quiet: #43534d;
+    --line: #b4c0b8; --primary: #493358; --expected: #ede6f2;
+    --action: #f1c500; --error: #941f2b; --error-fill: #fceef0; --focus: #1267cc;
+    --radius: 6px; --control: 44px; --mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+    font: 1rem/1.3 system-ui, sans-serif; font-variant-numeric: tabular-nums;
+    color: var(--ink); background: var(--paper);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body, h1, h2, h3, p, ol { margin: 0; }
+  button, input { font: inherit; color: inherit; }
+  button { cursor: pointer; touch-action: manipulation; }
+  button:disabled { cursor: default; }
+  [hidden], html[data-studio] [data-standalone-only] { display: none !important; }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .screen { max-width: 1120px; margin: auto; padding-inline: clamp(8px, 2.8vw, 32px); }
+  .top { display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--line); }
+  .top h1 { font-size: 1rem; }
+  .back { display: grid; place-items: center; min-height: var(--control); width: 44px; color: var(--ink); }
+  .back svg { width: 21px; }
+  main { padding-block: 12px; }
+  .instruction { padding-bottom: 9px; overflow-wrap: anywhere; }
+  .item-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 1px 8px; }
+  .instruction h2 { font-size: clamp(1.2rem, 2.9vw, 1.75rem); line-height: 1.12; letter-spacing: -.025em; }
+  .sku, .order, .tally, #progress { color: var(--quiet); font: 650 .75rem/1.3 var(--mono); }
+  .sku { display: flex; flex-wrap: wrap; gap: 0 8px; margin-top: 3px; }
+  .sku span { border-inline-start: 1px solid var(--line); padding-inline-start: 8px; }
+  .station { display: grid; grid-template-columns: minmax(0,1fr); min-width: 0; }
+  .viewport { min-width: 0; border: 1px solid var(--line); border-radius: var(--radius) var(--radius) 0 0; background: #e6ebe5; }
+  .tools { display: flex; padding: 2px 7px; gap: 4px 10px; justify-content: space-between; align-items: center; flex-wrap: wrap; background: var(--surface); border-bottom: 1px solid var(--line); border-radius: var(--radius) var(--radius) 0 0; }
+  .tools h3 { font-size: .8125rem; }
+  .orbit { display: flex; gap: 3px; }
+  .orbit button { min-width: 35px; min-height: 34px; border: 1px solid transparent; border-radius: 4px; background: transparent; font-weight: 720; }
+  .orbit button:is(:hover,:active) { background: var(--paper); border-color: var(--line); }
+  #camera-home { min-width: 47px; font: 700 .75rem var(--mono); }
+  .scene { position: relative; height: clamp(205px, 37vw, 395px); min-width: 0; }
+  #model, #bins { position: absolute; inset: 0; width: 100%; height: 100%; }
+  #model { touch-action: pan-y; cursor: grab; }
+  #model[data-dragging] { cursor: grabbing; }
+  #bins { pointer-events: none; }
+  .plate {
+    pointer-events: auto; position: absolute; transform: translate(-50%,-50%); display: flex;
+    gap: 4px; align-items: center; justify-content: center; padding: 0 5px; white-space: nowrap;
+    min-width: 53px; min-height: 27px; border: 1px solid #718178; border-radius: 3px;
+    background: var(--surface); color: var(--ink); font: 760 .8125rem/1.15 var(--mono);
+  }
+  .plate .count { border-inline-start: 1px solid var(--line); padding-inline-start: 4px; }
+  .plate .marker:empty { display: none; }
+  .plate[aria-pressed=true] { border-color: var(--primary); background: var(--expected); color: var(--primary); }
+  .bay[data-invalid] { border-style: dashed; border-color: var(--error); color: var(--error); background: var(--error-fill); }
+  .plate:focus-visible { z-index: 1; }
+  #dock { min-width: 50px; }
+  #dock[aria-pressed=true] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+  .tally { padding: 4px 7px; border-top: 1px solid var(--line); background: var(--surface); min-height: 2em; overflow-wrap: anywhere; }
+  .slip { display: grid; align-content: start; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 5px 10px; padding: 8px; border: 1px solid var(--line); border-top: 0; background: var(--surface); border-radius: 0 0 var(--radius) var(--radius); }
+  .pick-heading, .path-row, .message, .entry, .complete { grid-column: 1 / -1; }
+  .pick-heading, .path-row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 1px 8px; }
+  .pick-heading strong { font-size: 1.125rem; }
+  .path { color: var(--quiet); font: 680 .8125rem/1.25 var(--mono); }
+  #source { color: var(--primary); font-weight: 800; }
+  .message { display: block; order: 1; color: var(--quiet); font-size: .8125rem; overflow-wrap: anywhere; }
+  .message[data-tone=wrong] { border-inline-start: 3px solid var(--error); color: var(--error); background: var(--error-fill); padding-inline: 4px; }
+  .entry { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 5px; }
+  .entry input { width: 100%; min-height: var(--control); min-width: 0; padding: 4px 7px; border: 1px solid #718178; border-radius: var(--radius); background: var(--surface); }
+  .entry input::placeholder { color: var(--quiet); font-size: .8125rem; }
+  .entry input[aria-invalid=true] { border-color: var(--error); }
+  .action { min-height: var(--control); padding: 3px 6px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--expected); color: var(--primary); font-size: .875rem; font-weight: 730; overflow-wrap: anywhere; }
+  .action:is(:hover,:active) { filter: brightness(.93); }
+  #pick { grid-column: 1; background: var(--action); color: var(--ink); border-color: var(--action); }
+  #next-line { grid-column: 2; }
+  .complete { font-weight: 720; }
+  .manifest { margin-top: 16px; border-top: 1px solid var(--line); }
+  .manifest-head { padding: 8px 5px 2px; }
+  .manifest h2 { font-size: .875rem; }
+  #route { list-style: none; padding: 0; }
+  .line { display: grid; grid-template-columns: 12px 23px minmax(0,1fr) auto; align-items: center; gap: 5px; width: 100%; min-height: var(--control); text-align: left; padding: 4px 6px; border: 0; border-bottom: 1px solid var(--line); background: transparent; font-size: .8125rem; overflow-wrap: anywhere; }
+  .line:is(:hover,:active) { background: #e6ebe5; }
+  .line[aria-current=step] { background: var(--surface); font-weight: 700; box-shadow: inset 3px 0 var(--primary); }
+  .line:focus-visible { outline-offset: -3px; }
+  .symbol, .step-bin { font-family: var(--mono); }
+  .step-count { color: var(--quiet); }
+  .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; color: var(--quiet); font-size: .75rem; padding-inline: 6px; }
+  .foot button { min-height: var(--control); background: transparent; border: 0; text-decoration: underline; text-underline-offset: 3px; }
+  @media (min-width: 720px) {
+    .station { grid-template-columns: minmax(0,1fr) minmax(252px,.38fr); }
+    .viewport { border-radius: var(--radius) 0 0 var(--radius); }
+    .tools { border-radius: var(--radius) 0 0 0; }
+    .slip { border-top: 1px solid var(--line); border-inline-start: 0; border-radius: 0 var(--radius) var(--radius) 0; align-content: center; padding: 12px; }
+    .tally { border-radius: 0 0 0 var(--radius); }
+  }
+  @media (max-height: 460px) {
+    main { padding-block: 4px 10px; }
+    .screen { padding-inline: 6px; }
+    .instruction { padding-bottom: 4px; }
+    .instruction h2 { font-size: 1.0625rem; }
+    .sku { margin-top: 1px; }
+    .scene { height: clamp(148px, 41vh, 180px); }
+    .tools { padding-block: 0; }
+    .orbit button { min-height: 28px; }
+    .plate { min-height: 23px; min-width: 39px; font-size: .6875rem; padding-inline: 3px; gap: 3px; }
+    .plate .count { padding-inline-start: 3px; }
+    #dock { min-width: 44px; }
+    .tally { padding-block: 2px; font-size: .6875rem; }
+    .slip { padding: 4px 6px; row-gap: 3px; }
+    .pick-heading strong { font-size: 1rem; }
+  }
+  @media (forced-colors: active) {
+    .plate[aria-pressed=true], #dock[aria-pressed=true], .line[aria-current=step] { border: 2px solid Highlight; }
+    #model { filter: grayscale(1); }
+    .bay[data-invalid] { border: 2px dashed CanvasText; }
+    :focus-visible { outline-color: Highlight; }
+  }
+</style>
+</head>
+<body>
+<div class="screen">
+  <header class="top" data-standalone-only>
+    <a class="back" href="index.html" aria-label="All interface studies"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m12 5-7 7 7 7M5 12h14"/></svg></a>
+    <h1>Pick face</h1>
+  </header>
+  <main aria-label="Pick face">
+    <section class="instruction" aria-labelledby="item">
+      <div class="item-heading"><h2 id="item" tabindex="-1"></h2><p class="order">Order PK-048</p></div>
+      <p class="sku"><code id="sku"></code><span id="spec"></span></p>
+    </section>
+    <div class="station">
+      <section class="viewport" aria-labelledby="rack-title">
+        <header class="tools">
+          <h3 id="rack-title">Aisle A · Receiving dock</h3>
+          <div class="orbit" role="group" aria-label="Rack and tote view">
+            <button type="button" id="camera-left" aria-label="Rotate view left">↶</button>
+            <button type="button" id="camera-home" aria-label="Reset camera view"></button>
+            <button type="button" id="camera-right" aria-label="Rotate view right">↷</button>
+          </div>
+        </header>
+        <div class="scene" id="scene">
+          <canvas id="model" aria-hidden="true"></canvas>
+          <div id="bins" role="group" aria-label="Two-tier rack and receiving tote"></div>
         </div>
-      </header>
-      <section class="surface" aria-label="Pick face">
-        <h2>Which bin fills the order without a short pick?</h2>
-        <div class="stage"><div class="grid" id="bins" style="--cols: 3"></div></div>
-        <div class="controls">
-          <button id="pick" class="primary">Pick 6 units</button
-          ><button id="reset">Reset order</button>
-        </div>
-        <output id="result" aria-live="polite"></output>
+        <p class="tally" id="tally"></p>
       </section>
-      <footer><a href="index.html">All interface studies</a></footer>
-    </main>
-    <script>
-      const byId = (id) => document.getElementById(id);
-      const start = [4, 8, 2];
-      let stock = [...start],
-        active = 0,
-        filled = false;
-      function paint() {
-        [...byId("bins").children].forEach((b, i) => {
-          b.textContent = "A" + (i + 1) + " · " + stock[i] + " units";
-          b.setAttribute("aria-pressed", String(active === i));
-        });
-        byId("pick").disabled = filled || stock[active] < 6;
-        byId("result").textContent = filled
-          ? "Order filled · 6 units picked."
-          : stock[active] < 6
-            ? "Bin A" + (active + 1) + " is short by " + (6 - stock[active]) + "."
-            : "Bin A" + (active + 1) + " can fill the order.";
+      <form class="slip" id="verify-form" aria-label="Current pick">
+        <p class="pick-heading"><strong id="take"></strong><span class="path"><span class="sr">From </span><span id="source"></span> <span aria-hidden="true">→</span><span class="sr"> to tote </span>P-17</span></p>
+        <p class="path-row"><span class="order" id="receiver"></span><span id="progress"></span></p>
+        <output id="result" class="message" aria-live="polite" tabindex="-1"></output>
+        <div id="scan" class="entry">
+          <label class="sr" for="bin-code">Shelf code</label>
+          <input id="bin-code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="32" placeholder="Enter shelf code" aria-describedby="result receiver" required>
+          <button class="action" id="verify" type="submit" aria-describedby="receiver">Verify bin</button>
+        </div>
+        <button class="action" id="pick" type="button" aria-describedby="result">Confirm pick</button>
+        <button class="action" id="next-line" type="button" aria-describedby="result" hidden></button>
+        <p class="complete" id="complete" hidden>Order picked</p>
+      </form>
+    </div>
+    <section class="manifest" aria-labelledby="manifest-title">
+      <header class="manifest-head"><h2 id="manifest-title">Order lines</h2></header>
+      <ol id="route" aria-label="Pick lines"></ol>
+      <footer class="foot"><span>Sample order</span><button type="button" id="reset">Reset sample inventory</button></footer>
+    </section>
+  </main>
+</div>
+<script src="studio/app-bridge.js"></script>
+<script>
+  'use strict';
+  const lines = [
+    { sku: 'CT-200-BK', name: 'Cable ties, black', tag: 'Ties', spec: '100 ties per box', quantity: 6, unit: 'box', preferred: 'A1' },
+    { sku: 'PT-48-CL', name: 'Clear packing tape', tag: 'Tape', spec: '48 mm × 66 m', quantity: 3, unit: 'roll', preferred: 'A5' },
+    { sku: 'UB-18-10', name: 'Utility knife blades', tag: 'Blades', spec: '18 mm · 10 blades per box', quantity: 2, unit: 'box', preferred: 'A6' }
+  ];
+  const rack = [
+    ['A4', 1, 7], ['A5', 1, 3], ['A6', 2, 5], ['A1', 0, 4], ['A2', 0, 8], ['A3', 0, 2]
+  ].map(([id, line, count], i) => ({ id, line, count, x: (i % 3 - 1) * 2.02, y: i < 3 ? 2.18 : .95 }));
+  const cart = { x: 4.42, y: .41, z: 1.05 };
+  const initialYaw = -16;
+  const initialPitch = 22;
+  const el = id => document.getElementById(id);
+  const input = el('bin-code');
+  const result = el('result');
+  const pick = el('pick');
+  const nextLine = el('next-line');
+  const canvas = el('model');
+  const scene = el('scene');
+  const ctx = canvas.getContext('2d');
+  const tally = el('tally');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const forced = matchMedia('(forced-colors: active)');
+  const receipts = new Map();
+  let state, flight, frame, pointer, projection, hitAreas, leaders;
+  let yaw = initialYaw, pitch = initialPitch;
+
+  function amount(quantity, unit) {
+    return `${quantity} ${quantity === 1 ? unit : unit === 'box' ? 'boxes' : `${unit}s`}`;
+  }
+  function onHand(bin) {
+    return bin.count - (receipts.get(bin.line) === bin ? lines[bin.line].quantity : 0);
+  }
+  function firstUnpicked() {
+    return lines.findIndex((_, i) => !receipts.has(i));
+  }
+  function selectBin(bin) {
+    if (state.source === bin || bin.line !== state.line || receipts.has(state.line)) return;
+    state.source = bin;
+    state.scan = null;
+    input.value = '';
+    render();
+  }
+  function selectReceiver() {
+    if (state.docked) return;
+    state.docked = true;
+    render();
+  }
+  function chooseLine(index) {
+    if (index === state.line) return;
+    stopTransfer();
+    state.line = index;
+    state.source = receipts.get(index) ?? rack.find(bin => bin.id === lines[index].preferred);
+    state.scan = null;
+    input.value = '';
+    render();
+    el('item').focus();
+  }
+  function reset() {
+    stopTransfer();
+    cancelOrbit();
+    receipts.clear();
+    state = { line: 0, source: rack[3], scan: null, docked: false };
+    input.value = '';
+    setView(initialYaw, initialPitch);
+    render();
+  }
+  const plates = rack.map(bin => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'plate bay';
+    button.innerHTML = `<span class="marker" aria-hidden="true"></span><strong>${bin.id}</strong><span class="count"></span>`;
+    button.addEventListener('click', () => selectBin(bin));
+    el('bins').append(button);
+    return { bin, button, marker: button.querySelector('.marker'), label: button.querySelector('.count') };
+  });
+  const dock = document.createElement('button');
+  dock.id = 'dock';
+  dock.type = 'button';
+  dock.className = 'plate';
+  dock.textContent = 'P-17';
+  dock.addEventListener('click', selectReceiver);
+  el('bins').append(dock);
+
+  const steps = lines.map((line, index) => {
+    const row = document.createElement('li');
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'line';
+    button.innerHTML = `<span class="symbol" aria-hidden="true"></span><span class="step-bin"></span><span>${line.name}</span><span class="step-count">${amount(line.quantity, line.unit)}</span>`;
+    button.addEventListener('click', () => chooseLine(index));
+    row.append(button);
+    el('route').append(row);
+    return { button, symbol: button.querySelector('.symbol'), location: button.querySelector('.step-bin') };
+  });
+
+  function render() {
+    const { line: index, source, scan, docked } = state;
+    const line = lines[index];
+    const available = onHand(source);
+    const needed = amount(line.quantity, line.unit);
+    const done = receipts.has(index);
+    const shortage = !done && available < line.quantity;
+    const verified = !done && scan === source.id;
+    const wrong = scan !== null && !verified;
+    for (const { bin, button, marker, label } of plates) {
+      const selected = source === bin;
+      const rejected = wrong && scan === bin.id;
+      const count = onHand(bin);
+      button.disabled = bin.line !== index || done;
+      button.setAttribute('aria-pressed', selected);
+      button.toggleAttribute('data-invalid', rejected);
+      marker.textContent = rejected ? '×' : selected ? verified || done ? '✓' : '›' : '';
+      label.textContent = count;
+      button.setAttribute('aria-label', `${bin.id}, ${amount(count, lines[bin.line].unit)} on hand, ${lines[bin.line].name}${rejected ? ', scan rejected' : ''}`);
+    }
+    dock.setAttribute('aria-pressed', docked);
+    dock.setAttribute('aria-label', docked ? 'P-17, selected receiving tote' : 'Select receiving tote P-17');
+    dock.textContent = docked ? '✓ P-17' : 'P-17';
+    el('receiver').textContent = docked ? 'P-17 selected' : 'Select P-17';
+    el('item').textContent = line.name;
+    el('sku').textContent = line.sku;
+    el('spec').textContent = line.spec;
+    el('take').textContent = `${done ? 'Picked' : 'Take'} ${needed}`;
+    el('source').textContent = source.id;
+    el('scan').hidden = input.disabled = shortage || done || verified;
+    input.setAttribute('aria-invalid', wrong);
+    pick.hidden = pick.disabled = !verified;
+    pick.setAttribute('aria-label', `Confirm pick of ${needed} from ${source.id} into tote P-17`);
+    const next = firstUnpicked();
+    nextLine.hidden = !done || next === -1;
+    if (!nextLine.hidden) nextLine.textContent = `Next: ${lines[next].preferred} · ${lines[next].tag}`;
+    el('complete').hidden = !done || next !== -1;
+    result.dataset.tone = wrong ? 'wrong' : '';
+    result.textContent = done ? flight ? `${amount(available, line.unit)} left at ${source.id}. ${needed} recorded.`
+      : `${amount(available, line.unit)} left at ${source.id}. ${needed} added to P-17.`
+      : shortage ? `${source.id} is ${line.quantity - available} short. Choose another bin.`
+      : wrong ? `Wrong bin. Rescan shelf ${source.id}.${scan ? ` Read ${scan}.` : ' No code read.'}`
+      : verified ? `${source.id} verified. Take the ${needed} marked.`
+      : docked ? `Verify shelf ${source.id} for P-17.` : `Select P-17 or verify ${source.id} for it.`;
+    el('progress').textContent = `${receipts.size} / ${lines.length} lines picked`;
+    steps.forEach(({ button, symbol, location }, i) => {
+      const receipt = receipts.get(i);
+      const active = i === index;
+      button.setAttribute('aria-current', active ? 'step' : 'false');
+      symbol.textContent = receipt ? '✓' : active || (done && i === next) ? '▸' : '○';
+      location.textContent = receipt?.id ?? (active ? source.id : lines[i].preferred);
+      button.setAttribute('aria-label', `${lines[i].name}, ${amount(lines[i].quantity, lines[i].unit)}, ${location.textContent}${receipt ? ', picked' : ''}`);
+    });
+    leaders = null;
+    draw();
+  }
+  el('verify-form').addEventListener('submit', event => {
+    event.preventDefault();
+    if (input.disabled) return;
+    state.scan = input.value.trim().toUpperCase();
+    // Verification names the assigned receiver, so a scan-only picker can select it here.
+    if (state.scan === state.source.id) state.docked = true;
+    render();
+    if (input.disabled) result.focus({ preventScroll: true });
+    else { input.focus(); input.select(); }
+  });
+  input.addEventListener('input', () => {
+    if (state.scan === null) return;
+    state.scan = null;
+    render();
+  });
+  pick.addEventListener('click', () => {
+    const { line, source, scan, docked } = state;
+    if (!docked || receipts.has(line) || scan !== source.id) return;
+    receipts.set(line, source);
+    flight = reduced.matches ? null : { bin: source, start: performance.now() };
+    state.scan = null;
+    render();
+    result.focus({ preventScroll: true });
+  });
+  nextLine.addEventListener('click', () => {
+    if (!nextLine.hidden) chooseLine(firstUnpicked());
+  });
+  el('reset').addEventListener('click', () => {
+    reset();
+    plates.find(({ bin }) => bin === state.source).button.focus();
+  });
+
+  const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+  const mix = (a, b, t) => a + (b - a) * t;
+  const ease = t => t * t * (3 - 2 * t);
+  const radians = Math.PI / 180;
+  const volume = [
+    ...corners(0, .06, 0, 6.35, 3.19, 1.58),
+    ...corners(cart.x, 0, cart.z, 3.35, .8, 1.56)
+  ];
+  function corners(x, y, z, width, height, depth) {
+    const a = x - width / 2, b = x + width / 2, l = z - depth / 2, r = z + depth / 2, t = y + height;
+    return [[a,y,l],[b,y,l],[b,y,r],[a,y,r],[a,t,l],[b,t,l],[b,t,r],[a,t,r]];
+  }
+  function camera(width, height) {
+    const c = Math.cos(yaw * radians), s = Math.sin(yaw * radians);
+    const up = Math.cos(pitch * radians), down = Math.sin(pitch * radians);
+    function view([x, y, z]) {
+      const forward = x * s + z * c;
+      return [x * c - z * s, forward * down - y * up, forward * up + y * down];
+    }
+    const bounds = volume.map(view);
+    const xs = bounds.map(p => p[0]), ys = bounds.map(p => p[1]);
+    const left = Math.min(...xs), right = Math.max(...xs), top = Math.min(...ys), bottom = Math.max(...ys);
+    const scale = Math.min((width - 20) / (right - left), (height - 18) / (bottom - top));
+    return point => {
+      const [x, y, z] = view(point);
+      return [width / 2 + (x - (left + right) / 2) * scale, height / 2 + (y - (top + bottom) / 2) * scale, z];
+    };
+  }
+  function origin(bin, i) {
+    return [bin.x + (i % 4 - 1.5) * .414, bin.y + .012, i < 4 ? .31 : -.18];
+  }
+  function landing(line, i) {
+    const col = line === 0 ? i % 3 : line === 1 ? 3 + i % 2 : 5;
+    const row = line === 0 ? Math.floor(i / 3) : line === 1 ? Math.floor(i / 2) : i;
+    return [cart.x + (col - 2.5) * .43, cart.y + .008, cart.z + row * .5 - .25];
+  }
+  function transferPosition(start, end, t, slot) {
+    const out = ease(Math.min(1, t / .35));
+    const across = ease(clamp((t - .3) / .7, 0, 1));
+    const aisle = 1.88;
+    return [mix(start[0], end[0], across), mix(start[1], end[1], across) + (.25 + slot * .023) * Math.sin(t * Math.PI),
+      mix(start[2], aisle, out) + (end[2] - aisle) * across];
+  }
+  function protectedPickAreas() {
+    const { source, line } = state;
+    const quantity = lines[line].quantity;
+    if (source.count < quantity) return [];
+    const packageHeight = [.355, .232, .185][line];
+    function bounds([x,y,z], w, d) {
+      const points = [[x-w/2,y,z-d/2],[x+w/2,y,z-d/2],[x+w/2,y,z+d/2],[x-w/2,y,z+d/2]].map(projection);
+      const xs = points.map(point => point[0]), ys = points.map(point => point[1]);
+      return { left: Math.min(...xs)-2, right: Math.max(...xs)+2, top: Math.min(...ys)-2, bottom: Math.max(...ys)+2 };
+    }
+    const keepClear = [];
+    for (let slot = 0; slot < quantity; slot++) {
+      const [x,y,z] = origin(source, source.count-quantity+slot);
+      const [a,b,c] = landing(line,slot);
+      keepClear.push(bounds([x,y+packageHeight,z],.355,.385), bounds([a,b,c],.399,.448),
+        bounds([a,b+packageHeight,c],.355,.385));
+    }
+    return keepClear;
+  }
+  function paintModel(now) {
+    const project = projection;
+    const objects = [];
+    const guides = [];
+    function face(points, fill, stroke, layer = 0, dash = []) {
+      const vertices = points.map(project);
+      const depth = vertices.reduce((sum, p) => sum + p[2], 0) / vertices.length;
+      objects.push({ vertices, fill, stroke, depth: depth + layer, dash });
+    }
+    function floor(x, y, z, w, d, fill, stroke, layer, dash) {
+      const a = x-w/2, b = x+w/2, l = z-d/2, r = z+d/2;
+      face([[a,y,l],[b,y,l],[b,y,r],[a,y,r]], fill, stroke, layer, dash);
+    }
+    function box(x, y, z, w, h, d, palette, layer = 0, trim) {
+      const v = corners(x,y,z,w,h,d);
+      const [a,b,c,e,A,B,C,E] = v;
+      const [front, top, side, edge = '#46534e'] = palette;
+      face([A,B,C,E], top, edge, layer);
+      face([e,c,C,E], front, edge, layer);
+      face(yaw > 0 ? [b,c,C,B] : [a,e,E,A], side, edge, layer);
+      if (trim) {
+        const left = x - w * .083, right = x + w * .083, high = y+h+.003, near = z+d/2+.003;
+        face([[left,high,z-d/2],[right,high,z-d/2],[right,high,near],[left,high,near]], trim, null, layer+.03);
+        face([[left,high,near],[right,high,near],[right,high-h*.37,near],[left,high-h*.37,near]], trim, null, layer+.03);
       }
-      start.forEach((_, i) => {
-        const b = document.createElement("button");
-        b.onclick = () => {
-          active = i;
-          paint();
-        };
-        byId("bins").append(b);
-      });
-      byId("pick").onclick = () => {
-        stock[active] -= 6;
-        filled = true;
-        paint();
-      };
-      byId("reset").onclick = () => {
-        stock = [...start];
-        active = 0;
-        filled = false;
-        paint();
-      };
-      paint();
-    </script>
-  </body>
+    }
+    function paintPackage(kind, [x,y,z], marked, layer) {
+      const edge = marked ? '#3b254b' : '#655645';
+      let top;
+      if (kind === 1) {
+        const ring = (height, radius) => Array.from({ length: 12 }, (_, i) => {
+          const angle = i * Math.PI / 6;
+          return [x + Math.cos(angle)*radius, height, z + Math.sin(angle)*radius];
+        });
+        const base = ring(y, .173), rim = ring(y+.22, .173);
+        for (let i = 0; i < rim.length; i++) {
+          const next = (i+1) % rim.length;
+          face([base[i],base[next],rim[next],rim[i]], i % 3 ? '#a17b52' : '#92704d', null, layer);
+        }
+        face(rim, '#d6b481', edge, layer+.03);
+        face(ring(y+.222,.081), '#655345', null, layer+.035);
+        top = y+.232;
+      } else {
+        const ties = kind === 0;
+        const height = ties ? .34 : .17;
+        const colors = ties ? ['#bd9464','#dec098','#9a724d',edge] : ['#839aa1','#b5c7cd','#657d86',edge];
+        box(x,y,z,.355,height,.385,colors,layer,ties ? '#eee0bd' : '#e1e9ea');
+        top = y+height+.015;
+      }
+      if (marked) {
+        floor(x,top,z,.355,.385,null,forced.matches ? '#000' : '#3b254b',layer+.12,[3,2]);
+        face([[x-.14,top,z-.09],[x-.065,top,z-.15],[x+.145,top,z+.07],[x+.07,top,z+.13]],'#f5eef6','#3b254b',layer+.17);
+      }
+    }
+
+    const steel = ['#73877e','#96aaa0','#546961'];
+    const shelf = ['#677c72','#8e9e94','#52665f'];
+    const rim = ['#6c897e','#9cb2a7','#4f7066'];
+    floor(0,.008,0,6.35,1.56,'#c8d2ca',null,-30);
+    floor(cart.x,.008,cart.z,3.38,1.56,'#c4d0c8','#9aa99f',-30);
+    for (let i = 0; i < 4; i++) {
+      const x = (i-1.5)*2.02;
+      box(x,.12,-.56,.085,3.05,.09,steel,-12);
+      for (let segment = 0; segment < 12; segment++) {
+        const [a,b,c,d,A,B,C,D] = corners(x,.12+segment*3.05/12,.45,.085,3.05/12,.09);
+        face([d,c,C,D],steel[0],null);
+        face(yaw > 0 ? [b,c,C,B] : [a,d,D,A],steel[2],null);
+        if (segment === 11) face([A,B,C,D],steel[1],null);
+      }
+    }
+    for (const bin of rack) {
+      box(bin.x,bin.y,-.58,1.95,.63,.04,['#95a59b','#a7b6aa','#7b8c82'], -14);
+      box(bin.x,bin.y-.13,.01,2,.125,1.24,shelf,-8);
+      box(bin.x,bin.y-.16,.665,2,.155,.106,steel);
+      guides.push({ target: bin, polygon: [[bin.x-.96,bin.y-.17,.73],[bin.x+.96,bin.y-.17,.73],[bin.x+.96,bin.y+1.02,.73],[bin.x-.96,bin.y+1.02,.73]] });
+    }
+    const { x, y, z } = cart;
+    for (const dx of [-1.28,1.28]) for (const dz of [-.45,.45]) box(x+dx,.015,z+dz,.2,.18,.14,['#4a5e57','#6b7d74','#394b42'],-12);
+    box(x,.16,z,3.11,.25,1.22,rim,-1.12);
+    box(x,y,z-.61,3.11,.22,.075,rim,-7);
+    box(x,y,z+.61,3.11,.09,.075,rim);
+    for (const dx of [-1.54,1.54]) box(x+dx,y,z,.09,.22,1.29,rim);
+    guides.push({ target: cart, polygon: [[x-1.56,y,z-.64],[x+1.56,y,z-.64],[x+1.56,y,z+.66],[x-1.56,y,z+.66]] },
+      { target: cart, polygon: [[x-1.56,.14,z+.66],[x+1.56,.14,z+.66],[x+1.56,y+.13,z+.66],[x-1.56,y+.13,z+.66]] });
+
+    const prepared = state.scan === state.source.id;
+    for (const [i,line] of lines.entries()) {
+      const active = prepared && i === state.line;
+      for (let slot = 0; slot < line.quantity; slot++) {
+        const [a,b,c] = landing(i, slot);
+        floor(a,b,c,.399,.448,active ? '#efe7f5' : null,active ? '#3b254b' : '#71867c',-.2,active ? [3,2] : []);
+      }
+    }
+    let moving = 0, landed = 0;
+    for (const bin of rack) {
+      const count = onHand(bin);
+      const posted = count !== bin.count;
+      const selected = bin === state.source && prepared;
+      const cutoff = bin.count - lines[bin.line].quantity;
+      for (let i = 0; i < bin.count; i++) {
+        const slot = i - cutoff;
+        const mark = slot >= 0 && selected;
+        let point = origin(bin, i);
+        let layer = 0;
+        if (posted && i >= count) {
+          const end = landing(bin.line, slot);
+          const t = flight?.bin === bin ? Math.min(1, (now - flight.start) / (570 + slot*25)) : 1;
+          if (t < 1) {
+            point = transferPosition(point, end, Math.max(0, t), slot);
+            moving++;
+          } else {
+            point = end;
+            layer = -.22;
+            landed++;
+          }
+        }
+        paintPackage(bin.line, point, mark, layer);
+      }
+    }
+    ctx.lineJoin = 'round';
+    for (const { vertices, fill, stroke, dash } of objects.sort((a,b) => a.depth-b.depth)) {
+      ctx.beginPath();
+      for (const [i,[x,y]] of vertices.entries()) i ? ctx.lineTo(x,y) : ctx.moveTo(x,y);
+      ctx.closePath();
+      if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+      if (stroke) { ctx.strokeStyle = stroke; ctx.setLineDash(dash); ctx.lineWidth = .7; ctx.stroke(); }
+    }
+    ctx.setLineDash([]);
+    hitAreas = guides.map(({ target, polygon }) => ({ target, polygon: polygon.map(project) }));
+    const selected = state.source;
+    const text = `${selected.id}: ${onHand(selected)} left · ${moving ? `${moving} traveling · ` : ''}P-17: ${landed}${moving ? '' : landed === 1 ? ' unit' : ' units'}`;
+    if (tally.textContent !== text) tally.textContent = text;
+    return moving;
+  }
+  function positionPlates(width, height) {
+    const placed = [];
+    const connectors = [];
+    const keepClear = protectedPickAreas();
+    function place(button, anchor) {
+      const [ax,ay] = projection(anchor);
+      const hw = button.offsetWidth / 2, hh = button.offsetHeight / 2;
+      const xs = [ax, hw+2, width-hw-2], ys = [ay, hh+2, height-hh-2];
+      const gap = 3;
+      for (const p of placed) {
+        xs.push(p.x-p.hw-hw-gap, p.x+p.hw+hw+gap);
+        ys.push(p.y-p.hh-hh-gap, p.y+p.hh+hh+gap);
+      }
+      for (const area of keepClear) {
+        xs.push(area.left-hw,area.right+hw);
+        ys.push(area.top-hh,area.bottom+hh);
+      }
+      let best, distance = Infinity;
+      for (const x0 of xs) for (const y0 of ys) {
+        const x = clamp(x0, hw+2, width-hw-2), y = clamp(y0, hh+2, height-hh-2);
+        if (placed.some(p => Math.abs(p.x-x) < p.hw+hw+gap-.01 && Math.abs(p.y-y) < p.hh+hh+gap-.01)) continue;
+        if (keepClear.some(a => a.left < x+hw-.01 && x-hw < a.right-.01 &&
+          a.top < y+hh-.01 && y-hh < a.bottom-.01)) continue;
+        const cost = (x-ax)**2 + 1.8*(y-ay)**2;
+        if (cost < distance) { best = { x,y,hw,hh }; distance = cost; }
+      }
+      const point = best ?? { x: ax, y: ay, hw, hh };
+      placed.push(point);
+      button.style.left = `${point.x}px`;
+      button.style.top = `${point.y}px`;
+      if (distance > 7) connectors.push([ax,ay,point.x,point.y]);
+    }
+    for (const { bin, button } of plates) place(button, [bin.x,bin.y-.08,.735]);
+    place(dock, [cart.x+.62,.29,cart.z+.67]);
+    return { connectors, keepClear };
+  }
+  function draw() {
+    if (!state) return;
+    cancelAnimationFrame(frame);
+    const width = scene.clientWidth, height = scene.clientHeight;
+    if (width < 30 || height < 30) return;
+    const scale = devicePixelRatio;
+    const w = Math.round(width * scale), h = Math.round(height * scale);
+    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+    ctx.setTransform(scale,0,0,scale,0,0);
+    ctx.clearRect(0,0,width,height);
+    projection = camera(width,height);
+    const moving = paintModel(performance.now());
+    leaders ??= positionPlates(width,height);
+    ctx.save();
+    for (const a of leaders.keepClear) {
+      ctx.beginPath();
+      ctx.rect(0,0,width,height);
+      ctx.rect(a.left,a.top,a.right-a.left,a.bottom-a.top);
+      ctx.clip('evenodd');
+    }
+    ctx.strokeStyle = ctx.fillStyle = '#263430';
+    ctx.lineWidth = 1.3;
+    for (const [ax,ay,x,y] of leaders.connectors) {
+      ctx.beginPath(); ctx.moveTo(ax,ay); ctx.lineTo(x,y); ctx.stroke();
+      ctx.beginPath(); ctx.arc(ax,ay,1.8,0,2*Math.PI); ctx.fill();
+    }
+    ctx.restore();
+    if (moving) frame = requestAnimationFrame(draw);
+    else if (flight) {
+      flight = null;
+      const { source, line } = state;
+      result.textContent = `${amount(onHand(source), lines[line].unit)} left at ${source.id}. ${amount(lines[line].quantity, lines[line].unit)} added to P-17.`;
+    }
+  }
+  function stopTransfer() {
+    if (!flight) return;
+    flight = null;
+    cancelAnimationFrame(frame);
+    render();
+  }
+  function setView(angle, lift) {
+    yaw = clamp(angle,-55,55);
+    pitch = clamp(lift,8,37);
+    leaders = null;
+    el('camera-home').textContent = `${Math.round(yaw)}°`;
+    draw();
+  }
+  el('camera-left').addEventListener('click', () => setView(yaw-12,pitch));
+  el('camera-right').addEventListener('click', () => setView(yaw+12,pitch));
+  el('camera-home').addEventListener('click', () => setView(initialYaw,initialPitch));
+
+  function depthAt(x, y, polygon) {
+    const [a,b,c,d] = polygon;
+    for (const [p,q] of [[b,c],[c,d]]) {
+      const bx = p[0]-a[0], by = p[1]-a[1], cx = q[0]-a[0], cy = q[1]-a[1];
+      const den = bx*cy-by*cx;
+      if (!den) continue;
+      const dx = x-a[0], dy = y-a[1];
+      const u = (dx*cy-dy*cx)/den, v = (bx*dy-by*dx)/den;
+      if (u >= 0 && v >= 0 && u+v <= 1) return a[2]+u*(p[2]-a[2])+v*(q[2]-a[2]);
+    }
+    return -Infinity;
+  }
+  function hitTest(x, y) {
+    const bounds = canvas.getBoundingClientRect();
+    let nearest = -Infinity, picked;
+    for (const { target, polygon } of hitAreas) {
+      const depth = depthAt(x-bounds.left,y-bounds.top,polygon);
+      if (depth > nearest) { nearest = depth; picked = target; }
+    }
+    if (picked === cart) selectReceiver();
+    else if (picked) selectBin(picked);
+  }
+  function cancelOrbit() {
+    const current = pointer;
+    pointer = null;
+    if (current && canvas.hasPointerCapture(current.id)) canvas.releasePointerCapture(current.id);
+    canvas.removeAttribute('data-dragging');
+  }
+  canvas.addEventListener('pointerdown', event => {
+    if (event.button !== 0 || pointer) return;
+    pointer = { id: event.pointerId, x: event.clientX, y: event.clientY, yaw, pitch, moved: false };
+    canvas.setPointerCapture(event.pointerId);
+  });
+  canvas.addEventListener('pointermove', event => {
+    if (pointer?.id !== event.pointerId) return;
+    const dx = event.clientX-pointer.x, dy = event.clientY-pointer.y;
+    if (!pointer.moved && Math.hypot(dx,dy) < 5) return;
+    pointer.moved = true;
+    canvas.dataset.dragging = '';
+    setView(pointer.yaw + dx*.39, pointer.pitch + dy*.2);
+  });
+  canvas.addEventListener('pointerup', event => {
+    if (pointer?.id !== event.pointerId) return;
+    const moved = pointer.moved;
+    cancelOrbit();
+    if (!moved && hitAreas) hitTest(event.clientX,event.clientY);
+  });
+  canvas.addEventListener('pointercancel', cancelOrbit);
+  canvas.addEventListener('lostpointercapture', cancelOrbit);
+  function settle() {
+    cancelOrbit();
+    stopTransfer();
+  }
+  function resize() {
+    leaders = null;
+    settle();
+    draw();
+  }
+  new ResizeObserver(resize).observe(scene);
+  addEventListener('resize', resize);
+  reduced.addEventListener('change', settle);
+  forced.addEventListener('change', () => { leaders = null; draw(); });
+  addEventListener('pagehide', settle);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) settle(); });
+  reset();
+  if (embedded) {
+    StudioApp.connect({
+      id: 'pick-face',
+      onState({ active, visible }) { if (!active || !visible) settle(); }
+    });
+  }
+</script>
+</body>
 </html>

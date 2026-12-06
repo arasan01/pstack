@@ -1,39 +1,49 @@
 # From search to a recoverable bulk move
 
-Open the [offline receipt library](examples/receipt-library.html) from a local checkout in a browser. GitHub's file view displays its source. The example uses invented receipts, with local session storage for reloads where available. Expand Study controls to reset it. These captures come from that same example.
+Open the [offline receipt library](examples/index.html#app=receipt-library) from a local checkout in a browser. GitHub's file view displays the source instead of running it. The study uses invented receipts and restores its state after reload when browser session storage is available. To start over, expand **Study controls** and press **Reset example**. The screenshots show the same study.
 
 ## Find the two intended receipts
 
-Search Inbox for Juniper and select both results. The dates and totals disambiguate two identical filenames. Change the query to North: the hidden selections clear and the study explains why. This scope works for commands on visible search results. A curation tool that intentionally collects across searches needs a persistent selection tray with visible membership and a way to remove individuals. Silently keeping hidden targets would give a small result view an unexpectedly large command scope.
+Search **Inbox** for `Juniper` and select both results. The receipts share a filename, but their dates and amounts differ. Change the query to `North`. The study clears selections outside the search results and says why.
 
-![Juniper search with two distinct receipts checked and a scoped Review move command](../assets/library/find.webp)
+Keep selections within the search results when commands apply to visible rows. If users need to collect items across searches, show the entire selection in a persistent tray and let users remove items from it. Otherwise a command can act on receipts the user cannot see.
+
+![The comparison shows two Elm receipts with the same date and amount but different printed times and receipt numbers.](../assets/library/find.webp)
 
 ## Make the identifying evidence carry the composition
 
-The repeated filename originally occupied the strongest line. The revised ledger leads with the merchant, keeps the date beneath it, and gives the amount a fixed trailing edge. Review and Expenses preserve that order. With only one of two matches checked, the listed total still describes both results and the action bar describes the one selected. At narrow widths, let the small paper motif disappear before sacrificing the date. [Receipt Library visual specification](examples/DESIGN.md)
+Lead the register with merchant and date, not the repeated filename. Put amounts at the right edge. **Listed total** includes all search results even if only one receipt is checked. [Receipt Library visual specification](examples/receipt-library/DESIGN.md)
+
+Choose **Compare matching Elm receipts**. Both originals say May 16 and $23.76, but their printed times and receipt numbers differ. Compare those details before choosing **Keep** or **Include** beneath either paper. **Inspect** enlarges that paper without changing your choice. **Review move** returns to the pair with the decision beneath each original. If a selected receipt is outside the pair, read the listed items on the move slip before confirming.
 
 ## Interrupt at the point where a wrong action matters
 
-Restore the Juniper selection and choose Review move. Reload before committing. The destination, target identities and read-only indication should survive while the files remain in Inbox. In the dialog expand Study controls and simulate a library update. A look-alike with the same merchant, amount and filename arrives, and the May 12 receipt disappears.
+Choose **Find Juniper receipts**, select May 12 and May 14, and press **Review move**. Reload before you confirm. With session storage available, the pending review returns with the same targets. Neither file moves.
 
-![Move review explicitly names the missing May 12 receipt alongside the surviving May 14 receipt and disables commit](../assets/library/stale.webp)
+While reviewing the move, expand **Study controls** and press **Simulate library update**. The May 12 receipt disappears. The library adds a receipt with the same merchant, amount, and filename.
 
-The new May 15 receipt has never been selected. The dialog retains the *original* names and dates so the user can account for the change. Move is disabled. Cancel or Escape returns to the list with the May 14 receipt still checked. For a photo library, a small thumbnail or capture time might be stronger evidence than date alone. In an actual shared service, validate the targets again when committing and handle changes that occur after review.
+![The pending review marks the May 12 receipt as no longer available. Move to Expenses is disabled.](../assets/library/stale.webp)
+
+You did not select the new May 15 receipt. The review keeps the original names and dates so you can identify what changed. **Move to Expenses** is disabled. Press **Cancel** or Escape. The May 14 receipt remains selected.
+
+Use evidence that distinguishes the selected items. In a photo library, a thumbnail or capture time might identify a photo better than the date alone. In a shared service, validate the same targets at commit time so the move also handles changes after review.
 
 ## Account for every outcome
 
-Select May 15 as well and move both. The ordinary receipt moves. The read-only shared copy stays. Read the result, reload, visit Expenses, and undo the last move. Check both folders. The successful receipt returns to Inbox and the original shared copy remains there exactly once.
+Select the May 15 receipt as well. Press **Review move**, then **Move to Expenses**. The May 15 receipt moves. The May 14 read-only copy stays in **Inbox**.
 
-![A persistent result names the receipt that stayed in Inbox and offers Undo last move for the successful item](../assets/library/result.webp)
+Read the result and reload. Open **Expenses** and press **Undo last move**. Check both folders. The May 15 receipt returns to **Inbox**, and the May 14 receipt stays there exactly once.
+
+![The move result shows May 15 moved to Expenses, May 14 stayed in Inbox, and Undo last move is available.](../assets/library/result.webp)
 
 | Message | Information the user can act on | Mistake to avoid |
 | --- | --- | --- |
-| No matching receipts | Current folder and query remain visible. Clearing the search recovers the contents. | An Import button here implies the library has no data. |
-| Library changed during review | Identify the missing receipt by its distinguishing evidence. Keep the destination visible while the person decides what to do. | Silently substituting an adjacent row makes a valid confirmation act on a different item. |
-| One moved, one stayed | Retain the destination, the failed item's name or other identifier, reason, and the scope of Undo. | A success toast hides unfinished work. A generic Retry all can repeat a successful operation. |
+| No matching receipts | Keep the folder and query visible. **Clear search** shows the folder contents again. | An **Import** button suggests that the library has no receipts. |
+| Library changed during review | Use the original receipt details to identify the missing item. Keep the destination visible while the user decides what to do. | Substituting a nearby row makes the confirmation apply to a different receipt. |
+| One moved, one stayed | Show the destination, identify the receipt that stayed, and say why. State which move the user can undo. | A success toast alone hides unfinished work. A generic **Retry all** can repeat a successful move. |
 
-**Design the copy from the recovery path.** “Move failed” leaves the operation's outcome ambiguous. “1 moved to Expenses. Juniper Cafe (May 14) stayed in Inbox. Shared copy is read-only.” lets the person verify both locations. A retry makes sense for temporary unavailability; retrying a read-only copy with the same permissions cannot help. Keep a persistent result if the person must reconcile items later. If the product offers undo for only the most recent operation, name it accordingly.
+**Write the result around what the user can do next.** "Move failed" does not say which receipts moved. "1 moved to Expenses. Juniper Cafe (May 14) stayed in Inbox. Shared copy is read-only." gives the user enough detail to check both folders. Offer a retry for temporary failures. Retrying a read-only copy with the same permissions cannot help. Keep the full result visible if users need to reconcile items later. If undo applies only to the most recent operation, say so in the button label.
 
-**Walk the non-pointer path.** Tab to a checkbox, select it with Space, open review, and cancel with Escape. Check the focus destination after cancel, after a successful move removes the invoking selection, and after undo. Use a status announcement for a short result and leave the full explanation readable in place. Inspect actual spoken output on supported devices for duplicate or missing announcements. [Modal dialog keyboard behavior](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/) · [Status messages](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html)
+**Verify the keyboard path.** Tab to a checkbox and select it with Space. Open **Review move**, then press Escape. Check focus after canceling, after a successful move clears the selection, and after undo. Announce a short result as a [status message](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html). Keep the full explanation available in place. On supported devices, listen for missing or duplicate announcements.
 
-**Handoff to DESIGN.md.** Trace the selected-row fill, focus outline and partial-result colors to the tokens and component roles in the [visual specification](examples/DESIGN.md). Keep the selection policy, restoration boundary, undo scope and test observations in this walkthrough. Production verification also needs concurrent updates, storage failures and target-device accessibility testing.
+**Record the visual decisions in DESIGN.md.** Trace the selected-row fill, focus outline, and partial-result colors to the tokens and component roles in the [visual specification](examples/receipt-library/DESIGN.md). Keep selection rules, what reload restores, undo scope, and test observations in this walkthrough. For production, also test concurrent updates, storage failures, and accessibility on target devices.

@@ -1,39 +1,39 @@
 # Establish visual hierarchy
 
-Choose a screen with real data. Identify what users must find first, what context supports that decision, and what detail they can consult later. For input monitoring, that might be the clipping channel, its meter, and elapsed time. Giving all labels equal emphasis makes exceptions harder to distinguish.
+Choose a screen with real data. Identify what users need to find first, what helps them decide, and what they can look up later. For input monitoring, the channel that is clipping may come first, its meter next, and elapsed time last. If all labels have equal emphasis, a clipping warning is harder to spot.
 
-1. Work in grayscale first. Use size, weight, and alignment to establish the reading order of headings, values, units, and commands. For cross-row comparison, stabilize the positions of digits and units.
-2. Vary spacing within and between groups. Remove the row backgrounds temporarily to see whether separate cards are needed to prevent misreading.
-3. Assign colors to meanings. Status, selection, and focus can coincide. If all three use the same background, information disappears. Exercise combinations in light, dark, and high-contrast appearances.
-4. Use motion to explain origin, destination, or ongoing work. Keep repeated actions responsive while animations finish. Verify that reduced motion preserves meaning.
+1. Work in grayscale first. Use size, weight, and alignment to order headings, values, units, and commands. Keep digits and units in stable positions when users compare rows.
+2. Use different gaps within and between groups. Hide row backgrounds and check whether readers still associate each value with the correct row.
+3. Give status, selection, and focus distinct cues. If all three use the same background, one can cover another. Check combinations in light, dark, and high-contrast appearances.
+4. Use motion when it shows where something came from, where it moved, or that work is pending. Keep repeated actions responsive during transitions. Check that users can recognize the result with reduced motion.
 
-For optical correction, Japanese text mixed with numerals, and hairlines at fractional scales, see [Visual techniques](../tips/visual.md). Use the temperature example below to inspect axes and missing data in comparison views.
+See [Visual techniques](../tips/visual.md) for optical alignment, Japanese text with numerals, and hairlines at fractional scales. Use the temperature example below to check scales and missing data in comparisons.
 
 ## Calibrate numeric rhythm in a 16-channel mixer
 
-Put `−9.9`, `−10.0`, `−∞`, and `Disconnected` in the same panel. A component sized only for the shortest normal value can shift digits and the neighboring Mute target at a threshold crossing. Include all four states before choosing colors.
+Put `−9.9`, `−10.0`, `−∞`, and `Disconnected` in the same panel. If a readout fits only the shortest value, a longer value can shift the digits and the neighboring **Mute** target. Fit all four states before choosing colors.
 
 | Observation | Adjustment | Conditions to retest |
 | --- | --- | --- |
-| The decimal point shifts at −9.9 → −10.0 | Use a fixed number of decimal places, tabular figures, and a right-aligned numeric region ending immediately before the unit. | Minus and plus signs, decimal-comma locales, and fallback fonts. Tabular digits alone do not stabilize signs or units. |
-| Sixteen repeated dB labels form a distracting stripe | Put the shared unit in the column header. Retain it in accessible values and standalone tooltips. | Separate columns for different measurements. Do not merge dBFS and LUFS under one heading. |
-| A clip warning disappears on the selected row | Use row fill for selection, an outline on the control for keyboard focus, and a persistent marker at the end of the meter for clipping. | Selection, focus, and clipping occurring together. Check contrast against the composited selection surface in dark mode. |
-| The peak value at the right changes too fast to read | Decide whether the task needs instantaneous or held peaks. Specify hold/reset behavior and where in the signal chain the value is measured. | Ensure a held value after stopping or disconnecting cannot be read as a current overload. |
+| The decimal point shifts when −9.9 changes to −10.0 | Use a fixed number of decimal places and tabular figures. Right-align the number just before the unit. | Test minus and plus signs, locales with decimal commas, and fallback fonts. Tabular digits alone do not align signs or units. |
+| Sixteen dB labels compete with the values | Put the shared unit in the column header. Keep the unit in accessible values and standalone tooltips. | Use separate columns for different measurements. Do not put dBFS and LUFS under the same heading. |
+| A clipping warning disappears on the selected row | Use a row fill for selection, an outline for keyboard focus, and a persistent clipping marker at the end of the meter. | Test all three states together. Check contrast against the final selection background in dark mode. |
+| The peak number changes too fast to read | Choose instantaneous or held peaks based on the task. Define when a held peak clears and where you measure it in the signal path. | When playback stops or the device disconnects, check that users cannot mistake a held peak for a current overload. |
 
-**Calibration sequence.** Inspect one magnified row, all 16 at actual size, and the panel in motion with real data. Check glyph shapes and focus edges in the first view, vertical scanning in the second, and flicker and tracking in the third. Record the inspection scale. Revert an attractive close-up change if it causes misattribution of warnings several columns away at actual size.
+**Calibration sequence.** Inspect a magnified row for glyph shapes and focus edges. View all 16 channels at actual size to check how people scan the values. Then use real data to check for flicker and see whether people can follow changes. Record the display scale. Reject a change that looks better magnified if it makes warnings harder to attribute to the right channel at actual size.
 
-![Music selected in a three-channel mixer, with focus on Muted and Music named in the inspector](../assets/studies/mixer.webp)
+![Six stereo channel strips share a meter scale. Music is selected and muted, so its Broadcast route is blocked.](../assets/studies/mixer.webp)
 
-Start at the pre-mute peak column and move down without following the row labels. Then trace Music across to the inspector. Column alignment supports comparison across channels, while the repeated name supports inspection of one channel.
+Compare the marks across the six strips. The bars show current input levels, and the thin lines mark the separate left and right held peaks. The fader and mute controls sit after these meters in the signal path, so they do not change those input readings. **Broadcast** shows the selected channel's estimated send peak when unmuted. When Music is muted, its send is empty even though both input meters are active. The send meter is vertical beside the bank in wide windows and horizontal beneath it in narrow windows.
 
 ## Identical-looking graphs can imply different decisions
 
-Compare temperatures A = 20→21°C and B = 20→30°C. If each panel independently autoscales from its minimum to its maximum, both lines rise at the same angle. To answer “Which changed faster?”, use the same time range, vertical scale, and plot height. Make the start and end values readable. Autoscaling can reveal small fluctuations in A's detail view. Label that axis range and avoid carrying the zoom into the comparison view.
+Temperature A rises from 20°C to 21°C. Temperature B rises from 20°C to 30°C. If you scale each panel to its own range, both lines rise at the same angle. To compare rates of change, use the same time range, vertical scale, and plot height. Make the start and end values readable. A detail view can use a narrower scale to show small fluctuations in A. Label that range and keep the shared scale in the comparison view.
 
-Break the line across a 10-second interval with no samples. Filling it with zero implies sudden cooling. Joining the endpoints suggests continuous observation. If the warning threshold is 28°C, draw it in data coordinates and label its name and unit beside the line so color alone does not carry its meaning.
+Break the line across a 10-second interval with no samples. A zero implies sudden cooling. A line between the endpoints implies continuous readings. If the warning threshold is 28°C, draw the line at 28°C on the plot. Label the warning and its unit beside the line so readers do not need color to identify it.
 
-**Prototype questions.** Ask when B first crossed the threshold, whether it crossed during the gap, and how the two temperature changes compare as a ratio. “Unknown” is a valid answer for the missing interval. Before labeling every point, fix axes, scales, units, or missing-data treatment that obstruct the required comparison.
+**Prototype questions.** Ask when B first crossed the threshold, whether it crossed during the gap, and the ratio of the two temperature changes. Accept "Unknown" when the gap prevents an answer. Before labeling individual points, fix any problem with the axes, scales, units, or gap that prevents readers from answering.
 
 ## Refine one presentation decision at a time
 
-Compare [color roles and palette construction](color.md), [typography and icons](typography-icons.md), [density and art direction](density-direction.md), [data presentation](data-display.md), and [motion and continuity](motion.md). Keep content and application state fixed while changing the visual treatment.
+Use [color roles and palette construction](color.md), [typography and icons](typography-icons.md), [density and art direction](density-direction.md), [data presentation](data-display.md), and [motion and continuity](motion.md) to refine the relevant choice. Keep content and application state unchanged as you compare treatments.

@@ -1,29 +1,29 @@
 # macOS · Navigator, document, and inspector
 
-Apple's HIG uses Keynote to illustrate how a slide navigator, presenter notes, and inspector support a central editing canvas. Selecting a slide on the left changes the page being edited. Selecting a shape on the canvas exposes that shape's formatting on the right. Calling both sides “sidebars” obscures which selection drives each change.
+Distinguish document navigation from inspection of a selected object. Apple's HIG uses Keynote's slide navigator, presenter notes, and inspector to show how these views support the central canvas. Selecting a slide on the left changes the page you edit. Selecting a shape on the canvas changes the formatting options you see on the right. The two panes respond to different selections.
 
 ![CotEditor showing README.md selected in the file browser beside its Markdown source](../../assets/screenshots/macos.webp)
 
-Read the selected filename in the sidebar, then find it again in the window title. The row identifies the open document even when the insertion point moves far from the top of the text. Try hiding the sidebar and check which cue survives. [CotEditor · File Browser](https://coteditor.com/)
+In CotEditor, the selected filename in the file browser also appears in the window title. The row identifies the open document even when you move the insertion point well below the top. Hide the file browser and check whether the title still identifies the document. [CotEditor · File Browser](https://coteditor.com/)
 
-**Application.** In a multitrack editor, put project navigation on the left, the timeline in the center, and selected clip properties on the right. For multiple selections, distinguish shared and mixed values and show which objects an edit affects. An empty selection must not silently redirect clip commands to the document.
+**Multitrack editor example.** Put project navigation on the left, the timeline in the center, and the selected clips' properties in the inspector on the right. When several clips are selected, distinguish properties with matching values from those with mixed values. Show which clips an edit affects. If no clip is selected, do not redirect clip commands to the document.
 
-**Windows.** Let people hide auxiliary panes to enlarge the canvas and restore them from a menu or toolbar. Match menu enablement and shortcuts to the front document and keyboard focus. Delete in a text field should edit text rather than delete a selected clip.
+**Window and focus.** Let users hide auxiliary panes to make room for the canvas and restore the panes from a menu or toolbar. Enable menu items and route shortcuts according to the front document and keyboard focus. In a text field, **Delete** edits the text. It must not delete a selected clip.
 
-**Check.** Open two documents. Hide the inspector, change the target, reopen the inspector, edit a value, and undo. Check that the edit and Undo affect the same document.
+**Retest the command target.** Open two documents. Hide the inspector and switch to the other document. Reopen the inspector, edit a value, then undo. Verify that the edit and **Undo** affect the newly active document.
 
 [Apple HIG · Split views on macOS](https://developer.apple.com/design/human-interface-guidelines/split-views) · [Keynote working views](https://support.apple.com/guide/keynote/change-the-working-view-tanae4979928/mac) · [Keynote inspectors](https://support.apple.com/en-ca/guide/keynote/tan391376b09/mac)
 
 ## Editing gain for three selected clips
 
-Set clip gains to A = −12, B = −6, and C = 0 dB. Displaying their average, −6, would make a representative value indistinguishable from B's actual gain. Show “Multiple values” in the numeric field and use AppKit's mixed checkbox state for differing bypass values. Put the count in the inspector heading and keep units and edit semantics at the field. [AppKit mixed state](https://developer.apple.com/documentation/appkit/nscontrol/statevalue/mixed)
+Set the clip gains to −12 dB for A, −6 dB for B, and 0 dB for C. The mean is −6 dB, which is also B's actual gain. Showing that value alone hides the fact that the selected gains differ. Show **Multiple values** in the numeric field. If the bypass values differ, use AppKit's mixed checkbox state. Show the selection count in the inspector heading. Keep the unit and the kind of edit visible at the field. [AppKit mixed state](https://developer.apple.com/documentation/appkit/nscontrol/statevalue/mixed)
 
-| User intent | Command | Result for A / B / C |
+| User intent | Command | Result for A, B, and C |
 | --- | --- | --- |
-| Set all three to one value | Enter −3 dB in Set Gain | −3 / −3 / −3 |
-| Raise them while preserving their balance | Enter +3 dB in Adjust Gain Relatively | −9 / −3 / +3 |
-| Inspect and leave | Focus the mixed field and leave without editing | −12 / −6 / 0 |
+| Set all three clips to the same gain. | Enter −3 dB in **Set Gain**. | −3 dB, −3 dB, −3 dB |
+| Raise the gains without changing the balance. | Enter +3 dB in **Adjust Gain Relatively**. | −9 dB, −3 dB, +3 dB |
+| Inspect the gains without editing. | Focus the field with mixed values and leave without editing. | −12 dB, −6 dB, 0 dB |
 
-**Edit boundary.** In this example Enter commits once and Escape cancels. Capture target IDs and original values at edit start so one Undo restores three distinct gains. If a target disappears mid-edit, interrupt and show the remaining count before restarting. Per-clip clamping at an upper limit would change the balance. If the command promises to preserve differences, restrict the delta to what every clip can accept and show that limit.
+**Commit and cancel.** In this example, **Enter** commits once and **Escape** cancels. At the start of the edit, record the target IDs and original gains so one **Undo** restores all three values. If a target disappears mid-edit, stop the edit and show the remaining count before restarting. Capping each clip separately can change their balance. If the command preserves gain differences, limit the adjustment to what all selected clips can accept and show the limit.
 
-**Acceptance exercise.** Select A, B, and C, adjust by +3, select only C, and undo. A and B must also return to their original values. Undo that affects only the current selection indicates that the edit did not retain its targets.
+**Retest Undo after a selection change.** Select A, B, and C and adjust their gains by +3 dB. Select C alone and undo. Verify that A, B, and C return to −12 dB, −6 dB, and 0 dB. If only C changes, the edit did not retain its original targets.

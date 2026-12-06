@@ -1,75 +1,1055 @@
 <!doctype html>
 <html lang="en" data-set="field" data-tool="gauge-bench">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Gauge bench · Interface studies</title>
-    <link rel="stylesheet" href="studio/studio.css" />
-    <style>
-      :root {
-        --paper: #eef5f2;
-        --ground: #dbe6e2;
-        --ink: #143f42;
-        --soft: #d4e6df;
-        --accent: #284d57;
-        --display: system-ui, sans-serif;
-      }
-      .gauge {
-        position: relative;
-        height: 24px;
-        background: linear-gradient(to right, #e6c5ac 25%, #88baaa 25% 75%, #e6c5ac 75%);
-        margin: 16px 4px 3px;
-      }
-      .gauge span {
-        position: absolute;
-        top: -5px;
-        height: 34px;
-        border-left: 3px solid #192c28;
-      }
-      .ends {
-        display: flex;
-        justify-content: space-between;
-        font: 13px monospace;
-      }
-    </style>
-    <link rel="stylesheet" href="studio/finish.css" />
-  </head>
-  <body>
-    <main>
-      <header>
-        <div>
-          <p>Precision manufacturing</p>
-          <h1>Gauge bench</h1>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gauge bench · Interface studies</title>
+<script>
+  const embedded = self !== top && new URLSearchParams(location.search).get('studio') === '1';
+  if (embedded) document.documentElement.dataset.studio = '';
+</script>
+<style>
+  *{box-sizing:border-box}
+  :root{color-scheme:light;--ink:#1f2533;--muted:#515c70;--line:#d5d7e0;--rule:#596779;--paper:#f4f5f8;--sheet:#fff;--blue:#224bd2;--selection:#e8edfc;--focus:#0d34b5;--fail:#9d2b22;--fail-paper:#fff1ef;--band:#e3e9f0;--mono:ui-monospace,'SFMono-Regular',Consolas,monospace;background:var(--sheet);color:var(--ink);font:14px/1.4 system-ui,sans-serif}
+  :root{--cad:#26343c;--cad-ink:#f3f4f1;--cad-muted:#c1cdd0;--cad-rule:#63737b;--cad-light:#3a4951;--plan:#f8d68e;--cad-hold:#692a22;--target:44px}
+  body,h1,h2,p,figure{margin:0}
+  body{min-height:100dvh}
+  h2{font-size:13px;font-weight:650}
+  a{color:var(--blue);text-underline-offset:3px}
+  html[data-studio] [data-standalone-only]{display:none}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  :focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+  .gallery{display:flex;justify-content:flex-end;padding:6px 16px;border-bottom:1px solid var(--line);font-size:12px}
+  .gallery a{padding:4px 0}
+  .job{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;padding:6px 16px;background:var(--paper)}
+  .job-field{display:grid;line-height:1.2}
+  .job-field + .job-field{border-inline-start:1px solid var(--line);padding-inline-start:12px}
+  .job-field small{font-size:11px;color:var(--muted)}
+  .job-field strong{font:700 15px var(--mono)}
+  .job-actions{display:flex;align-items:center;gap:4px;margin-inline-start:auto}
+  button{font:inherit;cursor:pointer;color:inherit}
+  .command{display:grid;place-items:center;min-width:var(--target);min-height:var(--target);padding:0 10px;border:1px solid var(--rule);border-radius:0;background:var(--sheet);font-weight:650}
+  .command:disabled{cursor:default;color:var(--muted);border-color:var(--line);background:transparent}
+  .command:hover:not(:disabled),.command:active:not(:disabled){background:var(--ink);color:var(--sheet);border-color:var(--ink)}
+  .capture{width:80px;min-height:48px;background:var(--ink);color:var(--sheet);border-color:var(--ink)}
+  .capture:hover:not(:disabled),.capture:active:not(:disabled){background:var(--paper);color:var(--ink)}
+  .command .icon{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.5}
+  .job-summary{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 10px;padding:3px 16px;border-block:1px solid var(--line);background:var(--paper);color:var(--muted);font-size:11px}
+  #piece-rollup{color:var(--ink);font-weight:650}
+  #piece-rollup[data-outside]{color:var(--fail)}
+  .workbench{--inset:16px;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(312px,1fr);align-items:stretch;border-bottom:1px solid var(--line)}
+  .locator,.instrument{min-width:0}
+  .locator{display:flex;flex-direction:column;background:var(--cad);color:var(--cad-ink)}
+  .locator-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:0 8px;padding:6px 12px;border-bottom:1px solid var(--cad-rule)}
+  .locator-head h2,.locator-head p{font-size:11px}
+  .locator-head small,.locator-head p{font-size:11px;font-weight:400;color:var(--cad-muted)}
+  #contact-status::before{content:'';display:inline-block;width:14px;margin-inline-end:5px;border-top:2px dashed var(--plan);vertical-align:3px}
+  .model{position:relative;flex:auto;min-height:clamp(200px,38dvh,360px);background:radial-gradient(ellipse at 50% 50%,var(--cad-light),var(--cad) 74%)}
+  .scene{position:absolute;inset:0}
+  #cad{display:block;position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+  #cad[data-hit]{cursor:crosshair}
+  #cad[data-turning]{cursor:grabbing}
+  #cad:focus-visible{outline-offset:-3px}
+  .locator :focus-visible{outline-color:var(--plan)}
+  .view-hint{position:absolute;inset:auto 12px 6px;color:var(--cad-muted);font-size:11px;pointer-events:none}
+  .model-mark{position:absolute;display:grid;place-items:center;transform:translate(-50%,-50%);width:19px;height:19px;border:1px solid currentColor;pointer-events:none;font:700 11px var(--mono)}
+  .model-mark[hidden]{display:none}
+  .hit-tag{border-radius:50%;color:var(--plan);background:var(--cad)}
+  .hold-tag{color:var(--cad-hold);background:#fff1df;font-size:15px}
+  #graphics-error{position:absolute;inset:0;padding:12px;background:var(--cad);color:var(--cad-ink)}
+  .locator-controls{display:flex;flex-wrap:wrap;justify-content:space-between;border-top:1px solid var(--cad-rule)}
+  .station-group,.view-actions{display:flex;flex-wrap:wrap}
+  .locator-controls button{min-height:var(--target);min-width:var(--target);padding:0 6px;border:0;background:none;color:var(--cad-ink)}
+  .locator-controls button:not(:disabled):hover,.locator-controls button:not(:disabled):active{background:#ffffff19}
+  .locator-controls button:focus-visible{outline-offset:-3px}
+  .locator-controls button:disabled{color:var(--cad-muted);opacity:.7;cursor:default}
+  .view-actions button{font-size:11px}
+  .station{position:relative;display:grid;place-items:center}
+  .station-index{display:grid;place-items:center;width:24px;height:24px;border:1px solid var(--cad-rule);font:700 13px var(--mono)}
+  .station[aria-pressed=true] .station-index{border-color:var(--plan);border-bottom-width:3px;color:var(--plan)}
+  .station[data-held]::after{content:'×';position:absolute;right:3px;top:3px;padding-inline:2px;background:var(--cad);font:700 13px var(--mono)}
+  .detail-head,.read-head{display:flex;align-items:baseline;justify-content:space-between;gap:4px 8px}
+  .detail-head p{font-size:11px;color:var(--muted)}
+  .compact-contact-label{display:none}
+  .instrument{padding:12px var(--inset);border-inline-start:1px solid var(--line);background:var(--sheet)}
+  .detail-head{margin-bottom:4px;padding:3px 6px;border-block:1px solid var(--line);flex-wrap:wrap}
+  .section-id{color:var(--blue);font:700 12px var(--mono);padding-inline-end:5px}
+  .read-head{align-items:center}
+  .measure{white-space:nowrap;font:650 30px/1 system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.035em}
+  .measure small{margin-inline-start:4px;color:var(--muted);font:550 11px system-ui,sans-serif;letter-spacing:0}
+  .measure .source{margin-inline:0 6px}
+  .buttons{display:flex}
+  .step{padding:0;font:650 17px var(--mono)}
+  .step + .step{margin-inline-start:-1px}
+  .step:focus-visible{position:relative;z-index:1}
+  .contact-view{position:relative;height:68px;margin-top:2px}
+  .contact-view svg{display:block;width:100%;height:100%}
+  .contact-label{position:absolute;top:0;transform:translateX(-50%);font:650 10px/12px system-ui,sans-serif;color:var(--muted);white-space:nowrap}
+  .contact-label:first-of-type{left:7.95%}
+  .contact-label:last-of-type{left:clamp(25%,var(--jaw-label),93%)}
+  .gauge{--signal:var(--blue)}
+  .gauge[data-outside]{--signal:var(--fail)}
+  .contact-view .limit,.contact-view .nominal{stroke:var(--rule);stroke-width:1;stroke-dasharray:3 2;vector-effect:non-scaling-stroke}
+  .contact-view .actual{stroke:var(--signal);stroke-width:1.5;vector-effect:non-scaling-stroke}
+  .track{position:absolute;top:0;inset-inline:0;height:19px;border-block:1px solid var(--rule);background:var(--paper);pointer-events:none}
+  .ruler{position:relative;margin-inline:22.159091% 6.818182%;height:var(--target)}
+  .within{position:absolute;inset:0 25%;border-inline:2px solid var(--ink);background:var(--band)}
+  .overrun{position:absolute;inset-block:0;background:repeating-linear-gradient(135deg,var(--fail) 0 1px,transparent 1px 4px),var(--fail-paper);border:1px solid var(--fail)}
+  .tick{position:absolute;bottom:-4px;height:7px;border-inline-start:1px solid var(--rule)}
+  .tick.major{height:13px;border-color:var(--ink)}
+  .needle{position:absolute;top:-1px;height:25px;left:var(--position);transform:translateX(-50%);border-inline-start:2px solid var(--signal);pointer-events:none}
+  .needle::before{content:'';position:absolute;top:0;left:-5px;border-inline:4px solid transparent;border-top:5px solid var(--signal)}
+  #reading{position:absolute;inset:0 auto auto -10px;appearance:none;width:calc(100% + 20px);height:var(--target);margin:0;border:0;padding:0;background:none;cursor:ew-resize;touch-action:pan-y}
+  #reading::-webkit-slider-thumb{appearance:none;width:20px;height:40px;background:transparent}
+  #reading::-moz-range-thumb{width:20px;height:40px;background:transparent;border:0}
+  #reading:focus-visible{outline-offset:0}
+  .scale{position:absolute;inset:24px 0 auto;color:var(--muted);font:10px/11px var(--mono);pointer-events:none}
+  .scale div{position:absolute;white-space:nowrap;text-align:center;transform:translateX(-50%)}
+  .scale div:first-child{transform:none}.scale div:last-child{transform:translateX(-100%)}
+  .scale .edge{color:var(--ink);font-weight:700}
+  .scale small{display:block;font:10px/11px system-ui,sans-serif}
+  #result{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 8px;min-height:25px;margin-top:4px;padding:3px 6px;border-inline-start:2px solid var(--signal);background:var(--paper);font-size:11px}
+  #result[data-state=outside]{background:var(--fail-paper)}
+  #result b{white-space:nowrap;font:700 12px var(--mono)}
+  #result[data-state=outside] b{color:var(--fail)}
+  .departure{margin-inline-start:auto;color:var(--muted);font:11px var(--mono);white-space:nowrap}
+  .history{padding:0 16px 10px}
+  .history-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:0 8px;padding-block:8px 6px}
+  .history-head p,.status{color:var(--muted);font-size:11px}
+  .history table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:12px}
+  .history th,.history td{padding:6px 8px;border-block:1px solid var(--line);text-align:end}
+  .history th:first-child{text-align:start}
+  .history thead{background:var(--paper);color:var(--muted)}
+  .history tbody{font-family:var(--mono);color:var(--muted)}
+  .history tr.current{color:var(--ink)}
+  .history tr.current th{box-shadow:inset 2px 0 var(--blue)}
+  .history .selected{background:var(--selection);color:var(--ink)}
+  .history td[data-outside]{color:var(--fail);font-weight:700}
+  .status{padding-block:5px}
+  .status:empty{position:absolute;padding:0}
+  @media(max-width:650px){
+    .workbench{--inset:10px;grid-template-columns:minmax(0,1fr)}
+    .job,.job-summary,.history{padding-inline:10px}
+    .job{gap:2px 8px;padding-block:3px}
+    .job-field + .job-field{padding-inline-start:8px}
+    .instrument{display:grid;grid-template:'detail steps' auto 'read steps' auto 'gauge gauge' auto / minmax(0,1fr) auto;column-gap:4px;border-inline-start:0;border-top:1px solid var(--line);padding-block:4px 6px}
+    .detail-head{grid-area:detail;justify-content:flex-start;gap:0 6px;margin:0;padding:0;border:0;background:none}
+    .detail-head h2{font-size:12px}
+    .detail-head p{font-size:10px}
+    .locator-head{padding:3px 10px}
+    .model{min-height:clamp(82px,25dvh,190px)}
+    .view-hint{display:none}
+    .read-head{display:contents}
+    .measure{grid-area:read}
+    .buttons{grid-area:steps;align-self:center}
+    .gauge{grid-area:gauge}
+    .contact-view{height:42px}
+    .measure{font-size:24px}
+  }
+  @media(max-width:400px){
+    .job-summary{padding-block:2px}
+    .full-contact-label{display:none}
+    .compact-contact-label{display:inline}
+    .contact-view{height:34px;margin-top:0}
+    .instrument{padding-block-start:1px}
+    #result{margin-top:3px;padding-inline:4px;column-gap:4px}
+    #result .departure{font-size:10px}
+    .scale div:first-child,.scale div:last-child{display:none}
+  }
+  @media (min-width:300px) and (max-width:400px) and (max-height:390px){
+    .locator{position:relative}
+    .locator-head{position:absolute;inset:0 0 auto;z-index:1;padding-block:0;border:0;pointer-events:none}
+    .model{min-height:80px}
+    .scene{inset-block-start:16px}
+  }
+  @media(prefers-contrast:more),(forced-colors:active){
+    .metal{fill:#66747d}
+    .reflection{display:none}
+  }
+  @media(forced-colors:active){
+    :root{--ink:CanvasText;--muted:CanvasText;--line:CanvasText;--rule:CanvasText;--sheet:Canvas;--paper:Canvas;--blue:Highlight;--focus:CanvasText;--fail:CanvasText;--fail-paper:Canvas;--band:Canvas;--selection:Canvas}
+    .metal{fill:Canvas;stroke:CanvasText}
+    .command:disabled{color:GrayText}
+    .capture{forced-color-adjust:none;background:Highlight;color:HighlightText;border-color:ButtonText}
+    .capture:hover:not(:disabled),.capture:active:not(:disabled){background:ButtonFace;color:ButtonText;border-color:ButtonText}
+    .capture:disabled{background:ButtonFace;color:GrayText;border-color:GrayText}
+    :root{--cad:Canvas;--cad-ink:CanvasText;--cad-muted:CanvasText;--cad-rule:CanvasText;--plan:CanvasText;--cad-hold:CanvasText}
+    .model{background:Canvas}
+    .hold-tag{background:Canvas}
+    .locator :focus-visible{outline-color:CanvasText}
+    .locator-controls button{forced-color-adjust:none}
+    .locator-controls button:disabled{color:GrayText;opacity:1}
+    .locator-controls button:not(:disabled):hover,.locator-controls button:not(:disabled):active{background:Canvas;border-block-end:1px solid CanvasText}
+    .station[aria-pressed=true] .station-index{border-bottom-color:CanvasText}
+    .overrun{forced-color-adjust:none;background:repeating-linear-gradient(135deg,CanvasText 0 1px,Canvas 1px 4px);border-color:CanvasText}
+    #reading:focus-visible,.needle{forced-color-adjust:none}
+    .gauge{--signal:CanvasText}
+    .history .selected{outline:1px solid Highlight;outline-offset:-1px}
+  }
+</style>
+</head>
+<body>
+<main aria-labelledby="bench-title">
+  <h1 id="bench-title" class="sr-only">Gauge bench</h1>
+  <header class="job" aria-label="Inspection job">
+    <div class="job-field"><small>Part no.</small><strong>SP-20</strong></div>
+    <div class="job-field" id="piece-title"><small>Piece</small><strong>004</strong></div>
+    <div class="job-actions">
+      <button class="command capture" id="record" type="button" aria-label="Record reading" title="Record reading">Record</button>
+      <button class="command" id="undo" type="button" aria-label="Undo last record" title="Undo last record" disabled><svg class="icon" viewBox="0 0 18 18" aria-hidden="true"><path d="M6 3 2 7l4 4M2 7h8a4 4 0 0 1 0 8H6"/></svg></button>
+      <button class="command" id="next" type="button" aria-label="Next piece" title="Next piece" disabled><svg class="icon" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 9h10M8 5l4 4-4 4M15 4v10"/></svg></button>
+    </div>
+  </header>
+  <div class="job-summary"><span>Lot 27</span><span id="piece-status"></span><span id="piece-rollup" hidden></span></div>
+  <div class="workbench">
+    <figure class="locator" aria-labelledby="locator-title">
+      <figcaption class="locator-head">
+        <h2 id="locator-title">Locator pin <small>· Nominal CAD</small></h2>
+        <p id="contact-status" aria-live="polite"></p>
+      </figcaption>
+      <div class="model"><div class="scene">
+        <canvas id="cad" tabindex="0" aria-label="3D locator pin" aria-describedby="cad-help contact-status"></canvas>
+        <span class="model-mark hit-tag" aria-hidden="true" hidden>1</span>
+        <span class="model-mark hit-tag" aria-hidden="true" hidden>2</span>
+        <p class="view-hint" aria-hidden="true">Select a land · Drag to turn</p>
+        <p id="graphics-error" hidden></p>
+      </div></div>
+      <p id="cad-help" class="sr-only">Press C, A, or B to select a land. Click or tap its outside wall to select it instead. Drag sideways to turn about the pin axis. Drag vertically to look toward either end. Arrow keys turn the view, Home resets it, and Escape cancels a turn. Circles number the planned contacts. A cross on a land marks a saved exception.</p>
+      <div class="locator-controls">
+        <div class="station-group" id="callouts" role="group" aria-label="Measurement stations, pilot to free end"></div>
+        <div class="view-actions" role="group" aria-label="CAD view">
+          <button type="button" id="opposite" title="Turn 180° about the pin axis">Opposite</button>
+          <button type="button" id="reset" aria-label="Reset CAD view">Reset</button>
+          <button type="button" id="cancel" aria-label="Cancel CAD turn" title="Cancel turn (Escape)" disabled>Cancel</button>
         </div>
-      </header>
-      <section class="surface" aria-label="Gauge bench">
-        <h2>Is the part within the specified diameter?</h2>
-        <div class="stage">
-          <div class="readout" id="diameter"></div>
-          <div class="gauge"><span id="needle"></span></div>
-          <div class="ends"><span>19.90 mm</span><span>20.10 mm</span></div>
+      </div>
+    </figure>
+    <section class="instrument" aria-labelledby="feature-name">
+      <header class="detail-head"><h2><span class="section-id" id="section-id" aria-hidden="true"></span><span id="feature-name"></span></h2><p><span class="full-contact-label">Live contact · magnified</span><span class="compact-contact-label">Live · magnified</span></p></header>
+      <div class="read-head">
+        <p class="measure"><small class="source">Live ⌀</small><span id="diameter"></span><small>mm</small></p>
+        <div class="buttons"><button class="command step" id="smaller" type="button" aria-label="Decrease diameter by 0.01 mm" title="Decrease by 0.01 mm">−</button><button class="command step" id="larger" type="button" aria-label="Increase diameter by 0.01 mm" title="Increase by 0.01 mm">+</button></div>
+      </div>
+      <div class="gauge">
+        <div class="contact-view" aria-hidden="true">
+          <svg viewBox="0 0 352 60" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="contact-steel" x2="0" y2="1" gradientUnits="objectBoundingBox">
+                <stop stop-color="#DFE7E7"/><stop offset=".25" stop-color="#C4CFD0"/><stop offset=".8" stop-color="#8D9B9E"/><stop offset="1" stop-color="#66757C"/>
+              </linearGradient>
+              <linearGradient id="jaw-steel" x2="0" y2="1" gradientUnits="objectBoundingBox">
+                <stop stop-color="#7F8C95"/><stop offset=".12" stop-color="#EFF2EE"/><stop offset=".47" stop-color="#BAC6CA"/><stop offset=".52" stop-color="#9AA8AC"/><stop offset="1" stop-color="#54616B"/>
+              </linearGradient>
+            </defs>
+            <path d="M78 48H328" class="linework" vector-effect="non-scaling-stroke"/>
+            <path class="metal" id="contact-sample" fill="url(#contact-steel)" stroke="var(--rule)" vector-effect="non-scaling-stroke"/>
+            <path d="M69 25l-4 6 6 5-5 7" fill="none" stroke="var(--sheet)" vector-effect="non-scaling-stroke"/>
+            <path class="metal" d="M16 18h24v25h-7v3H16Z" fill="url(#jaw-steel)" stroke="var(--ink)" vector-effect="non-scaling-stroke"/>
+            <path class="reflection" d="M17 19h4v26h-4Z" fill="#222E3B" opacity=".38"/>
+            <path d="M40 25v18" stroke="var(--ink)" stroke-width="2" vector-effect="non-scaling-stroke"/>
+            <path class="limit" d="M140.5 49v11m125-11v11"/>
+            <path class="nominal" d="M203 45v15"/>
+            <g id="moving-contact">
+              <path class="metal" d="M0 18h14v28H7v-3H0Z" fill="url(#jaw-steel)" stroke="var(--ink)" vector-effect="non-scaling-stroke"/>
+              <path class="reflection" d="M10 19h3v26h-3Z" fill="#222E3B" opacity=".38"/>
+              <path class="actual" d="M0 25v35"/>
+            </g>
+          </svg>
+          <span class="contact-label">Fixed</span><span class="contact-label">Moving</span>
         </div>
-        <div class="controls">
-          <label
-            >Sample diameter <input id="reading" type="range" min="1990" max="2010" value="2004"
-          /></label>
+        <span id="limit-note" hidden></span>
+        <div class="ruler">
+          <div class="track" aria-hidden="true"><i class="within"></i><i class="overrun" hidden></i><div class="ticks"></div></div>
+          <i class="needle" aria-hidden="true"></i>
+          <div class="scale" aria-hidden="true"></div>
+          <input id="reading" type="range" min="19.90" max="20.10" step="0.01" value="20.04" aria-label="Adjust sample diameter" aria-describedby="limit-note">
         </div>
-        <output id="result" aria-live="polite"></output>
-      </section>
-      <footer><a href="index.html">All interface studies</a></footer>
-    </main>
-    <script>
-      const byId = (id) => document.getElementById(id);
-      function inspect() {
-        const raw = Number(byId("reading").value);
-        byId("diameter").textContent = (raw / 100).toFixed(2) + " mm";
-        byId("needle").style.left = (raw - 1990) * 5 + "%";
-        byId("result").textContent =
-          (raw < 1995 ? "Below tolerance" : raw > 2005 ? "Above tolerance" : "Within tolerance") +
-          " · limits 19.95–20.05 mm inclusive.";
+        <output id="result" for="reading" data-state="inside" aria-live="off"><b></b><span></span><span class="departure" id="deviation"></span></output>
+      </div>
+    </section>
+  </div>
+  <section class="history" aria-labelledby="history-title">
+    <header class="history-head"><h2 id="history-title">Lot records</h2><p>mm · × outside limit · This session only</p></header>
+    <p class="status" id="log-update" role="status"></p>
+    <table aria-labelledby="history-title"><thead><tr><th scope="col">Piece</th><th scope="col" data-key="c">C</th><th scope="col" data-key="a">A</th><th scope="col" data-key="b">B</th></tr></thead><tbody id="pieces"></tbody></table>
+  </section>
+</main>
+<nav class="gallery" data-standalone-only aria-label="Gallery"><a href="index.html">All interface studies</a></nav>
+<script src="studio/app-bridge.js"></script>
+<script>
+  const $ = id => document.getElementById(id);
+  const features = [
+    {key:'a', name:'Inner land', nominal:2000, tolerance:5, sample:2004, angle:40},
+    {key:'b', name:'Outer land', nominal:2000, tolerance:5, sample:1998, angle:-55},
+    {key:'c', name:'Pilot diameter', nominal:1200, tolerance:4, sample:1201, angle:65},
+  ];
+  const stationOrder = [2, 0, 1];
+  const pieces = [[2000,1999,1200], [2001,2003,1199], [2003,2004,1201]];
+  const nextSamples = [[2005,2002,1196], [2002,1999,1202], [1998,2001,1200]];
+  const journal = [];
+  let current = pieces.length, picked = 0;
+  const liveByPiece = new Map([[current, features.map(feature => feature.sample)]]);
+  pieces.push(features.map(() => null));
+
+  const reading = $('reading'), result = $('result'), [verdict, reason, deviation] = result.children;
+  const instrument = document.querySelector('.instrument'), gauge = instrument.querySelector('.gauge');
+  const contactView = gauge.querySelector('.contact-view'), movingContact = $('moving-contact'), contactSample = $('contact-sample');
+  const ruler = gauge.querySelector('.ruler'), excess = ruler.querySelector('.overrun');
+  const ticks = ruler.querySelector('.ticks'), scale = ruler.querySelector('.scale');
+  const capture = $('record'), undo = $('undo'), next = $('next'), adjustment = [$('smaller'), $('larger')];
+  const pieceValue = $('piece-title').lastElementChild, rollup = $('piece-rollup'), log = $('log-update');
+  const format = value => (value / 100).toFixed(2);
+  const fromInput = () => Math.round(reading.valueAsNumber * 100);
+  const pieceNumber = index => String(index + 1).padStart(3, '0');
+  const keyLabel = ({key}) => key.toUpperCase();
+  const limits = ({nominal, tolerance}) => [nominal - tolerance, nominal + tolerance];
+  const outsideLimits = (value, {nominal, tolerance}) => Math.abs(value - nominal) > tolerance;
+  const percent = fraction => `${fraction * 100}%`;
+  const stationButtons = [];
+  const headers = Array.from(document.querySelectorAll('.history thead [data-key]'));
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const forcedColors = matchMedia('(forced-colors: active)');
+  let acknowledgement;
+  let active = !embedded, visible = !embedded, pointer = null;
+  let min, max, lower, upper;
+
+  for (const index of stationOrder) {
+    const feature = features[index];
+    const button = document.createElement('button');
+    button.className = 'station';
+    button.type = 'button';
+    button.innerHTML = `<span class="station-index">${keyLabel(feature)}</span>`;
+    button.addEventListener('click', () => {
+      if (index !== picked) {
+        selectFeature(index);
+        acknowledge(button.firstElementChild);
       }
-      byId("reading").oninput = inspect;
-      inspect();
-    </script>
-  </body>
+    });
+    $('callouts').append(button);
+    stationButtons[index] = button;
+  }
+
+  function clearAcknowledgement() {
+    acknowledgement?.cancel();
+    acknowledgement = undefined;
+  }
+
+  function acknowledge(target) {
+    if (reducedMotion.matches || forcedColors.matches || !active || !visible) return;
+    const restingColor = getComputedStyle(target).backgroundColor;
+    acknowledgement = target.animate([
+      {backgroundColor:'var(--cad-light)'},
+      {backgroundColor:restingColor},
+    ], {duration:180, easing:'ease-out'});
+  }
+  reducedMotion.addEventListener('change', clearAcknowledgement);
+  forcedColors.addEventListener('change', clearAcknowledgement);
+
+  function selectFeature(index) {
+    endGesture();
+    clearAcknowledgement();
+    picked = index;
+    const feature = features[index], {nominal, tolerance} = feature;
+    const label = keyLabel(feature);
+    [lower, upper] = limits(feature);
+    min = nominal - tolerance * 2;
+    max = nominal + tolerance * 2;
+    reading.min = format(min);
+    reading.max = format(max);
+    reading.value = format(liveByPiece.get(current)[index]);
+    const span = max - min;
+    ticks.innerHTML = Array.from({length:span + 1}, (_,i) =>
+      `<i class="tick${i % tolerance === 0 ? ' major' : ''}" style="left:${percent(i / span)}"></i>`).join('');
+    scale.innerHTML = [min,lower,nominal,upper,max].map((value,i) => {
+      const edge = i === 1 || i === 3;
+      const caption = i === 1 ? 'Lower' : i === 2 ? 'Nominal' : i === 3 ? 'Upper' : '';
+      return `<div${edge ? ' class="edge"' : ''} style="left:${i * 25}%">${format(value)}${caption ? `<small>${caption}</small>` : ''}</div>`;
+    }).join('');
+    $('feature-name').textContent = feature.name;
+    $('section-id').textContent = label;
+    $('limit-note').textContent = `${label}, ${feature.name}. ${format(lower)} to ${format(upper)} millimeters inclusive.`;
+    stationButtons.forEach((button,i) => button.setAttribute('aria-pressed', i === index));
+    display(liveByPiece.get(current)[index]);
+    renderLog();
+  }
+
+  function display(value) {
+    const {nominal} = features[picked];
+    const outside = value < lower || value > upper;
+    const edge = value < nominal ? lower : upper;
+    const side = edge === lower ? 'lower' : 'upper';
+    const distance = format(Math.abs(value - edge));
+    const fraction = sample => (sample - min) / (max - min);
+    const position = fraction(value);
+    const x = 78 + 250 * position;
+    const number = format(value);
+    $('diameter').textContent = number;
+    const delta = value - nominal;
+    deviation.textContent = `Δ ${delta > 0 ? '+' : delta < 0 ? '−' : ''}${format(Math.abs(delta))} mm`;
+    reading.setAttribute('aria-valuetext', `${number} millimeters, ${outside ? 'outside' : 'within'} tolerance`);
+    movingContact.setAttribute('transform', `translate(${x} 0)`);
+    contactSample.setAttribute('d', `M40 25H${x}V43H40Z`);
+    contactView.style.setProperty('--jaw-label', percent((x + 7) / 352));
+    ruler.style.setProperty('--position', percent(position));
+    excess.hidden = !outside;
+    if (outside) {
+      excess.style.left = percent(fraction(Math.min(value, edge)));
+      excess.style.right = percent(1 - fraction(Math.max(value, edge)));
+    }
+    gauge.toggleAttribute('data-outside', outside);
+    result.dataset.state = outside ? 'outside' : 'inside';
+    verdict.textContent = outside ? '× NO-GO' : '✓ GO';
+    reason.textContent = outside ? `${distance} mm ${value < lower ? 'below' : 'above'} ${side} limit`
+      : edge === value ? `At ${side} limit` : `${distance} mm to ${value === nominal ? 'either' : side} limit`;
+    adjustment[0].disabled = value === min;
+    adjustment[1].disabled = value === max;
+    updateRecordCommand();
+  }
+
+  function updateRecordCommand() {
+    const stored = pieces[current][picked];
+    const action = stored === null ? 'Record' : 'Replace';
+    capture.textContent = action;
+    capture.title = `${action} reading for ${pieceNumber(current)} ${keyLabel(features[picked])}`;
+    capture.setAttribute('aria-label', capture.title);
+    capture.disabled = liveByPiece.get(current)[picked] === stored;
+  }
+
+  function savedHolds() {
+    return stationOrder.filter(index => {
+      const value = pieces[current][index];
+      return value !== null && outsideLimits(value, features[index]);
+    });
+  }
+
+  function renderLog(updateLocator = true) {
+    const values = pieces[current];
+    const count = values.filter(value => value !== null).length;
+    const held = savedHolds();
+    if (updateLocator) locator.update(picked, held);
+    for (const index of stationOrder) {
+      const feature = features[index], saved = values[index];
+      const button = stationButtons[index];
+      const failure = held.includes(index);
+      button.toggleAttribute('data-held', failure);
+      button.setAttribute('aria-label', `${keyLabel(feature)}: ${feature.name}${failure ? `, held reading ${format(saved)} millimeters outside tolerance` : ''}`);
+    }
+    pieceValue.textContent = pieceNumber(current);
+    $('piece-status').textContent = `${count}/${features.length} recorded`;
+    rollup.hidden = held.length === 0 && count !== features.length;
+    rollup.toggleAttribute('data-outside', held.length > 0);
+    rollup.textContent = held.length
+      ? `× Hold · ${held.map(index => `${keyLabel(features[index])} ${format(values[index])}`).join(' · ')} outside limit`
+      : '✓ All features within limits';
+    next.disabled = count !== features.length;
+    const last = journal.at(-1);
+    undo.disabled = !last;
+    undo.title = last ? `Undo last record: ${pieceNumber(last.piece)} ${keyLabel(features[last.feature])}` : 'Undo last record';
+    undo.setAttribute('aria-label', undo.title);
+    headers.forEach(header => header.classList.toggle('selected', header.dataset.key === features[picked].key));
+    $('pieces').innerHTML = pieces.map((records,index) =>
+      `<tr${index === current ? ' class="current"' : ''}><th scope="row"${index === current ? ' aria-current="true"' : ''}>${pieceNumber(index)}</th>${stationOrder.map(i => {
+        const value = records[i];
+        const failure = value !== null && outsideLimits(value, features[i]);
+        return `<td${i === picked ? ' class="selected"' : ''}${failure ? ' data-outside' : ''}>${value === null ? '—' : `${failure ? '<span aria-hidden="true">× </span><span class="sr-only">Outside tolerance: </span>' : ''}${format(value)}`}</td>`;
+      }).join('')}</tr>`).join('');
+  }
+
+  function setLive(value) {
+    clearAcknowledgement();
+    liveByPiece.get(current)[picked] = value;
+    display(value);
+  }
+
+  function scrub(clientX) {
+    const {left, width} = ruler.getBoundingClientRect();
+    const fraction = Math.max(0, Math.min(1, (clientX - left) / width));
+    const value = min + Math.round(fraction * (max - min));
+    if (value === fromInput()) return;
+    reading.value = format(value);
+    setLive(value);
+  }
+
+  function endGesture() {
+    if (pointer === null) return;
+    const {id: captured} = pointer;
+    pointer = null;
+    if (reading.hasPointerCapture(captured)) reading.releasePointerCapture(captured);
+  }
+
+  reading.addEventListener('pointerdown', event => {
+    if (event.button !== 0) return;
+    event.preventDefault();
+    if (pointer !== null || !active || !visible) return;
+    clearAcknowledgement();
+    reading.focus({preventScroll:true});
+    pointer = {id:event.pointerId, x:event.clientX, y:event.clientY, scrubbing:event.pointerType !== 'touch'};
+    reading.setPointerCapture(pointer.id);
+    if (pointer.scrubbing) scrub(event.clientX);
+  });
+  reading.addEventListener('pointermove', event => {
+    if (event.pointerId !== pointer?.id) return;
+    const dx = Math.abs(event.clientX - pointer.x), dy = Math.abs(event.clientY - pointer.y);
+    if (!pointer.scrubbing && dx >= 5 && dx > dy) pointer.scrubbing = true;
+    if (pointer.scrubbing) scrub(event.clientX);
+  });
+  reading.addEventListener('pointerup', event => {
+    if (event.pointerId !== pointer?.id) return;
+    if (pointer.scrubbing || Math.hypot(event.clientX - pointer.x,event.clientY - pointer.y) < 5) scrub(event.clientX);
+    endGesture();
+  });
+  for (const type of ['pointercancel', 'lostpointercapture']) {
+    reading.addEventListener(type, event => {
+      if (event.pointerId === pointer?.id) endGesture();
+    });
+  }
+  reading.addEventListener('input', () => {
+    endGesture();
+    setLive(fromInput());
+  });
+  adjustment.forEach((button,i) => button.addEventListener('click', () => {
+    endGesture();
+    reading.stepUp(i === 0 ? -1 : 1);
+    setLive(fromInput());
+    if (button.disabled) reading.focus();
+  }));
+
+  capture.addEventListener('click', () => {
+    endGesture();
+    clearAcknowledgement();
+    const index = picked, feature = features[index], value = liveByPiece.get(current)[index], saved = pieces[current][index];
+    journal.push({piece:current, feature:index, saved});
+    pieces[current][index] = value;
+    const outside = outsideLimits(value, feature);
+    log.textContent = `${saved === null ? 'Recorded' : 'Replaced'} ${pieceNumber(current)} ${keyLabel(feature)} · ${format(value)} mm${outside ? ' · NO-GO' : ''}.`;
+    const pending = pieces[current].indexOf(null);
+    if (pending >= 0 && saved === null) {
+      selectFeature(pending);
+      reading.focus();
+    } else {
+      updateRecordCommand();
+      renderLog();
+      (next.disabled ? reading : next).focus();
+    }
+    acknowledge(stationButtons[index].firstElementChild);
+  });
+  undo.addEventListener('click', () => {
+    endGesture();
+    clearAcknowledgement();
+    const entry = journal.pop();
+    pieces[entry.piece][entry.feature] = entry.saved;
+    if (entry.piece === current) updateRecordCommand();
+    renderLog(entry.piece === current);
+    if (undo.disabled && document.activeElement === undo) reading.focus({preventScroll:true});
+    log.textContent = `${entry.saved === null ? 'Removed reading for' : 'Restored prior reading for'} ${pieceNumber(entry.piece)} ${keyLabel(features[entry.feature])}.`;
+  });
+  next.addEventListener('click', () => {
+    current++;
+    if (!pieces[current]) {
+      pieces.push(features.map(() => null));
+      liveByPiece.set(current, nextSamples[current - 4] ?? features.map(feature => feature.nominal));
+    }
+    log.textContent = `Piece ${pieceNumber(current)} ready.`;
+    selectFeature(0);
+    reading.focus();
+  });
+  function interrupt() {
+    endGesture();
+    clearAcknowledgement();
+    locator.cancel();
+  }
+  window.addEventListener('blur', interrupt);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) interrupt();
+  });
+  function mountLocator(onSelect) {
+    const canvas = $('cad');
+    const status = $('contact-status');
+    const graphicsError = $('graphics-error');
+    const opposite = $('opposite'), reset = $('reset'), cancel = $('cancel');
+    const hitTags = Array.from(canvas.parentElement.querySelectorAll('.hit-tag'));
+    const holdTags = features.map(() => {
+      const tag = document.createElement('span');
+      tag.className = 'model-mark hold-tag';
+      tag.hidden = true;
+      tag.setAttribute('aria-hidden', 'true');
+      tag.textContent = '×';
+      canvas.parentElement.append(tag);
+      return tag;
+    });
+    const moreContrast = matchMedia('(prefers-contrast: more)');
+    const compactFrame = matchMedia('(max-width:650px)');
+    const radians = Math.PI / 180;
+    const defaultRoll = -12 * radians, defaultTilt = -16 * radians;
+    const distance = 103;
+    const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+    const dot = (a,b) => a[0]*b[0] + a[1]*b[1] + a[2]*b[2];
+    const cross = (a,b) => [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]];
+    const radial = (x,r,angle) => [x, r*Math.sin(angle), r*Math.cos(angle)];
+    const add = (a,b,s=1) => [a[0]+b[0]*s,a[1]+b[1]*s,a[2]+b[2]*s];
+    const radii = features.map(feature => feature.nominal / 200);
+    // Revolved axial profile in mm. The A/B boundary splits one cylinder without adding a step.
+    const profile = [
+      [-39,0], [-39,5.3], [-38.2,radii[2]], [-20,radii[2],2], [-18.9,5.4],
+      [-16.1,5.4], [-16.1,8.8], [-14.9,radii[0]], [4,radii[0],0],
+      [34.4,radii[1],1], [36,8.8], [36,0],
+    ];
+    const sections = features.map((feature,index) => {
+      const end = profile.findIndex(point => point[2] === index);
+      const x = (profile[end-1][0] + profile[end][0]) / 2;
+      const r = radii[index], angle = feature.angle * radians;
+      const hits = [angle,angle + Math.PI].map(phi => ({
+        angle:phi, contact:radial(x,r,phi), label:radial(x,r+8.6,phi),
+      }));
+      return {x,r,hits};
+    });
+    let roll = defaultRoll, tilt = defaultTilt, selected = 0, held = [];
+    let drag = null, lastTurn = null, hovered = null, renderer, frame = 0;
+    let width, height, focal, eye, forward, right, up, centerX, centerY, compact, shownHits;
+    let cameraRoll, cameraTilt, cameraLand;
+
+    function camera() {
+      const w = canvas.clientWidth, h = canvas.clientHeight;
+      const narrow = compactFrame.matches;
+      if (width === w && height === h && compact === narrow &&
+          roll === cameraRoll && tilt === cameraTilt && selected === cameraLand) return;
+      width = w; height = h; compact = narrow;
+      cameraRoll = roll; cameraTilt = tilt; cameraLand = selected;
+      forward = radial(Math.sin(tilt), Math.cos(tilt), roll);
+      eye = forward.map(v => v * distance);
+      const vertical = radial(0, 1, roll + Math.PI / 2);
+      const horizontal = cross(vertical, forward);
+      const slant = compact ? 0 : -8 * radians;
+      right = add(horizontal.map(v => v * Math.cos(slant)), vertical, Math.sin(slant));
+      up = cross(forward, right);
+      const hits = sections[selected].hits;
+      shownHits = (exposed(hits[0].contact) ? 1 : 0) | (exposed(hits[1].contact) ? 2 : 0);
+      centerX = width / 2;
+      centerY = height / 2;
+      focal = distance * Math.min(width / 90, height / 42, 10.4);
+      if (compact && width > 2 && height > 2) fitProjection();
+    }
+
+    function fitProjection() {
+      const {data,pinCount,plans} = renderer;
+      let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+      function enclose(start,count) {
+        for (let i = start*8, end = (start+count)*8; i < end; i += 8) {
+          const x = data[i], y = data[i+1], z = data[i+2];
+          const depth = distance - (x*forward[0] + y*forward[1] + z*forward[2]);
+          const px = (x*right[0] + y*right[1] + z*right[2]) / depth;
+          const py = (x*up[0] + y*up[1] + z*up[2]) / depth;
+          minX = Math.min(minX,px); maxX = Math.max(maxX,px);
+          minY = Math.min(minY,py); maxY = Math.max(maxY,py);
+        }
+      }
+      enclose(0,pinCount);
+      plans[selected].forEach(([start,count],i) => {
+        if (shownHits & (1 << i)) enclose(start,count);
+      });
+      focal = Math.min(Math.max(1,width-20)/(maxX-minX),(height-2)/(maxY-minY),distance*10.4);
+      centerX -= focal * (minX+maxX) / 2;
+      centerY += focal * (minY+maxY) / 2;
+    }
+
+    function firstHit(ray, far = Infinity) {
+      let hit = null;
+      for (let i = 1; i < profile.length; i++) {
+        const [x0,r0] = profile[i-1], [x1,r1,index] = profile[i];
+        if (x0 === x1) {
+          const t = (x0-eye[0])/ray[0];
+          if (t <= 0 || t >= far || !Number.isFinite(t)) continue;
+          const r = Math.hypot(eye[1]+ray[1]*t, eye[2]+ray[2]*t);
+          if (r >= Math.min(r0,r1) && r <= Math.max(r0,r1)) {
+            far = t;
+            hit = {index};
+          }
+          continue;
+        }
+        const slope = (r1-r0)/(x1-x0), radius = r0+(eye[0]-x0)*slope, dr = ray[0]*slope;
+        const a = ray[1]**2 + ray[2]**2 - dr**2;
+        const b = 2*(eye[1]*ray[1]+eye[2]*ray[2]-radius*dr);
+        const c = eye[1]**2+eye[2]**2-radius**2;
+        const discriminant = b*b - 4*a*c;
+        if (discriminant < 0) continue;
+        const root = Math.sqrt(discriminant);
+        const roots = Math.abs(a) < 1e-9 ? [-c/b] : [(-b-root)/(2*a),(-b+root)/(2*a)];
+        for (const t of roots) {
+          const x = eye[0]+ray[0]*t;
+          if (t > 0 && t < far && x >= x0 && x <= x1) {
+            far = t;
+            hit = {index};
+          }
+        }
+      }
+      return hit;
+    }
+
+    function exposed(point) {
+      const ray = add(point,eye,-1);
+      return point[1]*ray[1] + point[2]*ray[2] < 0 && firstHit(ray,.998) === null;
+    }
+
+    function pick(clientX, clientY) {
+      camera();
+      if (!focal) return null;
+      const box = canvas.getBoundingClientRect();
+      const ray = add(add(forward.map(v => -v),right,(clientX-box.left-centerX)/focal),up,(centerY-clientY+box.top)/focal);
+      return firstHit(ray)?.index ?? null;
+    }
+
+    const gl = canvas.getContext('webgl', {antialias:true});
+    const vertexSource = `
+      attribute vec3 position, normal;
+      attribute vec2 zone;
+      uniform vec3 right, up, forward;
+      uniform vec2 scale, offset;
+      uniform float distance;
+      varying vec3 viewNormal;
+      varying vec2 surface;
+      void main() {
+        float z=distance-dot(position,forward);
+        vec2 xy=vec2(dot(position,right),dot(position,up))*scale+offset*z;
+        gl_Position=vec4(xy,1.020202*z-8.080808,z);
+        viewNormal=vec3(dot(normal,right),dot(normal,up),dot(normal,forward));
+        surface=zone;
+      }`;
+    const fragmentSource = `
+      precision mediump float;
+      uniform float selected, hovered, contrast;
+      uniform vec3 ink, ground, plan;
+      varying vec3 viewNormal;
+      varying vec2 surface;
+      void main() {
+        float part=surface.x;
+        if(part>5.5){gl_FragColor=vec4(plan,1.);return;}
+        if(part>4.5){gl_FragColor=vec4(ground,1.);return;}
+        vec3 n=normalize(viewNormal);
+        float facing=abs(n.z);
+        bool picked=abs(part-selected)<.1;
+        bool over=abs(part-hovered)<.1;
+        float edge=min(surface.y,1.-surface.y);
+        float band=1.-smoothstep(.009,.029,edge);
+        float rim=1.-smoothstep(.12,.26,facing);
+        float light=max(0.,dot(n,normalize(vec3(-.31,.72,.74))));
+        float burnish=pow(max(0.,dot(n,normalize(vec3(-.29,.39,.90)))),12.);
+        float bounce=pow(max(0.,dot(n,normalize(vec3(.16,-.91,.51)))),5.);
+        vec3 steel=vec3(.29,.34,.36)+vec3(.43,.45,.44)*light+vec3(.22,.23,.21)*burnish+vec3(.13,.15,.16)*bounce;
+        if(part<.5) steel*=.84;
+        else steel=mix(steel,ground,band*.66);
+        if(picked) steel=mix(mix(steel,plan,.28),plan,band*.75);
+        if(over) steel=mix(steel,ink,.16);
+        if(contrast>.5) {
+          float mark=max(rim,part>.5 ? band : 0.);
+          if(picked) mark=max(mark, .27+ .73*(1.-smoothstep(.032,.065,edge)));
+          if(over) mark=max(mark,.46);
+          steel=mix(ground,ink,mark);
+        }
+        gl_FragColor=vec4(steel,1.);
+      }`;
+
+    function geometry() {
+      const vertices = [];
+      const point = (p,n,part,axial) => vertices.push(...p,...n,part,axial);
+      const count = () => vertices.length / 8;
+      for (let i = 1; i < profile.length; i++) {
+        const [x0,r0] = profile[i-1], [x1,r1,index] = profile[i];
+        const length = Math.hypot(r0-r1,x1-x0);
+        const part = index === undefined ? 0 : index + 1;
+        for (let k = 0; k < 72; k++) {
+          const a = k*Math.PI/36, b = (k+1)*Math.PI/36;
+          const na = radial((r0-r1)/length,(x1-x0)/length,a);
+          const nb = radial((r0-r1)/length,(x1-x0)/length,b);
+          const p = radial(x0,r0,a), q = radial(x1,r1,a), s = radial(x0,r0,b), t = radial(x1,r1,b);
+          point(p,na,part,0);point(q,na,part,1);point(s,nb,part,0);
+          point(s,nb,part,0);point(q,na,part,1);point(t,nb,part,1);
+        }
+      }
+      const pinCount = count();
+      function tube(x,phi,inner,outer,r0,r1,part) {
+        const from = radial(x,inner,phi), to = radial(x,outer,phi);
+        const across = radial(0,1,phi+Math.PI/2), axial = [1,0,0];
+        const ring = (center,r,k) => {
+          const a = k*Math.PI/6;
+          return add(add(center,axial,r*Math.cos(a)),across,r*Math.sin(a));
+        };
+        for (let j = 0; j < 12; j++) {
+          const a=ring(from,r0,j), b=ring(from,r0,j+1), c=ring(to,r1,j), d=ring(to,r1,j+1);
+          for (const p of [a,b,c,b,d,c]) point(p,axial,part,0);
+        }
+      }
+      const plans = sections.map(({x,r,hits}) => hits.map(({angle}) => {
+        const start = count();
+        tube(x,angle,r-.03,r+.19,.83,.69,6);
+        tube(x,angle,r-.02,r+.21,.46,.37,5);
+        tube(x,angle,r+.44,r+2.28,.04,.74,6);
+        for (let d = 2.7; d < 7.3; d += 1.7) tube(x,angle,r+d,r+d+.87,.17,.17,6);
+        return [start,count()-start];
+      }));
+      return {data:new Float32Array(vertices),pinCount,plans};
+    }
+
+    function init() {
+      const program = gl.createProgram();
+      for (const [kind,source] of [[gl.VERTEX_SHADER,vertexSource],[gl.FRAGMENT_SHADER,fragmentSource]]) {
+        const shader = gl.createShader(kind);
+        gl.shaderSource(shader,source);
+        gl.compileShader(shader);
+        if (!gl.getShaderParameter(shader,gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(shader));
+        gl.attachShader(program,shader);
+        gl.deleteShader(shader);
+      }
+      gl.linkProgram(program);
+      if (!gl.getProgramParameter(program,gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program));
+      gl.useProgram(program);
+      const {data,pinCount,plans} = geometry();
+      gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
+      gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);
+      for (const [name,size,offset] of [['position',3,0],['normal',3,12],['zone',2,24]]) {
+        const location = gl.getAttribLocation(program,name);
+        gl.enableVertexAttribArray(location);
+        gl.vertexAttribPointer(location,size,gl.FLOAT,false,32,offset);
+      }
+      const keys = ['right','up','forward','scale','offset','distance','selected','hovered','contrast','ink','ground','plan'];
+      const u = Object.fromEntries(keys.map(key => [key,gl.getUniformLocation(program,key)]));
+      gl.enable(gl.DEPTH_TEST);
+      gl.uniform1f(u.distance,distance);
+      return {u,data,pinCount,plans};
+    }
+
+    function applyPalette() {
+      if (!renderer) return;
+      const colors = getComputedStyle(canvas.closest('.locator'));
+      const rgb = value => value.match(/[\d.]+/g).slice(0,3).map(channel => Number(channel)/255);
+      const {u} = renderer;
+      gl.uniform3fv(u.ink,rgb(colors.color));
+      gl.uniform3fv(u.ground,rgb(colors.backgroundColor));
+      gl.uniform3fv(u.plan,rgb(getComputedStyle(hitTags[0]).color));
+      gl.uniform1f(u.contrast,Number(moreContrast.matches || forcedColors.matches));
+      requestDraw();
+    }
+
+    function tagAt(tag, point) {
+      const scale = focal / (distance-dot(point,forward));
+      tag.style.left = `${clamp(centerX+dot(point,right)*scale,10,width-10)}px`;
+      tag.style.top = `${clamp(centerY-dot(point,up)*scale,10,height-10)}px`;
+      tag.hidden = false;
+    }
+
+    function draw() {
+      frame = 0;
+      if (!renderer) return;
+      camera();
+      if (!focal) return;
+      const density = Math.min(devicePixelRatio,2);
+      const w = Math.round(width*density), h = Math.round(height*density);
+      if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+      gl.viewport(0,0,w,h);
+      gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+      const {u,pinCount,plans} = renderer;
+      gl.uniform3fv(u.right,right);
+      gl.uniform3fv(u.up,up);
+      gl.uniform3fv(u.forward,forward);
+      gl.uniform2f(u.scale,2*focal/width,2*focal/height);
+      gl.uniform2f(u.offset,2*centerX/width-1,1-2*centerY/height);
+      gl.uniform1f(u.selected,selected+1);
+      gl.uniform1f(u.hovered,hovered === null ? -1 : hovered+1);
+      gl.drawArrays(gl.TRIANGLES,0,pinCount);
+      plans[selected].forEach(([start,count],i) => {
+        if (!compact || shownHits & (1 << i)) gl.drawArrays(gl.TRIANGLES,start,count);
+      });
+      const hits = [];
+      sections[selected].hits.forEach(({label},i) => {
+        if (shownHits & (1 << i)) {
+          hits.push(i+1);
+          tagAt(hitTags[i],label);
+        } else hitTags[i].hidden = true;
+      });
+      for (let i = 0; i < holdTags.length; i++) {
+        if (held.includes(i)) {
+          const {x,r} = sections[i];
+          const point = radial(x-4,r,roll-.26);
+          if (exposed(point)) {
+            tagAt(holdTags[i],point);
+            continue;
+          }
+        }
+        holdTags[i].hidden = true;
+      }
+      const label = keyLabel(features[selected]);
+      const text = hits.length === 2 ? `${label} plan · hits 1 and 2`
+        : hits.length ? `${label} plan · hit ${hits[0]}` : `${label} plan · hits occluded`;
+      if (status.textContent !== text) status.textContent = text;
+    }
+
+    function requestDraw() {
+      if (renderer && !frame) frame = requestAnimationFrame(draw);
+    }
+    function setHover(index) {
+      if (index === hovered) return;
+      hovered = index;
+      canvas.toggleAttribute('data-hit',index !== null);
+      requestDraw();
+    }
+    function setOrbit(nextRoll,nextTilt) {
+      roll = nextRoll % (Math.PI*2);
+      tilt = clamp(nextTilt,-61*radians,61*radians);
+      setHover(null);
+      requestDraw();
+    }
+    function endDrag(restore) {
+      if (!drag) return;
+      const start = drag;
+      drag = null;
+      cancel.disabled = !lastTurn;
+      canvas.removeAttribute('data-turning');
+      if (canvas.hasPointerCapture(start.id)) canvas.releasePointerCapture(start.id);
+      if (restore) setOrbit(start.roll,start.tilt);
+    }
+    function discardTurn() {
+      lastTurn = null;
+      cancel.disabled = true;
+    }
+    function cancelTurn() {
+      if (drag) endDrag(true);
+      else if (lastTurn) {
+        setOrbit(lastTurn.roll,lastTurn.tilt);
+        discardTurn();
+      }
+    }
+    function follow(event) {
+      const dx = event.clientX - drag.x, dy = event.clientY - drag.y;
+      if (!drag.turning && Math.hypot(dx,dy) < 5) return;
+      drag.turning = true;
+      cancel.disabled = false;
+      canvas.setAttribute('data-turning','');
+      setOrbit(drag.roll + dx*.012,drag.tilt + dy*.008);
+    }
+    canvas.addEventListener('pointerdown', event => {
+      if (!renderer || event.button !== 0 || drag || !active || !visible) return;
+      canvas.focus({preventScroll:true});
+      drag = {id:event.pointerId, x:event.clientX, y:event.clientY, roll, tilt, turning:false};
+      canvas.setPointerCapture(drag.id);
+    });
+    canvas.addEventListener('pointermove', event => {
+      if (drag?.id === event.pointerId) follow(event);
+      else if (renderer && !drag && event.pointerType === 'mouse') setHover(pick(event.clientX,event.clientY));
+    });
+    canvas.addEventListener('pointerup', event => {
+      if (drag?.id !== event.pointerId) return;
+      follow(event);
+      const tapped = !drag.turning;
+      if (!tapped) lastTurn = {roll:drag.roll, tilt:drag.tilt};
+      endDrag(false);
+      if (!tapped) return;
+      const index = pick(event.clientX,event.clientY);
+      if (index !== null) onSelect(index);
+      if (event.pointerType === 'mouse') setHover(index);
+    });
+    for (const event of ['pointercancel','lostpointercapture']) {
+      canvas.addEventListener(event, e => { if (drag?.id === e.pointerId) endDrag(true); });
+    }
+    canvas.addEventListener('pointerleave', () => { if (!drag) setHover(null); });
+    cancel.addEventListener('click', () => {
+      canvas.focus({preventScroll:true});
+      cancelTurn();
+    });
+    opposite.addEventListener('click', () => {
+      endDrag(false);
+      discardTurn();
+      setOrbit(roll+Math.PI,tilt);
+    });
+    function resetOrbit() {
+      endDrag(false);
+      discardTurn();
+      setOrbit(defaultRoll,defaultTilt);
+    }
+    reset.addEventListener('click',resetOrbit);
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && (drag || (lastTurn && event.target === canvas))) {
+        event.preventDefault();
+        cancelTurn();
+      }
+    });
+    const turns = {ArrowLeft:[-.192,0],ArrowRight:[.192,0],ArrowUp:[0,-.144],ArrowDown:[0,.144]};
+    canvas.addEventListener('keydown', event => {
+      if (event.ctrlKey || event.altKey || event.metaKey) return;
+      const index = features.findIndex(feature => feature.key === event.key.toLowerCase());
+      if (index >= 0) {
+        event.preventDefault();
+        onSelect(index);
+      } else if (renderer && event.key === 'Home') {
+        event.preventDefault();
+        resetOrbit();
+      } else if (renderer && Object.hasOwn(turns,event.key)) {
+        event.preventDefault();
+        const [dx,dy] = turns[event.key];
+        endDrag(false);
+        discardTurn();
+        setOrbit(roll+dx,tilt+dy);
+      }
+    });
+
+    function unavailable(message) {
+      renderer = null;
+      endDrag(true);
+      discardTurn();
+      for (const tag of [...hitTags,...holdTags]) tag.hidden = true;
+      graphicsError.textContent = message;
+      graphicsError.hidden = false;
+      status.textContent = 'CAD unavailable';
+      opposite.disabled = reset.disabled = true;
+    }
+    function startGL() {
+      if (!gl) {
+        unavailable('WebGL is unavailable. Use the station buttons and live instrument.');
+        return;
+      }
+      try {
+        renderer = init();
+        applyPalette();
+        graphicsError.hidden = true;
+        opposite.disabled = reset.disabled = false;
+      } catch (error) {
+        unavailable('Could not draw the CAD. Use the station buttons and live instrument.');
+        console.error(error);
+      }
+    }
+    canvas.addEventListener('webglcontextlost', event => {
+      event.preventDefault();
+      unavailable('CAD interrupted. Use the station buttons and live instrument.');
+    });
+    canvas.addEventListener('webglcontextrestored',startGL);
+    new ResizeObserver(requestDraw).observe(canvas);
+    moreContrast.addEventListener('change',applyPalette);
+    forcedColors.addEventListener('change',applyPalette);
+    startGL();
+
+    return {
+      update(index, heldStations) {
+        selected = index;
+        held = heldStations;
+        requestDraw();
+      },
+      cancel() {
+        endDrag(true);
+        setHover(null);
+      },
+    };
+  }
+
+  const locator = mountLocator(index => {
+    if (index !== picked) selectFeature(index);
+  });
+
+  selectFeature(0);
+  if (embedded) StudioApp.connect({
+    id:'gauge-bench',
+    onState(state) {
+      ({active, visible} = state);
+      if (!active || !visible) interrupt();
+    },
+  });
+</script>
+</body>
 </html>

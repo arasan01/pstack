@@ -1,23 +1,23 @@
 # Android · Choose a Material canonical layout from the task
 
-Android's canonical layouts include list-detail, feed, and supporting pane. List-detail fits selecting an item to read its contents. A feed supports browsing many candidates. A supporting pane keeps tools or supplementary information available during the primary task. Adding a list simply because the window is wide can imply the wrong relationship.
+Choose a Material layout based on the task. Use list-detail when people select an item to read its contents. Use a feed when they browse many items. Use a supporting pane when they need tools or reference information alongside the main task. A wide window does not, on its own, call for a list.
 
 ![Reply on a large Android display with Inbox selected in a permanent navigation drawer beside message cards](../../assets/screenshots/android.webp)
 
-The highlighted Inbox is a mailbox. The cards on the right are messages inside it. Keeping mailbox names visible makes switching folders cheap, but this screen still needs an explicit transition for opening one message. Sketch where Back should return. [Android Developers · Adaptive navigation codelab](https://developer.android.com/codelabs/basic-android-kotlin-compose-adaptive-navigation-for-large-screens)
+In Reply, the highlighted **Inbox** identifies the current mailbox. The cards show messages in that mailbox. The visible folder names let people switch mailboxes. Opening a message is a separate navigation step. Decide where system **Back** returns from the message. [Android Developers · Adaptive navigation codelab](https://developer.android.com/codelabs/basic-android-kotlin-compose-adaptive-navigation-for-large-screens)
 
-**Example.** When browsing recordings, selection determines the playback detail. When editing markers against a waveform, the waveform is the primary task and the markers belong in a supporting pane. At narrow widths, show markers on demand while preserving playback position and the selected range.
+**Recording example.** When people browse recordings, the selected recording determines what appears in the playback detail. When people edit markers against a waveform, the waveform is the main view and the marker list supports it. At narrow widths, show markers on demand. Keep the playback position and selected range when the list opens or closes.
 
-**Device changes and Back.** Use the current app window to determine available width. Preserve selection IDs and drafts through folding and split-screen changes. Specify for each presentation whether system Back dismisses a supporting surface or returns from detail to the list.
+**Window changes and Back.** Base the layout on the current app window width. Keep selection IDs and drafts when the device folds or the app enters or leaves split screen. For each layout, specify whether system **Back** closes the supporting pane or returns from detail to the list.
 
-**Check.** Open a detail, unfold, fold, then invoke system Back. Trace unsaved changes, scroll position, and TalkBack reading order. On a hinged device, verify that the hinge does not split essential controls.
+**Retest after a window change.** Open an item. Unfold and refold the device, then invoke system **Back**. Check the unsaved changes and scroll position after each step. Check the TalkBack reading order in both layouts. On a hinged device, verify that no essential control spans the hinge.
 
 [Android Developers · Canonical layouts](https://developer.android.com/develop/adaptive-apps/guides/canonical-layouts) · [Adaptive do's and don'ts](https://developer.android.com/develop/adaptive-apps/guides/adaptive-dos-and-donts)
 
 ## Calculate the usable regions on either side of a hinge
 
-Consider a 720 dp window split into two 350 dp regions by a 20 dp occluding hinge. Suppose a prototype needs at least 400 dp for readable waveform editing and handles, and 240 dp for markers. Although 640 < 700, the waveform cannot fit on either side. Choosing two panes from total width alone can put an edit point under the hinge.
+A 20 dp occluding hinge divides a 720 dp window into two 350 dp regions. Suppose the waveform and its editing handles need at least 400 dp, and the marker list needs 240 dp. The two panes need only 640 dp in total, but neither region can fit the waveform. A layout based on total width alone can put an edit point under the hinge.
 
-Use hinge bounds, orientation, isSeparating, and occlusionType to determine contiguous regions. A separating fold and an occluding hinge impose different constraints. First test whether a shorter visible time range enables precise editing on one side. If it does not, restructure the editor. Restore the same selected range when rotating or returning to a flat surface. [AndroidX FoldingFeature](https://developer.android.com/reference/androidx/window/layout/FoldingFeature)
+Use the hinge bounds, orientation, `isSeparating`, and `occlusionType` to find the contiguous regions. A separating fold and an occluding hinge impose different constraints. First, test whether showing a shorter time range allows precise edits within one region. If that does not work, restructure the editor. Restore the selected range after rotation or after the device returns to a flat posture. [AndroidX FoldingFeature](https://developer.android.com/reference/androidx/window/layout/FoldingFeature)
 
-**Compare prototypes.** A keeps both panes visible with a compressed waveform. B closes the marker list and zooms around the selected point. Ask users to choose the correct one of two known markers and move it to a specified time. Compare incorrect moves and trips back to the list alongside completion time. The mere presence of a fold does not justify one fixed layout.
+**Compare the layouts.** In prototype A, keep both panes visible and compress the waveform. In prototype B, close the marker list and zoom around the selected point. In each layout, ask users to find a specified marker among two known markers and move it to a specified time. Compare incorrect moves, returns to the marker list, and completion time. Use the results to choose a layout for the task rather than assigning one layout to every fold.
