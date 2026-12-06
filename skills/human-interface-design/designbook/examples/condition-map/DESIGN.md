@@ -1,171 +1,151 @@
 ---
 version: alpha
-name: Condition Map
-description: A photograph-first workspace for placing and reviewing condition marks on a ceramic specimen.
+name: Evidence Folio
+description: Condition Map theme for inspecting an object photograph and comparing submitted condition reports.
 colors:
-  primary: "#605033"
+  primary: "#287F85"
   on-primary: "#FFFFFF"
-  desk: "#F7F5EF"
+  ink: "#20272B"
   paper: "#FFFFFF"
-  ink: "#212529"
-  muted: "#54595C"
-  bronze: "#917E57"
-  photo-bed: "#E4E3E0"
-  mat-light: "#EFEDE8"
-  lens-unrecorded: "#FFFFFFE0"
-  lens-recorded: "#212529E6"
+  header: "#203B40"
+  metadata: "#596369"
+  image-action: "#087E85"
+  history-current: "#ECEFEF"
+  history-current-ink: "#455357"
+  changed: "#EEF8F7"
+  compare-label: "#196D73"
+  draft: "#F4EDDA"
+  draft-ink: "#6D521B"
+  historical: "#ECEDEF"
+  historical-ink: "#4B5359"
+  danger: "#94392C"
+  dialog-scrim: "#17242866"
 typography:
-  record-title:
-    fontFamily: system-ui
-    fontSize: 15px
-    fontWeight: 650
-    lineHeight: 20px
-  recorded-note:
-    fontFamily: system-ui
-    fontSize: 14px
-    fontWeight: 400
-    lineHeight: 19px
-  compact-control:
-    fontFamily: system-ui
+  report:
+    fontFamily: '"Avenir Next", Avenir, system-ui, sans-serif'
     fontSize: 13px
-    fontWeight: 550
-    lineHeight: 18px
-  site-label:
-    fontFamily: system-ui
-    fontSize: 13px
-    fontWeight: 650
-    lineHeight: 20px
-  calibration-readout:
-    fontFamily: ui-monospace
-    fontSize: 12px
-    fontWeight: 600
     lineHeight: 1.4
-  field-label:
-    fontFamily: system-ui
-    fontSize: 12px
+  section-title:
+    fontSize: 17px
+    fontWeight: 620
+    lineHeight: 1.3
+  history-metadata:
+    fontSize: 11px
+  category:
+    fontSize: 11px
     fontWeight: 650
-    lineHeight: 20px
-  field-input:
-    fontFamily: system-ui
-    fontSize: 16px
-    fontWeight: 400
-    lineHeight: 24px
+    letterSpacing: 0.06em
+  compare-label:
+    fontSize: 10px
+  scale:
+    fontFeature: '"tnum"'
 spacing:
-  command-height: 32px
-  touch-target: 44px
-  field-height: 40px
+  report-command: 31px
+  image-command: 32px
+  compact-image-command: 40px
+  report-section-inset: 16px
 rounded:
-  register: 0px
-  control: 0px
+  image-command: 4px
+  report-section: 10px
+  dialog: 9px
 components:
-  photograph-bed:
-    backgroundColor: "{colors.photo-bed}"
-  photograph-mat-light:
-    backgroundColor: "{colors.mat-light}"
-  unrecorded-lens:
-    backgroundColor: "{colors.lens-unrecorded}"
-    textColor: "{colors.ink}"
-  recorded-lens:
-    backgroundColor: "{colors.lens-recorded}"
-    textColor: "{colors.paper}"
-  practice-notice:
-    textColor: "{colors.muted}"
-  source-readout:
-    textColor: "{colors.ink}"
-    typography: "{typography.calibration-readout}"
-  command:
+  app-header:
+    backgroundColor: "{colors.header}"
+    textColor: "{colors.on-primary}"
+  history-metadata:
     backgroundColor: "{colors.paper}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.control}"
-    typography: "{typography.compact-control}"
-    height: "{spacing.command-height}"
-  touch-command:
-    height: "{spacing.touch-target}"
-  observation-form:
-    backgroundColor: "{colors.desk}"
-  field-label:
-    textColor: "{colors.ink}"
-    typography: "{typography.field-label}"
-  condition-select:
+    textColor: "{colors.metadata}"
+    typography: "{typography.history-metadata}"
+  comparison-change-label:
     backgroundColor: "{colors.paper}"
-    textColor: "{colors.ink}"
-    typography: "{typography.field-input}"
-    rounded: "{rounded.control}"
-    height: "{spacing.field-height}"
-  saved-part-name:
-    textColor: "{colors.ink}"
-    typography: "{typography.record-title}"
-  saved-note:
-    textColor: "{colors.ink}"
-    typography: "{typography.recorded-note}"
-  record-action:
+    textColor: "{colors.compare-label}"
+    typography: "{typography.compare-label}"
+  destructive-command:
+    backgroundColor: "{colors.danger}"
+    textColor: "{colors.on-primary}"
+  dialog-backdrop:
+    backgroundColor: "{colors.dialog-scrim}"
+  report-primary:
     backgroundColor: "{colors.primary}"
     textColor: "{colors.on-primary}"
-    typography: "{typography.compact-control}"
-    height: "{spacing.field-height}"
-  register-entry:
+    rounded: "{rounded.image-command}"
+  image-primary:
+    backgroundColor: "{colors.image-action}"
+    textColor: "{colors.on-primary}"
+    rounded: "{rounded.image-command}"
+  report-section:
     backgroundColor: "{colors.paper}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.register}"
-    typography: "{typography.site-label}"
-  selected-entry:
-    backgroundColor: "{colors.desk}"
+    rounded: "{rounded.report-section}"
+  history-current:
+    backgroundColor: "{colors.history-current}"
+    textColor: "{colors.history-current-ink}"
+    typography: "{typography.history-metadata}"
+  draft-status:
+    backgroundColor: "{colors.draft}"
+    textColor: "{colors.draft-ink}"
+  historical-status:
+    backgroundColor: "{colors.historical}"
+    textColor: "{colors.historical-ink}"
+  changed-field:
+    backgroundColor: "{colors.changed}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.register}"
-  undo-target-tab:
-    backgroundColor: "{colors.bronze}"
 ---
 
-# Condition Map
+# Condition Map · Evidence Folio
 
 ## Overview
 
-A conservator uses [Condition Map](../index.html#app=condition-map) to place a condition mark on the side elevation, check the point in a close-up, and record what the photograph shows. The original photograph is the main work area. Numbered marks and the site register share one selection.
+The [Condition Map example](experience/index.html) runs in Interface Studio. A collections technician records an observation at a specific point on a photograph. A reviewer needs to know which image and submitted report support that observation. The photograph, annotation, attached detail image, check, and report version each have a distinct identity.
+
+Give the photograph the largest uninterrupted area in the image editor. Keep its tools on white and use fine rules to group them. Place the image name with its evidence and the date and version with the report. Keep search in the compact header. The editor keeps marks separate from the local source image.
 
 ## Colors
 
-Use white and gray for the photography workspace. Reserve dark bronze for **Review point**, **Record observation**, and the selection rule. The Undo target has a small bronze tab in the register. Use `#235C9F` for keyboard focus on white and `#B5D9FF` over the photograph.
+Use white and report ink for the work area. The dark header marks app navigation. Teal identifies available report and image actions. White text on the report primary and image primary fills has a calculated contrast of 4.70:1 and 4.85:1, respectively. These are CSS color pairs, not claims about text over photographs.
+
+The report uses neutral gray for the current history row's **This version** badge, cream for **Draft**, and gray for historical and read-only states. The changed value column uses pale teal. Pair the fill with **Changed** beside the field name. Use `#15787f` for report focus and `#096873` for image focus. Both use a 2 px outline with a 2 px offset. The header has its own light focus color, `#b9f7ff`. See [report states](experience/report.css) (`.cm-r-status`, `.cm-r-history-current`) and [comparison rows](experience/handoff.css) (`.cm-h-changed`).
 
 ## Typography
 
-Use the system sans serif throughout. Use monospaced numbers for the accession, site numbers, and source-image coordinates. Set the saved note as reading text. The form uses 16 px field text.
+Use the app's local sans-serif stack. The object name leads with `clamp(22px, 2.2vw, 30px)`, weight 650, and line height 1.15. The 11 px template label stays above it. Use the 17 px section title for the selected report section. The report body uses 13 px. History rows keep the version or check name above the 11 px date, author, and client. Use tabular numerals for the image zoom readout. Keep version IDs in text. See `.cm-r-title`, `.cm-r-history small`, and `.cmi-scale` in the [report styles](experience/report.css) and [image styles](experience/report-images.css).
 
 ## Layout
 
-Start with the full side elevation and no close-up, reading panel, or editor. Keep the origin and coordinates visible when the close-up opens. Keep a short list of site names beneath the photograph so another site is one action away. Open the comparison panel at the right when space permits. At narrow sizes, place the panel in the margin beside the photograph or below the commands when the window is too small.
+At wide widths, the report rail uses `clamp(158px, 19.4vw, 302px)`. The report commands sit above the rail and main column. The image editor places the annotation list and fields beside the stage so the mark, its note, and the zoom controls remain visible together.
 
-At the 320 × 360 CSS px desktop floor, give the original photograph precedence over the comparison and editing controls. Use the app's vertical scroll for content that does not fit. **Read full note** replaces the comparison crop with a full-width note and keeps its site name, condition, and saved coordinates. Let the app scroll instead of confining the note to a small internal scroller. **Back to close-up** restores the crop. Do not repeat the Shell title in the work area. Keep the accession and practice notice.
-
-In **Review point**, reserve height for the classification, one-line note field, and commit commands before sizing the photograph. Keep the draft mark and its close-up beside each other. On a wide window, align the fields and commands on one row. At compact widths, place the commands immediately below the fields. The note field scrolls if the text wraps. It still accepts up to 140 characters.
+At 610 px and below, use the report section selector in place of the rail. At an image editor container width of 575 px or less, put the stage before the fields and use 40 px minimum editor button heights. Keep the selected mark and its attachment section in the same scroll flow. The compact comparison keeps two version columns and scrolls inside the dialog. Keep version captions with each photograph after scrolling.
 
 ## Elevation & Depth
 
-Set the photograph into a neutral mat. Light the mat's upper-right edge and place a shallow shadow behind the print. Do not change the color, opacity, or contrast of any source image. The selected pin may use a translucent face over the print. Keep the rest of the print undimmed. Use opaque pin faces in high contrast or reduced transparency.
+Use hairlines between history items. The report section has a subtle `0 2px 8px #132b2e08` shadow. Dialogs use `0 14px 42px #13272e39` and a dark scrim. The editor's stage uses a 1 px border on white. The gallery photo frame has a light shadow, but annotations are an SVG layer over the photograph, not a raised control panel.
 
 ## Shapes
 
-Use a numbered circle for an unrecorded site, a diamond for a saved mark, and a dashed square for a draft. Use a separate solid bracket for the selected site. If a draft moves away from the saved point, leave a small diamond at the saved point. The rectangular frame shows the area in the close-up, not the extent of damage.
+Use 4 px control corners and 10 px report section corners. In the editor, `.cmi-source` and `.cmi-overlay` share `.cmi-plane`. Mark outlines do not scale with zoom. `.cmi-selected` adds a heavier outline, a dashed box, and handles. Keep the numbered mark and its note name available on variable backgrounds.
+
+On the photo, give the focused annotation a black 6 px backing and a white 2 px stroke, separate from the category stroke and the selection handles. The [image styles](experience/report-images.css) show `.cmi-marker-focus` only on keyboard focus. In the independent Chromium retest at 390 × 844, the rendered black and white measured 21:1. Enter selected **Chip**; Tab moved the focus ring to **Scratch** without changing selection, and Shift+Tab returned focus to **Chip**. The measurements apply to the tested photo and positions.
+
+**Acceptance criterion.** Keep keyboard focus distinct from selection on the photo. Repeat the same keyboard path over light and dark areas. Pass when the focus indicator is visible on the artwork itself and contrasts at least 3:1 with the adjacent photo or with its own contrasting backing.
 
 ## Motion & Micro-interaction
 
-Move the mark with the pointer during placement. Move the crop and its frame with the pointer during a pan. Switch to the settled crop when the user selects a different site so intervening parts never appear under the new label. On **Recenter**, move the crop over 150 ms. Hide the crosshair and show a dashed frame during that move. Reduced motion skips the move. Restore the settled frame and crosshair at the destination.
-
-The selected pin's shadow changes on contact. The dashed bracket, not the shadow, identifies a draft. If the window loses foreground status or becomes hidden, cancel the unfinished pointer gesture and release capture. Keep records, selection, finished pans and drafts, and Undo.
+The [image editor](experience/report-images.js) schedules overlay redraws with `requestAnimationFrame`. Pan and zoom follow the input without a style transition. Saving, comparing, and switching versions do not depend on animation. There is no dedicated reduced-motion rule in the loaded styles. No motion duration is specified for the camera controls or annotations.
 
 ## Voice & Content Strategy
 
-Use part names and classifications, not severity colors. Name the record that **Undo** will change even when the user is on another site. The values are coordinates in the 600 × 881 px source photograph. Do not infer physical measurements, geometry, or unseen surfaces from the side elevation.
+Name the evidence and its status: **Unsaved image edits**, **Historical version**, and **V1 · Intake** say different things. Keep a check row distinct from a submitted report row. Use **Added**, **Removed**, or **Changed** on image comparisons as well as the image label. Do not imply that the local share preview delivered a report to an external recipient.
 
 ## Components
 
-Use **Add mark** or **Edit mark** to place a draft point on the original. Support a click, drag, or arrow keys. **Review point** opens a crop at the draft coordinate and exposes the condition and note fields. **Move point** returns to placement without dropping the fields. **Discard draft** restores the saved or default point. Recording places the saved diamond at the reviewed coordinates.
-
-The close-up and comparison crop come from the same source. A frame of about 112 × 80 source pixels distinguishes the Rim lip and Collar ridge. At the photograph's edge, move the crop inward without moving the point. Panning the close-up changes the view only. The comparison always uses the saved position and note, not the draft or pan.
-
-The photograph and register select the same site. Give a marker a larger target than its artwork. Where targets meet, use the nearest marker so one target cannot cover another marker's center. Keep the register as the alternate selection path.
+| Component | Current implementation |
+| --- | --- |
+| Image evidence | [Image editor and gallery](experience/report-images.js), `.cmi-stage`, `.cmi-marker`, and `.cmi-detail-photo` in [image styles](experience/report-images.css). The selected overlay points to an observation and its detail images without changing the underlying source. **Save note** and the image editor's **Save** are separate actions. |
+| Report history | [Report views](experience/report.js) and `.cm-r-history` in [report styles](experience/report.css). An examination has its own icon and row. Version 2, the examination, and Version 1 have separate entries. |
+| Submitted-version comparison | [Comparison renderer](experience/handoff.js) (`comparedFields`, `compareImages`) and `.cm-h-compare-table`, `.cm-h-image-difference` in [handoff styles](experience/handoff.css). Each selected version retains its field values, photos, marks, and captions. Selection and the **Changes only** filter do not edit either version. |
 
 ## Do's and Don'ts
 
-- Keep the comparison crop independent of the active pan.
-- On Undo, keep the current selection and pan. Return keyboard focus to the current site's register button, not the site Undo changed.
-- Distinguish selection, draft position, recorded position, Undo target, and focus without relying on color alone.
+Keep the image name, selected mark, note, and submitted version available in the view each belongs to. Publish state from the report workflow, not from the image editor. Use row rules without adding a separate decorative card for each item.
+
+Do not tint the source photograph or put controls over the area the technician needs to inspect.

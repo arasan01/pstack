@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Harbor — Project Workspace</title>
+  <link rel="stylesheet" href="workspace.css">
+  <link rel="stylesheet" href="project-editor.css">
+  <link rel="stylesheet" href="workspace-run.css">
+  <link rel="stylesheet" href="workspace-companions.css">
+  <link rel="stylesheet" href="workspace-delivery.css">
+  <link rel="stylesheet" href="workspace-conversation.css">
+  <link rel="stylesheet" href="workspace-entry.css">
+  <link rel="stylesheet" href="workspace-source-control.css">
+  <script src="project.js" defer></script>
+  <script src="project-editor.js" defer></script>
+  <script src="workspace-run.js" defer></script>
+  <script src="workspace-companions.js" defer></script>
+  <script src="workspace-delivery.js" defer></script>
+  <script src="workspace-conversation.js" defer></script>
+  <script src="workspace-entry.js" defer></script>
+  <script src="editor-source.js" defer></script>
+  <script src="workspace-source-control.js" defer></script>
+  <script src="../studio/app-bridge.js" defer></script>
+  <script src="workspace.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-back" viewBox="0 0 20 20"><path d="m12 4-6 6 6 6"/></symbol>
+    <symbol id="i-next" viewBox="0 0 20 20"><path d="m8 4 6 6-6 6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 20 20"><path d="m4 7 6 6 6-6"/></symbol>
+    <symbol id="i-pane" viewBox="0 0 20 20"><rect x="2" y="3" width="16" height="14" rx="2.5"/><path d="M7 3v14M4 7h1m-1 3h1m-1 3h1"/></symbol>
+    <symbol id="i-find" viewBox="0 0 20 20"><circle cx="8.6" cy="8.6" r="5"/><path d="m12.4 12.4 4.3 4.3"/></symbol>
+    <symbol id="i-quick" viewBox="0 0 20 20"><path d="M9 16H4a2 2 0 0 1-2-2V5c0-1.1.9-2 2-2h12c1.1 0 2 .9 2 2v4M2 7h16"/><circle cx="13" cy="13" r="3.2"/><path d="m15.3 15.3 2.5 2.5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 20 20"><path d="M10 4v12M4 10h12"/></symbol>
+    <symbol id="i-close" viewBox="0 0 20 20"><path d="m5 5 10 10M5 15 15 5"/></symbol>
+    <symbol id="i-new" viewBox="0 0 20 20"><rect x="2.5" y="4" width="15" height="12" rx="2"/><path d="M3 8h14m-7.5 0v8m2.5-4h3m-1.5-1.5v3"/></symbol>
+    <symbol id="i-tabs" viewBox="0 0 20 20"><path d="M3 5h14M3 10h9M3 15h9m2.5-3.4 2 2 2-2"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 20 20"><path d="M2 6V5a1.4 1.4 0 0 1 1.4-1.4h4.3l2 2H16A1.7 1.7 0 0 1 17.7 7v7.7A1.7 1.7 0 0 1 16 16.4H3.7A1.7 1.7 0 0 1 2 14.7Z"/><path d="M2.3 8.1h15.1"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 20 20"><path d="M8 3h5l-.9 5 2.4 3H6.5l2.4-3L8 3Zm2.5 8v6"/></symbol>
+    <symbol id="i-inspector" viewBox="0 0 20 20"><rect x="2" y="3" width="16" height="14" rx="2.5"/><path d="M13 3v14m2-10h1m-1 3h1m-1 3h1"/></symbol>
+    <symbol id="i-bookmark" viewBox="0 0 20 20"><path d="M5.5 4a1.5 1.5 0 0 1 1.5-1.5h6A1.5 1.5 0 0 1 14.5 4v13l-4.5-3-4.5 3Z"/></symbol>
+    <symbol id="i-issue" viewBox="0 0 20 20"><path d="M9 3.7a1.2 1.2 0 0 1 2 0l6.4 11a1.2 1.2 0 0 1-1 1.8H3.6a1.2 1.2 0 0 1-1-1.8ZM10 8v3m0 2.5h.01"/></symbol>
+    <symbol id="i-debug" viewBox="0 0 20 20"><rect x="6.5" y="6.5" width="7" height="9.5" rx="3.5"/><path d="m7 7-2.4-2m8.4 2 2.4-2m-9 5H3m10.5 0H17m-10.4 3-2.8 2m9.6-2 2.8 2M9 4h2"/></symbol>
+    <symbol id="i-breakpoint" viewBox="0 0 20 20"><path d="M3 5h9.7L17 10l-4.3 5H3z"/></symbol>
+    <symbol id="i-report" viewBox="0 0 20 20"><rect x="4" y="3" width="12" height="14" rx="1.5"/><path d="M7 7h6m-6 3h6m-6 3h4"/></symbol>
+    <symbol id="i-canvas" viewBox="0 0 20 20"><rect x="2.5" y="4.2" width="15" height="11.6" rx="2"/><path d="M7 7h6v6H7z"/></symbol>
+    <symbol id="i-assistant" viewBox="0 0 20 20"><rect x="2.5" y="4.2" width="15" height="11.6" rx="2"/><path d="M9.5 4.4v11.2m3-7.6h2m-2 3h2"/></symbol>
+    <symbol id="i-review" viewBox="0 0 20 20"><rect x="2.5" y="4.2" width="15" height="11.6" rx="2"/><path d="M10 4.5v11M5 10h2m5 0h3m-1.5-1.5v3"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/><path d="M6 8h8m-6 3h4m-3 3h2"/></symbol>
+    <symbol id="i-device" viewBox="0 0 20 20"><rect x="6" y="2" width="8" height="16" rx="2"/><path d="M9 15h2"/></symbol>
+    <symbol id="i-group" viewBox="0 0 20 20"><path fill="currentColor" stroke="none" d="M2 5.8A1.8 1.8 0 0 1 3.8 4H7l2 2h7.2A1.8 1.8 0 0 1 18 7.8v6.8a1.8 1.8 0 0 1-1.8 1.8H3.8A1.8 1.8 0 0 1 2 14.6Z"/><path stroke="white" opacity=".5" d="M3.2 8h13.6"/></symbol>
+    <symbol id="i-project" viewBox="0 0 20 20"><rect x="2" y="2" width="16" height="16" rx="3.4" fill="currentColor" stroke="none"/><path stroke="white" stroke-width="1.1" d="m5.3 13.5 4.7-8 4.7 8M5.3 11h9.4m-7.3-.1-.5 3.7m5.7-3.7.5 3.7"/></symbol>
+    <symbol id="i-app" viewBox="0 0 20 20"><rect x="1.7" y="1.7" width="16.6" height="16.6" rx="4" fill="currentColor" stroke="none"/><path stroke="white" stroke-width="1.2" d="M4.7 11.2c1.8 0 1.8-1.5 3.6-1.5s1.8 1.5 3.7 1.5 1.8-1.5 3.6-1.5M4.7 13.8c1.8 0 1.8-1.5 3.6-1.5s1.8 1.5 3.7 1.5 1.8-1.5 3.6-1.5"/><circle cx="12.8" cy="6.5" r="1.6" fill="white" stroke="none"/></symbol>
+    <symbol id="i-test" viewBox="0 0 20 20"><rect x="4" y="4" width="12" height="12" rx="2.1" transform="rotate(45 10 10)" fill="currentColor" stroke="none"/><path d="m6.8 10 2 2 4.3-4.3" stroke="white" stroke-width="1.3"/></symbol>
+    <symbol id="i-swift" viewBox="0 0 20 20"><rect x="2.3" y="3" width="15.4" height="14" rx="3"/><path d="m7 7-3 3 3 3m6-6 3 3-3 3m-2-6-2 6"/></symbol>
+    <symbol id="i-file" viewBox="0 0 20 20"><path d="M5 2.6h6.1l3.9 4V16a1.3 1.3 0 0 1-1.3 1.3H6.3A1.3 1.3 0 0 1 5 16Zm6 .6v3.7h3.6m-7 3.5h4.8m-4.8 2.8h4.8"/></symbol>
+    <symbol id="i-config" viewBox="0 0 20 20"><path d="M5 2.6h6.1l3.9 4V16a1.3 1.3 0 0 1-1.3 1.3H6.3A1.3 1.3 0 0 1 5 16Zm6 .6v3.7h3.6m-7 3.5h4.8m-4.8 2.8h4.8"/><circle cx="9.3" cy="10.4" r="1" fill="currentColor" stroke="none"/><circle cx="11" cy="13.2" r="1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-assets" viewBox="0 0 20 20"><rect x="3" y="4" width="14" height="12" rx="2"/><path d="m3.5 13.5 4-4 2.4 2.4 2.2-1.8 4.2 4.1"/><circle cx="12.5" cy="7.7" r=".7" fill="currentColor"/></symbol>
+    <symbol id="i-branch" viewBox="0 0 20 20"><path d="M6 6v8m8-8v1.2c0 2-1.6 3.6-3.6 3.6H6"/><circle cx="6" cy="4" r="1.8"/><circle cx="14" cy="4" r="1.8"/><circle cx="6" cy="16" r="1.8"/></symbol>
+    <symbol id="i-return" viewBox="0 0 20 20"><path d="M16 5v4a3 3 0 0 1-3 3H4m4-4-4 4 4 4"/></symbol>
+  </svg>
+  <div class="window" id="workspace">
+    <header class="toolbar" aria-label="Workspace toolbar">
+      <button class="tool navigator-toggle" id="navigator-toggle" type="button" aria-controls="navigator" title="Toggle Navigator">
+        <svg class="icon"><use href="#i-pane"/></svg><span>Navigator</span>
+      </button>
+      <button class="tool" id="coding-toggle" type="button" aria-label="Coding Agent" title="Coding Agent" hidden><svg class="icon"><use href="#i-assistant"/></svg></button>
+      <div class="history" aria-label="Editor history">
+        <button class="tool" id="back" type="button" aria-label="Go Back" title="Go Back" disabled><svg class="icon"><use href="#i-back"/></svg></button>
+        <button class="tool" id="forward" type="button" aria-label="Go Forward" title="Go Forward" disabled><svg class="icon"><use href="#i-next"/></svg></button>
+      </div>
+      <div id="operation-actions" class="toolbar-slot"></div>
+      <div class="title"><strong>Harbor</strong><span id="activity">Ready</span></div>
+      <div id="operation-picker" class="toolbar-slot"></div>
+      <button class="tool quick-toggle" id="quick-toggle" type="button" aria-label="Open Quickly" aria-expanded="false" title="Open Quickly (⌘⇧O)">
+        <svg class="icon"><use href="#i-quick"/></svg><span>Open Quickly</span>
+      </button>
+      <button class="tool" id="workspace-add" type="button" aria-label="Add editor tab or pane" title="Add Editor Tab or Pane"><svg class="icon"><use href="#i-plus"/></svg></button>
+      <div class="editor-modes" id="editor-modes" aria-label="Editor modes"></div>
+      <button class="tool" id="inspector-toggle" type="button" aria-label="Inspector" aria-controls="inspector" title="Toggle Inspector"><svg class="icon"><use href="#i-inspector"/></svg></button>
+      <button class="tool" id="workspace-menu" type="button" aria-label="Workspace Commands" title="Workspace Commands" aria-expanded="false"><span aria-hidden="true">•••</span></button>
+    </header>
+    <div class="main">
+      <aside class="navigator" id="navigator" aria-label="Navigator">
+        <div class="navigator-modes" id="navigator-modes" aria-label="Navigator modes"></div>
+        <nav class="nav-scroll" id="project-tree" aria-label="Project files"></nav>
+        <label class="tree-filter" id="tree-filter"><svg class="icon"><use href="#i-filter"/></svg><input id="file-filter" type="search" aria-label="Filter project files" placeholder="Filter" autocomplete="off"></label>
+        <section class="find-panel" id="find-panel" aria-label="Find in Workspace" hidden>
+          <label class="search-field"><svg class="icon"><use href="#i-find"/></svg><input type="search" id="find-query" aria-label="Find in Workspace" placeholder="Find in Workspace" spellcheck="false" autocomplete="off"></label>
+          <div class="find-summary" id="find-summary" role="status"></div>
+          <div class="nav-scroll" id="find-results" aria-label="Workspace matches"></div>
+        </section>
+        <section class="nav-scroll" id="extra-navigator" hidden></section>
+      </aside>
+      <main class="editors" id="editors" aria-label="Editor workspace"></main>
+      <aside class="inspector" id="inspector" aria-label="File Inspector" hidden></aside>
+    </div>
+    <footer class="status-bar" aria-label="Workspace status">
+      <button class="branch" id="branch" type="button" title="Show Source Control navigator"><svg class="icon"><use href="#i-branch"/></svg><span>main</span></button>
+      <span class="status-location" id="document-location"></span>
+      <span id="draft-status"></span>
+    </footer>
+    <section id="operation-host" aria-label="Run, devices, and project reports"></section>
+    <section id="delivery-host" aria-label="Distribution and profiling"></section>
+    <section id="entry-host" aria-label="Welcome and new projects"></section>
+  </div>
+  <template id="pane-template">
+    <section class="editor" aria-label="Editor pane">
+      <div class="tabs-bar">
+        <div class="tabs" data-part="tabs" role="tablist" aria-label="Editor tabs"></div>
+        <button class="tool list-tabs" data-part="list-tabs" data-pane-action="all-tabs" type="button" aria-label="Show All Editor Tabs" aria-expanded="false" title="Show All Editor Tabs"><svg class="icon"><use href="#i-tabs"/></svg><span class="list-tabs-label">Tabs</span></button>
+        <button class="tool add-tab" data-pane-action="new-tab" type="button" aria-label="Open in New Tab" aria-expanded="false" title="Open in New Tab"><svg class="icon"><use href="#i-plus"/></svg></button>
+      </div>
+      <nav class="jump-bar" data-part="jump-bar" aria-label="Jump Bar"></nav>
+      <section class="command" data-part="command" aria-label="Editor commands" hidden></section>
+      <section class="document" data-part="document" role="tabpanel">
+        <div class="source" data-part="source">
+          <div class="gutter"><div data-part="line-numbers"></div></div>
+          <div class="source-text">
+            <div class="highlight-window" aria-hidden="true"><pre data-part="highlight"></pre></div>
+            <textarea data-part="source-input" aria-label="Source editor" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="draft-status"></textarea>
+          </div>
+        </div>
+        <div class="project-editor" data-part="project-editor" hidden></div>
+      </section>
+    </section>
+  </template>
+  <section id="companion" hidden></section>
+</body>
+</html>

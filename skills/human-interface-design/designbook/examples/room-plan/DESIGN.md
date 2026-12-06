@@ -1,182 +1,106 @@
 ---
 version: alpha
-name: Room plan
-description: Place the same sofa in a room model and measured plan to compare passage widths.
+name: Measured Linen
+description: Place furniture against a measured plan and inspect the same object in 3D.
 colors:
-  primary: "#006994"
-  plan-ink: "#005273"
-  paper: "#FFFFFF"
-  trace-paper: "#F8FAF7"
-  trace-backing: "#F0EDE4"
-  trace-rim: "#A4ADA3"
-  trace-registration: "#666F66"
-  trace-veil: "#F9FCFA"
-  ink: "#2F3438"
-  muted: "#515B62"
-  rule: "#E0E0E0"
-  focus: "#DDF3FF"
-  hover: "#EEF7FB"
-  wall-cut: "#4C4940"
-  wall-contact: "#564735"
-  daylight: "#FFF8E0"
-  sofa-face: "#DDE1CD"
-  sofa-rim: "#D4DFCB"
-  sofa-frame-light: "#C4CCB5"
-  sofa-frame-shade: "#99A78C"
-  passage: "#D7E2CA"
-  clear-ink: "#315647"
-  setback-ink: "#536758"
-  overlap-ink: "#813A22"
-  overlap-base: "#F3C5AF"
-  turn-border: "#8EA6BF"
-  passage-rule: "#627461"
+  primary: "#1769B5"
+  chrome: "#F1F1F2"
+  paper: "#FDFDFC"
+  field: "#E1E8EB"
+  ink: "#25272D"
+  edge: "#C1C2C5"
+  selected-row: "#C6DEFA"
+  pressed-tool: "#DCEAFC"
+  plan-status-background: "#F5F5F6"
+  plan-status-text: "#364354"
+  focus: "#155BA9"
+  viewport-focus: "#3278CA"
+  navigation-background: "#EDF0E9CE"
+  navigation-text: "#416537"
 typography:
-  body:
-    fontFamily: system-ui, sans-serif
-    fontSize: 14px
-    fontWeight: 400
-    lineHeight: 1.4
-  title:
-    fontFamily: system-ui, sans-serif
-    fontSize: 30px
-    fontWeight: 400
-    lineHeight: 1
-    letterSpacing: -0.3px
-  turn:
-    fontFamily: system-ui, sans-serif
-    fontSize: 14px
-    fontWeight: 400
-    lineHeight: 18px
-  comparison-width:
-    fontFamily: ui-monospace, SFMono-Regular, Consolas, monospace
+  ui:
+    fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
     fontSize: 13px
-    fontWeight: 600
+    fontWeight: 400
+    lineHeight: 1.35
+  plan-readout:
+    fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
+    fontSize: 11px
+    fontWeight: 400
+    lineHeight: 1.3
 spacing:
-  sheet-width: 984px
-  wide-gap: 20px
-  compact-gap: 12px
-  control-gap: 6px
-  comparison-fill: 6px
-  touch-target: 44px
+  column-divider: 7px
+  row-divider: 6px
+  horizontal-ruler: 22px
+  vertical-ruler: 25px
+  plan-readout-min: 22px
+  plan-readout-compact-max: 44px
+  camera-button: 23px
+  camera-button-compact: 26px
 rounded:
-  turn: 4px
-  utility: 4px
+  level-tab: 3px
+  toolbar-button: 4px
 components:
-  canvas:
+  plan:
     backgroundColor: "{colors.paper}"
+  selected-furniture-row:
+    backgroundColor: "{colors.selected-row}"
     textColor: "{colors.ink}"
-    typography: "{typography.body}"
-  header:
-    backgroundColor: "{colors.paper}"
-    textColor: "{colors.muted}"
-  plan-title:
-    textColor: "{colors.ink}"
-    typography: "{typography.title}"
-  tracing-sheet:
-    backgroundColor: "{colors.trace-paper}"
-  sofa-footprint:
-    backgroundColor: "{colors.sofa-rim}"
-  turn-guide:
-    textColor: "{colors.plan-ink}"
-  wall-section:
-    backgroundColor: "{colors.wall-cut}"
-  sofa-cushion:
-    backgroundColor: "{colors.sofa-face}"
-  active-layout-marker:
-    backgroundColor: "{colors.primary}"
-  passage:
-    backgroundColor: "{colors.passage}"
-    textColor: "{colors.clear-ink}"
-  comparison-track:
-    backgroundColor: "{colors.passage}"
-  comparison-width:
-    textColor: "{colors.clear-ink}"
-    typography: "{typography.comparison-width}"
-  comparison-caption:
-    textColor: "{colors.muted}"
-  overlap-band:
-    backgroundColor: "{colors.overlap-base}"
-  overlap-width:
-    textColor: "{colors.overlap-ink}"
-    typography: "{typography.comparison-width}"
-  turn-command:
-    backgroundColor: "{colors.paper}"
-    textColor: "{colors.primary}"
-    typography: "{typography.turn}"
-    rounded: "{rounded.turn}"
-  align-command:
-    backgroundColor: "{colors.primary}"
-    textColor: "{colors.paper}"
-    typography: "{typography.turn}"
-    rounded: "{rounded.utility}"
-  wall-contact-shade:
-    backgroundColor: "{colors.wall-contact}"
-  window-light:
-    backgroundColor: "{colors.daylight}"
+  plan-readout:
+    backgroundColor: "{colors.plan-status-background}"
+    textColor: "{colors.plan-status-text}"
+    typography: "{typography.plan-readout}"
+  perspective:
+    backgroundColor: "{colors.field}"
+  camera-pad:
+    backgroundColor: "{colors.navigation-background}"
+    textColor: "{colors.navigation-text}"
 ---
 
-# Room plan
+# Measured Linen
 
 ## Overview
 
-In [Room plan in Interface Studio](../index.html#app=room-plan), place a sofa in the room model and measure the same sofa in the plan. Compare how much passage each layout leaves before moving the real furniture.
+In [standalone Room Plan](experience/index.html), a home planner can find, move, and inspect the same piece in the furniture schedule, measured plan, and 3D view. [Sweet Home 3D](https://www.sweethome3d.com/userGuide.jsp) is the workflow reference. Light work areas and thin dividers keep the rulers and dimensions legible. Blue ties the selected row to the footprint and the 3D object.
 
 ## Colors
 
-Keep the controls white with `#E0E0E0` separators. Use blue for the current layout and darker blue on the sofa outline and turn guide. Use green for the clear passage and rust for lost width. Hatch only the portion of the sofa footprint inside the passage. The comparison rows use the same hatch to show the fraction of width lost.
+Use `paper` for the measured area (`.rp-map`) and `field` around the 3D view (`.rp-perspective`). The floor and furniture keep their material colors. The selected table row uses a pale blue fill (`.rp-furniture-table tr[data-selected=true]`), the plan draws a darker outline and white handles, and the 3D view draws a blue wire box around the model. The row and its text have 10.83:1 contrast. Keep the selected shape visible without painting the furniture solid blue.
+
+Use a separate focus outline on the actual control. The 3D canvas uses `.rp-view-canvas:focus-visible`, a 2 px inset outline, rather than the object's wire box. A pressed toolbar control uses `--studio-selection`. A focused pane uses the thinner `--studio-accent` edge.
 
 ## Typography
 
-Use a 30 CSS pixel regular title in standalone mode. Use monospace for angles, dimensions, and comparison values. Align comparison values on the right. Give the standalone comparison one unit heading and label both Studio values in centimeters. Keep the passage result in the plan header at 12 CSS pixels when the drawing gets smaller.
+Keep the interface in the system stack from `studio.css`. Set the furniture table and plan readout at 11 px with tabular numerals. Right-align dimension columns and keep the units with their values. The plan readout text and background have 9.23:1 contrast.
 
 ## Layout
 
-In a Studio window, omit the gallery link and the page masthead. Put both comparison buttons and **Undo** and **Redo** in a 44 CSS pixel top row. Give both buttons the same 61 cm scale. At 500 CSS pixels or less, show the layout letters with the same scale and width readings. Keep the full layout names available to assistive technology.
-
-Show the measured plan and room model side by side above 680 CSS pixels. Give the model 54 percent of the width. At 680 CSS pixels or less, stack the plan above the model and give the model 55 percent of the combined height. Keep both views, the comparison, and the 44 CSS pixel model tools in view in a 320 by 360 CSS pixel Studio work area. Put the angle slider and X controls below the model tools. Use window scrolling to reach these controls in short views.
-
-The Shell's title bar moves the window. A drag in either view acts on the study. In standalone mode, keep the gallery link and limit the sheet to 984 CSS pixels, including its side padding. At up to 500 by 440 CSS pixels, omit the standalone title and put the gallery link below the position controls.
+`.studio-workspace` puts the Catalog and furniture schedule to the left and the Plan above the 3D view to the right. The vertical divider between columns is 7 px and the horizontal divider is 6 px. `.rp-map` reserves 25 px for the vertical ruler and 22 px for the horizontal ruler. At 740 px and below, stack Plan and 3D at full width. **Panes** opens the library as an overlay instead of dropping either view. Close it before judging their correspondence. At 390 × 844, the two panes measured about 351 px and 375 px high. The selected sofa's readout used two lines; below 520 px the readout can scroll within 44 px.
 
 ## Elevation & Depth
 
-Use [paper overlap to show layer order](../../../visual-design/material-light.md#choose-which-parts-need-material). Leave a strip of the warmer base sheet visible below and to the right of the tracing. Keep both registration crosses fixed in the margins. Apply the tracing tint at 36% opacity above the floor texture and below the walls, passage boundary, furniture, and dimensions. Restrict the tint to the sheet. Keep the clearance lane outside it.
-
-Keep the controls and measurement marks flat. Light enters at the north windows. Use a narrow shadow where the cut walls meet the floor. Anchor the sofa with a narrow contact shade along its lower rim. The shade follows the sofa's pose and stops at the passage boundary. Only the true footprint contributes to the clearance and overlap hatch.
-
-Render the room model as a cutaway with an orthographic camera. Use the plan's centimeter coordinates for the floor, room edges, passage, fixed furniture, and sofa. Shorten near wall sections to keep the sofa in view. Show the base, legs, arms, back, and cushions with separate faces. The model's light and cut heights help show depth and do not enter measurements.
-
-Remove the tracing and contact shades in reduced transparency and forced colors. Keep the outline, pivot, dashed arc, solid ray, and dimensions in the same positions. Do not tilt the plan to show thickness.
+The plan has no perspective. Use the 3D view for occlusion, item height, and the position of furniture relative to walls. The model draws the selection as a box in the scene, not in screen space. Give depth to floating menus and the compact library, where shadows clarify overlap. Keep the plan, schedule, and view rectangular and flush with their dividers.
 
 ## Shapes
 
-Use corner brackets on the blue footprint to mark the selected sofa and a triangle beside the selected layout name. Reserve the crosshair and its central square for the true pivot. A dotted quarter arc shows the range of the turn. A solid arrow shows the current direction. Draw keyboard focus with a 2 CSS pixel outline outside the target and a 3 CSS pixel pale blue ring. Use 4 CSS pixel corners on buttons and inputs.
-
-In the room model, **Move** draws a two-ended arrow along the room's X axis. **Rotate** draws the turn radius and a dashed line to the same floor pivot as the plan. Use a transparent 44 CSS pixel stroke for the model handle's hit area. The sofa itself is also a drag target. **Orbit** removes the furniture handle and uses the entire model view.
-
-Grabbing the sofa in either view emphasizes the same silhouette in both. During contact, show the furniture name in the model header. Release clears the contact emphasis and keeps the selected sofa outlined. Orbit changes neither the selection nor its emphasis.
+Use 3 px corners on level tabs and 4 px corners on toolbar buttons. Keep the camera pad circular (`.rp-view-tools`, `border-radius: 50%`) with directional controls. The pad is 59 px across at wide widths and 68 px at 540 px and below. The individual controls are 23 px and 26 px, respectively. Plan handles are separate circles for rotation, elevation, size, and height.
 
 ## Motion & Micro-interaction
 
-Update the model, plan, and clearance together during sofa drags. **Move** projects the pointer's motion onto the room's X axis. **Rotate** previews the angle about the fixed pivot. Release a Rotate drag or the angle slider to set the nearest endpoint, 0 or 90 degrees. Escape or lost capture cancels a sofa drag or angle preview without adding history. The X slider sets the position on release and does not use Escape to cancel.
+**Turn right** changes the rendering angle, not the selected furniture or its coordinates. A furniture edit updates the footprint, clearance readout, and model. **Undo** restores the furniture edit without restoring the earlier view. Show the result on the object as the view changes. Keep the `look` and `move` cursor states distinct on `.rp-view-canvas`; movement feedback must not imply a camera change.
 
-A direct sofa grab during an automatic turn starts at the angle already on screen. A grab without movement resumes toward the saved angle on release. Moving the sofa changes X, not the saved angle. Escape restores the saved pose without adding history. Start a touch scroll outside the room model, which reserves touch gestures for its tools.
+## Voice & Content Strategy
 
-**Orbit** changes the model camera and leaves the plan, furniture, width, and history unchanged. A canceled orbit restores the prior camera. With the model focused, use Left and Right to move the sofa or preview a turn. In **Rotate**, press Enter to set the nearest endpoint. In **Orbit**, the arrow keys change the camera heading and tilt.
-
-**Turn 90°**, angle release, and rotation-only **Undo** and **Redo** finish with a 130 to 260 millisecond ease-out based on the angle left to travel. When another rotation starts mid-turn, begin at the last drawn angle. A layout switch or a history change that also moves the sofa takes effect immediately. With reduced motion, skip the automatic turn and keep direct manipulation. The status announcement reports the saved clearance. The angle slider's accessible value pairs the preview angle with its current clearance.
-
-In Studio, the app starts inactive and hidden. When the window loses foreground or visibility, discard unconfirmed sofa, angle, and position changes. Release app pointer capture and draw the saved pose at once, even if a saved turn was still moving. Preserve the selected layout and both histories. Restoring the window does not move focus inside the app, restart a turn, or start a new edit. The Shell manages focus on restoration.
-
-In Studio, press Enter in the exact X field or choose **Set X** to apply a value. Leaving the field does not apply it. Escape or leaving the window restores the saved value. Switching layouts discards the draft and shows the newly selected layout's saved X. An invalid entry shows the allowed range of 130 to 240 whole centimeters and adds no history entry. In standalone mode, leaving the edited field also applies a valid value.
+Use the selected piece and its coordinates in `.rp-plan-readout`. Name the neighbor in the clearance text so a distance does not look like a room-wide minimum. Use `.rp-view-scope` for camera mode and level scope. Use `#studio-status` for the last command result, such as **Undid: Modify Sofa**. Do not put edit confirmation in the camera scope label.
 
 ## Components
 
-- **Sofa and pivot.** Measure a 118 by 54 cm rectangle. Rotate it about the point 27 cm right and 27 cm down from the unturned top-left corner. The pivot stays in place as the sofa turns. The grab target extends 5 SVG units beyond the footprint on each side. The angle control has a separate 44 CSS pixel target.
-- **Passage dimension.** Keep the reference ticks at 316 and 377 cm in the plan's coordinates. A dotted line projects the rightmost point of the rotated sofa to the fixed width lane. If that point lies outside the passage, a thin dotted line connects the projection to the near edge. Draw the clear width as a heavier solid line. Keep the width, overlap, and setback readings on one baseline instead of attaching them to the moving line.
-- **Layout comparison.** Use two identical 61 cm scales with a 6 CSS pixel band. Each row is also a 44 CSS pixel selection button. The active row follows the drawing; the other row shows its saved width. Both layouts keep their own edit history.
-- **Placement commands.** Fill **Align to passage** in blue when the saved sofa position overlaps. Use the disabled outline style when it does not. Keep **Turn 90°** in a fixed position with a 1 CSS pixel `#8EA6BF` border. Use the X field for whole centimeters. In **Preview turn**, use arrow keys to preview, Enter to set the nearest endpoint, or Escape to discard the preview.
+- **Furniture row and footprint.** The furniture row and the SVG footprint share the item ID, such as `sofa`. The table exposes `aria-pressed`, the plan adds an outline and handles, and the 3D canvas names the selected piece. In `plan-editor.js`, the plan selection outline uses a 1.6 px non-scaling stroke in `primary` (`#1769B5`).
+- **3D navigation.** `.rp-view-tools` is the camera control group. In `perspective.js`, the renderer, ray picking, and the selection box use the same object geometry. The exact edit can also be entered in **Modify furniture** without dragging the model.
+- **Edit result.** `plan-editor.css` keeps the numeric readout next to the plan. A sofa moved from X 195 cm to X 215 cm showed a clearance change from 81.2 cm to 75.8 cm against the Coffee table. Undo brought both original values back.
 
 ## Do's and Don'ts
 
-- Keep wall and furniture materials below the measurement marks, selection outline, and overlap hatching.
-- Do not tilt the measured plan. The room model does not check clearance at other heights, collisions with fixed furniture, or door swings.
+- Keep the plan readable when the camera turns. Apply rotation to the camera or the furniture as requested, never to both.
+- Use the same selection through the list, plan, and 3D view. Do not make a view change an Undo entry.
+- Keep row fills, object handles, and keyboard focus separate. Do not infer photorealistic rendering or real-world clearance from this local model.

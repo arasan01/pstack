@@ -17,4 +17,4 @@ Use a perceptual color space such as OKLCH to try palette steps, then check cont
 
 ![Six stereo meters share a scale and show held peaks as lines. Music's mute control is latched.](../assets/studies/mixer.webp)
 
-In the mixer, compare the held peaks across the aligned strips without reading numbers. The dot beside Music marks selection. The latched **Mute** button and broken route line indicate mute. Move keyboard focus to the control in the [live study](../designbook/examples/index.html#app=monitor-mix) and check that the focus ring remains distinct from both cues.
+In this earlier mixer capture, compare the held peaks across the aligned strips. The dot beside Music marks selection. The latched **Mute** button and broken route line show where the signal stops. In the current [Monitor mix](../designbook/examples/index.html#app=monitor-mix), use the separate **Music to Broadcast send** switch. Check that focus stays distinct from the selected insert and the connection state.

@@ -1,0 +1,253 @@
+.rp-perspective {
+  position: relative;
+  min-inline-size: 0;
+  min-block-size: 0;
+  overflow: hidden;
+  background: #e1e8eb;
+}
+
+.rp-view-canvas {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  outline: none;
+  touch-action: none;
+  cursor: grab;
+}
+
+.rp-view-canvas:focus-visible {
+  outline: 2px solid #3278ca;
+  outline-offset: -3px;
+}
+
+.rp-view-canvas[data-editing="true"] { cursor: default; }
+.rp-view-canvas[data-dragging="look"] { cursor: grabbing; }
+.rp-view-canvas[data-dragging="move"] { cursor: move; }
+
+.rp-view-tools {
+  position: absolute;
+  inset: 6px auto auto 6px;
+  display: grid;
+  grid-template: repeat(3, 19px) / repeat(3, 19px);
+  place-items: center;
+  border: 1px solid #667064;
+  border-radius: 50%;
+  background: #edf0e9ce;
+  pointer-events: none;
+}
+
+.rp-view-tools [data-action="up"] { grid-area: 1 / 2; }
+.rp-view-tools [data-action="left"] { grid-area: 2 / 1; }
+.rp-view-tools [data-action="right"] { grid-area: 2 / 3; }
+.rp-view-tools [data-action="down"] { grid-area: 3 / 2; }
+.rp-view-tools::before {
+  content: "";
+  grid-area: 2 / 2;
+  inline-size: 7px;
+  block-size: 7px;
+  border: 1px solid #54664b;
+  border-radius: 50%;
+  background: #b4cdaa;
+}
+.rp-view-tools button {
+  display: grid;
+  place-items: center;
+  inline-size: 23px;
+  block-size: 23px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  color: #416537;
+  background: transparent;
+  font: 13px system-ui, sans-serif;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.rp-view-tools button:hover { background: #f7fff5; }
+.rp-view-tools button:active { background: #c3dbbb; }
+
+.rp-view-scope {
+  position: absolute;
+  inset: 7px 7px auto auto;
+  max-inline-size: calc(100% - 84px);
+  padding: 3px 7px;
+  border: 1px solid #a5ada9;
+  border-radius: 3px;
+  color: #26343a;
+  background: #f6f8f6eb;
+  font-size: 11px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+}
+
+.rp-view-hint {
+  position: absolute;
+  right: 7px;
+  bottom: 7px;
+  max-inline-size: calc(100% - 48px);
+  padding: 2px 5px;
+  border-radius: 3px;
+  color: #333944;
+  background: #f5f6f4e8;
+  font-size: 11px;
+  pointer-events: none;
+}
+
+.rp-view-unavailable {
+  position: absolute;
+  inset: 35% 16px auto;
+  color: #343a43;
+  text-align: center;
+}
+
+.rp-view-sheet {
+  position: fixed;
+  inset: 18% max(10px, 6%) auto auto;
+  z-index: 10;
+  margin: 0;
+  box-sizing: border-box;
+  inline-size: min(440px, calc(100% - 20px));
+  max-block-size: min(480px, 76%);
+  padding: 0;
+  border: 1px solid #a7a9b1;
+  border-radius: 7px;
+  color: #25272b;
+  background: #f4f4f5;
+  box-shadow: 0 8px 25px #27324542;
+  overflow: auto;
+  font: 13px system-ui, sans-serif;
+}
+
+.rp-view-sheet[data-kind="route"] {
+  z-index: 55;
+  inline-size: min(325px, calc(100% - 20px));
+}
+.rp-perspective:has(.rp-view-sheet[data-kind="route"][open]) .rp-view-tools {
+  z-index: 54;
+}
+.rp-view-sheet h2 {
+  position: sticky;
+  top: 0;
+  margin: 0;
+  padding: 7px 9px;
+  border-bottom: 1px solid #c8cad0;
+  background: #e9e9eb;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.rp-view-fields { display: grid; gap: 8px; padding: 10px; }
+.rp-view-fields fieldset {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 105px), 1fr));
+  gap: 7px;
+  min-width: 0;
+  margin: 0;
+  padding: 6px 8px 8px;
+  border: 1px solid #c8c9ce;
+}
+
+.rp-view-fields label { display: grid; align-content: end; gap: 3px; min-width: 0; }
+.rp-view-fields input, .rp-view-fields select {
+  inline-size: 100%;
+  min-width: 0;
+  min-height: 25px;
+  box-sizing: border-box;
+  padding: 2px 4px;
+  color: inherit;
+  background: #fff;
+  border: 1px solid #bfc3ca;
+  border-radius: 3px;
+  font: inherit;
+}
+
+.rp-view-fields p { margin: 0; color: #535964; font-size: 12px; }
+.rp-view-fields .rp-view-output-scope { color: #27333a; font-weight: 600; }
+.rp-view-fields output { color: #535964; font-variant-numeric: tabular-nums; }
+.rp-view-sheet footer, .rp-view-route-tools { display: flex; flex-wrap: wrap; gap: 5px; }
+.rp-view-sheet footer {
+  position: sticky;
+  bottom: 0;
+  justify-content: flex-end;
+  padding: 7px 10px;
+  border-top: 1px solid #c8cad0;
+  background: #f4f4f5;
+}
+
+.rp-view-sheet button {
+  min-height: 25px;
+  padding: 2px 7px;
+  border: 1px solid #bfc3ca;
+  border-radius: 4px;
+  color: inherit;
+  background: #fff;
+  font: inherit;
+}
+
+.rp-view-sheet button:hover:not(:disabled) { background: #e9eef6; }
+.rp-view-sheet button[type="submit"] { background: #e0ecfb; border-color: #97b6de; }
+.rp-view-sheet button:disabled { color: #666c74; background: #ededee; }
+.rp-view-sheet :focus-visible, .rp-view-tools button:focus-visible { outline: 2px solid #3278ca; outline-offset: 1px; }
+.rp-view-thumb { display: block; inline-size: 100%; max-block-size: 190px; object-fit: contain; background: #dfe7e9; }
+.rp-view-route-preview { position: relative; }
+.rp-view-fields .rp-view-route-note:not(:empty) {
+  position: absolute;
+  inset: auto 7px 7px;
+  width: fit-content;
+  max-width: calc(100% - 14px);
+  padding: 4px 6px;
+  border: 1px solid #a5ada9;
+  border-radius: 3px;
+  color: #26343a;
+  background: #f6f8f6;
+}
+
+.rp-view-camera-list {
+  max-block-size: 112px;
+  overflow: auto;
+}
+.rp-view-camera-list label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-wrap: anywhere;
+}
+.rp-view-camera-list input[type="checkbox"] {
+  flex: none;
+  inline-size: 14px;
+  min-block-size: 0;
+}
+.rp-view-photo-results {
+  display: grid;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rp-view-photo-results:empty, .rp-view-fields [data-batch-status]:empty { display: none; }
+.rp-view-photo-results li {
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 7px;
+  padding-block: 4px;
+  border-block-start: 1px solid #d6d6da;
+}
+.rp-view-photo-results img { display: block; inline-size: 100%; block-size: auto; }
+.rp-view-photo-results strong { overflow-wrap: anywhere; font-size: 12px; }
+.rp-view-photo-results small { display: block; color: #535964; overflow-wrap: anywhere; }
+
+@media (max-width: 540px) {
+  .rp-view-sheet { inset: auto 10px 10px; max-block-size: 64%; }
+  .rp-view-tools { grid-template: repeat(3, 22px) / repeat(3, 22px); }
+  .rp-view-tools button { inline-size: 26px; block-size: 26px; }
+  .rp-view-sheet[data-kind="route"] {
+    inset: 120px 10px auto auto;
+    inline-size: min(325px, calc(100% - 88px));
+    max-block-size: min(390px, calc(100dvh - 148px));
+  }
+  .rp-view-sheet[data-kind="route"] .rp-view-thumb { max-block-size: 128px; }
+}

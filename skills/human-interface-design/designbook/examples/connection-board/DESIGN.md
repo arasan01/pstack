@@ -1,125 +1,115 @@
 ---
 version: alpha
-name: Connection board
-description: Inspect the legs of one rail journey and compare the time to board two trains at Hawthorn Junction.
+name: Signal Paper
+description: Phone-first rail journey with an arrival, a walking transfer, and the next departure in one view.
 colors:
-  paper: "#FFFFFF"
-  ink: "#212121"
-  muted: "#595959"
-  rule: "#DEDEDB"
-  surface: "#F6F6F6"
-  plan: "#EFEFEB"
-  structure: "#A7AAA3"
-  selection: "#C60018"
-  route: "#1C594E"
-  late: "#8C1635"
-  exact: "#794900"
-  focus: "#000000"
+  primary: '#e80000'
+  paper: '#ffffff'
+  ground: '#f2f2f2'
+  ink: '#161616'
+  muted: '#555555'
+  rule: '#d9d9d9'
+  rail: '#27266d'
+  walking: '#0073a4'
+  focus: '#0076aa'
+  warning: '#fff1d8'
+  warning-ink: '#632b00'
+  recovered: '#e6f4ec'
+  recovered-ink: '#154b2e'
+  dark-paper: '#282828'
+  dark-ground: '#1b1b1b'
+  dark-ink: '#f4f4f4'
+  dark-focus: '#86d9ff'
 typography:
-  comparison-copy:
-    fontFamily: system-ui
-    fontSize: 13px
-    fontWeight: 400
-    lineHeight: 1.35
-  compact-journey:
-    fontFamily: system-ui
+  decision-title:
+    fontSize: 15px
+    fontWeight: 490
+    lineHeight: 1.16
+  arrival:
     fontSize: 18px
-    fontWeight: 700
-    lineHeight: 1.15
-  selected-leg:
-    fontFamily: system-ui
-    fontSize: 14px
-    fontWeight: 750
-    lineHeight: 1.35
-  departure-clock:
-    fontFamily: system-ui
-    fontSize: 17px
-    fontWeight: 750
-    lineHeight: 1.35
-  signed-margin:
-    fontFamily: system-ui
-    fontSize: 12px
-    fontWeight: 700
-    lineHeight: 1.35
-  scale-endpoint:
-    fontFamily: system-ui
-    fontSize: 10px
-    fontWeight: 400
-    lineHeight: 1
-spacing:
-  compact-gutter: 12px
-  wide-gutter: 20px
-  plot-inset: 18px
-  control-target: 44px
+    lineHeight: 1.05
+    letterSpacing: -0.035em
+  departure:
+    fontSize: 22px
+    lineHeight: 1.05
+    letterSpacing: -0.035em
+  fact-label:
+    fontSize: 11px
+    lineHeight: 1.05
+  decision-status:
+    fontSize: 13px
+    lineHeight: 1.22
 rounded:
-  delay-select: 4px
+  phone: 36px
+  transfer-card: 14px
+spacing:
+  host-inset: 12px
+  transfer-inset: 13px
+  map-hit: 44px
 components:
-  journey-heading:
-    backgroundColor: "{colors.paper}"
-    textColor: "{colors.ink}"
-    typography: "{typography.compact-journey}"
-  selected-leg:
-    backgroundColor: "{colors.paper}"
-    textColor: "{colors.ink}"
-    typography: "{typography.selected-leg}"
-    height: "{spacing.control-target}"
-  station-plan:
-    backgroundColor: "{colors.plan}"
-    textColor: "{colors.ink}"
-  delay-select:
-    backgroundColor: "{colors.paper}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.delay-select}"
-    height: "{spacing.control-target}"
-  scale-endpoint:
-    textColor: "{colors.muted}"
-    typography: "{typography.scale-endpoint}"
-  departure-clock:
-    textColor: "{colors.ink}"
-    typography: "{typography.departure-clock}"
-  spare-margin:
-    textColor: "{colors.route}"
-    typography: "{typography.signed-margin}"
-  exact-margin:
-    textColor: "{colors.exact}"
-    typography: "{typography.signed-margin}"
-  missed-margin:
-    textColor: "{colors.late}"
-    typography: "{typography.signed-margin}"
-  next-comparison:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.ink}"
-    typography: "{typography.comparison-copy}"
+  journey-header:
+    backgroundColor: '{colors.primary}'
+    textColor: '{colors.paper}'
+  arrival:
+    backgroundColor: '{colors.paper}'
+    textColor: '{colors.ink}'
+    typography: '{typography.arrival}'
+  departure:
+    backgroundColor: '{colors.ground}'
+    textColor: '{colors.ink}'
+    typography: '{typography.departure}'
+  tight-transfer:
+    backgroundColor: '{colors.warning}'
+    textColor: '{colors.warning-ink}'
+    typography: '{typography.decision-status}'
+  alternative:
+    backgroundColor: '{colors.recovered}'
+    textColor: '{colors.recovered-ink}'
+    typography: '{typography.decision-status}'
 ---
-
-# Connection board
 
 ## Overview
 
-Open [Connection Board in Interface Studio](../index.html#app=connection-board). Westport and North Quay identify the journey. Hawthorn Junction identifies the change. The shell supplies the app title. The standalone page adds a gallery link above the same work area.
+The [Connection Board example](full-app/index.html) runs in Interface Studio and as a standalone local page. Plan, ticketing, and EasyRide use local fixtures. They do not verify the live service or the exact native checked-in screen.
 
-Train 0824, Walk, and train 1617 stay in order in one strip. Underline the inspected leg. Use its detail to identify the relevant time, platform, and direction or walking route. Keep one station plan in place as the emphasis changes. Neither inspecting a leg nor inspecting the next departure changes the planned train.
+A traveler at Bern needs to know when the incoming train arrives, which platform to cross to, and whether the next departure is still reachable. The summary, station map, leg rail, and transfer card should all agree on the trip and its times. Leave the arrival in place when comparing an alternative.
 
-## Colors and type
+The 13:38–14:56 fixture in Plan and **Your journey** share a scheduled arrival at Bern at 14:14 and departure at 14:22. The delayed arrival and alternate departure belong to the journey comparison, not to the scheduled legs in Plan.
 
-Reserve rail red for the underline. Use green for the selected path and for spare time, amber for zero boarding time, and red wine for a deficit. Signed text and the interval fill distinguish the comparison states without color. Use system UI with tabular digits. Keep the 17 px departure times larger than service numbers and margins. Draw a 3 px keyboard outline distinct from the underline.
+## Colors
 
-## Layout and material
+The light phone uses a strong red header above a white summary and quiet gray ground. Red also distinguishes the express leg from the other train and walking legs. The active leg has a short dark mark under it. Do not use rail red as the missed-transfer signal. An amber decision band states the risk in words. A pale green band states the selected alternative and the remaining time to board. The keyboard outline is blue in ordinary controls and white in the leg rail. See `.topbar`, `:root[data-theme=dark]`, and `.trip-step-rail button:focus-visible` in [the shell](full-app/shell.css) and [journey styles](full-app/trips.css). The dark tokens apply to shell chrome, not to the externally unverified appearance of the sample commerce screens.
 
-Below 700 px, stack the leg strip, station plan, scoped detail, walking choices, and timetable. In frames at most 400 px tall, use an 86 px plan and a scoped detail at least 42 px tall. At wider widths, place the timetable beside the journey legs. The legend for both walking choices is independent of the inspected leg. Keep their native radio labels in view at entry.
+## Typography
 
-Place **Sample arrival delay** directly above the walk and departure lanes, not in a separate inspector. When the experiment opens within a short window, scroll just enough to keep the control and result together if they fit. Keep ordinary vertical scrolling when the available height is smaller. Do not pin controls over the comparison.
+Use the shell's `-apple-system`, `BlinkMacSystemFont`, `Helvetica Neue`, `Arial`, `sans-serif` stack. In `.trip-pair`, use tabular figures with times on the left and platform labels on the right. Departure figures are 22 px and arrival figures are 18 px. Keep the 11 px labels above the figures so the two rows remain distinguishable without color. The 13 px decision text spells out reach time and boarding margin.
 
-Use matte surfaces. Two tracks, two platforms, and their connecting passages are enough to explain the plan. Emphasize the actual inbound approach, stairs or lifts, or outbound track. Do not add a camera or a second map.
+## Layout
 
-## Time evidence
+The [shell](full-app/shell.css) centers a phone up to 390 px wide in a wider review window. The phone fills the viewport at 430 px and below. Its bottom navigation retains six destinations. Scroll the active pane instead of covering it with controls.
 
-Use the same 14:10 to 14:46 scale and 18 px inset in all three lanes. The first lane joins a ring for arrival to a diamond for platform reach. The departure lanes repeat the reach diamond against their fixed square cutoffs. At equality the diamond and square share one x-coordinate but sit at different heights. The interval width is zero. Draw a solid interval for spare time and a hatched interval for a deficit.
+Above 340 px, the transfer decision gives its map `clamp(137px, 21vh, 186px)` of height. At 340 px and below, use 132 px for the decision map and 30 px for the visible leg rail buttons. The map buttons have 44 px targets and a smaller 35 px disc in the decision state. In the delayed fixture, the train arrives at 14:22 on 1A–D, the alternative departs at 14:42 on 7, and the reach time is 14:26.
 
-At 14:22, say **No time to board** when the step-free walk reaches the original departure exactly. For a later reach, say **Misses 14:22**. Keep the original outcome and both signed margins visible when opening the 14:42 comparison. Show its service, platform, and departure time. Do not offer booking. **Back to departures** restores focus to the comparison row without changing the leg, route, or delay.
+## Elevation & Depth
 
-## Motion and scenario controls
+Keep the arrival and departure inside one 14 px card. Use a separator and walking glyph at the join, not two floating cards. Lift map chrome and the temporary journey menu over the map. In the wider host, let the phone shadow separate the window from the review host. Remove that shadow in the edge-to-edge phone layout.
 
-Move the underline and crossfade the plan's paths over 160 ms. Walk or delay changes move the arrival and reach over 200 ms from their current positions. Both interval lengths follow the same moving reach. Keep the scale and both cutoffs fixed.
+## Motion & Micro-interaction
 
-Skip motion when the user requests reduced motion. If the document is hidden or the shell deactivates the window, settle at the current selection and committed times. Returning does not replay motion or move focus. **On time** changes only the sample delay. **Reset scenario** restores the default route and delay immediately and closes the comparison without changing the inspected leg.
+The transfer card and leg rail do not animate time or status changes. In [the journey controller](full-app/trips.js), changing the leg or the delay updates the decision in place. Map drag changes the view, not the selected leg. [Profile](full-app/profile.css) uses 140 ms `ease` on the switch fill and thumb. The reduced-motion CSS removes both transitions.
+
+## Voice & Content Strategy
+
+Use times, platforms, and the train direction before explanatory text. State whether the traveler can board and how much time remains. Label the alternate action with the departure it compares. An offline example must not present its itinerary, inspection text, or receipt as a real service or valid ticket.
+
+## Components
+
+- **Trip summary and leg rail.** The [phone entry](full-app/index.html) hosts the scroll pane `#screen`. In `.trip-step-rail`, each segment names a leg and `aria-current` identifies the inspected leg. The selection mark and focus outline mean different things.
+- **Transfer card.** `.trip-arrival` names the incoming train's time and platform. `.trip-departure` names the next service. The step-free control's pressed state is underlined and bold. A positive margin belongs to `.trip-alert.available`; a missed or tight connection remains in the adjacent amber band.
+- **Recovery.** The reopened journey retained the inbound leg when switching to the 14:42 alternative. Compare original changes the departure comparison before the separate restore action resets the delay.
+
+**Acceptance check.** Open the 13:38–14:56 connection in Plan, expand its legs, and open **Your journey**. At 390 × 844 and 320 × 667, require both views to show the same scheduled legs, including 14:14 and 14:22 at Bern. Then apply the +8-minute delay and select the 14:42 alternative. The actual arrival must remain 14:22 while the boarding margin becomes 16 minutes. Restoring the original schedule must restore the original arrival and departure.
+
+## Do's and Don'ts
+
+Keep the red header and quiet time evidence. Do not import a purchase banner or a site-wide offer hierarchy. Do not turn the journey into separate dashboard tiles. Do not claim a live ticket or exact native account, Shop, or check-in appearance from a local fixture.

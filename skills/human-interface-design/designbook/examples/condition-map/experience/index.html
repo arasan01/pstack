@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Condition map</title>
+  <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="collection.css">
+  <link rel="stylesheet" href="report.css">
+  <link rel="stylesheet" href="handoff.css">
+  <link rel="stylesheet" href="report-images.css">
+  <script defer src="../../studio/app-bridge.js"></script>
+  <script defer src="reports-state.js"></script>
+  <script defer src="collection.js"></script>
+  <script defer src="report.js"></script>
+  <script defer src="handoff.js"></script>
+  <script defer src="report-images.js"></script>
+</head>
+<body>
+  <header class="cm-header">
+    <button class="cm-wordmark" id="cm-home" type="button" aria-label="Condition Map, reports">Condition Map</button>
+    <form id="cm-search-form" role="search">
+      <input id="cm-search" type="search" aria-label="Search reports" placeholder="Search" autocomplete="off">
+    </form>
+    <button class="cm-profile" id="cm-profile" type="button" aria-haspopup="dialog" title="Local workspace account"></button>
+  </header>
+  <main id="cm-view"></main>
+  <dialog id="cm-dialog" aria-labelledby="cm-dialog-title"></dialog>
+  <div class="cm-notice" id="cm-notice" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="900" viewBox="0 0 600 900">
+  <defs>
+    <linearGradient id="back" x2=".2" y2="1"><stop stop-color="#77746a"/><stop offset=".57" stop-color="#8c897d"/><stop offset="1" stop-color="#dcd4c4"/></linearGradient>
+    <radialGradient id="outside" cx=".31" cy=".28" r=".79"><stop stop-color="#a5a17c"/><stop offset=".42" stop-color="#777654"/><stop offset=".75" stop-color="#53533e"/><stop offset="1" stop-color="#35362c"/></radialGradient>
+    <radialGradient id="inside" cx=".58" cy=".65" r=".82"><stop stop-color="#958f64"/><stop offset=".48" stop-color="#6e6c4c"/><stop offset=".77" stop-color="#4e503d"/><stop offset="1" stop-color="#30362c"/></radialGradient>
+    <filter id="noise" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".42" numOctaves="4" seed="7"/><feColorMatrix type="saturate" values="0"/><feComposite in2="SourceAlpha" operator="in"/><feBlend in2="SourceGraphic" mode="soft-light"/></filter>
+    <filter id="shadow" x="-.4" y="-1.4" width="1.8" height="3.8"><feGaussianBlur stdDeviation="16"/></filter>
+  </defs>
+  <path fill="url(#back)" d="M0 0h600v900H0z"/>
+  <ellipse cx="326" cy="640" rx="201" ry="33" fill="#362e25" opacity=".4" filter="url(#shadow)"/>
+  <g filter="url(#noise)">
+    <ellipse cx="303" cy="631" rx="119" ry="24" fill="#3f3c2c"/>
+    <path d="M83 445c9 85 61 142 128 175 40 19 123 26 174 7 69-27 123-98 133-176z" fill="url(#outside)"/>
+    <ellipse cx="301" cy="443" rx="220" ry="83" fill="url(#outside)" transform="rotate(2 301 443)"/>
+    <ellipse cx="301" cy="444" rx="205" ry="70" fill="url(#inside)" transform="rotate(2 301 444)"/>
+    <path d="M97 455c58-41 138-56 211-53 104 5 174 19 196 60m-401 6c72-34 143-48 214-44 70 3 131 13 177 41m-350 33c92 24 239 39 341-9m-385 26c53 40 160 65 251 56 54-6 107-22 139-48m-375 28c64 42 171 57 256 50 37-4 75-19 100-35" fill="none" stroke="#c0ad7f" stroke-opacity=".23" stroke-width="2.5"/>
+    <path d="M104 425c45-36 119-59 204-54 85 4 156 23 192 63m-407 32c44 40 151 66 247 62 75-4 139-25 168-59" fill="none" stroke="#c1b28a" stroke-opacity=".65" stroke-width="2"/>
+    <path d="m438 507 8-4m-12 6 5-2m-1 4 13-7" stroke="#cbb994" stroke-width="2" stroke-linecap="round"/>
+  </g>
+</svg>

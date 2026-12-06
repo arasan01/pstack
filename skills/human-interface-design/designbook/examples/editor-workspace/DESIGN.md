@@ -1,0 +1,110 @@
+---
+version: alpha
+name: Split Buffer
+description: A dark editing workbench with independent editor positions and a shared file buffer.
+colors:
+  primary: "#84b3d8"
+  focus: "#a9ceff"
+  chrome: "#151617"
+  activity: "#1b1c1d"
+  sidebar: "#1c1d1e"
+  editor: "#141516"
+  tab: "#202122"
+  divider: "#2b2c2e"
+  ink: "#d9dbe0"
+  muted: "#a8abb1"
+  selection: "#2b353c"
+  on-selection: "#eef3fa"
+  detached-edge: "#53585f"
+  change-mark: "#d8b984"
+  breakpoint: "#f08f8f"
+  execution: "#eecf79"
+typography:
+  interface:
+    fontFamily: "-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif"
+    fontSize: 13px
+    fontWeight: 400
+  path:
+    fontFamily: "-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif"
+    fontSize: 12px
+    fontWeight: 400
+  source:
+    fontFamily: "ui-monospace, SFMono-Regular, Consolas, monospace"
+    fontSize: 14px
+    lineHeight: 1.48
+rounded:
+  button: 3px
+  sidebar: 5px
+  detached-group: 7px
+spacing:
+  command-bar: 41px
+  activity-rail: 48px
+  primary-sidebar: 226px
+  source-row: 27px
+  compact-source-row: 30px
+  tab-bar: 37px
+  breadcrumb-bar: 32px
+  status-bar: 24px
+  divider-hit-area: 8px
+  compact-group-switch: 40px
+components:
+  active-file-row:
+    height: "{spacing.source-row}"
+    backgroundColor: "{colors.selection}"
+    textColor: "{colors.on-selection}"
+  active-tab:
+    backgroundColor: "{colors.editor}"
+  detached-editor:
+    backgroundColor: "{colors.editor}"
+    rounded: "{rounded.detached-group}"
+---
+
+# Editor Workspace
+
+## Overview
+
+Split Buffer is a dark workbench for a developer who regularly switches between related files, search, and local changes. Make the editing target legible even when multiple groups show the same file. Copies share file contents, but each group keeps its own selection and scroll position.
+
+Adjacent dark neutrals and thin dividers separate editor groups without competing with the source. Compact labels and a cool blue-gray active cue leave room for code and keep the current group identifiable.
+
+[Official workflow reference: the Visual Studio Code workbench](https://code.visualstudio.com/docs/editing/getting-started/userinterface) informs the Activity Bar, Explorer, working tabs, editor groups, and tools. Open the [standalone entry](index.html) or the same workbench inside [Interface Studio](../index.html#app=editor-workspace). Detachment is inside the workbench, not an operating-system window. The local project does not connect to external services.
+
+## Colors
+
+Use near-black source, a slightly lighter sidebar, and quiet text for paths and metadata. Give the Explorer's current file a blue-gray fill. Reserve the brighter blue edge for the active group and the light-blue outline for keyboard focus. A dirty dot sits in the tab control; a file-change mark sits in the sidebar. A circular breakpoint and triangular execution pointer remain distinguishable without red and yellow.
+
+Opaque token pairs in Chromium: selected file text on its fill is 11.23:1. Muted text on the sidebar is 7.34:1. The focus color against the editor is 11.28:1. This sample does not cover every syntax token or state.
+
+## Typography
+
+Use 13px system text for commands and Explorer rows and 12px for the file path. Keep editor text in a 14px monospace stack at a 1.48 line height. The compact editor uses 13px source by default. Italic type marks a replaceable preview tab. Kept-open tabs use upright text so the difference remains visible without tint.
+
+## Layout
+
+On desktop, put the 48px Activity Bar beside the 226px primary sidebar. Keep the 37px tab rail and 32px breadcrumb row in each group, beside or above the local source. A lower Panel and Secondary Side Bar open only when needed. The 24px status bar reports the current workspace or editor position. Support up to four groups, with rows, columns, or a grid. Keep each group's identity at its header and use a 2px visible divider inside an 8px resize target.
+
+At 880px and below, replace the live grid with an **Editor groups** switcher and show the active group. At 640px and below, move the Activity Bar to a horizontal row, give file rows 30px, and give group controls 40px. Preserve the active filename, path, and the detached indication at narrow width. A hidden detached group still has a route back through **Editor groups**.
+
+## Elevation & Depth
+
+Use 1px dividers for attached regions. A detached group floats above the wide workbench with a 7px corner, border, and `0 10px 30px #000a` shadow. When the region takes focus, its border changes. In compact mode, the detached group occupies the active editor space without an overlap shadow. Its own header identifies the boundary instead.
+
+## Shapes
+
+Use 3px utility buttons and 5px sidebar corners. Keep tab rails and group dividers straight, so adjacent groups read as one workspace. Use a larger corner only for a genuinely separate panel or window.
+
+## Motion & Micro-interaction
+
+Split, hide, show, and reattach change the layout without a pane fly-in. Use the active edge, group name, and focus position to show where the next input goes. While moving an editor tab, underline the destination group rather than using a full-panel effect. The reduced-motion narrow workbench preserves the same group and keyboard path.
+
+## Components
+
+- **Explorer and Activity Bar.** The pressed view selects which tool the sidebar shows. The current file row gives the open file identity. Changing the view must not put a new document under the existing caret.
+- **Tab, path, and group.** Combine filename with path and group. Distinguish preview, kept-open, dirty, current in this group, and active group. Put the dirty dot where the close icon normally sits. Reveal the close action on hover or keyboard focus.
+- **Detached group.** Keep the group number and **Detached** visible. Keep **Hide Detached Group** and **Reattach to Grid** separate. Restore the same editor and selection on reopen or reattach; the next edit still acts on the shared file buffer.
+
+## Do's and Don'ts
+
+- Give source text priority over chrome. Use small, task-specific indicators rather than a full-width color banner or a card around each file.
+- Do not use the active group edge as a substitute for focus. Do not treat a detached group as a duplicate file or a second Pearl window.
+- Split `src/map/overlay.js` into two editor groups and set a different position in each view. Detach one group, hide it, then show it and reattach it. Check that both views keep their positions.

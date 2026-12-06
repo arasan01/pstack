@@ -1,0 +1,89 @@
+.sc-local {
+  --sc-accent: var(--accent, #75beff);
+  --sc-muted: var(--muted, #aaa);
+  --sc-edge: var(--edge, #383838);
+  --sc-hover: var(--hover, #292929);
+  font-size: 13px;
+}
+.sc-local-form { padding: 8px 13px 7px; display: grid; gap: 7px; }
+.sc-local-message {
+  width: 100%;
+  background: #303136;
+  color: inherit;
+  border: 1px solid #45464b;
+  border-radius: 3px;
+  padding: 5px 7px;
+  font: inherit;
+  resize: vertical;
+  min-height: 29px;
+  max-height: 8rem;
+}
+.sc-local-message::placeholder { color: var(--sc-muted); }
+.sc-local .sc-local-submit {
+  min-height: 27px;
+  border-radius: 4px;
+  background: #0069b4;
+  color: #fff;
+}
+.sc-local .sc-local-submit:hover { background: #005d9e; }
+.sc-local-status { color: var(--sc-muted); margin: 0; font-size: 12px; }
+.sc-local-status:empty { display: none; }
+.sc-local .sc-local-error { color: #f48771; }
+.sc-local-message[aria-invalid='true'] { border-color: #f48771; }
+.sc-local-group { border-top: 1px solid var(--sc-edge); }
+.sc-local-group-wrap { position: relative; }
+.sc-local summary {
+  list-style: none;
+  cursor: pointer;
+}
+.sc-local summary::-webkit-details-marker { display: none; }
+.sc-local-group > summary {
+  display: flex;
+  align-items: center;
+  min-height: 25px;
+  gap: 5px;
+  padding: 0 10px 0 6px;
+}
+.sc-local-group > summary::before { content: '›'; width: 11px; text-align: center; }
+.sc-local-group[open] > summary::before { transform: rotate(90deg); }
+.sc-local-group-wrap summary { padding-right: 34px; }
+.sc-local-count {
+  margin-inline-start: auto;
+  border-radius: 8px;
+  min-width: 16px;
+  line-height: 16px;
+  text-align: center;
+  font-size: 11px;
+  background: #373940;
+}
+.sc-local-row { display: flex; align-items: center; gap: 3px; min-height: 23px; padding-right: 10px; }
+.sc-local-row:hover, .sc-local summary:hover { background: var(--sc-hover); }
+.sc-local-file {
+  display: flex;
+  align-items: center;
+  flex: 1 1 auto;
+  min-width: 0;
+  gap: 5px;
+  padding: 1px 0 1px 16px;
+  min-height: 23px;
+  text-align: left;
+}
+.sc-local-name, .sc-local-path { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.sc-local-name { flex: 0 1 auto; }
+.sc-local-path { color: var(--sc-muted); font-size: 11px; }
+.sc-local-file-icon { flex: 0 0 16px; font: 700 10px ui-monospace, monospace; color: #e0cf68; }
+.sc-local-state { width: 12px; flex: 0 0 12px; font-size: 11px; text-decoration: none; color: #ddba82; }
+.sc-local-A { color: #89d185; }
+.sc-local-D { color: #f48771; }
+.sc-local-icon { flex: 0 0 23px; width: 23px; height: 23px; padding: 0; border-radius: 3px; font-size: 16px; }
+.sc-local-icon:hover { background: #40434a; }
+.sc-local-group-action { position: absolute; right: 5px; top: 1px; }
+.sc-local-empty { margin: 3px 10px 7px 17px; color: var(--sc-muted); font-size: 12px; }
+.sc-local-group:not(.sc-local-group-wrap > .sc-local-group) > summary { font-weight: 650; font-size: 11px; text-transform: uppercase; }
+.sc-local-commit { position: relative; padding-left: 7px; }
+.sc-local-commit:not(:last-child)::before { content: ''; position: absolute; inset: 11px auto -11px 12px; border-left: 1px solid var(--sc-accent); pointer-events: none; }
+.sc-local-commit-title { display: flex; align-items: center; min-height: 23px; gap: 7px; padding: 0 7px 0 2px; }
+.sc-local-commit-dot { z-index: 0; flex: 0 0 7px; width: 7px; height: 7px; border: 1px solid var(--sc-accent); border-radius: 50%; background: var(--side, #222); }
+.sc-local-commit:first-child .sc-local-commit-dot { background: var(--sc-accent); }
+.sc-local-branch { margin-left: auto; white-space: nowrap; color: var(--sc-accent); font-size: 10px; }
+.sc-local :is(button, textarea, summary):focus-visible { outline: 1px solid var(--sc-accent); outline-offset: -1px; }

@@ -64,7 +64,7 @@ Read both platform and host guides when the task crosses those boundaries. For e
 
 ### Reproduce a boundary case
 
-- Music has input but its Broadcast send is muted: [Monitor mix](designbook/examples/index.html#app=monitor-mix) and [metering guidance](tips/interaction.md).
+- Music must keep reaching Master after you disconnect only its Broadcast send: [Monitor mix](designbook/examples/index.html#app=monitor-mix) and the [mixer component rationale](designbook/design-md.md#component-rationale-for-a-live-mixer).
 - A clipped channel is below the fold: [Qt density and slider geometry](designbook/platforms/kde.md) and [meter states](visual-design/system.md).
 - Selected clips have different gains: [absolute and relative changes](designbook/platforms/macos.md).
 - A source appears in preview and program: [OBS action scope](designbook/obs.md).

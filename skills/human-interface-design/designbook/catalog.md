@@ -2,7 +2,7 @@
 
 Compare one interaction at a time in these screenshots. The screenshots belong to their respective publishers. Each credit links to the publisher's example.
 
-To try the interactions yourself, browse [sixteen application families](workspace-families.md) or [twenty industry studies](industry-studio.md). These guides open 35 distinct apps in [Interface Studio](examples/index.html). Both guides include Beat grid and Cue desk.
+Open [Interface Studio](examples/index.html) from a local checkout to try 37 apps in a shared window system. Use the [application family guide](workspace-families.md) or the [industry exercises](industry-studio.md) to find a workflow. Pocket Home is part of the [Mobile Shell](examples/mobile-shell/DESIGN.md), which has its own specification.
 
 ## iOS · Navigate an outline without covering the text
 
@@ -23,6 +23,12 @@ On iPad, the slide previews sit beside the outline. If the window narrows while 
 Find the selected filename in the sidebar and again in the window title. The sidebar row identifies the open document even when the insertion point is far down the text. Hide the sidebar and check which cue remains. [CotEditor · File Browser](https://coteditor.com/) · [Platform decisions](platforms/macos.md)
 
 Follow [Apple's Keynote walkthrough](https://support.apple.com/guide/keynote/change-the-working-view-tanae4979928/mac). Click a slide thumbnail in **Navigator** to display the slide on the canvas. Drag the thumbnail to change the slide order. Select an object on the slide and check what the [Format inspector](https://support.apple.com/en-ca/guide/keynote/tan391376b09/mac) is editing. Can you change the inspector's target without selecting a different slide? [Designing for macOS](platforms/macos.md)
+
+### Developer workspaces and communication
+
+Compare the [Xcode workspace](https://developer.apple.com/xcode/) and the [VS Code workbench](https://code.visualstudio.com/docs/editing/getting-started/userinterface). Find the controls that show open files, the active tab, and navigation history. In [Project Workspace](examples/index.html#app=project-workspace), check which position returns after jumping between symbols. In [Editor Workspace](examples/index.html#app=editor-workspace), check which selection returns after moving an editor group.
+
+Compare [Discord's screen sharing controls](https://support.discord.com/hc/en-us/articles/360040816151-Go-Live-and-Screen-Share) with [Channel Chat](examples/index.html#app=channel-chat). In the example, stop sharing while writing in another channel. The call and message draft stay open. The example uses bundled media, not a live call.
 
 ## Windows · Compare the same destinations at two widths
 
@@ -72,13 +78,13 @@ Compare the upper rim and the contact shadow on keys with the same shape. Identi
 
 ## Original interface studies
 
-Each example focuses on one interaction decision. Open [Interface Studio](examples/index.html) in a browser to compare application windows at different sizes. The [interaction specimens](../assets/studies/interaction-specimens.html) open separately.
+Open [Interface Studio](examples/index.html) in a browser to compare an app at different window sizes. Each app connects several tasks, while the captures below isolate individual design decisions. The [interaction specimens](../assets/studies/interaction-specimens.html) open separately.
 
-### Compare input levels and trace a muted route
+### Compare levels and trace a stopped signal
 
 ![Six channel strips align their gain faders, input meters, and mute controls. Music's Broadcast route is blocked.](../assets/studies/mixer.webp)
 
-Compare the held peaks across the strips. On **Music**, read the input meter, then find the break in the **Broadcast** route below the **M** button. [Mixer design decisions](design-md.md)
+The earlier mixer capture shows the held peaks, input rails, and single **M** button on the Music strip. In the current [Monitor mix](examples/index.html#app=monitor-mix), compare the post-fader **Current** meter with the dedicated Music to Broadcast send switch. See the [mixer component rationale](design-md.md#component-rationale-for-a-live-mixer).
 
 ### Reflow without splitting a pair
 
@@ -162,8 +168,6 @@ The comparisons use the same content wherever possible. Open the [color and data
 
 Find the armed channel in each view. [Accent decisions](../visual-design/color.md#control-the-area-and-intensity-of-an-accent)
 
-## Interruption during a bulk move
+## Distinguish two purchases with the same total
 
-![Original receipt identity retained when an update removes one of two selected items](../assets/library/stale.webp)
-
-The May 12 receipt disappears. The library adds a May 15 receipt with the same amount and merchant. In the [search, review, and recovery walkthrough](receipt-library.md), check why the new receipt must stay unchecked.
+The same merchant, date, and amount can describe two purchases. Compare the printed times and receipt numbers in the [Receipt library walkthrough](receipt-library.md). Then discard an actual duplicate and restore only that record from submission history. Check the record ID, not the number of rows.

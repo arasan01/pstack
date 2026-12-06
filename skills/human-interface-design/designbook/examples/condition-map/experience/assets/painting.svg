@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="900" viewBox="0 0 600 900">
+  <defs>
+    <linearGradient id="wall" x2=".1" y2="1"><stop stop-color="#8e9290"/><stop offset="1" stop-color="#b8b8aa"/></linearGradient>
+    <linearGradient id="wood" x2=".9" y2="1"><stop stop-color="#755741"/><stop offset=".49" stop-color="#946b47"/><stop offset="1" stop-color="#463227"/></linearGradient>
+    <linearGradient id="sky" x2=".21" y2="1"><stop stop-color="#768e97"/><stop offset="1" stop-color="#cbc8a8"/></linearGradient>
+    <linearGradient id="water" x2=".14" y2="1"><stop stop-color="#658185"/><stop offset=".55" stop-color="#798e89"/><stop offset="1" stop-color="#424f49"/></linearGradient>
+    <filter id="pigment" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".21 .37" numOctaves="4" seed="48"/><feColorMatrix type="saturate" values="0"/><feComposite in2="SourceAlpha" operator="in"/><feBlend in2="SourceGraphic" mode="soft-light"/></filter>
+  </defs>
+  <path fill="url(#wall)" d="M0 0h600v900H0z"/>
+  <g transform="rotate(1 300 450)">
+    <rect width="440" height="339" x="81" y="285" rx="4" fill="#494638" opacity=".38"/>
+    <rect width="442" height="333" x="74" y="278" rx="2" fill="url(#wood)"/>
+    <rect width="424" height="313" x="83" y="288" fill="none" stroke="#b89462" stroke-width="4"/>
+    <rect width="404" height="294" x="93" y="298" fill="#433d2f"/>
+    <g filter="url(#pigment)">
+      <path fill="url(#sky)" d="M97 303h396v150H97z"/>
+      <path fill="#d7cbb2" opacity=".66" d="M98 383c73-13 83-30 171-35 63-4 69-11 130-17 35-4 66-2 94 1v24c-51-7-83 12-135 25-52 13-77 4-133 15-72 15-99 10-127 5z"/>
+      <path fill="#718281" d="M97 426q65-35 133-14l75 17 82-31 106 16v30H97z"/>
+      <path fill="url(#water)" d="M97 439q190-12 396 2v147H97z"/>
+      <path d="M117 458l156-6m-46 25 213-9m-325 19 140-4m-86 43 194-21m-61-3 111-5m-190 56 143-13m-94 31 167-29m-71-22 112-12" fill="none" stroke="#d5c6a0" stroke-width="5" stroke-opacity=".48"/>
+      <path fill="#676a45" d="M97 491l45 26 60 17 85 47-3 7H97z"/>
+      <path fill="#a69c5b" d="M97 497l114 47 16 13-32-7-31-8-47 7-20-10z"/>
+      <path d="m98 549 28-48m10 56 2-49m13 52 15-40m-2 44 23-26m-6 37 17-19m-78 29 6-68m87 69 11-25" fill="none" stroke="#414a38" stroke-width="4"/>
+    </g>
+  </g>
+</svg>

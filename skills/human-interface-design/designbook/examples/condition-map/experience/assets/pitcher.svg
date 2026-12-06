@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="900" viewBox="0 0 600 900">
+  <defs>
+    <linearGradient id="background" x2=".1" y2="1"><stop stop-color="#80817b"/><stop offset="1" stop-color="#dcd5c6"/></linearGradient>
+    <linearGradient id="ceramic" x1=".08" y1=".1" x2=".94" y2=".8"><stop stop-color="#b4a383"/><stop offset=".32" stop-color="#e4d1a3"/><stop offset=".65" stop-color="#c2a97a"/><stop offset="1" stop-color="#755e43"/></linearGradient>
+    <linearGradient id="glaze" x2=".1" y2="1"><stop stop-color="#577476"/><stop offset=".55" stop-color="#395457"/><stop offset="1" stop-color="#283b42"/></linearGradient>
+    <filter id="grain" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".36" numOctaves="4" seed="18"/><feColorMatrix type="saturate" values="0"/><feComposite in2="SourceAlpha" operator="in"/><feBlend in2="SourceGraphic" mode="soft-light"/></filter>
+    <filter id="shadow" x="-.4" y="-1" width="1.8" height="3"><feGaussianBlur stdDeviation="18"/></filter>
+  </defs>
+  <path fill="url(#background)" d="M0 0h600v900H0z"/>
+  <ellipse cx="314" cy="670" rx="159" ry="29" fill="#3b3027" opacity=".38" filter="url(#shadow)"/>
+  <g filter="url(#grain)">
+    <path d="M365 368c35-28 91-31 111 16 27 62-13 141-80 150l-3-24c58-8 78-67 59-112-10-21-35-24-77-4z" fill="url(#ceramic)"/>
+    <path d="M222 362c-20-16-40-19-65-17 7 29 19 56 36 66 0 63-38 104-22 172 13 57 60 79 124 79 55 0 110-20 125-64 20-57-13-101-20-177-4-39-26-56-44-62z" fill="url(#ceramic)"/>
+    <path d="M188 532c74 34 160 42 226 10l6 25c-62 35-168 32-240-9zm-4 45c85 38 171 30 233 2l-3 10c-54 32-154 36-223 1z" fill="url(#glaze)"/>
+    <path d="M206 361c14-30 56-53 88-53 33 0 73 18 94 55-44 31-143 34-182-2z" fill="url(#ceramic)"/>
+    <path d="M208 357c41 23 121 27 176-2l4 10c-45 28-134 34-182-1z" fill="url(#glaze)"/>
+    <ellipse cx="296" cy="309" rx="24" ry="13" fill="url(#glaze)"/>
+    <path d="M280 304q3-35 16-36 15 0 20 36-18 13-36 0z" fill="url(#ceramic)"/>
+    <path fill="none" stroke="#ffe8b6" stroke-opacity=".55" stroke-width="4" d="M211 440c0 39-16 55-12 83m23-173q34-28 62-31"/>
+  </g>
+</svg>

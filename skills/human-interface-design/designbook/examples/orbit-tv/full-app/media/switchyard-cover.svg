@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <rect width="400" height="400" fill="#282a38"/>
+  <path fill="#b55d40" d="M0 185h400v215H0z"/>
+  <path fill="#151c26" d="m0 338 140-91 25 23-73 130H0zm400 0-140-91-25 23 73 130h92z"/>
+  <path fill="none" stroke="#ead4a7" stroke-width="5" d="m43 400 139-153m175 153L218 247m-17 0v153"/>
+  <path stroke="#e4bf85" d="M28 182h344"/>
+  <text x="28" y="80" fill="#f1e4c8" font-family="sans-serif" font-weight="bold" font-size="49" letter-spacing="-2">SWITCHYARD</text>
+  <text x="32" y="110" fill="#ecd5b0" font-family="monospace" font-size="12" letter-spacing="4">MICA TERMINAL</text>
+</svg>

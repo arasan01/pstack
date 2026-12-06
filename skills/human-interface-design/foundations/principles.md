@@ -46,13 +46,13 @@ In the OBS Studio Mode capture, the break card is in preview and a different sce
 
 ## Carry one principle through all four passes
 
-In [Monitor mix](../designbook/examples/index.html#app=monitor-mix), stop Music from reaching Broadcast while keeping its input readable. Apply **recognition over recall** at each pass. The operator should not have to remember which signal they are looking at or where it stops.
+In [Monitor mix](../designbook/examples/index.html#app=monitor-mix), stop Music from reaching Broadcast without muting the track. Apply **recognition over recall** at each pass. The operator should not have to remember which signal they are looking at or where it stops.
 
 | Pass | Decision | Check |
 | --- | --- | --- |
-| Work | Mute one channel's send, not its input or the entire broadcast. | After mute, the Music input still registers. Music stops reaching Broadcast, and neighboring sends do not change. |
-| Workspace | Keep the channel name, input meters, mute control, and send path in the same strip. | At the minimum width, trace Music from its name to the point where the route stops without reading another strip. |
-| Behavior and access | Focus can move to **Mute Music** without changing the send. Activating it toggles only that send. | Use the keyboard to focus the control, activate it, and activate it again to restore the starting state. |
-| Visual and motion cues | Break the path after the mute button rather than dimming the input. Keep the focus outline distinct from the pressed state. | Inspect the muted and focused states together. Identify the signal stop without relying on color. |
+| Work | Disconnect one send, not the entire track or the entire broadcast. | The selected Music meter still registers. Music still reaches Master and Speech still reaches Broadcast. |
+| Workspace | Name the selected source and destination beside the routing controls. | At the minimum width, trace Music to its Broadcast switch without reading another strip. |
+| Behavior and access | Focus can move to **Music to Broadcast send** without changing the send. | Use the keyboard to focus the switch and activate it twice. Only that send disconnects and reconnects. |
+| Visual and motion cues | Remove the disconnected cable without dimming the source meter. Keep the focus outline distinct from the switch state. | Compare focused, connected, and disconnected states without relying on color. |
 
-If muting also stops the input meter, fix the state change before changing any colors. If the right signal stops but the operator cannot tell where, check the grouping before strengthening the cue. After each correction, replay the same mute and restore sequence.
+If disconnecting a send also stops Music from reaching Master, fix the state change before changing any colors. If the right send stops but the operator cannot tell which one, check the grouping before strengthening the cue. Replay the same disconnect and reconnect sequence after each change.

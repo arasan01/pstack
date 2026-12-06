@@ -1,0 +1,255 @@
+.orbit-app {
+  --app-surface: #16251e;
+  --app-text: #f5f1e7;
+  --app-muted: #c1ccc0;
+  --app-accent: #e1eacb;
+  --app-ink: #17241d;
+  --app-control: #f7f7f319;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  padding: 48px 76px 44px;
+  overflow: hidden;
+  color: var(--app-text);
+  background: var(--app-surface);
+}
+.orbit-app--local {
+  --app-surface: #20202b;
+  --app-muted: #c7c4d4;
+  --app-accent: #dad2f5;
+  --app-ink: #231d39;
+}
+.orbit-app--folio {
+  --app-surface: #251f1a;
+  --app-muted: #d3c3b2;
+  --app-accent: #f1dfc2;
+  --app-ink: #2d2318;
+}
+.orbit-app--album {
+  --app-surface: #342a24;
+  --app-muted: #dfcebd;
+  --app-accent: #edcda9;
+  --app-ink: #302016;
+}
+.orbit-app--music, .orbit-app--now-playing {
+  --app-surface: #14272b;
+  --app-muted: #b6cbca;
+  --app-accent: #c5eee1;
+  --app-ink: #132624;
+}
+.orbit-app h1, .orbit-app h2, .orbit-app p, .orbit-app figure { margin: 0; }
+.orbit-app h1 { font-size: 51px; font-weight: 650; line-height: 1.04; letter-spacing: -.035em; }
+.orbit-app h2 { font-size: 26px; font-weight: 600; letter-spacing: -.015em; }
+.app-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 28px; }
+.app-brand { display: block; margin-bottom: 10px; color: var(--app-muted); font-size: 19px; font-weight: 600; }
+.app-meta { padding-top: 12px; color: var(--app-muted); font-size: 20px; }
+.app-button, .app-tile, .app-track {
+  border: 0;
+  transition: background-color .12s ease, color .12s ease;
+}
+.app-button {
+  min-height: 49px;
+  padding: 0 19px;
+  border-radius: 26px;
+  background: var(--app-control);
+  color: inherit;
+  font-size: 20px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.app-button:disabled { opacity: .38; cursor: default; }
+.app-button:hover:not(:disabled), .app-button[aria-pressed="true"] { background: #faf8ef36; }
+.app-button.app-primary { background: var(--app-accent); color: var(--app-ink); }
+.app-button.app-primary:hover { background: #fff7e6; }
+.orbit-app button:focus {
+  outline: 3px solid #fff9e9;
+  outline-offset: 5px;
+  z-index: 1;
+}
+.app-tabs, .app-actions { display: flex; align-items: center; gap: 14px; }
+.app-film-rail { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 23px; }
+.app-tile {
+  min-width: 0;
+  padding: 0 0 10px;
+  background: transparent;
+  border-radius: 9px;
+  text-align: left;
+}
+.app-tile:hover, .app-tile:focus { background: var(--app-control); }
+.app-tile img { display: block; width: 100%; height: 137px; border-radius: 8px; object-fit: cover; background: #161b19; }
+.app-tile-title, .app-tile-note { display: block; padding: 0 11px; }
+.app-tile-title { margin-top: 9px; font-size: 22px; font-weight: 600; }
+.app-tile-note { margin-top: 4px; color: var(--app-muted); font-size: 16px; }
+.app-empty { padding: 31px 0; grid-column: 1/-1; color: var(--app-muted); font-size: 23px; }
+
+.app-detail {
+  justify-content: flex-end;
+  gap: 18px;
+  padding-bottom: 102px;
+  background:
+    linear-gradient(90deg, var(--app-surface) 15%, #141917e8 31%, #151a1566 62%, transparent 100%),
+    linear-gradient(0deg, var(--app-surface) 1%, transparent 65%),
+    var(--app-hero) right center / auto 100% no-repeat,
+    var(--app-surface);
+}
+.app-detail .app-back { position: absolute; top: 48px; right: 76px; }
+.app-detail .app-brand { margin-bottom: 17px; }
+.app-detail h1 { max-width: 730px; font-size: 74px; text-wrap: balance; }
+.app-film-story { max-width: 630px; }
+.app-film-story p { max-width: 470px; font-size: 25px; line-height: 1.36; }
+.app-film-story .app-actions { margin-top: 34px; }
+
+.orbit-app--player, .orbit-app--photo {
+  --app-surface: #080a0c;
+  --app-control: #f7f7f337;
+  display: block;
+  padding: 0;
+}
+.app-video { display: block; width: 100%; height: 100%; object-fit: contain; }
+.app-player-heading, .app-transport { position: absolute; inset-inline: 0; }
+.app-player-heading {
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  padding: 37px 76px 66px;
+  background: linear-gradient(#080a0ce8, transparent);
+  pointer-events: none;
+}
+.app-player-heading h1 { font-size: 33px; }
+.app-player-heading button, .app-transport button { pointer-events: auto; }
+.app-transport {
+  bottom: 0;
+  padding: 69px 76px 46px;
+  background: linear-gradient(transparent, #080a0cdb 58%, #080a0c);
+  pointer-events: none;
+}
+.orbit-app progress { display: block; width: 100%; height: 7px; margin: 0 0 19px; accent-color: var(--app-accent); }
+.app-time { margin-left: auto; color: var(--app-muted); font-size: 21px; font-variant-numeric: tabular-nums; }
+.app-playback-message { position: absolute; bottom: 13px; font-size: 16px; color: #ffdfb0; }
+
+.app-photo-albums, .app-contact-sheet, .app-record-covers { display: grid; gap: 26px; align-items: start; }
+.app-photo-albums { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 40px; }
+.app-photo-albums img { height: 325px; }
+.app-contact-sheet { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 45px; }
+.app-contact-sheet img { height: 328px; object-fit: contain; background: #1d1713; }
+.app-photo-frame { display: grid; place-items: center; width: 100%; height: 100%; }
+.app-photo-frame img { display: block; width: 100%; height: 100%; max-height: 720px; object-fit: contain; }
+.app-photo-back { position: absolute; top: 42px; left: 76px; }
+.app-photo-navigation {
+  position: absolute;
+  inset: auto 0 0;
+  display: grid;
+  grid-template-columns: minmax(130px, auto) 1fr minmax(130px, auto);
+  align-items: center;
+  gap: 20px;
+  padding: 35px 76px 36px;
+  background: linear-gradient(transparent, #080a0cd9);
+}
+.app-photo-navigation :is(button, p) { background: #121518d6; }
+.app-photo-navigation p { justify-self: center; padding: 10px 17px; border-radius: 22px; font-size: 22px; }
+
+.app-record-covers { grid-template-columns: repeat(2, 305px); margin-top: 22px; }
+.app-record-covers img { height: 305px; }
+.app-audio-library { display: flex; gap: 40px; margin-top: 28px; align-items: flex-start; }
+.app-audio-library > img { width: 300px; border-radius: 6px; }
+.app-song-pane { flex: 1; min-width: 0; }
+.app-song-pane > button { margin-top: 27px; }
+.app-track-list { margin: 0; padding: 0; list-style: none; }
+.app-track-list li { border-bottom: 1px solid #f0eed32c; }
+.app-track {
+  display: grid;
+  grid-template-columns: 47px minmax(0, 1fr) minmax(125px, auto);
+  gap: 15px;
+  align-items: center;
+  width: 100%;
+  min-height: 75px;
+  padding: 0 19px;
+  text-align: left;
+  border-radius: 7px;
+  background: transparent;
+  font-size: 23px;
+}
+.app-track:hover, .app-track:focus { background: var(--app-control); }
+.app-track[data-playing] .app-track-index { color: var(--app-accent); font-weight: 700; }
+.app-track-index, .app-track-artist { color: var(--app-muted); font-size: 18px; }
+.app-audio-composition { display: grid; grid-template-columns: 340px 1fr; align-items: center; gap: 64px; margin-top: 36px; }
+.app-audio-composition img { width: 340px; height: 340px; border-radius: 9px; box-shadow: 0 22px 45px #07141673; }
+.app-audio-caption h2 { font-size: 54px; letter-spacing: -.035em; }
+.app-audio-caption progress { margin-top: 36px; margin-bottom: 12px; }
+.app-audio-caption .app-actions { margin-top: 25px; }
+.app-audio-caption .app-playback-message { position: static; margin-top: 22px; }
+
+.app-audio-context-backdrop {
+  display: flex;
+  justify-content: flex-end;
+  padding: 22px 31px;
+  background: #10101a55;
+}
+.app-audio-context {
+  --app-surface: #211f2af5;
+  --app-muted: #d3c9df;
+  --app-accent: #e7d8fa;
+  --app-ink: #292035;
+  width: 404px;
+  gap: 26px;
+  padding: 26px;
+  border: 1px solid #eee7ff12;
+  border-radius: 30px;
+  box-shadow: 0 17px 56px #08061059;
+}
+.app-audio-context .app-header { align-items: center; gap: 12px; }
+.app-audio-context h1 { color: var(--app-accent); font-size: 27px; letter-spacing: 0; }
+.app-audio-context .app-audio-composition { display: block; margin: 0; }
+.app-audio-context img { display: block; width: 162px; height: 162px; margin-bottom: 20px; }
+.app-audio-context .app-audio-caption h2 { font-size: 31px; }
+.app-audio-context .app-meta { font-size: 18px; padding-top: 7px; }
+.app-audio-context .app-audio-caption progress { margin-top: 23px; }
+.app-audio-context .app-audio-caption .app-actions { gap: 8px; margin-top: 20px; }
+.app-audio-context .app-actions button { flex: 1; font-size: 17px; padding-inline: 9px; }
+.app-audio-context .app-playback-message:empty { display: none; }
+.app-audio-open { align-self: flex-start; }
+
+@media (max-width: 600px), (max-height: 337px) {
+  #screen[data-studio-embedded] :is(.app-player-heading, .app-transport, .app-detail .app-actions, .orbit-app--now-playing) .app-button {
+    min-width: 156px;
+    min-height: 156px;
+    padding-inline: 24px;
+    border-radius: 48px;
+    font-size: 46px;
+    touch-action: manipulation;
+  }
+  #screen[data-studio-embedded] .orbit-app .app-button:focus {
+    outline-width: 5px;
+    outline-offset: 6px;
+  }
+  #screen[data-studio-embedded] .app-player-heading { padding: 25px 48px 35px; }
+  #screen[data-studio-embedded] .app-player-heading h1 { font-size: 50px; }
+  #screen[data-studio-embedded] .app-transport { padding: 48px 48px 27px; }
+  #screen[data-studio-embedded] .app-transport progress { height: 10px; margin-bottom: 22px; }
+  #screen[data-studio-embedded] .app-time { font-size: 42px; white-space: nowrap; }
+  #screen[data-studio-embedded] .app-transport:has(.app-playback-message:not(:empty)) { padding-bottom: 62px; }
+  #screen[data-studio-embedded] .app-transport .app-playback-message { font-size: 35px; }
+  #screen[data-studio-embedded] .app-transport button { background: #25282e; }
+  #screen[data-studio-embedded] .app-transport .app-primary { background: var(--app-accent); }
+  #screen[data-studio-embedded] .orbit-app--now-playing:not(.app-audio-context) { padding: 39px 48px; }
+  #screen[data-studio-embedded] .app-audio-composition {
+    grid-template-columns: 236px minmax(0, 1fr);
+    gap: 30px;
+    margin-top: 20px;
+  }
+  #screen[data-studio-embedded] .app-audio-composition img { width: 100%; height: auto; aspect-ratio: 1; }
+  #screen[data-studio-embedded] .app-audio-caption progress { height: 10px; margin-top: 20px; }
+  #screen[data-studio-embedded] .app-audio-context { width: 950px; gap: 18px; overflow-y: auto; }
+  #screen[data-studio-embedded] .app-audio-context .app-audio-composition {
+    display: grid;
+    grid-template-columns: 170px minmax(0, 1fr);
+    align-items: start;
+  }
+  #screen[data-studio-embedded] .app-audio-context :is(h1, .app-audio-caption h2) { font-size: 46px; }
+  #screen[data-studio-embedded] .app-audio-context .app-actions button { flex: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-button, .app-tile, .app-track { transition: none; }
+}

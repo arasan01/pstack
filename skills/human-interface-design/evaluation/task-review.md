@@ -13,7 +13,7 @@ Use screenshots to document visual hierarchy. Record the interaction to show inp
 
 ## Break the assumption behind a passing task
 
-A restored count of two does not prove that a bulk move still targets the same receipts. In the [receipt-library walkthrough](../designbook/receipt-library.md), select both Juniper receipts, open the review, and simulate a library update. The May 12 receipt disappears and the May 15 look-alike appears. Check that the review marks May 12 as unavailable, blocks the move, and does not substitute May 15. Cancel, select May 15 alongside the read-only May 14 receipt, and try the move again. Check that May 15 moves and May 14 stays in **Inbox**. Undo the move. Check that both receipts are back in **Inbox** exactly once and neither appears in **Expenses**. If the wrong object moves, record the transition before changing spacing, color, or copy.
+Matching totals do not establish that two records describe the same purchase. In the [Receipt library walkthrough](../designbook/receipt-library.md), keep the separately timed Elm purchase, confirm the copy with the same printed receipt number, then restore the copy from **Submission history**. Check which item ID each action changes. A restored row count alone cannot prove that the right receipt came back. If the wrong record changes, record the transition before changing spacing, color, or copy.
 
 ## Measure color contrast
 

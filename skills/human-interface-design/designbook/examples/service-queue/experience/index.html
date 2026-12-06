@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Front · Inbox</title>
+  <link rel="stylesheet" href="shell.css">
+  <link rel="stylesheet" href="navigation.css">
+  <link rel="stylesheet" href="conversation.css">
+  <link rel="stylesheet" href="context.css">
+  <script defer src="fixtures.js"></script>
+  <script defer src="app.js"></script>
+  <script defer src="navigation.js"></script>
+  <script defer src="conversation.js"></script>
+  <script defer src="context.js"></script>
+</head>
+<body>
+  <div class="sq-frame">
+    <div id="sq-shell" data-product="inbox" data-pane="list">
+      <header id="sq-compact" aria-label="Workspace navigation">
+        <button id="sq-back" type="button">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7"/></svg>
+          <span>Inbox</span>
+        </button>
+        <span id="sq-compact-label"></span>
+      </header>
+      <nav id="sq-rail" aria-label="Products"></nav>
+      <aside id="sq-sidebar" aria-label="Inbox navigation"></aside>
+      <main id="sq-workspace" aria-label="Inbox workspace">
+        <div id="sq-search"></div>
+        <section id="sq-list" aria-label="Conversations" tabindex="-1"></section>
+        <section id="sq-thread" aria-label="Conversation" tabindex="-1"></section>
+      </main>
+      <aside id="sq-panel" aria-label="Conversation tools" tabindex="-1"></aside>
+      <main id="sq-destination" aria-label="Workspace destination" tabindex="-1" hidden></main>
+      <div id="sq-notice" role="status" aria-live="polite" aria-atomic="true"></div>
+    </div>
+  </div>
+  <noscript>This local workspace requires JavaScript.</noscript>
+</body>
+</html>

@@ -1,0 +1,64 @@
+#type-proof-print-output { display: none; }
+.tp-proof-dialog {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  width: min(900px, calc(100% - 24px));
+  height: min(742px, calc(100% - 24px));
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #66666d;
+  border-radius: 5px;
+  background: var(--workspace-raised);
+  color: var(--workspace-text);
+  box-shadow: 0 10px 34px rgb(0 0 0 / 56%);
+}
+.tp-proof-dialog:not([open]) { display: none; }
+.tp-proof-dialog::backdrop { background: rgb(0 0 0 / 53%); }
+.tp-proof-dialog-heading,
+.tp-proof-dialog-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; background: var(--workspace-chrome); }
+.tp-proof-dialog-heading { min-height: 34px; padding: 6px 10px; border-bottom: 1px solid var(--workspace-line); }
+.tp-proof-dialog-heading h2 { margin: 0; font-size: 13px; font-weight: 600; }
+.tp-proof-dialog-heading span { min-width: 0; overflow-wrap: anywhere; color: var(--workspace-subtle); }
+.tp-proof-surfaces { display: grid; grid-template-columns: minmax(192px, 226px) minmax(0, 1fr); min-width: 0; min-height: 0; }
+.tp-proof-settings { align-content: start; display: grid; gap: 9px; padding: 10px; overflow: auto; overscroll-behavior: contain; border-inline-end: 1px solid var(--workspace-line); }
+.tp-proof-settings fieldset { display: grid; gap: 5px; min-width: 0; margin: 0; padding: 7px 0 4px; border: 0; border-top: 1px solid var(--workspace-rule); }
+.tp-proof-settings legend { padding: 0 5px 0 0; color: var(--workspace-subtle); font-size: 11px; }
+.tp-proof-field { display: grid; grid-template-columns: minmax(55px, auto) minmax(0, 1fr); align-items: baseline; gap: 6px; }
+.tp-proof-field :is(select, input) { width: 100%; min-width: 0; min-height: 27px; padding: 3px 5px; border: 1px solid #66666d; border-radius: 2px; background: #262628; color: var(--workspace-text); }
+.tp-proof-field :is(select, input)[aria-invalid="true"] { border-color: #ffb8a8; }
+.tp-proof-check { display: flex; align-items: flex-start; gap: 6px; padding: 2px 0; }
+.tp-proof-check input { margin: 2px 0 0; accent-color: #81acfc; }
+.tp-proof-check:has(:disabled) { color: var(--workspace-muted); }
+.tp-proof-muted, .tp-proof-error, .tp-proof-result { margin: 0; }
+.tp-proof-muted { color: var(--workspace-subtle); font-size: 11px; overflow-wrap: anywhere; }
+.tp-proof-error { padding: 4px 0; color: #ffb8a8; }
+.tp-proof-error:empty { display: none; }
+.tp-proof-preview { min-width: 0; min-height: 0; overflow: auto; padding: 14px; background: #242426; overscroll-behavior: contain; }
+.tp-proof-preview .tp-proof-layout .tp-paper { box-shadow: 0 2px 8px rgb(0 0 0 / 45%); }
+.tp-proof-empty { margin: 8px 2px; color: var(--workspace-subtle); }
+.tp-proof-dialog-footer { padding: 6px 10px; border-top: 1px solid var(--workspace-line); }
+.tp-proof-result { color: var(--workspace-subtle); }
+.tp-proof-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.tp-proof-actions button { min-height: 27px; padding: 3px 10px; border: 1px solid #65656a; border-radius: 3px; background: #39393d; color: inherit; }
+.tp-proof-actions button:hover:enabled { background: #49494f; }
+.tp-proof-actions .tp-proof-primary { color: #fff; background: #315c98; border-color: #7399ce; }
+.tp-proof-actions .tp-proof-primary:hover:enabled { background: #376eae; }
+.tp-proof-actions button:disabled { color: var(--workspace-muted); background: #303033; border-color: #49494c; }
+
+@media (max-width: 610px) {
+  .tp-proof-dialog { width: calc(100% - 12px); height: calc(100% - 12px); }
+  .tp-proof-surfaces { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, auto) minmax(0, 1fr); }
+  .tp-proof-settings { max-height: calc(43dvh - 15px); padding: 7px 9px; border-inline-end: 0; border-bottom: 1px solid var(--workspace-line); }
+  .tp-proof-preview { padding: 9px; }
+}
+
+@media print {
+  html, body { width: auto !important; height: auto !important; min-height: 0 !important; overflow: visible !important; background: #fff !important; }
+  body > :not(#type-proof-print-output) { display: none !important; }
+  .tp-proof-dialog::backdrop { display: none !important; }
+  #type-proof-print-output { display: block; }
+  #type-proof-print-output:empty { display: none; }
+}

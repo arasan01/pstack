@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mix Booth</title>
+  <link rel="stylesheet" href="booth-shell.css">
+  <link rel="stylesheet" href="deck-performance.css">
+  <link rel="stylesheet" href="library-preparation.css">
+  <link rel="stylesheet" href="global-workflow.css">
+  <script defer src="booth-project.js"></script>
+  <script defer src="key-lock-dsp.js"></script>
+  <script defer src="audio-engine.js"></script>
+  <script defer src="deck-performance.js"></script>
+  <script defer src="playlist-file.js"></script>
+  <script defer src="library-preparation.js"></script>
+  <script defer src="global-workflow.js"></script>
+  <script defer src="../../studio/app-bridge.js"></script>
+  <script defer src="booth-shell.js"></script>
+</head>
+<body>
+  <main id="booth" aria-label="Mix Booth">
+    <header class="booth-header">
+      <button type="button" id="booth-about" class="booth-wordmark" aria-haspopup="dialog" title="About Mix Booth"><strong>MIX BOOTH</strong><span>Pro</span></button>
+      <div class="booth-readouts" aria-label="Session indicators">
+        <button type="button" id="booth-audio" class="booth-icon" aria-label="Audio Setup" title="Audio Setup">
+          <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M2 6h3l4-3v10l-4-3H2zM11 6a3 3 0 0 1 0 4m2-6a6 6 0 0 1 0 8"/></svg>
+        </button>
+        <div class="booth-master" role="group" aria-label="Master output" title="Master output · stereo">
+          <span aria-hidden="true">MAIN</span>
+          <div class="booth-meter">
+            <i role="meter" aria-label="Master left peak" aria-valuemin="-48" aria-valuemax="0" aria-valuenow="-48" aria-valuetext="Below −48 dBFS"></i>
+            <i role="meter" aria-label="Master right peak" aria-valuemin="-48" aria-valuemax="0" aria-valuenow="-48" aria-valuetext="Below −48 dBFS"></i>
+          </div>
+        </div>
+        <time id="booth-clock" title="Local time"></time>
+        <span id="booth-recording" role="img" aria-label="Audio Recorder idle" title="Audio Recorder idle"></span>
+      </div>
+      <div class="booth-tools" role="group" aria-label="Workspace controls">
+        <select id="booth-layout" aria-label="Layout" title="Workspace layout">
+          <option>Essential</option><option>Extended</option><option>Mixer</option><option>Browser</option><option>Preparation</option><option>Parallel</option>
+        </select>
+        <button type="button" id="booth-max-browser" class="booth-icon" aria-label="Maximize Browser" aria-pressed="false" title="Maximize Browser (F8)">
+          <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M2.5 3h11v10h-11zm0 3h11m-8 0v7"/></svg>
+        </button>
+        <button type="button" id="booth-preferences" class="booth-icon" aria-haspopup="dialog" aria-label="Preferences" title="Preferences (Ctrl/⌘+,)">
+          <svg aria-hidden="true" viewBox="0 0 16 16"><path d="m6.8 2-.3 1.4-1.4.6-1.2-.8-1.5 1.5.8 1.2-.6 1.4L1.5 7.6v2l1.1.2.6 1.4-.8 1.2 1.5 1.5 1.2-.8 1.4.6.3 1.3h2.1l.3-1.3 1.4-.6 1.2.8 1.5-1.5-.8-1.2.6-1.4 1.3-.2v-2l-1.3-.3-.6-1.4.8-1.2-1.5-1.5-1.2.8-1.4-.6L8.9 2z"/><circle cx="7.9" cy="8.5" r="2"/></svg>
+        </button>
+        <button type="button" id="booth-cruise" class="booth-icon" aria-label="Cruise Mode" aria-pressed="false" title="Cruise Mode">
+          <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 10H2V5h10l2 2.5-2 2.5H7m3-5 2 2.5L10 10M2 7.5h9"/></svg>
+        </button>
+      </div>
+    </header>
+    <div id="booth-workspace">
+      <section id="global" aria-label="Global controls"></section>
+      <section id="decks" aria-label="Decks and Mixer"></section>
+      <section id="browser" aria-label="Browser"></section>
+    </div>
+    <footer class="booth-footer">
+      <span id="booth-status" role="status">Ready</span>
+      <span id="booth-storage" role="status" hidden></span>
+      <div id="booth-local-audio" hidden>
+        <span id="booth-local-audio-note" role="status">Local speaker output paused. Meters and Recorder stay active. Preview won’t resume automatically.</span>
+        <button type="button" id="booth-resume-local-audio" aria-describedby="booth-local-audio-note" hidden>Resume Local Audio</button>
+      </div>
+    </footer>
+    <dialog id="preferences" aria-label="Preferences"></dialog>
+    <dialog id="booth-about-dialog" aria-labelledby="booth-about-title">
+      <h1 id="booth-about-title">Mix Booth</h1>
+      <p>A local DJ workspace study based on Native Instruments Traktor Pro 4.</p>
+      <p>This is a reference for software interaction, not a Native Instruments build. This Device lets you hear one output bus at a time.</p>
+      <form method="dialog"><button>Close</button></form>
+    </dialog>
+  </main>
+</body>
+</html>

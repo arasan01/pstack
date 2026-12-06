@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="900" viewBox="0 0 600 900">
+  <defs>
+    <linearGradient id="desk" x2=".1" y2="1"><stop stop-color="#85877d"/><stop offset="1" stop-color="#c7bcb2"/></linearGradient>
+    <linearGradient id="paper" x2=".8" y2="1"><stop stop-color="#e1d5b5"/><stop offset="1" stop-color="#b5a07c"/></linearGradient>
+    <filter id="paper-grain" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".49" numOctaves="3" seed="33"/><feColorMatrix type="saturate" values="0"/><feComposite in2="SourceAlpha" operator="in"/><feBlend in2="SourceGraphic" mode="soft-light"/></filter>
+  </defs>
+  <path d="M0 0h600v900H0z" fill="url(#desk)"/>
+  <g transform="rotate(3 300 450)">
+    <path d="M127 213h361l-4 521H124z" fill="#554d3e" opacity=".28"/>
+    <path d="M118 206h361l-4 518H116z" fill="url(#paper)" filter="url(#paper-grain)"/>
+    <g fill="none" stroke="#4e4a3e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M178 644c37-88 101-107 138-164 33-51 49-125 72-197m-160 297c15-58 12-92-12-147m90 61c54-31 80-67 99-139m-57 47c-23-42-26-63-21-91m-45 214c-15-88-25-128-66-172m-22 264c4-77-3-138-34-182m72 130c39-41 93-46 149-87m-88 41c40-9 77-27 101-60m-68-66c38-9 62-22 83-54"/>
+      <path d="M202 468c22-8 31 0 33 9-20 0-32-5-33-9zm174-92c0-13 11-29 24-33-3 16-16 27-24 33zm-94 117c3-17 14-25 29-31-5 13-13 22-29 31zm-103 22c-8-7-14-21-14-34 13 8 18 24 14 34zm187-165c-15-13-16-29-10-43 9 9 13 26 10 43z"/>
+      <path d="m188 631 14-10m-11 18 17-20m-17 12 35-9m5 27 29-24m32 2 13-14m44-12 19-15m-65 58 38-25m-10-8 32-10m11-9 32-14m-134 64 33-20m-63-5 18-12m-79 21 19-8m210 59 13 1 7-3 8 2" opacity=".61"/>
+    </g>
+  </g>
+</svg>

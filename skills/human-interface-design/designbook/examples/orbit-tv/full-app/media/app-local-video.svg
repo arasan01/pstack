@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180">
+  <path fill="#29263e" d="M0 0h320v180H0z"/>
+  <path fill="#a29ccb" d="M198 0h122v180H198z"/>
+  <path fill="#393652" d="M212 0h108v180H212z"/>
+  <path fill="#bcb5e3" d="M224 16h96v68h-96zm0 80h96v68h-96z"/>
+  <path fill="#706891" d="m224 61 24-23 26 24 18-13 28 21v14h-96zm0 77 24-16 28 16 17-24 27 25v25h-96z"/>
+  <path fill="#e5a589" d="M258 25h18v14h-18zm23 81h13v11h-13z"/>
+  <g fill="#f3edf0" font-family="monospace" font-size="43" font-weight="bold" letter-spacing="-1">
+    <text x="25" y="81">LOCAL</text>
+    <text x="25" y="127">VIDEO</text>
+  </g>
+</svg>

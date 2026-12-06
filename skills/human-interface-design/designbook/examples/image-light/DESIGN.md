@@ -1,132 +1,88 @@
 ---
 version: alpha
-name: Light Table
-description: A photo editing workspace for checking whether a brightness adjustment clips highlights.
+name: Neutral Darkroom
+description: A photo workspace that separates the adjustment surface from the photograph.
 colors:
-  chrome: "#303030"
-  rail: "#262626"
-  browser: "#232323"
-  matte: "#191919"
-  well: "#1B1B1B"
-  edge: "#111111"
-  rule: "#424242"
-  rim: "#575757"
-  ink: "#EDEDED"
-  muted: "#BCBCBC"
-  hover: "#393939"
-  selected: "#171717"
-  focus: "#A4C8FF"
-  warning: "#FFAD4D"
-  scope-fill: "#8C8C8C"
-  scope-line: "#CFCFCF"
+  workspace: '#202020'
+  panel: '#2d2d2d'
+  control: '#383838'
+  rule: '#171717'
+  text: '#d9d9d9'
+  secondary: '#adadad'
+  primary: '#eda94f'
+  active-control: '#28231c'
+  focus: '#98caff'
+  label: '#ffffff'
 typography:
   workspace:
-    fontFamily: system-ui
-    fontSize: 13px
-    fontWeight: 400
-    lineHeight: 1.35
-  tool:
-    fontFamily: system-ui
     fontSize: 12px
-    fontWeight: 650
-  gain-value:
-    fontFamily: system-ui
-    fontSize: 13px
-    fontWeight: 650
-  clipping-value:
-    fontFamily: system-ui
-    fontSize: 15px
-    fontWeight: 650
+    fontWeight: 400
+    lineHeight: 1.3
+  zoom:
+    fontSize: 11px
 spacing:
-  scope-height: 88px
-  compact-scope-height: 80px
-  compact-browser-width: 56px
-  control-target: 44px
+  tool-column: 272px
+  divider-target: 40px
+  divider-stroke: 1.5px
+  tag-inset: 10px
+  indicator-size: 38px
 rounded:
   control: 3px
+  comparison-tag: 2px
 components:
-  toolbar:
-    backgroundColor: "{colors.chrome}"
-    textColor: "{colors.ink}"
-  photograph-matte:
-    backgroundColor: "{colors.matte}"
-  adjustments:
-    backgroundColor: "{colors.rail}"
-    textColor: "{colors.ink}"
-  histogram:
-    backgroundColor: "{colors.well}"
-    height: "{spacing.scope-height}"
-  edited-curve:
-    backgroundColor: "{colors.scope-fill}"
-  focus-ring:
-    backgroundColor: "{colors.focus}"
-  comparison-tool:
-    backgroundColor: "{colors.chrome}"
-    textColor: "{colors.ink}"
-    typography: "{typography.tool}"
-    rounded: "{rounded.control}"
-    height: 28px
-  active-comparison-tool:
-    backgroundColor: "{colors.selected}"
-    textColor: "#FFFFFF"
-    rounded: "{rounded.control}"
-  brightness-entry:
-    backgroundColor: "{colors.well}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.control}"
-    typography: "{typography.gain-value}"
-  clip-reading:
-    textColor: "{colors.warning}"
-    typography: "{typography.clipping-value}"
-  browser:
-    backgroundColor: "{colors.browser}"
-    textColor: "{colors.ink}"
+  adjustment-panel:
+    backgroundColor: '{colors.panel}'
+    textColor: '{colors.text}'
+    width: '{spacing.tool-column}'
+  divider:
+    width: '{spacing.divider-target}'
+  zoom-select:
+    backgroundColor: '{colors.control}'
+    textColor: '{colors.secondary}'
+    typography: '{typography.zoom}'
+    rounded: '{rounded.control}'
+  active-comparison:
+    backgroundColor: '{colors.active-control}'
+    textColor: '{colors.primary}'
+    rounded: '{rounded.control}'
 ---
 
-# Light Table
+# Neutral Darkroom
 
 ## Overview
 
-[Light Table](../index.html#app=image-light) helps photographers check whether a brightness edit removes highlight detail. [Capture One's split viewer](https://support.captureone.com/hc/en-us/articles/360008828758-Comparing-images-with-the-Before-After-feature) is the model for inspecting the same patch of the photograph before and after an edit.
+[Light Table](./index.html) helps a photographer compare an adjusted variant with the same part of its original. [Capture One's Before/After tool](https://support.captureone.com/hc/en-us/articles/360008828758-Comparing-images-with-the-Before-After-feature) informs the workflow. Dark gray surrounds the photograph, while amber identifies the active controls.
 
 ## Colors
 
-Use neutral, opaque surfaces around the photograph and a dark well behind the histogram. A pressed view control has an inset border. A selected photo has a light frame, independent of the blue keyboard focus outline. Amber marks clipped pixels and readings. It also identifies the active warning icon.
+Use neutral gray around the viewer. Amber marks an active comparison or adjustment control outside the image. Blue marks keyboard focus. The white **Before** and **After** tags sit on local charcoal scrims. The scrims cover the labels only, so they do not alter the color of the photo under comparison.
 
 ## Typography
 
-Use system text with tabular numerals for brightness, clipping, and axis values. Separate the brightness value from its percent suffix. Put each clipping percentage under its own label. In compact mode, set clipping readings to 13 px and keep the two values next to each other.
+Use the system sans stack at 12 px for tools and image tags. Fit the percentage label and zoom choices in the same 11 px control without shifting the viewer. Keep Before and After written out rather than assigning the two sides colors.
 
 ## Layout
 
-Place **Original**, **Split**, and **Clip warning** in the toolbar. In a 1098 × 634 px work area, put the adjustment rail on the left, the fitted photograph in the center, and the Browser on the right. Put luminance, brightness, and clipping readings in that order in the rail. Keep the selected file name and its properties below the photograph.
-
-At widths of 640 px or less, keep the Browser to the right of the photograph. Place luminance directly below the Viewer, beside brightness and both clipping readings. In short, narrow windows, reduce space around the instruments without shrinking the graph or the control targets. Keep the brightness label outside the slider's hit area so selecting the label focuses the slider without changing its value. At 320 × 360 px, keep the comparison, warning, histogram, brightness controls, and both readings in the initial view. Let shorter windows scroll without cropping the photograph.
-
-At widths of 400 px or less, omit the file format from the caption and let the full credit wrap. The Studio window supplies the app name. The app toolbar contains work controls, not a second title.
+The browser identifies the variant. The tools change its adjustments. The viewer compares the two renderings in one coordinate space. At 560 px and below, stack the tools and viewer rather than assigning separate image columns to Before and After in split mode.
 
 ## Elevation & Depth
 
-Keep the matte and adjustment rail flat. Use a thin upper edge and short inset shadow on control faces to distinguish their raised and pressed states. Do not place a reflection, gradient, or glow over the photo, warning mask, or measurements. Put the comparison labels on small opaque plates at the edge of the photograph.
+Use rules to separate the workspace panels. Overlay only the divider and its labels on the image. Do not add a tinted sheet, reflection, or perspective transform to either rendering.
 
 ## Shapes
 
-Use square corners on the photograph and histogram, and 3 px corners on button and field faces. Keep 44 px targets for the toolbar and brightness tools even when their faces are shorter. The one-pixel split seam spans the photograph. Its 25 px grip uses a 44 px wide input lane. Keep the grip inside the photograph at both endpoints.
+Draw a 1.5 px white divider inside a 40 px horizontal hit area. Keep the 38 px handle centered on the divider. The handle's chevrons and the labels explain which control you can move without requiring an amber accent on the photo.
 
 ## Motion & Micro-interaction
 
-Move only the clipping edge when opening or closing a comparison. Keep each image at the same size and position. Move the edge in 140 ms and reverse from its visible position if the command changes. A drag or arrow-key adjustment takes effect without interpolation. Reduced motion applies the comparison immediately.
-
-Change a control's border and surface on press without moving its hit area. Cancel an uncommitted adjustment when the window loses focus or the Studio deactivates it. Keep the last committed adjustment and split position.
+Move the clipping boundary under the pointer or arrow keys without shifting either image. Keep the two renderings at the same position and scale through pan, zoom, and divider movement. Keep image registration independent of the system motion setting.
 
 ## Components
 
-- **Split viewer.** Show Original on the left and Edit on the right. Use one fitted photograph rectangle for both versions and clip the Original layer at the divider. Return from **Original** to the prior editing view with the same brightness and split position.
-- **Histogram.** Overlay a dashed Original line and a solid, filled Edit curve. Share the luminance axis and logarithmic count scale. Keep both curves visible in **Original**.
-- **Clipping readings.** A sample counts as clipped if any rounded RGB channel reaches 255. **Clip warning** uses the same rule and sample positions to mark the pixels in each version. Its amber bands are confined to pixels counted as clipped.
-- **Brightness.** Place the slider before the exact entry so focus moves in the same order as the controls. Apply an exact entry with Enter. Discard it on Escape or when the field loses focus. Disable editing, including **Reset** and **Undo**, in **Original**. The selected source owns its committed brightness and reset history.
-- **Browser.** Keep both thumbnails present when the selection changes. Identify the loaded source with a border on its thumbnail. Use the focus outline only for the focused control.
+- **Split viewer.** Label the left side **Before** and the right side **After**. Keep both images the same size and position. Apply complementary clips to reveal the two versions.
+- **Divider.** Expose the Before and After percentages as the slider's value text. At 100% zoom in the Blood Orange fixture, moving the divider from 50% to 52% Before must reveal more of the original without moving either image.
 
 ## Do's and Don'ts
 
-Keep the photo registered as the seam moves. Keep the measurements readable without looking through the image. Do not substitute side-by-side images or a fixed crop for the shared photograph.
+- Keep source and adjusted variants registered while the viewer moves or resizes.
+- Do not use independent image positioning as a substitute for one split view. Do not use a color effect to tell the user what changed in the photograph.

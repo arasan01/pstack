@@ -1,0 +1,189 @@
+.change-toolbar {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 7px;
+  min-width: 0;
+}
+
+.review-segments {
+  display: inline-flex;
+  border: 1px solid #cbcad0;
+  border-radius: 5px;
+  background: #fafafa;
+}
+
+.review-segments button {
+  min-height: 24px;
+  padding: 0 7px;
+  border-radius: 4px;
+  font-size: 11px;
+}
+
+.review-segments button + button {
+  border-inline-start: 1px solid #dedde2;
+}
+
+.review-segments button[aria-pressed=true] {
+  background: #e9e2da;
+  color: #583719;
+  box-shadow: inset 0 0 0 1px #ae8c6b;
+  font-weight: 650;
+}
+
+#track-changes,
+.change-toolbar select {
+  min-height: 25px;
+  max-width: 100%;
+  font-size: 11px;
+}
+
+#change-actions { width: 82px; }
+
+.review-insertion,
+.revision-quote ins {
+  color: #236445;
+  text-decoration: underline;
+  text-underline-offset: .13em;
+}
+
+span.review-deletion::before,
+del.review-deletion,
+.revision-quote del {
+  color: #8f3f3f;
+  text-decoration: line-through;
+}
+
+span.review-deletion::before {
+  content: attr(data-deleted);
+  white-space: pre-wrap;
+  user-select: none;
+}
+
+span.review-deletion:not([data-deleted])::before {
+  display: inline-block;
+  width: 2px;
+  height: .8em;
+  background: #8f3f3f;
+  vertical-align: baseline;
+}
+
+.review-selected.review-insertion,
+.review-selected.review-deletion::before {
+  background: #f4e3d0;
+  outline: 1px solid #ad7e58;
+}
+
+.passage-wrap:has([data-review-change])::before {
+  position: absolute;
+  inset-block: .12em;
+  inset-inline-start: -10px;
+  width: 2px;
+  background: #b68b69;
+  content: '';
+  pointer-events: none;
+}
+
+.revision-panel {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  max-height: 180px;
+  border-bottom: 1px solid var(--line, #d7d6dc);
+}
+
+.revision-panel h3 {
+  margin: 7px 10px 4px;
+  color: var(--sub, #55545a);
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.revision-list {
+  overflow: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+  margin: 0;
+  padding: 0 5px 5px;
+}
+
+.revision-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 8px;
+  width: 100%;
+  padding: 6px 7px;
+  text-align: start;
+  overflow-wrap: anywhere;
+  font-size: 11px;
+}
+
+.revision-row[aria-current=true] {
+  background: #ede1d6;
+  box-shadow: inset 2px 0 #a35e32;
+}
+
+.revision-row:focus-visible { outline-offset: -2px; }
+.revision-row small { color: var(--sub, #55545a); }
+.revision-quote { grid-column: 1 / -1; white-space: pre-wrap; }
+.revision-quote del + ins { margin-inline-start: .55em; }
+
+.toolbar .review-share {
+  flex: none;
+  flex-direction: column;
+  gap: 0;
+  font-size: 10px;
+  line-height: 1;
+}
+
+.review-share svg { width: 17px; height: 17px; }
+
+.review-dialog {
+  box-sizing: border-box;
+  width: min(348px, calc(100vw - 20px));
+  max-height: min(32rem, calc(100dvh - 20px));
+  padding: 14px;
+  overflow: auto;
+  border: 1px solid #d1cdd1;
+  border-radius: 11px;
+  background: #faf9f8;
+  color: #242226;
+  box-shadow: 0 8px 24px #30282630;
+  font: 13px/1.4 system-ui, sans-serif;
+}
+
+.review-dialog::backdrop { background: #15141b26; }
+.review-dialog h2 { margin: 0 0 8px; font-size: 14px; }
+.review-dialog p { margin: 0 0 8px; color: #535057; }
+.review-dialog-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; margin-top: 10px; }
+.review-dialog-actions button,
+.review-share-options > button {
+  border: 1px solid #d6d2d5;
+  background: #fff;
+  border-radius: 5px;
+  min-height: 28px;
+  padding: 0 9px;
+}
+
+.review-dialog-actions button:hover,
+.review-share-options > button:hover { background: #f2edeb; }
+
+.review-share-dialog {
+  position: fixed;
+  inset: var(--share-top, 64px) clamp(10px, var(--share-right, 10px), max(10px, calc(100vw - 358px))) auto auto;
+  margin: 0;
+  max-height: calc(100dvh - var(--share-top, 64px) - 10px);
+}
+
+.review-share-dialog::backdrop { background: transparent; }
+.review-share-dialog > select { width: 100%; }
+.review-share-options { display: grid; gap: 6px; margin-top: 10px; }
+.review-option { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.review-share-options .review-scope { margin: 3px 0 0; padding-top: 6px; border-top: 1px solid #dedad9; }
+
+@media (max-width: 740px) {
+  .review-toolbar { flex-wrap: wrap; }
+  .review-toolbar:has(.review-segments:not([hidden])) .change-toolbar { flex-basis: 100%; }
+  .revision-panel { flex-shrink: 1; min-height: 0; max-height: 100px; }
+}

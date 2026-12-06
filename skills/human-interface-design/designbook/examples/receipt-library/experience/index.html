@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dext · Foxbridge Studio</title>
+  <link rel="stylesheet" href="shell.css">
+  <link rel="stylesheet" href="queues.css">
+  <link rel="stylesheet" href="review.css">
+  <link rel="stylesheet" href="bank.css">
+  <link rel="stylesheet" href="expense.css">
+  <link rel="stylesheet" href="settings.css">
+  <script src="model.js" defer></script>
+  <script src="files.js" defer></script>
+  <script src="queues.js" defer></script>
+  <script src="review.js" defer></script>
+  <script src="bank.js" defer></script>
+  <script src="expense.js" defer></script>
+  <script src="settings.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#workspace" data-skip>Skip to workspace</a>
+  <div class="business-app" id="businessApp">
+    <header class="top-bar">
+      <button type="button" class="compact-navigation icon-button" id="compactNavigationToggle" data-nav-toggle data-focus="compact-navigation" aria-label="Show navigation" aria-controls="appNavigation" aria-expanded="false">☰</button>
+      <button type="button" class="wordmark" data-route="overview" data-focus="home" aria-label="Dext Overview">Dext</button>
+      <span class="business-label"><span class="business-avatar" id="businessAvatar" aria-hidden="true">F</span><span class="business-name" id="businessName">Foxbridge Studio</span></span>
+      <button type="button" class="workspace-back" id="workspaceBack" data-route="back" data-focus="workspace-back" aria-label="Back" title="Back" hidden><svg class="glyph" viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H4m5-5-5 5 5 5"/></svg><span>Back</span></button>
+      <div class="top-actions" id="topActions"></div>
+    </header>
+    <div class="business-body">
+      <nav class="business-rail" id="appNavigation" aria-label="Business workspace"></nav>
+      <nav class="context-rail" id="contextNavigation" aria-label="Workspace sections" hidden></nav>
+      <main id="workspace" tabindex="-1"></main>
+    </div>
+  </div>
+  <section id="localSignIn" class="local-sign-in" hidden></section>
+  <dialog class="shell-dialog" id="appDialog" aria-labelledby="appDialogTitle">
+    <header class="dialog-header"><h2 id="appDialogTitle"></h2><button type="button" class="icon-button" data-close aria-label="Close">×</button></header>
+    <div class="dialog-body" id="appDialogBody"></div>
+  </dialog>
+  <output class="toast" id="appToast" role="status" aria-live="polite" aria-atomic="true"></output>
+</body>
+</html>

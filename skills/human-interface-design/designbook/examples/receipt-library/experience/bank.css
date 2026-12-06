@@ -1,0 +1,101 @@
+.dext-bank { contain: inline-size; min-inline-size: 0; max-inline-size: 100%; padding-bottom: 20px; }
+.dext-bank .heading { margin-bottom: 5px; }
+.dext-bank-toolbar { align-items: flex-end; }
+.dext-bank-filters { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-left: auto; max-width: 100%; }
+.dext-bank-search { display: inline-flex; align-items: center; gap: 4px; min-width: 0; max-width: 100%; }
+.dext-bank-search input { min-width: 90px; width: 18ch; }
+.dext-bank-account-select { min-width: 160px; max-width: min(100%, 370px); }
+.dext-bank :is(input:not([type="checkbox"]), select), .dext-bank-dialog :is(input:not([type="checkbox"], [type="radio"]), select, textarea) { background: white; border: 1px solid #cbd3db; border-radius: 4px; padding: 4px 7px; min-height: 29px; }
+.dext-bank-dialog textarea { width: 100%; min-height: 40px; resize: vertical; }
+.dext-bank input[type="checkbox"], .dext-bank-dialog :is(input[type="checkbox"], input[type="radio"]) { width: 15px; height: 15px; margin: 0; accent-color: var(--accent); vertical-align: middle; cursor: pointer; flex: none; }
+.dext-bank-table { inline-size: 100%; max-inline-size: 100%; overflow-x: auto; }
+.dext-bank-table th { color: #263746; padding-block: 10px; }
+.dext-bank-table :is(th,td) { padding-inline: 8px; }
+.dext-bank-table td { height: 43px; }
+.dext-bank-table small { display: block; color: var(--muted); font-size: 11px; margin-top: 2px; overflow-wrap: anywhere; }
+.dext-bank-table tr:hover > td { background: #f7f8fa; }
+.dext-bank-table tr.selected > td { background: #fce8db; }
+.dext-bank-table th:first-child:has(input), .dext-bank-table td:first-child:has(input) { width: 32px; text-align: center; }
+.dext-bank-table th:first-child:has(input) { position: relative; }
+.dext-bank-table th:first-child:has(input[aria-checked="mixed"])::after { content: ''; pointer-events: none; position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 7px; height: 2px; background: var(--accent); }
+.dext-bank-table .dext-bank-empty { color: var(--muted); text-align: center; padding: 24px 12px; }
+.dext-bank-table .dext-bank-gap > td { background: #fffaf1; }
+.dext-bank-gap td:nth-child(2) { color: #8a560e; }
+.dext-bank-money { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.dext-bank-nowrap { white-space: nowrap; }
+.dext-bank .dext-bank-tab { border-radius: 0; }
+.dext-bank :is(.dext-bank-sort,.dext-bank-description,.dext-bank-link,.dext-bank-download), .dext-bank-dialog .dext-bank-link { border-color: transparent; background: transparent; font-weight: 600; padding: 2px 3px; text-align: left; }
+.dext-bank .dext-bank-sort { min-height: 24px; margin-left: -3px; white-space: nowrap; }
+.dext-bank-sort span { color: var(--muted); }
+.dext-bank :is(.dext-bank-link,.dext-bank-download), .dext-bank-dialog .dext-bank-link { color: var(--blue); }
+.dext-bank .dext-bank-description { display: inline; min-height: 24px; text-wrap: pretty; max-width: 100%; overflow-wrap: anywhere; }
+.dext-bank .dext-bank-description + small { margin-left: 3px; }
+.dext-bank .dext-bank-match { background: #fff3d8; color: #69501d; white-space: nowrap; }
+.dext-bank .dext-bank-download { font-size: 19px; padding-inline: 6px; }
+.dext-bank-state { min-height: 23px; padding: 2px 6px; border-color: transparent; font-size: 11px; }
+.dext-bank-state.pending { color: #71510f; background: #fff0cd; }
+.dext-bank-state.answered { color: #225748; background: #d9f0e8; }
+.dext-bank-state.unavailable, .dext-bank-dialog .badge.unavailable { color: #913522; background: #fbe9e3; }
+.dext-bank-selection { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 8px; min-height: 29px; margin-bottom: 3px; color: var(--muted); }
+.dext-bank-chip { padding: 2px 6px; border: 1px solid #de9569; background: var(--accent-bg); color: var(--ink); border-radius: 3px; }
+.dext-bank-tools { position: relative; }
+.dext-bank-tools summary { cursor: pointer; list-style: none; }
+.dext-bank-tools summary::-webkit-details-marker { display: none; }
+.dext-bank-tools > div { position: absolute; z-index: 1; top: calc(100% + 4px); left: 0; min-width: max-content; padding: 5px; display: grid; gap: 4px; border: 1px solid var(--line); border-radius: 4px; background: white; box-shadow: 0 3px 12px #172b4230; }
+.dext-bank-inline { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; }
+.dext-bank-dialog { min-width: 0; }
+.dext-bank-dialog p + .dext-bank-fields, .dext-bank-dialog p + .dext-bank-choices { margin-top: 12px; }
+.dext-bank-field { display: grid; gap: 4px; min-width: 0; font-weight: 600; }
+.dext-bank-field :is(input,select,textarea) { min-width: 0; max-width: 100%; font-weight: 400; }
+.dext-bank-fields { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(190px,100%),1fr)); gap: 10px; margin-block: 8px; }
+.dext-bank-fields fieldset, fieldset.dext-bank-fields { border: 1px solid var(--line); }
+.dext-bank-dialog .dext-bank-check { display: flex; align-items: center; gap: 7px; min-height: 26px; }
+.dext-bank-error { color: #8d2419; background: #fff2eb; padding: 7px; margin-bottom: 8px; border-radius: 3px; }
+.dext-bank-error:empty { display: none; }
+.dext-bank-muted { color: var(--muted); margin-block: 7px; }
+.dext-bank-target { font-weight: 700; margin-bottom: 7px; overflow-wrap: anywhere; }
+.dext-bank-facts { display: grid; grid-template-columns: minmax(90px, max-content) 1fr; gap: 7px 14px; }
+.dext-bank-facts dt { color: var(--muted); font-weight: 600; }
+.dext-bank-facts dd { margin: 0; overflow-wrap: anywhere; }
+.dext-bank-attachments { padding-left: 19px; margin: 6px 0; }
+.dext-bank-attachments li { margin-block: 3px; overflow-wrap: anywhere; }
+.dext-bank-choices { display: grid; gap: 8px; }
+.dext-bank-choices .button { justify-content: start; padding: 9px; }
+.dext-bank-request-table { margin-block: 10px; max-height: min(45vh,340px); }
+.dext-bank-request-table table { min-width: 380px; }
+.dext-bank-request-table small { color: var(--muted); display: block; }
+.dext-bank-request-table :is(th,td):last-child { min-width: 12ch; }
+.dext-bank-source > p, .dext-bank-source h3 { margin-bottom: 8px; }
+.dext-bank-source .dext-bank-lines { max-height: 27vh; }
+.dext-bank-lines td:not(:nth-child(2)) { white-space: nowrap; }
+.dext-bank-paper { display: block; width: 100%; height: min(48vh,460px); border: 1px solid var(--line); background: #eef0f2; margin-block: 8px; }
+.dext-bank-paper-image { display: block; max-width: 100%; max-height: 52vh; margin: 8px auto; object-fit: contain; }
+.dext-bank-text-paper { overflow: auto; max-height: 48vh; background: #f7f7f4; border: 1px solid var(--line); padding: 12px; }
+.dext-bank-subheading { margin: 16px 0 6px; }
+.dext-bank-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.dext-payments .dext-payments-hero { padding: clamp(16px,3vw,30px); background: #edeaf4; border-radius: 5px; color: #17314e; }
+.dext-payments-hero p, .dext-payments-gate p { margin-block: 8px 14px; max-width: 64ch; }
+.dext-payments-hero small { display: block; margin-top: 9px; color: #4f5769; }
+.dext-payments-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(210px,100%),1fr)); gap: 12px; margin-top: 12px; }
+.dext-payments-grid article { min-inline-size: 0; text-align: center; background: white; padding-bottom: 10px; }
+.dext-payments-illustration { display: grid; place-items: center; height: 88px; margin-bottom: 12px; background: #e9edf1; }
+.dext-payments-illustration svg { width: 52px; fill: #d6ede7; stroke: #36516a; stroke-width: .65; stroke-linecap: round; stroke-linejoin: round; }
+.dext-payments-grid p { padding: 4px 12px; }
+.dext-payments-grid h2 { font-size: 14px; padding-inline: 12px; }
+.dext-payments-gate { margin-top: 9px; padding: clamp(12px,2vw,22px); border: 1px solid var(--line); background: white; }
+.dext-payments-gate h1 { margin-bottom: 14px; }
+@media (max-width: 1000px) {
+  .dext-bank-table table { min-width: 710px; }
+  .dext-payments .dext-bank-table table { min-width: 540px; }
+}
+@media (max-width: 690px) {
+  .dext-payments-grid { grid-template-columns: minmax(0, 1fr); }
+  .dext-payments { overflow-wrap: anywhere; }
+  .dext-bank-toolbar { align-items: stretch; }
+  .dext-bank-filters { justify-content: flex-start; margin-left: 0; width: 100%; }
+  .dext-bank-account-select { width: 100%; }
+  .dext-bank-search { flex: 1; }
+  .dext-bank-search input { flex: 1; width: 100%; }
+  .dext-bank .button, .dext-bank-dialog .button { min-height: 32px; }
+  .dext-bank-request-table table { min-width: 350px; }
+}

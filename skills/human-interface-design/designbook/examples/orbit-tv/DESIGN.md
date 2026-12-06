@@ -1,146 +1,105 @@
 ---
 version: alpha
-name: Orbit TV
-description: A remote-first TV home with favourite apps, an installed-apps drawer, and local playback.
+name: Rowlight
+description: Directional TV launcher with app shortcuts, provider channels, and a separate resume row.
 colors:
-  primary: '#F5F3ED'
-  muted: '#C7C9C7'
-  drawer: '#303137'
-  work: '#101313'
-  focus: '#FFFFFF'
-  apps: '#B34438'
-  play-next: '#326781'
-  bracken: '#D5A84E'
-  bracken-ink: '#302819'
-  folio: '#A7C6B3'
-  folio-ink: '#17372A'
-  interval: '#ECE6D4'
-  interval-ink: '#333942'
-  raster: '#547398'
-  command: '#454B4C'
-  command-focused: '#F0EEE5'
-  command-focused-ink: '#232727'
+  primary: '#f8f5f5'
+  stage: '#222c3a'
+  letterbox: '#08090c'
+  home: '#263342'
+  card-ink: '#fff6e9'
+  focus: '#fff2dd'
+  control-focus: '#fff5df'
+  progress: '#f1c8a1'
+  drawer: '#211f2af5'
+  drawer-ink: '#eee8ef'
+  drawer-focus: '#e7d8fa'
+  drawer-focus-ink: '#292035'
 typography:
-  heading-wide:
-    fontFamily: system-ui
-    fontSize: 68px
-    fontWeight: 520
-    lineHeight: 1.3
-    letterSpacing: '-0.05em'
-  heading-narrow:
-    fontFamily: system-ui
-    fontSize: 30px
-    fontWeight: 520
-    lineHeight: 1.3
-    letterSpacing: '-0.05em'
-  caption-narrow:
-    fontFamily: system-ui
-    fontSize: 14px
-    fontWeight: 500
-    lineHeight: 1.25
+  interface:
+    fontFamily: 'Roboto, Arial, sans-serif'
+    fontSize: 16px
+    lineHeight: 1.2
+  row-title:
+    fontSize: 26px
+  focus-caption:
+    fontSize: 21px
+    fontWeight: 550
+    lineHeight: 26px
+  settings-row:
+    fontSize: 20px
+    fontWeight: 450
+    lineHeight: 1.18
 rounded:
-  tile: 4px
+  card: 13px
+  drawer: 30px
+  drawer-row: 16px
 spacing:
-  command-height: 44px
-  minimum-home-strip: 70px
-  focus-offset: 3px
-  shelf-gap-narrow: 12px
+  row-gap: 16px
+  tile-gap: 14px
+  rail-inset: 75px
 components:
   screen:
-    backgroundColor: '{colors.work}'
+    backgroundColor: '{colors.stage}'
     textColor: '{colors.primary}'
-  drawer:
+    typography: '{typography.interface}'
+    width: 1280px
+    height: 720px
+  cover:
+    textColor: '{colors.card-ink}'
+    rounded: '{rounded.card}'
+    width: 240px
+    height: 135px
+  settings-drawer:
     backgroundColor: '{colors.drawer}'
-    textColor: '{colors.primary}'
-    typography: '{typography.heading-wide}'
-  drawer-narrow:
-    backgroundColor: '{colors.drawer}'
-    textColor: '{colors.primary}'
-    typography: '{typography.heading-narrow}'
-  apps-entrance:
-    backgroundColor: '{colors.apps}'
-    textColor: '{colors.focus}'
-  play-next-badge:
-    backgroundColor: '{colors.play-next}'
-    textColor: '{colors.focus}'
-  bracken-tile:
-    backgroundColor: '{colors.bracken}'
-    textColor: '{colors.bracken-ink}'
-    rounded: '{rounded.tile}'
-  folio-tile:
-    backgroundColor: '{colors.folio}'
-    textColor: '{colors.folio-ink}'
-    rounded: '{rounded.tile}'
-  interval-tile:
-    backgroundColor: '{colors.interval}'
-    textColor: '{colors.interval-ink}'
-    rounded: '{rounded.tile}'
-  raster-tile:
-    backgroundColor: '{colors.raster}'
-    textColor: '{colors.focus}'
-    rounded: '{rounded.tile}'
-  command:
-    backgroundColor: '{colors.command}'
-    textColor: '{colors.focus}'
-    rounded: '{rounded.tile}'
-    height: '{spacing.command-height}'
-  command-focused:
-    backgroundColor: '{colors.command-focused}'
-    textColor: '{colors.command-focused-ink}'
-  secondary-caption:
-    textColor: '{colors.muted}'
+    textColor: '{colors.drawer-ink}'
+    rounded: '{rounded.drawer}'
+    width: 404px
+  focused-setting:
+    backgroundColor: '{colors.drawer-focus}'
+    textColor: '{colors.drawer-focus-ink}'
+    rounded: '{rounded.drawer-row}'
+    typography: '{typography.settings-row}'
 ---
-
-# Orbit TV
 
 ## Overview
 
-Use [Orbit TV in Interface Studio](../index.html#app=orbit-tv) to open an app or continue a film. Viewers can use a directional pad, a keyboard, a pointer, or touch. The apps run locally in the study. They do not require an account or a live service.
+[Orbit TV](full-app/index.html) is a launcher. A viewer can open an installed app, choose a program in a provider channel, or resume a film in **Watch Next**. This browser study uses local fixtures; it does not establish physical-device behavior. An app icon, a channel placement, and a resume position do not represent the same action.
 
 ## Colors
 
-Place Home on a brown-to-charcoal background. Dim Home beside the opaque charcoal Apps drawer. Use the red circle for the Apps entrance and the blue circle for the Play Next shelf label. Give each app tile its own colour and icon. Use a white outline and a caption to identify the focus target without relying on the tile colour.
+Keep window chrome dark so original app and program artwork can carry color. The home wallpaper is visible through a cool dark gradient. Use the warm light focus rim on the active cover, the pale strip for playback progress, and the lavender fill for a focused settings row. Do not tint provider artwork to show focus or use the progress fill on channel programs that do not resume. See `#home`, `.orbit-face`, and `.orbit-progress` in [Home styles](full-app/home.css).
 
 ## Typography
 
-Use system type. Keep app names on the tile and repeat the focused name below the tile. The caption stays at least 14px in the narrow drawer. Show film titles and their remaining time underneath the artwork, without requiring focus.
+Chrome uses the `Roboto`, `Arial`, `sans-serif` stack without a downloaded face. Use 26 px for category labels and a separate 21 px, 550-weight caption below the current card. Program artwork can add its own 23 px Georgia title. Use 20 px text and a smaller value tier for settings. Keep the label **Watch Next** visible when that row has focus; show the program name near the focus rim instead of relying on artwork lettering alone.
 
 ## Layout
 
-Separate the round Apps entrance from rectangular favourites. Place Play Next above Bracken's film shelf. Both shelves align to the same column as the favourites. Work tiles show films, not installed apps.
-
-Open the Apps drawer on the right. Leave 32% of Home visible at wide widths and at least 70px at 320px. At narrow widths, use two columns in the drawer and horizontal scrolling on Home's shelves. Let the shelves, drawer, and work view scroll within the window. Keep shortcut text available to assistive technology when the window cannot show the visual hint without clipping it.
-
-Pad both ends of each scrolling shelf. Use the same inset for focus scrolling so the enlarged face, white outline, and caption remain visible at either end.
+Fit one 1280 × 720 stage into the available window and center the remaining letterbox. At 640 × 360 it is half scale. At 480 × 640 the stage is 480 × 270. Do not reflow the rows into a handset feed. Control placement stays relative to the stage. TV app cards start at 172 × 97, mobile app cards at 86 × 86, and standard program or resume cards at 240 × 135 logical px. The track uses a 75 px inset and 14 px tile gap. Keep room for the focus rim and caption. See `#screen`, `.orbit-row`, and `.orbit-track` in [Home styles](full-app/home.css).
 
 ## Elevation & Depth
 
-Home stays visible but inactive behind the drawer. The drawer casts a shadow on the dimmed Home to show which layer owns input. A launched app covers both. Video and photographs use the full width of their work view without stretching the image.
+On Home, the current button itself has no transform or outline. Its child `.orbit-face` grows to `scale(1.11)` and raises a 2 px `#fff2dd` rim with a box shadow. The soft option uses `#f7d7ae70` with a 16 px blur and 3 px spread around the face. The rim stays when glow is off. Settings dim Home and present an inset 404 px drawer. A focused settings row changes its fill and border. A switch shows its own state inside the focused row. See `.projectivy-panel` and `.projectivy-menu-row:focus` in [settings styles](full-app/settings.css).
 
 ## Shapes
 
-Use circles for the entrance and shelf labels. Use 16:9 rectangles with 4px corners for tiles. Focus enlarges the tile face by 5.5% and adds a 3px outline with a 3px gap. It does not shift neighbours. A held press darkens the face. A pointer hover uses a dashed outline, not the focus treatment.
+Round the cover face by 13 px. Keep the card button's unscaled layout box stable while the face grows. Use 30 px drawer corners and 16 px settings row corners. The focus rim follows the artwork face but does not change the row geometry or playback status.
 
 ## Motion & Micro-interaction
 
-The drawer moves for 180ms with ease-out and only accepts input while open. The tile face lifts in 120ms with ease. Reduced motion removes both transitions. Arrow keys move the focus and scroll the target into view without opening it. Enter or Space activates the same focused target on release. Directional keys, Escape, focus loss, and window deactivation cancel an unfinished press. Click or tap opens the pressed tile on a valid release.
-
-Escape and **Back** use the app's own route stack. They return to the same key and scroll position where the target still fits. If a completed film disappears from Play Next, return to the nearest remaining card or the Apps entrance. No internal route changes the page address or browser history.
-
-Switching windows or minimizing pauses a playing film and records its position. Reenter the work area to reach the same focused control. Returning does not restart playback or take focus from the shell. App routes, gallery position, countdown, display pattern, and saved playback positions live in the mounted window. Closing or reloading the window starts a fresh session with the two sample resume positions.
+Home eases row opacity, cover transform, and cover shadow over 150 ms. Reduced motion disables these transitions and leaves the settled rim, scale, and caption. Chromium's reduced-motion mode reports a zero-duration transition on `.orbit-face`. [Settings styles](full-app/settings.css) also disable the 120 ms switch-thumb transition in reduced motion. Do not autoplay a title because the viewer moved the directional focus.
 
 ## Voice & Content Strategy
 
-Use **Apps** for installed apps and **Play Next** for unfinished films. A direct film card starts at the beginning. A Play Next card opens the film at its saved position. Label the two illustrated clips as animated studies.
+Name rows by their contents. **TV Apps** contains app shortcuts. A provider name identifies its channel. **Watch Next** identifies available resume entries and includes the saved position in each resume control's name. Keep the settings wording **Programs per channel** distinct from **Programs per app**. Do not use marketing calls to action in the launcher.
 
 ## Components
 
-**App tile.** The icon and name identify the destination at rest. The focus ring and caption identify what will open. Bracken opens a film library. Folio lets viewers move between photographs and zoom. Interval starts or pauses a countdown. Raster switches between colour bars and a grayscale step pattern.
-
-**Play Next card.** A progress line and seconds remaining report the actual position. Update a returning film in place if it was already present. Insert a newly watched film at the beginning. Remove completed films.
-
-**Player.** Show real local video. Provide play, pause, replay, and a five-second forward skip. Display time from the video element, not an independent timer.
+- **Directional focus.** [The shell](full-app/shell.js) routes arrows, Select, and Back through the active layer; [Home](full-app/home.js) keys focus by shelf and item. Up and Down move among rows, Left and Right among cards. A nominal Chromium replay moved through Bracken, Folio, Music, a Watch Next resume entry, and the Pelagic provider program without using a schedule. Back restores the prior placement or the nearest surviving card.
+- **Provider channel.** In `entries()`, the provider supplies its own program list, visibility, and limit. Select opens the selected program through that provider. Changing **Visible** for Local Video does not hide the installed app or remove any saved playhead.
+- **Watch Next.** `entries()` reads a separate resume ledger and `activate()` calls the resume command. The same film can occur in both rows without making the two placements or actions interchangeable. Finishing a film removes only its resume entry.
 
 ## Do's and Don'ts
 
-Keep Home, the Apps drawer, and the launched app distinct. Do not treat a focus move as an activation. Do not reuse the previous programme guide or third-party product artwork.
+Use dark chrome, original artwork, and a focus caption. Do not import a large hover preview or a streaming sales page. Keep the program channel and resume row off any time-of-day axis. A launcher channel supplies programs, not slots in a schedule.

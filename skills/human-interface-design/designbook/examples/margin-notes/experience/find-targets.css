@@ -1,0 +1,32 @@
+.find > header:has(.find-location:not([hidden])) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .65rem;
+  padding-inline: 32px 9px;
+}
+
+.find-location {
+  min-width: 0;
+  overflow: hidden;
+  color: #5d5e65;
+  font-size: 11px;
+  font-weight: 400;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#thread mark, .find-context mark {
+  background: #fff1aa;
+  color: inherit;
+}
+
+#thread mark.active, .find-context mark.context-hit {
+  background: #ffce44;
+  box-shadow: 0 2px #a86a17;
+}
+
+#thread mark.replaced, .find-context mark.replaced {
+  background: #e9efdc;
+  box-shadow: 0 2px #77904a;
+}

@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cut Room — Resolve 21.2.1 Study</title>
+  <link rel="stylesheet" href="shell.css">
+  <link rel="stylesheet" href="media-page.css">
+  <link rel="stylesheet" href="photo-page.css">
+  <link rel="stylesheet" href="cut-page.css">
+  <link rel="stylesheet" href="edit.css">
+  <link rel="stylesheet" href="picture-pages.css">
+  <link rel="stylesheet" href="fairlight.css">
+  <link rel="stylesheet" href="deliver.css">
+  <script src="media.js" defer></script>
+  <script src="project.js" defer></script>
+  <script src="renderer.js" defer></script>
+  <script src="../studio/app-bridge.js" defer></script>
+  <script src="shell.js" defer></script>
+  <script src="media-page.js" defer></script>
+  <script src="photo-page.js" defer></script>
+  <script src="cut-page.js" defer></script>
+  <script src="editor.js" defer></script>
+  <script src="picture-pages.js" defer></script>
+  <script src="fairlight.js" defer></script>
+  <script src="deliver.js" defer></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" hidden>
+  <symbol id="film" viewBox="0 0 20 20"><rect x="2" y="4" width="16" height="12" rx="1"/><path d="M6 4v12m8-12v12M2 8h4M2 12h4m8-4h4m-4 4h4"/></symbol>
+  <symbol id="folder" viewBox="0 0 20 20"><path d="M2 5h6l2 2h8v9H2z"/></symbol>
+  <symbol id="ins" viewBox="0 0 20 20"><path d="M3 5h14M3 10h14M3 15h14M7 3v4m6 1v4m-7 1v4"/></symbol>
+  <symbol id="select" viewBox="0 0 20 20"><path d="M5 3v14l4-4 3 5 2-1-3-5 5-1z"/></symbol>
+  <symbol id="trim" viewBox="0 0 20 20"><path d="M7 4H5v12h2m6-12h2v12h-2M1 10l2-2m-2 2 2 2m16-2-2-2m2 2-2 2M10 2v16"/></symbol>
+  <symbol id="undo" viewBox="0 0 20 20"><path d="M7 5 3 9l4 4M3 9h9a4 4 0 0 1 4 4v2"/></symbol>
+  <symbol id="playIcon" viewBox="0 0 20 20"><path fill="currentColor" stroke="none" d="m6 3 11 7-11 7z"/></symbol>
+  <symbol id="stop" viewBox="0 0 20 20"><path fill="currentColor" stroke="none" d="M5 5h10v10H5z"/></symbol>
+  <symbol id="prev" viewBox="0 0 20 20"><path d="M4 4v12m10-12L6 10l8 6z"/></symbol>
+  <symbol id="next" viewBox="0 0 20 20"><path d="M16 4v12M6 4l8 6-8 6z"/></symbol>
+  <symbol id="editIcon" viewBox="0 0 20 20"><rect x="2" y="4" width="16" height="12" rx="2"/><path d="M2 9h16M2 12h16M8 9v3m4 0v4"/></symbol>
+  <symbol id="homeIcon" viewBox="0 0 20 20"><path d="m2 9 8-7 8 7m-2-1v9h-4v-5H8v5H4V8"/></symbol>
+  <symbol id="settingsIcon" viewBox="0 0 20 20"><path d="M8 2h4l.6 2.6 1.6.9 2.5-.8 2 3.6-1.9 1.7v1.8l1.9 1.8-2 3.4-2.5-.7-1.6.9L12 19H8l-.6-2.8-1.6-.9-2.5.8-2-3.5 1.9-1.8V9L1.3 7.3l2-3.5 2.5.8 1.6-.9z"/><circle cx="10" cy="10" r="2.7"/></symbol>
+  <symbol id="cutIcon" viewBox="0 0 20 20"><path d="M2 4h16v4H2zm0 8h7v4H2zm9 0h7v4h-7z"/></symbol>
+  <symbol id="fusionIcon" viewBox="0 0 20 20"><rect x="1.5" y="7.5" width="4" height="5"/><rect x="14.5" y="7.5" width="4" height="5"/><path d="M5.5 10h2m5 0h2m-4.5-3 3 3-3 3-3-3z"/></symbol>
+  <symbol id="colorIcon" viewBox="0 0 20 20"><circle cx="7" cy="8" r="4.5"/><circle cx="13" cy="8" r="4.5"/><circle cx="10" cy="13" r="4.5"/></symbol>
+  <symbol id="fairlightIcon" viewBox="0 0 20 20"><path d="M3 8v4m3-7v10m4-13v16m4-13v10m3-7v4"/></symbol>
+  <symbol id="deliverIcon" viewBox="0 0 20 20"><path d="M2 12h4l2 2h4l2-2h4v5H2zm8-10v9m-3-3 3 3 3-3"/></symbol>
+  <symbol id="photoIcon" viewBox="0 0 20 20"><rect x="2" y="3" width="16" height="14" rx="1"/><path d="m3 15 5-6 4 4 2-2 3 4"/><circle cx="13" cy="7" r="1"/></symbol>
+  <symbol id="insertIcon" viewBox="0 0 20 20"><path d="M2 11h16v6H2zM10 2v11m-3-5 3 3 3-3"/></symbol>
+</svg>
+<main id="app" aria-label="Cut Room">
+  <header class="top">
+    <span class="brand">Cut Room</span>
+    <button id="poolBtn" class="tool" aria-pressed="true" hidden><svg class="ico" aria-hidden="true"><use href="#film"/></svg>Media Pool</button>
+    <span class="project" id="projectTitle"></span>
+    <span class="spacer"></span>
+    <button id="insBtn" class="tool" aria-pressed="false" hidden><svg class="ico" aria-hidden="true"><use href="#ins"/></svg>Inspector</button>
+    <button id="undoBtn" class="tool" title="Undo timeline edit (⌘Z / Ctrl+Z)" disabled hidden><svg class="ico" aria-hidden="true"><use href="#undo"/></svg>Undo</button>
+  </header>
+  <section id="media" class="media-page" data-workspace="media" aria-label="Media page" hidden></section>
+<div class="work" id="work" data-workspace="edit" hidden>
+<aside class="pool pane" id="pool" aria-label="Media Pool"><div class="pane-head"><span>Media Pool</span><span class="spacer"></span><small id="editCount"></small></div><div class="volume"><svg class="ico"><use href="#folder"/></svg> Master</div><div id="assets" class="assets"></div></aside>
+<section class="main" aria-label="Edit page">
+<div class="monitor-row" id="monitorRow">
+<section id="sourceView" class="view source" aria-label="Source Viewer">
+  <div class="view-title"><small>Source</small><span class="name" id="srcName"></span><time id="srcClock"></time></div>
+  <div class="preview"><figure class="image"><canvas id="sourcePicture" width="640" height="360" role="img"></canvas></figure></div>
+  <div class="transport">
+    <div class="source-scrub"><span id="markedSpan" aria-hidden="true"></span><input id="srcSeek" type="range" min="0" step="1" aria-label="Source position"></div>
+    <div class="controls"><button id="srcBack" aria-label="Previous source frame"><svg class="ico"><use href="#prev"/></svg></button><button id="srcPlay" aria-label="Play source"><svg class="ico"><use href="#playIcon"/></svg></button><button id="srcForward" aria-label="Next source frame"><svg class="ico"><use href="#next"/></svg></button><span class="divider"></span><button id="markIn" aria-label="Mark In" title="Mark In (I)">〔</button><button id="markOut" aria-label="Mark Out" title="Mark Out (O)">〕</button><button id="clearMarks" aria-label="Clear source marks" title="Clear source marks">×</button></div>
+    <div class="marks tc" id="sourceMarks"><span>IN <time id="inMark"></time></span><span>OUT <time id="outMark"></time></span><span><time id="markLength"></time></span></div>
+  </div>
+</section>
+<section class="view timeline-viewer" aria-label="Timeline Viewer"><div class="view-title"><small>Timeline</small><span class="name" id="recordName">Last Service</span><time id="recordClock"></time></div><div class="preview" id="record"><figure class="image"><canvas id="recordA" width="640" height="360" role="img"></canvas><figcaption id="captionA" hidden>Last outgoing <time id="outTime"></time></figcaption></figure><figure class="image" id="incomingView" hidden><canvas id="recordB" width="640" height="360" role="img"></canvas><figcaption>First incoming <time id="inTime"></time></figcaption></figure></div><div class="transport"><input id="recSeek" type="range" min="0" step="1" aria-label="Timeline position"><div class="controls"><button id="recBack" aria-label="Previous timeline frame"><svg class="ico"><use href="#prev"/></svg></button><button id="recPlay" aria-label="Play timeline"><svg class="ico"><use href="#playIcon"/></svg></button><button id="recForward" aria-label="Next timeline frame"><svg class="ico"><use href="#next"/></svg></button></div></div></section>
+<aside class="inspector pane" id="inspector" aria-label="Inspector" hidden>
+  <div class="pane-head">Inspector <span class="spacer"></span><small id="insTrack"></small></div>
+  <div id="insEmpty" class="ins-empty">Select a linked timeline clip.</div>
+  <form class="transform" id="transform" hidden>
+    <span class="tab">Video</span><p id="insName"></p>
+    <fieldset><legend>Transform</legend><label for="zoomField">Zoom</label><input id="zoomField" type="number" min="0.50" max="3.00" step="0.01" inputmode="decimal" value="1.00" required></fieldset>
+    <div class="transform-tools"><button type="button" class="tool" id="cancelZoom">Cancel</button><button type="submit" class="tool command" id="applyZoom">Apply</button></div>
+    <small id="draftStatus" role="status"></small>
+  </form>
+  <form class="transform" id="titleForm" hidden>
+    <span class="tab">Title</span>
+    <fieldset>
+      <legend>Text</legend>
+      <label for="titleField">Title text</label>
+      <input id="titleField" type="text" maxlength="70" required>
+    </fieldset>
+    <div class="transform-tools">
+      <button type="button" class="tool" id="cancelTitle">Cancel</button>
+      <button type="submit" class="tool command" id="applyTitle">Apply</button>
+    </div>
+    <small id="titleDraftStatus" role="status"></small>
+  </form>
+</aside>
+</div>
+<section class="timeline" aria-label="Timeline tracks">
+<nav id="timelineTabs" class="timeline-tabs" aria-label="Open timelines"></nav>
+<div class="timeline-tools">
+  <button class="tool mode" id="selectBtn" aria-label="Selection Mode" aria-pressed="true" title="Selection Mode (A)"><svg class="ico"><use href="#select"/></svg></button>
+  <button class="tool mode" id="trimBtn" aria-pressed="false" title="Trim Edit Mode (T)"><svg class="ico"><use href="#trim"/></svg>Trim Edit</button>
+  <button class="tool mode" id="slipBtn" type="button" aria-pressed="false">Slip</button>
+  <button class="tool mode" id="slideBtn" type="button" aria-pressed="false">Slide</button>
+  <span class="divider"></span>
+  <button id="insertBtn" class="tool" title="Insert the marked source at the active timeline playhead (F9)" aria-keyshortcuts="F9"><svg class="ico"><use href="#insertIcon"/></svg>Insert</button>
+  <span class="spacer"></span>
+  <button id="cutBtn" class="tool" title="Select Signal Deck → Platform roll">Go to Cut</button>
+  <button id="compareBtn" class="tool" aria-pressed="false" disabled title="Keep the two trim frames in the Timeline Viewer">2-Up</button>
+  <button id="dissolveBtn" class="tool" type="button" hidden>Add Cross Dissolve</button>
+</div>
+<div class="timeline-grid"><span class="axis-label tc">24p</span><canvas id="axis" class="axis" aria-label="Timeline ruler"></canvas><div class="track-heads" aria-hidden="true"><div class="track-head"><b>V2</b><small>Titles</small></div><div class="track-head"><b>V1</b><small>Picture</small></div><div class="track-head"><b>A1</b><small>Location</small></div><div class="track-head"><b>A2</b><small>Rail bed</small></div></div><div class="tracks" id="tracks"><div class="row" id="titles"></div><div class="row" id="video"><div id="trimTip" class="tip tc" hidden></div></div><div class="row" id="audio"></div><div class="row" id="bed"></div><div id="playhead" class="playhead" aria-hidden="true"></div></div></div>
+<div class="tl-status"><output id="status" role="status"></output><span class="spacer"></span><time id="duration" title="Timeline duration"></time><span class="step" id="step" hidden><button id="less" aria-label="Trim one frame earlier" title="Trim one frame earlier (,)">−</button><button id="more" aria-label="Trim one frame later" title="Trim one frame later (.)">+</button></span></div>
+</section></section></div>
+  <footer class="footer">
+    <nav id="workspaceNav" aria-label="Workspaces"></nav>
+    <div class="project-tools">
+      <button id="projectManagerBtn" class="tool" aria-label="Project Manager" aria-haspopup="dialog" title="Project Manager"><svg class="ico" aria-hidden="true"><use href="#homeIcon"/></svg></button>
+      <button id="projectSettingsBtn" class="tool" aria-label="Project Settings" aria-haspopup="dialog" aria-keyshortcuts="Shift+9" title="Project Settings (Shift+9)"><svg class="ico" aria-hidden="true"><use href="#settingsIcon"/></svg></button>
+    </div>
+  </footer>
+</main>
+<dialog id="projectManager" class="resolve-dialog library-dialog" aria-labelledby="managerTitle">
+  <header class="dialog-top">
+    <button type="button" class="dialog-close" data-close aria-label="Close Project Manager">×</button>
+    <h1 id="managerTitle">Project Manager</h1>
+  </header>
+  <div id="localLibrary">
+    <div class="library-tabs"><span><svg class="ico" aria-hidden="true"><use href="#folder"/></svg>Local</span></div>
+    <div class="library-path">Projects / Local Project Library</div>
+    <div id="projectTiles" class="project-tiles" aria-label="Local projects"></div>
+    <div class="dialog-actions">
+      <button class="dialog-button" id="newProjectBtn" type="button">New Project</button>
+      <button class="dialog-button primary" id="openProject" type="button">Open</button>
+    </div>
+  </div>
+  <form id="newProjectForm" method="dialog" hidden>
+    <div class="project-name-field">
+      <label for="newProjectName">Project name</label>
+      <input id="newProjectName" name="name" type="text" maxlength="80" required>
+    </div>
+    <div class="dialog-actions">
+      <button class="dialog-button" id="cancelNewProject" type="button">Cancel</button>
+      <button class="dialog-button primary" type="submit">Create</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="projectSettings" class="resolve-dialog settings-dialog" aria-labelledby="settingsTitle">
+  <header class="dialog-top"><h1 id="settingsTitle"></h1></header>
+  <form id="settingsForm" method="dialog">
+    <div class="settings-content">
+      <aside class="settings-categories" aria-label="Settings category"><span>Master Settings</span></aside>
+      <section class="timeline-format" aria-labelledby="formatTitle">
+        <h2 id="formatTitle">Timeline Format</h2>
+        <div class="format-fields">
+          <label for="projectResolution">Timeline resolution</label>
+          <select id="projectResolution" name="resolution">
+            <option value="1920x1080">1920 × 1080 HD</option>
+            <option value="1280x720">1280 × 720 HD</option>
+            <option value="640x360">640 × 360</option>
+          </select>
+          <span>Pixel aspect ratio</span><output>Square</output>
+          <span>Timeline frame rate</span><output>24 frames per second</output>
+          <span>Playback frame rate</span><output>24 frames per second</output>
+          <span>Timeline start timecode</span><output class="tc">01:00:00:00</output>
+        </div>
+      </section>
+    </div>
+    <div class="dialog-actions">
+      <button class="dialog-button" type="button" data-close>Cancel</button>
+      <button class="dialog-button primary" type="submit">Save</button>
+    </div>
+  </form>
+</dialog>
+</body>
+</html>

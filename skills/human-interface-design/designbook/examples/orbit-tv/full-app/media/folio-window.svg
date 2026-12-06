@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1100">
+  <defs><linearGradient id="wall" x2="1" y2="1"><stop stop-color="#25323a"/><stop offset="1" stop-color="#61514a"/></linearGradient><linearGradient id="glass" x2="0" y2="1"><stop stop-color="#e1b888"/><stop offset="1" stop-color="#606f71"/></linearGradient></defs>
+  <path fill="url(#wall)" d="M0 0h900v1100H0z"/>
+  <path fill="#7f7370" d="M75 0h60v1100H75zM713 0h37v1100h-37z" opacity=".4"/>
+  <path fill="#171c20" d="M211 255h480v596H211z"/>
+  <path fill="url(#glass)" d="M242 287h418v522H242z"/>
+  <path fill="#405255" d="m242 651 82-22 19-84 63 6 16 70 29-19 28 14 33-63 48-4 17 66 83-16v210H242z"/>
+  <path fill="#1c2629" d="M437 285h32v533h-32zM239 501h421v22H239z"/>
+  <path fill="#8d7562" d="M176 818h549v24H176z"/>
+  <path fill="#dca67b" opacity=".36" d="m476 530 169 0-164 267 0-24 115-227-69 0-50 71z"/>
+  <path fill="#c8aa80" d="M292 690h9v15h-9zm73-97h8v14h-8zm171 37h10v14h-10zm45 57h10v15h-10zm52-53h9v15h-9z"/>
+</svg>

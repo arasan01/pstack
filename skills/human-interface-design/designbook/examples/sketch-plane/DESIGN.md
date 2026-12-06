@@ -1,228 +1,99 @@
 ---
 version: alpha
-name: Sketch Plane
-description: Inspect a bracket, edit its source sketch, and check horizontal bore fit.
+name: Drafting Slate
+description: Inspect and edit a projected face, then prepare a scaled drawing on paper.
 colors:
-  primary: "#3B37BD"
-  sheet: "#FFFFFF"
-  drawing: "#F8F9FC"
-  chrome: "#F5F6F8"
-  feature-bar: "#ECEEF4"
-  viewport: "#E6ECEF"
-  face: "#B8CBD4"
-  reverse-face: "#A5BBC6"
-  selected-face: "#A5ABD0"
-  separator: "#D7DAE2"
-  field-border: "#7D8594"
-  stock-light: "#F4F6FB"
-  stock-shade: "#D3DAE8"
-  bevel-light: "#FFFFFF"
-  bevel-shade: "#96A2B9"
-  bore-shade: "#7E8AA1"
-  contour: "#292E3C"
-  reference-line: "#606B7E"
-  request-line: "#535C6B"
-  text: "#1D2028"
-  secondary: "#535C6B"
-  quiet: "#646C7A"
-  preview: "#EEEDFF"
-  gauge: "#E4F1E9"
-  gauge-limit: "#38745E"
-  match: "#1F5E48"
-  editor: "#F5F6F8"
-  error: "#9B3523"
-  focus: "#0069C8"
+  primary: "#8DC6ED"
+  chrome: "#2D3744"
+  panel: "#364352"
+  edge: "#4B5767"
+  ink: "#E2E8EF"
+  model: "#242A2F"
+  face-edge: "#A5ADB5"
+  face-selected: "#AAE8FF"
+  face-target: "#C5F4FF"
+  focus: "#8DD9FF"
+  picked-point: "#F9CE76"
+  command: "#394657"
+  status: "#263240"
+  status-ink: "#CAD6E4"
+  paper-surround: "#555B62"
+  paper-viewport-edge: "#292E34"
+  paper-printable-edge: "#7F8B98"
 typography:
-  interface:
-    fontFamily: system-ui, sans-serif
-    fontSize: 13px
+  workspace:
+    fontFamily: '"Segoe UI", Tahoma, Arial, sans-serif'
+    fontSize: 12px
     fontWeight: 400
-    lineHeight: 1.4
-  document-title:
-    fontFamily: system-ui, sans-serif
-    fontSize: 15px
-    fontWeight: 650
-    letterSpacing: -0.015em
-  annotation:
-    fontFamily: ui-monospace, SFMono-Regular, Consolas, monospace
-    fontSize: 11px
-  measurement:
-    fontFamily: ui-monospace, SFMono-Regular, Consolas, monospace
-    fontSize: 11px
-    fontWeight: 700
-  applied-width:
-    fontFamily: ui-monospace, SFMono-Regular, Consolas, monospace
-    fontSize: 17px
-    fontWeight: 700
-  width-preview-label:
-    fontFamily: system-ui, sans-serif
-    fontSize: 11px
-    fontWeight: 600
-  fit-verdict:
-    fontFamily: system-ui, sans-serif
-    fontSize: 13px
-    fontWeight: 650
+    lineHeight: 1.3
+  command:
+    fontFamily: Consolas, monospace
+    fontSize: 12px
+    fontWeight: 400
 spacing:
-  toolbar-min-height: 43px
-  toolbar-command-height: 34px
-  feature-bar-min-height: 41px
-  camera-control-height: 32px
-  fit-strip-min-height: 43px
-  contour-stroke: 2px
-  projection-stroke: 0.9px
-  dimension-stroke: 1.25px
-  gauge-stroke: 1.25px
-  drag-target-width: 32px
-  width-button-height: 36px
-  touch-control-height: 44px
-  editor-control-height: 36px
-  selector-height: 32px
+  compact-ribbon-height: 75px
+  compact-ribbon-icon: 26px
+  status-height: 30px
+  paper-viewport-hit-stroke: 12px
 rounded:
-  width-button: 8px
-  reference-selector: 8px
+  tool: 2px
+  input: 2px
 components:
-  drawing-sheet:
-    backgroundColor: "{colors.drawing}"
-    textColor: "{colors.text}"
-    typography: "{typography.interface}"
-  feature-bar:
-    backgroundColor: "{colors.feature-bar}"
-    textColor: "{colors.text}"
-    height: "{spacing.feature-bar-min-height}"
-  sketch-action:
-    backgroundColor: "{colors.text}"
-    textColor: "{colors.sheet}"
-    rounded: "{rounded.width-button}"
-    height: "{spacing.camera-control-height}"
-  camera-control:
-    backgroundColor: "{colors.sheet}"
-    textColor: "{colors.text}"
-    rounded: "{rounded.width-button}"
-    height: "{spacing.camera-control-height}"
-  part-viewport:
-    backgroundColor: "{colors.viewport}"
-  part-face:
-    backgroundColor: "{colors.face}"
-  reverse-face:
-    backgroundColor: "{colors.reverse-face}"
-  selected-face:
-    backgroundColor: "{colors.selected-face}"
-  bracket-profile:
-    backgroundColor: "{colors.stock-light}"
-  request-label:
-    typography: "{typography.annotation}"
-  width-button:
-    backgroundColor: "{colors.sheet}"
-    textColor: "{colors.primary}"
-    typography: "{typography.applied-width}"
-    rounded: "{rounded.width-button}"
-    height: "{spacing.width-button-height}"
-  width-preview:
-    backgroundColor: "{colors.preview}"
-    textColor: "{colors.primary}"
-    typography: "{typography.width-preview-label}"
-    rounded: "{rounded.width-button}"
-  command-bar:
-    backgroundColor: "{colors.chrome}"
-    height: "{spacing.toolbar-min-height}"
-  drafting-toggle:
-    textColor: "{colors.text}"
-    rounded: "{rounded.width-button}"
-    height: "{spacing.toolbar-command-height}"
-  target-window:
-    backgroundColor: "{colors.gauge}"
-  pitch-span:
-    typography: "{typography.measurement}"
-    textColor: "{colors.text}"
-  fit-match:
-    textColor: "{colors.match}"
-    typography: "{typography.fit-verdict}"
-  fit-miss:
-    textColor: "{colors.error}"
-    typography: "{typography.fit-verdict}"
-  numeric-editor:
-    backgroundColor: "{colors.editor}"
-    textColor: "{colors.text}"
-    rounded: "{rounded.width-button}"
-  apply-width:
-    backgroundColor: "{colors.text}"
-    textColor: "{colors.sheet}"
-    rounded: "{rounded.width-button}"
-  numeric-error:
-    textColor: "{colors.error}"
-  reference-selector:
-    backgroundColor: "{colors.sheet}"
-    textColor: "{colors.text}"
-    rounded: "{rounded.reference-selector}"
-    height: "{spacing.selector-height}"
-  editor-hint:
-    textColor: "{colors.quiet}"
+  model-stage:
+    backgroundColor: "{colors.model}"
+  command-area:
+    backgroundColor: "{colors.command}"
+    textColor: "{colors.ink}"
+    typography: "{typography.command}"
+  status-strip:
+    backgroundColor: "{colors.status}"
+    textColor: "{colors.status-ink}"
+  paper-layout:
+    backgroundColor: "{colors.paper-surround}"
 ---
 
-# Sketch Plane
+# Drafting Slate
 
 ## Overview
 
-Use [Sketch Plane in Interface Studio](../index.html#app=sketch-plane) to fit an angle bracket to a mating plate. Mechanical designers use the solid to inspect faces and bores. They edit the generating sketch to change the width. The origin and bore H1 stay fixed. Bore H2 follows the right edge. Only the horizontal distance between bore centers determines fit.
+In [standalone Sketch Plane](experience/index.html), a drafter can inspect and edit a bracket face, then place a measured view on a scaled drawing. [Autodesk AutoCAD 2027.1 documentation](https://help.autodesk.com/cloudhelp/2027/ENU/AutoCAD-GettingStarted/files/GUID-5B6347C1-B458-4336-AB2A-C16AF161B755.htm) is the workflow reference. The dark model view and bright paper distinguish the two work areas. Compact tools, a monospaced command line, and narrow face outlines leave room for the geometry.
 
 ## Colors
 
-Use cool gray for the command bar and fit strip. Set the steel blue part against a lighter viewport. Use a darker edge and a brighter face to identify depth. Give the selected face or bore a stronger outline and report its name in the feature bar. Keep the keyboard focus outline separate.
-
-Draw the sketch profile in satin gray on a near-white drawing. Reserve indigo for the moving edge and width dimension. Mark the requested endpoint with a gray dashed line when Snap places the edge elsewhere. Use green for the tolerance limits and rust for a signed miss or rejected input. Draw a 2 px dashed blue focus outline with a 2 px offset on controls.
+Reserve the darkest area for `#stage`, the model view. Use a light edge on an ordinary face and cyan on a selected one (`.face.selected`). `.face.target` uses a brighter, thicker edge when the face owns the active command. Keep amber for a picked measurement point, not a selected face. Use a separate 2 px inset focus ring on the active control. In paper space, keep the viewport boundary solid and the printable margin dashed. Do not reuse the face accent for regular page marks.
 
 ## Typography
 
-Use system sans serif for commands and monospace for dimensions. Set the width value at 17 px and the rail readings at 11 px. Use smaller type for the width unit. Separate the **Preview** label from the number with a rule. Keep **Diagonal** smaller than **ΔX** and outside the fit verdict.
+Use the 12 px system stack in `workspace.css` for tools, tabs, and the Inspector. Set the command area in Consolas or the local monospace fallback. Its light text on the command backing has 7.78:1 contrast. The status text on `#status` has 8.84:1. Keep `mm` visible when entering a command distance or reporting a model dimension.
 
 ## Layout
 
-The Studio window title identifies the tool. Inside the window, put width history beside the drafting toggles. Keep the linked feature and its action together above one viewport. Start with the part and its view controls. Replace the part with its normal projection after **Edit Sketch 01**. Put the plate selector and tolerance below both views.
-
-In Part, reserve a comparison strip below the scrollable viewport. Keep the selected plate, measured ΔX, and fit verdict on the same line at 320 × 360 CSS px. Put the tolerance and diagonal on a quieter second line. At shorter heights, let the view and comparison strip scroll together. Do not cover the part with readouts.
-
-Reserve a lane beside the sketch dimension for the request editor. Opening the editor does not move the origin or bore projections. Stack a solid measured rail and a dashed mating rail below the bracket. Start both rails on H1 and use the same scale. Size the scale to the 40 to 90 mm envelope, not the current width.
-
-Wrap controls and allow vertical scroll in a short window. Keep the origin and H1 visible when the drawing narrows. Abbreviate **H1 · Fixed** to **H1** when the full label would reach the shoulder. Keep the H1 projection and the accessible description of the fixed bore. **Constraints** hides the diameter and height annotations without hiding the datum or bore labels.
+Put the ribbon and drawing tabs above the model and the command line and model or paper tabs below. Keep the view cube and camera controls on the model. Keep the face name and layer near the lower edge, apart from the command prompt. At 580 px and below, the ribbon is 75 px high and scrolls across groups. The navigation widget scales to 73%. At 390 × 844 the model measured 390 by 591 px with the command area and status strip visible. The Properties palette overlays the right side at that width. It does not replace the model or change the active drawing.
 
 ## Elevation & Depth
 
-Use [directional light and flat measurement marks](../../../visual-design/material-light.md#choose-which-parts-need-material). In Part, the stepped outline extends through 8 mm of stock. Shade the vertical faces and bore walls separately. Move the near rim, far opening, and walls together as the part turns. Allow selection of visible face or bore material. An empty ray through a bore does not select a hidden surface.
-
-In Sketch, light the top and left edges. Shade the lower edge and shoulder. Keep the bevel inside the contour and limit it to 6 CSS px. This relief does not represent another dimension. Leave the drafting marks in the sketch plane.
-
-Keep the dimensions, axes, projections, and pitch rails in the same flat drawing. Place the indigo moving edge and grip over the stock relief and reference marks. Turn each tolerance cap away from its limit so the cap stays visible without widening the interval. In forced colors, remove the relief and retain the line patterns, grip shapes, labels, and focus outline.
+The model uses projected contours, face shading, and grid lines to show depth. The source profile and reference geometry support inspection without looking like solid faces. Section inspection changes the displayed cut, not the solid's saved dimensions. Paper space uses a drop shadow on `.sp-sheet` against the gray surround to separate the page from the workspace. It has its own printable margin and model viewport.
 
 ## Shapes
 
-Mark the origin with an open circle. At the moving corner, use an outlined 8 px square for the committed width and a filled 10 px diamond for a draft. Give both states the same 32 px wide invisible edge target. Use an 8 px radius for controls. Use 44 px targets for touch controls and leave a scroll lane beside the spatial viewport.
-
-Capture horizontal touch adjustments only inside the edge target. Keep the surrounding drawing available for vertical scrolling.
+Use 2 px radii on the tools and input fields in `workspace.css`. Use the view cube for orientation and a crosshair for picking, with grab and grabbing states for camera gestures. In `paper.css`, the 1 px viewport boundary has a transparent 12 px hit stroke. Preserve that difference between the mark and the target.
 
 ## Motion & Micro-interaction
 
-Move the right edge, H2, and the measured rail endpoint together. Follow the pointer directly during a drag or orbit. For discrete width changes, move the geometry over 140 ms. When a new change interrupts the motion, start at the position on screen. With reduced motion, place the geometry at the new position without animation. The origin, H1, and mating rail do not move in a width edit.
-
-Enter or pointer release commits one width change. Escape discards only the width draft. After numeric entry, return focus to the width dimension. If Studio hides or deactivates the window, release pointer capture and cancel the width drag. Keep the numeric draft, width history, selection, and preferences. Do not move focus in response to Studio.
-
-Keep the last 3D orientation and scale on return to the part. **View** changes orientation. **Fit view** resets magnification without rotating the part. Neither operation enters width history.
+Orbit changes the projected outline but leaves face height and Undo unchanged. On **Presspull**, show the active face and update the shape when the operator enters a distance. End the command without another geometry change. Undo restores shape at the current camera angle. Keep that distinction when the motion preference is set to reduce. The camera redraw is input feedback, not a transition that delays selection.
 
 ## Voice & Content Strategy
 
-Name the selected entity and link it to **Extrude 01**. Use **Edit Sketch 01** to enter the editor and **Part & measure** to return. Label the measured and mating rails separately, even when their values match. Use "Pitch matches" for a match and a signed distance for a miss. Keep rejected text in the field and show the valid range beside it.
+Identify selected objects by face and layer, such as **Top face · SOLID**. In the command area, name the command, the distance applied, and the resulting size. For example, the command reports **PRESSPULL +6 mm · Height 36 mm. Enter to end.** Keep cursor coordinates in the status strip so they cannot be read as the edited length.
 
 ## Components
 
-- **Part viewport.** Drag to orbit and tap or click a visible face, bore wall, or rim. With keyboard focus in the viewport, use arrows to orbit, Shift plus arrows to aim, and Enter to select. Use the view menu to recover a standard orientation. Keep the paint order and pick order the same.
-- **Measure X.** Identify H1 and H2 on the solid and draw their projections to the common X span. Keep these marks separate from the selected face outline. Do not draw bore locators through a side face in an edge-on view.
-- **Width dimension.** Show the committed width as **W** and the proposed geometry as **W′ Preview**. Draw a dashed request endpoint only when Snap changes the proposed width. Changing Snap alone does not change the committed width.
-- **Bore projection.** Extend H1 to both rails and H2 to the measured rail. Move the measured endpoint with H2. Use a short leader to connect the H2 label to its bore without breaking the right edge.
-- **Tolerance window.** Center the window at H1 plus the selected mating pitch. Draw the ±0.5 mm limits to scale. Changing the plate moves the mating rail endpoint, not the bracket.
-- **Exact editor.** Put the requested value in the field and the pre-edit width beside the range. Show the snapped width on the dimension, not in the request field. Fill only the apply button with dark ink within the editor. Preserve the error border and focus outline when both apply.
+- **Projected face.** In `viewport.js`, each selectable SVG face carries its `data-face` and `data-layer`. A camera change recalculates the path. The selection uses a 1.9 px `face-selected` edge (`#AAE8FF`). The command target uses a 2.5 px `face-target` edge (`#C5F4FF`). Keep the identity linked to the layer and command feedback even as the face changes position on screen.
+- **Command area.** `.command` holds the named prompt, the editable value, and the result. Keep the draft separate from the committed geometry. The distance field can take an exact typed value without dragging a face. Undo updates the bracket and the command result, without moving the view cube.
+- **Paper drawing.** `.sp-printable`, `.sp-viewport-boundary`, and `.sp-viewport-target` distinguish the printable margin, the model window on paper, and its hit area. Use `paper-viewport-edge` (`#292E34`) for the model window. The page and plot preview use drawing scale rather than the on-screen size of the model.
 
 ## Do's and Don'ts
 
-- Keep the origin, the width, and both pitch rails in the same drawing.
-- Show the requested 77 mm and applied 66 mm beside the 75 mm preview. Give measured ΔX of 58 mm its own solid rail. Keep the selected 58 mm mating pitch on the dashed rail. Treat the 59.44 mm diagonal as supplemental.
-- Do not magnify the tolerance window at narrow widths. Keep the signed verdict available when the limits are too close to read by position.
-- Keep camera changes, Snap, plate choice, and constraint visibility out of width history. One Undo after committing 75 mm restores the original 66 mm.
+- Keep object identity and measurements stable across a camera move, drawing switch, and return. Change dimensions only through a model command.
+- Don't use the same cue for a hovered face, the command target, keyboard focus, and a point picked for measurement.
+- Keep the plan, section, and paper sheet separate. This local format and vector output do not imply DWG compatibility or a general CAD geometry engine.

@@ -1,0 +1,151 @@
+#shader-dock {
+  container-type: inline-size;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+}
+.shader-workbench {
+  display: grid;
+  grid-template-columns: minmax(140px, 1fr) minmax(0, 5fr);
+  min-height: 100%;
+  color: #dedee0;
+  background: var(--dock, #282828);
+  font-size: 12px;
+}
+.shader-resources {
+  border-right: 1px solid var(--edge, #3a3a3a);
+  padding: 5px;
+}
+#shader-resource {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  width: 100%;
+  min-height: 38px;
+  padding: 5px 7px;
+  text-align: left;
+}
+#shader-resource svg { flex: none; margin-top: 2px; color: #9ac4ff; }
+#shader-resource strong, #shader-resource small { display: block; line-height: 1.35; }
+#shader-resource small { color: #c1c5cc; font-size: 11px; }
+#shader-resource[aria-pressed="true"] { background: #39495e; }
+.shader-empty { align-self: start; margin: 12px; color: var(--muted, #b0afb3); }
+.shader-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(242px, 1fr);
+  min-width: 0;
+}
+.shader-source-pane {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border-right: 1px solid var(--edge, #3a3a3a);
+}
+.shader-source-tab, .shader-parameters-head {
+  display: flex;
+  min-height: 29px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 3px 8px;
+  background: var(--bar, #292929);
+}
+.shader-source-tab > span, #shader-target { color: var(--muted, #b0afb3); }
+.shader-parameters-head h3 { margin: 0; font-size: inherit; }
+#shader-source {
+  flex: 1;
+  min-height: 86px;
+  max-height: 168px;
+  overflow: auto;
+  margin: 0;
+  padding: 5px 8px 5px 0;
+  color: #e1e4eb;
+  background: #1b1c1f;
+  font: 11px/1.46 ui-monospace, SFMono-Regular, Consolas, monospace;
+  tab-size: 4;
+}
+#shader-source:focus-visible { outline: 2px solid var(--blue, #83b7ff); outline-offset: -2px; }
+.shader-line { display: block; min-height: 1.46em; }
+.shader-line-number {
+  position: sticky;
+  left: 0;
+  display: inline-block;
+  width: 3em;
+  margin-right: .65em;
+  padding-right: .65em;
+  background: #202124;
+  color: #abadb6;
+  text-align: right;
+  user-select: none;
+}
+.shader-language-token { color: #f7a4b8; }
+.shader-output-token { color: #9cc9ff; }
+.shader-parameters { min-width: 0; }
+#shader-controls { padding: 3px 7px 0; }
+.shader-field {
+  display: grid;
+  grid-template-columns: 62px minmax(0, 1fr);
+  align-items: center;
+  gap: 5px;
+  min-height: 32px;
+  padding: 2px 4px;
+  background: #2d2d2d;
+}
+.shader-field + .shader-field { border-top: 1px solid #373737; }
+.shader-tint-control, .shader-emission-control {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+#shader-tint-picker {
+  flex: 0 0 38px;
+  width: 38px;
+  height: 25px;
+  padding: 0 2px;
+  cursor: pointer;
+}
+#shader-tint { width: 9ch; height: 25px; font-family: ui-monospace, monospace; }
+#shader-tint[aria-invalid="true"] { border-color: #ed9e9b; }
+#shader-emission {
+  appearance: auto;
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  height: 24px;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--blue, #83b7ff);
+}
+#shader-emission-value { flex: 0 0 4ch; text-align: right; }
+#shader-emission-value, #shader-saved { font: 11px ui-monospace, monospace; }
+.shader-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 0 0;
+}
+.shader-actions button { min-height: 27px; padding: 3px 7px; background: #3a3a3a; }
+.shader-actions button#shader-apply:not(:disabled) { color: #f1f6ff; background: #3d5677; }
+.shader-actions button#shader-apply:hover:not(:disabled) { background: #4b678b; }
+.shader-applied { line-height: 1.25; padding-left: 4px; }
+.shader-applied > span { display: block; }
+.shader-applied > span:first-child { color: var(--muted, #b0afb3); font-size: 11px; }
+.shader-note { margin: 0; padding: 4px 8px; color: var(--muted, #b0afb3); font-size: 11px; }
+#shader-state { padding-inline: 4px; }
+.shader-parameters:has(#shader-tint[aria-invalid="true"]) #shader-state { color: #ffc0bd; }
+
+@container (max-width: 660px) {
+  .shader-workbench { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+  .shader-resources { border-right: 0; border-bottom: 1px solid var(--edge, #3a3a3a); }
+  #shader-resource { width: fit-content; min-height: 30px; align-items: center; }
+  #shader-resource svg { margin: 0; }
+  #shader-resource span { display: flex; align-items: baseline; flex-wrap: wrap; gap: 3px 8px; }
+}
+@container (max-width: 500px) {
+  .shader-workspace { grid-template-columns: minmax(0, 1fr); align-content: start; }
+  .shader-source-pane { border-right: 0; border-bottom: 1px solid var(--edge, #3a3a3a); }
+  #shader-source { max-height: 105px; }
+  .shader-actions button { min-height: 33px; }
+}

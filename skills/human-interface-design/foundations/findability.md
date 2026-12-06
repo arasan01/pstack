@@ -2,13 +2,15 @@
 
 Someone wants to find the cafe receipts from a trip. The scanner named every image `Receipt.jpg`, so a filename search cannot tell the receipts apart. Before you show the interface, ask what the person remembers: the merchant, approximate date, total, folder, or how the paper looked. Use those clues to decide what people can search for and what each result shows.
 
-![Two Juniper Cafe receipts with the same filename, distinguished by amount and date in a filtered Inbox](../assets/library/find.webp)
+![Earlier receipt study showing two Elm originals with the same amount and date but different printed times and receipt numbers](../assets/library/find.webp)
 
-Both results show the merchant the user searched for. The dates distinguish the May 12 receipt from the May 14 receipt, and the amounts are more useful here than the file extension. The selection count, folder, and query identify the scope of the next command. For a photographer choosing a frame by composition, show a thumbnail large enough to distinguish a gesture. Choose the preview based on what users need to tell apart.
+In this earlier interface, the left register uses merchant, date, and amount to distinguish the Juniper receipts. For the Elm pair in the preview, only the printed times and receipt numbers distinguish the purchases. Choose the preview based on what users need to tell apart. For a photographer comparing frames, show thumbnails large enough to distinguish a gesture.
 
 ## Map places, objects, views, and actions before drawing navigation
 
-| Question | Receipt example | Consequence |
+Use the earlier two-folder example to separate the object, view, and action:
+
+| Question | Two-folder example | Consequence |
 | --- | --- | --- |
 | Where does an object live? | A receipt lives in either **Inbox** or **Expenses**, never both. | After a move, look for the same receipt in **Expenses**. |
 | How else can users find it? | Users can search by merchant and date. | A filter changes which receipts appear. It does not move them. |
@@ -32,4 +34,4 @@ In a larger library, ask one participant to find a receipt by merchant and exact
 
 On a phone, store the query, selected item IDs, list anchor, and previewed item separately before opening the detail view. When the user goes back, restore the filtered list at a recognizable position. On a tablet or desktop, update the adjacent preview pane without replacing the list. Opening a preview must not add the item to a bulk move. If a selected item disappears, return focus to a remaining item or a useful list control. Explain what changed.
 
-Interrupt the task to insert an item at the top, remove an item, and change the sort order. Include two items with identical filenames. At confirmation, check the exact merchant and date, not the row index or selection count. [Run the receipt-library study](../designbook/receipt-library.md).
+Interrupt a confirmation by inserting an item at the top, removing an item, or changing the sort order. Include items with the same filename. Check the exact record rather than its row index or the selection count. In the [current Receipt library walkthrough](../designbook/receipt-library.md), compare the printed evidence and recover an exact item ID from the submission history.

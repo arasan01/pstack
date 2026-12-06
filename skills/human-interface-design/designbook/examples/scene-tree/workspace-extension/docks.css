@@ -1,0 +1,11 @@
+#bottom-panel:has(> .study-workspace-dock:not([hidden])) {
+  grid-template-rows: minmax(0, 1fr);
+  min-height: 0;
+  height: clamp(156px, 36dvh, 320px);
+}
+.study-workspace-dock { min-width: 0; min-height: 0; overflow: auto; }
+.bottom-strip { flex-wrap: wrap; }
+@media (max-width: 640px) {
+  .bottom-strip .version { display: none; }
+  .bottom-strip button { padding-inline: 5px; }
+}

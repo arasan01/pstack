@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Split Clock</title>
+  <link rel="preload" as="image" href="media/maya-recent-thumb.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="media/leo-meet-thumb.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="media/maya-baseline-thumb.webp" fetchpriority="high">
+  <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="timing.css">
+  <link rel="stylesheet" href="coaching.css">
+  <script defer src="../../studio/app-bridge.js"></script>
+  <script defer src="fixtures.js"></script>
+  <script defer src="core.js"></script>
+  <script defer src="library.js"></script>
+  <script defer src="timing.js"></script>
+  <script defer src="coaching.js"></script>
+</head>
+<body>
+  <svg class="sc-symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-learn" viewBox="0 0 24 24"><path d="M4 5.5c3-.7 5.7-.1 8 1.6 2.3-1.7 5-2.3 8-1.6v13c-3-.7-5.7-.1-8 1.6-2.3-1.7-5-2.3-8-1.6zM12 7v13"/></symbol>
+    <symbol id="icon-record" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.8" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="icon-gallery" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 5v14m8-14v14M4 10h4m8 0h4M4 14h4m8 0h4"/></symbol>
+    <symbol id="icon-settings" viewBox="0 0 24 24"><path d="M10.2 3.8h3.6l.4 2.4 2 .9 2-1.4 2.5 2.5-1.4 2 .9 2 2.4.4v3.6l-2.4.4-.9 2 1.4 2-2.5 2.5-2-1.4-2 .9-.4 2.4h-3.6l-.4-2.4-2-.9-2 1.4-2.5-2.5 1.4-2-.9-2-2.4-.4v-3.6l2.4-.4.9-2-1.4-2L5.8 5.7l2 1.4 2-.9z" transform="translate(2 0) scale(.83)"/><circle cx="12" cy="12" r="2.6"/></symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.7"/><path d="m15 15 4.5 4.5"/></symbol>
+    <symbol id="icon-actions" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8 12h.1m3.8 0h.1m3.9 0h.1" stroke-width="2.4"/></symbol>
+    <symbol id="icon-play" viewBox="0 0 24 24"><path d="m9 5 11 7-11 7z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="icon-camera" viewBox="0 0 24 24"><rect x="3.5" y="6.5" width="12" height="11" rx="2"/><path d="m16 10 4.5-2.5v9L16 14"/></symbol>
+  </svg>
+
+  <main class="sc-views">
+    <section id="learn" class="sc-view" aria-label="Learn" hidden></section>
+    <section id="record" class="sc-view" aria-labelledby="record-title" hidden>
+      <header class="sc-bar"><span></span><h1 id="record-title" tabindex="-1">Record</h1><span></span></header>
+      <div class="sc-record">
+        <div class="sc-camera">
+          <video id="camera-preview" playsinline muted hidden></video>
+          <div id="camera-guide">
+            <svg class="sc-camera-icon" aria-hidden="true"><use href="#icon-camera"/></svg>
+            <strong>Set up at poolside</strong>
+            <span>Frame the start signal and both walls if possible. Keep the swimmer and lane in view.</span>
+          </div>
+          <div id="camera-frame-guide" class="sc-frame-guide" aria-hidden="true" hidden><i></i><i></i><i></i><i></i></div>
+          <output id="camera-clock" aria-live="off" hidden>0:00</output>
+          <div id="camera-marks" class="sc-camera-marks" role="group" aria-label="Live race marks" hidden>
+            <button type="button" data-live-mark="turn" aria-label="Turn (lap wall)">Turn</button>
+            <div>
+              <button type="button" data-live-mark="start" aria-label="Start (race signal)">Start</button>
+              <button type="button" data-live-mark="stroke">Stroke</button>
+              <button type="button" data-live-mark="finish">Finish</button>
+            </div>
+          </div>
+        </div>
+        <div class="sc-record-controls">
+          <p id="camera-status" role="status">The camera is off. The browser will ask for access when you open it. Video only; no microphone is requested.</p>
+          <p id="camera-mark-status" role="status" hidden></p>
+          <button type="button" class="sc-primary" id="camera-open">Open camera</button>
+          <button type="button" class="sc-primary sc-capture" id="camera-start" hidden>Start recording</button>
+          <button type="button" class="sc-primary sc-capture" id="camera-stop" hidden>Stop recording</button>
+          <button type="button" class="sc-secondary" id="camera-close" hidden>Close camera</button>
+          <button type="button" class="sc-secondary" id="record-import">Import video</button>
+          <button type="button" class="sc-link" id="record-queue">Local queue</button>
+        </div>
+      </div>
+    </section>
+    <section id="gallery" class="sc-view" aria-labelledby="gallery-title" hidden>
+      <header class="sc-bar">
+        <button type="button" class="sc-link sc-leading" id="gallery-groups">Groups</button>
+        <h1 id="gallery-title" tabindex="-1">Gallery</h1>
+        <button type="button" class="sc-link sc-trailing" id="gallery-swimmers">Swimmers</button>
+      </header>
+      <div class="sc-gallery-tools">
+        <label class="sc-search">
+          <svg aria-hidden="true"><use href="#icon-search"/></svg>
+          <input type="search" id="gallery-search" aria-label="Search videos" placeholder="Search videos">
+        </label>
+        <div class="sc-library-bar">
+          <div class="sc-library-heading"><strong>My Videos</strong><span id="gallery-count" role="status"></span></div>
+          <div id="gallery-scope" class="sc-scope"></div>
+          <button type="button" class="sc-link" id="gallery-filter">Filter</button>
+        </div>
+      </div>
+      <div id="gallery-list" class="sc-library-list"></div>
+      <div class="sc-gallery-bottom"><button type="button" id="gallery-actions"><svg aria-hidden="true"><use href="#icon-actions"/></svg>Actions</button></div>
+    </section>
+    <section id="settings" class="sc-view" aria-labelledby="settings-title" hidden>
+      <header class="sc-bar"><span></span><h1 id="settings-title" tabindex="-1">Settings</h1><span></span></header>
+      <div class="sc-settings">
+        <section class="sc-setting-group">
+          <h2>Profiles</h2>
+          <div class="sc-setting-row"><label for="settings-role">View as</label><select id="settings-role"><option value="coach">Coach</option><option value="athlete">Athlete</option><option value="parent">Parent</option></select></div>
+          <div class="sc-setting-row" id="settings-athlete-row" hidden><label for="settings-athlete">Swimmer profile</label><select id="settings-athlete"></select></div>
+          <div class="sc-setting-row"><button type="button" class="sc-link" id="settings-training">Training group</button></div>
+          <p class="sc-footnote">These are local views, not signed-in accounts. Athlete and Parent show the selected swimmer's videos and training. Anyone with this browser profile can switch views.</p>
+        </section>
+        <section class="sc-setting-group">
+          <h2>Video</h2>
+          <div class="sc-setting-row"><label for="settings-facing">Preferred camera</label><select id="settings-facing"><option value="environment">Rear</option><option value="user">Front</option></select></div>
+          <div class="sc-setting-row"><label for="settings-pool">Preferred pool length</label><select id="settings-pool"><option value="LCM">50 m · Long course</option><option value="SCM">25 m · Short course</option><option value="SCY">25 yd · Short course</option></select></div>
+          <p class="sc-footnote">The camera preference applies next time you open it. The pool length is the default for new videos. Browser and device settings control camera access.</p>
+        </section>
+        <section class="sc-setting-group">
+          <h2>Plans and sharing</h2>
+          <div class="sc-setting-row"><span>Subscription</span><span class="sc-muted">No connected plan</span></div>
+          <p class="sc-footnote">GoSwim accounts, subscriptions, team invitations, cloud uploads and notifications are not connected. Assignments are shared only between local profile views.</p>
+        </section>
+        <section class="sc-setting-group">
+          <h2>On this device</h2>
+          <div class="sc-setting-row"><span>Video storage</span><output id="settings-storage">Opening local storage…</output></div>
+          <div class="sc-setting-row"><button type="button" class="sc-link" id="settings-queue">Open local queue</button></div>
+          <p class="sc-footnote">Imports and completed camera recordings are kept in this browser when storage is available. A private browser, file URL or host may restrict storage. Clearing site data removes results and clips; keep your original files.</p>
+        </section>
+      </div>
+    </section>
+    <section id="editor" class="sc-view" aria-label="Race editor" hidden></section>
+    <section id="compare" class="sc-view" aria-label="Compare swims" hidden></section>
+  </main>
+
+  <nav class="sc-tabs" aria-label="Main sections">
+    <button type="button" data-tab="learn"><svg aria-hidden="true"><use href="#icon-learn"/></svg>Learn</button>
+    <button type="button" data-tab="record"><svg aria-hidden="true"><use href="#icon-record"/></svg>Record</button>
+    <button type="button" data-tab="gallery"><svg aria-hidden="true"><use href="#icon-gallery"/></svg>Gallery</button>
+    <button type="button" data-tab="settings"><svg aria-hidden="true"><use href="#icon-settings"/></svg>Settings</button>
+  </nav>
+
+  <dialog id="library-sheet" class="sc-sheet" aria-labelledby="sheet-title">
+    <header class="sc-bar"><button type="button" id="sheet-close" class="sc-link sc-leading" aria-label="Close">✕</button><h2 id="sheet-title"></h2><span></span></header>
+    <div id="sheet-content" class="sc-sheet-content"></div>
+  </dialog>
+  <input type="file" id="video-file" accept="video/*,.mov,.m4v,.mp4,.webm" hidden>
+</body>
+</html>

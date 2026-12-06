@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Fold Proof — Imposition Workbench</title>
+  <link rel="stylesheet" href="workbench.css">
+  <link rel="stylesheet" href="production.css">
+  <link rel="stylesheet" href="simulation.css">
+  <link rel="stylesheet" href="output.css">
+  <script defer src="fixtures.js"></script>
+  <script defer src="job.js"></script>
+  <script defer src="production.js"></script>
+  <script defer src="simulation.js"></script>
+  <script defer src="output.js"></script>
+  <script defer src="workbench.js"></script>
+</head>
+<body>
+  <div class="wb-app" id="workbench">
+    <header class="wb-top">
+      <div class="wb-titlebar">
+        <span class="wb-emblem" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M2.5 3.5h10l5 4v9H7.5l-5-4zM7.5 7.5h10m-10 0v9m0-9-5-4"/></svg></span>
+        <span>Fold Proof</span><span class="wb-title-separator" aria-hidden="true">—</span><span id="wb-title-job"></span>
+      </div>
+      <div class="wb-menubar">
+        <nav id="wb-menus" aria-label="Application menus">
+          <button type="button" data-menu="file" aria-haspopup="menu" aria-expanded="false">File</button>
+          <button type="button" data-menu="edit" aria-haspopup="menu" aria-expanded="false">Edit</button>
+          <button type="button" data-menu="navigation" aria-haspopup="menu" aria-expanded="false">Jobs &amp; Resources</button>
+          <button type="button" data-menu="inspectors" aria-haspopup="menu" aria-expanded="false">Inspectors</button>
+          <button type="button" data-menu="tools" aria-haspopup="menu" aria-expanded="false">Tools</button>
+        </nav>
+      </div>
+      <nav class="wb-workflow" aria-label="Workflow steps">
+        <div class="wb-file-tools">
+          <button type="button" data-command="new" id="wb-new">New…</button>
+          <button type="button" data-command="open" id="wb-open">Open…</button>
+        </div>
+        <ol id="wb-steps"></ol>
+      </nav>
+    </header>
+
+    <main class="wb-workspace" id="wb-workspace">
+      <aside class="wb-browser wb-panel" aria-labelledby="wb-browser-label">
+        <h2 class="wb-pane-title" id="wb-browser-label">Browser Window</h2>
+        <div class="wb-browser-switch" role="group" aria-label="Jobs &amp; Resources">
+          <button type="button" data-command="active-job" id="wb-active-job" aria-pressed="true" aria-keyshortcuts="Alt+1">Active Job</button>
+          <button type="button" data-command="resources" id="wb-resources" aria-pressed="false" aria-keyshortcuts="Alt+0">Resources</button>
+        </div>
+        <div id="wb-browser-content" class="wb-browser-content"></div>
+      </aside>
+      <section class="wb-inspector wb-panel" aria-labelledby="wb-inspector-step" aria-describedby="wb-inspector-scope">
+        <h2 class="wb-pane-title"><span id="wb-inspector-scope"></span><span id="wb-inspector-step"></span></h2>
+        <div id="job-inspector" class="wb-inspector-body"></div>
+        <div id="product-inspector" class="wb-inspector-body" hidden></div>
+        <div id="production-inspector" class="wb-inspector-body" hidden></div>
+        <div id="output-inspector" class="wb-inspector-body" hidden></div>
+      </section>
+      <section class="wb-graphics wb-panel" aria-labelledby="wb-graphic-name" aria-describedby="wb-graphic-scope">
+        <h2 class="wb-pane-title"><span id="wb-graphic-scope"></span><span id="wb-graphic-name">Graphic Window</span></h2>
+        <div id="graphic" class="wb-graphic-body"></div>
+      </section>
+      <section class="wb-list wb-panel" aria-labelledby="wb-list-label">
+        <h2 class="wb-pane-title" id="wb-list-label">List View</h2>
+        <div id="list-view" class="wb-list-body"></div>
+      </section>
+    </main>
+
+    <footer class="wb-status">
+      <span id="wb-status-message" role="status"></span><span id="wb-status-job"></span><span id="wb-status-units">mm</span>
+    </footer>
+  </div>
+  <div class="wb-menu" id="wb-menu" role="menu" aria-label="Commands" hidden></div>
+  <dialog class="wb-dialog" id="wb-dialog" aria-labelledby="wb-dialog-title">
+    <div class="wb-dialog-caption"><h2 id="wb-dialog-title"></h2><button type="button" data-command="dismiss" class="wb-close" aria-label="Close">×</button></div>
+    <div id="wb-dialog-body" class="wb-dialog-body"></div>
+  </dialog>
+  <input id="wb-job-file" type="file" accept=".foldproof.json,.json,application/json" hidden>
+  <div id="simulation-overlay"></div>
+  <div id="output-overlay"></div>
+</body>
+</html>

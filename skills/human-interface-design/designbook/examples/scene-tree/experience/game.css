@@ -1,0 +1,216 @@
+.scene-game {
+  display: grid;
+  grid-template-rows: auto minmax(150px, 1fr) auto;
+  align-content: stretch;
+  min-width: 0;
+  min-height: 0;
+  background: #202020;
+  color: #e1e4e7;
+  font: 12px/1.35 system-ui, sans-serif;
+}
+
+.scene-game [hidden] { display: none; }
+
+.scene-game__bar,
+.scene-game__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 5px 8px;
+  gap: 6px 10px;
+  background: #282828;
+}
+
+.scene-game__bar { border-bottom: 1px solid #171717; }
+.scene-game__foot {
+  position: relative;
+  justify-content: space-between;
+  border-top: 1px solid #171717;
+}
+
+.scene-game__title {
+  color: #f1f1f2;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.scene-game__mode {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #b3b8bc;
+}
+
+.scene-game__mode::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #b8b28f;
+}
+
+.scene-game__mode[data-mode="running"]::before { background: #8fbae9; }
+.scene-game__mode[data-mode="complete"]::before { background: #99ccab; }
+
+.scene-game__transport {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-inline-start: auto;
+}
+
+.scene-game button {
+  min-height: 29px;
+  padding: 2px 8px;
+  background: #343434;
+  border: 1px solid #484848;
+  border-radius: 3px;
+  color: #e9ebee;
+  font: inherit;
+  cursor: pointer;
+}
+
+.scene-game button:disabled { opacity: .42; cursor: default; }
+.scene-game button:hover:not(:disabled) { background: #434343; }
+.scene-game button:active:not(:disabled),
+.scene-game button.is-held:not(:disabled) {
+  background: #354c62;
+  border-color: #658fb2;
+  color: #fff;
+}
+
+.scene-game button:focus-visible,
+.scene-game canvas:focus-visible {
+  outline: 2px solid #96c5ff;
+  outline-offset: -2px;
+}
+
+.scene-game__empty {
+  grid-row: 2;
+  align-self: center;
+  justify-self: center;
+  padding: 1rem;
+  color: #c4c5c6;
+  text-align: center;
+}
+
+.scene-game__stage {
+  position: relative;
+  grid-row: 2;
+  min-width: 0;
+  min-height: 0;
+  background: #252e32;
+}
+
+.scene-game canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.scene-game__hud {
+  position: absolute;
+  inset: 8px 8px auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  pointer-events: none;
+}
+
+.scene-game__hud > span {
+  padding: 3px 6px;
+  background: #162024eb;
+  border: 1px solid #68767a65;
+  color: #edf2f2;
+  font-variant-numeric: tabular-nums;
+}
+
+.scene-game__hud .scene-game__shapes {
+  margin-inline-start: auto;
+  color: #b4f2f5;
+  border-color: #79e7ed80;
+}
+
+.scene-game__readout {
+  display: grid;
+  flex: 1 1 126px;
+  gap: 3px;
+  overflow-wrap: anywhere;
+}
+
+.scene-game__keys { color: #b6b8bd; }
+
+.scene-game__pad {
+  display: grid;
+  grid-template-areas: '. up .' 'left down right';
+  grid-template-columns: repeat(3, minmax(34px, 1fr));
+  gap: 3px;
+  margin-inline-start: auto;
+}
+
+.scene-game__pad [data-dir="up"] { grid-area: up; }
+.scene-game__pad [data-dir="left"] { grid-area: left; }
+.scene-game__pad [data-dir="down"] { grid-area: down; }
+.scene-game__pad [data-dir="right"] { grid-area: right; }
+.scene-game__pad button {
+  min-height: 28px;
+  padding: 0 4px;
+  font-size: 18px;
+  line-height: 1;
+  touch-action: none;
+  user-select: none;
+}
+
+@media (any-pointer: coarse) {
+  .scene-game__transport button { min-height: 40px; }
+  .scene-game__pad { grid-template-columns: repeat(3, 44px); }
+  .scene-game__pad button { min-height: 44px; }
+}
+
+.scene-game__screen {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #4a4a4a;
+}
+
+.scene-game .scene-game__control {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  transform-origin: top left;
+  overflow: hidden;
+  background: var(--control-color);
+  color: #f4f7fb;
+  text-align: center;
+}
+
+.scene-game__control[data-type="Panel"] {
+  border: 1px solid #20272f;
+  border-radius: 4px;
+}
+
+.scene-game__control[data-type="Label"] {
+  background: none;
+  color: var(--control-color);
+  font-weight: 600;
+}
+
+.scene-game button.scene-game__control {
+  min-height: 0;
+  padding: 0 4px;
+  border-color: #ffffff35;
+}
+
+.scene-game button.scene-game__control:hover:not(:disabled) {
+  background: var(--control-color);
+  filter: brightness(1.14);
+}
+
+.scene-game button.scene-game__control:active:not(:disabled) {
+  filter: brightness(.85);
+}
+
+.scene-game__screen [hidden] { display: none !important; }

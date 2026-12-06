@@ -1,170 +1,111 @@
 ---
 version: alpha
-name: Margin notes
-description: A document window with a find dock and corrections beside the text they change.
+name: Quiet Folio
+description: Preliminary visual specification for the editable folio, review pane, and Find utility.
 colors:
-  desk: '#EDECE8'
-  dock: '#F4F4F0'
-  paper: '#FFFEFA'
-  ink: '#252622'
-  muted: '#595D53'
-  rule: '#D5D5CC'
-  edge: '#83877C'
-  primary: '#245777'
-  action-label: '#FFFFFF'
-  focus: '#0075CE'
-  match: '#F2EDD8'
-  selected: '#F7DFA0'
-  proof-ink: '#745520'
-  confirmed: '#365C44'
-  deletion: '#803C36'
-  editorial: '#EFF1EB'
+  chrome: '#f7f7f8'
+  chrome-ink: '#222226'
+  primary: '#ffffff'
+  paper-ink: '#242422'
+  find-fill: '#fcfcfdf7'
+  match: '#fff1aa'
+  active-match: '#ffce44'
+  replaced: '#e9efdc'
 typography:
-  interface:
-    fontFamily: system-ui, sans-serif
-    fontSize: 14px
-    fontWeight: 400
-    lineHeight: 1.35
-  field:
-    fontFamily: system-ui, sans-serif
-    fontSize: 16px
-    fontWeight: 400
-  title:
+  chrome:
+    fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+    fontSize: 13px
+  manuscript-default:
     fontFamily: Georgia, serif
-    fontSize: 44px
-    fontWeight: 400
-    lineHeight: 1.12
-    letterSpacing: '-0.04em'
-  manuscript:
-    fontFamily: Georgia, serif
-    fontSize: 19px
-    lineHeight: 1.56
-  manuscript-narrow:
-    fontFamily: Georgia, serif
-    fontSize: 18px
-    lineHeight: 1.56
-  comparison:
-    fontFamily: Georgia, serif
-    fontSize: 16px
-    lineHeight: 1.3
-  line-reference:
-    fontFamily: ui-monospace, Menlo, monospace
-    fontSize: 11px
+    fontSize: 17px
+    lineHeight: 1.53
+  running-head:
+    fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+    fontSize: 10px
     fontWeight: 600
-    lineHeight: 1.3
+    lineHeight: 1.4
+    letterSpacing: .12em
 spacing:
-  reading-width: 690px
-  desktop-target: 36px
-  narrow-target: 44px
-  dock-narrow: 136px
-  focus-width: 2px
+  find-padding: 10px
+  find-compact-padding: 7px
 rounded:
-  control: 5px
-  editorial-marker: 3px
+  find: 12px
+  find-field: 6px
 components:
-  standalone-strip:
-    backgroundColor: '{colors.desk}'
-  command-dock:
-    backgroundColor: '{colors.dock}'
-    typography: '{typography.interface}'
-  dock-divider:
-    backgroundColor: '{colors.rule}'
-  query-label:
-    textColor: '{colors.muted}'
-  field:
-    backgroundColor: '{colors.action-label}'
-    textColor: '{colors.ink}'
-    rounded: '{rounded.control}'
-    typography: '{typography.field}'
-  input-outline:
-    backgroundColor: '{colors.edge}'
-  paper:
-    backgroundColor: '{colors.paper}'
-  manuscript:
-    textColor: '{colors.ink}'
-    typography: '{typography.manuscript}'
-    width: '{spacing.reading-width}'
-  document-title:
-    typography: '{typography.title}'
-  match:
-    backgroundColor: '{colors.match}'
-  selected-match:
-    backgroundColor: '{colors.selected}'
-  proof-leader:
-    backgroundColor: '{colors.proof-ink}'
-  line-reference:
-    textColor: '{colors.muted}'
-    typography: '{typography.line-reference}'
-  correction-removal:
-    textColor: '{colors.deletion}'
-    typography: '{typography.comparison}'
-  correction-insertion:
-    textColor: '{colors.confirmed}'
-    typography: '{typography.comparison}'
-  editorial-marker:
-    backgroundColor: '{colors.editorial}'
-    textColor: '{colors.muted}'
-    rounded: '{rounded.editorial-marker}'
-  primary-action:
+  workbench-chrome:
+    backgroundColor: '{colors.chrome}'
+    textColor: '{colors.chrome-ink}'
+    typography: '{typography.chrome}'
+  manuscript-paper:
     backgroundColor: '{colors.primary}'
-    textColor: '{colors.action-label}'
-    rounded: '{rounded.control}'
-  focus-ring:
-    backgroundColor: '{colors.focus}'
-    width: '{spacing.focus-width}'
+    textColor: '{colors.paper-ink}'
+    typography: '{typography.manuscript-default}'
+  find-utility:
+    backgroundColor: '{colors.find-fill}'
+    rounded: '{rounded.find}'
+  find-field:
+    backgroundColor: '{colors.primary}'
+    rounded: '{rounded.find-field}'
+    height: 29px
+  search-match:
+    backgroundColor: '{colors.match}'
+    textColor: '{colors.paper-ink}'
+  active-search-match:
+    backgroundColor: '{colors.active-match}'
+    textColor: '{colors.paper-ink}'
+  replaced-word:
+    backgroundColor: '{colors.replaced}'
+    textColor: '{colors.paper-ink}'
 ---
 
-# Margin notes
+# Margin Notes
 
 ## Overview
 
-[Margin notes](../index.html#app=margin-notes) is a document window for an editor reviewing repeated wording. It opens on the manuscript, without a query or pending correction. The [reference workflow](https://support.apple.com/guide/pages/find-and-replace-text-tan72486d0d/mac) distinguishes opening Find, selecting a match, replacing it, and moving to the next one. Margin notes places the comparison on the paper rather than in a floating search window.
+**Preliminary.** Quiet Folio describes the [Margin Notes workbench](experience/index.html). Independent review of the complete experience is on hold.
+
+The editor reads and edits the same white page. The adjacent Comments & Changes pane works on a quote or tracked change. The Find utility works on an occurrence of the current query. Print or export creates a separate reading preview from the document. None of those panes replaces the editable page or owns its selection by default.
 
 ## Colors
 
-Use a matte gray dock above warm white paper. A pale sand fill marks other matches. The current match has a deeper yellow fill and a solid underline. An applied change uses a green underline or, for a deletion, a green cut mark. The editorial marker is neutral so it does not look like a search result. Keep focus on a separate blue outline, and reserve solid blue for the current commit command.
+Keep the paper opaque and give chrome a weak `#d5d5d8` rule. On `.paper`, ordinary matches use pale yellow. The active match uses stronger yellow plus a 2px `#a86a17` lower edge. The replaced word uses pale green with a 2px `#77904a` lower edge. Those marks belong to the manuscript, not to a duplicated result excerpt. Focus belongs on the keyboard target, such as the separate 2px `#cd843e` outline on `.find-field:focus-within`. See `@experience/workspace.css`.
 
 ## Typography
 
-Set the manuscript in Georgia at 19 px, or 18 px at narrow widths. Use Georgia for the document title and both sides of a correction. Use system sans serif for the filename and commands, and monospace for line references and the match count.
+The workbench uses a 13px system sans. The `.paper` default uses 17px Georgia, before document styles and zoom. The running head uses tracked 10px sans at weight 600. The Find title uses 600 weight, and the count and replacement actions use 11px at wide widths. Keep the query, count, and manuscript on separate reading scales.
 
 ## Layout
 
-Place the filename and commands in one bar. **Find** opens the search rows below it. Put the fields beside each other when space allows. At 780 px and below, use two rows with 44 px controls. At 320 × 360 px, budget 136 px for the open dock and leave 224 px for the paper. Use one vertical viewport in the document window. Keep the dock at the top from 340 px of window height. Below that height, let the dock scroll with the paper.
+At wide widths, the page navigator sits left of `.writing`, and the Format or Document inspector sits right. The review toolbar and manuscript share the central reading area. **Document Only** hides the navigator without creating a different document or a read-only mode. The left review pane is distinct from both the paper and the inspector. At 740px and below, Comments and the inspector use the full-width row below the writing area. The paper keeps its stock dimensions. `.writing > .canvas .pages > article.paper` sets the compact screen scale floor to `.78`. See `@experience/index.html#workbench`, `@experience/layout.css`, and `@experience/workspace.css`.
 
-Center the reading column and cap it at 690 px. Place the comparison immediately below the last visual line of the selected text at every width. Reserve its space in the manuscript rather than cover the next line. Keep **Replace** in the dock, not in a second button on the paper. The standalone view adds a link back to Interface Studio. The embedded view has no duplicate app title or outer page frame.
+At wide widths, Find floats at the bottom right of the writing area, up to 435px wide. At 740px and below, `.find` in `@experience/layout.css` places it in a static grid row above the canvas with a 3px margin. Replacement commands gain a 34px minimum height. At 350px and below, the expanded commands span the utility and the arrow pair takes a separate row. Judge the layout at the active occurrence rather than on a clean first page.
 
 ## Elevation & Depth
 
-Separate the dock and paper with a single rule. The manuscript, editorial note, and comparison are opaque and flat. Do not add an overlay or simulated paper edge.
+`.paper` casts `0 1px 5px #20202829`. The nonmodal `.find` has a nearly opaque `#fcfcfdf7` fill and, when floating, `0 8px 24px #0003, 0 1px 4px #0002` shadow. The compact inline Find row has no shadow. Keep the paper and its text marks opaque in both layouts.
 
 ## Shapes
 
-Use a 5 px radius for buttons and inputs. Connect the comparison rule to the actual marked range with a fine elbow. Show the editorial note as a small numbered square. At narrow widths, keep the square small and give the button a 44 px pointer area.
+The paper edge is square. Find uses a 12px frame with 6px field corners. The round close control is local to the floating utility. Replace sits in the command row rather than in the margin.
 
 ## Motion & Micro-interaction
 
-Switch the mark and its comparison together. If the marked line and comparison fit in the viewport, do not scroll. If not, move only as far as needed. A 150 ms scroll can stop on new input. Deepen the new mark for 180 ms. A resize follows the selected line only if its proof was visible before the resize.
-
-With reduced motion, reveal the comparison immediately and omit the pulse. When the window goes to the background or becomes hidden, stop ongoing animation. Do not change the manuscript, draft, selection, or undo record. Returning to the window does not restore an old keyboard focus target.
-
-## Voice & Content Strategy
-
-Use the match ordinal in the dock and the logical line at the comparison. Label an empty replacement **Delete** and an identical replacement **No change**. After a commit, label the local comparison **Applied**. Show the affected logical line in the undo control's accessible name.
+The Find and review styles do not define an authored transition. `@experience/workspace.js` schedules scroll bookkeeping with animation frames; that is not a motion token. Read the active match from its edge and text location without waiting for an animation. Keyboard and reduced-motion behavior have not been independently accepted for this candidate.
 
 ## Components
 
-**Find dock.** Command-F or Ctrl-F opens **Find**. Enter and Shift+Enter in the search field move forward and backward. Enter in the replacement field uses the same enabled state as **Replace**. Closing the dock discards the pending query and proposal, not committed text.
+**Reading area and review.** `@experience/index.html#canvas` contains the manuscript pages. `@experience/index.html#comments` contains the review list and the selected thread. Keep the margin marker tied to its quote. Comment replies and tracked-change acceptance are different actions.
 
-**Comparison.** Strike the old text and underline the inserted text. Wrap long values without shortening them. If the comparison exceeds its reading area, let the values scroll while the dock remains accessible. Apply only the selected range and keep its mark until the editor chooses another match or closes the dock.
+**Find & Replace.** Open `@experience/index.html#find` from **View**. The gear precedes the query and count. In expanded mode, the replacement field sits below the query and the arrows sit beside the commit commands. Advance to the second **Rain** and replace only that match. Undo restores the exact second occurrence as the active match. Retests covered body text, text boxes, tables, and headers.
 
-**Editorial note.** The numbered marker follows the original annotated range through partial edits. Remove the marker if an edit replaces or deletes the entire range. Undoing a replacement restores its original anchor. Canceling direct edits leaves the anchor unchanged. Opening the note does not change the search selection or draft.
+**Output preview.** `@experience/output.css` separates the scaled committed paper from the output controls. It is not the editing canvas and does not consume a replacement or reply draft. The native reference did not show the current light appearance with Replace expanded or the recovery state.
 
-**Edit text.** Direct editing uses its own draft and command bar. **Save text** updates the manuscript. **Cancel** discards the draft. Do not show search or replacement commands alongside these actions.
+**Compact Find.** Keep the actual selected sentence visible in the paper and provide a 14px reading aid. Independent replay verified this at 320 × 700 with Track Changes on and at 390 × 844 with Track Changes off. Closing Find restores the page, normal zoom, prior pan, and inspector focus. Explicit navigation takes precedence. These retests do not change the preliminary status.
+
+**Retest criteria.** At 320px and 390px, verify the active word in its sentence with the Find controls still reachable. Replace the second match, then Undo. The second match should again be active with the replacement draft intact. Check that subsequent match navigation starts from that occurrence. Apply Italic and Bold to the same range and check the rendered font independently of the inspector label.
 
 ## Do's and Don'ts
 
-- Advance only on an explicit navigation command. Never let a repeated Enter replace an unseen match.
-- For the same search, do not offer an inserted copy of the search term as a new target.
-- On immediate undo, return to the restored text. If the editor has selected another match, keep that match and the current reading position.
-- Do not turn the manuscript into a list of results or put a floating panel over the selected text.
+- Keep the active word, the field with keyboard focus, and the active document separately identifiable.
+- Keep the prose on paper rather than dividing it into floating panels.
+- Do not present a documented command, a local fixture result, or a lint pass as admission or native parity.

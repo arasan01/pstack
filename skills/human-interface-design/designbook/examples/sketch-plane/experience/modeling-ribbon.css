@@ -1,0 +1,77 @@
+#ribbon .ribbon-tabs {
+  overscroll-behavior-x: contain;
+}
+
+#ribbon .ribbon-tabs [data-ribbon] {
+  flex: none;
+  scroll-margin-inline: 6px;
+}
+
+.modeling-panels {
+  overflow-y: hidden;
+}
+
+.modeling-panels :is(button, input, select) {
+  scroll-margin-inline: 6px;
+}
+
+.modeling-panels .ribbon-group {
+  white-space: nowrap;
+}
+
+.modeling-section,
+.modeling-field {
+  align-self: center;
+  display: grid;
+  gap: 3px;
+  padding-inline: 5px;
+}
+
+.modeling-section {
+  inline-size: 154px;
+}
+
+.modeling-section-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.modeling-section-value {
+  font-variant-numeric: tabular-nums;
+}
+
+.modeling-section input {
+  width: 100%;
+  min-height: 22px;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--accent);
+  background: transparent;
+  border: 0;
+}
+
+.modeling-field select {
+  min-height: 24px;
+  padding-inline-start: 5px;
+}
+
+.modeling-state {
+  align-self: center;
+  padding-inline: 6px;
+  color: #ccd6e1;
+}
+
+.modeling-panels[data-panel="visualize"] .ribbon-group {
+  min-inline-size: 132px;
+}
+
+@media (max-width: 580px) {
+  .ribbon-panels.modeling-panels {
+    height: 82px;
+  }
+
+  .modeling-panels .ribbon-stack button {
+    min-height: 24px;
+  }
+}

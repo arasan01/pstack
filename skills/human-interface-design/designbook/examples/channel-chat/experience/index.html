@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Channel Chat</title>
+  <link rel="stylesheet" href="chat.css">
+  <link rel="stylesheet" href="server-spaces.css">
+  <link rel="stylesheet" href="local-share.css">
+  <link rel="stylesheet" href="people-search.css">
+  <link rel="stylesheet" href="personal-catalog.css">
+  <link rel="stylesheet" href="preferences.css">
+  <link rel="stylesheet" href="membership.css">
+  <link rel="stylesheet" href="discover-library.css">
+  <link rel="stylesheet" href="community-access.css">
+  <link rel="stylesheet" href="moderation.css">
+  <link rel="stylesheet" href="events.css">
+  <link rel="stylesheet" href="composer-extras.css">
+  <link rel="stylesheet" href="group-dm.css">
+  <script defer src="icons.js"></script>
+  <script defer src="community.js"></script>
+  <script defer src="chat.js"></script>
+  <script defer src="local-audio.js"></script>
+  <script defer src="local-share.js"></script>
+  <script defer src="server-spaces.js"></script>
+  <script defer src="people-search.js"></script>
+  <script defer src="personal-catalog.js"></script>
+  <script defer src="preferences.js"></script>
+  <script defer src="membership.js"></script>
+  <script defer src="discover-library.js"></script>
+  <script defer src="community-access.js"></script>
+  <script defer src="moderation.js"></script>
+  <script defer src="events.js"></script>
+  <script defer src="composer-extras.js"></script>
+  <script defer src="group-dm.js"></script>
+  <script defer src="navigation-controls.js"></script>
+  <script defer src="studio.js"></script>
+</head>
+<body>
+  <div id="symbols" aria-hidden="true"></div>
+  <div class="app" id="app" aria-label="Channel Chat">
+    <header class="titlebar">
+      <nav class="history-nav" aria-label="Conversation history">
+        <button id="history-back" class="icon-button" data-action="back" aria-label="Back" title="Back"></button>
+        <button id="compact-navigation" class="icon-button" data-action="nav" aria-label="Conversations" title="Conversations" aria-expanded="false" aria-controls="locations"></button>
+        <button id="history-forward" class="icon-button" data-action="forward" aria-label="Forward" title="Forward"></button>
+      </nav>
+      <div class="window-title" id="window-title"></div>
+      <button id="inbox-button" class="icon-button inbox-trigger" data-action="inbox" aria-label="Inbox" title="Inbox" aria-expanded="false" aria-controls="inbox"></button>
+    </header>
+    <nav class="server-rail" id="servers" aria-label="Servers and Home"></nav>
+    <button type="button" id="navigation-scrim" class="navigation-scrim" data-action="dismiss-nav" aria-label="Close conversations" hidden></button>
+    <aside class="sidebar" aria-labelledby="sidebar-title">
+      <h2 class="bar sidebar-title" id="sidebar-title"></h2>
+      <nav id="locations" class="location-list" aria-label="Conversations"></nav>
+    </aside>
+    <div class="account" id="account"></div>
+    <aside id="connected-preview" class="ss-pip" aria-label="Screen share preview" hidden></aside>
+    <main class="workspace" id="workspace"></main>
+    <div id="sidebar-divider" role="separator" aria-label="Conversation sidebar width" aria-controls="locations" aria-orientation="vertical" tabindex="0"></div>
+    <section class="inbox" id="inbox" aria-labelledby="inbox-title" hidden>
+      <header class="inbox-header"><h2 id="inbox-title">Inbox</h2><button class="icon-button" id="inbox-close" data-action="inbox-close" aria-label="Close Inbox" title="Close Inbox"></button></header>
+      <div class="inbox-tabs" id="inbox-tabs" role="tablist" aria-label="Inbox views"></div>
+      <div class="inbox-items" id="inbox-items" role="tabpanel" tabindex="0"></div>
+    </section>
+    <div id="message-menu" class="message-menu" role="menu" aria-label="Message actions" hidden></div>
+    <div id="conversation-menu" class="message-menu" role="menu" aria-label="Conversation actions" popover="auto">
+      <button id="conversation-pin" type="button" role="menuitem"><span></span><svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg></button>
+      <button id="conversation-favorite" type="button" role="menuitem"><span></span><svg class="icon" aria-hidden="true"><use href="#i-star"></use></svg></button>
+    </div>
+    <div id="status" class="sr-only" role="status" aria-atomic="true"></div>
+    <div class="reminder-nudge" id="reminder-nudge" hidden></div>
+  </div>
+</body>
+</html>

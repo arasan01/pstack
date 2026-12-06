@@ -55,17 +55,30 @@ describe("prose skill references", () => {
   });
 });
 
-test("every interface study has an indexed, local visual specification", () => {
+test("every studio launcher entry opens a local app with an indexed visual specification", async () => {
   const designbook = join(skillsDir, "human-interface-design", "designbook");
   const examples = join(designbook, "examples");
   const index = readFileSync(join(designbook, "design-md.md"), "utf8");
-  const studies = readdirSync(examples, { withFileTypes: true })
-    .filter((entry) => entry.isFile() && entry.name !== "index.html" && entry.name.endsWith(".html"))
-    .map((entry) => entry.name.slice(0, -5));
+  const apps = new Set();
+  const studio = await Bun.file(join(examples, "index.html")).text();
+  new HTMLRewriter()
+    .on("#directory a.entry", {
+      element(element) {
+        const route = element.getAttribute("href");
+        const path = element.getAttribute("data-entry");
+        expect(route).toMatch(/^#app=[a-z-]+$/);
+        const id = route.slice("#app=".length);
+        expect(apps.has(id)).toBe(false);
+        expect(path).toMatch(new RegExp(`^${id}/(?:[a-z-]+/)*index\\.html$`));
+        expect(existsSync(join(examples, path))).toBe(true);
+        apps.add(id);
+      },
+    })
+    .transform(studio);
+  expect(apps.size).toBeGreaterThan(0);
 
-  const specifications = [...index.matchAll(/\]\((examples\/[\w-]+\/DESIGN\.md)\)/g)].map((match) => match[1]);
-  expect(specifications.sort()).toEqual(studies.map((study) => `examples/${study}/DESIGN.md`).sort());
-
-  const missing = specifications.filter((path) => !existsSync(join(designbook, path)));
-  expect(missing).toEqual([]);
+  const specs = [...new Set([...index.matchAll(/\]\((examples\/[\w-]+\/DESIGN\.md)\)/g)].map((match) => match[1]))];
+  const expected = [...apps, "mobile-shell"].map((id) => `examples/${id}/DESIGN.md`);
+  expect(specs.sort()).toEqual(expected.sort());
+  expect(specs.filter((path) => !existsSync(join(designbook, path)))).toEqual([]);
 });

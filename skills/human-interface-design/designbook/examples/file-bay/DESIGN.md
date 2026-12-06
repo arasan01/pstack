@@ -1,161 +1,90 @@
 ---
 version: alpha
-name: File bay
-description: A two-folder workspace for copying Project files into Delivery without replacing existing files.
+name: Transfer Ledger
+description: File window with paired source and destination evidence when a name collides.
 colors:
-  ground: "#F7F5F2"
-  paper: "#FFFFFF"
-  delivery: "#FBF9F5"
-  sand: "#EEE9E2"
-  ink: "#24201E"
-  muted: "#605850"
-  rule: "#DED6CB"
-  edge: "#8B7E70"
-  primary: "#0054D1"
-  focus: "#2C65BD"
-  source: "#E5EEFF"
-  warm: "#694619"
-  warning: "#F9EFE0"
-  error: "#A02E22"
+  primary: '#0968d4'
+  focus: '#1876da'
+  paper: '#ffffff'
+  canvas: '#eef1f5'
+  sheet: '#f8f8fa'
+  ink: '#242429'
+  muted: '#62646b'
+  rule: '#e2e3e7'
+  destructive: '#a91624'
 typography:
-  filename:
-    fontFamily: "system-ui, sans-serif"
+  workspace:
+    fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
     fontSize: 13px
-    fontWeight: 400
     lineHeight: 1.35
-  metadata:
-    fontFamily: "system-ui, sans-serif"
+  decision-title:
+    fontSize: 16px
+    lineHeight: 1.28
+  comparison:
     fontSize: 12px
-    fontWeight: 400
-    lineHeight: 1.35
-  column:
-    fontFamily: "system-ui, sans-serif"
-    fontSize: 11px
-    fontWeight: 620
-    lineHeight: 1.35
-spacing:
-  file-row: 32px
-  compact-file-row: 38px
-  touch-file-row: 42px
-  command: 34px
-  compact-command: 38px
-  touch-command: 44px
-  header-row: 24px
-  compact-header-row: 21px
 rounded:
-  command: 4px
+  window: 20px
+  decision: 15px
+spacing:
+  decision-inset: 20px
+  narrow-decision-inset: 14px
+  decision-action-gap: 7px
 components:
-  workbar:
-    backgroundColor: "{colors.ground}"
-    textColor: "{colors.ink}"
-  project-path:
-    backgroundColor: "{colors.source}"
-  delivery-path:
-    backgroundColor: "{colors.sand}"
-  path-inset:
-    backgroundColor: "{colors.paper}"
-    textColor: "{colors.ink}"
-  shelf-divider:
-    backgroundColor: "{colors.edge}"
-  column-heading:
-    backgroundColor: "{colors.ground}"
-    textColor: "{colors.muted}"
-    height: "{spacing.header-row}"
-    typography: "{typography.column}"
-  compact-column-heading:
-    height: "{spacing.compact-header-row}"
-  project-row:
-    backgroundColor: "{colors.paper}"
-    textColor: "{colors.ink}"
-    height: "{spacing.file-row}"
-    typography: "{typography.filename}"
-  delivery-row:
-    backgroundColor: "{colors.delivery}"
-    textColor: "{colors.ink}"
-    typography: "{typography.filename}"
-  row-rule:
-    backgroundColor: "{colors.rule}"
-  compact-file-row:
-    height: "{spacing.compact-file-row}"
-  touch-file-row:
-    height: "{spacing.touch-file-row}"
-  file-metadata:
-    textColor: "{colors.muted}"
-    typography: "{typography.metadata}"
-  project-selection:
-    backgroundColor: "{colors.source}"
-  delivery-selection:
-    backgroundColor: "{colors.sand}"
-  copy-mark:
-    textColor: "{colors.primary}"
-  keyboard-outline:
-    backgroundColor: "{colors.focus}"
-  ordinary-command:
-    rounded: "{rounded.command}"
-    height: "{spacing.command}"
-  compact-command:
-    height: "{spacing.compact-command}"
-  touch-command:
-    height: "{spacing.touch-command}"
-  conflict-heading:
-    backgroundColor: "{colors.warning}"
-    textColor: "{colors.warm}"
-  filename-error:
-    textColor: "{colors.error}"
-  copy-with-new-name:
-    backgroundColor: "{colors.primary}"
-    textColor: "{colors.paper}"
-    rounded: "{rounded.command}"
+  file-window:
+    backgroundColor: '{colors.paper}'
+    textColor: '{colors.ink}'
+    typography: '{typography.workspace}'
+    rounded: '{rounded.window}'
+  conflict-dialog:
+    backgroundColor: '{colors.sheet}'
+    textColor: '{colors.ink}'
+    rounded: '{rounded.decision}'
+    padding: '{spacing.decision-inset}'
+  comparison:
+    typography: '{typography.comparison}'
+  keep-both:
+    backgroundColor: '{colors.primary}'
+    textColor: '{colors.paper}'
+  replace:
+    textColor: '{colors.destructive}'
 ---
-
-# File bay
 
 ## Overview
 
-The [File bay window](../index.html#app=file-bay) is for a studio operator preparing client files. **Copy** always uses the selected Project file and writes to Delivery. Inspecting a Delivery row never changes that direction or the Project selection. The study uses sample files and does not write to disk.
+[File Bay](full-app/index.html) is a file workspace for inspecting a source before a copy, distinguishing it from a same-named destination file, and choosing which operation to commit. Open it in [Interface Studio](../index.html#app=file-bay) to switch between running workspaces.
+
+The window shows one folder or search result at a time. When a copy would overwrite a same-named file, the conflict sheet shows the existing destination file and incoming source file side by side. Each fact occupies a shared row.
 
 ## Colors
 
-Use white for the Project shelf and warm off-white for Delivery. A pale blue address bar identifies the source. Keep Delivery's address bar neutral even when it has focus. A leading rule and heavier filename mark selection. Use a separate, inset focus outline. In forced colors, keep the selection rule and the focus outline visible.
-
-Use blue on the copy glyph and the **Copy with new name** decision button. Use the amber heading only for a filename conflict. Reserve red for an invalid name, and pair it with a message that explains how to correct the name.
+Keep dense file rows flat on a white workspace. Use a pale sheet and thin rules to separate the comparison from the selected file behind it. In the sheet, **Keep Both** alone has a blue button fill. **Stop** is neutral, and **Replace** uses red text without a red fill. The red label on **Replace** is separate from the inline validation message. Sheet buttons use a 2 px blue focus outline with a 1 px outer offset. A focused, selected `.fb-file` uses a 2 px white outline with a 3 px inset against its blue selection. See `:focus-visible` in [window styles](full-app/finder.css), `.fb-operation-buttons` in [operation styles](full-app/operations.css), and `.fb-file[aria-pressed='true']:focus-visible` in [navigation styles](full-app/nav.css#L187).
 
 ## Typography
 
-Use the system font at 13 px for file names and 12 px for file facts. Use 11 px for column labels and right-align sizes. Set sizes and dates with tabular figures. In a conflict, bold the values that differ, not the entire version. Fit names on one line in the shelves and show full, wrapping names and paths in the decision and file details.
+Use the system stack at 13 px for file work and 16 px for the decision heading. In `.fb-operation-comparison`, use 12 px tabular figures. Emphasize size and modification values instead of the repeated filename. Wrap complete paths in both evidence columns. Do not imply which object a duplicated name refers to without its parent.
 
 ## Layout
 
-Put **Copy**, **Copy As**, and **Undo** above the two inventories. Keep a full path and file count above each shelf. On a wide window, put Project on the left and Delivery on the right. At 650 px or less, stack the full-width shelves with Project above Delivery. Both lists scroll independently beneath their fixed path bars and sticky column headings.
-
-When width is limited, hide **Type** first, then **Modified**. Keep those values in the file details. At 320 × 360 px, leave space in Delivery for the matching item and its new neighbor while the Project source stays in view. Use taller file rows and commands for touch. Interface Studio owns the window title. The direct page also shows a **File bay** heading and an **All interface studies** link.
+At 1200 px, the selected Delivery row and Preview remain visible behind the sheet. At 704 px, the sheet keeps Existing and Incoming on the same row, with **Stop**, **Replace**, and **Keep Both** visible. The window compacts auxiliary toolbar controls at 920 px and reduces sidebar and Preview widths at 740 px. Below 560 px, the window becomes one main grid column. The dialog's own rule at 520 px reduces padding to 14 px and gives actions and fields a 36 px minimum height. Do not describe the separate Preview pane as an inventory of the source.
 
 ## Elevation & Depth
 
-Recess each path into its address bar with an inset rim. Keep file rows and numeric values opaque and flat. Lift only the active decision or file details over the shelves. Keep the name editor and the two versions inside the same decision.
-
-## Shapes
-
-Use square file rows and shelf edges. Give command buttons and the name field 4 px corners. The entire file row responds to pointer input. Use a check mark on committed copies in Delivery. Keep focus separate from the check mark and from the leading selection rule.
+The window edge and sidebar separate navigation from the file list. The 15 px decision sheet gets a scrim and a stronger shadow than the 20 px main window. Inside the dialog, no shadow separates the items. The comparison is a table with one row per fact and fixed columns, not two independently scrolling cards.
 
 ## Motion & Micro-interaction
 
-Insert the new row and reveal its position before animating. Over 180 ms, the row's check mark moves into place without shifting text or rows. A new selection, copy, Undo, loss of foreground, or a change in the motion setting interrupts the effect. Returning to the window does not replay it. Reduced motion shows the same row, mark, selection, and announcement without movement.
+The conflict, name validation, and completed copy change without a transition in [operation styles](full-app/operations.css). There is no arrival animation for the copied file and no reduced-motion variant for this flow. On **Stop**, focus returns without writing the copy. **Keep Both** focuses the newly named row after commit.
 
 ## Voice & Content Strategy
 
-Label the shelves **From** and **To** beside their paths. Use **Filename conflict** only when **Copy** finds a same-name entry. In the decision, distinguish **In Delivery** from **From Project** and label the field **New name in Delivery**. After a copy, show the Delivery name in the status bar and announce both full file paths to assistive technology. Keep the copy's source available through **Delivery details**, even after the operator inspects other files.
+Name the destination folder in the heading. Label its file **Existing** and the source file **Incoming**. Use an explicit verb for each outcome. An invalid proposal keeps the entered name and explains how to correct it. Do not imply a disk or cloud operation from a local fixture.
 
 ## Components
 
-- **File shelves.** Tab reaches one row in each shelf. Up and Down select adjacent files. Home and End select the first and last file. Enter and Space activate the focused row. **Project details** and **Delivery details** show the full name, folder, and file facts for their own selection.
-- **Copy.** An unoccupied name copies immediately without changing case or extension. If Delivery contains that name, ignoring case, compare the actual files and ask for a new name. A matching file can be an original or a copy made earlier in the session.
-- **Copy As.** Open the name editor with the Project name in the field. Select only the basename. Keep the source extension, regardless of case. Reject an occupied name without changing the command or losing the draft. Do not offer replacement. Enter submits the name. **Cancel** and Escape close only the draft and return focus to the command that opened it. Switching or minimizing windows does not discard the draft.
-- **Delivery.** Place the copy immediately after the Delivery row with the same name as its Project source. If no row matches, place it at the top. Keep the real name and its source in the copy's file details. Select the copy in Delivery without changing the selected Project file.
-- **Undo last copy.** Remove only the newest remaining copy. Keep both originals and both selections unless the removed row was the Delivery selection. In that case restore the prior Delivery inspection. The command has no global keyboard shortcut, so the name field keeps native text Undo.
+- **File project path.** [The window](full-app/index.html) exposes `#content`, `#preview`, and `#pathbar`. Use real parent paths in search results and the decision sheet. The currently previewed item and the clipboard source are independent.
+- **Conflict comparison.** [The transfer controller](full-app/objects.js) renders `.fb-operation-comparison` with **Where**, **Size**, and **Modified** beside both names. Project `Mix.wav` is 192,044 bytes. Delivery `Mix.wav` is 160,044 bytes. Compare the files by those facts and the original preview, not a second icon treatment.
+- **Commit and recovery.** **Stop** writes nothing. **Keep Both** requires a distinct name. **Replace** targets the existing destination. Undo removes the newly added item or restores the replaced record, not the source. Check that switching tabs leaves the source clipboard and search focus intact.
 
 ## Do's and Don'ts
 
-- Compare the two `Mix.wav` files by looking at `66.7 MB` and `69.2 MB` in the conflict. Keep both rows after the operator copies to a new name.
-- Keep the modified dates available when sizes match. The two `Label copy.txt` versions differ by date even though each is `4 KB`.
-- Change the Delivery count only after a copy or Undo. Typing, inspecting a row, or canceling an edit does not change the inventory.
+Keep the evidence visible before commit. Give only **Keep Both** a filled primary button in the conflict sheet. Do not style file rows as cards or ask the operator to compare separate cards.

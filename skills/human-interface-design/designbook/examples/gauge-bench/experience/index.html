@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gauge Bench · PC-DMIS CAD++ Offline study</title>
+<link rel="stylesheet" href="workbench.css">
+<script defer src="plane.js"></script>
+<script defer src="tactile.js"></script>
+<script defer src="cad.js"></script>
+<script defer src="metrology.js"></script>
+<script defer src="frames.js"></script>
+<script defer src="delivery.js"></script>
+<script defer src="routine.js"></script>
+<script defer src="../../studio/app-bridge.js"></script>
+<script defer src="workbench.js"></script>
+</head>
+<body>
+<div class="application">
+<header class="titlebar" id="standalone-titlebar"><span class="app-icon" aria-hidden="true">PC</span><span>Gauge Bench · PC-DMIS CAD++ (Offline)</span><span class="title-file" id="title-file"></span></header>
+<nav class="menubar" aria-label="Application menus">
+  <details><summary>File</summary><div class="menu"><button data-do="new">New Routine… <kbd>Ctrl+N</kbd></button><button data-do="open">Open Routine… <kbd>Ctrl+O</kbd></button><button data-do="save">Save Routine <kbd>Ctrl+S</kbd></button><button data-do="cad">CAD Models…</button></div></details>
+  <details><summary>Edit</summary><div class="menu"><button data-do="undo">Undo <kbd>Ctrl+Z</kbd></button><button data-do="redo">Redo <kbd>Ctrl+Y</kbd></button><button data-do="command">Command Mode</button><button data-do="summary">Summary Mode</button></div></details>
+  <details><summary>View</summary><div class="menu"><button data-view="program">Graphic Display / Edit Window</button><button data-view="results">Results</button><button data-view="report">Report Window</button><button data-do="top">Top view</button><button data-do="fit">Fit</button></div></details>
+  <details><summary>Insert</summary><div class="menu"><button data-view="setup">Probe / Alignment…</button><button data-do="feature">Measured Feature…</button><button data-view="report">Feature Dimension…</button></div></details>
+  <details><summary>Operation</summary><div class="menu"><button data-do="run">Execute Offline <kbd>F9</kbd></button><button data-view="setup">Machine connection status</button></div></details>
+  <details><summary>Window</summary><div class="menu" id="window-menu"></div></details>
+</nav>
+<div class="toolbar" aria-label="Routine and CAD tools">
+  <div class="toolgroup"><button data-do="new" title="New Routine (Ctrl+N)"><span aria-hidden="true">▯</span> New</button><button data-do="open" title="Open Routine (Ctrl+O)"><span aria-hidden="true">▱</span> Open</button><button data-do="save" title="Save Routine (Ctrl+S)"><span aria-hidden="true">▣</span> Save</button></div>
+  <div class="toolgroup"><button data-do="undo" title="Undo routine change">↶ Undo</button><button data-do="fit" title="Fit CAD to window">⌗ Fit</button><button data-do="feature">◎ Measure</button></div>
+  <div class="toolgroup"><button class="run" data-do="run" title="Execute Offline (F9)"><span aria-hidden="true">▶</span> Run Offline</button></div>
+</div>
+<div class="contextbar"><span><b>Alignment</b> <output id="alignment-current"></output></span><span><b>Tip</b> <output id="probe-current"></output></span><span><b>Workplane</b> ZPLUS</span><span class="unit">MM</span></div>
+<nav class="documents" id="documents" aria-label="Open routines"></nav>
+<nav class="workspaces" aria-label="Work areas"><button data-view="program">Program &amp; CAD</button><button data-view="setup">Probe &amp; Alignment</button><button data-view="results">Results</button><button data-view="report">Report</button></nav>
+<main>
+<section id="program" class="program" aria-label="Program and CAD">
+  <section class="pane graphics" aria-labelledby="cad-heading">
+    <h2 class="pane-title" id="cad-heading">Graphic Display Window <small id="cad-name"></small></h2>
+    <div class="scene">
+      <canvas id="model" tabindex="0" aria-label="Orbitable fixture CAD" aria-describedby="scene-hint">Choose a target in the feature editor.</canvas>
+      <span class="scene-hint" id="scene-hint">Drag or use arrows to orbit. Pick a bore, datum face or edge.</span>
+      <div class="orbit" aria-label="Orbit without dragging"><button data-orbit="left" aria-label="Orbit left">◀</button><button data-orbit="right" aria-label="Orbit right">▶</button><button data-orbit="up" aria-label="Tilt up">▲</button><button data-orbit="down" aria-label="Tilt down">▼</button></div>
+      <output class="pose" id="pose" aria-label="Camera pose"></output>
+    </div>
+    <div class="cad-foot"><button data-do="top">Top view</button><button data-do="zoom-in" aria-label="Zoom in">＋</button><button data-do="zoom-out" aria-label="Zoom out">−</button><output id="selection">No feature selected</output></div>
+  </section>
+  <section class="pane strategy" aria-labelledby="feature-heading">
+    <h2 class="pane-title" id="feature-heading">Measured Feature</h2>
+    <form id="feature-form" class="fields">
+      <label>CAD target <select id="feature" required></select></label>
+      <output id="feature-nominal" class="readout"></output>
+      <label>Probe tip <select id="draft-probe" required></select></label>
+      <label>Reporting alignment <select id="draft-alignment"></select></label>
+      <label>Contact count <select id="draft-count"><option>3</option><option>4</option><option>6</option><option>8</option></select></label>
+      <label id="depth-row">Depth (mm) <input id="draft-depth" type="text" inputmode="decimal" required></label>
+      <label id="sites-row" hidden>Contact sites <input id="draft-sites" type="text" inputmode="text" aria-describedby="sites-hint"><small id="sites-hint" class="hint"></small></label>
+      <p class="hint">Create adds a command. Run Offline fits the prepared contacts; it does not move a machine.</p>
+      <div class="actions"><button id="commit-feature" type="submit">Create</button><button id="cancel-feature" type="button" data-do="cancel-feature">Cancel draft</button></div>
+    </form>
+  </section>
+  <section class="pane command" aria-labelledby="edit-heading">
+    <h1 class="pane-title" id="edit-heading">Edit Window <small id="routine-mode"></small></h1>
+    <div class="command-list" id="commands" tabindex="0" aria-label="Routine commands"></div>
+    <div class="pane-foot"><span id="command-count"></span><span id="run-label"></span></div>
+  </section>
+</section>
+<section id="setup" class="workspace" hidden aria-labelledby="setup-heading">
+  <h1 class="pane-title" id="setup-heading">Probe Utilities / Alignment</h1>
+  <form id="setup-form" class="fields">
+    <label>Active probe tip <select id="setup-probe"></select></label>
+    <label>Default reporting alignment <select id="setup-alignment"></select></label>
+    <output class="readout" id="alignment-origin"></output>
+    <p class="hint">Defaults apply to new commands. Select an existing command to change its tip, contact strategy or reporting frame.</p>
+    <div><button type="submit">Apply setup</button></div>
+  </form>
+  <form id="datum-form" class="fields">
+    <h2>Measured Datum A3</h2>
+    <p>Level Z to PLN1. Clock X along LIN1. Project the chosen circle center onto the measured plane for the origin.</p>
+    <label>Origin circle <select id="datum-origin"></select></label>
+    <output class="readout" id="datum-status"></output>
+    <details><summary>Frame in CAD XYZ</summary><pre id="datum-axes"></pre></details>
+    <div><button type="submit">Build datum A3</button></div>
+  </form>
+  <div class="device"><h2>Machine connection</h2><p>Offline · no controller or live probe. Qualification, jogging and online execution require connected CMM hardware.</p><button disabled>Qualify probe</button> <button disabled>Jog machine</button> <button disabled>Execute Online</button></div>
+</section>
+<section id="results" class="workspace" hidden aria-labelledby="results-heading">
+  <h1 class="pane-title" id="results-heading">Execution Results</h1>
+  <div class="result-tools"><label>Feature <select id="result-feature"></select></label><label>Coordinates <select id="result-frame"><option value="">As programmed</option><option value="A1">A1 · CAD</option><option value="A2">A2 · Offset</option><option value="A3">A3 · Measured datum</option></select></label><output id="execution"></output><button id="export-contacts" data-do="contacts">Export contacts CSV</button></div>
+  <div class="result-grid"><section class="result-block"><h2>Feature fit</h2><dl id="fit-result"></dl></section><section class="result-block"><h2>Surface contacts · mm</h2><div class="table-scroll"><table><thead><tr><th scope="col">Hit</th><th scope="col">X</th><th scope="col">Y</th><th scope="col">Z</th></tr></thead><tbody id="hit-list"></tbody></table></div></section></div>
+</section>
+<section id="report" class="workspace" hidden aria-labelledby="report-heading">
+  <h1 class="pane-title" id="report-heading">Report Window</h1>
+  <div class="report-grid">
+    <div class="report-tools">
+      <form id="dimension-form" class="fields">
+        <h2>Feature Dimension</h2><label>Feature <select id="dimension-feature"></select></label>
+        <output id="dimension-value" class="readout"></output>
+        <label id="lower-row">Lower allowance (mm) <input id="minus" type="text" inputmode="decimal" required></label>
+        <label>Upper allowance (mm) <input id="plus" type="text" inputmode="decimal" required></label>
+        <div><button id="apply-dimension" type="submit">Apply tolerance</button></div>
+      </form>
+      <form id="template-form" class="fields">
+        <h2>Report Template</h2><label>Template <select id="report-template"><option>Inspection Detail</option><option>Exceptions Only</option></select></label>
+        <label>Report title <input id="report-title" required maxlength="96"></label>
+        <button type="submit" id="regenerate">Regenerate report</button>
+      </form>
+    </div>
+    <div class="report-preview">
+      <div class="report-toolbar"><output id="report-state"></output><button data-do="report-html">Export HTML</button><button data-do="report-csv">Export CSV</button></div>
+      <article class="paper" id="paper" aria-label="Inspection report preview"></article>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="statusbar"><output id="status" role="status">Ready</output><span>Offline • prepared samples</span></footer>
+</div>
+<dialog id="file-dialog" aria-labelledby="file-heading">
+  <h2 class="pane-title" id="file-heading"></h2>
+  <form id="file-form" class="fields">
+    <label id="new-name-label">Routine name <input id="new-name" value="Inspection" maxlength="64"></label>
+    <label id="file-fixture-label">CAD model <select id="file-fixture"></select></label>
+    <div class="actions"><button id="file-submit" type="submit"></button><button type="button" data-do="close-dialog">Cancel</button></div>
+  </form>
+  <div id="open-options" class="fields"><div id="sample-buttons" class="actions"></div><button data-do="choose-file">Open .gauge.json file…</button><input id="routine-file" type="file" accept=".json,application/json" hidden><output id="file-error" role="alert"></output></div>
+</dialog>
+</body>
+</html>

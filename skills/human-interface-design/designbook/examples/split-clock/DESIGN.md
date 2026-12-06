@@ -1,129 +1,147 @@
 ---
 version: alpha
-name: Split Clock
-description: A wall ledger that compares each 50 m split and cumulative touch with an even plan.
+name: Lap Instrument
+description: Split Clock theme for reading source video, official time, measured laps, and a separate pace study.
 colors:
-  primary: "#1C6370"
-  canvas: "#FCFAF4"
-  ink: "#193746"
-  muted: "#4C6167"
-  rule: "#C6CECA"
-  zero: "#657B7C"
-  selected: "#E2EEEC"
-  wash: "#EFF2EB"
-  control-edge: "#7C8D8C"
-  error: "#8D392D"
+  primary: "#A8CCF5"
+  on-primary: "#151E30"
+  workspace: "#17171B"
+  transport: "#15151A"
+  video-bed: "#08090B"
+  field: "#292930"
+  ink: "#E5E6EB"
+  metadata: "#B6B7C0"
+  source-time: "#F6F5FA"
+  official-time: "#ABC9F1"
+  results: "#1B1B20"
+  header-unit: "#B1B0BB"
+  amber: "#FFBE52"
+  selected: "#332B20"
+  selected-ink: "#FFE2AB"
+  playhead: "#FAFCFF"
+  warning-text: "#FFC9BB"
+  warning-background: "#292025"
 typography:
-  body:
-    fontFamily: system-ui
+  shell:
+    fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
     fontSize: 14px
-    fontWeight: 400
-  primary-value:
-    fontFamily: ui-monospace
-    fontSize: 14px
-    fontWeight: 700
-  secondary-value:
-    fontFamily: ui-monospace
-    fontSize: 12px
-    fontWeight: 500
-  axis-label:
-    fontFamily: system-ui
-    fontSize: 10px
-    fontWeight: 400
+    lineHeight: 1.4
+  timing:
+    fontSize: 13px
+  source-time:
+    fontSize: 15px
+    fontWeight: 680
+    fontFeature: '"tnum"'
+  result-head:
+    fontSize: 11px
+    fontWeight: 550
+  unit:
+    fontSize: 9px
+  aligned-value:
+    fontFeature: '"tnum"'
 spacing:
-  workspace-max: 780px
-  target-height: 44px
-  distance-min: 38px
-  times-min: 54px
-  signed-min: 48px
-  split-weight: 5px
-  stem-weight: 1px
-  point-size: 9px
-  thumb-size: 18px
+  field-min: 32px
+  play-control: 40px
+  lap-identity-min: 68px
+  compact-mark-min: 40px
 rounded:
-  control: 3px
+  field: 5px
+  lap-button: 0px
 components:
-  wall-row:
-    backgroundColor: "{colors.canvas}"
+  timing-workspace:
+    backgroundColor: "{colors.workspace}"
     textColor: "{colors.ink}"
-    height: "{spacing.target-height}"
-  selected-wall:
-    backgroundColor: "{colors.selected}"
+    typography: "{typography.timing}"
+  video-stage:
+    backgroundColor: "{colors.video-bed}"
+  timing-field:
+    backgroundColor: "{colors.field}"
     textColor: "{colors.ink}"
-  split-value:
-    textColor: "{colors.ink}"
-    typography: "{typography.primary-value}"
-  touch-value:
-    textColor: "{colors.muted}"
-    typography: "{typography.secondary-value}"
-  split-bar:
+    rounded: "{rounded.field}"
+  timing-label:
+    textColor: "{colors.metadata}"
+  playhead:
+    backgroundColor: "{colors.playhead}"
+  active-mark-mode:
+    backgroundColor: "{colors.amber}"
+    textColor: "#281E12"
+  save-analysis:
     backgroundColor: "{colors.primary}"
-    height: "{spacing.split-weight}"
-  cumulative-stem:
-    backgroundColor: "{colors.ink}"
-    height: "{spacing.stem-weight}"
-  cumulative-point:
-    backgroundColor: "{colors.canvas}"
-    width: "{spacing.point-size}"
-    height: "{spacing.point-size}"
-  zero-line:
-    backgroundColor: "{colors.zero}"
-    width: "{spacing.stem-weight}"
-  axis-label:
-    textColor: "{colors.muted}"
-    typography: "{typography.axis-label}"
-  exact-field:
-    textColor: "{colors.ink}"
-    height: "{spacing.target-height}"
-    rounded: "{rounded.control}"
-  pace-thumb:
-    backgroundColor: "{colors.canvas}"
-    width: "{spacing.thumb-size}"
-    height: "{spacing.thumb-size}"
+    textColor: "{colors.on-primary}"
+    rounded: "{rounded.field}"
+  source-time:
+    backgroundColor: "{colors.transport}"
+    textColor: "{colors.source-time}"
+    typography: "{typography.source-time}"
+  official-time:
+    backgroundColor: "{colors.transport}"
+    textColor: "{colors.official-time}"
+  result-unit:
+    backgroundColor: "{colors.results}"
+    textColor: "{colors.header-unit}"
+    typography: "{typography.unit}"
+  selected-lap:
+    backgroundColor: "{colors.selected}"
+    textColor: "{colors.selected-ink}"
+    rounded: "{rounded.lap-button}"
+  warning:
+    backgroundColor: "{colors.warning-background}"
+    textColor: "{colors.warning-text}"
 ---
 
-# Split Clock
+# Split Clock · Lap Instrument
 
 ## Overview
 
-The [Split Clock study](../index.html#app=split-clock) lets a swim coach see where a swimmer gained or lost time against an even plan. The official finish is the final recorded touch. Only the plan is editable.
+The [Split Clock example](experience/index.html) runs in Interface Studio. A swim coach marks observable race events in a video, checks a lap, and compares that measurement with a pace target. The source time identifies a video frame. Race elapsed time depends on the start mark. Official finish belongs to the race record. The plan does not change any of them. The bundled race and technique clips are original local fixtures.
+
+Keep the video and measurements on adjacent dark panels. Translucent edge controls leave the center of the picture available for inspection. Use amber on the active lap and turn or finish marks. Use the white playhead to locate the source frame. Reserve pale blue for the principal save action and keyboard focus.
 
 ## Colors
 
-Use dark ink on warm paper. Use teal for the split bar, the pace control, and the selection rule. The outline and separate vertical lanes distinguish the total and split without color. Draw the shared zero line darker than the other rules. Use clay for field errors.
+Give **Save** a pale blue fill with dark ink. Keyboard focus uses the same blue as a 2 px outline with a 2 px offset. The ruler gets a separate 3 px outline offset via `:focus-within`, and lap buttons use a 2 px inset outline so the scroll area does not clip it. Selection uses an amber rail, a warm row fill, and a pressed lap button. The selected ruler mark is taller than the ordinary marks. The white playhead is distinct from both.
+
+Keep the official result labeled **Official**, even though its text is tinted blue. Its CSS color pair on the transport has a calculated contrast of 10.71:1. The unit style on the results panel has a calculated contrast of 8.00:1 against the base panel fill. The warning strip pairs a left rule with text. An invalid pace field gets a tinted border and a correction message. See [timing styles](experience/timing.css) (`.sc-time`, `.sc-ruler`, `.sc-marker-strip`, `.sc-active-lap`, `.sc-status.sc-warning`).
+
+At 390 × 844, rejecting a pace restores focus to the invalid field and reveals the complete correction above the [persistent tabs](experience/app.css). The independent Chromium and WebKit retest applied `31.0` for the 150 m lap of **Harbor Invitational**, then rejected `40.0` using both **Apply** and Enter. Neither path needed another scroll or changed the applied pace, playhead, or official time.
+
+**Acceptance criterion.** Repeat both input paths at 390 × 844. Pass when the input and the complete correction text are visible above the tabs immediately after rejection, without another scroll. The previous applied plan, playhead, and official time must remain unchanged.
 
 ## Typography
 
-Keep the serif race title in standalone view. Set the primary row numbers in 14 px monospace and the subordinate numbers in 12 px. Use 10 px sans-serif on the scale and spell out the meaning of the signs.
+Use the shell's system sans-serif stack. The timing view uses 13 px. The source time is the largest transport readout at 15 px and weight 680 on wide screens, and 13 px at container widths of 650 px or less. Race and official or practice time remain separate subordinate rows. Use tabular numerals for transport, lap results, and pace readouts. Keep units beneath the 11 px result headings in 9 px text, and right-align the result columns. Keep lap distance and lap number together. Keep approximation marks next to numeric estimates. See `.sc-time`, `.sc-timing table`, and `.sc-pace-values` in [timing styles](experience/timing.css).
 
 ## Layout
 
-Put the race picker and official finish above the ledger. Start each row with the distance, measured split, and touch. Give the distance column one shared meter unit in its heading. Put both plotted differences on the same scale, with signed values at the trailing edge.
+At wide widths, put timing actions at the video edges and leave the center available for the swimmer and the lane. Place the scrubber and three time readouts below the video, then the lap results and the separate pace study. Keep the selected lap, applied plan, and official time distinct.
 
-Keep the selected length's average speed and both cumulative margins under the ledger. Place the plan editor directly below. Fit the record header, all four wall rows, and the editor in a 320 × 360 Studio window at the default text size. For shorter windows, let the document scroll without fixing controls over the rows.
+At a timing container width of 650 px or less, place the mark commands in a row below the video. Reduce the number of ruler tick labels, not the precision of its time readouts. The table scrolls across columns and retains its first column. The pace readout and controls stack. At 400 px or less, swimmer identity uses 12 px text with 10 px metadata. Long video identities can truncate in the header. Use Gallery to read the full identity.
 
 ## Elevation & Depth
 
-Keep the ledger flat. Mark the selected wall with a tinted row and a leading rule. Use a separate inset outline for keyboard focus.
+Separate the video, transport, results, and annotation panels with rules, not individual cards. The annotation panels and table headers use the `#3b3b45` rule. The video header gradient and translucent edge controls are limited to the footage. The result table uses a sticky left identity column. No row uses a shadow to indicate selection.
 
 ## Shapes
 
-Use a thick split bar with a cap at zero and a thin cumulative stem with a hollow circle. Draw the marks on separate horizontal tracks within each row. Align the tracks to the same fixed scale from −4 to +4 seconds. Negative means ahead. Positive means behind. An outward chevron marks overflow. Read the signed value at the end of the row.
+Use a 40 px circular Play control and 5 px corners for timing fields and ordinary controls. Keep lap buttons square so the selected row's 3 px leading rule meets the table edge. The 2 px white playhead and triangular tip identify the source position. Keep timeline marks at different heights by type and provide the explicit annotation selection outside the timeline.
 
 ## Motion & Micro-interaction
 
-Move the marks with the rail during a drag. Release applies one pace change. Escape or a canceled capture restores the applied pace. Studio cancels a held drag when its window goes inactive or hidden, without discarding typed text. For discrete changes, move the endpoints over 160 ms from their current positions. With reduced motion, update them immediately.
+The [timing implementation](experience/timing.js) updates the ruler during playback and stops its frame updates on pause. Ruler scrubbing and exact seek change the frame directly. The plan and selected-lap cues do not depend on a transition. No dedicated reduced-motion rule is present in the timing styles. Source footage can contain a starter strobe, which is measurement evidence. Use pause, exact seek, or frame-step to inspect it without continuous replay. No reduced-motion or flash-safety claim is made for the footage.
 
 ## Voice & Content Strategy
 
-Use **Even plan** for the hypothetical pace. Keep **Official finish** separate from **Plan finish**. In the selected length readout, label speed **Avg.** and announce it as average speed for that length. Keep the speed value and its m/s unit on the same line. The value is measured distance divided by recorded split time, not an in-race speed reading.
+Use **Official**, **Analysis**, **Race**, and **Even plan** for distinct values. Keep elapsed and section differences signed and labeled, with seconds beside each value and **s / 50 m** beside the target. A positive section difference can coexist with a negative elapsed difference. Say that the official time is unchanged after applying the study plan. Do not label a simulated or practice result as an official finish.
 
 ## Components
 
-Make each wall row, race picker, and pace control at least 44 px tall. The row button names the wall and both measured times and differences. Selecting a row changes the inspected length, not the plan.
-
-The exact field accepts 27.0 to 35.0 seconds per 50 m in tenths. While a draft is pending, replace the plan caption with **Enter to apply**. Escape discards the text. Unsubmitted text does not change the comparison. Show the applied pace beside the plan finish, or the preview pace while dragging. Undo and Reset affect only the plan. Reset returns it to 30.0 seconds.
+| Component | Current implementation |
+| --- | --- |
+| Video transport | [Timing view](experience/timing.js) (`data-ref="source"`, `elapsed`, `reference`) with `.sc-scrub-strip`, `.sc-ruler`, and `.sc-time` in [timing styles](experience/timing.css). Source, elapsed race time, and reference finish are separate lines. |
+| Lap results | `.sc-results`, `.sc-table-scroll`, and `.sc-active-lap` in [timing styles](experience/timing.css). The selected 150 m test lap has a 32.30 s lap time. The chosen Turn mark is at source 1:32.40, with 92.4 s of race time in this fixture. |
+| Even-pace study | `.sc-pace` in the [timing view](experience/timing.js) and [timing styles](experience/timing.css). The applied 31.0 s target yields a +1.3 s section difference and a −0.6 s elapsed difference at 150 m, with Official 2:03.1 unchanged. The plan's Undo does not undo an annotation. |
+| Race comparison | [Coaching views](experience/coaching.js) and `#compare` in [coaching styles](experience/coaching.css). The comparison and practice assignment are separate work areas, not alternate displays of the official time. |
 
 ## Do's and Don'ts
 
-Keep every wall's recorded times and signed differences on the same row. Never rescale to fit an outlier. Never mix an unsubmitted value or a second race into the active plan comparison.
+Keep the video frame, lap identity, and units available when a coach checks a result. Keep the plan editable outside the result table. Do not recolor all measurements as actions, use editorial display type for time, or give every value equal visual weight.

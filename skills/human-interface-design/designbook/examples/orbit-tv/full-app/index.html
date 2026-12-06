@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Orbit TV</title>
+  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="apps.css">
+  <link rel="stylesheet" href="settings.css">
+  <link rel="stylesheet" href="appearance.css">
+  <script defer src="model.js"></script>
+  <script defer src="host-lifecycle.js"></script>
+  <script defer src="shell.js"></script>
+  <script defer src="home.js"></script>
+  <script defer src="apps.js"></script>
+  <script defer src="settings.js"></script>
+  <script defer src="appearance.js"></script>
+</head>
+<body>
+  <main id="screen" aria-label="Orbit TV">
+    <section id="home" aria-label="Home">
+      <header id="status" aria-label="Launcher status"></header>
+      <p id="orbit-move-hint" role="status">Move with the arrows · Select to finish · Back to cancel</p>
+      <div id="shelves" aria-label="Categories"></div>
+    </section>
+    <div id="overlays"></div>
+    <p id="boot-error" role="alert" hidden></p>
+    <noscript>This launcher study needs JavaScript to handle its remote and local scenes.</noscript>
+  </main>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const required = ['openApp', 'openProgram', 'resumeFilm', 'openNowPlaying', 'openNowPlayingContext', 'nowPlaying',
+        'openInput', 'openInputs', 'openSettings', 'openNotifications', 'openContext', 'suspendApps',
+        'openAppearance', 'openWallpaper', 'notificationCount', 'remoteShortcut', 'withTargetAccess'];
+      try {
+        const {model, shell, home, commands, host} = window.Orbit;
+        if (!model || !shell || !home) throw new Error('A launcher module is missing.');
+        const missing = required.filter(name => typeof commands?.[name] !== 'function');
+        if (missing.length) throw new Error(`Missing launcher actions: ${missing.join(', ')}.`);
+        home.render();
+        commands.startup?.();
+        host.mount();
+      } catch (error) {
+        const alert = document.getElementById('boot-error');
+        alert.textContent = `Orbit TV could not start. ${error.message}`;
+        alert.hidden = false;
+        throw error;
+      }
+    }, {once: true});
+  </script>
+</body>
+</html>

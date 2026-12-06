@@ -1,149 +1,163 @@
 ---
 version: alpha
-name: House seats
-description: Inspect the view from a seat, then choose and hold two neighboring seats in a sample theatre.
+name: Cedar Sightlines
+description: A light booking workspace built around a dark hall map and a separate seat viewpoint.
 colors:
-  paper: "#FFFEFA"
-  ink: "#2E2926"
-  muted: "#655E56"
-  line: "#D8D2C9"
-  floor: "#EEECE5"
-  stage: "#DFD2B9"
-  wood: "#98675A"
-  rail: "#796449"
-  action: "#46332D"
-  held: "#26594C"
-  error: "#8E392E"
-  focus: "#29638B"
-  budget: "#B7C8BB"
-  standard: "#D1B597"
-  prime: "#C4988B"
-  occupied: "#E0D9CE"
-  wine-dark: "#29241F"
-  white: "#FFFFFF"
+  primary: "#161111"
+  on-primary: "#ffffff"
+  shell-paper: "#fbf8f2"
+  shell-ink: "#211b19"
+  map: "#050303"
+  map-ink: "#171212"
+  available: "#ee222e"
+  accessible: "#0873a8"
+  unavailable: "#2a201f"
+  selected-ink: "#9a171f"
+  ordered-fill: "#ece2d9"
+  viewpoint-ink: "#201816"
+  viewpoint-matte: "#211915"
+  sightline-label: "#261a16ed"
+  order-ink: "#252321"
+  order-accent: "#8d1827"
 typography:
-  performance:
-    fontFamily: Georgia
-    fontSize: 1.2rem
-    fontWeight: 500
-    lineHeight: 1.1
-  detail-title:
-    fontFamily: Georgia
-    fontSize: 1.55rem
-    fontWeight: 500
-    lineHeight: 1.05
-  receipt-total:
-    fontFamily: Georgia
-    fontSize: 1.18rem
-    fontWeight: 500
-    lineHeight: 1.1
-  metadata:
-    fontFamily: system-ui
-    fontSize: 0.78rem
+  map-copy:
+    fontFamily: Arial, sans-serif
+    fontSize: 14px
+    lineHeight: 1.4
+  sightline-label:
+    fontFamily: Arial, sans-serif
+    fontSize: 11px
+  price-total:
+    fontFamily: Arial, sans-serif
+    fontSize: 13px
+  order-copy:
+    fontFamily: system-ui, sans-serif
+    fontSize: 0.95rem
     fontWeight: 400
-    lineHeight: 1.35
-spacing:
-  chair-width: 36px
-  chair-height: 28px
-  seat-hit-height: 31px
-  booking-action: 32px
-  view-action: 38px
+    lineHeight: 1.45
+  hall-name:
+    fontFamily: Georgia, serif
+    fontSize: 1.1875rem
+    fontWeight: 600
+    lineHeight: 1.12
 rounded:
-  button: 5px
-  viewer: 8px
-  directions: 20px
+  seat-card: 8px
+  viewpoint: 12px
+  price-tray: 28px
+  select-action: 999px
+  order-action: 2px
+spacing:
+  card-pad: 12px
+  viewport-inset: 11px
+  price-gap: 9px
+  wide-camera-column: 48px
 components:
-  performance-bar:
-    backgroundColor: "{colors.paper}"
-    textColor: "{colors.ink}"
-    typography: "{typography.performance}"
-  section-map:
-    backgroundColor: "{colors.floor}"
-    textColor: "{colors.muted}"
-  stage-deck:
-    backgroundColor: "{colors.stage}"
-  chair:
-    backgroundColor: "{colors.standard}"
-    textColor: "{colors.ink}"
-    width: "{spacing.chair-width}"
-    height: "{spacing.chair-height}"
-  occupied-chair:
-    backgroundColor: "{colors.occupied}"
-    textColor: "{colors.ink}"
-  draft-chair:
-    backgroundColor: "{colors.action}"
-    textColor: "{colors.white}"
-  held-chair:
-    backgroundColor: "{colors.held}"
-    textColor: "{colors.white}"
-  receipt:
-    backgroundColor: "{colors.paper}"
-    textColor: "{colors.ink}"
-    typography: "{typography.receipt-total}"
-  receipt-warning:
-    textColor: "{colors.error}"
-    typography: "{typography.metadata}"
-  hold-action:
-    backgroundColor: "{colors.action}"
-    textColor: "{colors.paper}"
-    height: "{spacing.booking-action}"
-    rounded: "{rounded.button}"
-  directions:
-    backgroundColor: "{colors.wine-dark}"
-    textColor: "{colors.white}"
-    rounded: "{rounded.directions}"
+  booking-header:
+    backgroundColor: "{colors.shell-paper}"
+    textColor: "{colors.shell-ink}"
+  venue-map:
+    backgroundColor: "{colors.map}"
+    typography: "{typography.map-copy}"
+  marker-available:
+    backgroundColor: "{colors.available}"
+  marker-accessible:
+    backgroundColor: "{colors.accessible}"
+  marker-unavailable:
+    backgroundColor: "{colors.unavailable}"
+  marker-selected:
+    backgroundColor: "{colors.on-primary}"
+    textColor: "{colors.selected-ink}"
+  marker-rehearsal-order:
+    backgroundColor: "{colors.ordered-fill}"
+  viewpoint-scene:
+    backgroundColor: "{colors.viewpoint-matte}"
+  sightline-label:
+    backgroundColor: "{colors.sightline-label}"
+    textColor: "{colors.on-primary}"
+    typography: "{typography.sightline-label}"
+  order-copy:
+    backgroundColor: "{colors.on-primary}"
+    textColor: "{colors.order-ink}"
+    typography: "{typography.order-copy}"
+  seat-price:
+    typography: "{typography.price-total}"
+  hall-name:
+    typography: "{typography.hall-name}"
+  seat-card:
+    backgroundColor: "{colors.on-primary}"
+    textColor: "{colors.map-ink}"
+    rounded: "{rounded.seat-card}"
+    padding: "{spacing.card-pad}"
+    width: 205px
+  viewpoint:
+    backgroundColor: "{colors.on-primary}"
+    textColor: "{colors.viewpoint-ink}"
+    rounded: "{rounded.viewpoint}"
+  price-tray:
+    backgroundColor: "{colors.on-primary}"
+    textColor: "{colors.viewpoint-ink}"
+    padding: 5px 6px 5px 11px
+    rounded: "{rounded.price-tray}"
+  select-seat:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.on-primary}"
+    rounded: "{rounded.select-action}"
+  confirm-rehearsal:
+    backgroundColor: "{colors.order-accent}"
+    textColor: "{colors.on-primary}"
+    rounded: "{rounded.order-action}"
 ---
 
-# House seats
+# Seat Plan
 
 ## Overview
 
-[Seat Plan](../index.html#app=seat-plan) helps an occasional theatre guest compare the location, view, and price of two seats before holding them. Use one auditorium model for the section map and the seated view. Inspecting a seat does not select it. Selecting a seat does not hold it.
+This specification describes the fictional Cedar Concert Hall booking rehearsal in [Seat Plan](../index.html#app=seat-plan). The [standalone experience](experience/index.html) uses the same local fixture. The rehearsal includes seat selection, order review, confirmation, and a receipt. It does not connect to a ticketing service, represent a verified live checkout, hold real seats, accept payment, or issue valid tickets.
+
+A patron comparing two nearby seats at the same price needs to see the stage from each seat before choosing. The seat map locates the seat. The view shows what the patron can see. The cart and receipt show what the patron selected and confirmed. Give each of those jobs its own visible result.
 
 ## Colors
 
-Use warm paper and a pale floor around the timber stage, brass rail, and upholstered chairs. Use sage for £26, tan for £38, and rose for £52. Show amounts in text on the price controls, the seat view, and the receipt. Hatch occupied seats. Use a check and a dark brown fill for the draft, a diamond and deep green fill for the hold, and a separate blue outline for keyboard focus.
+Use the workspace's warm paper, dark ink, and thin rule around booking navigation. The active workspace has a red underline and a heavier label. See `.cedar-nav button[aria-current]` in [app.css](experience/app.css). In `.venue-map` in [venue-workspace.css](experience/venue-workspace.css), the nearly black field separates the timber stage and seat markers. Do not use the marker red for the primary seat action.
 
-Draw a broken warning line when an occupied chair separates the two selected seats. Mark the blocking chair and name it in the receipt. Keep the warning legible with any price filter.
+On `.venue-mark`, bright red means available and blue groups accessible seat types. A diagonal white stripe denotes a partial view on a regular seat. Accessible partial views use a dashed white rim. Unavailable seats use a dark mark. Selected seats use a white circle with a burgundy check. A pale warm gray square with a `#57483e` border denotes **Rehearsal Order**. In forced colors, the square uses `CanvasText` for its fill and `Canvas` for its border. The map and legend distinguish a confirmed seat from a draft seat by shape, not just by color. See [venue-workspace.css](experience/venue-workspace.css).
+
+The blue 3px focus outline sits 2px outside most venue controls. On the map and virtual-view canvases, `.venue-scene:focus-visible` places it 4px inside the edge. The focus outline is independent of the white rim used for hover or an expanded seat card. Use the burgundy order accent for the cart and order buttons, not for focus.
 
 ## Typography
 
-Use Georgia for the performance name, seat title, and amounts that anchor the receipt or seat view. Use the system font for row letters, chair numbers, actions, and notes. Keep the stage direction and front row identity readable at the smallest window size.
+Georgia identifies the hall and performance. The order heading uses Georgia at `clamp(2rem, 4.8vw, 3.2rem)`, 500 weight, with 1.06 line height. Set dates, section and seat names, prices, and commands in sans serif. The venue uses 14px Arial at 1.4 line height. The virtual view title uses `clamp(14px, 1.7vw, 20px)` at 1.15 line height. Its sightline label is 11px. The fee line uses 12px with a 13px emphasized total on wide screens. Cart amounts and receipt totals use tabular numerals and right alignment. See `.cedar-identity` in [app.css](experience/app.css), `.venue-view header h3`, `.venue-sightline`, and `.venue-card-price` in [venue-workspace.css](experience/venue-workspace.css), and `.order-frame` in [order.css](experience/order.css).
 
 ## Layout
 
-Keep the stage bearing, entrance arrows, and section controls together. On wide windows, place this navigator beside the map. On narrow windows, put it above the price controls and the map. When height is limited, crop the timber apron before hiding seats. Keep the stage bearing and the receipt outside the scrolling map. At 320 × 360 CSS pixels, keep all six B seats, the total, and the hold or release action visible on entry. The map pans locally for the eight-seat rows. Keep row letters at the leading edge while panning. Below the window floor, let the page scroll to the receipt rather than clipping controls.
+At wide widths, keep the venue camera dock in a 48px column next to the projection. Anchor the seat card beside the chosen marker. The selected-seat summary can overlap the right edge of the map. Closing the summary leaves the selection intact. In the viewpoint, put the seat identity above the scene, the sightline cue inside its upper-left corner, and the price and action in one tray at the bottom. Open **Lower Balcony Row D, Seat 14** to see the aisle rail and the seat identity without changing the cart. See `.venue-map`, `.venue-seat-card`, `.venue-summary`, and `.venue-view-actions` in [venue-workspace.css](experience/venue-workspace.css).
 
-Place the seat name and **Back to map** above the seated view. Keep the direction controls on the picture and place the price and **Select** below it. If the window is too short to show the full view, let the inspector scroll.
+At 680px or less, put the camera dock below the map. Center the seat card without its pointer and place filters and the selected-seat summary outside the projection. Use a 4:3 viewpoint with a 225px minimum height and wrap the price tray. At 390px, compare the wheelchair cue, fee breakdown, and separate selection action at **Main Floor Row E, Seat 2**. At 660px or less, place the order summary below the seat lines. At 430px or less, move each amount onto the second row of its line. See `.venue-map-controls` and `.venue-view-stage` in [venue-workspace.css](experience/venue-workspace.css) and `.order-seat` in [order.css](experience/order.css).
 
 ## Elevation & Depth
 
-Draw the chair cushion, back, and arms as distinct parts. Project seat centres, the stage deck, and the rails from the same coordinates in both views. In the seated view, the rail and front chair backs can cover parts of the stage even when those seats are available. The stage lighting makes the set easier to read against the darker house.
-
-Use acrylic only in the header and footer of the seat inspector. The overlap lets the guest recognize the map behind it. Keep the picture, direction controls, price tools, and receipt opaque.
+Only layers that cover other work add depth. The white seat card casts `0 3px 15px #0007`. The wide summary casts `0 4px 12px #0003`, which the compact layout removes. The virtual view uses a dark backdrop and a white frame around the projected image. Cart and receipt separate groups with rules rather than shadows. The wide receipt places seat lines beside totals without enclosing each ticket in a card.
 
 ## Shapes
 
-Round cushions and arc the chair backs. The chair fits inside a separate target that extends to the adjacent seat pitch. Apply keyboard focus to the target, not to the upholstery. Keep the target in place through selection, refusal, hold, and release.
+Use circles for map marks, a small corner radius for the anchored seat card, and a deeper radius for the view frame and action tray. A mark is smaller than its hit region. The black **Select Seat** pill identifies the seat action inside the white tray. Order actions use 2px corners. These geometries distinguish a marker, a view, and an order command. They are not a single radius scale to apply to all controls.
 
 ## Motion & Micro-interaction
 
-Keep the eye at the inspected seat. Drag, arrow keys, and paired direction buttons turn the view. **Face stage** or Home restores its starting direction. Close the inspector to return to the same seat and map scroll position without selecting it. A resize or a window switch ends an active drag without resetting its angle or the draft.
-
-Extend a new candidate or adjacent line over 140 ms. A hold adds a second line. Remove a stale line when the relationship changes. Skip the line animation when the guest requests reduced motion. The view still tracks direct input.
+Camera movement updates the projection in response to input. `.venue-map-controls` acts on the map. The controls inside `.venue-view` act on the 3D seat viewpoint. The two poses are separate. Opening, panning, and closing the viewpoint does not add a seat or change the map pose. See `cameraInput` and `closeInspect` in [venue-workspace.js](experience/venue-workspace.js) for input and focus behavior and [venue-hall.js](experience/venue-hall.js) for the local 3D model. [app.css](experience/app.css) removes workspace animation, transitions, and smooth scrolling for reduced motion. The rehearsal clock changes only when the patron advances it. It is not a live deadline.
 
 ## Voice & Content Strategy
 
-Use the seat ID in the title and action label, such as **Seat B2** and **Select B2**. Show the shared price as £38 each and the total as £76 for B1 and B2. Describe sampling in both views. The seat view does not guarantee what a venue guest will see, and a hold stays in the current tab without purchase or payment.
+Use **Virtual View** to inspect, **Select Seat** to add to the draft, **Seats Selected** for the current performance's draft, and **Rehearsal Order** for a confirmed seat. Keep the performance date visible when seat numbers repeat. The fee breakdown names the ticket price, fee, and combined price. The receipt states that there is no real ticket, payment, or admission. Do not use **reserved**, **held**, or **ordered** without the rehearsal context.
 
 ## Components
 
-**Section map.** The three stalls share the same stage bearing. A chair opens its own view even if it is occupied or outside the price filter. The filter dims nonmatching available chairs and prevents adding them without moving their positions. Dotted leads show matching available neighbors. A solid line joins adjacent draft seats. Two segments stop at either side of an occupied chair instead of crossing it.
-
-**Seat inspector.** Keep the inspected seat in the title during every turn. Show inventory and selection eligibility in the footer, separate from the room geometry. **Select** adds an eligible seat to the draft and returns to the map. A selected seat can be removed in its inspector or in the receipt.
-
-**Receipt.** Keep the chosen IDs, prices, total, and actions together. Enable **Hold pair** only for two adjacent seats in the same row and section. **Release hold** clears the held pair without changing occupied seats.
+- **Seat card and virtual view.** `drawInspection`, `drawViewActions`, and `priceControl` in [venue-workspace.js](experience/venue-workspace.js) pair seat identity and sightline with a distinct selection button. A confirmed seat retains its inspectable view when the filters include it. In the card and view, the action is disabled and labeled **Rehearsal Order**. A confirmed seat exposes no eligible price control. Only the explicit action on an available seat adds a draft line.
+- **Draft and receipt.** [booking-state.js](experience/booking-state.js) keeps the draft and confirmed orders separate by performance and seat. [order.js](experience/order.js) renders the cart, review, and receipt separately. Confirmation clears the draft and produces a local receipt. Advancing the rehearsal clock affects only the unconfirmed draft. When the hold expires, **Browse released seats** returns to the map and confirmed receipts remain available.
+- **Focus and recovery.** Closing the view returns focus to the originating seat when present, or to a venue fallback. Closing the compact selected-seat summary returns to its trigger. Neither action changes the price, seat, or camera state.
 
 ## Do's and Don'ts
 
-Do not draw adjacency across an aisle or between rows. Do not infer occupation from a chair back that blocks the view. Do not change the selected seats when a guest inspects a different seat, turns, or closes the view.
+- Keep the narrow sightline label and full seat identity visible together. A low viewpoint can be clear or obstructed even when two seats cost the same.
+- Do not turn a marker click, viewpoint gesture, or tentative best-available group into a selection.
+- Keep the selection action unavailable for a confirmed rehearsal seat. Preserve the square in the map and legend so it remains distinct from the draft check under forced colors.

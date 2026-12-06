@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Connection Board · SBB Mobile study</title>
+  <link rel="stylesheet" href="shell.css">
+  <link rel="stylesheet" href="plan.css">
+  <link rel="stylesheet" href="trips.css">
+  <link rel="stylesheet" href="commerce.css">
+  <link rel="stylesheet" href="profile.css">
+</head>
+<body>
+  <div class="review-host">
+    <section class="phone" aria-label="SBB Mobile reference study">
+      <header class="topbar">
+        <div class="status" aria-hidden="true"><b>14:03</b><i></i><span>▴▴▴ ▰</span></div>
+        <div class="titlebar"><button id="back" type="button" hidden aria-label="Back">‹</button><h1 id="title">Plan</h1><span class="rail-mark" aria-hidden="true">↔</span></div>
+      </header>
+      <main id="screen" tabindex="-1"></main>
+      <nav id="nav" aria-label="Main destinations"></nav>
+      <div class="home-line" aria-hidden="true"></div>
+      <div id="announcement" class="sr-only" role="status" aria-atomic="true"></div>
+    </section>
+  </div>
+  <script src="shell.js"></script>
+  <script src="plan.js"></script>
+  <script src="trips.js"></script>
+  <script src="commerce.js"></script>
+  <script src="profile.js"></script>
+  <script>
+    Board.start();
+    (() => {
+      const params = new URLSearchParams(location.search);
+      if (window.parent === window || params.get('studio') !== '1' || !params.get('instance')) return;
+      const areas = ['plan', 'trips', 'easy', 'tickets', 'shop', 'profile'];
+      if (areas.some(area => !document.querySelector(`#screen > #tab-${area}`)) ||
+          !document.querySelector('#screen > #tab-plan:not([hidden]) .plan-query [data-plan-act="search"]')) return;
+      const bridge = document.createElement('script');
+      bridge.src = '../../studio/app-bridge.js';
+      bridge.addEventListener('load', () => {
+        if (typeof cancelConnectionPlanGesture !== 'function' || typeof cancelConnectionTripGesture !== 'function') return;
+        window.StudioApp?.connect({
+          id: 'connection-board',
+          onState({ active, visible }) {
+            if (active && visible) return;
+            cancelConnectionPlanGesture();
+            cancelConnectionTripGesture();
+          }
+        });
+      }, { once: true });
+      document.head.append(bridge);
+    })();
+  </script>
+</body>
+</html>

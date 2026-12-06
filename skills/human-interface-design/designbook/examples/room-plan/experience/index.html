@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Room Plan</title>
+  <link rel="stylesheet" href="../studio.css">
+  <link rel="stylesheet" href="../plan-editor.css">
+  <link rel="stylesheet" href="../perspective.css">
+</head>
+<body>
+  <main id="studio" aria-label="Room Plan">
+    <header id="studio-chrome" class="studio-chrome">
+      <div class="studio-documents">
+        <div id="studio-projects" aria-label="Open homes"></div>
+        <button type="button" class="studio-new" data-command="file.new" aria-label="New home" title="New home">＋</button>
+      </div>
+      <div class="studio-menu-row">
+        <nav id="studio-menubar" class="studio-menubar" role="menubar" aria-label="Room Plan menus"></nav>
+        <button id="studio-library-toggle" class="studio-library-toggle" type="button" aria-label="Furniture panes" aria-controls="studio-library" aria-expanded="false">Panes</button>
+      </div>
+      <div id="studio-toolbar" class="studio-toolbar" aria-label="Room Plan tools"></div>
+    </header>
+
+    <div id="studio-workspace" class="studio-workspace">
+      <div id="studio-library" class="studio-column studio-library">
+        <section id="studio-catalog" class="studio-pane studio-catalog" aria-label="Furniture catalog" data-pane="catalog" tabindex="0"></section>
+        <div class="studio-divider" data-split="library" role="separator" aria-label="Catalog height" aria-orientation="horizontal" aria-controls="studio-catalog studio-furniture" tabindex="0"></div>
+        <section id="studio-furniture" class="studio-pane studio-furniture" aria-label="Home furniture list" data-pane="furniture" tabindex="0"></section>
+      </div>
+      <div class="studio-divider studio-column-divider" data-split="workspace" role="separator" aria-label="Furniture pane width" aria-orientation="vertical" aria-controls="studio-library studio-spatial" tabindex="0"></div>
+      <div id="studio-spatial" class="studio-column studio-spatial">
+        <section id="studio-plan" class="studio-pane studio-plan" aria-label="Home plan" data-pane="plan" tabindex="0"></section>
+        <div class="studio-divider" data-split="spatial" role="separator" aria-label="Plan height" aria-orientation="horizontal" aria-controls="studio-plan studio-view" tabindex="0"></div>
+        <section id="studio-view" class="studio-pane studio-view" aria-label="Home 3D view" data-pane="view" tabindex="0"></section>
+      </div>
+    </div>
+    <section id="studio-home" class="studio-home" aria-labelledby="studio-home-title" hidden>
+      <h1 id="studio-home-title">Room Plan</h1>
+      <div class="studio-home-actions"><button type="button" data-command="file.new">New home…</button><button type="button" data-command="file.newFromDemo">New home from demo…</button><button type="button" data-command="file.open">Open file…</button></div>
+      <h2>Recent homes</h2>
+      <ul id="studio-recent"></ul>
+    </section>
+
+    <footer class="studio-statusbar">
+      <span id="studio-status" role="status" aria-live="polite"></span>
+      <span id="studio-summary"></span>
+    </footer>
+  </main>
+
+  <div id="studio-popup" class="studio-popup" role="menu" hidden></div>
+  <div id="studio-dialogs"></div>
+  <dialog id="studio-help" class="studio-help" aria-labelledby="studio-help-title">
+    <form method="dialog">
+      <h2 id="studio-help-title"></h2>
+      <div id="studio-help-body" class="studio-help-body"></div>
+      <footer><button type="submit" autofocus>Done</button></footer>
+    </form>
+  </dialog>
+
+  <script src="../../studio/app-bridge.js"></script>
+  <script src="../geometry.js"></script>
+  <script src="../homes.js"></script>
+  <script src="../project-state.js"></script>
+  <script src="../project-actions.js"></script>
+  <script src="../plan-editor.js"></script>
+  <script src="../perspective.js"></script>
+  <script src="../studio.js"></script>
+</body>
+</html>

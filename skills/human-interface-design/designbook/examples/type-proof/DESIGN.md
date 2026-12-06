@@ -1,177 +1,116 @@
 ---
 version: alpha
-name: Type proof
-description: A linked galley with an editable print boundary and a fixed-measure newspaper proof.
+name: Paper Register
+description: Dark copy desk chrome around editable source, fixed layout, and checked-in proofs.
 colors:
-  primary: "#245746"
-  work: "#FAF9F6"
-  work-ink: "#242522"
-  source: "#FFFFFF"
-  bench: "#ABA99E"
-  bench-light: "#DDDAD1"
-  paper: "#FFF1E5"
-  press-ink: "#33302E"
-  paper-rule: "#CCC1B7"
-  paper-edge: "#A79A8D"
-  trim: "#504840"
-  selection: "#DADDD1"
-  overset: "#A22C24"
-  focus: "#173F81"
+  primary: '#29292b'
+  chrome-ink: '#e5e5e7'
+  layout-paper: '#fffdf8'
+  publication-ink: '#252924'
+  source-proof-paper: '#fffefb'
+  copyfit-ink: '#ffffff'
+  overset: '#a6313e'
+  fit: '#316950'
+  port-ink: '#922634'
+  port-paper: '#fffafa'
 typography:
-  interface:
-    fontFamily: system-ui
-    fontSize: 14px
-    fontWeight: 400
-    lineHeight: 1.45
-  source-copy:
-    fontFamily: ui-monospace
-    fontSize: 16px
-    fontWeight: 400
-    lineHeight: 21px
-  print-label:
-    fontFamily: system-ui
-    fontSize: 9px
-    fontWeight: 700
-    lineHeight: 1.3
-  measure:
-    fontFamily: ui-monospace
-    fontSize: 11px
-    fontWeight: 400
-    lineHeight: 1.25
-  masthead:
-    fontFamily: Georgia
-    fontSize: 28px
-    fontWeight: 400
-    lineHeight: 1.12
-  body-print:
-    fontFamily: Georgia
-    fontSize: 11.5px
-    fontWeight: 400
-    lineHeight: 1.47
-spacing:
-  sheet: 592px
-  source-rail: 300px
-  edition-toolbar: 44px
-  galley-line-index: 23px
-  compact-source-editor: 66px
-  compact-proof-minimum: 124px
-  main-column: 240px
-  pier-frame: 212px
-  frame-height: 63px
-  column-gap: 24px
-  paper-side: 44px
-  trim-offset: 8px
-  bench-side: 20px
-  bench-narrow: 12px
-  trim-stroke: 1px
-  overset-continuation: 10px
-rounded:
-  control: 3px
-components:
   chrome:
-    backgroundColor: "{colors.work}"
-    textColor: "{colors.work-ink}"
-    typography: "{typography.interface}"
-  source-rail:
-    backgroundColor: "{colors.work}"
-    width: "{spacing.source-rail}"
-  source-field:
-    backgroundColor: "{colors.source}"
-    textColor: "{colors.work-ink}"
-    typography: "{typography.source-copy}"
-  bench:
-    backgroundColor: "{colors.bench}"
-  bench-highlight:
-    backgroundColor: "{colors.bench-light}"
-  proof-sheet:
-    backgroundColor: "{colors.paper}"
-    textColor: "{colors.press-ink}"
-    width: "{spacing.sheet}"
-  proof-edge:
-    backgroundColor: "{colors.paper-edge}"
-  proof-rule:
-    backgroundColor: "{colors.paper-rule}"
-  print-body:
-    typography: "{typography.body-print}"
-  masthead:
-    typography: "{typography.masthead}"
-  folio:
-    typography: "{typography.print-label}"
-  trim-mark:
-    backgroundColor: "{colors.trim}"
-    size: "{spacing.trim-stroke}"
-  selected-frame:
-    backgroundColor: "{colors.selection}"
-  ruler-fill:
-    backgroundColor: "{colors.primary}"
-  unprinted-copy:
-    textColor: "{colors.overset}"
-  overset-continuation:
-    backgroundColor: "{colors.overset}"
-    width: "{spacing.overset-continuation}"
-  measure-caption:
-    typography: "{typography.measure}"
-  lead-frame:
-    width: "{spacing.main-column}"
-    height: "{spacing.frame-height}"
-  pier-frame:
-    width: "{spacing.pier-frame}"
-    height: "{spacing.frame-height}"
-  focus-ring:
-    backgroundColor: "{colors.focus}"
-  command:
-    rounded: "{rounded.control}"
+    fontFamily: Segoe UI, system-ui, sans-serif
+    fontSize: 12px
+    lineHeight: 1.35
+  status:
+    fontFamily: Segoe UI, sans-serif
+    fontSize: 11px
+    fontWeight: 650
+    lineHeight: 1.3
+  publication-paper:
+    fontFamily: Georgia, serif
+    fontSize: 13px
+  source-proof:
+    fontFamily: Georgia, serif
+    fontSize: 15px
+    lineHeight: 1.55
+  source-proof-title:
+    fontFamily: Georgia, serif
+    fontSize: 25px
+    fontWeight: 700
+    lineHeight: 1.18
+spacing:
+  galley-gutter: 104px
+  story-gutter: 74px
+  compact-galley-gutter: 73px
+  compact-story-gutter: 58px
+rounded:
+  toolbar-icon: 2px
+  menu: 3px
+components:
+  workspace-chrome:
+    backgroundColor: '{colors.primary}'
+    textColor: '{colors.chrome-ink}'
+    typography: '{typography.chrome}'
+  layout-paper:
+    backgroundColor: '{colors.layout-paper}'
+    textColor: '{colors.publication-ink}'
+    typography: '{typography.publication-paper}'
+  source-proof:
+    backgroundColor: '{colors.source-proof-paper}'
+    textColor: '{colors.publication-ink}'
+    typography: '{typography.source-proof}'
+  fit-status:
+    backgroundColor: '{colors.fit}'
+    textColor: '{colors.copyfit-ink}'
+    typography: '{typography.status}'
+  overset-status:
+    backgroundColor: '{colors.overset}'
+    textColor: '{colors.copyfit-ink}'
+    typography: '{typography.status}'
+  overset-port:
+    backgroundColor: '{colors.port-paper}'
+    textColor: '{colors.port-ink}'
+    width: 16px
+    height: 16px
 ---
+
+# Type Proof
 
 ## Overview
 
-Use [Type proof in Interface Studio](../index.html#app=type-proof) to fit a headline into the City edition. The Linked Galley shows which words fit, where the first omitted word starts, and what the same article prints. The ruler and copyfit status describe the whole source, including words the frame omits. The proof only draws complete words that fit.
+Paper Register describes the [admitted copy desk](experience/index.html). A production editor fits a checked-out story to a fixed frame and checks what a reader will get. Warm paper and serif publication type distinguish the composed page from compact sans commands. A dark desktop surround keeps editing controls legible without painting the proof with interface colors.
 
 ## Colors
 
-Keep the pasteboard warm gray, the proof sheet pale rose, and the source rail off-white. The green measuring film composites at 24% opacity over the opaque sheet alone. The selection token records the resulting color on paper. Use green for the measured advance and red for overset copy and its port. Use dark graduations and a blue keyboard focus ring. Keep the labeled overage and the plus sign on the port so the red mark is not the only overset cue.
+Keep chrome and its raised tab strip opaque. Use white for the editable Galley and Story views and `#fffdf8` for composed Layout stock on the gray mat. A red overset meter, green fit meter, and blue two-part underset meter report different conditions. Use their text and counts to disambiguate them. Keep the blue tab selection and blue keyboard outline separate through geometry and position. See `@experience/workspace.css`, `@experience/views.css`, and `@experience/views.js`.
 
 ## Typography
 
-Set the printed headline in Georgia at the applied size. Keep the source in 16 px monospace type with a 21 px line height. Source type stays the same when the print size changes. Use system sans for commands and monospaced numerals for measurements.
+Use the 12px Segoe UI stack for desktop chrome. The 11px Copyfit meter uses weight 650 and tabular numerals. Layout stock has 13px Georgia as its default, but headline and body frames use the story's composition settings. In the fixture, the headline uses Georgia and takes its applied size. Proof of source uses 15px Georgia at 1.55, with a 25px bold title and smaller sans line numbers. Do not apply the chrome type scale to the publication.
 
 ## Layout
 
-At wide sizes, put the 300 px galley beside the proof. The galley lists the four articles in reading order and opens the current editor in place. At 939 px and below, put the editor above the paper excerpt. Keep the 66 px editor and a line for type feedback even when they have no overset or error to show. This keeps the paper in place as the result changes. Extra source lines scroll inside the editor. In a short window, scroll the workspace to move from the full galley controls to the proof. The two panes never overlap.
+Keep **Galley**, **Story**, and **Layout** above one scrollable view; the Copyfit meter stays below it. Galley follows the composed line boundaries and can show a 104px style and line-number gutter. Story wraps against the working width and has a 74px style gutter. At 460px and below these gutters reduce to 73px and 58px. At 720px the side panel becomes a narrow rail with an overlay when opened. The page and its frame coordinates do not reflow when the viewport shrinks. Layout scrolls, and zoom changes only the scale. See `.workspace-modes`, `#workspace-view`, and `.tp-pasteboard`.
 
-Keep the sheet 592 px wide and the two main columns 240 px wide with a 24 px gap. The pier headline frame is 212 px. Each headline frame is 63 px high, including room for accents and descenders at 54 px. **View zoom** at 125% enlarges the paper and its scroll extent. A 240 px frame occupies 300 screen CSS px, but its logical measure, applied type size, and result do not change.
+At 390 × 844, independent visual replay found that the open Character panel covered the Layout frame and overset port while **OVER: 1 LINE** remained visible. After applying a size, use **Collapse panel** to inspect the frame and port directly without losing the fit state. The replay did not establish simultaneous compact adjustment and direct inspection.
 
 ## Elevation & Depth
 
-The warm-gray pasteboard has a satin inset edge. The opaque proof has a one-pixel edge and a short contact shadow. Stay flat in the galley: a dashed rule and **Not printed** separate omitted source from the printable prefix. The rule and its label are not manuscript characters.
-
-**Galley** shows the trim marks, selected frame tint, ruler, and overset ports. **Layout** removes those marks without changing the page or disabling frame navigation. Browser printing also removes the tools and pasteboard and prints the sheet at its unzoomed dimensions. Forced colors keep the paper outline, overset boundary, and ruler legible without relying on the lighting.
+The paper shadow is `0 2px 8px #25282d` in Layout. Menus use a separate shadow and opaque fill because they cover commands. Printed pages remove the Layout shadow. Do not give source rows shadows or separate containers for fit and overset copy.
 
 ## Shapes
 
-Keep the sheet and overset port square. The port marks a frame edge and is not a control. Use 3 px corners on commands.
+`#workspace-modes button[aria-selected='true']` has a lower rule. Chrome focus uses a separate 2px `#81acfc` outline. The active Layout frame has a solid 1px outline. Keyboard focus uses a 2px dashed outline on that frame and a separate solid outline on the port. The port is a 16px square at the frame edge with a 4px hit extension on each side. Its plus sign and location name the omission even without color.
 
 ## Motion & Micro-interaction
 
-Editing source updates the ink and measurement together. A pending size leaves both unchanged until **Apply** or Enter commits it. **Cancel** and Escape restore the applied number and focus the size field without adding an edit.
-
-Only the ruler width animates for **Fit** and **Restore**, for 140 ms. A reversal starts at the currently visible width. Edits, view changes, and zoom stop any old ruler animation. An inactive or hidden window and reduced motion use the committed width without animation.
-
-**Fit** focuses **Restore**. **Restore** returns focus to **Fit** when available. **Undo** returns focus and selection to the current article's source. **Locate on page** reveals and focuses the current paper frame; editing does not recenter the proof. The Shell's window state does not move focus into the app.
-
-## Voice & Content Strategy
-
-Label the split **Not printed**. Give the precise overage or remaining width in pixels. Name the next committed size in the action, such as **Fit to 24 px**. If the headline still cannot fit at 18 px, show **Shorten copy; still overset at 18 px.** For an empty headline, show **Enter a headline.** A 240 px Night ferry example, `Evening edition today`, prints only `Evening` at 54 px. In the reference capture the full copy is 282.34 px over. At 24 px it prints in full with 7.84 px remaining. Browser font metrics can vary.
+The selected tab, composition, and overset cues change without an authored transition in the workbench or view styles. The independent visual replay with reduced motion observed no animation in those changes. The user can locate the frame and overrun from static cues.
 
 ## Components
 
-- **Edition toolbar.** The selector lists Night ferry, Budget hearing, Pier works, and Street market, with any issue on the corresponding item. **Next issue** visits overset or missing headlines and selects the omitted text when there is any. The compact toolbar shortens its label to **Next**.
-- **Source.** The printable prefix and omitted suffix are parts of one plain-text headline. Both are editable. **Select overset** selects the exact source range, including the separator space. Copy and cut use source offsets, not the visual break. Text composition updates the proof and adds a single edit when the input commits.
-- **Type controls.** The numeric field takes one integer from 18 to 54 px. **Fit** chooses the largest whole size that fits the unchanged headline. **Restore** returns the pre-Fit size. A new source edit or applied size invalidates that Restore on the edited article only.
-- **Undo.** History belongs to each article. Undo restores the previous source, applied size, Restore point, and source selection. It does not change the active article, view, zoom, or unrelated pan. A pending size is not a committed edit.
-- **Page proof.** Each headline frame opens the corresponding story in either view. The page preserves adjacent stories, image attribution, and the press layout. The ruler starts at the left frame edge and marks the right edge as the threshold. Its excess band continues at most 10 px into the gutter. A dashed continuation indicates that the band is capped.
+**Copyfit boundary.** `.tp-copyfit-break` marks the limit in the source. A 3px `#ad343e` left rule marks overrun rows. In the 240px Night ferry fixture at 54px, the editable story still contains **Evening edition**. Only **Evening** fits in the Layout frame. The bottom Copyfit meter reports **OVER: 1 LINE** in a cell with a 104px minimum width, and the frame shows its overset port. At 34px both words fit. The port points to the source location, not to text that would print.
+
+**Reader proof and source proof.** Use the checked-in revision for both. The reader proof composes only the fitted text and omits the port, frame outlines, rulers, and editor chrome. Source proof still shows the full checked-in copy, with optional line numbers, notes, or change marks where enabled. Neither proof consumes a checked-out draft. `@experience/proof.js` generates the proof, and `@experience/views.css` and `@experience/proof.css` supply the screen and print treatments.
 
 ## Do's and Don'ts
 
-- Keep the editable copy, actual ink, and width result distinct. Do not cover printed glyphs with an editor.
-- Do not print guides or use a stronger paper shadow to mark selection.
+- Keep overrun words available in source, even if Layout cannot display them.
+- Keep the frame and other stories fixed while checking a fit. Do not use zoom as a substitute for fitting copy.
+- Check the reader proof and the source proof separately. A clear port on screen is not evidence that the omission is correct in print.

@@ -1,49 +1,35 @@
-# From search to a recoverable bulk move
+# Review and recover receipts in Receipt library
 
-Open the [offline receipt library](examples/index.html#app=receipt-library) from a local checkout in a browser. GitHub's file view displays the source instead of running it. The study uses invented receipts and restores its state after reload when browser session storage is available. To start over, expand **Study controls** and press **Reset example**. The screenshots show the same study.
+Open [Receipt library](examples/index.html#app=receipt-library) in a browser from a local checkout. The walkthrough uses the sample **Foxbridge Studio** business. No files leave the browser. The study does not perform real optical character recognition, make payments, or sync accounting records.
 
-## Find the two intended receipts
+If you've already changed the sample records, open the Studio in a fresh browser session to start with the fixtures below. Reloading can restore the previous state.
 
-Search **Inbox** for `Juniper` and select both results. The receipts share a filename, but their dates and amounts differ. Change the query to `North`. The study clears selections outside the search results and says why.
+## Keep two purchases with the same total
 
-Keep selections within the search results when commands apply to visible rows. If users need to collect items across searches, show the entire selection in a persistent tray and let users remove items from it. Otherwise a command can act on receipts the user cannot see.
+1. Open **Costs**. At narrow widths, use **Show navigation** first. In the **Inbox**, enter `Elm` in **Search Costs** and press Enter. Find item `2191550120`.
+2. Open its **Possible duplicate** warning and choose **Review item**. Compare item `2191550120` with the original `2191550110`. If you see one original at a time, switch with **View original** and **View duplicate**.
+3. Read the printed time and receipt number on each original. Both totals are £140.00. The later purchase says `08:29:05` and `EH-0893`. The first original says `08:24:19` and `EH-0821`.
+4. Choose **No, it's a different purchase**. Check that `2191550120` stays in Costs. Search **Submission history** for the original if you need to check both IDs. The choice keeps both records.
 
-![The comparison shows two Elm receipts with the same date and amount but different printed times and receipt numbers.](../assets/library/find.webp)
+Lead with the merchant and date in the register. Align the amounts so the operator can scan them. When those details match, place both originals beside the decision. A repeated filename or a matching total cannot establish identity.
 
-## Make the identifying evidence carry the composition
+## Confirm and restore a duplicate
 
-Lead the register with merchant and date, not the repeated filename. Put amounts at the right edge. **Listed total** includes all search results even if only one receipt is checked. [Receipt Library visual specification](examples/receipt-library/DESIGN.md)
+1. Return to **Costs**. Open **Review item** on the warning for item `2191550130`. The printed time and receipt number match the original `2191550110`.
+2. Open **Yes, it's the same purchase** and choose **Delete image**. Check that `2191550130` leaves the Inbox. This action marks the item as a confirmed duplicate in the local register.
+3. Open **Submission history** and choose **Costs and sales**. Enter `2191550130` in **Search submission history** and press Enter. Use **Restore** on that row. Check that `2191550130` returns to the Inbox and the other two records stay put.
 
-Choose **Compare matching Elm receipts**. Both originals say May 16 and $23.76, but their printed times and receipt numbers differ. Compare those details before choosing **Keep** or **Include** beneath either paper. **Inspect** enlarges that paper without changing your choice. **Review move** returns to the pair with the decision beneath each original. If a selected receipt is outside the pair, read the listed items on the move slip before confirming.
+The decision applies to one item ID, not to the supplier or all rows with the same amount. Search filters the register; filtering does not move records. After you restore an item, report where it went and which other records stayed put. Test keyboard focus on **Review item**, the decision controls, and **Restore** separately from the result announcement.
 
-## Interrupt at the point where a wrong action matters
+## Check the original file
 
-Choose **Find Juniper receipts**, select May 12 and May 14, and press **Review move**. Reload before you confirm. With session storage available, the pending review returns with the same targets. Neither file moves.
+Upload a PDF you can use as sample data. Find the submission in **Submission history** and use **Download original**. With browser storage available, reload and download it again. Compare both downloads with the uploaded file. The original bytes should match. File preview, the editable receipt fields, and the downloaded original are separate.
 
-While reviewing the move, expand **Study controls** and press **Simulate library update**. The May 12 receipt disappears. The library adds a receipt with the same merchant, amount, and filename.
+## Trace the comparison through the code
 
-![The pending review marks the May 12 receipt as no longer available. Move to Expenses is disabled.](../assets/library/stale.webp)
+1. Start with [the receipt entry HTML](examples/receipt-library/experience/index.html). It loads the styles and classic scripts from the same directory.
+2. In [`queues.js`](examples/receipt-library/experience/queues.js), find **Review item**. Its `duplicate` handler opens the comparison with the row's item ID.
+3. In [`review.js`](examples/receipt-library/experience/review.js), follow `comparison` and the `different` and `delete-duplicate` actions. In [`model.js`](examples/receipt-library/experience/model.js), follow `compare`, `restore`, and `commit` to see what changes and gets logged. Then follow `history` in `review.js` to see where **Restore** appears.
+4. Compare the document cards, warning, focus outline, and decision controls with the [visual specification](examples/receipt-library/DESIGN.md). Use [`files.js`](examples/receipt-library/experience/files.js) if you need to follow the original PDF rather than the metadata.
 
-You did not select the new May 15 receipt. The review keeps the original names and dates so you can identify what changed. **Move to Expenses** is disabled. Press **Cancel** or Escape. The May 14 receipt remains selected.
-
-Use evidence that distinguishes the selected items. In a photo library, a thumbnail or capture time might identify a photo better than the date alone. In a shared service, validate the same targets at commit time so the move also handles changes after review.
-
-## Account for every outcome
-
-Select the May 15 receipt as well. Press **Review move**, then **Move to Expenses**. The May 15 receipt moves. The May 14 read-only copy stays in **Inbox**.
-
-Read the result and reload. Open **Expenses** and press **Undo last move**. Check both folders. The May 15 receipt returns to **Inbox**, and the May 14 receipt stays there exactly once.
-
-![The move result shows May 15 moved to Expenses, May 14 stayed in Inbox, and Undo last move is available.](../assets/library/result.webp)
-
-| Message | Information the user can act on | Mistake to avoid |
-| --- | --- | --- |
-| No matching receipts | Keep the folder and query visible. **Clear search** shows the folder contents again. | An **Import** button suggests that the library has no receipts. |
-| Library changed during review | Use the original receipt details to identify the missing item. Keep the destination visible while the user decides what to do. | Substituting a nearby row makes the confirmation apply to a different receipt. |
-| One moved, one stayed | Show the destination, identify the receipt that stayed, and say why. State which move the user can undo. | A success toast alone hides unfinished work. A generic **Retry all** can repeat a successful move. |
-
-**Write the result around what the user can do next.** "Move failed" does not say which receipts moved. "1 moved to Expenses. Juniper Cafe (May 14) stayed in Inbox. Shared copy is read-only." gives the user enough detail to check both folders. Offer a retry for temporary failures. Retrying a read-only copy with the same permissions cannot help. Keep the full result visible if users need to reconcile items later. If undo applies only to the most recent operation, say so in the button label.
-
-**Verify the keyboard path.** Tab to a checkbox and select it with Space. Open **Review move**, then press Escape. Check focus after canceling, after a successful move clears the selection, and after undo. Announce a short result as a [status message](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html). Keep the full explanation available in place. On supported devices, listen for missing or duplicate announcements.
-
-**Record the visual decisions in DESIGN.md.** Trace the selected-row fill, focus outline, and partial-result colors to the tokens and component roles in the [visual specification](examples/receipt-library/DESIGN.md). Keep selection rules, what reload restores, undo scope, and test observations in this walkthrough. For production, also test concurrent updates, storage failures, and accessibility on target devices.
+Compare with [Dext's duplicate-item guide](https://help.dext.com/en/articles/841401-why-was-my-cost-item-marked-as-a-duplicate). The browser exercise covers the local decisions and recovery, not native OCR quality, simultaneous updates from multiple users, or external accounting permissions.

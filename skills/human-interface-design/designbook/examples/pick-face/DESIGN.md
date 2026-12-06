@@ -1,121 +1,132 @@
 ---
 version: alpha
-name: Pick face
-description: An orbitable warehouse rack and receiving dock for verifying and recording an outbound pick.
+name: Scan Relay
+description: Pick Face theme for verifying a source, placing a pick in its tote, and checking the receiving dock before posting.
 colors:
-  paper: "#EFF1EE"
-  surface: "#FBFCF9"
-  ink: "#263430"
-  quiet: "#43534D"
-  primary: "#493358"
-  expected: "#EDE6F2"
-  transfer: "#F1C500"
-  rejection: "#941F2B"
-  rejection-fill: "#FCEEF0"
-  model-field: "#E6EBE5"
+  primary: "#1368AD"
+  on-primary: "#FFFFFF"
+  header: "#1672BD"
+  ink: "#242424"
+  muted: "#555555"
+  canvas: "#F8F8F8"
+  panel: "#FFFFFF"
+  neutral-command: "#F0F3F5"
+  inspect: "#E2EFF7"
+  active-row: "#0877AD"
+  receiver: "#EEF5F9"
+  error: "#752020"
+  error-background: "#F9E7E7"
 typography:
-  address:
-    fontFamily: 'ui-monospace, SFMono-Regular, Consolas, monospace'
-    fontSize: 13px
-    fontWeight: 760
-    lineHeight: 1.15
-  command:
-    fontFamily: 'system-ui, sans-serif'
-    fontSize: 14px
-    fontWeight: 730
+  base:
+    fontFamily: 'Arial, system-ui, sans-serif'
+    lineHeight: 1.3
+  device-title:
+    fontSize: 1.2rem
+    fontWeight: 600
+  fact-label:
+    fontWeight: 600
+  operation-prompt:
+    fontSize: 0.85rem
+  scanner-label:
+    fontSize: 0.82rem
+  quantity-column:
+    fontSize: 0.94rem
+    fontFeature: '"tnum"'
 spacing:
-  command: 44px
-  plate: 27px
-  short-plate: 23px
+  header-min: 3.5rem
+  scan-min: 2.625rem
+  primary-min: 2.75rem
+  editor-max: 38rem
 rounded:
-  command: 6px
-  plate: 3px
+  scanner: 0px
+  action: 0px
+  line-detail: 0.33rem
 components:
-  workspace:
-    backgroundColor: "{colors.paper}"
+  device-header:
+    backgroundColor: "{colors.header}"
+    textColor: "{colors.on-primary}"
+    typography: "{typography.device-title}"
+  device-canvas:
+    backgroundColor: "{colors.canvas}"
     textColor: "{colors.ink}"
-  viewport:
-    backgroundColor: "{colors.model-field}"
-  tally:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.quiet}"
-  plate:
-    backgroundColor: "{colors.surface}"
+  neutral-command:
+    backgroundColor: "{colors.neutral-command}"
     textColor: "{colors.ink}"
-    typography: "{typography.address}"
-    height: "{spacing.plate}"
-    rounded: "{rounded.plate}"
-  compact-plate:
-    height: "{spacing.short-plate}"
-  expected-plate:
-    backgroundColor: "{colors.expected}"
-    textColor: "{colors.primary}"
-  rejected-plate:
-    backgroundColor: "{colors.rejection-fill}"
-    textColor: "{colors.rejection}"
-  selected-receiver:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.surface}"
-  secondary-command:
-    backgroundColor: "{colors.expected}"
-    textColor: "{colors.primary}"
-    typography: "{typography.command}"
-    height: "{spacing.command}"
-    rounded: "{rounded.command}"
-  confirm-pick:
-    backgroundColor: "{colors.transfer}"
+    rounded: "{rounded.action}"
+  post-hint:
+    textColor: "{colors.muted}"
+  selected-row:
+    backgroundColor: "{colors.active-row}"
+    textColor: "{colors.on-primary}"
+  scanner:
+    backgroundColor: "{colors.panel}"
     textColor: "{colors.ink}"
-    typography: "{typography.command}"
-    height: "{spacing.command}"
-    rounded: "{rounded.command}"
+    rounded: "{rounded.scanner}"
+  primary-command:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.on-primary}"
+    rounded: "{rounded.action}"
+  item-detail:
+    backgroundColor: "{colors.inspect}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.line-detail}"
+  scan-error:
+    backgroundColor: "{colors.error-background}"
+    textColor: "{colors.error}"
+  receiving-confirmation:
+    backgroundColor: "{colors.receiver}"
+    textColor: "{colors.ink}"
 ---
 
-# Pick face
+# Pick Face · Scan Relay
 
 ## Overview
 
-The [Pick face study](../index.html#app=pick-face) follows a picker filling the receiving tote for order PK-048. The rack and tote share one three-dimensional model. The picker can turn the view to inspect depth, compare shelf addresses in the same aisle, and see where the packages land. Verification identifies the units to take. Confirmation records the transfer.
+The [Pick Face example](experience/index.html) runs in Interface Studio. A warehouse operator checks a pick line against the shelf and SKU, places the quantity in the assigned tote, and checks what arrived at the shipping dock before posting. Next action, rejection, accepted transfer, and committed inventory each have their own text and location.
+
+Pair each intent with readable foreground and background colors. Put attention on the current barcode and its result. The item image supports identification at wide widths. It does not compete with the scan field or become a retail tile.
 
 ## Colors
 
-Use muted green-gray for steel and the tote. Use kraft tones for cartons and tape rolls, and blue-gray for blade boxes. Keep color accents on the controls that carry meaning. A chevron marks the expected address; a cross and dashed border mark the rejected address. A separate outline marks keyboard focus. Reserve yellow for **Confirm pick**. Use dashed floor positions and contrasting diagonal marks on the packages to show a prepared pick without relying on color.
+Use a blue header and status strip for device context. Use darker blue for available outbound actions and neutral fill for secondary actions. White on the header and primary action fills has calculated contrast of 5.03:1 and 5.82:1, respectively. Give the active grid row blue fill, white text, and a dark 3 px inset at its leading edge. Keep context details in pale blue.
+
+For a rejected scan, put dark red text on pale red with a `#9c2424` leading edge. The CSS text pair calculates to 8.88:1. The successful dock notice uses a different pale fill with a blue `#5687a7` leading rule. Its text names the tote, dock, item, quantity, and next step. Use a 2 px `#171717` focus outline on the scanner, separate from the validation cue. Header controls use an inset white outline. See [device styles](experience/handset.css) (`:focus-visible`, `.wh-header`, `.wh-status`) and [outbound styles](experience/pick-ship.css) (`.out-error`, `.out-dock`, `.out-selected`).
 
 ## Typography
 
-Use system type for the active product and commands. Use bold monospace type for addresses and the count on each plate. Keep the plate text horizontal as the model turns. Use the same monospace style for the order ID, scene tally, and line progress.
+Use the Arial and system fallback stack at the browser's default size with line height 1.3. Set the mode name at `1.2rem`, weight 600. Item and location facts share a label column and a value column. Give labels weight 600. Do not uppercase free text or remove barcode punctuation. The scanner label uses `0.82rem`; the phase strip uses `0.85rem`. Align grid quantities to the right and use tabular numerals. Keep **Remaining** and the unit visible while the operator enters a quantity.
 
 ## Layout
 
-Keep the two-tier, three-bay rack and P-17 beside each other, including in a 320 × 360px work area. At 720px or wider, put the scanner beside the scene. At smaller widths, put it below. Keep the active product and order ID above the scene and the order lines below the working area. If text wraps or the window gets smaller, let the document scroll instead of pinning the scanner over the scene.
+Use a three-row device frame: header, scrollable work area, and status. The main card shows bin, item, open quantity, unit, and source number before the scan. In `.out-work`, the action area sits after the growing content and keeps the scan control and contextual detail together. The quantity editor centers and caps at `38rem`.
+
+The outbound card gains a support column at a container width of `44rem` or more. At `30rem` or less, it drops the optional item illustration and its heading. At `21rem` or less, the fact grid and scanner footer switch to one column. In the compact wrong-bin state, keep the expected bin, rejected value, focused barcode field, and **Scan Bin** together. At enlarged text sizes, keep the work area scrollable so lower actions remain reachable.
 
 ## Elevation & Depth
 
-Project the shelf frames, package volumes, and tote walls from shared model coordinates. Set the front uprights back from the shelf lip so they leave more of the package tops in view as the rack turns. Keep the address plates opaque. Separate the full hit rectangles and keep them clear of the planned pick's package tops and tote positions. Draw a line to each displaced anchor without covering those surfaces.
+Use flat scan and quantity panels. The scan field has a 1 px `#747f88` edge. The quantity editor panel and line detail use a 1 px `#5687a7` edge. Do not use a raised card on hover. A menu backdrop uses `#1116` to separate the command list from the current task.
 
 ## Shapes
 
-Draw cable ties as taped cartons, packing tape as rolls with a visible core, and blade boxes as low rectangles. Keep the same package shape in the source, in transit, and at the destination. Use native buttons for address plates and commands. The picker can also select eligible bays and the tote by pressing their projected surfaces.
+Use square scan inputs and outbound buttons. The scan input has a `2.625rem` minimum block size. The blue primary command has a `2.75rem` minimum block size. The quantity editor uses the full field width and two equal actions. Use `0.33rem` corners only on the outbound detail block, not on the equipment-style scanner controls. See `.out-scanner`, `.out-primary`, `.out-pair`, and `.out-detail` in [outbound styles](experience/pick-ship.css).
 
 ## Motion & Micro-interaction
 
-Drag horizontally across the scene to orbit. Use the arrow buttons to turn in 12° steps, or select the angle readout to restore the initial view. A turn does not select stock, verify a scan, or post a receipt. The projection keeps following the model while the packages are moving.
-
-On confirmation, the marked units clear the shelf and cross the dock before settling into their assigned positions. The tally separates units on the shelf, units traveling, and units in the tote. The posted line counts as picked as soon as the receipt exists. With reduced motion, put the units at their final positions immediately. A window switch, minimize, resize, or line change settles an in-progress transfer without changing its receipt. Reset restores the sample stock and camera. Restoring a Shell window does not move focus or replay a transfer.
+The [outbound workflow](experience/pick-ship.js) updates phase, message, and focus at the scan or confirmation. The [device navigation](experience/warehouse-home.js) restores the caller input, selection, and scroll when an inquiry closes. No animation, motion duration, or reduced-motion override is defined for these cues. Do not rely on a physical beep or vibration. The accepted experience uses a browser input and does not establish scanner hardware behavior.
 
 ## Voice & Content Strategy
 
-Distinguish the handling quantity from the package contents: six boxes of `CT-200-BK`, with 100 ties per box. Start a rejected scan with "Wrong bin" and name both the expected and the read code. Do not attribute an unknown code to a shelf. Report the quantity added by the current pick separately from the tote's total.
+Name the next code: **Scan Bin**, then **Scan Item in A-01-01** after the bin verifies. On rejection, name both the scanned and expected code. On unavailable tote, name the order and assigned tote and state **No placement was recorded**. After unload, distinguish the dock receipt from a posted shipment. The **Journal** confirmation names the committed result.
 
 ## Components
 
-- **Receiver.** Select P-17 on the model or its plate. The order has only one assigned tote. A successful source verification for P-17 can select that tote without a separate press. Confirmation still requires a verified source and a selected receiver.
-- **Shelf plate.** Keep each count next to its address at every angle. Mark a verified or recorded source with a check. A rejected A3 read marks A3 and leaves the expected A2 plate unchanged.
-- **Verification form.** A verified A2 scan marks six boxes and six floor positions. A2 still has eight on hand and progress stays at zero. Only confirmation leaves two boxes at A2 and posts one line.
-- **Next line.** Keep **Next** to the right, outside the left-hand confirmation target. The picker can choose it immediately. After all lines are picked, show **Order picked** as text.
+| Component | Current implementation |
+| --- | --- |
+| Source prompt and scan error | [Outbound workflow](experience/pick-ship.js) and `.out-scanner`, `.out-error` in [outbound styles](experience/pick-ship.css). Scan `A-01-02` on `P00442` to see `A-01-01` requested without advancing the current line. |
+| Quantity and tote receiver | [Outbound workflow](experience/pick-ship.js) (`quantityEditor` and **Confirm Tote**) and `.out-editor` in [outbound styles](experience/pick-ship.css). The quantity editor keeps Item, Source No., Bin, Remaining, and Unit of Measure beside the active quantity. Rejecting `TOTE-18` returns to quantity entry and requests `TOTE-17` without recording placement. |
+| Dock receipt and post | `.out-dock` in [outbound styles](experience/pick-ship.css), the [outbound workflow](experience/pick-ship.js), and [inventory ledger](experience/warehouse-ledger.js). The dock receipt identifies `TOTE-17` emptied at `SHIP-01` with `C-100: 3 PCS`. The count precedes posting, so the dock receipt is not a shipment result. |
+| Inventory inquiry | [Inquiry views](experience/warehouse-stock.js) and [device navigation](experience/warehouse-home.js). An inquiry inspects recorded balances; closing it returns the user to the same working line and draft. |
 
 ## Do's and Don'ts
 
-- Keep address selection, rejected reads, and keyboard focus distinct.
-- Do not turn a view change into a stock operation.
-- Do not count traveling boxes as already in the tote.
-- Do not replace the receiving tote with a check in the order lines.
+Keep the source evidence and receiver confirmation available at their respective steps. Keep rejection visible near the field and include the exact retry. Do not turn an unloaded tote into a posted shipment badge.

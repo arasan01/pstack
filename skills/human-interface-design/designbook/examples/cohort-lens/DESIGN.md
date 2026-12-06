@@ -1,150 +1,141 @@
 ---
 version: alpha
-name: Cohort Lens
-description: An acquisition funnel report with a weekly plot and a ranked breakdown that keeps both cohort denominators visible.
+name: Violet Evidence
+description: An analytics workspace that separates the funnel's total conversion from each step's count and rate.
 colors:
-  ink: "#232B26"
-  secondary-ink: "#556058"
-  paper: "#FFFEFA"
-  standalone-ground: "#F4F4ED"
-  toolbar: "#F4F5EE"
-  separator: "#D9DED5"
-  selection: "#EFF2E9"
-  baseline: "#818E7E"
-  primary: "#46583B"
-  mobile: "#994921"
-  small-sample: "#765126"
+  primary: "#6749db"
+  primary-ink: "#5737c4"
+  on-primary: "#ffffff"
+  active-fill: "#efebfc"
+  surface: "#ffffff"
+  navigation: "#f8f8fa"
+  ink: "#25232e"
+  muted: "#666273"
+  rule: "#e7e5ec"
+  control-rule: "#d6d2de"
+  plot-focus: "#3e2588"
+  detail-fill: "#f8f5ff"
+  detail-rule: "#ded3f5"
+  overall-row: "#faf9fc"
+  series:
+    one: "#7954d9"
+    two: "#32a78e"
+    three: "#de8348"
+    four: "#5189d9"
+    five: "#e16892"
+    six: "#8b9b46"
+    seven: "#6075ad"
+    eight: "#916848"
 typography:
-  heading-compact:
-    fontFamily: "system-ui, sans-serif"
-    fontSize: 1rem
+  body:
+    fontFamily: -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif
+    fontSize: 13px
+    lineHeight: 1.43
+  report-title:
+    fontSize: 21px
     fontWeight: 650
-    lineHeight: 1.15
-    letterSpacing: -0.035em
-  value:
-    fontFamily: "ui-monospace, SFMono-Regular, Consolas, monospace"
-    fontSize: 1rem
+    lineHeight: 1.24
+    letterSpacing: -0.025em
+  report-title-compact:
+    fontSize: 17px
     fontWeight: 650
-    lineHeight: 1.15
-  value-compact:
-    fontFamily: "ui-monospace, SFMono-Regular, Consolas, monospace"
-    fontSize: 0.875rem
+    lineHeight: 1.24
+    letterSpacing: -0.025em
+  evidence-title:
+    fontSize: 14px
     fontWeight: 650
-    lineHeight: 1.15
-  fraction:
-    fontFamily: "ui-monospace, SFMono-Regular, Consolas, monospace"
-    fontSize: 0.75rem
+  evidence-value:
+    fontSize: 11px
+  evidence-detail:
+    fontSize: 10px
     fontWeight: 400
-    lineHeight: 1.15
-spacing:
-  toolbar-height: 61px
-  compact-toolbar-height: 36px
-  row-height: 52px
-  compact-row-height: 44px
-  week-target: 34px
-  rank-bar: 2px
 rounded:
-  control: 4px
-  standalone-frame: 6px
+  event-number: 3px
+  filter: 4px
+  control: 6px
+  plot: 7px
+  dialog: 12px
+spacing:
+  query-gap: 8px
+  evidence-gap: 13px
+  results-gutter: 16px
+  compact-results-gutter: 10px
 components:
-  standalone-page:
-    backgroundColor: "{colors.standalone-ground}"
-  standalone-frame:
-    rounded: "{rounded.standalone-frame}"
-  workspace:
-    backgroundColor: "{colors.paper}"
+  save-button:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.on-primary}"
+    rounded: "{rounded.control}"
+  save-button-hover:
+    backgroundColor: "{colors.primary-ink}"
+    textColor: "{colors.on-primary}"
+  project-navigation:
+    backgroundColor: "{colors.navigation}"
+  query-control:
+    backgroundColor: "{colors.surface}"
     textColor: "{colors.ink}"
-  toolbar:
-    backgroundColor: "{colors.toolbar}"
-    height: "{spacing.toolbar-height}"
-  compact-toolbar:
-    backgroundColor: "{colors.toolbar}"
-    height: "{spacing.compact-toolbar-height}"
-    padding: "1px 8px"
-  select:
-    backgroundColor: "{colors.paper}"
+  selected-query-control:
+    backgroundColor: "{colors.active-fill}"
+    textColor: "{colors.primary-ink}"
+  data-table:
+    backgroundColor: "{colors.surface}"
+  overall-row:
+    backgroundColor: "{colors.overall-row}"
+  data-caption:
+    textColor: "{colors.muted}"
+    typography: "{typography.evidence-detail}"
+  plot:
+    backgroundColor: "{colors.surface}"
+    rounded: "{rounded.plot}"
+  selected-result:
+    backgroundColor: "{colors.detail-fill}"
     textColor: "{colors.ink}"
     rounded: "{rounded.control}"
-  week-target:
-    height: "{spacing.week-target}"
-  selected-week:
-    backgroundColor: "{colors.selection}"
-  plot-guide:
-    backgroundColor: "{colors.separator}"
-  plot-zero-rule:
-    backgroundColor: "{colors.baseline}"
-  compact-subject:
-    typography: "{typography.heading-compact}"
-  ledger-row:
-    height: "{spacing.row-height}"
-  compact-ledger-row:
-    height: "{spacing.compact-row-height}"
-  selected-channel:
-    backgroundColor: "{colors.selection}"
-  all-rank-bar:
-    backgroundColor: "{colors.primary}"
-    height: "{spacing.rank-bar}"
-  mobile-rank-bar:
-    backgroundColor: "{colors.mobile}"
-    height: "{spacing.rank-bar}"
-  measured-value:
-    typography: "{typography.value}"
-    textColor: "{colors.ink}"
-  compact-measured-value:
-    typography: "{typography.value-compact}"
-    textColor: "{colors.ink}"
-  sample-fraction:
-    typography: "{typography.fraction}"
-    textColor: "{colors.secondary-ink}"
-  small-sample:
-    textColor: "{colors.small-sample}"
+    typography: "{typography.body}"
 ---
 
 # Cohort Lens
 
 ## Overview
 
-Cohort Lens lets growth analysts compare signup rates across acquisition channels and see when a lead emerged. The breakdown shows the sample behind each rate. The weekly plot tracks one channel or the full funnel without removing either cohort.
+Violet Evidence describes the [Cohort Lens example](experience/index.html) in Interface Studio. The reports, events, and destinations use local fixtures.
+
+A product analyst checks whether equal conversion rates represent comparable samples. Give chart and table one flat reading area. Use the Query pane for the conversion window, breakdown, and event order. Keep the counts close enough to the rates that a percentage is never the only evidence.
 
 ## Colors
 
-Use warm paper for the work area and a lighter sage tint for the toolbar and table header. The selected row and applied week each have a sage fill plus a separate shape or edge. Use the primary olive for All and the channel selection mark. Draw Mobile in rust. Use `#2459BC` for the keyboard focus outline and brown for the `n<10` notice.
+`@experience/base.css` assigns violet to primary actions, active controls, and the normal 2px keyboard outline. White results and muted navigation separate by rule, not shadow. `@experience/reports.css` adds a violet inset rule and fill to an active table mark. SVG marks use a 2.5px stroke for hover or selection and a 3.5px stroke for keyboard focus. The legend strikes through a hidden series in addition to dimming its dot.
+
+The series palette belongs to the data. `plotRows` and `color` in `@experience/reports.js` assign the same index across related marks and legend items. Do not make a hue a permanent alias for a channel or for good or bad conversion.
 
 ## Typography
 
-Use system sans-serif for controls and names. The compact plot title is 16 px and the compact breakdown heading is 15 px. Align rates and counts on the right in monospace at 16 px, or 14 px in compact ledger rows. Put the fraction below the value. Compact ledger fractions use 11 px, and the compact plot readout uses an 11 px value and 10 px fraction. Wrap channel names rather than truncating them.
+The default 13px system stack is for chrome and settings. The report title is 21px at wide widths and 17px at 760px or less. The chart heading and Data heading are 14px. The data table uses tabular 11px values; a step rate or drop-off line uses 10px text under its count. Keep the 10px SVG bar captions separate from the 9px secondary rate where there is room for both.
 
 ## Layout
 
-Above 740 px, put the breakdown on the left and the weekly plot on the right in a 1.12:1 split. At 740 px or less, put the plot, its readings, and the applied date above the scrolling rows. Keep the cohort headings at the top of the table's scroll area. At 440 px or less, use an 8 px horizontal inset, 44 px rows, and a 28 px table header. At 320 × 360 px, show both leading tie rows below the plot. If a window is too short for a useful table viewport, let the document scroll instead of nesting two vertical scrollers.
+At wide widths, `.cl-report-work` puts results to the left of a `minmax(232px, 282px)` Query/Chart column. Results contain the date controls, legend, chart, selected result, and Data table in that order. At 1100px or less the Query column is 228px. At 760px or less it stacks below results, and the **Query** and **Results** jumps appear. Navigation also moves behind a compact control at 760px.
 
-The plot is 25% of viewport height at wide sizes, clamped between 120 and 220 px. At heights of 420 px or less the wide plot is 90 px. In the stacked layout the plot is 13% of viewport height, clamped between 48 and 105 px. The weekly count scale runs from 0 to 80 signups. The channel count bars use 60 signups as their shared upper bound. Both rate scales run from 0% to 40%. The **All channels** footer is a total, not a rank.
+In the compact layout, the plot and Data table scroll in `.cl-report-scroll`. The table pins the series name and **Total conv.** so both stay beside the step data during horizontal scrolling. The compact chart keeps its own plot width rather than shrinking all the rate labels to fit.
 
 ## Elevation & Depth
 
-Use opaque surfaces. A rule separates the plot from the breakdown at wide sizes. At compact sizes, the rule separates the readings from the applied period below. Keep axes and marks flat. No persistent overlay sits above the controls or comparisons.
+Keep `.cl-report-plot`, `.cl-report-evidence`, and `.cl-report-query` flat and separated by 1px rules. `.cl-report-drill` uses a lavender fill and rule, not a drop shadow. The action dialog uses `0 16px 55px #25203233` with a `#211c3b32` scrim. The compact navigation overlay uses `0 10px 30px #30294025`.
 
 ## Shapes
 
-Draw All with a solid line and square points. Draw Mobile with a dashed line and hollow circles. In **Bars**, set the two bars beside each other on the same baseline. Do not stack Mobile on top of All. In the ledger, use solid and dashed 2 px bars beneath the values. Use a filled diamond for the selected channel in the plot title, the breakdown heading, and the corresponding row. Mark ties with `=` beside the names, separately from selection. Use a distinct 2 px outline for keyboard focus.
+Use 6px corners for controls, 7px corners for chart and table frames, and 3px corners on bar ends and ordered-event badges. Legend dots are 8px circles. Keep the result cells in one ruled table rather than splitting cohorts into cards.
 
 ## Motion & Micro-interaction
 
-Move whole rows for 155 ms on a rank change. Start from the current visual positions if another command arrives first. Keep a previously visible selected row in the ledger when the applied date changes. Do not move focus away from the date button. Apply the new order without motion when reduced motion is enabled. Stop movement and discard the inspection cursor when the shell makes the app inactive or hidden. Keep the committed report.
-
-Hover or drag in the plot to inspect a week. Show a dashed cursor and label the temporary reading **Inspect**. End inspection on release, pointer exit after hover, or Escape. Use the arrow keys in the date group to inspect a different week. Click a date button or activate it with Enter or Space to apply the week to the breakdown. Show the applied week with a band and underline. The cursor must not move the band, change the table's values, or reorder its rows.
-
-## Voice & Content Strategy
-
-Label the measures **Conversions** and **Conversion rate**. Keep signups and visitors together as a fraction. In rate mode, show `0/2` as **0.0%** and `0/0` as **N/A**. Leave a gap in the line for an undefined rate. Use `n<10` to mark a nonzero sample of fewer than ten visitors. The notice does not report statistical significance. State that Mobile is included in All.
+The funnel does not animate marks on a query change or on selection in the experience source. The reduced-motion rule in `@experience/base.css` forces `scroll-behavior: auto`. Selection opens a labeled detail area with the result and matching-record actions. Clearing that selection does not itself reset the conversion window.
 
 ## Components
 
-- **Measure.** Changes the unit of the plot and the breakdown. **Reset report** restores the initial measure, rank, chart view, channel, and date.
-- **Weekly plot.** The title identifies the plotted channel. **Lines** and **Bars** change the representation without ranking or filtering. **Clear channel** restores the all-channel plot, keeps the current period and ranking, and returns focus to the cleared row.
-- **Breakdown.** Select **All** or **Mobile** in the column heading to rank by that cohort. Position conveys order. Select a row to plot it. The selected name in the breakdown heading returns focus to that row. **Full month** restores only the date scope.
+**Funnel Steps.** The **Checkout health → First purchase** report uses **Product Viewed → Add to Cart → Purchase Completed**. In the 30-day, 7-day-window, unique-user seed data, Email reaches `4 → 4 → 2` and Organic reaches `120 → 80 → 60`. Both have 50% total conversion. At the last step, Email is `2 / 4` or 50%, and Organic is `60 / 80` or 75%. The final bar uses the configured rate base. Its adjacent rate caption uses previous-step reach regardless of the bar's base. The previous-step option changes the bar's last-step value without changing total conversion.
+
+**Data and exact evidence.** `rateCell`, `table`, and `markTitle` in `@experience/reports.js` produce the plotted rates, table labels, and accessible mark names. In **Funnel Steps**, the table places **Total conv.** beside the counts and step rates. The total rate uses reach at the starting event of its selected pair. The step rate uses reach at the immediately preceding event. An unavailable ratio is not `0%`. At both checked widths, the final Organic result's hover title, accessible name, and selected-result detail report 60 users reached, 75% from the previous step (60 of 80), and 50% from the first step (60 of 120). These names preserve the two denominators when the plot uses only one of them.
 
 ## Do's and Don'ts
 
-- Keep Referral's `9/36` and Affiliates' `1/4` visible together when both Mobile rates are 25.0%.
-- Do not add rank numbers, stack overlapping cohorts, or connect the line across a week with no visitors.
+- Keep the total rate, step rate, and user count labeled. The legend only changes plotted visibility; do not use it to remove a cohort from the query.
+- At narrow widths, keep the cohort name and total rate visible while comparing the last step. Check rate labels at their actual rendered size.

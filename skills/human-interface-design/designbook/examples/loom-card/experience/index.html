@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loom Card · Drafting &amp; Annotation</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="documents.js"></script>
+  <script defer src="drafting.js"></script>
+  <script defer src="paper.js"></script>
+  <script defer src="library.js"></script>
+  <script defer src="../../studio/app-bridge.js"></script>
+  <script defer src="shell.js"></script>
+</head>
+<body>
+  <section class="pearl-desktop" aria-label="Pearl desktop">
+    <button id="pearl-launcher" type="button" class="pearl-launcher"><span aria-hidden="true">A</span><strong>Loom Card</strong><small id="pearl-launcher-state">Open drafting study</small></button>
+    <div id="pearl-window" class="pearl-window">
+      <header id="pearl-titlebar" class="pearl-titlebar">
+        <div class="pearl-app-name"><span aria-hidden="true">A</span> Loom Card</div>
+        <div class="pearl-window-actions" aria-label="Window controls">
+          <button type="button" data-host="minimize" aria-label="Minimize Loom Card" title="Minimize">–</button>
+          <button type="button" data-host="maximize" aria-label="Maximize Loom Card" title="Maximize">□</button>
+          <button type="button" data-host="close" aria-label="Close Loom Card window" title="Close window">×</button>
+        </div>
+      </header>
+  <main id="loom" class="loom-window" aria-label="Drafting &amp; Annotation">
+    <header class="loom-quickbar">
+      <button type="button" class="loom-app-mark" data-action="menu" data-focus-key="application-menu-toggle" aria-label="Application menu" aria-controls="application-menu" aria-expanded="false">A</button>
+      <nav class="loom-quick-tools" aria-label="Quick Access">
+        <button type="button" data-action="new" data-icon="file" aria-label="New drawing" title="New drawing"></button>
+        <button type="button" data-action="open" data-icon="open" aria-label="Open drawing" title="Open drawing (Ctrl+O)"></button>
+        <button type="button" data-action="save" data-icon="save" aria-label="Save drawing" title="Save drawing (Ctrl+S)"></button>
+        <button type="button" data-action="plot" data-icon="plot" data-focus-key="quick-plot" aria-label="Plot" title="Plot (Ctrl+P)"></button>
+        <button type="button" data-action="undo" data-icon="undo" aria-label="Undo" title="Undo (Ctrl+Z)"></button>
+        <button type="button" data-action="redo" data-icon="redo" aria-label="Redo" title="Redo (Ctrl+Y)"></button>
+      </nav>
+      <strong id="drawing-title" class="loom-title">Loom Card</strong>
+      <span class="loom-edition">AutoCAD 2027.1 · UI study</span>
+      <button type="button" data-action="help" data-icon="help" aria-label="Study and keyboard help" title="Study and keyboard help"></button>
+    </header>
+    <nav id="application-menu" class="loom-flyout" aria-label="Application menu" hidden>
+      <button type="button" data-action="new">New Drawing…</button>
+      <button type="button" data-action="open">Open Drawing…</button>
+      <button type="button" data-action="save">Save</button>
+      <button type="button" data-action="saveas">Save As…</button>
+      <button type="button" data-action="plot">Plot…</button>
+      <button type="button" data-action="recovery">Drawing Recovery Manager</button>
+      <button type="button" data-action="close">Close Drawing</button>
+    </nav>
+    <section id="ribbon" class="loom-ribbon" aria-label="Ribbon" hidden>
+      <div class="loom-ribbon-top">
+        <div id="ribbon-tabs" class="loom-ribbon-tabs" role="tablist" aria-label="Ribbon tabs"></div>
+        <button type="button" data-action="ribbon" class="loom-ribbon-toggle" aria-label="Collapse ribbon" aria-controls="ribbon-body" aria-expanded="true">⌃</button>
+      </div>
+      <div id="ribbon-body" class="loom-ribbon-body" role="tabpanel">
+        <div id="drafting-ribbon" data-drafting-ribbon></div>
+        <div id="shell-ribbon"></div>
+      </div>
+    </section>
+    <nav class="loom-files" aria-label="Drawing files">
+      <div id="drawing-tabs" class="loom-file-tabs" role="tablist" aria-label="Drawing tabs"></div>
+      <button type="button" data-action="new" class="loom-add-file" aria-label="New drawing tab" title="New drawing tab">＋</button>
+    </nav>
+    <section id="start" class="loom-start" role="tabpanel" aria-label="Start">
+      <nav class="loom-start-nav" aria-label="Start commands">
+        <h1>Loom Card</h1>
+        <button type="button" data-action="new" data-icon="file">New Drawing…</button>
+        <button type="button" data-action="open" data-icon="open">Open Drawing…</button>
+        <button type="button" data-action="recovery" data-icon="recover">Drawing Recovery</button>
+        <button type="button" data-action="help" data-icon="help">Study Help</button>
+      </nav>
+      <section class="loom-start-page" aria-labelledby="recent-heading">
+        <h2 id="recent-heading">Recent drawings</h2>
+        <p>Open a sample or return to a drawing in this session.</p>
+        <div id="recent-drawings" class="loom-recent"></div>
+        <p class="loom-file-hint">Local drawing format: <code>.loom.json</code>. Open native DWG or DXF files in AutoCAD.</p>
+      </section>
+    </section>
+    <section id="drawing" class="loom-drawing" role="tabpanel" aria-label="Drawing workspace" hidden>
+      <div id="surface-deck" class="loom-deck">
+        <section id="drafting" class="loom-surface" role="tabpanel" aria-label="Model and Block Editor">
+          <div id="drafting-viewport" data-drafting-viewport></div>
+          <aside id="drafting-properties" data-drafting-properties aria-label="Properties"></aside>
+        </section>
+        <section id="paper" class="loom-surface" role="tabpanel" aria-label="Layout and Plot Preview" hidden></section>
+        <aside id="library" class="loom-library" aria-label="Tool Palettes" hidden></aside>
+      </div>
+      <section id="command-area" class="loom-command" aria-label="Command line">
+        <div id="command-history" class="loom-command-history" tabindex="0" aria-label="Command history" hidden></div>
+        <div class="loom-command-row">
+          <button type="button" data-action="history" aria-label="Command history" aria-controls="command-history" aria-expanded="false" title="Command history (F2)">⌃</button>
+          <form id="command-form" autocomplete="off">
+            <label for="command-input" id="command-prompt">Command:</label>
+            <input id="command-input" type="text" data-focus-key="command-input" spellcheck="false" placeholder="Type a command" aria-describedby="command-result">
+          </form>
+        </div>
+        <output id="command-result" aria-live="polite"></output>
+      </section>
+      <div class="loom-bottom">
+        <nav class="loom-layout-tabs" aria-label="Model and layout navigation">
+          <div id="layout-tabs" role="tablist" aria-label="Model and layout tabs"></div>
+          <button id="layout-add" type="button" class="loom-add-layout" data-action="addLayout" data-focus-key="layout-add" aria-label="Add Layout" title="Add Layout">＋</button>
+        </nav>
+        <div id="drawing-status" class="loom-status" aria-label="Drawing status">
+          <button type="button" data-action="properties" id="properties-toggle" aria-controls="drafting-properties" aria-expanded="true">Properties</button>
+          <div id="drafting-status" data-drafting-status></div>
+          <button type="button" data-action="workspace" data-icon="settings" aria-label="Workspace Switching" title="Drafting &amp; Annotation"></button>
+        </div>
+      </div>
+    </section>
+    <output id="file-notice" class="loom-notice" aria-live="polite" hidden></output>
+    <dialog id="loom-dialog" class="loom-dialog" aria-labelledby="loom-dialog-title"></dialog>
+    <input id="loom-file" type="file" hidden>
+  </main>
+    </div>
+  </section>
+</body>
+</html>

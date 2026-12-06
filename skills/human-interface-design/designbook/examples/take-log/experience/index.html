@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Take Log · Projects</title>
+<link rel="stylesheet" href="workspace.css">
+<link rel="stylesheet" href="shot.css">
+<link rel="stylesheet" href="production.css">
+<script defer src="fixture.js"></script>
+<script defer src="project.js"></script>
+<script defer src="script.js"></script>
+<script defer src="shot.js"></script>
+<script defer src="production.js"></script>
+<script defer src="reports.js"></script>
+</head>
+<body>
+<header class="se-bar project-bar" aria-label="Project commands">
+  <div class="project-tools"><button id="configure">Configure</button><button id="timecode" data-project>Timecode</button><button id="teradek" class="se-alert" data-project>Teradek®</button></div>
+  <h1 id="project-title">Projects</h1>
+  <div class="project-tools project-tools-end"><button id="publish" data-project aria-label="Publish" title="Publish">↑</button><button id="backup" data-project>Backup</button><button id="close-project" data-project>Close</button><button id="import-project" data-picker>Import Backup</button><button id="add-project" data-picker>Add</button></div>
+</header>
+<main id="workspace-host">
+  <section id="projects-workspace" class="workspace" aria-label="Projects"></section>
+  <section id="script-workspace" class="workspace" aria-label="Script Breakdown" hidden></section>
+  <section id="shot-workspace" class="workspace" aria-label="Shot Window" hidden></section>
+  <section id="production-workspace" class="workspace" aria-label="Production" hidden></section>
+</main>
+<footer class="se-bar app-footer">
+  <nav class="app-destinations" aria-label="Workspaces" data-project><button id="go-script" data-destination="script">Script</button><button id="go-production" data-destination="production">Production</button></nav>
+  <div class="app-aux" data-project>
+    <div class="app-aux-group" id="script-footer-tools"><button id="go-characters">Characters</button><button id="go-actors">Actors</button></div>
+    <div class="app-aux-group" id="production-footer-tools" hidden></div>
+    <button id="shot-camsound" hidden>Cam/Sound</button>
+    <button id="go-reports">Reports</button>
+  </div>
+  <div class="app-shots" data-project><button id="last-shot">Last Shot</button><button id="go-shot" data-destination="shot">Shot</button></div>
+  <output id="notice" role="status">On this device</output>
+</footer>
+<dialog id="common-dialog" class="se-dialog" aria-labelledby="common-title">
+  <h2 id="common-title"></h2><div id="common-content"></div><div id="common-actions" class="se-dialog-actions"></div>
+</dialog>
+<input type="file" id="backup-file" accept=".json,application/json" hidden>
+</body>
+</html>

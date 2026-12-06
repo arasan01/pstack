@@ -83,4 +83,4 @@ A fixed fixture cannot prove real-time readability. A browser walkthrough cannot
 
 ![Music's two input meters are active even though its Broadcast route is broken.](../assets/studies/mixer.webp)
 
-Compare the same fixture [with Music's route open](../assets/studies/mixer-open.webp). At publication size, check whether the reader can identify the selected track and the meter source before reading the caption. In the [live study](../designbook/examples/index.html#app=monitor-mix), put keyboard focus on the mute control and check that the outline is still distinct.
+Compare the earlier mixer fixture [with Music's route open](../assets/studies/mixer-open.webp). At publication size, check whether the reader can identify the selected track and the meter source before reading the caption. In the current [Monitor mix](../designbook/examples/index.html#app=monitor-mix), select Music and focus **Music to Broadcast send**. Check that the outline stays distinct in both switch states.

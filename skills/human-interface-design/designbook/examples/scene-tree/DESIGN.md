@@ -1,170 +1,107 @@
 ---
 version: alpha
-name: Scene tree
-description: A courtyard level editor for placing actors on fixed sockets in world space.
+name: Graphite Stage
+description: Follow one scene node from the hierarchy to the 3D view and Inspector.
 colors:
-  primary: '#E9CE97'
-  ink: '#E5EBED'
-  secondary-ink: '#B6C2C6'
-  pane: '#20282D'
-  toolbar: '#282F35'
-  field: '#141C21'
-  selected-row: '#383E3E'
-  viewport: '#202A30'
-  compass: '#202D36'
-  socket: '#B2DED6'
-  axis-x: '#FF9194'
-  axis-y: '#BDDE8B'
-  axis-z: '#9ECAFF'
-  warning: '#FFD3BD'
-  warning-ground: '#44302A'
-  light-pane: '#EDF0F0'
-  light-field: '#FFFFFF'
-  light-ink: '#202B32'
-  light-warning: '#732C16'
-  light-warning-ground: '#F6E4D9'
+  primary: "#83B7FF"
+  chrome: "#181818"
+  dock: "#282828"
+  inset: "#202020"
+  edge: "#3A3A3A"
+  text: "#D9D9DC"
+  muted: "#B0AFB3"
+  row-selection: "#474747"
+  row-selection-text: "#FFFFFF"
+  geometry-selection: "#F4BA4B"
+  viewport-focus: "#89BAFF"
+  selection-readout: "#222A32"
+  selection-readout-text: "#EDF2F8"
+  invalid-axis: "#F29088"
 typography:
-  interface:
+  editor:
     fontFamily: system-ui, sans-serif
     fontSize: 13px
-  section:
+    fontWeight: 400
+    lineHeight: 1.38
+  selection-readout:
     fontFamily: system-ui, sans-serif
     fontSize: 12px
-    fontWeight: 650
-  actor:
+    fontWeight: 400
+  compact-axis:
     fontFamily: system-ui, sans-serif
-    fontSize: 15px
-    fontWeight: 700
-  coordinate:
-    fontFamily: ui-monospace, monospace
-    fontSize: 12px
-  offset:
-    fontFamily: ui-monospace, monospace
-    fontSize: 11px
+    fontSize: 16px
+    fontWeight: 400
 spacing:
-  panel-inset: 10px
-  wide-toolbar: 42px
-  compact-tray: 39px
-  compact-panel: 142px
-  compass-edge: 65px
+  dock-gap: 3px
+  inspector-min-width: 210px
+  node-row-min-height: 24px
+  node-row-compact-min-height: 31px
+  compact-dock-button-min-height: 32px
+  axis-input-min-height: 26px
+  selection-readout-inset: 6px
 rounded:
-  command: 3px
-  field: 3px
+  dock: 3px
+  control: 3px
 components:
-  scene:
-    backgroundColor: '{colors.pane}'
-    textColor: '{colors.ink}'
-    typography: '{typography.interface}'
-  panel-heading:
-    backgroundColor: '{colors.toolbar}'
-    typography: '{typography.section}'
-  secondary-label:
-    textColor: '{colors.secondary-ink}'
-  selected-actor:
-    backgroundColor: '{colors.selected-row}'
-    textColor: '{colors.ink}'
-  selected-node-icon:
-    textColor: '{colors.primary}'
-  inspector:
-    backgroundColor: '{colors.pane}'
-    textColor: '{colors.ink}'
-    padding: '{spacing.panel-inset}'
-  actor-name:
-    typography: '{typography.actor}'
-  position:
-    backgroundColor: '{colors.field}'
-    textColor: '{colors.ink}'
-    typography: '{typography.coordinate}'
-    rounded: '{rounded.field}'
-  position-x-label:
-    textColor: '{colors.axis-x}'
-  position-y-label:
-    textColor: '{colors.axis-y}'
-  position-z-label:
-    textColor: '{colors.axis-z}'
-  offset:
-    textColor: '{colors.socket}'
-    typography: '{typography.offset}'
-  warning:
-    backgroundColor: '{colors.warning-ground}'
-    textColor: '{colors.warning}'
-  light-inspector:
-    backgroundColor: '{colors.light-pane}'
-    textColor: '{colors.light-ink}'
-  light-position:
-    backgroundColor: '{colors.light-field}'
-    textColor: '{colors.light-ink}'
-  light-warning:
-    backgroundColor: '{colors.light-warning-ground}'
-    textColor: '{colors.light-warning}'
-  viewport:
-    backgroundColor: '{colors.viewport}'
-  compass:
-    backgroundColor: '{colors.compass}'
-    width: '{spacing.compass-edge}'
-  command:
-    backgroundColor: '{colors.toolbar}'
-    rounded: '{rounded.command}'
-  projection-toolbar:
-    backgroundColor: '{colors.toolbar}'
-    height: '{spacing.wide-toolbar}'
-  tray-switch:
-    backgroundColor: '{colors.toolbar}'
-    height: '{spacing.compact-tray}'
-  tray-panel:
-    backgroundColor: '{colors.pane}'
-    height: '{spacing.compact-panel}'
+  dock:
+    backgroundColor: "{colors.dock}"
+    textColor: "{colors.text}"
+    rounded: "{rounded.dock}"
+    typography: "{typography.editor}"
+  selected-node-row:
+    backgroundColor: "{colors.row-selection}"
+    textColor: "{colors.row-selection-text}"
+  selection-readout:
+    backgroundColor: "{colors.selection-readout}"
+    textColor: "{colors.selection-readout-text}"
+    typography: "{typography.selection-readout}"
+  axis-field:
+    backgroundColor: "{colors.inset}"
+    rounded: "{rounded.control}"
 ---
 
-# Scene tree
+# Graphite Stage
 
 ## Overview
 
-The [Scene tree study](../index.html#app=scene-tree) is a courtyard level editor. A level designer selects an actor, checks it against a fixed socket, and edits its world position. The hierarchy names the target. The model shows what is in front of it and where it meets the floor. The Inspector holds the exact position and remaining move. The [standalone editor](../scene-tree.html) opens the same local model without the desktop shell.
+In the [standalone Scene Tree workspace](workspace-extension/index.html), a level designer can find a node, check its world position, edit it, and run the scene to check the result. [Godot 4.7.2 Web Editor](https://editor.godotengine.org/releases/4.7.2.stable/) is the workflow reference. Dark, square docks frame the projected scene. A gray row identifies the selected node, gold outlines its mesh, and blue marks keyboard focus.
 
 ## Colors
 
-Use a leading bar and a heavier name for the selected Scene row. In dark appearance, use `primary` for the leading bar and node icon. In light appearance, use `#674A13` for both. Use `primary` for the visible mesh contour in either appearance. Pane dividers are `#414D54` in dark appearance and `#A4AFB3` in light appearance. Use a separate 2-pixel focus ring. Use `#C3E5FF` in dark appearance and on the viewport, and `#145A94` in light appearance. Mark an invalid field with a dashed border and a warning beside the fields. The warning does not recolor the model.
-
-Use labeled axes with different strokes. X is solid, Y has long dashes, and Z has short dashes. Use open corners for stationary sockets, a solid line for the remaining move, and a dashed line and footprint for travel during a drag. A dotted drop line shows the relation to the floor when the actor is above or below it. Preserve these marks in grayscale and forced colors. In forced colors, use system focus and border colors for the controls. The viewport retains its shaded faces and uses the axis letters and stroke patterns to distinguish them.
+Keep the editor chrome dark. Use `dock` for side panels and `inset` for numeric wells and the central viewport frame. `.node-row[aria-pressed=true]` uses a neutral gray fill and white text (9.29:1). The renderer in `experience/viewport.js` uses gold for the selected mesh. Do not use gold for keyboard focus. Keep a 2 px blue focus outline on the active control and use `viewport-focus` on `.scene-view-canvas:focus-visible`. On `.axis-field input[aria-invalid=true]`, the error border remains separate from focus and the mesh cue.
 
 ## Typography
 
-Use 13-pixel system text for controls. Set the selected actor name at 15 pixels in the wide Inspector and 13 in the tray. Set the position fields in 12-pixel monospace. Use 11-pixel monospace for the socket delta, projection label, and displacement during a drag. Show the unit once above the XYZ fields.
+Use 13 px system type for the editor and tabular numerals in `.axis-field input`. Put the axis letters next to the values. Group Position, Rotation, and Scale under their own legends. At 760 px and below, make transform input text 16 px. Use 12 px for `#selection-overlay` with 12.91:1 text contrast against its own backing.
 
 ## Layout
 
-Place Scene at the left and Inspector at the right, with the viewport between them. Use a Scene width of 208 to 232 pixels and an Inspector width of 212 to 264 pixels. Leave 5 pixels between the XYZ fields. On coarse pointers, use at least 44 pixels for the height of selectable rows, position fields, and placement commands. Keep the camera compass inside the top-right viewport corner. Keep model and camera commands in distinct locations.
-
-At 640 pixels or less, put the viewport above the Scene and Inspector switch and a 142-pixel panel. Show one panel at a time at full width. On coarse pointers, use a 46-pixel switch and a 146-pixel panel. At 320 × 360 inside the shell, keep the viewport fixed as the panels switch. Keep the actor name, the three fields, and Apply together. Scroll the panel rather than moving the viewport to reach the remaining controls. Leave the gallery link and standalone title out of the shell window.
+`.dock-layout` uses three columns with 3 px gaps: Scene and FileSystem at left, workspace in the middle, Inspector at right. The Inspector reserves at least 210 px. At 760 px and below, **Scene**, **FileSystem**, and **Inspector** can each open one dock above the viewport. The mesh, gizmo, and selection readout remain below. Rows grow from a 24 px minimum to 31 px. A short hierarchy does not need a separate summary card.
 
 ## Elevation & Depth
 
-Shade the top and two exposed sides of the walls, terrain, and actors. Near geometry hides far geometry, and the same visible surfaces determine what a press can select. Ground marks use the model's floor at world Y zero. The shadow separates from a lifted actor as its height rises. Top uses the same mesh, floor, socket, and history. It omits shadows.
-
-Use an opaque compass so the grid does not run through its small axis letters. Keep the Inspector and numeric fields opaque. Acrylic belongs to the shell layer around the editor, not to the precision controls.
+Keep dock dividers flat. Inside the 3D viewport, the grid and shaded faces show how geometry relates to the floor and neighboring meshes. The selection contour follows the projected mesh. Its gizmo uses world axes rather than screen directions. Keep Output and Debugger in the lower dock so scene diagnostics do not hide the projection by default.
 
 ## Shapes
 
-Use 3-pixel corners on command and point-entry fields. Draw small triangular axis tips with broader hit regions. The outer part of the shaft accepts a drag. The center does not. A nearby visible actor takes priority over the invisible part of a handle. Use a negative label when a handle must face the opposite direction to clear an edge or a neighbor. Omit a handle when its axis has little screen length or no clear tip. Its Inspector field remains available.
+Give docks, buttons, and numeric fields a 3 px radius. Indentation and node icons communicate hierarchy; the selected row spans its width. Keep the axis labels, widget geometry, and viewport outline distinct. They describe an axis, a manipulation target, and keyboard focus, respectively.
 
 ## Motion & Micro-interaction
 
-Orbit and axis previews follow the pointer without easing. A drag moves one world axis. Keep the dashed origin fixed until commit or cancellation. The displacement measures travel since press, not distance to the socket. Release over **Cancel** or press Escape to discard the preview. Lost capture and pointer cancellation also discard it. Releasing a moved axis elsewhere commits one edit.
-
-**Align to socket** commits the socket's XYZ position. The model moves to that position over 150 milliseconds unless the system requests reduced motion. The Inspector reports the committed value. **Undo** and **Redo** restore the edited actor immediately by ID. They do not change the selected actor, camera, or other positions. When the shell makes the app inactive, cancel previews and text drafts. Keep completed edits and the current selection.
+An orbit redraws the scene. It does not move ExitGate or enter scene history. An Inspector transform changes the selected node. Undo restores that edit with the current orbit intact. In the Animation dock, playing a preview changes the shown pose without overwriting the saved base pose. Do not use playback animation as feedback for an Inspector edit.
 
 ## Voice & Content Strategy
 
-Name the selected actor and its socket. Show the signed XYZ move required to reach the socket. Use **Aligned** only when all three components are zero. Report ground contact separately so height remains clear in Top. On input errors, name the axis, valid range, and recovery key. Preserve the last valid placement until an edit succeeds.
+Use the same node name in the tree, viewport overlay, and Inspector. The viewport identifies the object and current world X; the Inspector carries all coordinates and units. Report a committed result or recovery in the live status, such as **Undo: ExitGate: Position X**, rather than repeating camera turns there.
 
 ## Components
 
-- **Scene.** Filter actor and layer names. Expand matching branches during a search and restore their prior state when the query clears. Layer visibility does not select or move an actor.
-- **Position.** Apply or Enter commits the three integer fields as one edit. Escape or leaving the form discards the draft. X accepts 12 to 280, Y accepts −28 to 70, and Z accepts 12 to 152. Inside a field, the browser handles text Undo.
-- **X ruler.** Use the same 12 to 280 scale for every actor and view. A fixed triangle marks the selected actor's socket on X. Use the ruler to adjust X without dragging a viewport handle.
-- **Camera.** Drag the compass or use its arrow keys to orbit. Press the compass to switch between 3D and Top. **Frame** or F brings the selected actor closer. **Frame** again or Shift+F fits the courtyard. Framing does not move an actor, and changing selection does not recenter the view.
+- **Scene tree.** `.node-row[data-node]` names the selected node. `aria-pressed` exposes the selection. Group the hierarchy by parent so similarly shaped objects remain distinguishable.
+- **3D viewport.** `#viewport` reports its focus independently of the object's `geometry-selection` outline (`#F4BA4B`). `#selection-overlay` names the node at the lower left of the view. It does not consume pointer input. Use shaded faces and ray picking to determine which mesh is under the pointer rather than relying on a bounding rectangle.
+- **Inspector.** `#position-x` and the other `[data-transform-field]` inputs accept an exact edit of the selected node. Enter commits. Escape cancels the draft. The selected object's coordinate readout in the view and the input must agree after commit and Undo.
 
 ## Do's and Don'ts
 
-Keep the scene visible while reviewing a coordinate or choosing another actor. Let the fixed socket, contact mark, and nearby geometry explain a placement. Do not carry the camera with an actor, change which actor receives Undo when selection moves, or infer alignment from X alone.
+- Keep tree selection, viewport target, and Inspector identity in sync. Show pending field input as a draft until it commits.
+- Preserve the camera across an edit and Undo. Do not make an orbit or a dock toggle edit the scene.
+- Keep the command result separate from the simulation result. A script or shader in this local study is not a general-purpose runtime. A rendered Audio meter does not prove output through OS devices.

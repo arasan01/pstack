@@ -18,10 +18,10 @@
   const empty = document.querySelector('#empty');
   const routeError = document.querySelector('#route-error');
   const deck = directory.querySelector('.deck');
-  const credits = directory.querySelector('footer');
   const home = document.querySelector('#mobile-home');
   const homeScroll = document.querySelector('#mobile-home-scroll');
   const homeTitle = document.querySelector('#studio-home');
+  const homeRouteStatus = document.querySelector('#home-route-status');
   const mobileNav = document.querySelector('#mobile-nav');
   const searchButton = document.querySelector('#show-search');
   const searchHome = document.querySelector('#search-home');
@@ -55,7 +55,7 @@
   const mobileWidth = 2 * minWidth + 3 * margin;
   const coarse = matchMedia('(pointer: coarse)');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  const pins = new Set(['beat-grid', 'orbit-tv', 'room-plan', 'pocket-home']);
+  const pins = new Set(['beat-grid', 'orbit-tv', 'room-plan']);
   const moves = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
   const icons = {
     move: 'M8 2v12M2 8h12M6 4l2-2 2 2m4 2 2 2-2 2m-4 2-2 2-2-2M4 10 2 8l2-2',
@@ -83,7 +83,6 @@
     'cue-desk': 'M4 3h12v14H4zM6 7h3m2 0h3M6 10h8m-8 3h8M2 7l1 2-1 2',
     'monitor-mix': 'M10 3v14m-3-6h6M3 15v-3m2 3V9m10 6V7m2 8V5',
     'orbit-tv': 'M3 6h14v10H3zM7 3l3 3 3-3m-5 5 5 3-5 3z',
-    'pocket-home': 'M6 2h8v16H6zM8 6h1m2 0h1m-4 3h1m2 0h1m-3 6h2',
     'file-bay': 'M3 5h6l2 2h6v9H3zM5 12h10',
     'service-queue': 'M3 3h3v3H3zM3 9h3v3H3zm0 6h3v2H3zM9 4h8m-8 6h8m-8 6h5',
     'seat-plan': 'M4 3q6-3 12 0M3 7h3v3H3zm6 0h3v3H9zm6 0h3v3h-3zM3 13h3v3H3zm6 0h3v3H9zm6 0h3v3h-3z',
@@ -102,11 +101,31 @@
     'subtitle-fit': 'M3 4h14v12H3zM5 11h4m2 0h4M5 13h7',
     'shelf-plan': 'M2 17h16M3 6h14v11H3zM3 11h14m-12 0V8h3v3m3 6v-4h4v4',
   };
+  const customMarks = {
+    'project-workspace': `
+      <rect x="7" y="11" width="50" height="42" rx="7" fill="#185496"/>
+      <path fill="#a8d7ff" d="M13 17h38v6H13zm0 10h10v20H13z"/>
+      <path fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+        d="m34 31-5 5 5 5m9-10 5 5-5 5m-4-12-2 14"/>`,
+    'editor-workspace': `
+      <path fill="#174d50" d="M7 12a4 4 0 0 1 4-4h14l7 7h21a4 4 0 0 1 4 4v31a4 4 0 0 1-4 4H11a4 4 0 0 1-4-4z"/>
+      <path fill="#4bc5b6" d="M12 20h40v28H12z"/>
+      <path fill="#146963" d="m30 20 22 5v23H22z"/>
+      <path fill="none" stroke="#e8fff7" stroke-width="3" stroke-linecap="round"
+        d="M17 15h7m8 15h14M29 36h13m-16 6h8"/>`,
+    'channel-chat': `
+      <path fill="#503581" d="M28 25h23a8 8 0 0 1 8 8v10a8 8 0 0 1-8 8v7l-10-7H28a8 8 0 0 1-8-8V33a8 8 0 0 1 8-8z"/>
+      <path fill="#9b74d5" stroke="#503581" stroke-width="2" d="M14 8h23a8 8 0 0 1 8 8v13a8 8 0 0 1-8 8H24l-11 8v-8a8 8 0 0 1-7-8V16a8 8 0 0 1 8-8z"/>
+      <path fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"
+        d="M16 19h19M16 26h12m14 16h9"/>`,
+  };
   const mobileIcons = {
     home: 'M3 3h5v5H3zm9 0h5v5h-5zm-9 9h5v5H3zm9 0h5v5h-5z',
     running: 'M6 3h11v11M3 6h11v11H3z',
   };
   let active = null;
+  let workFocusRequest = 0;
+  let pendingWorkFocus = null;
   let view = 'home';
   let runningSession = null;
   let launcherOrigin = null;
@@ -126,21 +145,33 @@
   let gesture = null;
   let mode = null;
 
-  for (const entry of directory.querySelectorAll('.entry')) {
+  for (const entry of deck.querySelectorAll('.entry[href^="#app="][data-entry]')) {
     const id = entry.hash.slice('#app='.length);
+    const entryPath = entry.dataset.entry;
     const name = entry.querySelector('strong').textContent;
     entry.dataset.app = id;
     entry.prepend(glyph(glyphs[id], id));
-    const app = { id, name, entry, win: null, task: null };
+    const app = { id, name, entry, entryPath, win: null, task: null };
     apps.set(id, app);
     entry.addEventListener('click', (event) => {
       if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      openApp(app, 'push', true, entry);
+      resumeApp(app, entry);
     });
     bindShelfContext(entry, app);
   }
-  for (const id of pins) updateShelfTask(apps.get(id));
+  for (const id of pins) {
+    if (apps.has(id)) updateShelfTask(apps.get(id));
+    else pins.delete(id);
+  }
+  const homeLayout = studioHomeLayout({
+    apps,
+    icon: (id) => glyph(glyphs[id], id),
+    open: (id, tile) => resumeApp(apps.get(id), tile),
+    showEdit(editing) {
+      mobileNav.inert = editing;
+    },
+  });
 
   function filterApps() {
     const query = search.value.trim().toLowerCase();
@@ -148,11 +179,6 @@
     directory.toggleAttribute('data-query', searching);
     clearSearch.hidden = !searching;
     searchMatches.length = 0;
-    if (deck.parentElement === homeScroll) {
-      for (const { entry } of apps.values()) entry.hidden = false;
-      selectCandidate(null);
-      return;
-    }
     const terms = query.split(/\s+/);
     let matches = 0;
     for (const app of apps.values()) {
@@ -221,7 +247,7 @@
       event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || !candidate) return;
     if (event.key === 'Enter') {
       event.preventDefault();
-      openApp(candidate, 'push', true, candidate.entry);
+      resumeApp(candidate, candidate.entry);
     } else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
       event.preventDefault();
       const index = searchMatches.indexOf(candidate) + (event.key === 'ArrowDown' ? 1 : -1);
@@ -261,17 +287,13 @@
   }
 
   function focusLauncher(entry) {
+
     if (!mobile) {
       if (entry && !entry.hidden) entry.focus();
       else search.focus({ preventScroll: true });
       return;
     }
-    entry ||= lastHomeApp?.entry;
-    const rect = entry && !entry.hidden && entry.getBoundingClientRect();
-    const viewport = homeScroll.getBoundingClientRect();
-    const heading = homeTitle.getBoundingClientRect();
-    const inView = rect && rect.height && rect.top >= viewport.top && rect.bottom <= viewport.bottom + 1;
-    (inView ? entry : heading.top >= viewport.top ? homeTitle : searchButton).focus({ preventScroll: true });
+    if (!homeLayout.focusTile(entry?.dataset.app ?? lastHomeApp?.id)) homeTitle.focus({ preventScroll: true });
   }
 
   function revealLauncher(entry, origin = document.activeElement) {
@@ -284,7 +306,7 @@
     view = 'home';
     render();
     focusLauncher(entry);
-    playMotion(source, lastHomeApp?.entry);
+    playMotion(source, homeLayout.tile(lastHomeApp?.id));
   }
 
   function revealSearch() {
@@ -313,11 +335,11 @@
     }
   }
 
-  function revealRunning() {
+  function revealRunning(event) {
     cancelMotion();
     finishInteractions();
     const order = stack.slice().reverse();
-    runningSession = { order, cursor: active ?? order[0] ?? null };
+    runningSession = { order, cursor: active ?? order[0] ?? null, opener: event.currentTarget };
     render();
     focusRunning();
   }
@@ -327,10 +349,11 @@
   }
 
   function dismissRunning() {
+    const { opener } = runningSession;
     runningSession = null;
     render();
-    if (view === 'app') active.title.focus({ preventScroll: true });
-    else (mobile ? runningButton : launcher).focus({ preventScroll: true });
+    if (opener.getClientRects().length) opener.focus({ preventScroll: true });
+    else (view === 'app' ? active.title : mobile ? runningButton : launcher).focus({ preventScroll: true });
   }
 
   function selectApp(app, method) {
@@ -359,7 +382,75 @@
     return win;
   }
 
+  function resumeApp(app, sourceNode) {
+    cancelWorkFocus();
+    const win = openApp(app, 'push', false, sourceNode);
+    clearWorkFocusNotice(win);
+    const { frame, instance } = win;
+    if (!win.canResumeWorkFocus) {
+      if (win.ready) showWorkFocusFallback(win);
+      else win.title.focus({ preventScroll: true });
+      return;
+    }
+    const startedAt = performance.timeOrigin + performance.now();
+    frame.focus({ preventScroll: true });
+    if (document.activeElement !== frame) {
+      showWorkFocusFallback(win);
+      return;
+    }
+    const request = ++workFocusRequest;
+    const pending = { win, frame, request };
+    pendingWorkFocus = pending;
+    const timeout = 750;
+    win.body.setAttribute('aria-busy', 'true');
+    win.workFocusShield.hidden = false;
+    win.workFocusStatus.textContent = 'Returning to your work…';
+    pending.timer = setTimeout(() => finishWorkFocus(pending, 'unconfirmed'), timeout);
+    frame.contentWindow.postMessage({
+      type: 'studio:resume-work-focus', id: app.id, instance, request, startedAt,
+      deadline: Date.now() + timeout,
+    }, origin);
+  }
+
+  function cancelWorkFocus() {
+    if (!pendingWorkFocus) return;
+    clearTimeout(pendingWorkFocus.timer);
+    const { win } = pendingWorkFocus;
+    win.body.removeAttribute('aria-busy');
+    win.workFocusShield.hidden = true;
+    win.workFocusStatus.textContent = '';
+    pendingWorkFocus = null;
+  }
+
+  function finishWorkFocus(pending, outcome) {
+    if (pendingWorkFocus !== pending) return;
+    cancelWorkFocus();
+    const { win, frame } = pending;
+    if (outcome === 'restored' || win !== active || win.app.win !== win || win.frame !== frame ||
+        view !== 'app' || showingRunning() || !document.hasFocus() || document.activeElement !== frame) return;
+    win.workFocusStatus.textContent = outcome === 'unconfirmed'
+      ? 'Could not confirm the edit location. Press Tab or click to continue.'
+      : 'Could not restore the edit location. Press Tab or click to continue.';
+    win.workFocusNoticeTimer = setTimeout(() => clearWorkFocusNotice(win), 5000);
+  }
+
+  function clearWorkFocusNotice(win) {
+    if (win?.workFocusNoticeTimer === undefined) return;
+    clearTimeout(win.workFocusNoticeTimer);
+    win.workFocusNoticeTimer = undefined;
+    win.workFocusStatus.textContent = '';
+  }
+
+  function showWorkFocusFallback(win) {
+    win.title.focus({ preventScroll: true });
+    if (document.activeElement === win.title) {
+      win.workFocusStatus.textContent = 'Window title focused; Tab to enter the work area.';
+    }
+  }
+
   function removeWindow(win) {
+    if (pendingWorkFocus?.win === win) cancelWorkFocus();
+    clearWorkFocusNotice(win);
     publish(win, false, false);
     clearTimeout(win.timer);
     win.node.remove();
@@ -430,8 +521,12 @@
     const node = document.createElement('span');
     node.className = 'app-icon';
     node.setAttribute('aria-hidden', 'true');
-    node.innerHTML = `<svg viewBox="0 0 20 20"><path d="${path}"/></svg>`;
-    if (appId) node.insertAdjacentHTML('beforeend', studioObjectMark(appId));
+    if (appId && !path) {
+      node.innerHTML = `<svg class="object-mark" aria-hidden="true" viewBox="0 0 64 64">${customMarks[appId]}</svg>`;
+    } else {
+      node.innerHTML = `<svg viewBox="0 0 20 20"><path d="${path}"/></svg>`;
+      if (appId) node.insertAdjacentHTML('beforeend', studioObjectMark(appId));
+    }
     return node;
   }
 
@@ -451,7 +546,7 @@
       app.task = null;
     } else {
       if (!app.task) {
-        const task = button(app.name, 'task', () => openApp(app, 'push', true, task));
+        const task = button(app.name, 'task', () => resumeApp(app, task));
         task.dataset.app = app.id;
         task.title = app.name;
         task.prepend(glyph(glyphs[app.id], app.id));
@@ -508,6 +603,7 @@
   }
 
   function cancelMotion() {
+
     motion?.cancel();
     motion = null;
   }
@@ -631,6 +727,17 @@
     controls.className = 'window-controls';
     const body = document.createElement('div');
     body.className = 'window-body';
+    const workFocusShield = document.createElement('div');
+    workFocusShield.className = 'work-focus-shield';
+    workFocusShield.setAttribute('aria-hidden', 'true');
+    workFocusShield.hidden = true;
+    workFocusShield.addEventListener('pointerdown', (event) => event.preventDefault());
+    const workFocusStatus = document.createElement('p');
+    workFocusStatus.className = 'work-focus-status';
+    workFocusStatus.setAttribute('role', 'status');
+    title.addEventListener('blur', () => {
+      if (pendingWorkFocus?.win !== win) workFocusStatus.textContent = '';
+    });
     const waiting = document.createElement('div');
     waiting.className = 'window-status';
     const message = document.createElement('p');
@@ -652,6 +759,7 @@
     const offset = (stack.length % 5) * 24;
     const win = {
       app, node, title, bar, controls, body, waiting, message, actions, shield, recover,
+      workFocusShield, workFocusStatus,
       minimized: false, maximized: false,
       geometry: { x: 24 + offset, y: 18 + offset, w: 1100, h: 680 },
     };
@@ -684,8 +792,8 @@
     bar.addEventListener('dblclick', (event) => {
       if (!event.target.closest('button') && !compact) toggleMax(win);
     });
-    body.append(waiting, shield);
-    node.append(bar, body);
+    body.append(waiting, shield, workFocusShield);
+    node.append(bar, body, workFocusStatus);
     for (const edge of ['n', 's', 'e', 'w', 'ne', 'nw', 'se', 'sw']) {
       const handle = document.createElement('div');
       handle.className = `size-handle ${edge}`;
@@ -705,13 +813,20 @@
     clearTimeout(win.timer);
     win.ready = false;
     win.sent = undefined;
+    if (pendingWorkFocus?.win === win) cancelWorkFocus();
+    clearWorkFocusNotice(win);
+    win.workFocusStatus.textContent = '';
+    win.canResumeWorkFocus = false;
     win.instance = Array.from(crypto.getRandomValues(new Uint8Array(16)),
       (byte) => byte.toString(16).padStart(2, '0')).join('');
     const frame = document.createElement('iframe');
     frame.title = `${win.app.name} work area`;
     frame.inert = true;
     frame.tabIndex = -1;
-    frame.src = `${win.app.id}.html?studio=1&instance=${win.instance}`;
+    const src = new URL(win.app.entryPath, location.href);
+    src.searchParams.set('studio', '1');
+    src.searchParams.set('instance', win.instance);
+    frame.src = src.href;
     if (win.frame) win.frame.replaceWith(frame);
     else win.body.prepend(frame);
     win.frame = frame;
@@ -733,11 +848,25 @@
     }, origin);
   }
 
+
   window.addEventListener('message', ({ data, source, origin: sender }) => {
-    if ((!file && sender !== origin) || data?.type !== 'studio:ready') return;
+    if ((!file && sender !== origin) ||
+        (data?.type !== 'studio:ready' && data?.type !== 'studio:work-focus-resumed')) return;
     const win = apps.get(data.id)?.win;
-    if (!win || win.ready || source !== win.frame.contentWindow || data.instance !== win.instance) return;
+    if (!win || source !== win.frame.contentWindow || data.instance !== win.instance) return;
+    if (data.type === 'studio:work-focus-resumed') {
+      const pending = pendingWorkFocus;
+      if (pending?.win === win && pending.frame === win.frame && data.request === pending.request &&
+          typeof data.restored === 'boolean' &&
+          (data.cancelled === undefined || data.cancelled === true && !data.restored)) {
+        if (data.cancelled) cancelWorkFocus();
+        else finishWorkFocus(pending, data.restored ? 'restored' : 'unavailable');
+      }
+      return;
+    }
+    if (win.ready) return;
     clearTimeout(win.timer);
+    win.canResumeWorkFocus = data.resumeWorkFocus === true;
     if (!showingRunning() && win.waiting.contains(document.activeElement)) win.title.focus({ preventScroll: true });
     win.ready = true;
     render();
@@ -747,6 +876,7 @@
     const list = showingRunning();
     const launcherVisible = browsing();
     const foreground = launcherVisible || list ? null : active;
+    if (pendingWorkFocus && pendingWorkFocus.win !== foreground) cancelWorkFocus();
     desktop.toggleAttribute('data-running-preview', list);
     switcher.hidden = !list;
     deskBar.inert = list;
@@ -755,6 +885,7 @@
     for (let i = 0; i < stack.length; i++) {
       const win = stack[i];
       const front = win === foreground;
+      if (!front) clearWorkFocusNotice(win);
       const projection = projections?.get(win);
       const visible = !list && view !== 'desk' && !win.minimized &&
         (!compact || front || (!mobile && !launcherVisible && win === active));
@@ -796,30 +927,24 @@
     }
     if (foreground) publish(foreground, true, true);
     if (list) dismissShelfMenu(false);
-    const homeDeck = mobile && view === 'home';
-    const homeVisible = homeDeck;
+    const homeVisible = mobile && view === 'home';
     const wasHomeVisible = mobile && !home.hidden;
     const wasSearchVisible = mobile && !directory.hidden && !mobileNav.hidden;
     if (wasHomeVisible) homeTop = homeScroll.scrollTop;
     if (wasSearchVisible) searchTop = searchScroller().scrollTop;
-    if (homeDeck && deck.parentElement !== homeScroll) {
-      homeScroll.append(routeError, deck, credits);
-      filterApps();
-    } else if (!homeDeck && deck.parentElement !== directory) {
-      directory.insertBefore(routeError, empty);
-      directory.insertBefore(deck, empty);
-      directory.append(credits);
-      filterApps();
-    }
+    if (homeVisible) {
+      if (routeError.parentElement !== homeRouteStatus) homeRouteStatus.append(routeError);
+      homeLayout.updateRunning();
+    } else if (routeError.parentElement !== directory) directory.insertBefore(routeError, deck);
     home.hidden = !homeVisible;
-    const directoryVisible = launcherVisible && !homeDeck;
+    const directoryVisible = launcherVisible && !homeVisible;
     directory.hidden = !directoryVisible;
     mobileNav.hidden = !mobile || !launcherVisible;
     home.inert = list;
     directory.inert = list;
-    mobileNav.inert = list;
-    searchButton.hidden = !homeDeck;
-    searchHome.hidden = homeDeck;
+    mobileNav.inert = list || homeLayout.editing();
+    searchButton.hidden = !homeVisible;
+    searchHome.hidden = homeVisible;
     launcher.setAttribute('aria-expanded', String(launcherVisible));
     if (homeVisible && !wasHomeVisible) homeScroll.scrollTop = homeTop;
     if (mobile && directoryVisible && !wasSearchVisible) searchScroller().scrollTop = searchTop;
@@ -948,6 +1073,7 @@
       panel.remove();
       drawGeometry(win);
       if (refocus) trigger.focus({ preventScroll: true });
+
     }
     mode = { trigger, finish };
     panel.addEventListener('keydown', (event) => {
@@ -978,6 +1104,9 @@
     const nextMobile = nextWidth < mobileWidth || (coarse.matches && Math.min(screen.width, screen.height) <= 500);
     const switchingShell = mobile !== undefined && mobile !== nextMobile;
     const focused = document.activeElement;
+    const leavingEdit = switchingShell && homeLayout.editing();
+    const homeFocus = leavingEdit ? homeLayout.end(false, false) : focused?.dataset.homeApp;
+    if (leavingEdit && !nextMobile && active) view = 'app';
     const hostFocused = focused?.matches('body') || (focused !== null && !surface.contains(focused));
     const geometryFocused = mode || (active?.controls.contains(focused) &&
       focused.matches('.move, .resize, .maximize, .minimize'));
@@ -1019,7 +1148,7 @@
     }
     else if (switchingShell && browsing() && (!focused?.getClientRects().length || focused.matches('body'))) {
       if (mobile && view === 'search') runningButton.focus({ preventScroll: true });
-      else focusLauncher();
+      else focusLauncher(apps.get(homeFocus)?.entry);
     }
     else if (active && (losingGeometryFocus || (switchingShell &&
       (hostFocused || focused?.closest('.mobile-only'))))) active.title.focus({ preventScroll: true });
@@ -1049,7 +1178,7 @@
       runningSession.suppressResumeClick = false;
       return;
     }
-    openApp(runningSession.cursor.app, 'push', true, resumeStudy);
+    resumeApp(runningSession.cursor.app, resumeStudy);
   });
   resumeStudy.addEventListener('pointerdown', (event) => {
     runningSession.suppressResumeClick = false;
@@ -1121,6 +1250,18 @@
     (trigger.isConnected ? trigger : adjacent ?? prior ?? launcher).focus();
   });
   document.addEventListener('pointerdown', (event) => {
+    if (pendingWorkFocus && event.target !== pendingWorkFocus.win.workFocusShield) cancelWorkFocus();
+    clearWorkFocusNotice(active);
+  }, true);
+  document.addEventListener('keydown', () => {
+    cancelWorkFocus();
+    clearWorkFocusNotice(active);
+  }, true);
+  document.addEventListener('focusin', (event) => {
+    if (pendingWorkFocus && event.target !== pendingWorkFocus.frame) cancelWorkFocus();
+    if (event.target !== active?.frame) clearWorkFocusNotice(active);
+  });
+  document.addEventListener('pointerdown', (event) => {
     if (event.pointerType === 'touch' && !event.isPrimary && runningSession?.swipe) {
       runningSession.swipe = null;
       runningSession.suppressResumeClick = true;
@@ -1135,7 +1276,8 @@
   document.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape' || event.defaultPrevented || event.isComposing || event.keyCode === 229) return;
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-    if (showingRunning()) dismissRunning();
+    if (homeLayout.editing()) homeLayout.end(false);
+    else if (showingRunning()) dismissRunning();
     else if (mobile && view === 'search') dismissSearch();
     else if (mobile && view === 'home' && active) openApp(active.app);
     else if (!mobile && browsing()) dismissDesktopLauncher();
@@ -1143,7 +1285,9 @@
     else return;
     event.preventDefault();
   });
-  window.addEventListener('popstate', applyRoute);
+  window.addEventListener('popstate', () => {
+    if (!homeLayout.handleHistory()) applyRoute();
+  });
   window.addEventListener('resize', measure);
   screen.orientation?.addEventListener('change', measure);
   coarse.addEventListener('change', measure);

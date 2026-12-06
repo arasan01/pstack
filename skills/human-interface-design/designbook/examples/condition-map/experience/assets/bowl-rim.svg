@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+  <defs>
+    <linearGradient id="floor" x2="1" y2="1"><stop stop-color="#959187"/><stop offset="1" stop-color="#d4cbb9"/></linearGradient>
+    <linearGradient id="glaze" x2=".22" y2="1"><stop stop-color="#9a956b"/><stop offset=".32" stop-color="#575740"/><stop offset="1" stop-color="#34382d"/></linearGradient>
+    <linearGradient id="rim" x2="0" y2="1"><stop stop-color="#c3b185"/><stop offset="1" stop-color="#625941"/></linearGradient>
+    <filter id="grain" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".26" numOctaves="4" seed="7"/><feColorMatrix type="saturate" values="0"/><feComposite in2="SourceAlpha" operator="in"/><feBlend in2="SourceGraphic" mode="soft-light"/></filter>
+  </defs>
+  <path fill="url(#floor)" d="M0 0h600v600H0z"/>
+  <g filter="url(#grain)">
+    <path fill="url(#glaze)" d="M0 0h600v221c-87 94-177 143-297 172-90 21-197 13-303-2z"/>
+    <path d="M0 338c198 38 420-34 600-160M0 290c198 38 419-18 600-137M0 243c198 38 423-21 600-120M0 198c198 38 420 4 600-96" fill="none" stroke="#cab183" stroke-width="2" stroke-opacity=".27"/>
+    <path fill="url(#rim)" d="M0 374c212 39 453-32 600-170v28C447 375 235 439 0 398z"/>
+    <path d="M0 378c201 39 450-35 600-170" fill="none" stroke="#d6c197" stroke-width="3" opacity=".59"/>
+    <path d="m403 348 12-6m-5 10 19-13m-4 6 16-12m-28 18 6-4" fill="none" stroke="#d4c2a0" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>

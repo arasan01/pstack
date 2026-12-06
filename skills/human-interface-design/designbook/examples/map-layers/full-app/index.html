@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Greywater Yesterday and Today</title>
+<link rel="stylesheet" href="reader.css">
+<style>
+  html,body { margin: 0; }
+  html:has(.reader:not([hidden])) { overflow: hidden; }
+  .reader:not([hidden]) + .published-profile-links {
+    position: fixed; z-index: 10; left: .75rem; bottom: 1.25rem;
+    clip-path: inset(50%); pointer-events: none;
+  }
+  .reader:not([hidden]) + .published-profile-links:focus-within {
+    clip-path: none; pointer-events: auto;
+  }
+  .reader[hidden],.published-profile-links[hidden] { display:none; }
+  .published-profile-links { padding: 1rem; font: 16px/1.45 system-ui,sans-serif; color: #222; background: #f6f5f2; }
+  .published-profile-links header { margin-bottom: 1rem; }
+  .published-profile-links h1 { margin: 0 0 .5rem; font-size: 1.5rem; }
+  .published-profile-links p { margin: 0; }
+  .published-profile-links ul { display: grid; gap: .75rem; padding-inline-start: 1.5rem; }
+  .published-profile-links a { color: #086291; text-underline-offset: .2em; }
+  .published-profile-links a:focus-visible { outline: 2px solid #086291; outline-offset: 3px; }
+  .studio-publication-picker {
+    display: flex; align-items: center; flex-wrap: wrap; gap: .25rem .6rem;
+    flex: none; padding: .25rem .75rem; border-bottom: 1px solid #d9dce1;
+    background: #f6f7f8; color: #25272b; font: 12px/1.4 system-ui, sans-serif;
+  }
+  .studio-publication-picker select { max-width: 100%; min-height: 28px; font: inherit; }
+  .studio-publication-picker select:focus-visible { outline: 2px solid #0768ad; outline-offset: 2px; }
+</style>
+<main class="reader" aria-label="Published map reader">
+  <label class="studio-publication-picker" hidden>
+    Review publication
+    <select data-studio-publication>
+      <option value="ny">Historical swipe · New York reference</option>
+      <option value="noaa">Flood scenarios · NOAA reference</option>
+      <option value="maryland">District conditions · Maryland reference</option>
+    </select>
+  </label>
+  <header class="reader-title">Greywater Yesterday and Today (Media Map Swipe)</header>
+  <div class="reader-viewport"></div>
+</main>
+<nav class="published-profile-links" aria-label="Design review publications">
+  <p data-review-link><a href="?gallery=1">Compare published map configurations</a></p>
+  <div data-review-gallery hidden>
+    <header>
+      <h1>Map Layers</h1>
+      <p>Three published-reader configurations use the same fictional Greywater places. Each opens its own map.</p>
+    </header>
+    <ul>
+      <li><a href="?publication=ny">Greywater Yesterday and Today</a> — historical survey, modern streets, and saved extents</li>
+      <li><a href="?publication=noaa">Greywater Flood Inundation</a> — search and compare three river-rise layers</li>
+      <li><a href="?publication=maryland">Greywater District Conditions</a> — interpret district symbols and inspect features</li>
+    </ul>
+  </div>
+</nav>
+<script defer src="atlas.js"></script>
+<script defer src="map-viewport.js"></script>
+<script defer src="reader-controls.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const loadReader = () => {
+      const script = document.createElement('script');
+      script.src = 'reader.js';
+      document.head.append(script);
+    };
+    const params = new URLSearchParams(location.search);
+    if (window.parent === window || params.get('studio') !== '1' || !params.get('instance') || params.get('gallery') === '1') {
+      loadReader();
+      return;
+    }
+    const bridge = document.createElement('script');
+    bridge.src = '../../studio/app-bridge.js';
+    bridge.addEventListener('load',loadReader,{once:true});
+    bridge.addEventListener('error',loadReader,{once:true});
+    document.head.append(bridge);
+  },{once:true});
+</script>
+</html>

@@ -7,7 +7,10 @@
     <link rel="stylesheet" href="studio/desktop-shell.css" />
     <link rel="stylesheet" href="studio/mobile-shell.css" />
     <link rel="stylesheet" href="studio/desktop-chrome.css" />
+    <link rel="stylesheet" href="studio/home-layout.css" />
+    <link rel="stylesheet" href="studio/focus-handoff.css" />
     <script src="studio/object-marks.js" defer></script>
+    <script src="studio/home-layout.js" defer></script>
     <script src="studio/desktop-shell.js" defer></script>
   </head>
   <body>
@@ -23,7 +26,7 @@
       <div id="windows"></div>
       <section id="directory">
         <div class="tools">
-          <h1><span class="desktop-directory-title">Studies</span><span class="mobile-only mobile-search-nameplate">Interface Studio</span></h1>
+          <h1><span class="desktop-directory-title">Studies</span><span class="mobile-only mobile-search-nameplate">Search</span></h1>
           <div class="search-tools">
             <label class="search-field" for="search">
               Search by study or industry
@@ -54,6 +57,7 @@
           <a
             class="card entry image-light"
             href="#app=image-light"
+            data-entry="image-light/index.html"
             data-category="Edit and compose"
             data-text="light table image editor"
             ><span class="caption"><small>Image editor</small><strong>Light table</strong></span
@@ -61,6 +65,7 @@
           ><a
             class="card entry cut-room"
             href="#app=cut-room"
+            data-entry="cut-room/index.html"
             data-category="Edit and compose"
             data-text="cut room video editor"
             ><span class="caption"><small>Video editor</small><strong>Cut room</strong></span
@@ -68,6 +73,7 @@
           ><a
             class="card entry mix-booth"
             href="#app=mix-booth"
+            data-entry="mix-booth/experience/index.html"
             data-category="Edit and compose"
             data-text="mix booth dj workstation"
             ><span class="caption"><small>DJ workstation</small><strong>Mix booth</strong></span
@@ -75,6 +81,7 @@
           ><a
             class="card entry beat-grid"
             href="#app=beat-grid"
+            data-entry="beat-grid/experience/index.html"
             data-category="Edit and compose"
             data-text="beat grid music production"
             ><span class="caption"><small>Music production</small><strong>Beat grid</strong></span
@@ -82,6 +89,7 @@
           ><a
             class="card entry sketch-plane"
             href="#app=sketch-plane"
+            data-entry="sketch-plane/experience/index.html"
             data-category="Edit and compose"
             data-text="sketch plane cad"
             ><span class="caption"><small>CAD</small><strong>Sketch plane</strong></span
@@ -89,6 +97,7 @@
           ><a
             class="card entry room-plan"
             href="#app=room-plan"
+            data-entry="room-plan/experience/index.html"
             data-category="Edit and compose"
             data-text="room plan interior simulator"
             ><span class="caption"><small>Interior simulator</small><strong>Room plan</strong></span
@@ -96,6 +105,7 @@
           ><a
             class="card entry scene-tree"
             href="#app=scene-tree"
+            data-entry="scene-tree/workspace-extension/index.html"
             data-category="Edit and compose"
             data-text="scene tree game editor"
             ><span class="caption"><small>Game editor</small><strong>Scene tree</strong></span
@@ -103,6 +113,7 @@
           ><a
             class="card entry margin-notes"
             href="#app=margin-notes"
+            data-entry="margin-notes/experience/index.html"
             data-category="Edit and compose"
             data-text="margin notes text editor"
             ><span class="caption"><small>Text editor</small><strong>Margin notes</strong></span
@@ -110,6 +121,7 @@
           ><a
             class="card entry loom-card"
             href="#app=loom-card"
+            data-entry="loom-card/experience/index.html"
             data-category="Edit and compose"
             data-text="loom card textile design"
             ><span class="caption"><small>Textile design</small><strong>Loom card</strong></span
@@ -117,6 +129,7 @@
           ><a
             class="card entry type-proof"
             href="#app=type-proof"
+            data-entry="type-proof/experience/index.html"
             data-category="Edit and compose"
             data-text="type proof editorial design"
             ><span class="caption"><small>Editorial design</small><strong>Type proof</strong></span
@@ -124,6 +137,7 @@
           ><a
             class="card entry fold-proof"
             href="#app=fold-proof"
+            data-entry="fold-proof/experience/index.html"
             data-category="Edit and compose"
             data-text="fold proof print finishing"
             ><span class="caption"><small>Print finishing</small><strong>Fold proof</strong></span
@@ -131,6 +145,7 @@
           ><a
             class="card entry sprite-proof"
             href="#app=sprite-proof"
+            data-entry="sprite-proof/index.html"
             data-category="Edit and compose"
             data-text="sprite proof game art"
             ><span class="caption"><small>Game art</small><strong>Sprite proof</strong></span
@@ -138,6 +153,7 @@
           ><a
             class="card entry onion-view"
             href="#app=onion-view"
+            data-entry="onion-view/index.html"
             data-category="Edit and compose"
             data-text="onion view animation"
             ><span class="caption"><small>Animation</small><strong>Onion view</strong></span
@@ -145,14 +161,24 @@
           ><a
             class="card entry tile-course"
             href="#app=tile-course"
+            data-entry="tile-course/experience/index.html"
             data-category="Edit and compose"
             data-text="tile course interior architecture"
             ><span class="caption"
               ><small>Interior architecture</small><strong>Tile course</strong></span
             ><span class="arrow" aria-hidden="true"></span></a
           ><a
+            class="card entry project-workspace"
+            href="#app=project-workspace"
+            data-entry="project-workspace/index.html"
+            data-category="Edit and compose"
+            data-text="project workspace xcode harbor ide developer source code editor"
+            ><span class="caption"><small>Xcode study</small><strong>Project Workspace</strong></span
+            ><span class="arrow" aria-hidden="true"></span></a
+          ><a
             class="card entry cue-desk"
             href="#app=cue-desk"
+            data-entry="cue-desk/experience/index.html"
             data-category="Navigate and operate"
             data-text="cue desk broadcast production"
             ><span class="caption"
@@ -161,6 +187,7 @@
           ><a
             class="card entry"
             href="#app=monitor-mix"
+            data-entry="monitor-mix/experience/index.html"
             data-category="Navigate and operate"
             data-text="monitor mix audio mixer broadcast stereo routing fader"
             ><span class="caption"><small>Audio monitoring</small><strong>Monitor mix</strong></span
@@ -168,21 +195,15 @@
           ><a
             class="card entry orbit-tv"
             href="#app=orbit-tv"
+            data-entry="orbit-tv/full-app/index.html"
             data-category="Navigate and operate"
             data-text="orbit tv tv launcher"
             ><span class="caption"><small>TV launcher</small><strong>Orbit TV</strong></span
             ><span class="arrow" aria-hidden="true"></span></a
           ><a
-            class="card entry pocket-home"
-            href="#app=pocket-home"
-            data-category="Navigate and operate"
-            data-text="pocket home smartphone home launcher"
-            ><span class="caption"
-              ><small>Smartphone home launcher</small><strong>Pocket home</strong></span
-            ><span class="arrow" aria-hidden="true"></span></a
-          ><a
             class="card entry file-bay"
             href="#app=file-bay"
+            data-entry="file-bay/full-app/index.html"
             data-category="Navigate and operate"
             data-text="file bay file manager"
             ><span class="caption"><small>File manager</small><strong>File bay</strong></span
@@ -190,6 +211,7 @@
           ><a
             class="card entry service-queue"
             href="#app=service-queue"
+            data-entry="service-queue/experience/index.html"
             data-category="Navigate and operate"
             data-text="service queue saas operations"
             ><span class="caption"
@@ -198,13 +220,15 @@
           ><a
             class="card entry seat-plan"
             href="#app=seat-plan"
+            data-entry="seat-plan/experience/index.html"
             data-category="Navigate and operate"
-            data-text="house seats performing arts"
-            ><span class="caption"><small>Performing arts</small><strong>House seats</strong></span
+            data-text="seat plan house seats performing arts local rehearsal"
+            ><span class="caption"><small>Performing arts</small><strong>Seat Plan</strong></span
             ><span class="arrow" aria-hidden="true"></span></a
           ><a
             class="card entry take-log"
             href="#app=take-log"
+            data-entry="take-log/experience/index.html"
             data-category="Navigate and operate"
             data-text="take log film production"
             ><span class="caption"><small>Film production</small><strong>Take log</strong></span
@@ -212,6 +236,7 @@
           ><a
             class="card entry pick-face"
             href="#app=pick-face"
+            data-entry="pick-face/experience/index.html"
             data-category="Navigate and operate"
             data-text="pick face warehouse operations"
             ><span class="caption"
@@ -220,6 +245,7 @@
           ><a
             class="card entry map-layers"
             href="#app=map-layers"
+            data-entry="map-layers/full-app/index.html"
             data-category="Navigate and operate"
             data-text="map layers cartography"
             ><span class="caption"><small>Cartography</small><strong>Map layers</strong></span
@@ -227,6 +253,7 @@
           ><a
             class="card entry condition-map"
             href="#app=condition-map"
+            data-entry="condition-map/experience/index.html"
             data-category="Navigate and operate"
             data-text="condition map museum conservation"
             ><span class="caption"
@@ -235,6 +262,7 @@
           ><a
             class="card entry table-book"
             href="#app=table-book"
+            data-entry="table-book/experience/index.html"
             data-category="Navigate and operate"
             data-text="table book hospitality"
             ><span class="caption"><small>Hospitality</small><strong>Table book</strong></span
@@ -242,6 +270,7 @@
           ><a
             class="card entry cashbook"
             href="#app=cashbook"
+            data-entry="cashbook/experience/index.html"
             data-category="Measure and reconcile"
             data-text="cashbook financial tracker"
             ><span class="caption"><small>Financial tracker</small><strong>Cashbook</strong></span
@@ -249,6 +278,7 @@
           ><a
             class="card entry cohort-lens"
             href="#app=cohort-lens"
+            data-entry="cohort-lens/experience/index.html"
             data-category="Measure and reconcile"
             data-text="cohort lens data analyzer"
             ><span class="caption"><small>Data analyzer</small><strong>Cohort lens</strong></span
@@ -256,6 +286,7 @@
           ><a
             class="card entry cell-book"
             href="#app=cell-book"
+            data-entry="cell-book/experience/index.html"
             data-category="Measure and reconcile"
             data-text="cell book spreadsheet"
             ><span class="caption"><small>Spreadsheet</small><strong>Cell book</strong></span
@@ -263,6 +294,7 @@
           ><a
             class="card entry receipt-library"
             href="#app=receipt-library"
+            data-entry="receipt-library/experience/index.html"
             data-category="Measure and reconcile"
             data-text="receipt library expense management"
             ><span class="caption"
@@ -271,6 +303,7 @@
           ><a
             class="card entry connection-board"
             href="#app=connection-board"
+            data-entry="connection-board/full-app/index.html"
             data-category="Measure and reconcile"
             data-text="connection board rail operations"
             ><span class="caption"
@@ -279,6 +312,7 @@
           ><a
             class="card entry gauge-bench"
             href="#app=gauge-bench"
+            data-entry="gauge-bench/experience/index.html"
             data-category="Measure and reconcile"
             data-text="gauge bench precision manufacturing"
             ><span class="caption"
@@ -287,6 +321,7 @@
           ><a
             class="card entry split-clock"
             href="#app=split-clock"
+            data-entry="split-clock/experience/index.html"
             data-category="Measure and reconcile"
             data-text="split clock competitive swimming"
             ><span class="caption"
@@ -295,6 +330,7 @@
           ><a
             class="card entry subtitle-fit"
             href="#app=subtitle-fit"
+            data-entry="subtitle-fit/index.html"
             data-category="Measure and reconcile"
             data-text="subtitle fit localization"
             ><span class="caption"><small>Localization</small><strong>Subtitle fit</strong></span
@@ -302,9 +338,28 @@
           ><a
             class="card entry shelf-plan"
             href="#app=shelf-plan"
+            data-entry="shelf-plan/experience/index.html"
             data-category="Measure and reconcile"
             data-text="shelf plan ceramics studio"
             ><span class="caption"><small>Ceramics studio</small><strong>Shelf plan</strong></span
+            ><span class="arrow" aria-hidden="true"></span
+          ></a>
+          <a
+            class="card entry"
+            href="#app=channel-chat"
+            data-entry="channel-chat/experience/index.html"
+            data-category="Edit and compose"
+            data-text="channel chat discord desktop — server text channel and thread communication"
+            ><span class="caption"><small>Discord Desktop — Server text channel and thread</small><strong>Channel Chat</strong></span
+            ><span class="arrow" aria-hidden="true"></span
+          ></a>
+          <a
+            class="card entry"
+            href="#app=editor-workspace"
+            data-entry="editor-workspace/index.html"
+            data-category="Edit and compose"
+            data-text="editor workspace visual studio code — workbench developer workspaces"
+            ><span class="caption"><small>Visual Studio Code — Workbench</small><strong>Editor Workspace</strong></span
             ><span class="arrow" aria-hidden="true"></span
           ></a>
         </div>
@@ -318,12 +373,24 @@
         </footer>
       </section>
       <section id="mobile-home" class="mobile-only" aria-labelledby="studio-home" hidden>
-        <div id="mobile-home-scroll">
+        <header class="home-header">
           <h1 id="studio-home" class="studio-nameplate" tabindex="-1">
             <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m1 13 4-10h2L3 13zm4 0L9 3h2L7 13zm4 0 4-10h2l-4 10z"/></svg>
             Interface Studio
           </h1>
+          <button id="edit-home" class="mobile-button" type="button">Edit Home</button>
+          <div id="home-edit-actions" hidden>
+            <button id="cancel-home" class="mobile-button" type="button">Cancel</button>
+            <button id="save-home" class="mobile-button" type="button">Done</button>
+          </div>
+        </header>
+        <div id="home-route-status"></div>
+        <p id="home-edit-hint" hidden>Drag or pick an app, then choose its new spot.</p>
+        <div id="mobile-home-scroll">
+          <div id="home-grid" aria-label="Home apps" role="group"></div>
         </div>
+        <div id="home-dock" aria-label="Dock" role="group"></div>
+        <span id="home-announcement" class="studio-announcement" role="status"></span>
       </section>
       <section id="mobile-running" class="mobile-only" role="dialog" aria-modal="true" aria-labelledby="mobile-running-title" hidden>
         <div class="mobile-running-sheet">

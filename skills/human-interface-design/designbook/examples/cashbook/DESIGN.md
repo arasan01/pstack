@@ -1,281 +1,140 @@
 ---
 version: alpha
-name: Cashbook
-description: A checking register that compares bank records with ledger entries and forecasts cash.
+name: Ruled Register
+description: A bank workspace that keeps the statement, candidate records, and reconciliation difference visible.
 colors:
-  primary: "#255DAB"
-  pressed: "#184984"
-  on-primary: "#FFFFFF"
-  page: "#F7F6F3"
-  paper: "#FFFFFF"
-  ink: "#34312E"
-  muted: "#635D56"
-  column-header: "#F4F2ED"
-  rule: "#DDD9D1"
-  selected: "#EDF3FB"
-  statement: "#F8F7F4"
-  bank-stock: "#F4EDDB"
-  stock-field: "#EEE5D1"
-  stock-edge: "#88754F"
-  stock-turn: "#D7C8A8"
-  selection-rule: "#A0B5D1"
-  plot-axis: "#837A70"
-  mismatch: "#784712"
-  mismatch-field: "#FFF3DC"
-  match: "#2F6249"
-  receipt: "#EDF5EF"
-  focus: "#202A64"
+  primary: "#0073b8"
+  primary-hover: "#004c82"
+  on-primary: "#ffffff"
+  surface: "#ffffff"
+  canvas: "#f1f3f5"
+  ink: "#192b3a"
+  muted: "#536475"
+  link: "#006ca7"
+  rule: "#cdd6de"
+  wash: "#f4f7f9"
+  statement: "#f0f6fa"
+  chosen: "#e8f5fb"
+  selected-summary: "#edf6fa"
+  suggestion: "#e9f6ed"
+  suggestion-ink: "#164d38"
+  balanced: "#e2f4ea"
+  balanced-ink: "#175642"
+  conflict: "#fce9ed"
+  conflict-ink: "#a82936"
+  focus: "#0055a1"
 typography:
-  title:
-    fontFamily: system-ui, sans-serif
-    fontSize: 24px
-    fontWeight: 700
-    lineHeight: 1.15
-    letterSpacing: -0.025em
-  title-compact:
-    fontFamily: system-ui, sans-serif
-    fontSize: 22px
-    fontWeight: 700
-    lineHeight: 1.15
-    letterSpacing: -0.025em
   body:
-    fontFamily: system-ui, sans-serif
+    fontFamily: Arial, Helvetica, sans-serif
     fontSize: 14px
-    fontWeight: 400
-    lineHeight: 1.4
-  account-context:
-    fontFamily: system-ui, sans-serif
+    lineHeight: 1.45
+  control:
+    fontFamily: Arial, Helvetica, sans-serif
+    fontSize: 14px
+    fontWeight: 600
+    lineHeight: 1.3
+  table-heading:
     fontSize: 12px
     fontWeight: 700
-    lineHeight: 1.4
-  transaction:
-    fontFamily: system-ui, sans-serif
-    fontSize: 13px
+  statement-amount:
+    fontSize: 17px
     fontWeight: 700
-    lineHeight: 1.2
-  column-label:
-    fontFamily: system-ui, sans-serif
-    fontSize: 12px
-    fontWeight: 700
-    lineHeight: 1.2
-  amount:
-    fontFamily: system-ui, sans-serif
-    fontSize: 14px
-    fontWeight: 700
-    lineHeight: 1.4
-  amount-compact:
-    fontFamily: system-ui, sans-serif
-    fontSize: 11px
-    fontWeight: 700
-    lineHeight: 1.4
-  comparison:
-    fontFamily: system-ui, sans-serif
-    fontSize: 15px
-    fontWeight: 650
-    lineHeight: 20px
-  comparison-compact:
-    fontFamily: system-ui, sans-serif
-    fontSize: 14px
-    fontWeight: 650
-    lineHeight: 20px
-  comparison-amount:
-    fontFamily: system-ui, sans-serif
-    fontSize: 18px
-    fontWeight: 700
-    lineHeight: 20px
-  comparison-amount-compact:
-    fontFamily: system-ui, sans-serif
-    fontSize: 16px
-    fontWeight: 700
-    lineHeight: 20px
-  field-note:
-    fontFamily: system-ui, sans-serif
-    fontSize: 10px
-    fontWeight: 400
-    lineHeight: 13px
-  decision:
-    fontFamily: system-ui, sans-serif
-    fontSize: 11px
-    fontWeight: 400
-    lineHeight: 1.4
-spacing:
-  cell-inline: 13px
-  cell-inline-compact: 5px
-  cell-inline-mid: 8px
-  row-min: 38px
-  heading-height: 34px
-  filter-height: 36px
-  command-face: 32px
-  comparison-row: 40px
-  comparison-header: 27px
-  comparison-gutter: 62px
-  compact-comparison-gutter: 50px
-  comparison-inset: 12px
-  compact-comparison-inset: 10px
-  compact-target-min: 44px
-  source-edge: 3px
-  plot-height: 131px
-  plot-height-compact: 115px
+  balance:
+    fontSize: 19px
 rounded:
-  controls-and-register: 4px
+  status: 3px
+  control: 4px
+  dialog: 6px
+spacing:
+  tool-gap: 8px
+  evidence-gap: 18px
+  compact-gutter: 10px
 components:
-  register:
-    backgroundColor: "{colors.paper}"
-    textColor: "{colors.ink}"
-    typography: "{typography.body}"
-    rounded: "{rounded.controls-and-register}"
-  transaction-name:
-    typography: "{typography.transaction}"
-  register-cell:
-    padding: "{spacing.cell-inline}"
-  compact-register-cell:
-    padding: "{spacing.cell-inline-compact}"
-  mid-register-cell:
-    padding: "{spacing.cell-inline-mid}"
-  register-row:
-    height: "{spacing.row-min}"
-  register-header:
-    backgroundColor: "{colors.column-header}"
-    textColor: "{colors.ink}"
-    typography: "{typography.column-label}"
-    height: "{spacing.heading-height}"
-  register-rule:
-    backgroundColor: "{colors.rule}"
-  active-filter:
-    backgroundColor: "{colors.selected}"
-    textColor: "{colors.primary}"
-    height: "{spacing.filter-height}"
-    rounded: "{rounded.controls-and-register}"
-  account-name:
-    typography: "{typography.title}"
-  compact-account-name:
-    typography: "{typography.title-compact}"
-  window-account-name:
-    typography: "{typography.account-context}"
-  view-switch:
-    height: "{spacing.compact-target-min}"
-  selected-transaction:
-    backgroundColor: "{colors.selected}"
-  selected-edge:
+  reconcile-button:
     backgroundColor: "{colors.primary}"
-    width: "{spacing.source-edge}"
-  reconciliation-sheet:
-    backgroundColor: "{colors.paper}"
+    textColor: "{colors.on-primary}"
+    rounded: "{rounded.control}"
+    typography: "{typography.control}"
+  reconcile-button-hover:
+    backgroundColor: "{colors.primary-hover}"
+    textColor: "{colors.on-primary}"
+  bank-page:
+    backgroundColor: "{colors.canvas}"
     textColor: "{colors.ink}"
-    padding: "{spacing.comparison-inset}"
-  bank-statement:
-    backgroundColor: "{colors.bank-stock}"
-    textColor: "{colors.ink}"
-    typography: "{typography.comparison}"
-    height: "{spacing.comparison-row}"
-  bank-column-header:
-    backgroundColor: "{colors.stock-field}"
-    textColor: "{colors.ink}"
-    height: "{spacing.comparison-header}"
-  bank-edge:
-    backgroundColor: "{colors.stock-edge}"
-  comparison-field-label:
+  statement-caption:
     textColor: "{colors.muted}"
-    typography: "{typography.field-note}"
-  candidate-choice:
+  statement-link:
+    textColor: "{colors.link}"
+  statement-slip:
     backgroundColor: "{colors.statement}"
     textColor: "{colors.ink}"
-    height: "{spacing.compact-target-min}"
-  selected-candidate:
-    backgroundColor: "{colors.selected}"
+    typography: "{typography.statement-amount}"
+  candidate-table:
+    backgroundColor: "{colors.surface}"
+  candidate-heading:
+    backgroundColor: "{colors.wash}"
+    typography: "{typography.table-heading}"
+  chosen-candidate:
+    backgroundColor: "{colors.chosen}"
+  selected-summary:
+    backgroundColor: "{colors.selected-summary}"
     textColor: "{colors.ink}"
-    height: "{spacing.compact-target-min}"
-  mismatch-reason:
-    textColor: "{colors.mismatch}"
-    typography: "{typography.decision}"
-  mismatch-field:
-    backgroundColor: "{colors.mismatch-field}"
-    textColor: "{colors.mismatch}"
-    typography: "{typography.field-note}"
-  linked-ledger-heading:
-    backgroundColor: "{colors.receipt}"
-    textColor: "{colors.match}"
-    height: "{spacing.comparison-header}"
-  amount:
-    textColor: "{colors.ink}"
-    typography: "{typography.amount}"
-  compact-amount:
-    textColor: "{colors.ink}"
-    typography: "{typography.amount-compact}"
-  forecast-plot:
-    textColor: "{colors.muted}"
-    height: "{spacing.plot-height}"
-  compact-forecast-plot:
-    textColor: "{colors.muted}"
-    height: "{spacing.plot-height-compact}"
-  forecast-axis:
-    backgroundColor: "{colors.plot-axis}"
-  reconcile-face:
-    backgroundColor: "{colors.primary}"
-    textColor: "{colors.on-primary}"
-    height: "{spacing.command-face}"
-    rounded: "{rounded.controls-and-register}"
-  command-target:
-    height: "{spacing.compact-target-min}"
-  pressed-reconcile-face:
-    backgroundColor: "{colors.pressed}"
-    textColor: "{colors.on-primary}"
-  focus-ring:
-    backgroundColor: "{colors.focus}"
+  suggested-match:
+    backgroundColor: "{colors.suggestion}"
+    textColor: "{colors.suggestion-ink}"
+  balance-status:
+    backgroundColor: "{colors.balanced}"
+    textColor: "{colors.balanced-ink}"
+    rounded: "{rounded.status}"
+  conflict-status:
+    backgroundColor: "{colors.conflict}"
+    textColor: "{colors.conflict-ink}"
+    rounded: "{rounded.status}"
 ---
 
 # Cashbook
 
 ## Overview
 
-Open [Cashbook in Interface Studio](../index.html#app=cashbook) to reconcile a checking account. Cashbook opens on the Harbour Editions deposit for June 24, INV-022, and +$143.00. The worksheet compares the bank statement with a ledger candidate before linking them. The ledger and forecast show the effect of that link.
+Ruled Register describes the [Cashbook example](experience/index.html) in Interface Studio. The example uses local records and does not connect to a bank.
+
+A bookkeeper must match a bank statement line without mistaking an equal amount for the same payment. White tables, flat blue controls, and thin rules keep dates, references, and amounts visible together. The statement remains a separate record from the account transactions it can match.
 
 ## Colors
 
-Use dark ink on warm bank stock and white ledger paper. Ink on bank stock has 11.07:1 contrast, and the bank edge has 3.82:1 against the stock. In the table, reserve amber for unequal candidate fields, at 7.05:1 on the pale amber fill. The dashed underline and the central ≠ sign identify the difference without the fill. Use green on the linked ledger heading at 6.38:1. White on the blue command face has at least 6.50:1 contrast. Mark keyboard focus with a separate indigo outline.
+Blue identifies actions, links, and navigation, not a valid match. The selected row and its summary have separate pale blue fills. Mint also appears on a suggested match, so a green surface alone cannot mean a reconciliation was posted. Read the checkbox, the difference text, and the transaction status for those three distinct states. `:where(:focus-visible)` draws a 2px blue outline with a 2px offset. The menu moves the outline inside its row.
+
+See `@experience/base.css` for root colors and controls. In `@experience/bank.css`, `.bank-statement-slip`, `.bank-chosen`, `.bank-selected-at-line`, `.bank-suggestion`, and `.bank-status` assign the colors to different records and states.
 
 ## Typography
 
-Use 12 px system sans-serif for the account name in the window. The standalone title is 24 px, or 22 px at widths of 660 px or less. Use 15 px comparison values and 18 px amounts. In worksheet panes narrower than 375 px, use 14 px values and 16 px amounts. Keep signed tabular figures and cents. An em dash in the cleared balance column means the entry is pending.
+Use regular body text for transaction evidence and 12px bold text for ruled table headings. Date and reference remain text, while right-aligned `.num` amounts use tabular figures and never wrap. The statement amount is 17px bold; 19px balances sit above the bank tabs. The work area heading uses `clamp(21px, 3vw, 27px)`, not the amount style.
 
 ## Layout
 
-Keep the bank statement on the left and the candidate on the right. Use one shared row per field: date, reference, and amount. Put the field label and comparison sign in the center. Put a short reason above the changed candidate value. Give the bank and candidate values the same baseline. Put **Find & Match** at the left of the decision strip and **Reconcile** at the right. The candidate index opens below the decision strip.
+The wide `.bank-pair` places the statement beside the matching controls in `0.88fr` and `1.12fr` columns. Search, selected records, and the difference sit below in three numbered stages. Keep the reference in the statement, candidate table, and selected-record review. The amount difference is not a substitute for those references.
 
-In Interface Studio, place the worksheet and forecast to the left of the ledger at frame widths of 820 px or more. Let each pane scroll independently. Below 820 px, expose **Reconcile**, **Ledger**, and **Forecast** views and open on **Reconcile**. At 320 × 360 px, keep the comparison in place above the independently scrolling actions. In shorter panes, pin both column headings to the comparison scroll area and leave room for the focused action. If the frame is shorter than 210 px, let the page scroll without a fixed comparison. Draw command faces at 32 px inside 44 px targets. Candidate buttons, the search field, and the view switches also have 44 px minimum targets.
-
-In a narrow window, selecting a ledger row opens **Reconcile** and focuses the comparison. Selecting a chart point in Interface Studio also focuses the comparison. Keep focus in the current pane on resize. If the view switcher hides while focused, move focus into the selected pane.
-
-Size the register columns to the register pane. Keep the date, signed amount, and cleared balance on one line in separate columns. Below 560 px of pane width, show references under their payees instead of in a separate column. At 440 px and below, retain the invoice IDs that distinguish repeated payees. The standalone page keeps the worksheet, register, and forecast in one workspace.
+At a bank container width of 520px or less, the pair takes equal columns and bank controls grow to 44px minimum height. The comparison stacks at 285px or less. The 500px candidate table scrolls inside `.bank-scroll`. The selected-record review presents each selected date, reference, and amount together outside the scrolling table.
 
 ## Elevation & Depth
 
-Give the source column a warm stock edge. Keep the ledger column and its values flat. Mark **Linked entry** with a double rule below its heading. Keep the heading on the same line as the bank heading so linking or unlinking does not move the values. In forced colors, keep the bank edge, the linked rule, the selection indicator, and the comparison signs visible. Keep the solid and dashed forecast strokes distinct.
-
-On **Reconcile**, use a solid blue face on hover and an inset shadow on press. Keep the button target and focus outline fixed. Use a dashed face border when **Reconcile** is unavailable.
-
-In forced colors, use system button colors for ledger filters and system highlight colors for the selected filter. Keep the native **Include pending** checkbox in the system palette. Show a press with a dashed border or outline without covering the label, checkbox, or keyboard focus ring.
+The statement and tables use borders rather than shadows. `.bank-menu-list` uses `0 5px 14px #14253522` for an overlapping menu. The compact filter panel becomes part of the normal layout and drops its shadow. Confirmation uses a separate dialog and the base `#17233166` scrim.
 
 ## Shapes
 
-Use 4 px corners on the ledger frame and command faces. Keep the comparison columns and candidate index square to preserve their shared edges.
+Tables and evidence rows use straight rules. Most buttons and the match panel use 4px corners. Status labels use 3px corners. A selected checkbox is a draft state, separate from the more strongly outlined keyboard focus.
 
 ## Motion & Micro-interaction
 
-Shift the candidate values by up to 4 px and settle them in 140 ms. Keep the source values and row baselines stationary. Extend the double rule beneath the linked entry heading in 180 ms. Removing the link retracts the same rule. Rapid reversals start from the displayed position. Motion does not delay an update or block input. When the window goes inactive or hides, finish the motion without changing the draft, links, filters, or forecast. With reduced motion, show the new state immediately.
-
-## Voice & Content Strategy
-
-Give the reason beside the evidence. For INV-021, show that the entry is already cleared. Mark the earlier date, different reference, and $81.35 difference in their own rows. For the unpaid INV-023, mark only the reference and say **Reference differs**. Keep **Reconcile** unavailable for both. Name the linked entry in the result and in **Unreconcile**.
+Finding and matching records changes the totals and row state without a match animation. In `@experience/entry.css`, `.entry-menu` enters with a 100ms `ease-out` opacity animation. The reduced-motion rule disables it. Navigation animation must never signal that a payment was reconciled.
 
 ## Components
 
-**Candidate index.** Open **Find & Match** to search by payee or reference and select a candidate. Selection changes only the comparison. **Cancel** or Escape restores the suggested candidate and returns focus to **Find & Match**. INV-023 is an unpaid invoice. It is available in the index but absent from the deposit ledger and forecast.
+**Statement slip and selected records.** In `@experience/model.js`, the Northline statement is for $1,248.00 on November 24, 2026, with reference `SET-4831`. The matching $800.00 and $448.00 payments share that date and reference. The $1,248.00 decoy is dated November 23 and uses `SET-4827`. `bindWorksheet` in `@experience/bank.js` keeps the statement separate from the selected records and puts the exact difference beside **Reconcile**.
 
-**Linked ledger entry.** **Reconcile** links the exact pending match to the bank statement. It leaves both records visible. **Unreconcile** opens a confirmation for the named entry. **Keep link** or Escape closes the confirmation. **Remove link** removes only that link. There is no separate last-action Undo. Select a linked entry again in **All** or **Cleared** to return to its worksheet. The filters affect only the ledger. A filtered-out entry stays in the worksheet until you select another entry.
-
-**Forecast.** Keep the June 1 to 26 and $0 to $500 axes fixed. Draw cleared cash with a solid line and projected cash with a dashed line. When they coincide, draw one line and show both exact totals. With **Include pending** on, linking INV-022 raises cleared cash from $273.60 to $416.60. Removing the link restores $273.60. The projection remains $278.65 and its dashed line does not move. Select a chart point to inspect its ledger entry. Use ledger controls as an alternative to tightly spaced chart points. In the standalone page, chart points are interactive above 800 px.
+**Difference and recovery.** **Reconcile** requires a nonempty selection and a valid allocation that balances. It does not require matching references. The bookkeeper compares the reference, date, and amount to identify the right records before posting. A short or over amount and an invalid allocation have explicit text. Cancel clears the draft and returns to **Find & Match**. On a linked account transaction, **Options → Unreconcile** removes only the reconciliation link after confirmation. The independent check found the same statement back in the queue and the account transaction still present with the same amount. **Remove & Redo** is a different operation that can remove an account transaction.
 
 ## Do's and Don'ts
 
-Keep the source, candidate, and result in the worksheet. Do not turn the worksheet into an expandable ledger row. Do not animate money values or the unchanged projection.
+- Compare identity and amount before posting. Do not describe **Difference 0.00** as a reference check or as a posted status.
+- On a narrow screen, use the selected-record review to compare the date, reference, and amount before reconciling. The equal-amount `SET-4827` fixture row balances, but its date and reference differ from the statement.
