@@ -1,7 +1,9 @@
 ---
 name: architect
 description: Source-grounded architecture design and structural redesign.
-model: "@slow"
+model:
+    - "@ultra"
+    - "@slow"
 ---
 
 poteto-modeのarchitectスキル（`skill://architect`）を読み、その手順に従ってください。
