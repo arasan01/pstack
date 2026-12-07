@@ -69,6 +69,10 @@
     help: 'M2 10a8 8 0 1 0 16 0 8 8 0 1 0-16 0zm6-3c0-3 6-2 4 1-1 1-2 1-2 3m0 3h.1',
     add: 'M10 4v12M4 10h12',
     lock: 'M5 9h10v8H5zM7 9V6a3 3 0 0 1 6 0v3',
+    back: 'M16 10H4m5-5-5 5 5 5',
+    menu: 'M3 5h14M3 10h14M3 15h14',
+    close: 'M5 5l10 10M15 5 5 15',
+    chevron: 'M5 8l5 5 5-5',
   };
   const icon = name => `<svg class="glyph" viewBox="0 0 20 20" aria-hidden="true"><path d="${paths[name]}"/></svg>`;
   const storageKey = 'dext-business-workspace-v1';
@@ -180,6 +184,10 @@
     return true;
   }
 
+  function isWorkControl(el) {
+    return workspace.contains(el) && !el.closest('.account-wrap, [data-nav-toggle], .workspace-back');
+  }
+
   function scrollTargets() {
     const result = [['workspace', workspace]];
     let automatic = 0;
@@ -191,7 +199,7 @@
 
   function remember(el = document.activeElement) {
     current().scroll = Object.fromEntries(scrollTargets().map(([key, target]) => [key, [target.scrollLeft, target.scrollTop]]));
-    if (workspace.contains(el)) current().focus = focusState(el) || current().focus;
+    if (isWorkControl(el)) current().focus = focusState(el) || current().focus;
   }
 
   function focusHeading() {
@@ -251,20 +259,59 @@
 
   function renderRoute({ moveFocus = false, focusKey } = {}) {
     const active = document.activeElement;
-    const wasInWorkspace = workspace.contains(active);
+    const wasInWork = isWorkControl(active);
     if (!accessible(app.route, app.params)) {
       restoreAccount();
       moveFocus = true;
     }
     renderNav();
     workspace.innerHTML = routes[app.route].render(app);
+    renderWorkspaceHeading();
     const state = current();
     for (const [key, el] of scrollTargets()) el.scrollTo(...(state.scroll[key] ?? [0, 0]));
     if ($('appDialog').open) return;
     if (focusKey && focus(focusKey, document, true)) return;
-    if (moveFocus || wasInWorkspace) {
+    if (moveFocus || wasInWork) {
       if (!focus(state.focus)) focusHeading();
-    } else if (!active.isConnected && !focus(focusState(active), document)) focusHeading();
+    } else if (!active.isConnected) {
+      const shellFocus = active.closest('.account-wrap') ? 'account' : focusState(active);
+      if (!focus(shellFocus, document) && !focus(state.focus)) focusHeading();
+    }
+  }
+
+  function renderWorkspaceHeading() {
+    const title = workspace.querySelector('h1');
+    const detail = workspace.querySelector('.rv-top');
+    let heading = detail || title.closest('.heading');
+    const body = document.createElement('div');
+    body.className = 'workspace-heading-body';
+    if (heading) {
+      body.append(...heading.childNodes);
+    } else {
+      heading = document.createElement('div');
+      title.before(heading);
+      body.append(title);
+    }
+    heading.classList.add('workspace-heading');
+    const opener = `<button type="button" class="compact-navigation icon-button" data-nav-toggle data-focus="compact-navigation" aria-label="${navOpen ? 'Hide' : 'Show'} navigation" aria-controls="appNavigation" aria-expanded="${navOpen}">${icon('menu')}</button>`;
+    if (detail) {
+      body.querySelector('.rv-top-main').insertAdjacentHTML('afterbegin', opener);
+    } else {
+      const { route, params } = current();
+      const showBack = route !== 'overview' && route !== 'detail' &&
+        ((route !== 'costs' && route !== 'sales') || params.queueItem != null);
+      const group = document.createElement('div');
+      group.className = 'workspace-title';
+      title.before(group);
+      group.insertAdjacentHTML('afterbegin', opener + (showBack ? `<button type="button" class="workspace-back" data-route="back" data-focus="workspace-back" aria-label="Back" title="Back">${icon('back')}<span>Back</span></button>` : ''));
+      group.append(title);
+    }
+    heading.append(body);
+    const active = model.data.users.find(user => user.id === model.data.actor);
+    heading.insertAdjacentHTML('beforeend', `
+      <div class="account-wrap"><button type="button" class="account-button" data-account data-focus="account" aria-label="Account: ${text(active.name)}" aria-expanded="false" aria-controls="accountOptions" title="Account">${icon('user')}${icon('chevron')}</button>
+        <div class="account-menu" id="accountOptions" hidden><p class="menu-heading">Switch study account</p>${accountButtons()}<hr><button type="button" data-logout>Sign out</button></div>
+      </div>`);
   }
 
   function routeRow({ route, label, params, selected, glyph, count, focusKey, replace }) {
@@ -313,19 +360,18 @@
     const context = contextRows(group);
     const name = labels[selected] || '';
     const businessName = app.data.settings.profile?.name || app.data.connection.organisation;
-    $('businessName').textContent = businessName;
-    const [initial] = businessName;
-    $('businessAvatar').textContent = initial?.toUpperCase() ?? '';
     const intakeKind = { sales: 'sale', bank: 'bank', vault: 'vault' }[group] ??
       (route === 'supplier-statements' ? 'statement' : 'cost');
     const rail = $('appNavigation');
     const navScroll = rail.scrollTop;
     $('businessApp').classList.toggle('rail-collapsed', collapsed);
     rail.innerHTML = `
+      <div class="business-context"><span class="business-name">${text(businessName)}</span><button type="button" class="compact-navigation icon-button" data-nav-toggle data-focus="compact-navigation-close" aria-label="Close navigation" aria-controls="appNavigation">${icon('close')}</button></div>
       <button type="button" class="button outline add-documents" data-route="intake" data-params="${text(JSON.stringify({ kind: intakeKind }))}" data-focus="rail-intake" aria-label="Add documents">${icon('add')}<span class="rail-label">Add documents</span></button>
       <div class="rail-group" role="group" aria-label="Workspaces">${primaryRows(topRoutes, selected)}</div>
       ${context ? `<div class="compact-sections" role="group" aria-label="${name} sections"><h2>${name}</h2>${context}</div>` : ''}
       <div class="rail-group secondary" role="group" aria-label="Business administration">${primaryRows(lowerRoutes, selected)}
+        <button type="button" class="rail-row" data-help data-focus="help" aria-label="Help" title="Help">${icon('help')}<span class="rail-label">Help</span></button>
         <button type="button" class="rail-row desktop-collapse" data-collapse data-focus="collapse" aria-label="${collapsed ? 'Expand' : 'Collapse'} navigation">${icon('collapse')}<span class="rail-label">${collapsed ? 'Expand' : 'Collapse'}</span></button>
       </div>`;
     rail.scrollTop = navScroll;
@@ -335,15 +381,6 @@
     secondary.setAttribute('aria-label', context ? `${name} sections` : 'Workspace sections');
     secondary.innerHTML = context ? `<h2 class="context-title">${name.toUpperCase()}</h2>${context}` : '';
     secondary.scrollTop = contextScroll;
-    $('workspaceBack').hidden = route === 'overview' || route === 'detail' ||
-      (route === 'costs' || route === 'sales') && params.queueItem == null;
-    const active = model.data.users.find(user => user.id === model.data.actor);
-    $('topActions').innerHTML = `
-      <button type="button" class="button subtle refer" data-referral data-focus="referral">Refer and earn</button>
-      <button type="button" class="icon-button" data-help data-focus="help" aria-label="Help">${icon('help')}</button>
-      <div class="account-wrap"><button type="button" class="account-button" data-account data-focus="account" aria-expanded="false" aria-controls="accountOptions">${icon('user')}<span class="account-name">${text(active.name)}</span><span aria-hidden="true">▾</span></button>
-        <div class="account-menu" id="accountOptions" hidden><p class="menu-heading">Switch study account</p>${accountButtons()}<hr><button type="button" data-logout>Sign out</button></div>
-      </div>`;
   }
 
   function accountButtons() {
@@ -383,19 +420,19 @@
       renderRoute({ moveFocus });
       return;
     }
-    signIn.innerHTML = `<div class="sign-in-card"><span class="wordmark">Dext</span><h1>Sign in to Foxbridge Studio</h1><p>Choose a study account to continue. The study does not sign in to Dext or accept credentials.</p><div class="sign-in-options">${accountButtons()}</div></div>`;
+    signIn.innerHTML = `<div class="sign-in-card"><h1>Sign in to Foxbridge Studio</h1><p>Choose a study account to continue. The study does not sign in to Dext or accept credentials.</p><div class="sign-in-options">${accountButtons()}</div></div>`;
     signIn.querySelector('button')?.focus();
   }
 
   function compactNavigation(show, returnFocus = false) {
     navOpen = show && compact.matches;
     $('businessApp').classList.toggle('nav-open', navOpen);
-    const opener = $('compactNavigationToggle');
-    opener.setAttribute('aria-expanded', String(navOpen));
-    opener.setAttribute('aria-label', `${navOpen ? 'Hide' : 'Show'} navigation`);
+    const opener = workspace.querySelector('[data-focus="compact-navigation"]');
+    opener?.setAttribute('aria-expanded', String(navOpen));
+    opener?.setAttribute('aria-label', `${navOpen ? 'Hide' : 'Show'} navigation`);
     if (navOpen) {
       const rail = $('appNavigation');
-      (rail.querySelector('.compact-sections [aria-current]') || rail.querySelector('[aria-current]') || rail.querySelector('button')).focus();
+      (rail.querySelector('.compact-sections [aria-current]') || rail.querySelector('[aria-current]') || locate('rail-intake', rail))?.focus();
     }
     else if (returnFocus) opener?.focus();
   }
@@ -499,8 +536,10 @@
       return;
     }
     if (el.hasAttribute('data-account')) {
-      if (el.dataset.account) switchAccount(el.dataset.account);
-      else openAccount($('accountOptions').hidden, true);
+      if (el.dataset.account) {
+        if (!signedOut && el.dataset.account === model.data.actor) openAccount(false, true);
+        else switchAccount(el.dataset.account);
+      } else openAccount($('accountOptions').hidden, true);
     } else if (el.hasAttribute('data-logout')) {
       close(false);
       remember();
@@ -511,9 +550,8 @@
     else if (el.hasAttribute('data-nav-toggle')) compactNavigation(!navOpen, true);
     else if (el.hasAttribute('data-collapse')) toggleRail();
     else if (el.hasAttribute('data-help')) {
-      dialog('Help with Foxbridge Studio', '<p>Start in Costs or Sales to enter, review or file a document. Submission history can locate and recover removed Costs and Sales submissions.</p><div class="dialog-actions"><button class="button" data-route="history">Submission history</button><button class="button primary" data-route="costs">Costs inbox</button></div>', undefined, null);
-    } else if (el.hasAttribute('data-referral')) {
-      dialog('Refer and earn', '<p>This workspace runs locally. Referral links and rewards require a live Dext account and are not available here.</p><div class="dialog-actions"><button class="button" data-close>Close</button></div>', undefined, null);
+      if (navOpen) compactNavigation(false, true);
+      dialog('Help', '<p>Start in Costs or Sales to enter, review or file a document. Submission history can locate and recover removed Costs and Sales submissions.</p><div class="dialog-actions"><button class="button" data-route="history">Submission history</button><button class="button primary" data-route="costs">Costs inbox</button></div>', undefined, null);
     } else if (el.dataset.route) {
       event.preventDefault();
       if (el.dataset.route === 'back') { back(); return; }
@@ -530,7 +568,7 @@
   document.addEventListener('click', event => {
     const target = event.target;
     if (!signedOut && !$('accountOptions').hidden && !target.closest('.account-wrap')) openAccount(false);
-    if (navOpen && !target.closest('#appNavigation, .top-bar')) compactNavigation(false);
+    if (navOpen && !target.closest('#appNavigation, [data-nav-toggle]')) compactNavigation(false);
     const el = target.closest('button, a, [data-click], [data-close], [data-route]');
     if (!el || el.disabled) return;
     activation = el;
@@ -539,7 +577,8 @@
   });
 
   document.addEventListener('focusin', event => {
-    if (navOpen && !event.target.closest('#appNavigation, #compactNavigationToggle')) compactNavigation(false);
+    if (!signedOut && !$('accountOptions').hidden && !event.target.closest('.account-wrap')) openAccount(false);
+    if (navOpen && !event.target.closest('#appNavigation, [data-nav-toggle]')) compactNavigation(false);
   });
 
   for (const type of ['input', 'change', 'submit']) {
@@ -555,7 +594,7 @@
 
   for (const type of ['focusin', 'keyup', 'pointerup', 'select']) {
     workspace.addEventListener(type, event => {
-      const state = focusState(event.target);
+      const state = isWorkControl(event.target) && focusState(event.target);
       if (state) {
         current().focus = state;
         store();
@@ -588,8 +627,8 @@
   compact.addEventListener('change', () => {
     const active = document.activeElement;
     if (navOpen && !compact.matches) compactNavigation(false);
-    if (compact.matches && active.closest('#appNavigation, #contextNavigation')) $('compactNavigationToggle').focus();
-    else if (!compact.matches && active === $('compactNavigationToggle')) focusHeading();
+    if (!signedOut && compact.matches && active.closest('#appNavigation, #contextNavigation')) focus('compact-navigation');
+    else if (!compact.matches && active.matches('[data-nav-toggle]')) focusHeading();
   });
 
   restoreAccount();

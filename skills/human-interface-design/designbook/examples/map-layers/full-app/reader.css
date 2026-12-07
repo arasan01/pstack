@@ -28,25 +28,49 @@
   --map-ui-focus: #47b4f6;
   background: #282828;
 }
-.reader-title {
-  flex: 0 0 60px;
-  display: flex;
-  align-items: center;
-  padding: 0 12px;
-  border-bottom: 1px solid #414141;
-  color: #fff;
-  background: #292929;
-  font-size: 18px;
-  font-weight: 500;
-  line-height: 1.13;
-}
 .reader-viewport {
+  --map-publications-clearance: calc(var(--map-edge) + var(--map-control) + 8px);
+  --map-sheet-space: calc(100% - var(--map-publications-clearance) - var(--map-credits));
+  --map-corner-panel-top: var(--map-edge);
   position: relative;
   flex: 1 1 0;
   min-width: 0;
   min-height: 0;
   overflow: hidden;
   isolation: isolate;
+}
+.reader-publications {
+  position: absolute;
+  top: var(--map-edge);
+  left: calc(var(--map-edge) + var(--map-control) + 8px);
+  z-index: 3;
+  pointer-events: none;
+}
+.reader-publication-picker { display: flex; gap: 4px; }
+.reader-publications :is(.reader-review-link, button) {
+  display: inline-flex;
+  align-items: center;
+  height: var(--map-control);
+  padding-inline: 8px;
+  border: 1px solid var(--map-ui-line);
+  background: var(--map-ui-bg);
+  color: var(--map-ui-ink);
+  box-shadow: var(--map-ui-shadow);
+  font: inherit;
+  white-space: nowrap;
+  pointer-events: auto;
+  touch-action: manipulation;
+}
+.reader-review-link { text-underline-offset: .2em; }
+.reader-publications button { cursor: pointer; }
+.reader-publications :is(.reader-review-link, button):hover,
+.reader-publications button[aria-pressed='true'] { background: var(--map-ui-hover); }
+.reader-publications button[aria-pressed='true'] {
+  box-shadow: inset 0 -2px var(--map-ui-ink), var(--map-ui-shadow);
+}
+.reader-publications :is(.reader-review-link, button):focus-visible {
+  outline: 2px solid var(--map-ui-focus);
+  outline-offset: -4px;
 }
 .reader-controls, .reader-live {
   position: absolute;
@@ -166,7 +190,11 @@
 :is(.reader-panel-heading,.reader-search-form,.reader-layer-head,.reader-popup-buttons,.reader-intro-head) .reader-tool { box-shadow: none; }
 .reader-panel-heading > .reader-tool { align-self: stretch; height: auto; }
 .reader-panel :is(ul,dl), .reader-popup dl { margin: 0; padding: 0; list-style: none; }
-.reader-panel-bookmarks { right: calc(var(--map-edge) + var(--map-control) + 8px); top: var(--map-edge); }
+:is(.reader-panel-bookmarks, .reader-panel-search) {
+  right: calc(var(--map-edge) + var(--map-control) + 8px);
+  top: var(--map-corner-panel-top);
+  max-height: min(calc(100% - 54px), calc(100% - var(--map-corner-panel-top) - var(--map-credits)));
+}
 .reader-bookmark {
   width: 100%;
   display: flex;
@@ -183,7 +211,6 @@
 .reader-bookmark-list li + li { border-top: 1px solid var(--map-ui-line); }
 .reader-bookmark:hover, .reader-bookmark:focus { background: var(--map-ui-hover); }
 .reader-dark .reader-panel-bookmarks .reader-panel-heading { display: none; }
-.reader-panel-search { right: calc(var(--map-edge) + var(--map-control) + 8px); top: var(--map-edge); }
 .reader-panel-search .reader-panel-heading { display: none; }
 .reader-search-form { display: flex; align-items: center; padding-left: 8px; border-bottom: 1px solid var(--map-ui-line); }
 .reader-search-form .reader-tool { border-left: 1px solid var(--map-ui-line); }
@@ -240,7 +267,7 @@
   top: var(--popup-y, auto);
   bottom: auto;
   width: min(340px, calc(100% - 26px));
-  max-height: min(465px, calc(100% - 50px));
+  max-height: min(465px, calc(var(--map-sheet-space) - var(--map-edge)));
   z-index: 2;
 }
 .reader-popup:not([data-positioned]) { top: auto; bottom: calc(var(--map-edge) + var(--map-credits)); }
@@ -304,6 +331,13 @@
 .reader-primary:hover { background: #075987; }
 .reader-primary:focus-visible { outline-offset: 2px !important; }
 
+@media (max-width: 640px) {
+  .reader-viewport { --map-corner-panel-top: var(--map-publications-clearance); }
+  :is(.reader-panel-layers, .reader-panel-legend) {
+    max-height: min(calc(100% - 54px), calc(var(--map-sheet-space) - var(--map-edge)));
+  }
+}
+
 @media (max-width: 560px) {
   .reader { --map-edge: 10px; }
   .reader-map-tools .reader-tool, .reader-corner-tools .reader-tool { position: relative; }
@@ -313,9 +347,8 @@
     content: '';
   }
   .reader-zoom .reader-tool::before { inset-block: 0; }
-  .reader-title { font-size: 16px; max-width: 100%; padding-inline: 10px 47px; }
   .reader-attribution { padding-inline: 5px; font-size: 10px; }
-  .reader-panel { max-height: min(68%,425px); width: 100%; }
+  .reader-panel { max-height: min(68%, 425px, var(--map-sheet-space)); width: 100%; }
   .reader-panel-bookmarks, .reader-panel-layers, .reader-panel-legend {
     inset: auto 0 var(--map-credits);
     border-radius: 6px 6px 0 0;
@@ -330,31 +363,43 @@
   .reader-panel-tools { bottom: calc(7px + var(--map-credits)); z-index: 5; }
   .reader-controls:has(.reader-panel-layers:not([hidden]),.reader-panel-legend:not([hidden])) .reader-panel-tools { visibility: hidden; }
   .reader-has-popup :is(.reader-panel-layers,.reader-panel-legend) {
-    top: var(--map-edge);
+    top: var(--map-publications-clearance);
     right: calc(var(--map-edge) + var(--map-control) + 4px);
     bottom: auto;
     left: auto;
     width: min(280px,calc(100% - 99px));
-    max-height: min(41%,260px);
+    max-height: min(41%, 260px, calc(var(--map-sheet-space) * .42));
     border-radius: 0;
   }
   .reader-has-popup .reader-panel-tools { top: calc(var(--map-edge) + 134px); bottom: auto; }
   .reader-popup, .reader-popup:not([data-positioned]) {
     inset: auto 0 var(--map-credits);
     width: 100%;
-    max-height: min(55%,390px);
+    max-height: min(55%, 390px, var(--map-sheet-space));
     border-radius: 6px 6px 0 0;
+  }
+  .reader-controls:has(.reader-panel-layers:not([hidden]), .reader-panel-legend:not([hidden])) .reader-popup {
+    max-height: min(55%, 390px, calc(var(--map-sheet-space) * .55));
   }
   .reader-popup::after { display: none; }
 }
 
 @media (max-width: 360px) {
-  .reader-title { font-size: 15px; padding-right: 24px; }
   .reader-result { flex-wrap: wrap; }
 }
 
 @media (forced-colors: active) {
   .reader-tool, .reader-panel, .reader-popup, .reader-attribution { border: 1px solid ButtonBorder; }
+  .reader-publications :is(.reader-review-link, button) { border-color: ButtonBorder; }
+  .reader-publications :is(.reader-review-link, button):focus-visible { outline-color: Highlight; }
+  .reader-publications button[aria-pressed='true'] {
+    forced-color-adjust: none;
+    border-color: Highlight;
+    background: Highlight;
+    color: HighlightText;
+    box-shadow: none;
+  }
+  .reader-publications button[aria-pressed='true']:focus-visible { outline-color: HighlightText; }
   .reader-swatch { forced-color-adjust: none; }
   .reader[data-publication='ny'] .hid-reveal-grip > span::before {
     forced-color-adjust: none;

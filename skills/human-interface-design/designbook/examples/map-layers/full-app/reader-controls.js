@@ -45,6 +45,7 @@
   let serial = 0;
 
   function mountReaderControls({root, viewport, worldToScreen, commands}) {
+    const publications = viewport.querySelector('.reader-publications');
     const chrome = element('div','reader-controls');
     const message = element('p','reader-live');
     message.setAttribute('role','status');
@@ -427,6 +428,7 @@
       const {x,y} = worldToScreen(subject.point);
       const inset = 12, gap = 12;
       const visiblePanels = [...chrome.querySelectorAll('.reader-panel:not([hidden]),.reader-map-tools,.reader-corner-tools,.reader-panel-tools')].map(panel => panel.getBoundingClientRect());
+      visiblePanels.push(publications.getBoundingClientRect());
       const inside = (left,top) => left >= inset && top >= inset && left+w <= bounds.width-inset && top+h <= bounds.height-28;
       const overlaps = (left,top) => visiblePanels.some(overlay => left+bounds.left < overlay.right+6 && left+bounds.left+w > overlay.left-6 && top+bounds.top < overlay.bottom+6 && top+bounds.top+h > overlay.top-6);
       const horizontal = Math.max(inset,Math.min(bounds.width-inset-w,x-w/2));
@@ -502,6 +504,7 @@
     });
     const resize = new ResizeObserver(positionPopup);
     resize.observe(viewport);
+    resize.observe(publications);
     function render(nextProfile,nextView) {
       const changed = profile?.id !== nextProfile.id;
       profile = nextProfile; view = nextView;

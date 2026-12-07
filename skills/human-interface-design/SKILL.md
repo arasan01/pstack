@@ -143,6 +143,10 @@ Use the [HTML review workflow](../interface-design-workflow-review-preview/SKILL
 | Create, apply, or check a `DESIGN.md` | [`skill:interface-design-workflow-visual-specification`](../interface-design-workflow-visual-specification/SKILL.md) |
 | Build or revise a worked example | [`skill:interface-design-workflow-build-example`](../interface-design-workflow-build-example/SKILL.md) |
 
+## Decide whether to use a full-width header
+
+Omit a full-width app header by default. Use one when it groups controls for the whole workspace that users need together, such as a menu bar. Put the project, folder, or document name where it identifies the current work. Put a lone account button beside an existing heading or in a corner without giving it a row. Place controls beside the content they affect, without covering evidence or another action. When removing a header, remove its reserved space too. At the smallest supported size, check that navigation, Back, and any relocated commands are still reachable.
+
 ## Find guidance for a decision
 
 - Use [worked decisions](foundations/principles.md) to see how to carry a principle through a task.

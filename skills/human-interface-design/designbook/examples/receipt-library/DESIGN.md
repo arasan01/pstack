@@ -94,15 +94,17 @@ White keeps the queue and inspector readable. The slate viewer makes the edge of
 
 ## Typography
 
-Use system sans for the workspace title, columns, fields, and actions. The shell title uses 22px text in the wide layout and 18px at the compact breakpoint. Queue rows use 12px text. Right-align amounts and tax and use tabular numerals. The inspector's section titles and field labels are 12px in `@experience/review.css`. `.rv-printed pre` uses monospace at `clamp(12px,1.4vw,20px)` before zoom. At compact width the base size is 14px. Both sizes scale with `--rv-zoom`. Do not style extracted values like printed text.
+Use system sans for work headings, columns, fields, and actions. Work headings use 22px text in the wide layout and 18px at the compact breakpoint unless the view defines its own size. Queue rows use 12px text. Right-align amounts and tax and use tabular numerals. The inspector's section titles and field labels are 12px in `@experience/review.css`. `.rv-printed pre` uses monospace at `clamp(12px,1.4vw,20px)` before zoom. At compact width the base size is 14px. Both sizes scale with `--rv-zoom`. Do not style extracted values like printed text.
 
 ## Layout
 
 At desktop width, `.business-body` in `@experience/shell.css` gives the business rail 160px and the contextual rail 145px when present. They narrow to 124px at 970px. In `@experience/queues.css`, `.queue-table th, .queue-table td` sets `height: 42px` at default density. Table cells can grow beyond that minimum. The Costs inbox rows with an action button measured 46px at 1440px and 320px wide. The 29px minimum button height, 8px of padding above and below, and 1px bottom border in `@experience/shell.css` account for that result. The table scrolls under sticky headers.
 
+The business rail shows the current business name above **Add documents**. **Overview** is the only overview destination. **Help** sits with the other business rail actions. The account capsule sits at the right of the work heading or detail toolbar. The account menu shows the active account and role, account switching, and **Sign out**. Escape closes the menu and returns focus to the capsule.
+
 Item detail places the document beside the inspector. Duplicate review uses two equal paper bays separated by 15px. The matching fields sit above both papers and the decision sits below.
 
-At 690px and below, the rails move behind the navigation control. Detail uses **Image** and **Item details** panes. Duplicate review shows one paper at a time. **View original** and **View duplicate** change `.rv-comparison[data-rv-mobile]` while the matching fields and decision stay in the review. Use the printed number and time to identify the paper. The amount alone cannot identify it.
+At 690px and below, open the rails from the current work heading or detail toolbar. Close the drawer at its business name or press Escape. **Back** stays with the work it leaves. Detail uses **Image** and **Item details** panes. Duplicate review shows one paper at a time. **View original** and **View duplicate** change `.rv-comparison[data-rv-mobile]` while the matching fields and decision stay in the review. Use the printed number and time to identify the paper. The amount alone cannot identify it.
 
 ## Elevation & Depth
 

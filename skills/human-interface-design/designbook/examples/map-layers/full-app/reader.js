@@ -7,14 +7,13 @@
   if (params.get('gallery') === '1') {
     document.title = 'Map Layers — Design review';
     root.hidden = true;
-    launcher.querySelector('[data-review-link]').hidden = true;
-    launcher.querySelector('[data-review-gallery]').hidden = false;
+    launcher.hidden = false;
     return;
   }
   const bridge = window.parent !== window && params.get('studio') === '1' && params.get('instance')
     ? window.StudioApp : null;
-  const picker = root.querySelector('.studio-publication-picker');
-  const publicationSelect = picker.querySelector('select');
+  const picker = root.querySelector('.reader-publication-picker');
+  const choices = picker.querySelectorAll('[data-publication-choice]');
 
   const {home, boundary, layers, places} = GreywaterAtlas;
   const titles = {
@@ -22,6 +21,9 @@
     noaa: 'Greywater Flood Inundation',
     maryland: 'Greywater District Conditions'
   };
+  for (const choice of choices) {
+    choice.setAttribute('aria-label', `${choice.textContent}: ${titles[choice.value]}`);
+  }
   const bookmarks = {
     ny: ['sentinel', 'ferry', 'canal', 'survey-title'],
     noaa: ['sentinel', 'ferry', 'canal'],
@@ -36,14 +38,13 @@
     bookmarks: bookmarks[id]
   });
   let profile = profileFor(id);
-  const title = root.querySelector('.reader-title');
   function paintPublication() {
-    title.hidden = id !== 'ny';
-    title.textContent = profile.title;
     document.title = profile.title;
     root.dataset.publication = id;
     root.setAttribute('aria-label', profile.title);
-    publicationSelect.value = id;
+    for (const choice of choices) {
+      choice.setAttribute('aria-pressed', String(choice.value === id));
+    }
   }
   const viewport = root.querySelector('.reader-viewport');
   const floodLayerIds = Object.keys(layers);
@@ -156,19 +157,20 @@
     return;
   }
 
-  publicationSelect.addEventListener('change', () => {
-    const next = publicationSelect.value;
-    if (picker.hidden || next === id || !Object.hasOwn(titles,next)) return;
+  function choosePublication(event) {
+    const next = event.currentTarget.value;
+    if (next === id) return;
     map.cancelGesture();
     id = next;
     profile = profileFor(id);
     view = hostedViews.get(id) ?? initialView(id);
     paintPublication();
     paint();
-  });
+  }
+  for (const choice of choices) choice.addEventListener('click', choosePublication);
   bridge.connect({id:'map-layers', onState({active, visible}) {
     if (picker.hidden) {
-      launcher.hidden = true;
+      root.querySelector('.reader-review-link').hidden = true;
       picker.hidden = false;
     }
     if (!active || !visible) map.cancelGesture();

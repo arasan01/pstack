@@ -21,10 +21,6 @@ typography:
     fontFamily: "'Avenir Next', 'Segoe UI', Arial, sans-serif"
     fontSize: 13px
     lineHeight: 1.35
-  publication-title:
-    fontSize: 18px
-    fontWeight: 500
-    lineHeight: 1.13
   feature-title:
     fontSize: 15px
     fontWeight: 650
@@ -43,10 +39,6 @@ components:
     backgroundColor: '{colors.panel}'
     textColor: '{colors.primary}'
     height: '{spacing.tool}'
-  historical-title:
-    backgroundColor: '{colors.dark-panel}'
-    textColor: '{colors.panel}'
-    typography: '{typography.publication-title}'
   survey:
     backgroundColor: '{colors.historic-land}'
     textColor: '{colors.historic-ink}'
@@ -70,15 +62,19 @@ The historical publication compares a paper survey with a night map. The flood p
 
 Align the warm paper survey and the dark modern map to the same geographic coordinates. In the modern flood publication, use olive for land and teal for water. In the thematic publication, use green for **Controlled** and amber for **Spreading**, with names and matching legend swatches. Reserve these colors for the map and its categories rather than the default window widgets. See `themes`, `categories`, and `layers` in [the atlas](full-app/atlas.js).
 
-Reader tools use white and dark ink outside the historical publication. The historical title and tools use dark panels and pale text. Tool focus uses `#007bc2` in the light reader and `#47b4f6` in the historical reader. See the [reader styles](full-app/reader.css). The swipe grip uses a separate inset focus ring.
+Reader tools use white and dark ink outside the historical publication. Historical tools use dark panels and pale text. Tool focus uses `#007bc2` in the light reader and `#47b4f6` in the historical reader. See the [reader styles](full-app/reader.css). The swipe grip uses a separate inset focus ring.
 
 ## Typography
 
-Use the reader's `Avenir Next`, `Segoe UI`, `Arial`, `sans-serif` stack for controls. The 18 px historical title drops to 16 px in the narrow layout. Set feature names at 15 px and attributes at 12 px. Keep the historical artwork's Georgia labels distinct from the modern artwork's system labels. Map labels have a contrasting halo. Do not reuse map lettering for form fields.
+Use the reader's `Avenir Next`, `Segoe UI`, `Arial`, `sans-serif` stack for controls. Set feature names at 15 px and attributes at 12 px. Keep the historical artwork's Georgia labels distinct from the modern artwork's system labels. Map labels have a contrasting halo. Do not reuse map lettering for form fields.
 
 ## Layout
 
-Fill the viewport with the map. Opening or closing the sidebar controls must keep the camera centered on the same world point. At wide widths, leave the map visible between edge controls, anchored or docked feature details, and a separate layer list. At 560 px and below, inset edge tools by 10 px and let the title wrap. Bookmarks and feature details can open in a bounded bottom sheet instead of taking up a second map column.
+Fill the viewport with the map. Keep the same world point at the center when panels open or close. Leave the map visible between edge tools, feature details, and the layer list. At 560 px and below, inset edge tools by 10 px and use bounded bottom sheets for bookmarks and feature details.
+
+Keep the map tools, comparison divider, and attribution in place. Remove the historical title strip and Studio publication row. Keep the full publication title in the browser tab and the main region's accessible name.
+
+Put the Studio publication choices beside the top-left map tools. Use short labels with full accessible names, and show which publication is selected. In the standalone reader, show **Compare maps** in the same spot as a link to the review gallery. Leave map gestures available in the space around the controls. At narrow widths, start top panels below the publication control and limit bottom sheets to the space below it.
 
 ## Elevation & Depth
 
@@ -101,6 +97,7 @@ Name sites and layers. Include the exact depth in each depth layer's label. Pair
 ## Components
 
 - **Registered comparison.** `.hid-reveal-grip` is a horizontal slider with `Home`, `End`, and arrow steps. Map **Home** resets the camera without changing the reveal position.
+- **Publication navigation.** The Studio control switches between **History**, **Flood**, and **District**. Returning to a publication restores its camera, divider, layers, and feature details. The standalone gallery opens each publication at its own URL.
 - **Layers and legend.** `.reader-panel-layers` shows named visibility and reorder controls in the flood publication. In the thematic publication, `.reader-panel-legend` explains the polygon colors without adding a reveal control. See [reader controls](full-app/reader-controls.js).
 - **Feature details.** `.reader-popup` shows the feature name and groups its attributes. Use one stable ID for the selected feature's marker and details. After Back or reload, the [reader](full-app/reader.js) restores the committed camera, divider, layer order and visibility, selected feature, and popup state.
 
