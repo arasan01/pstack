@@ -1,0 +1,32 @@
+:root {
+  color-scheme: light;
+  font: 13px/1.4 system-ui, sans-serif;
+  --line: #c4cac7;
+  --hover: #e2e9e6;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+#desktop {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: 100dvh;
+  background: linear-gradient(143deg, var(--paper), var(--chrome-hover));
+}
+
+.window-context {
+  min-inline-size: 0;
+  max-inline-size: 45%;
+  margin-inline: 8px 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--quiet);
+  font-size: 12px;
+}
+.window-controls { flex-shrink: 0; }

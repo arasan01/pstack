@@ -47,8 +47,7 @@
   const mobileFilterValue = document.querySelector('#mobile-filter-value');
   const apps = new Map();
   const stack = [];
-  const file = location.protocol === 'file:';
-  const origin = file ? '*' : location.origin;
+  const origin = location.protocol === 'file:' ? '*' : location.origin;
   const minWidth = 320 + 2;
   const minHeight = 360 + 44 + 2;
   const margin = 10;
@@ -56,14 +55,6 @@
   const coarse = matchMedia('(pointer: coarse)');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const pins = new Set(['beat-grid', 'orbit-tv', 'room-plan']);
-  const icons = {
-    move: 'M8 2v12M2 8h12M6 4l2-2 2 2m4 2 2 2-2 2m-4 2-2 2-2-2M4 10 2 8l2-2',
-    resize: 'M3 13 13 3m-10 6v4h4m2-10h4v4',
-    minimize: 'M3 11.5h10',
-    maximize: 'M3.5 3.5h9v9h-9z',
-    restore: 'M6 5V3h7v7h-2m-8-4h7v7H3z',
-    close: 'm4 4 8 8m0-8-8 8',
-  };
   const glyphs = {
     'image-light': 'M3 4h14v12H3z M4 14l4-4 3 3 2-2 3 3 M12 8h.01',
     'cut-room': 'M2 5h16M2 15h16M6 5v10m8-10v10M9 12l2-4 2 4z',
@@ -141,7 +132,7 @@
   let width;
   let height;
   let filter = filters[0];
-  const { mountWindowHandles, createWindowAdjustments } = HID.workspace;
+  const { createWindowFrame, labelWindowControl, mountWindowFrame, listenForWindowFrame, createWindowAdjustments } = HID.workspace;
   const windowAdjustments = createWindowAdjustments({
     bounds: () => ({ width, height, minWidth, minHeight, margin }),
     read: (win) => win.geometry,
@@ -520,12 +511,6 @@
     return node;
   }
 
-  function labelControl(node, label, icon) {
-    node.title = label;
-    node.setAttribute('aria-label', label);
-    node.innerHTML = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${icons[icon]}"/></svg>`;
-  }
-
   function glyph(path, appId) {
     const node = document.createElement('span');
     node.className = 'app-icon';
@@ -721,21 +706,32 @@
   }
 
   function createWindow(app) {
-    const node = document.createElement('section');
-    node.className = 'window hid-window';
-    node.setAttribute('aria-labelledby', `title-${app.id}`);
-    const bar = document.createElement('div');
-    bar.className = 'titlebar hid-window-title';
-    const title = document.createElement('h2');
-    title.id = `title-${app.id}`;
-    const titleText = document.createElement('span');
-    titleText.className = 'title-text';
-    titleText.textContent = app.name;
-    title.append(glyph(glyphs[app.id], app.id), titleText);
-    const controls = document.createElement('div');
-    controls.className = 'window-controls';
-    const body = document.createElement('div');
-    body.className = 'window-body hid-window-body';
+    const home = mobileControl('Studio Home', 'home', () => revealLauncher());
+    home.setAttribute('aria-controls', 'mobile-home');
+    const homeLabel = document.createElement('span');
+    homeLabel.className = 'home-label';
+    homeLabel.textContent = 'Home';
+    home.append(homeLabel);
+    const showRunning = mobileControl('Running studies', 'running', revealRunning);
+    showRunning.setAttribute('aria-controls', 'mobile-running');
+    const { node, bar, title, body, controls } = createWindowFrame({
+      id: app.id,
+      name: app.name,
+      icon: glyph(glyphs[app.id], app.id),
+      leading: home,
+      trailing: showRunning,
+      controls: {
+        move: (event) => startMode(win, event.currentTarget, 'move'),
+        resize: (event) => startMode(win, event.currentTarget, 'resize'),
+        minimize: () => removeFromForeground(win, false),
+        maximize: () => toggleMax(win),
+        close: () => removeFromForeground(win, true),
+      },
+      onPointer: (event, edge) => beginGesture(event, win, edge),
+      onDoubleClick: () => {
+        if (!compact) toggleMax(win);
+      },
+    });
     const workFocusShield = document.createElement('div');
     workFocusShield.className = 'work-focus-shield';
     workFocusShield.setAttribute('aria-hidden', 'true');
@@ -772,38 +768,10 @@
       minimized: false, maximized: false,
       geometry: { x: 24 + offset, y: 18 + offset, w: 1100, h: 680 },
     };
-    for (const [label, icon, handler] of [
-      ['Move window', 'move', (event) => startMode(win, event.currentTarget, 'move')],
-      ['Resize window', 'resize', (event) => startMode(win, event.currentTarget, 'resize')],
-      ['Minimize window', 'minimize', () => removeFromForeground(win, false)],
-      ['Maximize window', 'maximize', () => toggleMax(win)],
-      ['Close window', 'close', () => removeFromForeground(win, true)],
-    ]) {
-      const control = button('', `window-control ${icon}`, handler);
-      labelControl(control, label, icon);
-      controls.append(control);
-    }
     win.maxButton = controls.querySelector('.maximize');
     win.closeButton = controls.querySelector('.close');
-    const home = mobileControl('Studio Home', 'home', () => revealLauncher());
-    home.setAttribute('aria-controls', 'mobile-home');
-    const homeLabel = document.createElement('span');
-    homeLabel.className = 'home-label';
-    homeLabel.textContent = 'Home';
-    home.append(homeLabel);
-    const showRunning = mobileControl('Running studies', 'running', revealRunning);
-    showRunning.setAttribute('aria-controls', 'mobile-running');
-    bar.append(home, title, showRunning, controls);
-    bar.addEventListener('pointerdown', (event) => {
-      if (event.target.closest('button')) return;
-      beginGesture(event, win, 'move');
-    });
-    bar.addEventListener('dblclick', (event) => {
-      if (!event.target.closest('button') && !compact) toggleMax(win);
-    });
     body.append(waiting, shield, workFocusShield);
-    node.append(bar, body, workFocusStatus);
-    mountWindowHandles(node, (event, edge) => beginGesture(event, win, edge));
+    body.after(workFocusStatus);
     app.win = win;
     stack.push(win);
     if (!app.task) updateShelfTask(app);
@@ -820,19 +788,7 @@
     clearWorkFocusNotice(win);
     win.workFocusStatus.textContent = '';
     win.canResumeWorkFocus = false;
-    win.instance = Array.from(crypto.getRandomValues(new Uint8Array(16)),
-      (byte) => byte.toString(16).padStart(2, '0')).join('');
-    const frame = document.createElement('iframe');
-    frame.title = `${win.app.name} work area`;
-    frame.inert = true;
-    frame.tabIndex = -1;
-    const src = new URL(win.app.entryPath, location.href);
-    src.searchParams.set('studio', '1');
-    src.searchParams.set('instance', win.instance);
-    frame.src = src.href;
-    if (win.frame) win.frame.replaceWith(frame);
-    else win.body.prepend(frame);
-    win.frame = frame;
+    mountWindowFrame(win, { id: win.app.id, name: win.app.name, entryPath: win.app.entryPath, inert: true });
     win.message.textContent = `Opening ${win.app.name}…`;
     win.actions.hidden = true;
     win.timer = setTimeout(() => {
@@ -852,11 +808,8 @@
   }
 
 
-  window.addEventListener('message', ({ data, source, origin: sender }) => {
-    if ((!file && sender !== origin) ||
-        (data?.type !== 'studio:ready' && data?.type !== 'studio:work-focus-resumed')) return;
-    const win = apps.get(data.id)?.win;
-    if (!win || source !== win.frame.contentWindow || data.instance !== win.instance) return;
+  listenForWindowFrame((id) => apps.get(id)?.win, (win, data) => {
+    if (data.type !== 'studio:ready' && data.type !== 'studio:work-focus-resumed') return;
     if (data.type === 'studio:work-focus-resumed') {
       const pending = pendingWorkFocus;
       if (pending?.win === win && pending.frame === win.frame && data.request === pending.request &&
@@ -957,7 +910,7 @@
     if (compact) return;
     finishInteractions();
     win.maximized = !win.maximized;
-    labelControl(win.maxButton, win.maximized ? 'Restore window size' : 'Maximize window',
+    labelWindowControl(win.maxButton, win.maximized ? 'Restore window size' : 'Maximize window',
       win.maximized ? 'restore' : 'maximize');
     drawGeometry(win);
   }

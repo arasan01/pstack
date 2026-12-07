@@ -93,33 +93,42 @@ See the [spatial workspace examples](designbook/workspace-families.md#edit-an-ob
 
 ## Design and build an interface
 
-Use these four passes in the session that received the request. In OMP, put them in `todo` before writing the UI. Give any implementer the same task, data, reference state, and source to work from. For a small change that keeps the look, use the existing interface as the reference.
+Use these four passes in the session that received the request. In OMP, put them in `todo`. Give implementers the same target task, sample records, and reference states. For a small change that keeps the look, use the existing interface as the reference.
 
-### 1. Define the work and choose a reference
+### 1. Define the first decision and entry point in `DESIGN.md`
 
-Name the user, the input and host, the smallest supported view, and the cost of a mistake. Write the next decision in terms of the object and action. Use realistic records that make the decision necessary, including easily confused objects where relevant. Decide what changes and what stays unchanged. Start a runnable preview at that decision, with the work already visible. Start empty only if getting started is the task.
+Make the project `DESIGN.md` the first artifact you create, before creating a preview or writing implementation code. If the project already has a `DESIGN.md`, use it and record the new decision there without replacing approved guidance.
 
-Choose a runnable [Studio example by task](designbook/catalog.md#choose-a-studio-example-for-a-visual-reference). Match the action, object, evidence, and input. Open the example at the relevant size. Perform the action, capture the result, and read the markup or template and CSS for that state, as well as the code that changes it. Use an example that matches only one decision for that decision, not as a model for the whole app.
+Start with the target app, not a reference layout. Name the object the user works on, the decision they make, and the action that commits it. Name the supported inputs, host, smallest view, and cost of a mistake. Record:
 
-### 2. Build the workspace from the reference
+- The evidence the user can inspect independently of a warning, recommendation, or summary.
+- Two realistic cases the user can open. Identify the evidence that produces a different result, not just a different status label.
+- What the action changes on the selected object and what stays unchanged.
 
-Create the project `DESIGN.md` before writing HTML or CSS, including for a standalone preview. Take the working area's colors, type, and spacing from the rendered example and its source. Map selection, primary action, and warning colors to the same roles. Keep an existing approved visual specification where one applies.
+Name the entry point users will open. For a new desktop design that runs as a local HTML preview, use [Studio Shell](library/workspace/index.html#studio-app) and record the project root's `index.html` and the first object or destination in its window. Keep a native implementation in its platform's host. Keep the current host and entry point for an existing app. For a new mobile or TV preview, use the chosen platform shell.
+For that desktop preview, name the visible app in the outer title bar. Put any scope shared across the window, such as a shift or location, in `data-app-context` when the title or work does not already show it. Start the inner screen with the list or selected object the user works on. Keep the design rationale and demo notes in `DESIGN.md` or the review page.
 
-Browse the [component library by task](library/index.html) for reusable controls and assembled work areas. Try the relevant preview, then use its source links to copy the HTML, CSS, and any required scripts or assets. Keep the relative paths and open the copy with `file://`. Edit the copied files to match the reference and the target app. See [reuse instructions](library/README.md).
+Choose a runnable [Studio example by task](designbook/catalog.md#choose-a-studio-example-for-a-visual-reference). Try the reference's contrasting states at the relevant size. Inspect the evidence, act, and observe each result. Read the markup or template, styles, and state code for that sequence. Record the parts that fit the target decision in `DESIGN.md`.
 
-If no component fits, use the reference work area's layout values and state styles without copying its shell. In either case, replace the objects and wire their actions. Put the information needed for the first decision in the first view. Do not put it behind search, a drawer, or a separate detail view while the main area sits empty. Do not add an app header, branding, step numbers, a summary that repeats the evidence, or an explanation of the prototype. If users need an orientation label, name the current object or destination.
+In [Receipt Manager](library/records/index.html#compare-original-receipts), two £140 receipts with different printed times and receipt numbers are separate purchases. Keep both. When the printed details match, discard only the selected duplicate and leave the original in place. Two columns alone cannot perform that check. Keep the relationship between the evidence, the choice, and the record it changes.
 
-For a new visual direction, make a second layout that solves a specific problem in the first. Keep the data, task state, and smallest viewport the same in both. Keep the layout that gives the user the evidence and action together. A palette change alone is not a different layout.
+### 2. Build a runnable start around the task object
+
+For a new desktop HTML preview, copy the five files in `library/workspace/host/` into your project root before writing the work HTML. Follow the [Studio Shell copy steps](library/workspace/index.html#studio-app). Register your app in the copied `index.html` and build the work in `work/index.html`. Open and share the copied `index.html` as the entry point. Keep the shell styles and scripts unchanged. The shell owns the window; the app owns the work data, selection, and actions.
+
+Start from a working region's markup, styles, and behavior in the [component library](library/index.html). Replace the sample records with the target app's objects. Keep observations separate from the expectations they are checked against. For example, changing the selected receipt must not change the printed number on the other receipt. Give each source the space and form its evidence needs, and align comparable values.
+
+Open on the object or destination from `DESIGN.md`, with the evidence and action needed for the first decision. Put work headings on the regions they label. For example, begin with the return list and open record, both already visible, rather than a banner that introduces the returns app. Start empty only if setting up the first object is the task. Make the decision work in both cases before adding other screens.
 
 ### 3. Connect action, state, and recovery
 
-Use [interaction states](interaction/states.md) and [input feedback](interaction/input-feedback.md). Start with the working sequence, not a list of screens: select the object, act, see the result on that object, and recover. Keep selection, pending edits, and committed state separate. For a full app, connect the workspaces and preserve unfinished work when switching.
-
-Perform the task with the supported inputs. Check what resumes after an interruption, what changes at commitment, and whether Undo leaves other objects alone. Check focus at the point where the next input goes.
+Use [interaction states](interaction/states.md) and [input feedback](interaction/input-feedback.md). Walk the sequence with the supported inputs: select the object, act, see the result, and recover. Keep selection, pending edits, and committed state separate. Check what resumes after an interruption, where the next input goes, and whether recovery leaves other objects alone. For a full app, connect the workspaces and preserve unfinished work when switching.
 
 ### 4. Refine the cues in the working screen
 
-Use the principles above on the same task in the initial, active, and error states. Give the intended object or cue priority at working size. Use material only for a useful boundary or physical cue. Use motion only to explain a change. Remove any repeated fact rather than styling the duplicate. Leave room for [the longest formatted value](evaluation/checks.md#check-formatted-values).
+Preserve the approved look of an existing interface. Apply the principles above to the initial, active, and error states of the same task. Give the decisive cue priority at working size. Use material to explain a boundary or control and motion to explain a change. Remove repeated facts and leave room for [the longest formatted value](evaluation/checks.md#check-formatted-values).
+
+For a new visual direction, make a second layout that solves a specific problem in the first. Keep the data, task state, and smallest view the same for comparison. A palette change alone is not a second layout.
 
 Use the [HTML review workflow](../interface-design-workflow-review-preview/SKILL.md) to share the local preview and its visual alternatives. For a preview-only request, stop there. For a new visual direction, get explicit approval before changing production UI. If production implementation is in scope, preserve the same task and recovery in the entry point users actually open.
 

@@ -1,0 +1,205 @@
+html[data-shell="desktop"] {
+  --chrome-ink: #182031;
+  --chrome-muted: #414d63;
+  --chrome-focus: #174cc3;
+  --chrome-hover: #e3eafb;
+  --chrome-selected: #d5e0f7;
+  --ink: var(--chrome-ink);
+  --quiet: var(--chrome-muted);
+  --focus: var(--chrome-focus);
+  --paper: #f6f8fc;
+}
+
+.window {
+  --hid-window-paper: var(--paper);
+  --hid-window-line: var(--line);
+  --hid-window-muted: var(--quiet);
+  --hid-window-ink: var(--ink);
+  --hid-window-hover: var(--hover);
+  box-sizing: border-box;
+  border: 1px solid #899590;
+  border-radius: 8px;
+  background: #e6ebe8;
+  box-shadow: 0 4px 12px #26383229;
+}
+.window[data-active] { border-color: #72887e; box-shadow: 0 12px 34px #293d383a, 0 2px 6px #293d3821; }
+.titlebar {
+  box-sizing: border-box;
+  height: 44px;
+  padding-left: 12px;
+  border-radius: inherit;
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--quiet);
+  background: #e8ece9;
+}
+[data-active] .titlebar { color: var(--ink); background: #f5f6f2; }
+.titlebar h2 { margin: 0 auto 0 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; font-weight: 650; }
+.titlebar h2:focus-visible { outline: 2px solid var(--focus); outline-offset: -1px; border-radius: 3px; }
+.window-controls { display: flex; height: 100%; padding-right: 3px; }
+.window-control {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.window-control svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+.window-control:focus-visible { outline: 2px solid var(--focus); outline-offset: -4px; }
+.window-control:hover { background: var(--hover); }
+.window-control.close:hover { background: #f2dcd6; color: #863b2c; }
+.window-control:active { background: #d4e1db; }
+[data-full] .window-control:is(.move, .resize) { display: none; }
+[data-compact] .titlebar { touch-action: manipulation; }
+[data-compact] .window-control:is(.maximize, .minimize) { display: none; }
+.window-body iframe { display: block; border: 0; width: 100%; height: 100%; visibility: hidden; }
+.window-body iframe.ready { visibility: visible; }
+.window-body iframe[inert] { pointer-events: none; }
+@media (any-pointer: coarse) {
+  .window-control { width: 44px; }
+}
+@media (forced-colors: active) {
+  .window[data-active] { border-color: Highlight; }
+}
+
+.hid-window { position: absolute; display: flex; flex-direction: column; }
+.hid-window[data-full] { inset: 0 !important; width: auto !important; height: auto !important; border-radius: 0; box-shadow: none; border: 0; }
+.hid-window-title { flex: none; display: flex; align-items: center; cursor: grab; touch-action: none; user-select: none; }
+.hid-window-title:active { cursor: grabbing; }
+.hid-window[data-full] .hid-window-title { cursor: default; }
+.hid-window-body { position: relative; flex: 1; min-height: 0; overflow: hidden; border-end-start-radius: inherit; border-end-end-radius: inherit; }
+
+.hid-window-handle { position: absolute; z-index: 1; touch-action: none; }
+.hid-window-handle:is([data-hid-edge='n'], [data-hid-edge='s']) { height: 8px; left: 10px; right: 10px; cursor: ns-resize; }
+.hid-window-handle[data-hid-edge='n'] { top: -5px; }
+.hid-window-handle[data-hid-edge='s'] { bottom: -5px; }
+.hid-window-handle:is([data-hid-edge='e'], [data-hid-edge='w']) { width: 8px; top: 12px; bottom: 12px; cursor: ew-resize; }
+.hid-window-handle[data-hid-edge='e'] { right: -5px; }
+.hid-window-handle[data-hid-edge='w'] { left: -5px; }
+.hid-window-handle:is([data-hid-edge='ne'], [data-hid-edge='nw'], [data-hid-edge='se'], [data-hid-edge='sw']) { width: 15px; height: 15px; }
+.hid-window-handle:is([data-hid-edge='ne'], [data-hid-edge='nw']) { top: -5px; }
+.hid-window-handle:is([data-hid-edge='se'], [data-hid-edge='sw']) { bottom: -5px; }
+.hid-window-handle:is([data-hid-edge='nw'], [data-hid-edge='sw']) { left: -5px; }
+.hid-window-handle:is([data-hid-edge='ne'], [data-hid-edge='se']) { right: -5px; }
+.hid-window-handle:is([data-hid-edge='nw'], [data-hid-edge='se']) { cursor: nwse-resize; }
+.hid-window-handle:is([data-hid-edge='ne'], [data-hid-edge='sw']) { cursor: nesw-resize; }
+.hid-window-handle[data-hid-edge='se']::after { content: ''; position: absolute; right: 7px; bottom: 7px; width: 6px; height: 6px; border: solid var(--hid-window-grip, #66736e); border-width: 0 1px 1px 0; }
+.hid-window[data-full] .hid-window-handle { display: none; }
+
+.hid-window-adjustment {
+  position: absolute;
+  z-index: 2;
+  top: var(--hid-window-adjust-top, 48px);
+  right: 4px;
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  gap: 5px;
+  padding: 8px;
+  color: var(--hid-window-ink, #182031);
+  background: var(--hid-window-paper, #fcfdfb);
+  border: 1px solid var(--hid-window-line, #a4b3ac);
+  border-radius: 5px;
+  box-shadow: 0 4px 10px #26383229;
+}
+.hid-window-adjustment :is(span, small) { grid-column: 1 / -1; }
+.hid-window-adjustment span { font-weight: 650; }
+.hid-window-adjustment small { color: var(--hid-window-muted, #414d63); }
+.hid-window-adjust {
+  min-height: 36px;
+  background: #fcfdfb;
+  border: 1px solid #a4b3ac;
+  border-radius: 4px;
+  padding: 3px 10px;
+}
+.hid-window-adjust:hover { background: var(--hid-window-hover, #e3eafb); }
+.hid-window-adjust:nth-last-child(-n+2) { grid-column: span 2; }
+@media (any-pointer: coarse) {
+  .hid-window-adjust { min-height: 44px; }
+}
+
+html[data-shell="desktop"] .window:not([data-full]) {
+  border-color: #8592ab;
+  border-radius: 10px;
+  box-shadow: 0 4px 16px #263b6540;
+}
+
+html[data-shell="desktop"] .window[data-active]:not([data-full]) {
+  border-color: #63759b;
+  box-shadow: 0 12px 36px #263b6559, 0 3px 8px #263b6533;
+}
+
+html[data-shell="desktop"] .window { --focus: var(--chrome-focus); }
+html[data-shell="desktop"] .window-body { background: var(--paper); }
+
+html[data-shell="desktop"] .window .titlebar {
+  --rail-face: #dce2ee;
+  color: var(--chrome-muted);
+  background:
+    linear-gradient(#ffffff93, transparent 7px),
+    radial-gradient(ellipse 73% 150% at 10% -88%, #ffffff85, transparent),
+    var(--rail-face);
+  border-bottom-color: #8795ad;
+  box-shadow: inset 0 1px #ffffffb0, inset 0 -3px 6px #526a961c;
+}
+
+html[data-shell="desktop"] .window[data-active] .titlebar {
+  --rail-face: #f3f6fc;
+  color: var(--chrome-ink);
+  border-bottom-color: #7383a5;
+  box-shadow: inset 0 1px #fff, inset 0 -3px 6px #526a961c;
+}
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  html[data-shell="desktop"] .window[data-active] { background: transparent; }
+  html[data-shell="desktop"] .window[data-active] .titlebar { --rail-face: rgb(243 246 252 / .89); }
+
+  html[data-shell="desktop"] :where(.window[data-active] .titlebar) {
+    -webkit-backdrop-filter: blur(var(--acrylic-blur, 12px));
+    backdrop-filter: blur(var(--acrylic-blur, 12px));
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  html[data-shell="desktop"] .window[data-active] { background: var(--paper); }
+  html[data-shell="desktop"] .window[data-active] .titlebar { --rail-face: #f3f6fc; }
+
+  html[data-shell="desktop"] :where(.window[data-active] .titlebar) {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+html[data-shell="desktop"] .titlebar h2 > .app-icon {
+  display: inline-grid;
+  margin-inline-end: 6px;
+  vertical-align: -1px;
+  font-size: 14px;
+}
+
+html[data-shell="desktop"] .window-controls { padding-right: 4px; }
+html[data-shell="desktop"] .window-control:hover { background: var(--chrome-hover); }
+html[data-shell="desktop"] .window-control:active { background: var(--chrome-selected); }
+html[data-shell="desktop"] .window-control.close:hover { background: #f6e1e2; color: #902f27; }
+
+@media (forced-colors: active) {
+  html[data-shell="desktop"] .window { --focus: Highlight; }
+  html[data-shell="desktop"] .window:not([data-full]) { border-color: CanvasText; box-shadow: none; }
+  html[data-shell="desktop"] .window[data-active]:not([data-full]) { border-color: Highlight; box-shadow: none; }
+  html[data-shell="desktop"] .window .titlebar,
+  html[data-shell="desktop"] .window[data-active] .titlebar {
+    background: Canvas;
+    color: CanvasText;
+    border-bottom-color: CanvasText;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: none;
+  }
+
+  html[data-shell="desktop"] .window[data-active] .titlebar { border-bottom-color: Highlight; }
+}

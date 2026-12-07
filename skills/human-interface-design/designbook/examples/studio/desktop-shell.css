@@ -161,53 +161,6 @@ a { color: inherit; }
 #directory footer { display: flex; flex-wrap: wrap; gap: 4px 16px; color: var(--quiet); font-size: 11px; }
 #directory footer a { display: inline-flex; align-items: center; min-height: 30px; text-underline-offset: 2px; }
 
-.window {
-  --hid-window-paper: var(--paper);
-  --hid-window-line: var(--line);
-  --hid-window-muted: var(--quiet);
-  --hid-window-ink: var(--ink);
-  --hid-window-hover: var(--hover);
-  border: 1px solid #899590;
-  border-radius: 8px;
-  background: #e6ebe8;
-  box-shadow: 0 4px 12px #26383229;
-}
-.window[data-active] { border-color: #72887e; box-shadow: 0 12px 34px #293d383a, 0 2px 6px #293d3821; }
-.titlebar {
-  height: 44px;
-  padding-left: 12px;
-  border-radius: inherit;
-  border-end-start-radius: 0;
-  border-end-end-radius: 0;
-  border-bottom: 1px solid var(--line);
-  color: var(--quiet);
-  background: #e8ece9;
-}
-[data-active] .titlebar { color: var(--ink); background: #f5f6f2; }
-[data-compact] .titlebar { touch-action: manipulation; }
-.titlebar h2 { margin: 0 auto 0 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; font-weight: 650; }
-.titlebar h2:focus-visible { outline-offset: -1px; border-radius: 3px; }
-.window-controls { display: flex; height: 100%; padding-right: 3px; }
-.window-control {
-  display: grid;
-  place-items: center;
-  width: 36px;
-  padding: 0;
-  border: 0;
-  border-radius: 3px;
-  background: transparent;
-  touch-action: manipulation;
-}
-.window-control svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
-.window-control:focus-visible { outline-offset: -4px; }
-.window-control:hover { background: var(--hover); }
-.window-control.close:hover { background: #f2dcd6; color: #863b2c; }
-.window-control:active { background: #d4e1db; }
-[data-full] .window-control:is(.move, .resize),
-[data-compact] .window-control:is(.maximize, .minimize) { display: none; }
-.window-body iframe { display: block; border: 0; width: 100%; height: 100%; visibility: hidden; }
-.window-body iframe.ready { visibility: visible; }
-.window-body iframe[inert] { pointer-events: none; }
 .window-shield { position: absolute; inset: 0; }
 .window-status {
   position: absolute;
@@ -233,11 +186,9 @@ a { color: inherit; }
 @media (any-pointer: coarse) {
   .search-field input { min-height: 44px; font-size: 16px; }
   .tabs button, .entry, .window-status button, #clear, #directory footer a { min-height: 44px; }
-  .window-control { width: 44px; }
 }
 @media (forced-colors: active) {
   #launcher[aria-expanded="true"], .task[aria-pressed="true"] { border-bottom: 2px solid Highlight; }
   .tabs [aria-pressed="true"] { border-color: Highlight; }
   .task:not([data-minimized])::before { background: ButtonText; }
-  .window[data-active] { border-color: Highlight; }
 }

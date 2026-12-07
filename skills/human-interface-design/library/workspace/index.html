@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Workspace components · Interface design library</title>
-  <link rel="stylesheet" href="window.css">
+  <link rel="stylesheet" href="host/window.css">
   <link rel="stylesheet" href="panes.css">
   <link rel="stylesheet" href="tabs.css">
   <link rel="stylesheet" href="toolbar.css">
   <link rel="stylesheet" href="navigation.css">
   <link rel="stylesheet" href="tree.css">
   <link rel="stylesheet" href="gallery.css">
-  <script defer src="window.js"></script>
+  <script defer src="host/window.js"></script>
   <script defer src="panes.js"></script>
   <script defer src="gallery.js"></script>
 </head>
@@ -20,8 +20,28 @@
   <header class="index-head">
     <h1>Workspace components</h1>
     <p>Copy the HTML and linked files you need. Keep their relative paths. Change the code in your project and open it directly in your browser.</p>
-    <nav aria-label="Workspace components"><a href="#window">Window</a><a href="#panes">Panes</a><a href="#tabs">Tabs</a><a href="#toolbar">Toolbar</a><a href="#navigation">Navigation</a><a href="#tree">Tree</a><a href="#intake">Intake block</a><a href="#document-workbench">Document workbench</a><a href="#resolve-file-conflict">File Bay</a><a href="#keep-a-chat-draft">Channel Chat</a><a href="#return-tv-focus">Orbit TV</a></nav>
+    <nav aria-label="Workspace components"><a href="#studio-app">Studio Shell</a><a href="#window">Window</a><a href="#panes">Panes</a><a href="#tabs">Tabs</a><a href="#toolbar">Toolbar</a><a href="#navigation">Navigation</a><a href="#tree">Tree</a><a href="#intake">Intake block</a><a href="#document-workbench">Document workbench</a><a href="#resolve-file-conflict">File Bay</a><a href="#keep-a-chat-draft">Channel Chat</a><a href="#return-tv-focus">Orbit TV</a></nav>
   </header>
+
+  <section id="studio-app" class="specimen">
+    <h2>Start a desktop preview in Studio Shell</h2>
+    <p>Use Studio Shell when a new desktop design will run as a local HTML preview. The shell owns the app name in the title bar and the window controls. Your app owns the work, its selection, and its history. Start the work area with the object or destination the user needs.</p>
+    <p><a href="host/index.html">Open Paper batch proof in Studio Shell</a>. P-218A exceeds the fold limit. Select P-218B and record its release. At a desktop size, move or resize the window, then undo that release. In a narrow or short viewport, the window fills the available space without reloading the work.</p>
+    <details>
+      <summary>Copy Studio Shell and register your app</summary>
+      <ol>
+        <li>Before writing the work HTML, copy the five files inside <code>library/workspace/host/</code> into your project root. Copy the files together in your file manager, or run this command from your project root in a POSIX shell. Replace <code>/path/to/pstack</code> with your checkout path.
+          <pre><code>cp -R \
+  "/path/to/pstack/skills/human-interface-design/library/workspace/host/." .</code></pre>
+        </li>
+        <li>In the copied <code>index.html</code>, set <code>data-app-name</code> and <code>&lt;title&gt;</code> to the app's display name. Set <code>data-app-src</code> on <code>&lt;main id="desktop"&gt;</code> to <code>work/index.html</code>. To start maximized, add <code>data-app-maximized</code> to that <code>&lt;main&gt;</code>. For Japanese window controls and keyboard instructions, set <code>lang="ja"</code> on <code>&lt;html&gt;</code>.</li>
+        <li>If one shift or location scopes the entire window, set <code>data-app-context</code> on the same <code>&lt;main&gt;</code>. Use a short value such as <code>Dock 4 · Night shift</code>. Leave it out if the object or list already identifies the scope.</li>
+        <li>Start <code>work/index.html</code> with the work list, selected object, or primary control. Put the object's fields and actions there. Keep the shell styles and scripts unchanged. Put explanations of the preview in the review page.</li>
+        <li>Open the copied <code>index.html</code> with <code>file://</code>. The app opens inside the Studio window. Share the project with this same <code>index.html</code> as the entry point. No server, build step, or package install is required.</li>
+      </ol>
+      <p>To try the steps with Paper, copy the files in the <a href="../records/index.html#paper-proof">Paper batch proof source list</a> into <code>work/</code>. Rename <code>workbench.html</code> to <code>index.html</code> there.</p>
+    </details>
+  </section>
 
   <section id="window" class="specimen">
     <h2>Window move and resize</h2>
@@ -32,7 +52,7 @@
       </article>
     </div>
     <p class="instructions">Drag the title or a window edge. Or choose Move or Resize, use the arrows, then press Enter to keep the change or Escape to restore it.</p>
-    <p class="sources"><a href="window.css">window.css</a> · <a href="window.js">window.js</a> · <a href="gallery.css">gallery.css</a> (optional specimen styles) · <a href="gallery.js">gallery.js</a> (<code>windowSpecimen</code> setup) · <a href="../../designbook/examples/index.html#app=file-bay">Try a Studio window</a></p>
+    <p class="sources"><a href="host/window.css">host/window.css</a> · <a href="host/window.js">host/window.js</a> · <a href="gallery.css">gallery.css</a> (optional specimen styles) · <a href="gallery.js">gallery.js</a> (<code>windowSpecimen</code> setup) · <a href="../../designbook/examples/index.html#app=file-bay">Try a Studio window</a></p>
     <details><summary>Copy the HTML and connect the window</summary><pre><code>&lt;div id="window-stage" class="window-stage"&gt;
   &lt;article class="hid-window demo-window" aria-labelledby="sample-title"&gt;
     &lt;header class="hid-window-title demo-title"&gt;
@@ -42,7 +62,7 @@
     &lt;/header&gt;
     &lt;div class="hid-window-body demo-body"&gt;&lt;p&gt;Wind monitor&lt;/p&gt;&lt;/div&gt;
   &lt;/article&gt;
-&lt;/div&gt;</code></pre><p>Make the stage a positioned containing block. Load <code>window.css</code> and the classic script <code>window.js</code>. In <code>gallery.js</code>, copy only the <code>windowSpecimen</code> function and call it with the stage after the HTML loads. <code>HID.workspace.createWindowAdjustments({ bounds, read, write })</code> controls the geometry of the caller’s window object. <code>HID.workspace.mountWindowHandles(node, onPointerDown)</code> adds the eight resize targets. Neither owns your window list or content.</p></details>
+&lt;/div&gt;</code></pre><p>Make the stage a positioned containing block. Load <code>host/window.css</code> and the classic script <code>host/window.js</code>. In <code>gallery.js</code>, copy only the <code>windowSpecimen</code> function and call it with the stage after the HTML loads. <code>HID.workspace.createWindowAdjustments({ bounds, read, write })</code> controls the geometry of the caller's window object. <code>HID.workspace.mountWindowHandles(node, onPointerDown)</code> adds the eight resize targets. Neither owns your window list or content.</p></details>
   </section>
 
   <section id="panes" class="specimen">
