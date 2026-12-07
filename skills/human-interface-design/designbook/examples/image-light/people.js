@@ -107,12 +107,9 @@ const photoPeople = (() => {
     const scopeInputs = mount.querySelectorAll('input[name="people-scope"]');
     const sliders = controls.map(([key]) => [key, get(key)]);
     const overlay = document.createElement('canvas');
-    overlay.className = 'people-overlay';
+    overlay.className = 'people-overlay hid-compare-overlay hid-compare-after';
     overlay.setAttribute('aria-hidden', 'true');
     overlay.dataset.adjustedOverlay = '';
-    overlay.style.position = 'absolute';
-    overlay.style.pointerEvents = 'none';
-    overlay.style.zIndex = '1';
     overlay.hidden = true;
     picture.append(overlay);
     let lastShot, frame, overlayCache, gesture;

@@ -269,14 +269,19 @@
 .mbg-tape-readout span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .mbg-tape-readout a { flex: none; font-size: 9px; white-space: nowrap; }
 .mbg-tape-readout a, .mbg-file-list a { color: var(--mbg-blue); }
-.mbg-meter { display: grid; grid-template-columns: 8px minmax(0, 1fr); align-items: center; gap: 1px 2px; color: #999da1; font: 7px/1 Arial, sans-serif; }
-.mbg-meter i {
-  height: 5px;
-  background: repeating-linear-gradient(90deg, transparent 0 3px, #111 3px 4px),
-    linear-gradient(90deg, #2dbad6, #45c9e4 71%, #d8a14f 90%, #e85d52) left/var(--amount) 100% no-repeat, #373b3e;
+.mbg-meter {
+  align-items: center;
+  color: #999da1;
+  font: 7px/1 Arial, sans-serif;
+  --hid-meter-columns: 8px minmax(0, 1fr);
+  --hid-meter-gap: 1px 2px;
+  --hid-meter-bed: #373b3e;
+  --hid-meter-fill: linear-gradient(90deg, #2dbad6, #45c9e4 71%, #d8a14f 90%, #e85d52);
+  --hid-meter-ticks: repeating-linear-gradient(90deg, transparent 0 3px, #111 3px 4px);
 }
-.mbg-meter i:nth-child(2) { --amount: var(--l, 0%); }
-.mbg-meter i:nth-child(4) { --amount: var(--r, 0%); }
+.mbg-meter > .hid-meter-lane { height: 5px; }
+.mbg-meter > :nth-child(2) { --hid-meter-level: var(--l, 0%); }
+.mbg-meter > :nth-child(4) { --hid-meter-level: var(--r, 0%); }
 @media (min-width: 681px) {
   @container mix-booth-global (min-width: 681px) {
     .mbg-grid {

@@ -366,9 +366,9 @@
     return `<section aria-label="POS check"><dl class="rg-check-head">
       <div><dt>Ticket ID</dt><dd>${html(check.id)}</dd></div><div><dt>Status</dt><dd>${html(check.status)}</dd></div>
       <div><dt>Opened</dt><dd>${html(timeLabel(check.opened))}</dd></div><div><dt>Closed</dt><dd>${html(timeLabel(check.closed))}</dd></div></dl>
-      <table class="rg-check-lines"><caption>Check items</caption><tbody>${check.items.map((line) => `<tr><td>${line.quantity} × ${html(line.name)}</td><td>${money(line.quantity * line.cents)}</td></tr>`).join('')}</tbody></table>
-      <dl class="rg-check-totals"><dt>Subtotal</dt><dd>${money(subtotal)}</dd><dt>Service charge</dt><dd>${money(service)}</dd>
-      <dt>Tax</dt><dd>${money(tax)}</dd><dt>Total</dt><dd>${money(subtotal + service + tax)}</dd></dl>
+      <table class="rg-check-lines hid-data-table"><caption>Check items</caption><tbody>${check.items.map((line) => `<tr><td>${line.quantity} × ${html(line.name)}</td><td class="hid-data-number">${money(line.quantity * line.cents)}</td></tr>`).join('')}</tbody></table>
+      <dl class="rg-check-totals"><dt>Subtotal</dt><dd class="hid-data-number">${money(subtotal)}</dd><dt>Service charge</dt><dd class="hid-data-number">${money(service)}</dd>
+      <dt>Tax</dt><dd class="hid-data-number">${money(tax)}</dd><dt>Total</dt><dd class="hid-data-number">${money(subtotal + service + tax)}</dd></dl>
       <p class="rg-note">Local POS record. This view cannot connect to a device or change payment.</p>
       ${action('transaction-review', 'Review transaction', { value: record.id })}</section>`;
   }

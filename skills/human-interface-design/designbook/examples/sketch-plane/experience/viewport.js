@@ -13,6 +13,7 @@
 
   function mount({getDrawing,getData,onSelect,onPoint,onPlacement,onGesture,onDistancePreview,onDistanceCommit,onCoordinates,onVisualStyle}) {
     const stage=byId('stage'), viewport=byId('viewport'), cube=byId('cube');
+    const coordinates=globalThis.HID.spatial.coordinateViewport(viewport);
     const picker=byId('entity-picker'), rail=byId('select-entity');
     let size={width:0,height:0}, gesture, suppressClick=false, project, basis, currentScale, center;
     let distanceAnchor = null;
@@ -258,15 +259,17 @@
         suppressClick=false;
         const mode=getDrawing()?.view.gesture;
         if (!gesture&&(surface===cube||event.button===1||event.button===2&&!event.ctrlKey||event.button===0&&mode)) {
-          gesture={surface,id:event.pointerId,x:event.clientX,y:event.clientY,mode:surface===cube?'orbit':event.button===1?'pan':mode||'orbit',moved:false};
+          gesture={surface,id:event.pointerId,motion:coordinates.begin(event,{space:'client',min:4}),mode:surface===cube?'orbit':event.button===1?'pan':mode||'orbit',moved:false};
         }
       });
       surface.addEventListener('pointermove',event=>{
-        if (gesture?.id!==event.pointerId||surface!==gesture.surface) return;
-        const dx=event.clientX-gesture.x,dy=event.clientY-gesture.y;
-        if (!gesture.moved&&Math.hypot(dx,dy)<4) return;
-        if (!gesture.moved) { surface.setPointerCapture(event.pointerId); stage.classList.add('dragging'); }
-        Object.assign(gesture,{x:event.clientX,y:event.clientY,moved:true});
+        if (!gesture?.motion.matches(event)||surface!==gesture.surface) return;
+        if (!gesture.moved) {
+          if (!gesture.motion.crossed(event)) return;
+          surface.setPointerCapture(event.pointerId); stage.classList.add('dragging');
+          gesture.moved=true;
+        }
+        const [dx,dy]=gesture.motion.step(event);
         if (gesture.mode==='pan') { const view=getDrawing().view; view.panX+=dx; view.panY+=dy; draw(); }
         else rotate(dx*.54,dy*.50);
       });
@@ -324,8 +327,8 @@
       const drawing=getDrawing(), type=drawing.command.dimension;
       if (!type) return 15;
       const source=model.dimension(getData(),type).endpoints[0];
-      const [x,y]=project(source), rect=viewport.getBoundingClientRect();
-      const delta=(type==='height'?event.clientX-rect.left-x:event.clientY-rect.top-y)/currentScale;
+      const [x,y]=project(source), [left,top]=coordinates.point(event,{space:'element'});
+      const delta=(type==='height'?left-x:top-y)/currentScale;
       return Math.max(-190,Math.min(190,Math.round(delta)));
     }
     viewport.onpointermove=event=>{
@@ -333,7 +336,8 @@
       const {command}=getDrawing();
       if (command.phase==='amount') onDistancePreview(pointerDistance(event));
       if (command.phase==='placement') { command.previewPlacement=placement(event); draw(); }
-      const rect=viewport.getBoundingClientRect(), u=(event.clientX-rect.left-center[0])/currentScale, v=(center[1]-(event.clientY-rect.top))/currentScale;
+      const [left,top]=coordinates.point(event,{space:'element'});
+      const u=(left-center[0])/currentScale, v=(center[1]-top)/currentScale;
       const point=modeling.pointOnPlane(basis,u,v,origin,getDrawing().view.perspective);
       onCoordinates(point?`${point[0].toFixed(3)}, ${point[1].toFixed(3)}, 0.000`:'—, —, —');
     };

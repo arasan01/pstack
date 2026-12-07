@@ -188,9 +188,8 @@
   border-bottom: 1px solid #627386;
 }
 
-.sp-preview-canvas svg.sp-zoomed {
+.sp-preview-canvas .hid-coordinate-viewport {
   cursor: grab;
-  touch-action: none;
 }
 
 .sp-preview-info {

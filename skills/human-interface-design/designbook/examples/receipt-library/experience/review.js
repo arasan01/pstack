@@ -90,10 +90,18 @@
     const warning = item.publishError || ['To review', 'Rejected', 'Awaiting approval'].includes(status);
     return `<span class="badge ${warning ? 'rv-warning-badge' : 'rv-clear-badge'}">${app.text(status)}</span>`;
   }
+  function historyKind(action) {
+    switch (action) {
+      case 'submit': case 'request': return 'hid-evidence-input';
+      case 'cancel': case 'cancel-request': case 'delete': case 'delete-duplicate': case 'delete-ledger-draft':
+      case 'clear-publishing': case 'unmerge': case 'unarchive': return 'hid-evidence-reversal';
+      default: return 'hid-evidence-result';
+    }
+  }
   function historyEvents(app, item) {
-    return item.events.length ? `<ol class="rv-events">${item.events.slice().reverse().map(event => {
+    return item.events.length ? `<ol class="rv-events hid-evidence-list">${item.events.slice().reverse().map(event => {
       const related = shown(event.relatedId);
-      return `<li><time>${app.text(stamp(event.at))}</time><div>${app.text(event.text)} <small>· ${app.text(name(app, event.by))}</small>${related ? `<div>Item ${route(app, related.id, workspaceRoute(related), { id: related.id })}</div>` : ''}${event.ledgerId && can('ledger') ? ` ${route(app, 'View in Xero ledger', 'ledger', { id: event.ledgerId })}` : ''}</div></li>`;
+      return `<li class="hid-evidence-columns ${historyKind(event.action)}"><time class="hid-evidence-value" datetime="${app.text(event.at)}">${app.text(stamp(event.at))}</time><div>${app.text(event.text)} <small>· ${app.text(name(app, event.by))}</small>${related ? `<div>Item ${route(app, related.id, workspaceRoute(related), { id: related.id })}</div>` : ''}${event.ledgerId && can('ledger') ? ` ${route(app, 'View in Xero ledger', 'ledger', { id: event.ledgerId })}` : ''}</div></li>`;
     }).join('')}</ol>` : '<p class="empty">No recorded activity.</p>';
   }
   function nextIds(app, item) {
@@ -229,8 +237,8 @@
     const ids = duplicateSet(app, first), active = shown(state.target) || first, original = shown(active.duplicateOf);
     if (!original || !can('duplicate', active)) return '<p class="empty">Duplicate review is not available to this user or this item is no longer flagged.</p>';
     const i = ids.indexOf(active.id), dv = docView(app, active).paper, ov = docView(app, original).paper;
-    return `<section class="rv-comparison" data-rv-compare-id="${active.id}" data-rv-root="${first.id}" data-rv-mobile="${state.mobile}"><div class="rv-match-details"><h3>Matching item details</h3><dl><div><dt>Supplier</dt><dd>${app.text(active.party)}</dd></div><div><dt>Total</dt><dd>${app.text(active.currency)} ${amount(active.total)}</dd></div><div><dt>Date</dt><dd>${app.text(date(active.date))}</dd></div></dl></div>
-      <div class="rv-compact"><button type="button" class="button" data-click="rv-mobile-original" data-focus="mobile-original">${state.mobile === 'new' ? 'View original' : 'View duplicate'}</button></div><div class="rv-pair"><section class="rv-original-side"><h3>Original item</h3>${paper(app, original, ov, 'original')}</section><section class="rv-new-side"><header><h3>Duplicate items</h3><div class="rv-arrows">${b(app, '‹ Previous', 'dup-step', { value: -1, focus: 'duplicate-prev', disabled: i <= 0 })}<span>${i + 1} / ${ids.length}</span>${b(app, 'Next ›', 'dup-step', { value: 1, focus: 'duplicate-next', disabled: i + 1 >= ids.length })}</div></header>${paper(app, active, dv, 'duplicate')}</section></div>
+    return `<section class="rv-comparison" data-rv-compare-id="${active.id}" data-rv-root="${first.id}" data-rv-mobile="${state.mobile}"><div class="rv-match-details"><h3>Matching item details</h3><dl class="hid-evidence-line"><div><dt>Supplier</dt><dd>${app.text(active.party)}</dd></div><div><dt>Total</dt><dd class="hid-evidence-value">${app.text(active.currency)} ${amount(active.total)}</dd></div><div><dt>Date</dt><dd class="hid-evidence-value">${app.text(date(active.date))}</dd></div></dl></div>
+      <div class="rv-compact"><button type="button" class="button" data-click="rv-mobile-original" data-focus="mobile-original">${state.mobile === 'new' ? 'View original' : 'View duplicate'}</button></div><div class="rv-pair hid-evidence-columns"><section class="rv-original-side"><h3>Original item</h3>${paper(app, original, ov, 'original')}</section><section class="rv-new-side"><header><h3>Duplicate items</h3><div class="rv-arrows">${b(app, '‹ Previous', 'dup-step', { value: -1, focus: 'duplicate-prev', disabled: i <= 0 })}<span>${i + 1} / ${ids.length}</span>${b(app, 'Next ›', 'dup-step', { value: 1, focus: 'duplicate-next', disabled: i + 1 >= ids.length })}</div></header>${paper(app, active, dv, 'duplicate')}</section></div>
       <div class="rv-choice"><p>Does the <b>duplicate item</b> describe the same purchase as the <b>original item</b>?</p><div>${b(app, "No, it's a different purchase", 'different', { id: active.id, focus: 'different' })}<span class="rv-yes-wrap"><button type="button" class="button" data-click="rv-yes" data-focus="duplicate-yes" aria-expanded="${state.choice}">Yes, it's the same purchase ▾</button>${state.choice ? `<span class="rv-yes-menu">${b(app, 'Delete image', 'delete-duplicate', { id: active.id, focus: 'delete-duplicate' })}${b(app, 'Attach image to original purchase', 'attach-duplicate', { id: active.id, focus: 'attach-duplicate' })}${b(app, 'Cancel', 'yes', { focus: 'cancel-duplicate-choice' })}</span>` : ''}</span></div></div></section>`;
   }
   function compareUpdate(app, first, focus) {

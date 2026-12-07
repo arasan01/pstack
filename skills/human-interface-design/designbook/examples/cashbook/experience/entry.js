@@ -32,7 +32,7 @@
   const isPostedTrade = doc => isReceivable(doc) || isPayable(doc) ? ['awaitingPayment', 'paid'].includes(doc.status) : false;
   const linkedStatementIds = data => new Set(data.reconciliations.map(row => row.statementId));
   const docLink = (text, doc) => link(text, 'document', { id: doc.id, kind: doc.kind });
-  const moneyCell = cents => `<td class="num">${amount(cents)}</td>`;
+  const moneyCell = cents => `<td class="hid-worklist-hid-worklist-number">${amount(cents)}</td>`;
   const returnParams = params => params.from && Object.hasOwn(contactTabs, params.from) ? { tab: params.from } : { tab: 'all' };
 
   function glyph(name) {
@@ -376,7 +376,7 @@
 
   function bankCard(bank) {
     const params = { id: bank.id };
-    return `<small>${esc(bank.number)}</small><div class="entry-amounts"><span><strong>${amount(bank.statement)}</strong><small>Statement balance${bank.last ? ` · ${esc(CB.date(bank.last))}` : ''}</small></span><span><strong>${amount(bank.recorded)}</strong><small>Balance in Xero</small></span></div><p class="entry-balance-diff"><span>Balance difference</span><b class="num">${amount(bank.statement - bank.recorded)}</b></p><div class="entry-actions">${bank.pending ? link(`Reconcile ${plural(bank.pending, 'item')}`, 'bank', { ...params, tab: 'reconcile' }, 'button primary') : link('View account transactions', 'bank', { ...params, tab: 'transactions' }, 'button')}${link('Import bank statement', 'bank', { ...params, tab: 'statements', import: '1' })}</div>`;
+    return `<small>${esc(bank.number)}</small><div class="entry-amounts"><span><strong>${amount(bank.statement)}</strong><small>Statement balance${bank.last ? ` · ${esc(CB.date(bank.last))}` : ''}</small></span><span><strong>${amount(bank.recorded)}</strong><small>Balance in Xero</small></span></div><p class="entry-balance-diff"><span>Balance difference</span><b class="hid-worklist-hid-worklist-number">${amount(bank.statement - bank.recorded)}</b></p><div class="entry-actions">${bank.pending ? link(`Reconcile ${plural(bank.pending, 'item')}`, 'bank', { ...params, tab: 'reconcile' }, 'button primary') : link('View account transactions', 'bank', { ...params, tab: 'transactions' }, 'button')}${link('Import bank statement', 'bank', { ...params, tab: 'statements', import: '1' })}</div>`;
   }
 
   function tasksCard(banks, invoices, bills) {
@@ -398,13 +398,13 @@
       { name: 'Next week', value: summary.buckets[2], period: dates(datePlus(summary.weekEnd, 1), summary.nextEnd) },
       ...(last ? [{ name: 'Later', value: last, period: `After ${CB.date(summary.nextEnd)} or undated` }] : []),
     ], 'Outstanding amounts by due date')}
-    <ul class="entry-widget-list">${[[plural(summary.drafts, 'draft'), 'draft', summary.draftsTotal], [`${summary.approval} awaiting approval`, 'awaitingApproval', summary.approvalTotal]].map(([text, tab, sum]) => `<li><a href="${esc(CB.href(route, { tab }))}"><span>${text}</span><span class="num">${amount(sum)}</span></a></li>`).join('')}</ul><div class="entry-actions">${link(kind === 'invoice' ? 'New invoice' : 'Add bill', 'document-edit', { kind }, 'button')}${link(`View all ${route}`, route)}</div>`;
+    <ul class="entry-widget-list">${[[plural(summary.drafts, 'draft'), 'draft', summary.draftsTotal], [`${summary.approval} awaiting approval`, 'awaitingApproval', summary.approvalTotal]].map(([text, tab, sum]) => `<li><a href="${esc(CB.href(route, { tab }))}"><span>${text}</span><span class="hid-worklist-hid-worklist-number">${amount(sum)}</span></a></li>`).join('')}</ul><div class="entry-actions">${link(kind === 'invoice' ? 'New invoice' : 'Add bill', 'document-edit', { kind }, 'button')}${link(`View all ${route}`, route)}</div>`;
   }
 
   function paymentsCard(data) {
     const invoices = new Map(data.docs.filter(isReceivable).map(doc => [doc.id, doc]));
     const payments = data.transactions.filter(txn => txn.cents > 0 && txn.date <= today && invoices.has(txn.docId)).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 5);
-    return payments.length ? `<ul class="entry-widget-list">${payments.map(txn => `<li><a href="${esc(CB.href('bank-transaction', { id: txn.id }))}"><span>${esc(txn.payee)}<small>${esc(invoices.get(txn.docId).number)} · ${esc(CB.date(txn.date))}</small></span><b class="num">${amount(txn.cents)}</b></a></li>`).join('')}</ul>` : '<p class="muted">No invoice payments recorded yet.</p>';
+    return payments.length ? `<ul class="entry-widget-list">${payments.map(txn => `<li><a href="${esc(CB.href('bank-transaction', { id: txn.id }))}"><span>${esc(txn.payee)}<small>${esc(invoices.get(txn.docId).number)} · ${esc(CB.date(txn.date))}</small></span><b class="hid-worklist-hid-worklist-number">${amount(txn.cents)}</b></a></li>`).join('')}</ul>` : '<p class="muted">No invoice payments recorded yet.</p>';
   }
 
   function cashCard(data) {
@@ -421,7 +421,7 @@
   function watchCard(data) {
     const watched = data.accounts.filter(account => account.watchlist && !account.archived);
     if (!watched.length) return `<p class="muted">No accounts on your watchlist.</p>${link('Choose accounts in Chart of accounts', 'chart')}`;
-    return `<ul class="entry-widget-list">${watched.map(account => `<li><a href="${esc(CB.href('report', { name: 'transactions', account: account.id, to: today }))}"><span>${esc(account.name)}<small>${esc(account.code)}</small></span><b class="num">${amount(window.CashbookLedger.balance(account.id, today))}</b></a></li>`).join('')}</ul>`;
+    return `<ul class="entry-widget-list">${watched.map(account => `<li><a href="${esc(CB.href('report', { name: 'transactions', account: account.id, to: today }))}"><span>${esc(account.name)}<small>${esc(account.code)}</small></span><b class="hid-worklist-hid-worklist-number">${amount(window.CashbookLedger.balance(account.id, today))}</b></a></li>`).join('')}</ul>`;
   }
 
   function netCard(data) {
@@ -531,7 +531,7 @@
   }
 
   function dueCell(total = 0, overdue = 0) {
-    return `<td class="num">${amount(total)}${overdue ? `<small class="overdue">${amount(overdue)} overdue</small>` : ''}</td>`;
+    return `<td class="hid-worklist-hid-worklist-number">${amount(total)}${overdue ? `<small class="overdue">${amount(overdue)} overdue</small>` : ''}</td>`;
   }
 
   function listTab(tab) { return Object.hasOwn(contactTabs, tab) ? tab : 'all'; }
@@ -547,7 +547,7 @@
     const list = data.contacts.filter(contact => tab === 'archived' ? contact.archived : !contact.archived && (tab === 'all' || (roleOf(contact, roles) & (tab === 'customers' ? 1 : 2))));
     const tabs = `<nav class="tabs entry-tabs" aria-label="Contact lists">${Object.entries(contactTabs).map(([id, title]) => `<a href="${esc(CB.href('contacts', { tab: id }))}"${current(tab === id)}>${title}</a>`).join('')}</nav>`;
     root.innerHTML = `${titleBand('Contacts', { actions: link('New contact', 'contact-edit', { from: tab }, 'button primary'), tabs })}
-      <section class="page"><div class="entry-register"><div class="entry-tools"><label class="entry-search-label">Search contacts<input id="entry-contact-search" type="search" placeholder="Name or email" value="${esc(state.contactQuery ?? '')}"></label><button type="button" class="button" id="entry-contact-sort"></button></div><div class="entry-table table-scroll" role="region" aria-label="Contact list" tabindex="0"><table><thead><tr><th scope="col" id="entry-name-column">Name</th><th scope="col">Email</th><th scope="col">Phone</th><th scope="col" class="num">You owe</th><th scope="col" class="num">They owe</th><th scope="col">Actions</th></tr></thead><tbody></tbody></table></div></div>
+      <section class="page"><div class="entry-register"><div class="entry-tools"><label class="entry-search-label">Search contacts<input id="entry-contact-search" type="search" placeholder="Name or email" value="${esc(state.contactQuery ?? '')}"></label><button type="button" class="button" id="entry-contact-sort"></button></div><div class="entry-table hid-worklist-scroll" role="region" aria-label="Contact list" tabindex="0"><table class="hid-worklist-table"><thead><tr><th scope="col" id="entry-name-column">Name</th><th scope="col">Email</th><th scope="col">Phone</th><th scope="col" class="hid-worklist-hid-worklist-number">You owe</th><th scope="col" class="hid-worklist-hid-worklist-number">They owe</th><th scope="col">Actions</th></tr></thead><tbody></tbody></table></div></div>
       <dialog id="entry-archive-dialog" aria-labelledby="entry-archive-title"><h2 id="entry-archive-title">Archive contact?</h2><p></p><div class="entry-actions"><button type="button" class="button" data-cancel autofocus>Cancel</button><button type="button" class="button primary" data-confirm>Archive</button></div></dialog></section>`;
     const input = root.querySelector('#entry-contact-search');
     const sort = root.querySelector('#entry-contact-sort');
@@ -610,11 +610,11 @@
   }
 
   function activityTable(docs, contact) {
-    return `<div class="entry-table table-scroll" role="region" aria-label="${esc(contact.name)} activity" tabindex="0"><table><thead><tr><th scope="col">Type</th><th scope="col">Number</th><th scope="col">Reference</th><th scope="col">Issue date</th><th scope="col" class="num">Total</th><th scope="col" class="num">Due</th><th scope="col">Status</th></tr></thead><tbody>${docs.length ? docs.map(doc => {
+    return `<div class="entry-table hid-worklist-scroll" role="region" aria-label="${esc(contact.name)} activity" tabindex="0"><table class="hid-worklist-table"><thead><tr><th scope="col">Type</th><th scope="col">Number</th><th scope="col">Reference</th><th scope="col">Issue date</th><th scope="col" class="hid-worklist-hid-worklist-number">Total</th><th scope="col" class="hid-worklist-hid-worklist-number">Due</th><th scope="col">Status</th></tr></thead><tbody>${docs.length ? docs.map(doc => {
       const status = CB.docStatus(doc);
       const due = isPostedTrade(doc) ? CB.due(doc) : null;
       const late = status === 'awaitingPayment' && doc.due && doc.due < today;
-      return `<tr><td>${labels[doc.kind]}</td><th scope="row">${docLink(doc.number, doc)}</th><td>${esc(doc.reference || '—')}</td><td>${esc(CB.date(doc.date))}</td>${moneyCell(CB.docTotal(doc))}<td class="num${late ? ' overdue' : ''}">${due === null ? '—' : amount(due)}</td><td><span class="entry-tag${late ? ' overdue' : ''}">${late ? 'Overdue' : esc(statuses[status] ?? status)}</span></td></tr>`;
+      return `<tr><td>${labels[doc.kind]}</td><th scope="row">${docLink(doc.number, doc)}</th><td>${esc(doc.reference || '—')}</td><td>${esc(CB.date(doc.date))}</td>${moneyCell(CB.docTotal(doc))}<td class="hid-worklist-hid-worklist-number${late ? ' overdue' : ''}">${due === null ? '—' : amount(due)}</td><td><span class="entry-tag${late ? ' overdue' : ''}">${late ? 'Overdue' : esc(statuses[status] ?? status)}</span></td></tr>`;
     }).join('') : '<tr><td class="entry-empty" colspan="7">No activity matches this view.</td></tr>'}</tbody></table></div>`;
   }
 

@@ -56,7 +56,6 @@
   const coarse = matchMedia('(pointer: coarse)');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const pins = new Set(['beat-grid', 'orbit-tv', 'room-plan']);
-  const moves = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
   const icons = {
     move: 'M8 2v12M2 8h12M6 4l2-2 2 2m4 2 2 2-2 2m-4 2-2 2-2-2M4 10 2 8l2-2',
     resize: 'M3 13 13 3m-10 6v4h4m2-10h4v4',
@@ -142,8 +141,16 @@
   let width;
   let height;
   let filter = filters[0];
-  let gesture = null;
-  let mode = null;
+  const { mountWindowHandles, createWindowAdjustments } = HID.workspace;
+  const windowAdjustments = createWindowAdjustments({
+    bounds: () => ({ width, height, minWidth, minHeight, margin }),
+    read: (win) => win.geometry,
+    write: (win, geometry) => {
+      win.geometry = geometry;
+      drawGeometry(win);
+    },
+  });
+  const { cancel: finishInteractions } = windowAdjustments;
 
   for (const entry of deck.querySelectorAll('.entry[href^="#app="][data-entry]')) {
     const id = entry.hash.slice('#app='.length);
@@ -715,10 +722,10 @@
 
   function createWindow(app) {
     const node = document.createElement('section');
-    node.className = 'window';
+    node.className = 'window hid-window';
     node.setAttribute('aria-labelledby', `title-${app.id}`);
     const bar = document.createElement('div');
-    bar.className = 'titlebar';
+    bar.className = 'titlebar hid-window-title';
     const title = document.createElement('h2');
     title.id = `title-${app.id}`;
     const titleText = document.createElement('span');
@@ -728,7 +735,7 @@
     const controls = document.createElement('div');
     controls.className = 'window-controls';
     const body = document.createElement('div');
-    body.className = 'window-body';
+    body.className = 'window-body hid-window-body';
     const workFocusShield = document.createElement('div');
     workFocusShield.className = 'work-focus-shield';
     workFocusShield.setAttribute('aria-hidden', 'true');
@@ -796,13 +803,7 @@
     });
     body.append(waiting, shield, workFocusShield);
     node.append(bar, body, workFocusStatus);
-    for (const edge of ['n', 's', 'e', 'w', 'ne', 'nw', 'se', 'sw']) {
-      const handle = document.createElement('div');
-      handle.className = `size-handle ${edge}`;
-      handle.setAttribute('aria-hidden', 'true');
-      handle.addEventListener('pointerdown', (event) => beginGesture(event, win, edge));
-      node.append(handle);
-    }
+    mountWindowHandles(node, (event, edge) => beginGesture(event, win, edge));
     app.win = win;
     stack.push(win);
     if (!app.task) updateShelfTask(app);
@@ -965,139 +966,26 @@
     return Math.max(min, Math.min(value, max));
   }
 
-  function fit({ x, y, w, h }) {
-    w = clamp(w, minWidth, width - 2 * margin);
-    h = clamp(h, minHeight, height - 2 * margin);
-    return { x: clamp(x, margin, width - margin - w), y: clamp(y, margin, height - margin - h), w, h };
-  }
-
   function drawGeometry(win) {
     const full = compact || win.maximized;
     win.node.toggleAttribute('data-full', full);
     if (full) return;
-    const { x, y, w, h } = fit(win.geometry);
+    const { x, y, w, h } = windowAdjustments.fit(win.geometry);
     win.node.style.left = `${x}px`;
     win.node.style.top = `${y}px`;
     win.node.style.width = `${w}px`;
     win.node.style.height = `${h}px`;
   }
 
-  function adjusted(base, edge, dx, dy) {
-    if (edge === 'move') return fit({ ...base, x: base.x + dx, y: base.y + dy });
-    let { x, y, w, h } = base;
-    if (edge.includes('w')) {
-      x = clamp(x + dx, margin, base.x + w - minWidth);
-      w += base.x - x;
-    }
-    if (edge.includes('n')) {
-      y = clamp(y + dy, margin, base.y + h - minHeight);
-      h += base.y - y;
-    }
-    if (edge.includes('e')) w = clamp(w + dx, minWidth, width - margin - x);
-    if (edge.includes('s')) h = clamp(h + dy, minHeight, height - margin - y);
-    return { x, y, w, h };
-  }
-
   function beginGesture(event, win, edge) {
     if (compact || !event.isPrimary || event.button !== 0) return;
     if (win !== active || view !== 'app' || showingRunning()) openApp(win.app, 'push');
     else win.title.focus({ preventScroll: true });
-    if (win.maximized) return;
-    event.preventDefault();
-    finishInteractions();
-    const target = event.currentTarget;
-    const pointer = event.pointerId;
-    const { clientX, clientY } = event;
-    const before = win.geometry;
-    const base = fit(before);
-    const controller = new AbortController();
-    const options = { signal: controller.signal };
-    function finish(cancel) {
-      gesture = null;
-      controller.abort();
-      if (target.hasPointerCapture(pointer)) target.releasePointerCapture(pointer);
-      if (cancel) win.geometry = before;
-      drawGeometry(win);
-    }
-    gesture = finish;
-    target.setPointerCapture(pointer);
-    target.addEventListener('pointermove', (move) => {
-      if (move.pointerId !== pointer) return;
-      const dx = move.clientX - clientX;
-      const dy = move.clientY - clientY;
-      win.geometry = dx || dy ? adjusted(base, edge, dx, dy) : before;
-      drawGeometry(win);
-    }, options);
-    target.addEventListener('pointerup', (up) => { if (up.pointerId === pointer) finish(false); }, options);
-    for (const type of ['pointercancel', 'lostpointercapture']) {
-      target.addEventListener(type, (end) => { if (end.pointerId === pointer) finish(true); }, options);
-    }
+    if (!win.maximized) windowAdjustments.pointer(win, event, edge);
   }
 
   function startMode(win, trigger, kind) {
-    if (compact) return;
-    if (mode?.trigger === trigger) {
-      mode.finish(false, true);
-      return;
-    }
-    finishInteractions();
-    const before = win.geometry;
-    const panel = document.createElement('div');
-    panel.className = 'adjust-panel';
-    panel.setAttribute('role', 'group');
-    const label = `${kind === 'move' ? 'Move' : 'Resize'} window`;
-    panel.setAttribute('aria-label', label);
-    panel.tabIndex = -1;
-    const caption = document.createElement('span');
-    caption.textContent = label;
-    const hint = document.createElement('small');
-    hint.textContent = 'Arrow keys · Enter to apply · Esc to cancel';
-    panel.append(caption, hint);
-    function step(key, precise) {
-      const [x, y] = moves[key];
-      const pixels = precise ? 1 : 16;
-      win.geometry = adjusted(fit(win.geometry), kind === 'move' ? 'move' : 'se', x * pixels, y * pixels);
-      drawGeometry(win);
-    }
-    for (const [key, symbol, direction] of [
-      ['ArrowLeft', '←', 'Left'], ['ArrowUp', '↑', 'Up'],
-      ['ArrowDown', '↓', 'Down'], ['ArrowRight', '→', 'Right'],
-    ]) {
-      const arrow = button(symbol, 'adjust', () => step(key, false));
-      arrow.setAttribute('aria-label', direction);
-      panel.append(arrow);
-    }
-    panel.append(button('Cancel', 'adjust', () => finish(true, true)),
-      button('Done', 'adjust', () => finish(false, true)));
-    function finish(cancel, refocus) {
-      mode = null;
-      if (cancel) win.geometry = before;
-      panel.remove();
-      drawGeometry(win);
-      if (refocus) trigger.focus({ preventScroll: true });
-
-    }
-    mode = { trigger, finish };
-    panel.addEventListener('keydown', (event) => {
-      if (event.altKey || event.ctrlKey || event.metaKey) return;
-      if (event.key in moves) step(event.key, event.shiftKey);
-      else if (event.key === 'Escape') finish(true, true);
-      else if (event.key === 'Enter') {
-        if (event.target !== panel) return;
-        finish(false, true);
-      } else return;
-      event.preventDefault();
-    });
-    panel.addEventListener('focusout', (event) => {
-      if (mode?.trigger === trigger && !panel.contains(event.relatedTarget)) finish(false, false);
-    });
-    win.bar.after(panel);
-    panel.focus({ preventScroll: true });
-  }
-
-  function finishInteractions() {
-    if (gesture) gesture(true);
-    if (mode) mode.finish(true, false);
+    if (!compact) windowAdjustments.keyboard(win, { trigger, anchor: win.bar, kind });
   }
 
   function measure() {
@@ -1110,7 +998,7 @@
     const homeFocus = leavingEdit ? homeLayout.end(false, false) : focused?.dataset.homeApp;
     if (leavingEdit && !nextMobile && active) view = 'app';
     const hostFocused = focused?.matches('body') || (focused !== null && !surface.contains(focused));
-    const geometryFocused = mode || (active?.controls.contains(focused) &&
+    const geometryFocused = windowAdjustments.keyboardActive || (active?.controls.contains(focused) &&
       focused.matches('.move, .resize, .maximize, .minimize'));
     if (switchingShell && mobile && !home.hidden) homeTop = homeScroll.scrollTop;
     if (switchingShell && mobile && !directory.hidden) searchTop = searchScroller().scrollTop;
@@ -1125,7 +1013,7 @@
     width = nextWidth;
     height = nextHeight;
     const small = mobile || height < minHeight + 2 * margin;
-    const losingGeometryFocus = (resized && mode) || (small && !compact && geometryFocused);
+    const losingGeometryFocus = (resized && windowAdjustments.keyboardActive) || (small && !compact && geometryFocused);
     if (switchingShell || resized) finishInteractions();
     if (resized && runningSession?.swipe) {
       runningSession.swipe = null;

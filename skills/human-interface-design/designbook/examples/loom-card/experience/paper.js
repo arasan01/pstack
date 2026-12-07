@@ -213,7 +213,7 @@
 
   function sheetPreview(scene) {
     const page = paperSvg(scene);
-    page.classList.add('loom-paper-sheet');
+    page.classList.add('loom-paper-sheet','hid-coordinate-viewport');
     page.style.setProperty('--paper-ratio', `${scene.page.width} / ${scene.page.height}`);
     return page;
   }
@@ -467,7 +467,7 @@
     function drawStage(ctx, scene) {
       const sheet = paperSvg(scene);
       const { frame, scale: factor, center } = scene;
-      sheet.classList.add('loom-paper-sheet');
+      sheet.classList.add('loom-paper-sheet','hid-coordinate-viewport');
       sheet.setAttribute('role', 'group');
       sheet.style.setProperty('--paper-ratio', `${scene.page.width} / ${scene.page.height}`);
       const inModel = Boolean(ctx.state.modelSpace);
@@ -522,35 +522,33 @@
         focus('paper-viewport');
       });
       if (inModel) {
-        outline.style.touchAction = 'none';
+        outline.classList.add('hid-coordinate-viewport');
+        const coordinates = globalThis.HID.spatial.coordinateViewport(sheet);
         const projected = sheet.querySelector('[data-viewport-content]');
         outline.addEventListener('pointerdown', event => {
           if (event.button !== 0 || !event.isPrimary) return;
-          const inverse = sheet.getScreenCTM().inverse();
-          drag = { outline, id: event.pointerId, clientX: event.clientX, clientY: event.clientY,
-            start: new DOMPoint(event.clientX, event.clientY).matrixTransform(inverse), inverse };
+          drag = { outline, id: event.pointerId, motion: coordinates.begin(event, { min: 3 }) };
           outline.setPointerCapture(event.pointerId);
         });
         outline.addEventListener('pointermove', event => {
-          if (drag?.outline !== outline || drag.id !== event.pointerId) return;
-          if (Math.hypot(event.clientX - drag.clientX, event.clientY - drag.clientY) < 3) {
+          if (drag?.outline !== outline || !drag.motion.matches(event)) return;
+          if (!drag.motion.crossed(event)) {
             projected.removeAttribute('transform');
             return;
           }
-          const p = new DOMPoint(event.clientX, event.clientY).matrixTransform(drag.inverse);
-          const dx = p.x - drag.start.x, dy = p.y - drag.start.y;
+          const [dx, dy] = drag.motion.delta(event);
           projected.setAttribute('transform', `translate(${dx} ${dy})`);
         });
         function endPan(event) {
-          if (drag?.outline !== outline || drag.id !== event.pointerId) return;
-          const { start, inverse, clientX, clientY } = drag;
+          if (drag?.outline !== outline || !drag.motion.matches(event)) return;
+          const { motion } = drag;
           drag = undefined;
           projected.removeAttribute('transform');
-          if (event.type !== 'pointerup' || Math.hypot(event.clientX - clientX, event.clientY - clientY) < 3) return;
-          const p = new DOMPoint(event.clientX, event.clientY).matrixTransform(inverse);
+          if (event.type !== 'pointerup' || !motion.crossed(event)) return;
           const current = context();
           if (!current || current.layout !== ctx.layout || current.drawing.id !== ctx.drawing.id) return;
-          const next = [decimal(center[0] - (p.x - start.x) / factor), decimal(center[1] + (p.y - start.y) / factor)];
+          const [dx, dy] = motion.delta(event);
+          const next = [decimal(center[0] - dx / factor), decimal(center[1] + dy / factor)];
           commitCenter(current, next);
           focus('paper-viewport');
         }

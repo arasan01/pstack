@@ -148,31 +148,27 @@
 .sqn-bulk { display: flex; gap: 3px; align-items: center; padding: 5px 7px; background: #edebff; border-top: 1px solid #dfd9ff; }
 .sqn-bulk > button:first-child { flex: 1; padding: 6px; border: 0; text-align: left; background: transparent; font-size: 12px; font-weight: 600; }
 .sqn-bulk .sqn-icon-button { width: 29px; height: 29px; }
-.sqn-list-scroll { flex: 1; min-height: 0; overflow: auto; padding: 8px 8px 22px; overscroll-behavior: contain; }
-.sqn-list-scroll ul { margin: 0; padding: 0; list-style: none; }
-.sqn-conversation { position: relative; margin: 0; border: 1px solid transparent; border-bottom-color: var(--line); border-radius: 0; }
-.sqn-conversation:hover { background: #eeedf2; border-radius: 7px; }
-.sqn-conversation.sqn-selected { border: 1px solid #b7acef; border-radius: 7px; background: var(--selected); }
-.sqn-conversation.sqn-selected::before {
-  position: absolute;
-  inset-block: 25px 13px;
-  inset-inline-start: 2px;
-  width: 3px;
-  border-radius: 2px;
-  background: #4e3a99;
-  pointer-events: none;
-  content: '';
+.sqn-list-scroll {
+  --hid-worklist-overscroll: contain;
+  --hid-worklist-list-rule: var(--line);
+  --hid-worklist-selected-background: var(--selected);
+  --hid-worklist-action-align: left;
+  --hid-worklist-mark-accent: var(--accent);
+  flex: 1;
+  min-height: 0;
+  padding: 8px 8px 22px;
 }
-.sqn-conversation.sqn-marked { border-radius: 7px; background: #edebff; }
-.sqn-row-button { display: grid; width: 100%; min-width: 0; min-height: 79px; gap: 2px; padding: 8px 9px 8px 17px; border: 0; border-radius: 6px; background: transparent; text-align: left; font-size: 13px; }
-.sqn-row-button:focus-visible { outline-offset: -2px; }
-.sqn-row-top, .sqn-row-bottom, .sqn-row-subject { display: flex; min-width: 0; align-items: baseline; gap: 6px; }
-.sqn-row-name, .sqn-row-preview { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .sqn-row-name { font-weight: 610; }
 .sqn-row-name .sqn-icon { width: 13px; height: 13px; margin-right: 4px; vertical-align: -2px; }
 .sqn-row-owner { color: #53409c; font-weight: 540; }
-.sqn-row-top time, .sqn-row-status, .sqn-row-inbox { flex: none; color: var(--muted); font-size: 10.5px; font-variant-numeric: tabular-nums; }
-.sqn-row-subject > span:first-child { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sqn-row-top time, .sqn-row-status, .sqn-row-inbox {
+  --hid-worklist-number-align: left;
+  --hid-worklist-number-wrap: normal;
+  flex: none;
+  color: var(--muted);
+  font-size: 10.5px;
+}
+.sqn-row-subject > span:first-child { min-width: 0; }
 .sqn-row-status { white-space: nowrap; }
 .sqn-row-status::before { display: inline-block; width: 8px; height: 8px; margin-right: 4px; border: 1px dashed var(--accent); border-radius: 50%; content: ''; }
 .sqn-row-status[data-status="waiting"]::before { border: 1px solid #a97906; background: #edcb5d; }
@@ -183,12 +179,9 @@
 .sqn-row-tag { flex: 0 0 auto; max-width: 38%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; border-radius: 4px; padding: 0 4px; background: #eae7ef; color: #4d4558; font-size: 10px; }
 .sqn-row-tag[data-tone="green"] { background: #def1e2; color: #245232; }
 .sqn-row-tag[data-tone="warm"] { background: #f8edc7; color: #694906; }
-.sqn-row-mark { position: absolute; z-index: 1; display: grid; place-items: center; width: 18px; height: 24px; left: 0; top: 4px; }
-.sqn-row-mark input { width: 13px; height: 13px; margin: 0; opacity: 0; accent-color: var(--accent); cursor: pointer; }
 .sqn-unread .sqn-row-mark::after { position: absolute; top: 9px; left: 6px; content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); pointer-events: none; }
 .sqn-unread .sqn-row-name, .sqn-unread .sqn-row-subject { font-weight: 680; }
-.sqn-conversation:hover .sqn-row-mark input, .sqn-conversation:focus-within .sqn-row-mark input, .sqn-marked .sqn-row-mark input { opacity: 1; }
-.sqn-conversation:hover .sqn-row-mark::after, .sqn-conversation:focus-within .sqn-row-mark::after, .sqn-marked .sqn-row-mark::after { display: none; }
+.hid-worklist-list-row:is(:hover, :focus-within, .hid-worklist-marked) .sqn-row-mark::after { display: none; }
 .sqn-empty { display: grid; justify-items: center; text-align: center; margin: 55px auto 0; max-width: 235px; padding: 10px; color: var(--muted); }
 .sqn-empty > .sqn-icon { width: 30px; height: 30px; margin-bottom: 11px; color: #8c819e; }
 .sqn-empty strong { color: var(--ink); font-size: 14px; }
@@ -265,14 +258,18 @@
   .sqn-side-item { min-height: 38px; }
   .sqn-open-disclosure { height: 36px; }
   .sqn-list-bar { min-height: 45px; }
-  .sqn-row-button { padding-left: 27px; }
-  .sqn-row-mark { width: 28px; height: 34px; top: 0; }
-  .sqn-row-mark input { width: 15px; height: 15px; }
+  .sqn-list-scroll {
+    --hid-worklist-action-padding: 8px 9px 8px 27px;
+    --hid-worklist-mark-width: 28px;
+    --hid-worklist-mark-height: 34px;
+    --hid-worklist-mark-top: 0;
+    --hid-worklist-mark-size: 15px;
+  }
   .sqn-unread .sqn-row-mark::after { top: 14px; left: 12px; }
   .sqn-rail-top, .sqn-rail-bottom { gap: 5px; }
 }
 @media (pointer: coarse) {
-  .sqn-row-mark input { opacity: .42; }
+  .sqn-list-scroll { --hid-worklist-mark-idle-opacity: .42; }
   .sqn-unread .sqn-row-mark:not(:focus-within)::after { display: none; }
   .sqn-unread .sqn-row-name::before { display: inline-block; vertical-align: .15em; margin-right: 4px; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); content: ''; }
 }

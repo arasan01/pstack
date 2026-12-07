@@ -249,7 +249,7 @@
 .sf-service-statuses { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 3px; border-block-start: 1px solid #536176; padding-block-start: 4px; }
 .sf-status-menu button[aria-pressed="true"] { background: #315eb4; }
 
-.sf-timeline-scroll { flex: 1; min-block-size: 0; overflow: auto; overscroll-behavior: contain; }
+.sf-timeline-scroll { --hid-data-overscroll: contain; flex: 1; min-block-size: 0; }
 .sf-timeline-grid {
   --sf-slot: 48px;
   --sf-row: 44px;
@@ -260,8 +260,8 @@
 }
 .sf-timeline-grid.sf-birdseye { --sf-slot: 29px; --sf-row: 32px; }
 .sf-time-header, .sf-timeline-row, .sf-combo-row { display: grid; grid-template-columns: var(--sf-key-width) minmax(0, 1fr); }
-.sf-time-header { position: sticky; inset-block-start: 0; z-index: 4; min-block-size: 37px; background: #222c39; border-block-end: 1px solid #657185; }
-.sf-grid-key { position: sticky; z-index: 2; inset-inline-start: 0; display: grid; grid-template-columns: var(--sf-table-col) var(--sf-size-col); align-items: center; text-align: center; color: #e0e6f1; background: #273240; }
+.sf-time-header { --hid-data-header-layer: 4; --hid-data-sticky-surface: #222c39; min-block-size: 37px; border-block-end: 1px solid #657185; }
+.sf-grid-key { --hid-data-pin-layer: 2; display: grid; grid-template-columns: var(--sf-table-col) var(--sf-size-col); align-items: center; text-align: center; color: #e0e6f1; background: #273240; }
 .sf-time-header .sf-grid-key .sf-icon { justify-self: center; }
 .sf-grid-key button, .sf-grid-key span { display: grid; place-content: center; align-self: stretch; border-radius: 0; border-inline-end: 1px solid #171e29; background: transparent; }
 .sf-grid-key button { min-block-size: 100%; padding-inline: 0; }
@@ -307,11 +307,15 @@
 .sf-combo-cell { background: #293645; }
 .sf-combo-cell.is-reserved { background: repeating-linear-gradient(45deg, #3a4656 0 4px, #283441 4px 8px); }
 .sf-combo-cell.is-selected { background: #304b7a; }
-.sf-timeline-list table { border-collapse: collapse; inline-size: 100%; white-space: nowrap; }
-.sf-timeline-list th, .sf-timeline-list td { text-align: start; padding: 3px 9px; border-block-end: 1px solid #3a4758; }
-.sf-timeline-list thead { position: sticky; inset-block-start: 0; background: #253040; z-index: 1; }
+.sf-timeline-list {
+  --hid-data-cell-padding: 3px 9px;
+  --hid-data-row-rule: 1px solid #3a4758;
+  --hid-data-sticky-surface: #253040;
+  --hid-data-header-layer: 1;
+}
+.sf-timeline-list table { white-space: nowrap; }
+.sf-timeline-list th, .sf-timeline-list td { text-align: start; }
 .sf-timeline-list .sf-list-group { background: #212a37; }
-.sf-timeline-list .sf-list-name { background: transparent; padding-inline: 0; }
 .sf-main-empty { margin-inline: 12px; }
 .sf-inventory-legend { flex: none; padding: 3px 8px; background: #222a36; color: var(--muted); font-size: 0.79rem; }
 .sf-inventory-legend span { display: inline-block; margin-inline-end: 12px; }
@@ -326,10 +330,15 @@
 .sf-cover-scale b { font-weight: 650; }
 .sf-cover-scale small { color: var(--muted); font-size: 0.91em; white-space: nowrap; }
 .sf-cover-summary { display: flex; gap: 8px 16px; flex-wrap: wrap; padding: 5px 8px; border-block-end: 1px solid #101820; color: #ced9e7; }
-.sf-cover-detail { overflow: auto; max-block-size: min(184px, 28vh); border-block-end: 1px solid #141e2a; }
-.sf-cover-detail table { inline-size: 100%; border-collapse: collapse; font-size: 0.79rem; }
-.sf-cover-detail td, .sf-cover-detail th { padding: 2px 7px; text-align: start; white-space: nowrap; border-block-end: 1px solid #354251; }
-.sf-cover-detail thead { position: sticky; inset-block-start: 0; background: #303c4c; }
+.sf-cover-detail {
+  --hid-data-cell-padding: 2px 7px;
+  --hid-data-row-rule: 1px solid #354251;
+  --hid-data-sticky-surface: #303c4c;
+  max-block-size: min(184px, 28vh);
+  border-block-end: 1px solid #141e2a;
+}
+.sf-cover-detail table { font-size: 0.79rem; }
+.sf-cover-detail td, .sf-cover-detail th { text-align: start; white-space: nowrap; }
 
 .sf-form-layer { position: absolute; z-index: 5; inset: 0; display: grid; place-items: center; background: #10151eb5; padding: 8px; }
 .sf-form { display: flex; flex-direction: column; inline-size: min(100%, 430px); max-block-size: 100%; min-block-size: 0; background: #2d3848; border: 1px solid #586a80; border-radius: 7px; box-shadow: 0 16px 48px #060b14a0; }

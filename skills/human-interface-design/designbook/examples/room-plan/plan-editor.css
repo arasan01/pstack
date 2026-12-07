@@ -131,7 +131,7 @@
 .rp-ruler-x { grid-area: 1 / 2; border-bottom: 1px solid #b7bac0; }
 .rp-ruler-y { grid-area: 2 / 1; border-right: 1px solid #b7bac0; }
 .rp-ruler-corner { grid-area: 1 / 1; display: grid; place-items: center; background: #f2f2f3; border-right: 1px solid #c4c7ca; border-bottom: 1px solid #c4c7ca; font-size: 9px; color: #555b64; }
-.rp-canvas { grid-area: 2 / 2; touch-action: none; user-select: none; cursor: crosshair; }
+.rp-canvas { grid-area: 2 / 2; --hid-coordinate-user-select: none; cursor: crosshair; }
 .rp-canvas[data-mode=select] { cursor: default; }
 .rp-canvas[data-mode=select] [data-id] { cursor: move; }
 .rp-canvas[data-mode=select] [data-handle=rotate] { cursor: grab; }

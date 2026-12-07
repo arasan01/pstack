@@ -1,6 +1,7 @@
 (() => {
   'use strict';
   const {store, html, reportIcon: icon, go, notify, reportDialog} = CM;
+  const {numberedMarks} = HID.spatial;
   const roles = new Map();
   const groupRoles = new Map();
   const keyFor = (reportId, versionId) => `${reportId}:${versionId}`;
@@ -126,24 +127,8 @@
     document.querySelector('.cm-report [data-command="share"]')?.focus();
   }
 
-  function markShape(mark) {
-    const first = mark.strokes[0];
-    if (mark.tool === 'rect' || mark.tool === 'ellipse') {
-      const [a, b] = first;
-      const x = Math.min(a.x, b.x), y = Math.min(a.y, b.y), width = Math.abs(a.x - b.x), height = Math.abs(a.y - b.y);
-      return mark.tool === 'rect' ? `<rect x="${x}" y="${y}" width="${width}" height="${height}"/>` : `<ellipse cx="${x + width / 2}" cy="${y + height / 2}" rx="${width / 2}" ry="${height / 2}"/>`;
-    }
-    return mark.strokes.map(stroke => `<${mark.tool === 'shape' ? 'polygon' : 'polyline'} points="${stroke.map(({x, y}) => `${x},${y}`).join(' ')}"/>`).join('');
-  }
-
   function evidence(image) {
-    return `<div class="cm-h-photo"><img src="${html(image.src)}" alt="${html(image.label)}">
-      ${image.marks.length ? `<svg aria-hidden="true" viewBox="0 0 1000 1000" preserveAspectRatio="none">${image.marks.map((mark, index) => {
-        if (!mark.strokes?.[0]?.length) return '';
-        const {x, y} = mark.strokes[0][0];
-        const cx = Math.min(965, Math.max(35, x)), cy = Math.min(965, Math.max(35, y));
-        return `<g class="cm-h-mark">${markShape(mark)}</g><g class="cm-h-mark-label"><circle cx="${cx}" cy="${cy}" r="30"/><text x="${cx}" y="${cy}">${index + 1}</text></g>`;
-      }).join('')}</svg>` : ''}</div>`;
+    return `<div class="cm-h-photo"><img src="${html(image.src)}" alt="${html(image.label)}">${numberedMarks(image.marks)}</div>`;
   }
 
   function noteList(marks) {

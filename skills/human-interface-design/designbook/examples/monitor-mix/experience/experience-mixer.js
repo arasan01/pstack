@@ -27,9 +27,9 @@
   }
 
   function meterMarkup(scale = false) {
-    return `<span class="mx-meter" aria-hidden="true">
+    return `<span class="mx-meter hid-meter-bank" aria-hidden="true">
       ${scale ? '<span class="mx-scale">' + [6, 0, -6, -12, -18, -24, -36, -48, -60].map(value => `<span style="bottom:${(value + 60) / 66 * 100}%">${value}</span>`).join('') + '</span>' : ''}
-      <span class="mx-meter-ch"><i></i><b></b></span><span class="mx-meter-ch"><i></i><b></b></span>
+      <span class="hid-meter-lane hid-meter-stretch"><i class="hid-meter-live"></i><b class="hid-meter-peak" hidden></b></span><span class="hid-meter-lane hid-meter-stretch"><i class="hid-meter-live"></i><b class="hid-meter-peak" hidden></b></span>
     </span>`;
   }
 
@@ -106,10 +106,10 @@
           <input type="range" data-mx="pan" data-id="${id}" min="-1" max="1" step="0.01" value="${pan}"
             aria-label="${name} pan" aria-valuetext="${panText(pan)}" title="${name} pan · ${panText(pan)}">
         </label>
-        <label class="mx-fader" style="--position:${(Number(gainDb(insert.gain)) + 60) / 66 * 100}%">
-          <input type="range" data-mx="gain" data-id="${id}" min="-60" max="6" step="0.1" value="${gainDb(insert.gain)}"
+        <label class="mx-fader hid-fader-layer hid-fader-slot" style="--hid-fader-position:${(Number(gainDb(insert.gain)) + 60) / 66 * 100}%">
+          <input class="hid-fader hid-fader-vertical hid-fader-hit hid-fader-hit-transparent" type="range" data-mx="gain" data-id="${id}" min="-60" max="6" step="0.1" value="${gainDb(insert.gain)}"
             aria-label="${name} volume fader" aria-valuetext="${readDb(insert.gain)} dB">
-          <span class="mx-cap" aria-hidden="true"></span><span class="mx-fader-value" aria-hidden="true">${readDb(insert.gain)} <small>dB</small></span>
+          <span class="hid-fader-cap" aria-hidden="true"></span><span class="mx-fader-value hid-fader-readout" aria-hidden="true">${readDb(insert.gain)} <small>dB</small></span>
         </label>
         <span class="mx-strip-mark" title="${insert.fx.filter(effect => effect.on).length} active effects" aria-hidden="true">${insert.fx.some(effect => effect.on) ? 'ƒx' : '·'}</span>
         <div class="mx-port-zone">${portMarkup(insert, source)}</div>
@@ -223,7 +223,7 @@
       if (slots) slots.scrollTop = slotScroll;
       stripMeters = [...root.querySelectorAll('[data-insert] .mx-meter, .mx-current-meter .mx-meter')].map(node => ({
         id: Number(node.closest('[data-insert]')?.dataset.insert ?? source.id),
-        channels: [...node.querySelectorAll('.mx-meter-ch')].map(channel => ({
+        channels: [...node.querySelectorAll('.hid-meter-lane')].map(channel => ({
           bar: channel.firstElementChild, hold: channel.lastElementChild, level: -1, peak: -1,
         })),
       }));
@@ -286,12 +286,12 @@
           const peak = reading?.held[channel] ?? 0;
           if (view.level !== level) {
             view.level = level;
-            view.bar.style.height = percent(level);
+            view.bar.style.setProperty('--hid-meter-level', percent(level));
             view.bar.classList.toggle('mx-hot', level >= .5);
           }
           if (view.peak !== peak) {
             view.peak = peak;
-            view.hold.style.bottom = percent(peak);
+            view.hold.style.setProperty('--hid-meter-held', percent(peak));
             view.hold.hidden = peak === 0;
           }
         }
@@ -442,7 +442,7 @@
         case 'gain': {
           const amount = value === -60 ? '−∞' : value.toFixed(1).replace('-', '−');
           control.setAttribute('aria-valuetext', `${amount} dB`);
-          control.parentElement.style.setProperty('--position', `${(value + 60) / 66 * 100}%`);
+          control.parentElement.style.setProperty('--hid-fader-position', `${(value + 60) / 66 * 100}%`);
           control.parentElement.querySelector('.mx-fader-value').firstChild.data = `${amount} `;
           previewControl(control, 'gain', linearGain(value));
           break;

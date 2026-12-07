@@ -23,7 +23,7 @@
   const signed = (n, digits = 1) => `${n >= 0 ? '+' : '−'}${Math.abs(n).toFixed(digits)}`;
   const headphones = '<svg width="15" height="14" viewBox="0 0 18 16" aria-hidden="true"><path d="M2 10V8a7 7 0 0 1 14 0v2M2 9h2a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1H3a2 2 0 0 1-2-2v-2a1 1 0 0 1 1-1Zm14 0h-2a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h1a2 2 0 0 0 2-2v-2a1 1 0 0 0-1-1Z" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>';
   const knob = (key, text, name, min, max, step, value, neutral = value) => `<label class="mbp-knob"><span class="mbp-dial">${range(key, name, min, max, step, value)}</span><small>${text}</small><output hidden aria-hidden="true"></output><i hidden data-reset-value="${neutral}"></i></label>`;
-  const meter = () => '<div class="mbp-meter" aria-hidden="true"><i></i><i></i></div>';
+  const meterLane = '<i class="hid-meter-lane hid-meter-ticks"><span class="hid-meter-live"></span></i>';
   const mq = (e, key) => e.querySelector(`[data-control="${key}"]`);
   const action = (e, key) => e.querySelector(`[data-action="${key}"]`);
   const part = (e, key) => e.querySelector(`[data-part="${key}"]`);
@@ -45,7 +45,7 @@
         <span class="mbp-empty" data-part="empty" hidden>Drop a track to load</span><div class="mbp-zoom">${b('zoom-out', '−', 'zoom out waveform')}${b('zoom-in', '+', 'zoom in waveform')}</div>
         <div class="mbp-stripe">${b('start', 'ı◀', 'seek to start')}<div class="mbp-stripe-track"><canvas data-part="stripe" aria-hidden="true"></canvas><canvas data-part="stripe-overlay" aria-hidden="true"></canvas>${range('seek', `Deck ${id} track position`, 0, 1, .001, 0)}</div>${b('key-lock', 'KEY', 'Key Lock', `aria-pressed="false" aria-describedby="mbp-key-lock-${id}"`)}</div>
         <span id="mbp-key-lock-${id}" data-part="key-note" hidden></span>
-        <label class="mbp-pitch"><span class="mbp-vrail">${range('pitch', `Deck ${id} tempo`, -16, 16, .01, 0, `aria-describedby="mbp-key-lock-${id}"`)}</span></label>
+        <label class="mbp-pitch"><span class="mbp-vrail hid-fader-layer hid-fader-slot">${range('pitch', `Deck ${id} tempo`, -16, 16, .01, 0, `class="hid-fader hid-fader-vertical hid-fader-hit" aria-describedby="mbp-key-lock-${id}"`)}</span></label>
       </div>
       <div class="mbp-controls"><div class="mbp-transport">${b('play','▶','Play / Pause','aria-pressed="false"')}${b('cue','CUE','transport CUE')}${b('cup','CUP','CUP cue play')}${b('flux','FLX','Flux','aria-pressed="false"')}${b('reverse','REV','Hold for Reverse','aria-pressed="false"')}</div>
         <div class="mbp-loopsize" role="group" aria-label="Deck ${id} loop length">${sizes.map((n, i) => b(`size-${i}`, formatSize(n), `loop ${formatSize(n)} beats`, 'aria-pressed="false"')).join('')}</div><div class="mbp-loopedges">${b('in','IN','set loop in')}${b('out','OUT','set loop out')}${b('active','ACTIVE','Loop Active','aria-pressed="false"')}</div>
@@ -74,7 +74,7 @@
       <div class="mbp-aux">${k('gain','GAIN','input gain',-24,12,.1,0)}${k('filter','FLTR','filter',-1,1,.01,0)}<div class="mbp-fx" role="group" aria-label="Deck ${id} FX routing">${fxUnits.map(unit => button(`fx-${unit}`,unit,`Route Deck ${id} to FX Unit ${unit}`, `aria-pressed="false" ${unit > 2 ? 'hidden' : ''}`)).join('')}<small>FX</small></div>
       ${k('pan','PAN','pan',-1,1,.01,0)}${button('pfl',`${headphones}<span>CUE</span>`,`Deck ${id} Headphone CUE`,'aria-pressed="false"')}</div>
       <div class="mbp-eq">${k('hi','HI','high EQ',-26,12,.1,0)}${k('mid','MID','mid EQ',-26,12,.1,0)}${k('lo','LO','low EQ',-26,12,.1,0)}</div>
-      <div class="mbp-chlevel" data-part="chlevel">${meter()}<label class="mbp-vrail">${range('fader',`Channel ${id} Master fader`,0,1,.01,1)}</label><output data-part="peak" aria-label="Channel ${id} peak"></output></div>
+      <div class="mbp-chlevel hid-fader-overlap" data-part="chlevel"><div class="mbp-meter hid-meter-bank" aria-hidden="true">${meterLane}${meterLane}</div><label class="mbp-vrail hid-fader-layer hid-fader-slot">${range('fader',`Channel ${id} Master fader`,0,1,.01,1,'class="hid-fader hid-fader-vertical hid-fader-hit"')}</label><output data-part="peak" aria-label="Channel ${id} peak"></output></div>
     </section>`;
   }
 
@@ -84,7 +84,7 @@
       <div class="mbp-output"><label class="mbp-device">This Device <select data-field="device" aria-label="This Device" aria-describedby="mbp-local-output"><option value="master">Master</option><option value="cue">Headphones Cue</option></select></label>
       <span id="mbp-local-output" hidden>This Device listens to one stereo bus at a time. Master and Headphones Cue feeds remain independent.</span>
       <dl class="mbp-feeds"><dt>Master</dt><dd data-part="master-feed"></dd><dt>Headphones Cue</dt><dd data-part="cue-feed"></dd></dl></div>
-      <div class="mbp-crossfade">${button('fade-left','«','Auto fade left to A')}${button('step-left','‹','Fade one step left')}${assign('left')}<div class="mbp-xslot">${range('crossfader','Crossfader',0,1,.01,0)}</div>${assign('right')}${button('step-right','›','Fade one step right')}${button('fade-right','»','Auto fade right to B')}<div class="mbp-balance"><output data-part="balance"></output>${button('center','Center','Center crossfader')}</div></div>
+      <div class="mbp-crossfade">${button('fade-left','«','Auto fade left to A')}${button('step-left','‹','Fade one step left')}${assign('left')}<div class="mbp-xslot hid-fader-layer hid-fader-slot">${range('crossfader','Crossfader',0,1,.01,0,'class="hid-fader"')}</div>${assign('right')}${button('step-right','›','Fade one step right')}${button('fade-right','»','Auto fade right to B')}<div class="mbp-balance"><output data-part="balance"></output>${button('center','Center','Center crossfader')}</div></div>
       <div class="mbp-monitor" role="group" aria-label="Headphone controls">${knob('mix','MIX','Headphone MIX',0,1,.01,0)}${headphones}${knob('volume','VOL','Headphone VOL',0,1,.01,.8)}</div>
     </div>`;
   }

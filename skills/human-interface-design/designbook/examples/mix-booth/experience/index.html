@@ -4,6 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mix Booth</title>
+  <link rel="stylesheet" href="../../../../library/media/meter.css">
+  <link rel="stylesheet" href="../../../../library/media/fader.css">
   <link rel="stylesheet" href="booth-shell.css">
   <link rel="stylesheet" href="deck-performance.css">
   <link rel="stylesheet" href="library-preparation.css">
@@ -28,9 +30,9 @@
         </button>
         <div class="booth-master" role="group" aria-label="Master output" title="Master output · stereo">
           <span aria-hidden="true">MAIN</span>
-          <div class="booth-meter">
-            <i role="meter" aria-label="Master left peak" aria-valuemin="-48" aria-valuemax="0" aria-valuenow="-48" aria-valuetext="Below −48 dBFS"></i>
-            <i role="meter" aria-label="Master right peak" aria-valuemin="-48" aria-valuemax="0" aria-valuenow="-48" aria-valuetext="Below −48 dBFS"></i>
+          <div class="booth-meter hid-meter-bank">
+            <i class="hid-meter-lane hid-meter-horizontal" role="meter" aria-label="Master left peak" aria-valuemin="-48" aria-valuemax="0" aria-valuenow="-48" aria-valuetext="Below −48 dBFS"><span class="hid-meter-live" aria-hidden="true"></span></i>
+            <i class="hid-meter-lane hid-meter-horizontal" role="meter" aria-label="Master right peak" aria-valuemin="-48" aria-valuemax="0" aria-valuenow="-48" aria-valuetext="Below −48 dBFS"><span class="hid-meter-live" aria-hidden="true"></span></i>
           </div>
         </div>
         <time id="booth-clock" title="Local time"></time>

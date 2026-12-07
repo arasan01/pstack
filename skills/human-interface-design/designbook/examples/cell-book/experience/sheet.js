@@ -56,8 +56,8 @@
     const formulaError=make('div','ws-inline-error'); formulaError.id='ws-formula-error'; formulaError.hidden=true;
     bar.append(nameBox,tools,formula);
     const stage=make('div','ws-stage');
-    const viewport=make('div','ws-viewport');
-    const grid=make('table','ws-grid'); grid.setAttribute('role','grid'); grid.setAttribute('aria-multiselectable','true'); grid.tabIndex=0;
+    const viewport=make('div','ws-viewport hid-data-scroll');
+    const grid=make('table','ws-grid hid-data-grid hid-data-tabular'); grid.setAttribute('role','grid'); grid.setAttribute('aria-multiselectable','true'); grid.tabIndex=0;
     viewport.append(grid);
     const drawing=document.createElementNS(svgNS,'svg'); drawing.classList.add('ws-trace'); drawing.setAttribute('aria-hidden','true');
     const objects=make('div','ws-objects');
@@ -310,7 +310,7 @@
       for (const key of regions) {
         let pane=splitPanes.get(key);
         if (!pane) {
-          const scroller=label(make('div',`ws-split-pane ws-pane-${key}`),`${s.name} split pane ${key.replace('-',' ')}`);
+          const scroller=label(make('div',`ws-split-pane ws-pane-${key} hid-data-scroll`),`${s.name} split pane ${key.replace('-',' ')}`);
           scroller.setAttribute('role','region'); scroller.tabIndex=0;
           const content=make('div','ws-split-content'); scroller.append(content); stage.append(scroller);
           pane={sheet:s,scroller,content,geometry,frame:0};
@@ -426,8 +426,8 @@
       for (let r=0;r<v.freezeRows;r++) if (!rowHidden(s,r)) {frozenY.set(r,fy); fy+=rowSize(r);}
       grid.dataset.freezeWidth=fx; grid.dataset.freezeHeight=fy;
       const cols=make('colgroup'), hr=make('tr'); hr.setAttribute('role','row');
-      const thead=make('thead'), tbody=make('tbody');
-      const topLeft=make('th','ws-corner');
+      const thead=make('thead','hid-data-sticky-header'), tbody=make('tbody');
+      const topLeft=make('th','ws-corner hid-data-pinned-column');
       topLeft.dataset.all='true'; topLeft.style.height=`${headHeight}px`; topLeft.setAttribute('role','columnheader'); label(topLeft,'Select All Cells');
       const railCol=make('col'); railCol.style.width=`${railWidth}px`; railCol.hidden=!heading;
       topLeft.hidden=!heading; hr.append(topLeft); cols.append(railCol);
@@ -444,7 +444,7 @@
       for (let r=0;r<model.rows;r++) {
         const row=make('tr'); row.setAttribute('role','row'); row.setAttribute('aria-rowindex',r+1);
         row.hidden=rowHidden(s,r); row.style.height=`${rowSize(r)}px`;
-        const th=make('th','ws-row-head',r+1); th.dataset.row=r; th.scope='row'; th.setAttribute('role','rowheader');
+        const th=make('th','ws-row-head hid-data-pinned-column',r+1); th.dataset.row=r; th.scope='row'; th.setAttribute('role','rowheader');
         th.hidden=!heading; th.append(resizer('row',r)); rowHeads.set(r,th); row.append(th);
         if (frozenY.has(r)) {th.classList.add('ws-frozen-row'); th.style.setProperty('--frozen-y',`${frozenY.get(r)}px`);}
         for (let c=0;c<model.cols;c++) {

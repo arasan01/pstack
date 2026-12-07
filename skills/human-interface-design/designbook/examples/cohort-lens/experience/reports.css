@@ -48,7 +48,6 @@
 .cl-report-svg .cl-report-flow-label { fill: var(--text); font-size: 11px; font-weight: 600; }
 .cl-report-svg .cl-report-bar-tag { fill: var(--text); font-size: 10px; font-weight: 650; }
 .cl-report-grid { stroke: var(--line); stroke-width: 1px; }
-.cl-report-scroll { max-width: 100%; overflow: auto; }
 .cl-report-trend { min-height: 190px; touch-action: pan-y; user-select: none; }
 .cl-report-plot .cl-report-funnel { min-width: 530px; }
 .cl-report-svg [data-mark] { cursor: pointer; }
@@ -70,8 +69,8 @@
 .cl-report-evidence { margin-top: 13px; min-width: 0; border: 1px solid var(--line); border-radius: 7px; overflow: hidden; }
 .cl-report-evidence header { padding: 8px 10px; border-bottom: 1px solid var(--line); }
 .cl-report-evidence header input { width: 135px; }
-.cl-report-table { font-size: 11px; font-variant-numeric: tabular-nums; }
-.cl-report-table th, .cl-report-table td { padding: 2px 6px; white-space: nowrap; border-right: 1px solid var(--line); }
+.cl-report-table { --hid-data-cell-padding: 2px 6px; font-size: 11px; }
+.cl-report-table th, .cl-report-table td { white-space: nowrap; border-right: 1px solid var(--line); }
 .cl-report-table td { text-align: right; }
 .cl-report-table th:first-child { padding: 4px 9px; text-align: left; }
 .cl-report-flows .cl-report-table tbody th { white-space: normal; overflow-wrap: anywhere; }
@@ -80,7 +79,7 @@
 .cl-report-table .cl-report-prior { display: block; color: var(--muted); }
 .cl-report-table .cl-report-overall { background: #faf9fc; }
 .cl-report-table thead button { border: 0; background: transparent; color: inherit; font-size: 11px; min-height: 27px; padding-inline: 2px; }
-.cl-report-table .cl-report-cell { border: 0; background: transparent; color: var(--text); padding: 3px 5px; min-height: 25px; text-align: right; line-height: 1.25; }
+.cl-report-table .cl-report-cell { --hid-data-action-inline-padding: 5px; border: 0; color: var(--text); padding-block: 3px; min-height: 25px; text-align: right; line-height: 1.25; }
 .cl-report-table .cl-report-cell[aria-pressed=true] { box-shadow: inset 0 0 0 1px var(--accent); background: var(--accent-surface); color: var(--accent-ink); }
 .cl-report-table .cl-report-heat { background: rgb(135 89 227 / var(--heat, .05)); }
 .cl-report-table .cl-report-pending { background: repeating-linear-gradient(-45deg, #f7f5fa 0 4px, #ede9f2 4px 5px); }
@@ -142,6 +141,8 @@
   .cl-report-results { padding-inline: 10px; }
   .cl-report-query-section { padding-inline: 9px; }
 }
+.cl-report-funnels .cl-report-table { --hid-data-pin-position: static; }
+
 @media (max-width: 760px) {
   .cl-report-header { align-items: flex-start; padding: 8px 10px; }
   .cl-report-heading { gap: 4px; }
@@ -172,10 +173,11 @@
     scroll-padding-inline: calc(var(--funnel-pinned-width) + 5px) 5px;
   }
   .cl-report-funnels .cl-report-table {
-    table-layout: fixed;
-    border-collapse: separate;
-    border-spacing: 0;
-    width: max(100%, calc(var(--funnel-pinned-width) + var(--funnel-step-count) * 132px));
+    --hid-data-table-layout: fixed;
+    --hid-data-table-borders: separate;
+    --hid-data-table-width: max(100%, calc(var(--funnel-pinned-width) + var(--funnel-step-count) * 132px));
+    --hid-data-pin-position: sticky;
+    --hid-data-pin-layer: 1;
   }
   .cl-report-funnels .cl-report-table thead th:first-child { width: var(--funnel-series-width); }
   .cl-report-funnels .cl-report-table thead th:nth-child(2) { width: var(--funnel-total-width); }
@@ -184,15 +186,8 @@
     white-space: normal;
     overflow-wrap: anywhere;
   }
-  .cl-report-funnels .cl-report-table :is(thead th:first-child, tbody th[scope=row]) {
-    position: sticky;
-    z-index: 1;
-    left: 0;
-  }
-  .cl-report-funnels .cl-report-table tr > :nth-child(2) {
-    position: sticky;
-    z-index: 1;
-    left: var(--funnel-series-width);
+  .cl-report-funnels .cl-report-table tr > .cl-report-pinned-total {
+    --hid-data-pin-offset: var(--funnel-series-width);
     box-shadow: 2px 0 3px #30294014;
   }
   .cl-report-funnels .cl-report-table tbody tr > :is(th[scope=row], :nth-child(2)) {

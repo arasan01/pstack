@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="media-page.css">
   <link rel="stylesheet" href="photo-page.css">
   <link rel="stylesheet" href="cut-page.css">
+  <link rel="stylesheet" href="../../../library/media/timeline.css">
   <link rel="stylesheet" href="edit.css">
   <link rel="stylesheet" href="picture-pages.css">
   <link rel="stylesheet" href="fairlight.css">
@@ -110,7 +111,7 @@
   <button id="compareBtn" class="tool" aria-pressed="false" disabled title="Keep the two trim frames in the Timeline Viewer">2-Up</button>
   <button id="dissolveBtn" class="tool" type="button" hidden>Add Cross Dissolve</button>
 </div>
-<div class="timeline-grid"><span class="axis-label tc">24p</span><canvas id="axis" class="axis" aria-label="Timeline ruler"></canvas><div class="track-heads" aria-hidden="true"><div class="track-head"><b>V2</b><small>Titles</small></div><div class="track-head"><b>V1</b><small>Picture</small></div><div class="track-head"><b>A1</b><small>Location</small></div><div class="track-head"><b>A2</b><small>Rail bed</small></div></div><div class="tracks" id="tracks"><div class="row" id="titles"></div><div class="row" id="video"><div id="trimTip" class="tip tc" hidden></div></div><div class="row" id="audio"></div><div class="row" id="bed"></div><div id="playhead" class="playhead" aria-hidden="true"></div></div></div>
+<div class="timeline-grid hid-timeline-row"><span class="axis-label tc">24p</span><canvas id="axis" class="axis hid-timeline-ruler" aria-label="Timeline ruler"></canvas><div class="track-heads hid-timeline-paired" aria-hidden="true"><div class="track-head"><b>V2</b><small>Titles</small></div><div class="track-head"><b>V1</b><small>Picture</small></div><div class="track-head"><b>A1</b><small>Location</small></div><div class="track-head"><b>A2</b><small>Rail bed</small></div></div><div class="tracks hid-timeline-paired" id="tracks"><div class="row" id="titles"></div><div class="row" id="video"><div id="trimTip" class="tip tc" hidden></div></div><div class="row" id="audio"></div><div class="row" id="bed"></div><div id="playhead" class="hid-timeline-playhead" aria-hidden="true"></div></div></div>
 <div class="tl-status"><output id="status" role="status"></output><span class="spacer"></span><time id="duration" title="Timeline duration"></time><span class="step" id="step" hidden><button id="less" aria-label="Trim one frame earlier" title="Trim one frame earlier (,)">−</button><button id="more" aria-label="Trim one frame later" title="Trim one frame later (.)">+</button></span></div>
 </section></section></div>
   <footer class="footer">

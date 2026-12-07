@@ -17,7 +17,6 @@ window.createVenueWorkspace = (root, booking, navigation) => {
   const mark=markClass=>`<span class="venue-mark ${markClass}" aria-hidden="true">${symbols[markClass.split(' ')[0]]||''}</span>`;
   const selectionFeedback=message=>`<p class="venue-selection-feedback" ${message?'':'hidden'}>${escape(message)}</p>`;
   const legend=flags.map(([k,t])=>`<li>${mark(k)}${t}</li>`).join('');
-  const actions=`<div class="venue-directions" role="group" aria-label="Camera directions"><button type="button" data-camera="up" aria-label="Move up">▴</button><button type="button" data-camera="left" aria-label="Move left">◂</button><button type="button" data-camera="right" aria-label="Move right">▸</button><button type="button" data-camera="down" aria-label="Move down">▾</button></div><button type="button" data-camera="in" aria-label="Zoom in">＋</button><button type="button" data-camera="out" aria-label="Zoom out">−</button><button type="button" data-camera="reset" aria-label="Reset camera">↺</button>`;
   root.classList.add('venue-workspace');
   root.innerHTML=`
     <div class="venue-study">Seat selection rehearsal · No tickets are held or sold</div>
@@ -39,13 +38,13 @@ window.createVenueWorkspace = (root, booking, navigation) => {
     <div class="venue-body">
       <section class="venue-map" data-vd="map" aria-label="Auditorium seat map">
         <div class="venue-map-viewport" data-vd="map-viewport">
-          <canvas class="venue-scene" data-vd="map-canvas" tabindex="0" data-focus-key="venue-map" aria-label="Auditorium map camera" aria-describedby="venue-map-help"></canvas>
+          <canvas class="venue-scene" data-vd="map-canvas" data-focus-key="venue-map" aria-label="Auditorium map camera" aria-describedby="venue-map-help"></canvas>
           <p id="venue-map-help" class="venue-assist">Drag or use arrow keys to pan. Use plus or minus to zoom, or Home to reset. Use Seating Sections or Seat List for named targets.</p>
           <div class="venue-overlay-layer" data-vd="markers"></div>
           <div class="venue-map-chrome"><span data-vd="map-caption"></span><button data-v="overview" data-focus-key="overview" type="button">Change section ×</button></div>
           <p class="venue-empty-note" data-vd="map-empty" hidden></p>
         </div>
-        <div class="venue-camera venue-map-controls" data-kind="map" role="group" aria-label="Map controls">${actions}</div>
+        <div class="venue-camera venue-map-controls" data-kind="map"></div>
       </section>
       <section data-vd="alternate" class="venue-alternate" hidden></section>
       <section id="venue-filters" class="venue-filters" hidden>
@@ -61,8 +60,8 @@ window.createVenueWorkspace = (root, booking, navigation) => {
     <div class="venue-legend-row" data-vd="legend"><details class="venue-legend-details"><summary>Legend</summary><ul class="venue-legend">${legend}</ul></details><ul class="venue-legend venue-legend-displayed" aria-label="Seat map legend">${legend}</ul><details class="venue-seat-list" data-vd="seat-list"><summary data-focus-key="venue-list">Seating Sections</summary><div class="venue-seat-list-content"><label>Find in this list <input type="search" data-vd="seat-search" data-focus-key="seat-search" placeholder="Row, seat or section"></label><p role="status" data-vd="list-empty" hidden>No matches.</p><ul></ul></div></details></div>
     <dialog class="venue-view" aria-labelledby="venue-view-title">
       <header><h3 id="venue-view-title"></h3><button type="button" class="venue-close" data-v="close-view" aria-label="Close Virtual View">×</button></header>
-      <div class="venue-view-stage"><canvas class="venue-scene" data-vd="view-canvas" tabindex="0" aria-label="Interactive view from seat" aria-describedby="venue-view-help"></canvas><span class="venue-sightline" data-vd="sightline"></span><p id="venue-view-help" class="venue-assist">Drag or use arrows to look around. Shift-drag, Shift with arrows, or Pan mode moves the camera. Plus or minus zooms. Home resets and Escape returns to the map without selecting.</p>
-      <div class="venue-camera" data-kind="view" role="group" aria-label="Viewpoint controls"><button type="button" data-v="expand-view" aria-pressed="false" aria-label="Expand Virtual View">⛶</button><button type="button" data-v="pan-view" aria-pressed="false" aria-label="Pan viewpoint">✥</button>${actions}</div><div class="venue-view-actions" data-vd="view-actions"></div></div>
+      <div class="venue-view-stage"><canvas class="venue-scene" data-vd="view-canvas" aria-label="Interactive view from seat" aria-describedby="venue-view-help"></canvas><span class="venue-sightline" data-vd="sightline"></span><p id="venue-view-help" class="venue-assist">Drag or use arrows to look around. Shift-drag, Shift with arrows, or Pan mode moves the camera. Plus or minus zooms. Home resets and Escape returns to the map without selecting.</p>
+      <div class="venue-camera" data-kind="view"></div><div class="venue-view-actions" data-vd="view-actions"></div></div>
     </dialog>`;
 
   const mapWorkspace=$('[data-vd="map"]'), map=$('[data-vd="map-viewport"]');
@@ -422,7 +421,7 @@ window.createVenueWorkspace = (root, booking, navigation) => {
   function openView(){
     eye=eyeDefault();panView=false;
     dialog.classList.remove('expanded');
-    for(const key of ['expand-view','pan-view'])$(`[data-v="${key}"]`).setAttribute('aria-pressed','false');
+    for(const key of ['expand-view','pan-view'])viewControls.get(key).setAttribute('aria-pressed','false');
     card.hidden=true;drawViewActions();dialog.showModal();focus(viewCanvas);schedule();
   }
   function modeChange(mode){
@@ -481,8 +480,6 @@ window.createVenueWorkspace = (root, booking, navigation) => {
     case 'seat':inspect(seat,b.dataset.focusKey);break;
     case 'virtual':openView();break;
     case 'close-card':case 'close-view':closeInspect();break;
-    case 'expand-view':b.setAttribute('aria-pressed',String(dialog.classList.toggle('expanded')));schedule();break;
-    case 'pan-view':panView=!panView;b.setAttribute('aria-pressed',String(panView));break;
     case 'select':select(b);break;
     case 'add-proposal':selectProposed(b);break;
     case 'order':navigation.open('order');break;
@@ -561,17 +558,35 @@ window.createVenueWorkspace = (root, booking, navigation) => {
       else {c.yaw=clamp(c.yaw-dx*.004,-1.22,1.22);c.pitch=clamp(c.pitch+dy*.004,-.7,.85);}
       schedule();
     };
-    const command=(key,pan)=>{
-      if(key==='reset'){Object.assign(get(),spatial?defaultCamera():eyeDefault());schedule();}
-      else if(key==='in')zoom(1.18);
-      else if(key==='out')zoom(1/1.18);
-      else if(directions[key])move(...directions[key],pan);
-      else return false;
-      return true;
+    const commands={
+      reset:()=>{Object.assign(get(),spatial?defaultCamera():eyeDefault());schedule();},
+      in:()=>zoom(1.18),
+      out:()=>zoom(1/1.18),
     };
-    $(`[data-kind="${kind}"]`).addEventListener('click',e=>{const b=e.target.closest('[data-camera]');if(b){command(b.dataset.camera,false);}});
+    for(const [key,[dx,dy]] of Object.entries(directions))commands[key]=event=>move(dx,dy,event.type==='keydown'&&event.shiftKey);
     const keys={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right','+':'in','=':'in','-':'out',Home:'reset'};
-    canvas.addEventListener('keydown',e=>{if(command(keys[e.key],e.shiftKey))e.preventDefault()});
+    const view=HID.spatial.createInspectionView(canvas,{commands,keys,onResize:schedule});
+    const controls=[
+      {className:'venue-directions',label:'Camera directions',items:[
+        {command:'up',text:'▴',label:'Move up',data:{camera:'up'}},
+        {command:'left',text:'◂',label:'Move left',data:{camera:'left'}},
+        {command:'right',text:'▸',label:'Move right',data:{camera:'right'}},
+        {command:'down',text:'▾',label:'Move down',data:{camera:'down'}},
+      ]},
+      {command:'in',text:'＋',label:'Zoom in',data:{camera:'in'}},
+      {command:'out',text:'−',label:'Zoom out',data:{camera:'out'}},
+      {command:'reset',text:'↺',label:'Reset camera',data:{camera:'reset'}},
+    ];
+    if(!spatial){
+      commands['expand-view']=event=>{event.currentTarget.setAttribute('aria-pressed',String(dialog.classList.toggle('expanded')));schedule();};
+      commands['pan-view']=event=>{panView=!panView;event.currentTarget.setAttribute('aria-pressed',String(panView));};
+      controls.unshift(
+        {command:'expand-view',text:'⛶',label:'Expand Virtual View',data:{v:'expand-view'}},
+        {command:'pan-view',text:'✥',label:'Pan viewpoint',data:{v:'pan-view'}},
+      );
+    }
+    const buttons=view.mountControls($(`[data-kind="${kind}"]`),controls,spatial?'Map controls':'Viewpoint controls');
+    if(!spatial)for(const key of ['expand-view','pan-view'])buttons.get(key).setAttribute('aria-pressed','false');
     canvas.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(-clamp(e.deltaY,-100,100)*.002));},{passive:false});
     canvas.addEventListener('pointerdown',e=>{if(e.button===0){canvas.setPointerCapture(e.pointerId);pointers.set(e.pointerId,[e.clientX,e.clientY]);}});
     canvas.addEventListener('pointermove',e=>{
@@ -587,8 +602,9 @@ window.createVenueWorkspace = (root, booking, navigation) => {
       }
     });
     for(const key of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(key,e=>pointers.delete(e.pointerId));
+    return buttons;
   }
-  cameraInput(mapCanvas,'map');cameraInput(viewCanvas,'view');
-  const resize=new ResizeObserver(schedule);resize.observe(mapCanvas);resize.observe(viewCanvas);
+  cameraInput(mapCanvas,'map');
+  const viewControls=cameraInput(viewCanvas,'view');
   return {activate,update};
 };

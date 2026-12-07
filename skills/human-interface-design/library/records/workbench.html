@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paper batch proof</title>
+  <link rel="stylesheet" href="worklists.css">
+  <link rel="stylesheet" href="aligned-data.css">
+  <link rel="stylesheet" href="evidence.css">
+  <link rel="stylesheet" href="workbench.css">
+  <script src="evidence.js" defer></script>
+  <script src="workbench.js" defer></script>
+</head>
+<body>
+  <main aria-labelledby="batch">
+    <form id="inspection">
+      <fieldset>
+        <legend id="batch">Batch P-218 · Ivory cover stock</legend>
+        <div class="compare hid-data-scroll">
+          <table class="hid-data-table">
+            <thead>
+              <tr><th scope="col">Measure</th><th scope="col" class="hid-data-number">Limit</th><th scope="col"><label><input type="radio" name="proof" value="P-218A" checked> P-218A</label></th><th scope="col"><label><input type="radio" name="proof" value="P-218B"> P-218B</label></th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Trim (mm)</th><td class="hid-data-number">148.0–148.5</td><td class="hid-data-number">148.2</td><td class="hid-data-number">148.2</td></tr>
+              <tr><th scope="row">Fold offset (mm)</th><td class="hid-data-number">≤ 0.5</td><td class="hid-data-number mismatch">0.8 <small>Over limit</small></td><td class="hid-data-number">0.3</td></tr>
+              <tr><th scope="row">Paper (g/m²)</th><td class="hid-data-number">250</td><td class="hid-data-number">250</td><td class="hid-data-number">250</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="commands hid-evidence-line">
+          <span id="target">P-218A exceeds the fold limit</span>
+          <button type="submit" disabled>Record release</button>
+        </div>
+      </fieldset>
+    </form>
+    <section aria-labelledby="recent">
+      <h2 id="recent">Recorded releases</h2>
+      <table id="release-table" class="hid-worklist-table"></table>
+    </section>
+    <output id="feedback" aria-live="polite"></output>
+  </main>
+</body>
+</html>

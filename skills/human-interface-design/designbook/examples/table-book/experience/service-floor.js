@@ -364,7 +364,7 @@
     const { label: name } = table;
     let lastMode = '';
     return `<div class="sf-timeline-row">
-      <div class="sf-grid-key">${button('table', name, { value: table.id, key: `grid-table:${table.id}`, css: 'sf-grid-table' })}<span>${table.min === table.capacity ? table.capacity : `${table.min}–${table.capacity}`}</span></div>
+      <div class="sf-grid-key hid-data-pinned-column">${button('table', name, { value: table.id, key: `grid-table:${table.id}`, css: 'sf-grid-table' })}<span>${table.min === table.capacity ? table.capacity : `${table.min}–${table.capacity}`}</span></div>
       <div class="sf-grid-track" data-drop-table="${html(table.id)}">${Array.from({ length: slots }, (_, index) => {
         const time = start + index * 15;
         const key = `${table.id}:${time}`;
@@ -392,8 +392,8 @@
     const comboRows = combinations ? venueCombinations().filter(matchesTimelineParty) : [];
     const orderedTables = [...Array.from(tableGroups.values()).flat(), ...comboRows];
     if (!orderedTables.some(table => table.id === timelineCursor?.id)) timelineCursor = orderedTables[0] ? { id: orderedTables[0].id, at: start } : null;
-    return `<div class="sf-timeline-scroll" data-keep-scroll="sf-timeline"><div class="sf-timeline-grid${birdseye ? ' sf-birdseye' : ''}" style="--sf-slots:${hours}" aria-label="Table timeline, 15 minute slots">
-      <div class="sf-time-header"><div class="sf-grid-key">${icon('table')}${icon('person')}</div><div class="sf-time-scale">${Array.from({ length: hours }, (_, index) => index % 4 ? '<span></span>' : `<span>${timeLabel(start + index * 15)}</span>`).join('')}</div></div>
+    return `<div class="sf-timeline-scroll hid-data-scroll" data-keep-scroll="sf-timeline"><div class="sf-timeline-grid${birdseye ? ' sf-birdseye' : ''}" style="--sf-slots:${hours}" aria-label="Table timeline, 15 minute slots">
+      <div class="sf-time-header hid-data-sticky-header"><div class="sf-grid-key hid-data-pinned-column">${icon('table')}${icon('person')}</div><div class="sf-time-scale">${Array.from({ length: hours }, (_, index) => index % 4 ? '<span></span>' : `<span>${timeLabel(start + index * 15)}</span>`).join('')}</div></div>
       ${Array.from(tableGroups, ([group, rows]) => `${group ? `<h3 class="sf-grid-group">${html(group)}</h3>` : ''}${rows.map(table => timelineRow(table, visits, blocks, start, end, hours)).join('')}`).join('') || '<p class="sf-main-empty">No tables match that party size.</p>'}
       ${combinations ? `<h3 class="sf-grid-group">${comboRows.length ? 'Table combinations' : 'No table combinations for this party size'}</h3>${comboRows.map(table => timelineRow(table, visits, blocks, start, end, hours)).join('')}` : ''}</div></div>
       <div class="sf-inventory-legend" aria-label="Inventory types"><span>Online</span><span>${icon('house')} In-house</span><span>${icon('walk')} Walk-in only</span></div>`;
@@ -416,9 +416,9 @@
       sections.get(group).push(visit);
     }
     const ordering = [...grouped.keys(), 'Unassigned'].filter((key, index, list) => list.indexOf(key) === index && sections.has(key));
-    return `<div class="sf-timeline-scroll sf-timeline-list" data-keep-scroll="sf-timeline-list"><table aria-label="Timeline reservation list"><thead><tr><th>Time</th><th>Guest</th><th>Party</th><th>Table</th><th>Status</th></tr></thead>
+    return `<div class="sf-timeline-scroll sf-timeline-list hid-data-scroll" data-keep-scroll="sf-timeline-list"><table class="hid-data-table" aria-label="Timeline reservation list"><thead class="hid-data-sticky-header"><tr><th>Time</th><th>Guest</th><th>Party</th><th>Table</th><th>Status</th></tr></thead>
       ${ordering.map(key => `<tbody>${key ? `<tr><th class="sf-list-group" colspan="5">${html(key)}</th></tr>` : ''}${sections.get(key).map(visit => `<tr>
-        <td>${timeLabel(visit.time)}</td><td>${button('record', visitName(visit), { value: visit.id, key: `list-event:${visit.id}`, css: `sf-list-name${visit.id === revealedVisit ? ' is-revealed' : ''}` })}</td><td>${visit.size}</td><td>${visit.tableId ? button('table', tableLabel(visit.tableId), { value: visit.tableId, key: `list-table:${visit.id}` }) : '—'}</td><td>${isWaitPlot(visit) ? 'WAIT · plotted' : html(statusLabels[visit.status])}</td></tr>`).join('')}</tbody>`).join('') || '<tbody><tr><td colspan="5">No parties match this view.</td></tr></tbody>'}</table></div>`;
+        <td>${timeLabel(visit.time)}</td><td>${button('record', visitName(visit), { value: visit.id, key: `list-event:${visit.id}`, css: `sf-list-name hid-data-cell-action${visit.id === revealedVisit ? ' is-revealed' : ''}` })}</td><td>${visit.size}</td><td>${visit.tableId ? button('table', tableLabel(visit.tableId), { value: visit.tableId, key: `list-table:${visit.id}` }) : '—'}</td><td>${isWaitPlot(visit) ? 'WAIT · plotted' : html(statusLabels[visit.status])}</td></tr>`).join('')}</tbody>`).join('') || '<tbody><tr><td colspan="5">No parties match this view.</td></tr></tbody>'}</table></div>`;
   }
 
   function detailBar(visits, blocks) {
@@ -461,7 +461,7 @@
     }
     return `<footer class="sf-covers" aria-label="Shift covers and turns">
       ${coversOpen ? `<div class="sf-cover-summary"><span><b>${sumSize(counted.filter(visit => visit.status === 'booked'))}</b> Booked covers</span><span><b>${sumSize(counted.filter(visit => visit.status === 'seated'))}</b> Seated covers</span><span><b>${sumSize(counted.filter(visit => visit.status === 'completed'))}</b> Finished covers</span><span><b>${counted.filter(visit => visit.status === 'completed' && visit.tableId).length}</b> Completed turns</span></div>` : ''}
-      ${coversOpen ? `<div class="sf-cover-detail" data-keep-scroll="sf-covers-detail" tabindex="0"><table aria-label="Party sizes by 15-minute interval"><thead><tr><th scope="col">Time</th>${[1, 2, 3, 4, 5, 6, '7+'].map(size => `<th scope="col">${size} ${size === 1 ? 'guest' : 'guests'}</th>`).join('')}<th scope="col">Covers</th></tr></thead><tbody>${buckets.map(({ covers, parties }, index) => `<tr><th scope="row">${timeLabel(start + index * 15)}</th>${parties.map(count => `<td>${count || '—'}</td>`).join('')}<td>${covers}</td></tr>`).join('')}</tbody></table></div>` : ''}
+      ${coversOpen ? `<div class="sf-cover-detail hid-data-scroll" data-keep-scroll="sf-covers-detail" tabindex="0"><table class="hid-data-table" aria-label="Party sizes by 15-minute interval"><thead class="hid-data-sticky-header"><tr><th scope="col">Time</th>${[1, 2, 3, 4, 5, 6, '7+'].map(size => `<th scope="col">${size} ${size === 1 ? 'guest' : 'guests'}</th>`).join('')}<th scope="col">Covers</th></tr></thead><tbody>${buckets.map(({ covers, parties }, index) => `<tr><th scope="row">${timeLabel(start + index * 15)}</th>${parties.map(count => `<td>${count || '—'}</td>`).join('')}<td>${covers}</td></tr>`).join('')}</tbody></table></div>` : ''}
       <div class="sf-cover-strip">${button('covers', `${sumSize(counted)} Covers`, { glyph: coversOpen ? 'down' : 'right', expanded: coversOpen })}
       <div class="sf-cover-scale" data-keep-scroll="sf-covers" aria-label="Arrivals by 15 minute slot" tabindex="0">${buckets.map(({ covers }, index) => {
         const time = start + index * 15;

@@ -4,7 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Harbor — Project Workspace</title>
+  <link rel="stylesheet" href="../../../library/workspace/panes.css">
+  <link rel="stylesheet" href="../../../library/workspace/tabs.css">
   <link rel="stylesheet" href="workspace.css">
+  <link rel="stylesheet" href="../../../library/workspace/tree.css">
   <link rel="stylesheet" href="project-editor.css">
   <link rel="stylesheet" href="workspace-run.css">
   <link rel="stylesheet" href="workspace-companions.css">
@@ -106,9 +109,9 @@
     <section id="entry-host" aria-label="Welcome and new projects"></section>
   </div>
   <template id="pane-template">
-    <section class="editor" aria-label="Editor pane">
+    <section class="editor hid-pane" aria-label="Editor pane">
       <div class="tabs-bar">
-        <div class="tabs" data-part="tabs" role="tablist" aria-label="Editor tabs"></div>
+        <div class="tabs hid-tab-rail" data-part="tabs" role="tablist" aria-label="Editor tabs"></div>
         <button class="tool list-tabs" data-part="list-tabs" data-pane-action="all-tabs" type="button" aria-label="Show All Editor Tabs" aria-expanded="false" title="Show All Editor Tabs"><svg class="icon"><use href="#i-tabs"/></svg><span class="list-tabs-label">Tabs</span></button>
         <button class="tool add-tab" data-pane-action="new-tab" type="button" aria-label="Open in New Tab" aria-expanded="false" title="Open in New Tab"><svg class="icon"><use href="#i-plus"/></svg></button>
       </div>

@@ -162,21 +162,19 @@ a { color: inherit; }
 #directory footer a { display: inline-flex; align-items: center; min-height: 30px; text-underline-offset: 2px; }
 
 .window {
-  position: absolute;
-  display: flex;
-  flex-direction: column;
+  --hid-window-paper: var(--paper);
+  --hid-window-line: var(--line);
+  --hid-window-muted: var(--quiet);
+  --hid-window-ink: var(--ink);
+  --hid-window-hover: var(--hover);
   border: 1px solid #899590;
   border-radius: 8px;
   background: #e6ebe8;
   box-shadow: 0 4px 12px #26383229;
 }
 .window[data-active] { border-color: #72887e; box-shadow: 0 12px 34px #293d383a, 0 2px 6px #293d3821; }
-.window[data-full] { inset: 0 !important; width: auto !important; height: auto !important; border-radius: 0; box-shadow: none; border: 0; }
 .titlebar {
   height: 44px;
-  flex: none;
-  display: flex;
-  align-items: center;
   padding-left: 12px;
   border-radius: inherit;
   border-end-start-radius: 0;
@@ -184,13 +182,8 @@ a { color: inherit; }
   border-bottom: 1px solid var(--line);
   color: var(--quiet);
   background: #e8ece9;
-  cursor: grab;
-  touch-action: none;
-  user-select: none;
 }
-.titlebar:active { cursor: grabbing; }
 [data-active] .titlebar { color: var(--ink); background: #f5f6f2; }
-[data-full] .titlebar { cursor: default; }
 [data-compact] .titlebar { touch-action: manipulation; }
 .titlebar h2 { margin: 0 auto 0 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; font-weight: 650; }
 .titlebar h2:focus-visible { outline-offset: -1px; border-radius: 3px; }
@@ -212,7 +205,6 @@ a { color: inherit; }
 .window-control:active { background: #d4e1db; }
 [data-full] .window-control:is(.move, .resize),
 [data-compact] .window-control:is(.maximize, .minimize) { display: none; }
-.window-body { position: relative; flex: 1; min-height: 0; overflow: hidden; border-end-start-radius: inherit; border-end-end-radius: inherit; }
 .window-body iframe { display: block; border: 0; width: 100%; height: 100%; visibility: hidden; }
 .window-body iframe.ready { visibility: visible; }
 .window-body iframe[inert] { pointer-events: none; }
@@ -229,54 +221,18 @@ a { color: inherit; }
 }
 .window-status p { margin: 0 0 10px; }
 .window-status div { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
-.window-status button, #clear, .adjust {
+.window-status button, #clear {
   min-height: 36px;
   background: #fcfdfb;
   border: 1px solid #a4b3ac;
   border-radius: 4px;
   padding: 3px 10px;
 }
-.window-status button:hover, #clear:hover, .adjust:hover { background: var(--hover); }
-
-.size-handle { position: absolute; z-index: 1; touch-action: none; }
-.size-handle.n, .size-handle.s { height: 8px; left: 10px; right: 10px; cursor: ns-resize; }
-.size-handle.n { top: -5px; }
-.size-handle.s { bottom: -5px; }
-.size-handle.e, .size-handle.w { width: 8px; top: 12px; bottom: 12px; cursor: ew-resize; }
-.size-handle.e { right: -5px; }
-.size-handle.w { left: -5px; }
-.size-handle.ne, .size-handle.nw, .size-handle.se, .size-handle.sw { width: 15px; height: 15px; }
-.size-handle.ne, .size-handle.nw { top: -5px; }
-.size-handle.se, .size-handle.sw { bottom: -5px; }
-.size-handle.nw, .size-handle.sw { left: -5px; }
-.size-handle.ne, .size-handle.se { right: -5px; }
-.size-handle.nw, .size-handle.se { cursor: nwse-resize; }
-.size-handle.ne, .size-handle.sw { cursor: nesw-resize; }
-.size-handle.se::after { content: ''; position: absolute; right: 7px; bottom: 7px; width: 6px; height: 6px; border: solid #66736e; border-width: 0 1px 1px 0; }
-[data-full] .size-handle { display: none; }
-
-.adjust-panel {
-  position: absolute;
-  z-index: 2;
-  top: 48px;
-  right: 4px;
-  display: grid;
-  grid-template-columns: repeat(4, auto);
-  gap: 5px;
-  padding: 8px;
-  background: var(--paper);
-  border: 1px solid var(--line);
-  border-radius: 5px;
-  box-shadow: 0 4px 10px #26383229;
-}
-.adjust-panel span, .adjust-panel small { grid-column: 1 / -1; }
-.adjust-panel span { font-weight: 650; }
-.adjust-panel small { color: var(--quiet); }
-.adjust:nth-last-child(-n+2) { grid-column: span 2; }
+.window-status button:hover, #clear:hover { background: var(--hover); }
 
 @media (any-pointer: coarse) {
   .search-field input { min-height: 44px; font-size: 16px; }
-  .tabs button, .entry, .window-status button, #clear, .adjust, #directory footer a { min-height: 44px; }
+  .tabs button, .entry, .window-status button, #clear, #directory footer a { min-height: 44px; }
   .window-control { width: 44px; }
 }
 @media (forced-colors: active) {

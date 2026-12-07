@@ -7,7 +7,6 @@
   const locations = document.getElementById('locations');
   const compact = matchMedia('(max-width: 740px)');
   let preferredWidth;
-  let tracking;
 
   function limits() {
     const min = 176;
@@ -38,20 +37,21 @@
     document.dispatchEvent(new Event('channelchat:navigation-resize'));
   }
 
-  divider.addEventListener('pointerdown', event => {
-    if (!event.isPrimary || event.button !== 0) return;
-    event.preventDefault();
-    tracking = { id: event.pointerId, x: event.clientX, width: sidebar.getBoundingClientRect().width };
-    divider.setPointerCapture(event.pointerId);
-    app.classList.add('sidebar-resizing');
-  });
-  divider.addEventListener('pointermove', event => {
-    if (tracking?.id === event.pointerId) setWidth(tracking.width + event.clientX - tracking.x);
-  });
-  divider.addEventListener('lostpointercapture', () => {
-    tracking = undefined;
-    app.classList.remove('sidebar-resizing');
-    settleDivider();
+  globalThis.HID.workspace.bindPointerDrag(divider, {
+    start(event) {
+      if (!event.isPrimary) return;
+      event.preventDefault();
+      const width = sidebar.getBoundingClientRect().width;
+      app.classList.add('sidebar-resizing');
+      return { x: event.clientX, width };
+    },
+    move(event, drag) {
+      setWidth(drag.width + event.clientX - drag.x);
+    },
+    lost() {
+      app.classList.remove('sidebar-resizing');
+      settleDivider();
+    }
   });
   divider.addEventListener('keydown', event => {
     const { min, max } = limits();
@@ -86,7 +86,7 @@
       if (!room) continue;
       const row = document.createElement('button');
       row.type = 'button';
-      row.className = 'location favorite-row';
+      row.className = 'hid-nav-row location favorite-row';
       row.dataset.room = id;
       row.innerHTML = room.type === 'dm' && room.person ? api.avatar(room.person) : api.icon(room.kind === 'group' ? 'people' : 'hash');
       const name = document.createElement('span');

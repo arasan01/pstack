@@ -18,7 +18,6 @@
     [0, -1, [0, 4, 7, 3]], [0, 1, [1, 2, 6, 5]], [1, -1, [0, 1, 5, 4]],
     [1, 1, [3, 7, 6, 2]], [2, -1, [0, 3, 2, 1]], [2, 1, [4, 5, 6, 7]],
   ];
-  const ARROWS = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
   const NEAR = 0.16;
   const RULER = 15;
   const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
@@ -142,12 +141,6 @@
       if (label) item.textContent = label;
       return item;
     };
-    const button = (label, action) => {
-      const item = make('button', label);
-      item.type = 'button';
-      item.addEventListener('click', action);
-      return item;
-    };
     const overlay = make('div');
     overlay.className = 'scene-view-controls';
     const css = make('style');
@@ -158,7 +151,7 @@
       .scene-view-controls button:focus-visible, .scene-view-controls summary:focus-visible, .scene-view-canvas:focus-visible { outline:2px solid #89baff; outline-offset:-2px; }
       .scene-view-controls details { position:absolute; left:9px; top:9px; z-index:1; }
       .scene-view-controls summary { background:#222730a6; border-radius:3px; padding:6px 9px; }
-      .scene-view-menu { padding:4px; margin-top:3px; background:#26292e; border:1px solid #474a51; }
+      .scene-view-menu { display:block; padding:4px; margin-top:3px; background:#26292e; border:1px solid #474a51; }
       .scene-view-menu button { display:block; width:100%; text-align:left; border:0; background:transparent; padding:5px 12px; }
       .scene-view-menu button:hover, .scene-view-menu button[aria-pressed=true] { background:#43546b; }
       .scene-view-axis { position:absolute; display:grid; place-items:center; border:none; padding:0; background:transparent; width:24px; height:24px; transform:translate(-50%,-50%); }
@@ -173,46 +166,67 @@
     const viewSummary = make('summary');
     const menu = make('div');
     menu.className = 'scene-view-menu';
-    const viewButtons = {};
-    for (const [view, label] of Object.entries(VIEWS)) {
-      const item = button(label, () => {
+    const keys = {
+      ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down',
+      f: 'frame', F: 'frame', '+': 'zoom-in', '=': 'zoom-in', '-': 'zoom-out', '−': 'zoom-out',
+      Escape: 'cancel',
+    };
+    const commands = {
+      left: event => navigate(-22, 0, event.shiftKey),
+      right: event => navigate(22, 0, event.shiftKey),
+      up: event => navigate(0, -18, event.shiftKey),
+      down: event => navigate(0, 18, event.shiftKey),
+      frame: () => frame(selectedNode?.position),
+      'zoom-in': () => zoomBy(1.2),
+      'zoom-out': () => zoomBy(1 / 1.2),
+      'reset-zoom': () => adjustZoom(1),
+      cancel: () => finish(null, true),
+    };
+    const views = Object.entries(VIEWS);
+    for (const [view] of views) {
+      commands[`axis-${view}`] = () => setView(view);
+      commands[`menu-${view}`] = () => {
         viewMenu.open = false;
         viewSummary.focus({ preventScroll: true });
         setView(view);
-      });
-      item.dataset.viewportView = view;
-      viewButtons[view] = item;
-      menu.append(item);
+      };
     }
+    const controls = HID.spatial.createInspectionView(canvas, {
+      commands, keys, stopKeyPropagation: true, onResize: draw,
+      acceptsKey: event => event.key === 'Escape' || Boolean(scene && !gesture && !event.ctrlKey && !event.metaKey && !event.altKey),
+    });
+    const viewButtons = controls.mountControls(menu, views.map(([view, text]) => ({
+      command: `menu-${view}`, text, data: { viewportView: view },
+    })));
     viewMenu.append(viewSummary, menu);
     const orientation = make('div');
-    orientation.setAttribute('role', 'group');
-    orientation.setAttribute('aria-label', 'Camera orientation');
-    const axisButtons = DIRECTIONS.flatMap((views, axis) => views.map((view, index) => {
+    const axes = DIRECTIONS.flatMap((views, axis) => views.map((view, index) => {
       const sign = index ? -1 : 1;
-      const item = button('', () => setView(view));
+      return { axis, sign, view };
+    }));
+    const axisElements = controls.mountControls(orientation, axes.map(({ axis, sign, view }) => ({
+      command: `axis-${view}`, text: '', label: VIEWS[view],
+      data: { viewportAxis: `${sign > 0 ? '+' : '−'}${'XYZ'[axis]}`, sign },
+    })), 'Camera orientation');
+    const axisButtons = axes.map(({ axis, sign, view }) => {
+      const item = axisElements.get(`axis-${view}`);
       item.className = 'scene-view-axis';
-      item.dataset.viewportAxis = `${sign > 0 ? '+' : '−'}${'XYZ'[axis]}`;
-      item.dataset.sign = sign;
       item.style.setProperty('--axis-color', COLORS[axis]);
-      item.setAttribute('aria-label', VIEWS[view]);
       item.title = VIEWS[view];
       item.append(make('span', sign > 0 ? 'XYZ'[axis] : ''));
-      orientation.append(item);
       return { item, axis, sign, view };
-    }));
+    });
     const zoomControls = make('div');
     zoomControls.className = 'scene-view-zoom';
-    const zoomOut = button('−', () => zoomBy(1 / 1.2));
-    const resetZoom = button('', () => adjustZoom(1));
-    const zoomIn = button('+', () => zoomBy(1.2));
-    zoomOut.setAttribute('aria-label', 'Zoom out');
-    zoomIn.setAttribute('aria-label', 'Zoom in');
-    zoomControls.append(zoomOut, resetZoom, zoomIn);
+    const zoomButtons = controls.mountControls(zoomControls, [
+      { command: 'zoom-out', text: '−', label: 'Zoom out' },
+      { command: 'reset-zoom', text: '', label: 'Reset zoom' },
+      { command: 'zoom-in', text: '+', label: 'Zoom in' },
+    ]);
+    const resetZoom = zoomButtons.get('reset-zoom');
     overlay.append(css, viewMenu, orientation, zoomControls);
     canvas.after(overlay);
     canvas.classList.add('scene-view-canvas');
-    canvas.tabIndex = 0;
     canvas.style.touchAction = 'none';
     canvas.setAttribute('aria-keyshortcuts', 'ArrowLeft ArrowRight ArrowUp ArrowDown F + - Escape');
     canvas.title = 'Middle-drag or touch-drag to navigate; arrows move the camera, +/− zoom, F frames selection.';
@@ -497,7 +511,7 @@
         draw2D();
       } else {
         viewSummary.textContent = VIEWS[scene.camera.view];
-        for (const [view, item] of Object.entries(viewButtons)) item.setAttribute('aria-pressed', String(scene.camera.view === view));
+        for (const [view] of views) viewButtons.get(`menu-${view}`).setAttribute('aria-pressed', String(scene.camera.view === view));
         drawGround();
         drawSolids();
         drawMarkers();
@@ -730,22 +744,6 @@
       const speed = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? height : 1;
       zoomBy(Math.exp(clamp(-event.deltaY * speed * 0.0015, -1, 1)), position(event));
     }, { passive: false });
-    canvas.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && finish(null, true)) {
-        event.preventDefault();
-        event.stopPropagation();
-        return;
-      }
-      if (!scene || gesture || event.ctrlKey || event.metaKey || event.altKey) return;
-      const arrow = ARROWS[event.key];
-      if (arrow) navigate(arrow[0] * 22, arrow[1] * 18, event.shiftKey);
-      else if (event.key.toLowerCase() === 'f') frame(selectedNode?.position);
-      else if (event.key === '+' || event.key === '=') zoomBy(1.2);
-      else if (event.key === '-' || event.key === '−') zoomBy(1 / 1.2);
-      else return;
-      event.preventDefault();
-      event.stopPropagation();
-    });
     viewMenu.addEventListener('keydown', (event) => {
       if (event.key !== 'Escape' || !viewMenu.open) return;
       viewMenu.open = false;
@@ -753,7 +751,6 @@
       event.stopPropagation();
     });
     canvas.addEventListener('blur', () => finish(null, true));
-    new ResizeObserver(draw).observe(canvas);
 
     return { render, frame, cancel: () => finish(null, true) };
   };

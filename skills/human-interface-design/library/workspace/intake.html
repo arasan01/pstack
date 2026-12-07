@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Field station intake</title>
+  <link rel="stylesheet" href="panes.css">
+  <link rel="stylesheet" href="tabs.css">
+  <link rel="stylesheet" href="toolbar.css">
+  <link rel="stylesheet" href="navigation.css">
+  <link rel="stylesheet" href="intake.css">
+  <script defer src="panes.js"></script>
+  <script defer src="intake.js"></script>
+</head>
+<body>
+<main class="intake" aria-label="Field station instrument intake">
+  <aside class="hid-pane arrivals" id="arrivals">
+    <div class="arrivals-head">
+      <h1>Returns · 7 Dec</h1>
+      <div class="hid-toolbar hid-segments" role="group" aria-label="Return filter">
+        <button class="hid-segment" type="button" data-filter="all" aria-pressed="true">All</button>
+        <button class="hid-segment" type="button" data-filter="waiting" aria-pressed="false">Waiting</button>
+      </div>
+    </div>
+    <nav class="hid-nav-scroll hid-nav-stack" id="instruments" aria-label="Returned instruments"></nav>
+  </aside>
+  <div class="hid-pane-separator seam" id="seam" role="separator" tabindex="0" aria-orientation="vertical" aria-controls="arrivals" aria-label="Return list width"></div>
+  <section class="hid-pane detail" aria-labelledby="current">
+    <div class="instrument-head">
+      <p id="asset"></p>
+      <h2 id="current"></h2>
+      <p id="site"></p>
+    </div>
+    <div class="hid-tab-rail modes" role="tablist" aria-label="Instrument record">
+      <span class="hid-tab"><button class="hid-tab-trigger" role="tab" type="button" id="notes-tab" aria-controls="notes" aria-selected="true"><span class="hid-tab-label">Intake notes</span></button></span>
+      <span class="hid-tab"><button class="hid-tab-trigger" role="tab" type="button" id="condition-tab" aria-controls="condition" aria-selected="false" tabindex="-1"><span class="hid-tab-label">Field condition</span></button></span>
+    </div>
+    <div class="record">
+      <div id="notes" role="tabpanel" aria-labelledby="notes-tab" tabindex="0"><p id="note"></p></div>
+      <div id="condition" role="tabpanel" aria-labelledby="condition-tab" tabindex="0" hidden><p id="condition-note"></p></div>
+      <dl><div><dt>Received from</dt><dd id="crew"></dd></div><div><dt>Checked in</dt><dd id="status"></dd></div></dl>
+    </div>
+    <div class="hid-toolbar actions">
+      <button id="check-in" type="button">Check in</button>
+      <button id="undo-return" type="button">Undo check-in</button>
+      <span role="status" id="notice"></span>
+    </div>
+  </section>
+</main>
+</body>
+</html>

@@ -73,20 +73,12 @@ body:is([data-layout="browser"], [data-layout="preparation"], [data-layout="esse
 #booth-recording { width: 8px; height: 8px; border-radius: 50%; background: #777; margin: 0 4px; }
 #booth-recording[data-recording="true"] { background: #f05443; box-shadow: 0 0 5px #f0544370; }
 .booth-master { display: flex; gap: 4px; align-items: center; font-size: 8px; }
-.booth-meter { width: clamp(52px, 13vw, 168px); display: grid; gap: 1px; }
-.booth-meter i {
-  position: relative;
-  display: block;
-  height: 3px;
-  background: repeating-linear-gradient(90deg, #343639 0 3px, #171717 3px 4px);
+.booth-meter {
+  width: clamp(52px, 13vw, 168px);
+  --hid-meter-bed: repeating-linear-gradient(90deg, #343639 0 3px, #171717 3px 4px);
+  --hid-meter-fill: repeating-linear-gradient(90deg, transparent 0 3px, #171717 3px 4px), linear-gradient(90deg, #3899df 75%, #dfad49 75% 96%, #f45d46 96%);
 }
-.booth-meter i::before {
-  position: absolute;
-  inset: 0;
-  content: '';
-  background: repeating-linear-gradient(90deg, transparent 0 3px, #171717 3px 4px), linear-gradient(90deg, #3899df 75%, #dfad49 75% 96%, #f45d46 96%);
-  clip-path: inset(0 var(--meter-inset, 100%) 0 0);
-}
+.booth-meter > .hid-meter-lane { height: 3px; }
 .booth-footer {
   display: flex;
   align-items: baseline;

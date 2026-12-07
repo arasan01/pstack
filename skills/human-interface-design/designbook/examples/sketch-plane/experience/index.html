@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sketch Plane · 3D Modeling</title>
+  <link rel="stylesheet" href="../../../../library/spatial/coordinate-viewport.css">
   <link rel="stylesheet" href="workspace.css">
   <link rel="stylesheet" href="desk.css">
   <link rel="stylesheet" href="paper.css">
@@ -44,6 +45,7 @@
   <script defer src="modeling.js"></script>
   <script defer src="modeling-ribbon.js"></script>
   <script defer src="desk.js"></script>
+  <script defer src="../../../../library/spatial/coordinate-viewport.js"></script>
   <script defer src="paper.js"></script>
   <script defer src="viewport.js"></script>
   <script defer src="../../studio/app-bridge.js"></script>
@@ -99,14 +101,14 @@
   <main id="start" aria-label="Start"></main>
   <main id="editor" aria-label="Drawing workspace" hidden>
     <section id="stage" aria-label="Model space">
-      <svg id="viewport" role="img" aria-label="Projection of the drawing" tabindex="0" xmlns="http://www.w3.org/2000/svg"></svg>
+      <svg id="viewport" class="hid-coordinate-viewport" role="img" aria-label="Projection of the drawing" tabindex="0" xmlns="http://www.w3.org/2000/svg"></svg>
       <div class="view-controls">
         <details id="view-options"><summary aria-label="Preset views" id="view-label">[SW Isometric]</summary><div class="view-menu" id="named-views"></div></details>
         <details id="style-options"><summary aria-label="Visual styles" id="style-label">[Realistic (Fast)]</summary><div class="view-menu" id="named-styles"></div></details>
       </div>
       <div class="navigation" aria-label="ViewCube navigation">
         <button id="home-view" type="button" aria-label="Home view" title="Home view">⌂</button>
-        <svg id="cube" viewBox="0 0 120 123" aria-label="ViewCube" xmlns="http://www.w3.org/2000/svg"></svg>
+        <svg id="cube" class="hid-coordinate-viewport" viewBox="0 0 120 123" aria-label="ViewCube" xmlns="http://www.w3.org/2000/svg"></svg>
         <button id="orbit-left" type="button" aria-label="Orbit left" title="Orbit left 15°">‹</button>
         <button id="orbit-right" type="button" aria-label="Orbit right" title="Orbit right 15°">›</button>
         <span class="wcs">WCS</span>

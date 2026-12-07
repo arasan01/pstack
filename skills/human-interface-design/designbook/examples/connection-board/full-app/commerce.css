@@ -42,14 +42,16 @@
 .cb-pane .cb-card > .cb-row + .cb-row,
 .cb-pane .cb-card > .cb-offer + .cb-offer { border-block-start: 1px solid var(--line); }
 .cb-pane .cb-segment {
-  display: flex;
-  min-width: 0;
+  --hid-toolbar-align: stretch;
+  --hid-segment-flex: 1 1 0;
+  --hid-segment-selected-background: var(--paper);
+  --hid-segment-selected-color: currentColor;
+  --hid-segment-selected-border-color: var(--line);
   padding: 2px;
   border-radius: 999px;
   background: var(--cb-subtle);
 }
 .cb-pane .cb-segment button {
-  flex: 1 1 0;
   border: 1px solid transparent;
   border-radius: 999px;
   min-width: 0;
@@ -57,8 +59,10 @@
   padding: 4px 6px;
   background: transparent;
 }
-.cb-pane .cb-segment button[aria-pressed=true] { background: var(--paper); border-color: var(--line); font-weight: 650; }
 .cb-pane .cb-red-segment {
+  --hid-segment-selected-background: #950000;
+  --hid-segment-selected-border-color: #f99;
+  --hid-segment-selected-shadow: inset 0 0 0 1px #9e0000;
   margin: 0;
   padding: 2px var(--cb-space) 9px;
   border-radius: 0;
@@ -68,7 +72,6 @@
 .cb-pane .cb-red-segment button { background: #b60000; border-radius: 0; }
 .cb-pane .cb-red-segment button:first-child { border-start-start-radius: 999px; border-end-start-radius: 999px; }
 .cb-pane .cb-red-segment button:last-child { border-start-end-radius: 999px; border-end-end-radius: 999px; }
-.cb-pane .cb-red-segment button[aria-pressed=true] { background: #950000; border-color: #f99; box-shadow: inset 0 0 0 1px #9e0000; }
 .cb-pane .cb-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .cb-pane .cb-button {
   min-height: 44px;

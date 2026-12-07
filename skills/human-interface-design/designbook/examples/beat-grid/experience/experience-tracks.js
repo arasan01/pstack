@@ -203,14 +203,14 @@
     const sizing = extra ? `--take-rows:${extra};` : '';
     const switchButton = (text, key, action) => `<button type="button" data-track-key="${key}" data-focus="${key}-${id}" aria-pressed="${!!track[key]}" aria-label="${action} ${name}" title="${action} ${name}">${text}</button>`;
     const slider = (key, label, min) => `<input type="range" min="${min}" max="1" step=".01" value="${track[key]}" data-level="${key}" data-focus="${key}-${id}" aria-label="${name} ${label}" title="${label}">`;
-    return `<div class="lp-arr-head${highlighted ? ' is-selected' : ''}${extra ? ' has-takes' : ''}" data-track-id="${id}" style="${sizing}--track-color:${html(track.color)}">
+    return `<div class="hid-timeline-sticky-head lp-arr-head${highlighted ? ' is-selected' : ''}${extra ? ' has-takes' : ''}" data-track-id="${id}" style="${sizing}--track-color:${html(track.color)}">
       <span class="lp-arr-track-number" title="Drag to reorder track">${index + 1}</span>
       <span class="lp-arr-track-icon">${icons[track.kind]}</span>
       <button type="button" class="lp-arr-track-name" data-focus="track-${id}" aria-pressed="${highlighted}" title="${name}">${name}</button>
       <div class="lp-arr-head-controls">${switchButton('M', 'mute', 'Mute')}${switchButton('S', 'solo', 'Solo')}${track.kind !== 'audio' && window.BeatProject?.toggleRecord ? switchButton('R', 'armed', 'Record enable') : ''}${automation?.scopeButton?.(app, track) ?? ''}</div>
       ${automation?.controls(app, track) ?? ''}
       <div class="lp-arr-levels"><span class="lp-arr-level-meter" data-meter="${id}" aria-hidden="true"></span>${slider('volume', 'Volume', 0)}${slider('pan', 'Pan', -1)}</div>
-    </div><div class="lp-arr-lane${highlighted ? ' is-selected' : ''}${extra ? ' has-takes' : ''}${panel.tool === 'Pencil' ? ' is-pencil' : ''}${panel.tool === 'Marquee' ? ' is-marquee' : ''}" data-track-id="${id}" aria-label="${name} arrangement" tabindex="0" data-focus="lane-${id}"${sizing ? ` style="${sizing}"` : ''}>
+    </div><div class="hid-timeline-time-grid lp-arr-lane${highlighted ? ' is-selected' : ''}${extra ? ' has-takes' : ''}${panel.tool === 'Pencil' ? ' is-pencil' : ''}${panel.tool === 'Marquee' ? ' is-marquee' : ''}" data-track-id="${id}" aria-label="${name} arrangement" tabindex="0" data-focus="lane-${id}"${sizing ? ` style="${sizing}"` : ''}>
       ${regions.map(region => regionMarkup(app, panel, region, track, active.has(region.id), track.mute || (anySolo && !track.solo))).join('')}
       ${envelope ? `<div class="lp-arr-envelope">${envelope}</div>` : ''}
       ${takeLanes}
@@ -278,26 +278,26 @@
     const numbering = Array.from({ length: project.bars }, (_, i) => panel.bar >= 38 || i % 2 === 0 ? `<span style="left:${i * panel.bar}px">${i + 1}</span>` : '').join('');
     const markers = (project.markers || []).slice().sort(byPosition);
     const markerMarkup = panel.markers ? `
-      <div class="lp-arr-marker-head">Marker <button type="button" data-action="marker-add" data-focus="marker-add" aria-label="Create Marker at Playhead" title="Create Marker at Playhead">＋</button></div>
-      <div class="lp-arr-markers">${markers.map((marker, i) => {
+      <div class="hid-timeline-sticky-head lp-arr-marker-head">Marker <button type="button" data-action="marker-add" data-focus="marker-add" aria-label="Create Marker at Playhead" title="Create Marker at Playhead">＋</button></div>
+      <div class="hid-timeline-time-grid lp-arr-markers">${markers.map((marker, i) => {
         const length = (markers[i + 1]?.start ?? projectEnd(app)) - marker.start;
         return `<button type="button" class="lp-arr-marker" data-marker="${marker.start}" data-focus="marker-${marker.start}" style="left:${px(panel, marker.start)}px;width:${px(panel, length)}px;--marker-color:${html(marker.color || '#82857d')}" title="${html(marker.name)} · ${format(marker.start)}">${html(marker.name)}</button>`;
       }).join('')}</div>` : '';
     const showChords = panel.markers && (panel.chords ?? project.tracks.some(track => track.sessionType));
     const chordMarkup = showChords ? window.BeatSession?.chordRow(app, {unit:px(panel, 1)}) ?? '' : '';
     root.innerHTML = `${toolbar(app, panel)}
-      <div class="lp-arr-scroll"><div class="lp-arr-plane${panel.markers ? ' has-markers' : ''}${chordMarkup ? ' has-chords' : ''}">
-        <div class="lp-arr-corner">
+      <div class="lp-arr-scroll"><div class="hid-timeline-row lp-arr-plane${panel.markers ? ' has-markers' : ''}${chordMarkup ? ' has-chords' : ''}">
+        <div class="hid-timeline-ruler hid-timeline-sticky-ruler hid-timeline-sticky-head lp-arr-corner">
           <button type="button" data-menu="New Track" data-focus="new-track" aria-haspopup="menu" aria-label="New Tracks" title="New Tracks">${icons.plus}</button>
           <button type="button" data-action="duplicate-track" data-focus="duplicate-track" aria-label="Duplicate Track Settings" title="Duplicate Track Settings">${icons.duplicate}</button>
           <button type="button" data-action="markers" data-focus="global-tracks" aria-pressed="${panel.markers}" aria-label="Toggle Global Tracks" title="Toggle Global Tracks">${icons.marker}</button>
         </div>
-        <div class="lp-arr-ruler" tabindex="0" data-focus="ruler" aria-label="Bars ruler">
-          <div class="lp-arr-cycle-lane"><div class="lp-arr-cycle"><i data-cycle="left"></i><i data-cycle="right"></i></div></div>
-          <div class="lp-arr-scale">${numbering}</div><div class="lp-arr-position"></div>
+        <div class="hid-timeline-ruler hid-timeline-sticky-ruler lp-arr-ruler" tabindex="0" data-focus="ruler" aria-label="Bars ruler">
+          <div class="hid-timeline-time-grid lp-arr-cycle-lane"><div class="hid-timeline-band lp-arr-cycle"><i data-cycle="left"></i><i data-cycle="right"></i></div></div>
+          <div class="hid-timeline-time-grid lp-arr-scale">${numbering}</div><div class="hid-timeline-playhead lp-arr-position"></div>
         </div>
         ${markerMarkup}${chordMarkup}${project.tracks.map((track, i) => trackMarkup(app, panel, track, i, inLane.get(track.id).sort(byPosition), selectedIds, anySolo)).join('')}
-        <div class="lp-arr-bg"></div><div class="lp-arr-position lp-arr-main-position"></div>
+        <div class="lp-arr-bg"></div><div class="hid-timeline-playhead lp-arr-position lp-arr-main-position"></div>
       </div></div>
       <div class="lp-arr-menu" role="menu" hidden></div>
       <input class="lp-arr-file" type="file" accept="audio/*,.wav,.aif,.aiff,.caf,.mp3,.m4a" hidden>`;

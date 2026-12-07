@@ -121,9 +121,9 @@
     const {category} = row;
     const detail = {key: cardKey(category.id, id), shelfId: category.id, itemId: id, index, kind, providerId};
     const label = position ? `${title} · ${seconds(position)}` : title;
-    const tile = button('orbit-card', position ? `Resume ${title} at ${seconds(position)}` : title, detail, activate, kind !== 'input-selector');
+    const tile = button('hid-tv-card', position ? `Resume ${title} at ${seconds(position)}` : title, detail, activate, kind !== 'input-selector');
     tile.dataset.kind = kind;
-    const face = element('span', 'orbit-face');
+    const face = element('span', 'hid-tv-face');
     if (art) {
       const image = element('img');
       image.src = art;
@@ -136,24 +136,25 @@
       }
     } else {
       const [symbol, tint] = appMarks[id] ?? [kind === 'input' || kind === 'input-selector' ? 'inputs' : kind === 'manage' ? 'plus' : 'apps', '#344a5a'];
-      face.style.setProperty('--brand', tint);
+      face.style.setProperty('--hid-tv-art-color', tint);
       face.append(mark(symbol));
       if (category.kind !== 'mobile' || kind !== 'app') face.append(element('span', 'orbit-brand-name', title));
     }
     if (position && duration) {
-      const progress = element('progress', 'orbit-progress');
+      const progress = element('progress', 'hid-tv-progress');
       progress.setAttribute('aria-hidden', 'true');
       progress.max = duration;
       progress.value = position;
       face.append(progress);
     }
     tile.append(face);
-    tile.append(element('span', 'orbit-card-label', label));
+    tile.append(element('span', 'hid-tv-caption', label));
     return tile;
   }
 
   function makeRow(category, records, left) {
-    const root = element('section', 'orbit-row');
+    const root = element('section', 'orbit-row hid-tv-shelf');
+    root.dataset.hidTvManaged = '';
     root.dataset.category = category.id;
     root.dataset.kind = category.kind;
     root.dataset.size = category.size;
@@ -364,18 +365,8 @@
     return focus(first);
   }
 
-  function nearest(nodes, x) {
-    let result;
-    let best = Infinity;
-    for (const node of nodes) {
-      const rect = node.getBoundingClientRect();
-      const distance = Math.abs((rect.left + rect.right) / 2 - x);
-      if (distance < best) [result, best] = [node, distance];
-    }
-    return result;
-  }
-
   function move(direction, {repeat}) {
+    const {nearestByCenter, verticalNeighbor} = globalThis.HID.media;
     if (moving) return moveItem(direction, repeat);
     const detail = origin();
     if (!detail) return reset();
@@ -399,23 +390,16 @@
       return step < 0 && focus(row.title);
     }
     if (card && row.category.grid) {
-      let line;
-      const internal = row.cards.filter(item => {
-        const y = item.offsetTop * step;
-        if (y <= from.offsetTop * step) return false;
-        if (line === undefined) line = y;
-        else if (y < line) line = y;
-        return true;
-      });
-      if (internal.length) return focus(nearest(internal.filter(item => item.offsetTop * step === line), x));
+      const internal = verticalNeighbor(row.cards, from, step);
+      if (internal) return focus(internal);
     }
     const visible = [...rows.values()];
     const next = visible[visible.indexOf(row) + step];
-    if (!next) return step < 0 && focus(nearest([...status.querySelectorAll('button')], x));
+    if (!next) return step < 0 && focus(nearestByCenter(status.querySelectorAll('button'), x));
     const remembered = orbit.model.prefs.appearance.rememberFocus && targets.get(memory.get(next.category.id));
     if (remembered) return focus(remembered.node);
     const edge = (step > 0 ? next.cards[0] : next.cards.at(-1)).offsetTop;
-    return focus(nearest(next.cards.filter(item => item.offsetTop === edge), x));
+    return focus(nearestByCenter(next.cards.filter(item => item.offsetTop === edge), x));
   }
 
   function back() {

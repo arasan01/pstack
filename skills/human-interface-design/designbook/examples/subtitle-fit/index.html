@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Last Ferry.srt — Subtitle Edit</title>
+  <link rel="stylesheet" href="../../../library/media/caption-picture.css">
   <link rel="stylesheet" href="subtitle.css">
 </head>
 <body>
@@ -178,11 +179,11 @@
   </section>
 
   <section class="player" aria-label="Video preview">
-    <div class="picture">
-      <canvas id="video" width="960" height="540" role="img" aria-label="Last Ferry video frame"></canvas>
-      <video id="fileVideo" playsinline preload="metadata" aria-label="Attached video" hidden></video>
-      <div id="emptyVideo" class="empty-video" hidden>No video loaded</div>
-      <output id="caption"></output>
+    <div class="picture hid-preview-picture">
+      <canvas class="hid-preview-picture-layer" id="video" width="960" height="540" role="img" aria-label="Last Ferry video frame"></canvas>
+      <video class="hid-preview-picture-layer" id="fileVideo" playsinline preload="metadata" aria-label="Attached video" hidden></video>
+      <div id="emptyVideo" class="empty-video hid-preview-picture-layer" hidden>No video loaded</div>
+      <output id="caption" class="hid-preview-caption"></output>
     </div>
     <div class="media">
       <button class="icon" id="play" type="button" aria-label="Play video" title="Play video"><svg aria-hidden="true"><use href="#i-play"/></svg></button>

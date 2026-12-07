@@ -86,23 +86,24 @@
     corner.scope = 'col';
     header.append(corner);
     for (let i = 0; i < count; i++) {
-      const cell = node('th', null, `${laps[i]?.distance ?? ((i + 1) * size)} ${courseUnit(race.pool)}`);
+      const cell = node('th', 'hid-evidence-value', `${laps[i]?.distance ?? ((i + 1) * size)} ${courseUnit(race.pool)}`);
       cell.scope = 'col';
       header.append(cell);
     }
     const body = table.createTBody();
     const rows = [
-      [race.kind === 'Meet' ? 'Official' : 'Recorded', i => clock(splits[i])],
+      [race.kind === 'Meet' ? 'Official' : 'Recorded', i => clock(splits[i]), true],
       ['Lap time', i => sec(laps[i]?.lapTime ?? (Number.isFinite(splits[i]) ? splits[i] - (splits[i - 1] ?? 0) : null))],
       ['Breakout', i => sec(laps[i]?.breakoutSplit)],
       ['Cycles', i => laps[i]?.cycles ?? '—']
     ];
-    for (const [label, value] of rows) {
+    for (const [label, value, recorded] of rows) {
       const row = body.insertRow();
+      if (recorded) row.className = 'hid-evidence-result';
       const caption = node('th', null, label);
       caption.scope = 'row';
       row.append(caption);
-      for (let i = 0; i < count; i++) row.append(node('td', null, value(i)));
+      for (let i = 0; i < count; i++) row.append(node('td', 'hid-evidence-value', value(i)));
     }
     box.tabIndex = 0;
     box.setAttribute('role', 'region');
@@ -143,10 +144,10 @@
     const title = button(race.title, open, 'sc-race-title');
     title.dataset.raceId = race.id;
     const meta = node('span', 'sc-race-meta', describe(race));
-    const resultLine = node('div', 'sc-result-line');
+    const resultLine = node('div', 'sc-result-line hid-evidence-line');
     const time = race.official.finish;
     if (Number.isFinite(time)) {
-      resultLine.append(node('strong', 'sc-clock', clock(time)), node('span', 'sc-muted', race.kind === 'Meet' ? 'Official finish' : 'Practice time'));
+      resultLine.append(node('strong', 'sc-clock hid-evidence-value hid-evidence-result', clock(time)), node('span', 'sc-muted', race.kind === 'Meet' ? 'Official finish' : 'Practice time'));
     } else {
       resultLine.append(node('span', 'sc-muted', race.kind === 'Meet' ? 'No official time' : 'No practice time'));
     }

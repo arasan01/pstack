@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Window Weather — Margin Notes</title>
+<link rel="stylesheet" href="../../../../library/workspace/navigation.css">
 <link rel="stylesheet" href="workspace.css">
 <link rel="stylesheet" href="library.css">
 <link rel="stylesheet" href="layout.css">
@@ -85,9 +86,9 @@
 </header>
 <div id="document-tabs" class="document-tabs" role="tablist" aria-label="Open documents" hidden></div>
 <div id="workbench" class="workbench" role="main" aria-label="Document workbench">
-  <nav id="thumbnails" class="thumbnails" aria-label="Page thumbnails"></nav>
+  <nav id="thumbnails" class="thumbnails hid-nav-scroll hid-nav-stack" aria-label="Page thumbnails"></nav>
   <div class="menu page-context-menu" id="page-context" aria-label="Page thumbnail commands" hidden></div>
-  <nav id="contents" class="contents" aria-label="Table of contents" hidden></nav>
+  <nav id="contents" class="contents hid-nav-scroll" aria-label="Table of contents" hidden></nav>
   <aside id="comments" class="comments" aria-label="Comments &amp; Changes" hidden>
     <header class="pane-title"><strong>Comments &amp; Changes</strong><button id="close-comments" class="plain" aria-label="Close Comments &amp; Changes">×</button></header>
     <div class="comment-list" id="comment-list" aria-label="Comment navigator"></div>
@@ -128,7 +129,7 @@
 </div>
 <dialog id="library-open" class="library-dialog library-browser" aria-labelledby="library-open-title">
   <div class="library-split">
-    <nav id="library-locations" class="library-rail" aria-label="Locations"></nav>
+    <nav id="library-locations" class="library-rail hid-nav-scroll" aria-label="Locations"></nav>
     <div class="library-pane">
       <header class="library-open-head">
         <h2 id="library-open-title">Open</h2>
@@ -150,7 +151,7 @@
 </dialog>
 <dialog id="library-templates" class="library-dialog library-browser" aria-labelledby="library-templates-title">
   <div class="library-split">
-    <nav id="template-categories" class="library-rail" aria-label="Template categories"></nav>
+    <nav id="template-categories" class="library-rail hid-nav-scroll" aria-label="Template categories"></nav>
     <div class="library-pane">
       <h2 id="library-templates-title">Choose a Template</h2>
       <div id="template-gallery" class="template-gallery"></div>

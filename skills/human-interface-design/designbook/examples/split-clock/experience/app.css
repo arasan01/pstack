@@ -109,12 +109,12 @@ button:disabled { cursor: default; opacity: .52; }
 }
 .sc-race-title:hover { color: var(--accent); }
 .sc-race-meta, .sc-race-links { color: var(--muted); font-size: .79rem; }
-.sc-result-line { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 7px; margin-block-start: 4px; font-size: .76rem; }
-.sc-clock { color: #f1f3f7; font-size: 1.11rem; font-variant-numeric: tabular-nums; font-weight: 630; }
+.sc-result-line { --hid-evidence-align: baseline; --hid-evidence-wrap: wrap; --hid-evidence-gap: 2px 7px; margin-block-start: 4px; font-size: .76rem; }
+.sc-clock { --hid-evidence-result-ink: #f1f3f7; font-size: 1.11rem; font-weight: 630; }
 .sc-race-links { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; }
 .sc-race-links .sc-link { min-block-size: 23px; margin-inline-start: -4px; padding: 3px 4px; }
 .sc-lap-scroll { min-inline-size: 0; overflow: auto; border-inline-start: 1px solid #3b3b44; }
-.sc-laps { border-collapse: collapse; inline-size: 100%; min-inline-size: max-content; font-variant-numeric: tabular-nums; font-size: .8rem; }
+.sc-laps { border-collapse: collapse; inline-size: 100%; min-inline-size: max-content; font-size: .8rem; }
 .sc-laps th, .sc-laps td { padding: 4px 10px; border-block-end: 1px solid #30303a; border-inline-end: 1px solid #41414a; }
 .sc-laps th:first-child { text-align: start; position: sticky; inset-inline-start: 0; background: #1c1c21; }
 .sc-laps thead th { white-space: nowrap; color: #e9eaf0; background: #25252c; text-align: end; font-size: .76rem; font-weight: 630; }
@@ -122,7 +122,7 @@ button:disabled { cursor: default; opacity: .52; }
 .sc-laps tbody td { text-align: end; min-inline-size: 59px; }
 .sc-laps tbody tr:last-child :is(th,td) { border-block-end: 0; }
 .sc-laps :is(th,td):last-child { border-inline-end: 0; }
-.sc-laps tbody tr:first-child td { color: #dbeafe; }
+.sc-laps .hid-evidence-result { --hid-evidence-result-ink: #dbeafe; }
 .sc-no-splits { display: inline-grid; place-items: center; height: 100%; padding: 14px; color: var(--muted); }
 .sc-empty { padding: 24px 15px; text-align: center; color: var(--muted); }
 .sc-empty p { margin: 5px 0 8px; }

@@ -387,7 +387,7 @@
   }
 
   function rowStatus(status) {
-    return `<span class="sqn-row-status" data-status="${e(status.category)}">${e(status.label)}</span>`;
+    return `<span class="sqn-row-status hid-worklist-number" data-status="${e(status.category)}">${e(status.label)}</span>`;
   }
 
   function rowMarkup(ticket) {
@@ -403,12 +403,12 @@
     const showStatus = q.active || status.id !== status.category || status.category === 'waiting';
     const until = activeSnoozeDeadline(ticket);
     const deadline = until === null ? null : deadlineFormat.format(until);
-    return `<li class="sqn-conversation${selected ? ' sqn-selected' : ''}${ticket.unread ? ' sqn-unread' : ''}${marked.has(ticket.id) ? ' sqn-marked' : ''}">
-      <label class="sqn-row-mark" title="Select ${e(subject)}"><input type="checkbox" data-n-change="mark" data-id="${e(ticket.id)}" aria-label="Select ${e(subject)} (${e(ticket.id)})" ${marked.has(ticket.id) ? 'checked' : ''}></label>
-      <button type="button" class="sqn-row-button" data-n="open" data-id="${e(ticket.id)}" aria-label="${e(`${name}: ${subject}, ${ticket.id}${showStatus ? `, ${status.label}` : ''}${deadline ? `, Snoozed until ${deadline}` : ''}`)}" ${selected ? 'aria-current="true"' : ''}>
-        <span class="sqn-row-top"><span class="sqn-row-name">${ticket.kind === 'discussion' || ticket.kind === 'task' ? svg(ticket.kind === 'task' ? 'task' : 'comment') : ''}${e(name)}${owner ? `<span class="sqn-row-owner"> › ${e(ticket.owner === 'me' ? 'Me' : owner.name.split(' ')[0])}</span>` : ''}</span><time datetime="${e(ticket.date)}" title="${e(`${timeFormat.format(new Date(ticket.date))}, ${clockFormat.format(new Date(ticket.date))}`)}">${dateLabel(ticket.date)}</time></span>
-        <span class="sqn-row-subject"><span>${highlight(subject)}</span>${showStatus ? rowStatus(status) : ''}</span>
-        <span class="sqn-row-bottom"><span class="sqn-row-preview">${highlight(preview(ticket))}</span>${q.active ? `<span class="sqn-row-inbox" title="${e(ticket.id)}">${e(inboxName(ticket.inbox))}</span>` : tag ? `<span class="sqn-row-tag" data-tone="${/urgent/i.test(tag) ? 'warm' : /vip/i.test(tag) ? 'green' : 'neutral'}">${e(tag)}</span>` : ''}</span>
+    return `<li class="hid-worklist-list-row${selected ? ' hid-worklist-selected' : ''}${ticket.unread ? ' sqn-unread' : ''}${marked.has(ticket.id) ? ' hid-worklist-marked' : ''}">
+      <label class="hid-worklist-mark sqn-row-mark" title="Select ${e(subject)}"><input type="checkbox" data-n-change="mark" data-id="${e(ticket.id)}" aria-label="Select ${e(subject)} (${e(ticket.id)})" ${marked.has(ticket.id) ? 'checked' : ''}></label>
+      <button type="button" class="hid-worklist-action hid-worklist-action-stack" data-n="open" data-id="${e(ticket.id)}" aria-label="${e(`${name}: ${subject}, ${ticket.id}${showStatus ? `, ${status.label}` : ''}${deadline ? `, Snoozed until ${deadline}` : ''}`)}" ${selected ? 'aria-current="true"' : ''}>
+        <span class="hid-worklist-line sqn-row-top"><span class="hid-worklist-ellipsis sqn-row-name">${ticket.kind === 'discussion' || ticket.kind === 'task' ? svg(ticket.kind === 'task' ? 'task' : 'comment') : ''}${e(name)}${owner ? `<span class="sqn-row-owner"> › ${e(ticket.owner === 'me' ? 'Me' : owner.name.split(' ')[0])}</span>` : ''}</span><time class="hid-worklist-number" datetime="${e(ticket.date)}" title="${e(`${timeFormat.format(new Date(ticket.date))}, ${clockFormat.format(new Date(ticket.date))}`)}">${dateLabel(ticket.date)}</time></span>
+        <span class="hid-worklist-line sqn-row-subject"><span class="hid-worklist-ellipsis">${highlight(subject)}</span>${showStatus ? rowStatus(status) : ''}</span>
+        <span class="hid-worklist-line"><span class="hid-worklist-ellipsis sqn-row-preview">${highlight(preview(ticket))}</span>${q.active ? `<span class="hid-worklist-number sqn-row-inbox" title="${e(ticket.id)}">${e(inboxName(ticket.inbox))}</span>` : tag ? `<span class="sqn-row-tag" data-tone="${/urgent/i.test(tag) ? 'warm' : /vip/i.test(tag) ? 'green' : 'neutral'}">${e(tag)}</span>` : ''}</span>
         ${deadline ? `<time class="sqn-row-deadline" datetime="${e(ticket.snooze)}">${svg('clock')} ${e(deadline)}</time>` : ''}
       </button></li>`;
   }
@@ -498,7 +498,7 @@
       ${tabs.length ? `<div class="sqn-list-tabs" aria-label="Ticket status groups">${tabs.map(([id, title]) => `<button type="button" class="sqn-chip" data-n="tab" data-tab="${id}" aria-pressed="${settings.tab === id}">${title}</button>`).join('')}${S.view !== 'later' ? btn('dotsV', 'More status tabs', 'other-tabs') : ''}</div>` : ''}
       ${!q.active && Object.keys(settings.filters).length ? `<div class="sqn-list-chips">${Object.entries(settings.filters).map(([key, value]) => `<button type="button" class="sqn-chip" data-n="remove-filter" data-filter="${key}" aria-label="Remove ${e(filterLabel(defs, key, value))}">${e(filterLabel(defs, key, value))}${svg('close')}</button>`).join('')}</div>` : ''}
       ${count ? `<div class="sqn-bulk"><button type="button" data-n="select-all" title="Select all visible conversations">${count} selected</button>${canUpdate ? btn('person', 'Assign selected conversations', 'bulk-owner') + btn('done', 'Change status of selected conversations', 'bulk-status') : ''}${btn('dots', 'More bulk actions', 'bulk-more')}${btn('close', 'Clear selection', 'clear-selection')}</div>` : ''}
-    </header><div class="sqn-list-scroll">${tickets.length ? `<ul aria-label="${q.active ? 'Search results' : 'Conversations'}">${tickets.map(rowMarkup).join('')}</ul>` : emptyMarkup()}</div>`;
+    </header><div class="hid-worklist-scroll sqn-list-scroll">${tickets.length ? `<ul class="hid-worklist-list" aria-label="${q.active ? 'Search results' : 'Conversations'}">${tickets.map(rowMarkup).join('')}</ul>` : emptyMarkup()}</div>`;
     list.querySelector('.sqn-list-scroll').scrollTop = scrolls.get(listKey) || 0;
   }
 

@@ -90,7 +90,7 @@ Use readable text and background colors for each state. Give the current barcode
 
 Use a blue header and status strip for device context. Use darker blue for available outbound actions and neutral fill for secondary actions. White on the header and primary action fills has calculated contrast of 5.03:1 and 5.82:1, respectively. Give the active grid row blue fill, white text, and a dark 3 px inset at its leading edge. Keep context details in pale blue.
 
-For a rejected scan, put dark red text on pale red with a `#9c2424` leading edge. The CSS text pair calculates to 8.88:1. The successful dock notice uses a different pale fill with a blue `#5687a7` leading rule. Its text names the tote, dock, item, quantity, and next step. Use a 2 px `#171717` focus outline on the scanner, separate from the validation cue. Header controls use an inset white outline. See [device styles](experience/handset.css) (`:focus-visible`, `.wh-header`, `.wh-status`) and [outbound styles](experience/pick-ship.css) (`.out-error`, `.out-dock`, `.out-selected`).
+For a rejected scan, put dark red text on pale red with a `#9c2424` leading edge. The CSS text pair calculates to 8.88:1. The successful dock notice uses a different pale fill with a blue `#5687a7` leading rule. Its text names the tote, dock, item, quantity, and next step. Use a 2 px `#171717` focus outline on the scanner, separate from the validation cue. Header controls use an inset white outline. See [device styles](experience/handset.css) (`:focus-visible`, `.wh-header`, `.wh-status`), [outbound styles](experience/pick-ship.css) (`.out-error`, `.out-dock`), and [worklist styles](../../../library/records/worklists.css) (`.hid-worklist-selected`).
 
 ## Typography
 

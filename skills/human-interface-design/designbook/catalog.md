@@ -7,6 +7,8 @@ Compare one interaction at a time. Start with a local Studio example for the wor
 
 Open [Interface Studio](examples/index.html) from a local checkout to try 37 apps in a shared window system. Use the [application family guide](workspace-families.md) or the [industry exercises](industry-studio.md) to find a workflow. Pocket Home is part of the [Mobile Shell](examples/mobile-shell/DESIGN.md), which has its own specification.
 
+To reuse a control or an assembled work area, open the [component library by task](../library/index.html). Try the preview, then use its source links to copy the files you need.
+
 ## Choose a Studio example for a visual reference
 
 Choose an example by the task and how people carry it out. Open it in [Interface Studio](examples/index.html) at the state where the user identifies a target, acts, or checks the result. Use the example's layout, styling, and behavior where they fit. If an example will not run, choose another runnable example. Use still images as secondary references.

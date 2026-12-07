@@ -40,7 +40,7 @@
 
   function rail(target, names, active, choose) {
     for (const name of names) {
-      const row = button('', () => choose(name));
+      const row = button('', () => choose(name), 'hid-nav-row');
       const glyph = node('span', 'library-glyph');
       glyph.setAttribute('aria-hidden', 'true');
       glyph.innerHTML = `<svg viewBox="0 0 20 20">${icons[name]}</svg>`;

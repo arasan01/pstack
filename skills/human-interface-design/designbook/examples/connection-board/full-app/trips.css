@@ -1,14 +1,21 @@
 #tab-trips{--trip-accent:#c90010;--trip-walk:#0073a4;--trip-rail:#27266d;font-size:15px}
-#tab-trips button{border:0;background:none;color:inherit}
+#tab-trips button{border:0;color:inherit}
+#tab-trips button:where(:not(.hid-segment[aria-pressed=true])){background:none}
 #tab-trips button:focus-visible{outline-offset:-3px}
 #tab-trips svg{display:block;width:22px;height:22px;flex:none}
 #tab-trips h2,#tab-trips h3,#tab-trips p{margin:0}
 #tab-trips h2{font-size:16px}
 #tab-trips button:disabled{opacity:.48}
 #tab-trips .trip-switch{padding:1px 12px 12px;background:var(--red);color:white}
-#tab-trips .trip-switch>div{display:flex;border-radius:24px;background:#b60005;box-shadow:inset 0 1px 4px #8c001360;padding:2px}
-#tab-trips .trip-switch button{flex:1;min-height:41px;border-radius:22px;font-size:14px}
-#tab-trips .trip-switch button[aria-pressed=true]{background:#f00015;box-shadow:0 1px 4px #7c000c55;font-weight:700}
+#tab-trips .trip-switch>div{
+  --hid-toolbar-align: stretch;
+  --hid-segment-flex: 1;
+  --hid-segment-selected-background: #f00015;
+  --hid-segment-selected-font-weight: 700;
+  --hid-segment-selected-shadow: 0 1px 4px #7c000c55;
+  border-radius:24px;background:#b60005;box-shadow:inset 0 1px 4px #8c001360;padding:2px;
+}
+#tab-trips .trip-switch button{min-height:41px;border-radius:22px;font-size:14px}
 #tab-trips .trip-switch button:focus-visible{outline-color:white}
 #tab-trips .trip-list,#tab-trips .trip-form{padding:14px 12px 18px}
 #tab-trips .trip-list>h2,#tab-trips .trip-form>h2{margin:4px 3px 10px}

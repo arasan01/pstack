@@ -14,7 +14,7 @@ A mouse user can point at a small EQ handle without covering the curve. Hover ca
 
 Both EQ editors show 1,250 Hz. The pointer editor lets the user drag the value. In the touch editor, the user can tap a step button and lift their finger to read the new value. On the target device, check that the intended control responds and that one tap produces only one step.
 
-Use the [hit-area principle](../../interface-design-principle-separate-hit-area-from-appearance/SKILL.md) when setting target boundaries. If separate targets do not fit in a dense mixer, show a detail view for the selected channel or offer a touch layout. Keep keyboard activation, visible focus, and a way to enter exact values when users switch input methods.
+Use the [hit-area principle](../SKILL.md#separate-the-hit-area-from-the-appearance) when setting target boundaries. If separate targets do not fit in a dense mixer, show a detail view for the selected channel or offer a touch layout. Keep keyboard activation, visible focus, and a way to enter exact values when users switch input methods.
 
 An earlier mixer study put the narrow fader cap over the meters and included both meter rails in its hit area. In that layout, start a drag on a rail beside the cap and check that only that channel changes. If the bank can scroll, swipe between channels and check that neither fader moves. The [current Monitor Mix specification](../designbook/examples/monitor-mix/DESIGN.md#elevation--depth) uses separate fader and meter zones.
 

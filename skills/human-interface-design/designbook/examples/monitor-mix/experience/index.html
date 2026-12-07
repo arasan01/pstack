@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Harbor Relay · FL Studio</title>
+<link rel="stylesheet" href="../../../../library/media/meter.css">
+<link rel="stylesheet" href="../../../../library/media/fader.css">
 <link rel="stylesheet" href="desktop.css">
 <link rel="stylesheet" href="experience-library.css">
 <link rel="stylesheet" href="experience-arrange.css">
@@ -56,7 +58,7 @@
   </div>
   <div class="status-panel">
     <div class="readout"><output id="time" aria-label="Transport position" aria-live="off">1:01:00</output><span>BAR:BEAT:TICK</span></div>
-    <div class="tool-meter" aria-label="Master output meter"><div><i></i></div><div><i></i></div></div>
+    <div class="tool-meter" aria-label="Master output meter"><div class="hid-meter-lane hid-meter-horizontal hid-meter-stretch"><i class="hid-meter-live"></i></div><div class="hid-meter-lane hid-meter-horizontal hid-meter-stretch"><i class="hid-meter-live"></i></div></div>
     <nav class="views" aria-label="FL Studio windows">
       <button data-open="playlist" aria-label="Playlist" title="Playlist (F5)"><svg><use href="#i-playlist"/></svg></button>
       <button data-open="rack" aria-label="Channel Rack" title="Channel Rack (F6)"><svg><use href="#i-rack"/></svg></button>

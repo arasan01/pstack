@@ -5,7 +5,7 @@
 | Decision | Guide |
 | --- | --- |
 | Understand how an app organizes the task | [Application families](workspace-families.md) and [professional workspaces](pro-workspaces.md) |
-| Decide who owns state, how a component behaves, or how users reach an action | [Principles](../foundations/principles.md), [interaction states](../interaction/states.md), and [component patterns](../components/patterns.md) |
+| Decide who owns state, how a component behaves, or how users reach an action | [Interface design principles](../SKILL.md#interface-design-principles), [interaction states](../interaction/states.md), and [component patterns](../components/patterns.md) |
 | Find why users miss or misread a control | [Findability](../foundations/findability.md), [interaction models](../foundations/interaction-models.md), and [perception](../foundations/perception.md) |
 | Arrange content and controls | [Composition](../visual-design/composition.md), [density](../visual-design/density-direction.md), [type and icons](../visual-design/typography-icons.md), and [visual techniques](../tips/visual.md) |
 | Use color, material, or motion | [Color and contrast](../visual-design/color.md), [material and light](../visual-design/material-light.md), [motion](../visual-design/motion.md), and [visual systems](../visual-design/system.md) |

@@ -137,9 +137,12 @@
 .so-paper h2 { font-size: 1.45rem; font-weight: 500; }
 .so-paper h3 { margin-bottom: 7px; }
 .so-paper .so-closed { color: #a2223b; }
-.so-table-wrap { overflow: auto; }
-.so-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-.so-table th, .so-table td { padding: 8px; border-bottom: 1px solid var(--so-line); text-align: start; vertical-align: top; }
+.so-table {
+  --hid-data-cell-padding: 8px;
+  --hid-data-row-rule: 1px solid var(--so-line);
+  --hid-data-cell-valign: top;
+}
+.so-table th, .so-table td { text-align: start; }
 .so-table th { font-weight: 650; white-space: nowrap; }
 .so-document .so-table th { background: #f3f5f8; border-bottom-color: #8695ab; }
 .so-spread { display: grid; grid-template-columns: repeat(12, minmax(41px, 1fr)); gap: 4px; min-width: 535px; }

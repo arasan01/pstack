@@ -8,7 +8,7 @@ hide: true
 
 ## Set the scope
 
-A review does not authorize production edits. Name the user, task, expected result, and a likely mistake. Read the applicable [principles](../human-interface-design/foundations/principles.md#choose-a-principle-for-the-decision) and [platform and host guides](../human-interface-design/designbook/guide-index.md#platform-and-host-guides). For a redesign, compare the same content, state, size, and input in both versions.
+A review does not authorize production edits. Name the user, task, expected result, and a likely mistake. Read [`skill:human-interface-design`](../human-interface-design/SKILL.md) and the [platform and host guides](../human-interface-design/designbook/guide-index.md#platform-and-host-guides) for the target. For a redesign, compare the same content, state, size, and input in both versions.
 
 ## Perform the checks
 

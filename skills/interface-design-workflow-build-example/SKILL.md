@@ -10,7 +10,7 @@ Choose what readers should learn by using the example. If the brief calls for a 
 
 ## Plan the task
 
-Follow [`skill:interface-design-workflow-design`](../interface-design-workflow-design/SKILL.md) with the example's own `DESIGN.md`. When the brief names another product, use [`skill:interface-design-workflow-study-reference`](../interface-design-workflow-study-reference/SKILL.md) to research that product without changing it.
+Follow the [main design workflow](../human-interface-design/SKILL.md#design-and-build-an-interface) with the example's own `DESIGN.md`. When the brief names another product, use [`skill:interface-design-workflow-study-reference`](../interface-design-workflow-study-reference/SKILL.md) to research that product without changing it.
 
 For a full app, map how users move between workspaces. Let readers start the task, commit a result, and resume after an interruption. List any journeys outside the brief before review. Connect each control to its result. A video trim changes both the picture and the timecode. Cancel restores both.
 

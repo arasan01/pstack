@@ -497,6 +497,38 @@
     ['turnTime', 'Turn/Finish Time', 's'], ['lapTime', 'Lap Time', 's']
   ];
 
+  function labelWithDetail(label, detail) {
+    const content = document.createDocumentFragment();
+    const small = document.createElement('small');
+    small.textContent = detail;
+    content.append(label, small);
+    return content;
+  }
+
+  function lapSelector(row) {
+    const selector = document.createElement('button');
+    selector.type = 'button';
+    selector.dataset.action = 'lap';
+    selector.dataset.focus = `lap-${row.lap}`;
+    selector.dataset.lap = row.lap;
+    selector.setAttribute('aria-pressed', String(row.lap === state.lap));
+    selector.append(labelWithDetail(`${row.distance} ${unitFor(race)}`, `Lap ${row.lap}`));
+    return selector;
+  }
+
+  function lapMeasurement(row, field) {
+    const text = seconds(row[field], field === 'cycles' ? 0 : 2);
+    const estimated = row[field] != null && (['distancePerCycle', 'swimVelocity'].includes(field) || (field === 'underwaterVelocity' && !row.underwaterMeasured));
+    if (!estimated) return text;
+    const content = document.createDocumentFragment();
+    const mark = document.createElement('span');
+    mark.title = 'Estimated from the marked breakout distance and elapsed time';
+    mark.setAttribute('aria-label', 'Estimated');
+    mark.textContent = '≈';
+    content.append(mark, text);
+    return content;
+  }
+
   function renderResults() {
     results.hidden = !state.finalized;
     paceForm.hidden = !(state.finalized && race.id === 'maya-baseline' && state.lap === 3);
@@ -508,11 +540,18 @@
     const finish = state.marks.find(mark => mark.type === 'finish');
     const start = state.marks.find(mark => mark.type === 'start');
     ref('race-times').textContent = `${race.kind === 'Meet' ? 'Official' : 'Practice'} ${clock(race.official.finish, 1)} · Analysis ${clock(start && finish ? finish.time - start.time : null, 1)}${state.dirty ? ' · Unsaved changes' : ''}`;
-    table.innerHTML = `<thead><tr><th scope="col">Lap</th>${fields.map(([, label, unit]) => `<th scope="col">${label}<small>${units[unit] ?? unit}</small></th>`).join('')}</tr></thead><tbody>${laps.map(row => `<tr${row.lap === state.lap ? ' class="sc-active-lap"' : ''}><th scope="row"><button type="button" data-action="lap" data-focus="lap-${row.lap}" data-lap="${row.lap}" aria-pressed="${row.lap === state.lap}">${row.distance} ${unitFor(race)}<small>Lap ${row.lap}</small></button></th>${fields.map(([field]) => {
-      const text = seconds(row[field], field === 'cycles' ? 0 : 2);
-      const estimated = row[field] != null && (['distancePerCycle', 'swimVelocity'].includes(field) || (field === 'underwaterVelocity' && !row.underwaterMeasured));
-      return `<td>${estimated ? '<span title="Estimated from the marked breakout distance and elapsed time" aria-label="Estimated">≈</span>' : ''}${text}</td>`;
-    }).join('')}</tr>`).join('')}</tbody>`;
+    const { body, createRow } = HID.records.recordTable(table, [
+      { title: 'Lap', rowHeader: true, render: lapSelector },
+      ...fields.map(([field, label, unit]) => ({
+        title: labelWithDetail(label, units[unit] ?? unit),
+        render: row => lapMeasurement(row, field),
+      })),
+    ]);
+    body.replaceChildren(...laps.map(lap => {
+      const row = createRow(lap);
+      if (lap.lap === state.lap) row.className = 'sc-active-lap';
+      return row;
+    }));
     const lap = laps.find(row => row.lap === state.lap);
     const hasCrossing = lap && state.crossings[lap.wallId] != null;
     ref('lap-tools').innerHTML = state.mode === 'pro' && lap ? `<span>Lap ${lap.lap} · ${lap.split15 == null ? '15 m not marked' : `${seconds(lap.split15)} s at 15 m`}</span><button type="button" data-action="seek-crossing">${lap.crossing15 == null ? 'Go to lap start' : 'Go to 15 m'}</button><button type="button" data-action="crossing" title="Seek to the frame where the swimmer’s head reaches 15 metres from the starting wall, even in a yards pool.">Update Lap ${lap.lap}’s 15M Value</button>${hasCrossing ? '<button type="button" data-action="clear-crossing">Clear 15 m</button>' : ''}` : '';

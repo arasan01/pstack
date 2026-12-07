@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>West roof · Anchor survey</title>
+  <link rel="stylesheet" href="coordinate-viewport.css">
+  <link rel="stylesheet" href="inspection-view.css">
+  <link rel="stylesheet" href="roof-plan.css">
+  <script defer src="coordinate-viewport.js"></script>
+  <script defer src="inspection-view.js"></script>
+  <script defer src="roof-plan.js"></script>
+</head>
+<body>
+  <main class="roof-workspace">
+    <header class="roof-heading">
+      <div><p>Service access / Sheet R-03</p><h1>West roof · Anchor survey</h1></div>
+      <span>Plan · metres</span>
+    </header>
+    <div class="roof-body">
+      <section class="roof-view" aria-label="Anchor positions on the roof plan">
+        <div class="roof-control-bar">
+          <div class="roof-zoom">
+            <div id="plan-zoom"></div>
+            <output id="zoom-value" aria-label="Zoom scale">100%</output>
+          </div>
+          <button type="button" id="place-anchor" aria-pressed="false">Place on plan</button>
+        </div>
+        <svg id="roof-map" class="hid-coordinate-viewport" viewBox="0 0 800 440" aria-label="Roof survey drawing" role="group" tabindex="0">
+          <defs>
+            <pattern id="roof-grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#e0e7eb"/></pattern>
+            <pattern id="roof-glass" width="17" height="17" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V17" stroke="#afc0c8" stroke-width="2"/></pattern>
+          </defs>
+          <rect width="800" height="440" fill="#f8fbfc"/>
+          <g id="roof-world">
+            <rect width="800" height="440" fill="url(#roof-grid)"/>
+            <g aria-hidden="true">
+              <path d="M100 76H670V346H100Z" fill="#e1ebee" stroke="#617a85" stroke-width="3"/>
+              <path d="M114 91H655V332H114Z" fill="#edf3f4" stroke="#a8bac1"/>
+              <path d="M186 91V332M300 91V332M414 91V332M528 91V332M604 91V332" fill="none" stroke="#b9cbd0"/>
+              <path d="M114 270H655" fill="none" stroke="#6f9699" stroke-dasharray="5 5"/>
+              <rect x="243" y="123" width="300" height="59" rx="2" fill="url(#roof-glass)" stroke="#6f8995"/>
+              <text x="393" y="158" text-anchor="middle" class="roof-outline-label">Clerestory glazing</text>
+              <path d="M604 298H655V332H604Z" fill="#c7d9de" stroke="#809ba6"/>
+              <text x="627" y="319" text-anchor="middle" class="roof-fine-label">Hatch</text>
+              <text x="121" y="295" class="roof-fine-label">Maintenance route</text>
+            </g>
+            <g id="roof-draft" hidden aria-hidden="true"><circle r="11" fill="none" stroke="#1c6572" stroke-width="2" stroke-dasharray="4 2"/></g>
+            <g data-anchor="A-04" role="button" tabindex="0" aria-label="A-04 · North bracket" aria-pressed="true"><circle r="18" class="roof-hit"/><circle r="8" class="roof-mark"/><text x="13" y="4">A-04</text></g>
+            <g data-anchor="A-07" role="button" tabindex="0" aria-label="A-07 · Centre bracket" aria-pressed="false"><circle r="18" class="roof-hit"/><circle r="8" class="roof-mark"/><text x="13" y="4">A-07</text></g>
+            <g data-anchor="A-09" role="button" tabindex="0" aria-label="A-09 · Hatch bracket" aria-pressed="false"><circle r="18" class="roof-hit"/><circle r="8" class="roof-mark"/><text x="13" y="4">A-09</text></g>
+          </g>
+          <g aria-hidden="true" pointer-events="none">
+            <rect id="roof-scale-bg" x="15" y="385" width="138" height="39" rx="3" fill="#f8fbfc" fill-opacity=".93"/>
+            <path id="roof-scale-line" d="M25 400h100m-100-5v10m50-10v10m50-10v10" fill="none" stroke="#334c57"/>
+            <text x="25" y="418" class="roof-fine-label">0</text>
+            <text id="roof-scale-label" x="125" y="418" text-anchor="middle" class="roof-fine-label">2.5 m</text>
+            <rect x="747" y="16" width="36" height="64" rx="3" fill="#f8fbfc" fill-opacity=".93"/>
+            <path d="M765 60V25m-7 12 7-12 7 12" fill="none" stroke="#334c57" stroke-width="2"/>
+            <text x="765" y="74" text-anchor="middle" class="roof-fine-label">N</text>
+          </g>
+        </svg>
+      </section>
+      <aside class="roof-inspector" aria-labelledby="anchor-name">
+        <p class="roof-kicker">Anchor position</p>
+        <h2 id="anchor-name">A-04 · North bracket</h2>
+        <p id="anchor-detail">West of the glazing · route side</p>
+        <form id="anchor-editor">
+          <label for="anchor-east">East <span>m</span></label>
+          <input id="anchor-east" name="east" type="number" min="0" max="14.25" step="0.05" required>
+          <label for="anchor-north">North <span>m</span></label>
+          <input id="anchor-north" name="north" type="number" min="0" max="6.75" step="0.05" required>
+          <div class="roof-buttons roof-edit-actions">
+            <button type="submit" id="save-anchor" disabled>Apply position</button>
+            <button type="button" id="discard-anchor" disabled>Discard</button>
+          </div>
+        </form>
+        <button type="button" id="undo-anchor" disabled>Undo position change</button>
+        <p id="anchor-status" role="status"></p>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Workspace components · Interface design library</title>
+  <link rel="stylesheet" href="window.css">
+  <link rel="stylesheet" href="panes.css">
+  <link rel="stylesheet" href="tabs.css">
+  <link rel="stylesheet" href="toolbar.css">
+  <link rel="stylesheet" href="navigation.css">
+  <link rel="stylesheet" href="tree.css">
+  <link rel="stylesheet" href="gallery.css">
+  <script defer src="window.js"></script>
+  <script defer src="panes.js"></script>
+  <script defer src="gallery.js"></script>
+</head>
+<body>
+<main class="library">
+  <header class="index-head">
+    <h1>Workspace components</h1>
+    <p>Copy the HTML and linked files you need. Keep their relative paths. Change the code in your project and open it directly in your browser.</p>
+    <nav aria-label="Workspace components"><a href="#window">Window</a><a href="#panes">Panes</a><a href="#tabs">Tabs</a><a href="#toolbar">Toolbar</a><a href="#navigation">Navigation</a><a href="#tree">Tree</a><a href="#intake">Intake block</a><a href="#document-workbench">Document workbench</a><a href="#resolve-file-conflict">File Bay</a><a href="#keep-a-chat-draft">Channel Chat</a><a href="#return-tv-focus">Orbit TV</a></nav>
+  </header>
+
+  <section id="window" class="specimen">
+    <h2>Window move and resize</h2>
+    <div class="window-stage" id="window-stage">
+      <article class="hid-window demo-window" aria-labelledby="sample-title">
+        <header class="hid-window-title demo-title"><strong id="sample-title">North saddle</strong><button type="button" data-adjust="move">Move</button><button type="button" data-adjust="resize">Resize</button></header>
+        <div class="hid-window-body demo-body"><p>Wind monitor</p><strong>8.4 <small>m/s</small></strong></div>
+      </article>
+    </div>
+    <p class="instructions">Drag the title or a window edge. Or choose Move or Resize, use the arrows, then press Enter to keep the change or Escape to restore it.</p>
+    <p class="sources"><a href="window.css">window.css</a> · <a href="window.js">window.js</a> · <a href="gallery.css">gallery.css</a> (optional specimen styles) · <a href="gallery.js">gallery.js</a> (<code>windowSpecimen</code> setup) · <a href="../../designbook/examples/index.html#app=file-bay">Try a Studio window</a></p>
+    <details><summary>Copy the HTML and connect the window</summary><pre><code>&lt;div id="window-stage" class="window-stage"&gt;
+  &lt;article class="hid-window demo-window" aria-labelledby="sample-title"&gt;
+    &lt;header class="hid-window-title demo-title"&gt;
+      &lt;strong id="sample-title"&gt;North saddle&lt;/strong&gt;
+      &lt;button type="button" data-adjust="move"&gt;Move&lt;/button&gt;
+      &lt;button type="button" data-adjust="resize"&gt;Resize&lt;/button&gt;
+    &lt;/header&gt;
+    &lt;div class="hid-window-body demo-body"&gt;&lt;p&gt;Wind monitor&lt;/p&gt;&lt;/div&gt;
+  &lt;/article&gt;
+&lt;/div&gt;</code></pre><p>Make the stage a positioned containing block. Load <code>window.css</code> and the classic script <code>window.js</code>. In <code>gallery.js</code>, copy only the <code>windowSpecimen</code> function and call it with the stage after the HTML loads. <code>HID.workspace.createWindowAdjustments({ bounds, read, write })</code> controls the geometry of the caller’s window object. <code>HID.workspace.mountWindowHandles(node, onPointerDown)</code> adds the eight resize targets. Neither owns your window list or content.</p></details>
+  </section>
+
+  <section id="panes" class="specimen">
+    <h2>Resizable panes</h2>
+    <div class="pane-stage" id="pane-stage">
+      <aside id="pane-inspection" class="hid-pane demo-pane"><strong>Station log</strong><p>08:42 · Mast 2 removed</p><p>08:57 · Replacement staged</p></aside>
+      <div class="hid-pane-separator demo-seam" role="separator" tabindex="0" aria-orientation="vertical" aria-controls="pane-inspection" aria-label="Station log width"></div>
+      <section class="hid-pane demo-pane"><strong>North saddle</strong><p>Inspection postponed until 11:30.</p></section>
+    </div>
+    <p class="instructions">Drag the seam or focus it and press Left or Right. Home and End go to the smallest and largest width.</p>
+    <p class="sources"><a href="panes.css">panes.css</a> · <a href="panes.js">panes.js</a> · <a href="gallery.css">gallery.css</a> (optional specimen styles) · <a href="gallery.js">gallery.js</a> (<code>paneSpecimen</code> setup) · <a href="../../designbook/examples/index.html#app=editor-workspace">Editor Workspace</a></p>
+    <details><summary>Copy the HTML and connect the separator</summary><pre><code>&lt;div class="pane-stage" id="pane-stage"&gt;
+  &lt;aside id="pane-inspection" class="hid-pane demo-pane"&gt;Station log&lt;/aside&gt;
+  &lt;div class="hid-pane-separator demo-seam" role="separator" tabindex="0"
+    aria-orientation="vertical" aria-controls="pane-inspection"
+    aria-label="Station log width"&gt;&lt;/div&gt;
+  &lt;section class="hid-pane demo-pane"&gt;North saddle&lt;/section&gt;
+&lt;/div&gt;</code></pre><p>Load <code>panes.css</code> and <code>panes.js</code>. Copy just <code>paneSpecimen</code> from <code>gallery.js</code> and call it with the root. <code>HID.workspace.bindPointerDrag(handle, { start, move, end, cancel, lost })</code> tracks the pointer; the value returned by <code>start(event)</code> is passed to later callbacks. Return <code>undefined</code> to decline the drag. The caller chooses widths, updates the separator’s ARIA range, and handles its keyboard commands. <code>end</code>, <code>cancel</code>, and <code>lost</code> are optional.</p></details>
+  </section>
+
+  <section id="tabs" class="specimen">
+    <h2>Scrollable tab rail</h2>
+    <div class="tab-stage" id="tab-stage">
+      <div class="hid-tab-rail demo-tabs" role="tablist" aria-label="Weather readings">
+        <span class="hid-tab"><button class="hid-tab-trigger" id="temperature-tab" type="button" role="tab" aria-selected="true" aria-controls="temperature"><span class="hid-tab-label">Air temperature</span></button></span>
+        <span class="hid-tab"><button class="hid-tab-trigger" id="humidity-tab" type="button" role="tab" aria-selected="false" aria-controls="humidity" tabindex="-1"><span class="hid-tab-label">Relative humidity</span></button></span>
+      </div>
+      <div id="temperature" role="tabpanel" aria-labelledby="temperature-tab" tabindex="0">4.3 °C at 08:46</div>
+      <div id="humidity" role="tabpanel" aria-labelledby="humidity-tab" tabindex="0" hidden>76% at 08:46</div>
+    </div>
+    <p class="instructions">Choose another reading with a click or the arrow keys. Focus and selection move together in this specimen.</p>
+    <p class="sources"><a href="tabs.css">tabs.css</a> · <a href="gallery.css">gallery.css</a> (optional specimen styles) · <a href="gallery.js">gallery.js</a> (optional <code>tabSpecimen</code> behavior) · <a href="../../designbook/examples/index.html#app=project-workspace">Project Workspace</a> · <a href="../../designbook/examples/index.html#app=editor-workspace">Editor Workspace</a></p>
+    <details><summary>Copy a tab and its panel</summary><pre><code>&lt;div class="hid-tab-rail" role="tablist" aria-label="Weather readings"&gt;
+  &lt;span class="hid-tab"&gt;
+    &lt;button class="hid-tab-trigger" id="temperature-tab" type="button" role="tab"
+      aria-selected="true" aria-controls="temperature"&gt;
+      &lt;span class="hid-tab-label"&gt;Air temperature&lt;/span&gt;
+    &lt;/button&gt;
+  &lt;/span&gt;
+&lt;/div&gt;
+&lt;div id="temperature" role="tabpanel" aria-labelledby="temperature-tab" tabindex="0"&gt;4.3 °C&lt;/div&gt;</code></pre><p>Load only <code>tabs.css</code> to get the rail and label overflow. Repeat the tab/panel pair with different IDs. If you need the example keyboard behavior, copy <code>tabSpecimen</code> and call it with a root containing the tabs and panels. The CSS does not manage selection or keep a document history.</p></details>
+  </section>
+
+  <section id="toolbar" class="specimen">
+    <h2>Toolbar and segmented choices</h2>
+    <div class="choice-stage" id="choice-stage">
+      <div class="hid-toolbar hid-segments" role="group" aria-label="Wind unit">
+        <button class="hid-segment" type="button" aria-pressed="true" data-reading="8.4 meters per second">m/s</button>
+        <button class="hid-segment" type="button" aria-pressed="false" data-reading="30.2 kilometers per hour">km/h</button>
+      </div>
+      <output aria-live="polite">8.4 meters per second</output>
+    </div>
+    <p class="instructions">Choose a unit. The reading changes without changing the measurement.</p>
+    <p class="sources"><a href="toolbar.css">toolbar.css</a> · <a href="gallery.css">gallery.css</a> (optional specimen styles) · <a href="gallery.js">gallery.js</a> (optional <code>toolbarSpecimen</code> behavior) · <a href="../../designbook/examples/index.html#app=file-bay">File Bay</a> · <a href="../../designbook/examples/index.html#app=connection-board">Connection Board</a></p>
+    <details><summary>Copy the controls</summary><pre><code>&lt;div class="hid-toolbar hid-segments" role="group" aria-label="Wind unit"&gt;
+  &lt;button class="hid-segment" type="button" aria-pressed="true"&gt;m/s&lt;/button&gt;
+  &lt;button class="hid-segment" type="button" aria-pressed="false"&gt;km/h&lt;/button&gt;
+&lt;/div&gt;</code></pre><p>Load <code>toolbar.css</code>. No component script is required. Your app sets <code>aria-pressed</code> on the chosen control. Set <code>--hid-segment-flex: 1 1 0</code> for equal widths, and <code>--hid-segment-selected-background</code> and <code>--hid-segment-selected-color</code> to suit the work area.</p></details>
+  </section>
+
+  <section id="navigation" class="specimen">
+    <h2>Navigation rail</h2>
+    <div class="rail-stage" id="rail-stage">
+      <nav class="hid-nav-scroll hid-nav-stack" aria-label="Stations">
+        <button class="hid-nav-row" type="button" aria-current="true" data-station="Wind at 8.4 m/s">North saddle</button>
+        <button class="hid-nav-row" type="button" aria-current="false" data-station="Wind at 4.2 m/s">East ridge</button>
+        <button class="hid-nav-row" type="button" aria-current="false" data-station="Wind at 1.8 m/s">Upper basin</button>
+      </nav>
+      <output aria-live="polite">Wind at 8.4 m/s</output>
+    </div>
+    <p class="instructions">Choose a station to see its reading. Navigation does not alter the measurement.</p>
+    <p class="sources"><a href="navigation.css">navigation.css</a> · <a href="gallery.css">gallery.css</a> (optional specimen styles) · <a href="gallery.js">gallery.js</a> (optional <code>navigationSpecimen</code> behavior) · <a href="../../designbook/examples/index.html#app=channel-chat">Channel Chat</a> · <a href="../../designbook/examples/index.html#app=margin-notes">Margin Notes</a></p>
+    <details><summary>Copy the navigation HTML</summary><pre><code>&lt;nav class="hid-nav-scroll hid-nav-stack" aria-label="Stations"&gt;
+  &lt;button class="hid-nav-row" type="button" aria-current="true"&gt;North saddle&lt;/button&gt;
+  &lt;button class="hid-nav-row" type="button" aria-current="false"&gt;East ridge&lt;/button&gt;
+&lt;/nav&gt;</code></pre><p>Load only <code>navigation.css</code>. The parent supplies the rail’s available height. Update <code>aria-current</code> when the destination changes, and define its highlight in your theme. Buttons support Enter and Space without a component script.</p></details>
+  </section>
+
+  <section id="tree" class="specimen">
+    <h2>Disclosure tree</h2>
+    <div class="tree-stage">
+      <details open>
+        <summary class="hid-tree-row">North saddle</summary>
+        <details>
+          <summary class="hid-tree-row" style="--hid-tree-depth: 1">Mast 2</summary>
+          <div class="hid-tree-row" style="--hid-tree-depth: 2">Cup anemometer · WS-204</div>
+        </details>
+        <div class="hid-tree-row" style="--hid-tree-depth: 1">Weather shelter · WS-108</div>
+      </details>
+    </div>
+    <p class="instructions">Focus Mast 2 and press Enter or Space to disclose the instrument without changing another branch.</p>
+    <p class="sources"><a href="tree.css">tree.css</a> · <a href="gallery.css">gallery.css</a> (optional specimen styles) · <a href="../../designbook/examples/index.html#app=editor-workspace">Editor Workspace</a> · <a href="../../designbook/examples/index.html#app=project-workspace">Project Workspace</a></p>
+    <details><summary>Copy the tree HTML</summary><pre><code>&lt;details&gt;
+  &lt;summary class="hid-tree-row"&gt;Mast 2&lt;/summary&gt;
+  &lt;div class="hid-tree-row" style="--hid-tree-depth: 1"&gt;Cup anemometer · WS-204&lt;/div&gt;
+&lt;/details&gt;</code></pre><p>Load only <code>tree.css</code>. Set <code>--hid-tree-depth</code> on each row, <code>--hid-tree-step</code> for the level spacing, and <code>--hid-tree-inset</code> for the leading inset. Native details own disclosure in this specimen. The source apps use their own buttons and data for expansion.</p></details>
+  </section>
+
+  <section id="intake" class="specimen">
+    <h2>Instrument intake workspace</h2>
+    <iframe class="intake-preview" src="intake.html" title="Field station intake workspace"></iframe>
+    <p class="instructions">Compare consecutive returns with the same name, open Field condition, and check in only the selected instrument. Undo restores that instrument to Waiting.</p>
+    <p class="sources"><a href="intake.html">Open intake.html alone</a> · <a href="intake.css">intake.css</a> · <a href="intake.js">intake.js</a> · <a href="panes.css">panes.css</a> · <a href="panes.js">panes.js</a> · <a href="tabs.css">tabs.css</a> · <a href="toolbar.css">toolbar.css</a> · <a href="navigation.css">navigation.css</a></p>
+    <p>Copy the eight files above into one folder and open <code>intake.html</code>. Nothing else in the library is needed. The instruments and check-in state belong to the block’s <code>intake.js</code>, not to the pane, rail, or toolbar components.</p>
+  </section>
+  <section id="document-workbench" class="specimen">
+    <h2>Document workbench</h2>
+    <iframe class="document-workbench-preview" src="../../designbook/examples/editor-workspace/index.html" title="Editor Workspace"></iframe>
+    <p class="instructions">Edit <code>src/map/overlay.js</code> and choose <strong>Split Editor</strong>. In the second group, use <strong>Quick Open</strong> to open <code>src/ui/status.js</code>. Use <strong>Search</strong> to jump to a match for <code>freshnessLabel</code>, then return to the <code>overlay.js</code> tab to resume the draft at its previous position.</p>
+    <p>To return from a symbol reference, place the caret inside <code>freshnessLabel</code> in <code>overlay.js</code> and run <strong>Find All References</strong> (Shift+F12). Select the match in <code>status.js</code>, choose <strong>Open Reference</strong>, then choose <strong>Return to Origin</strong>.</p>
+    <p>Use the editor’s native Undo shortcut while editing. To undo a workspace search replacement after switching tabs, return to Search and choose <strong>Undo Replace</strong>.</p>
+    <details><summary>Copy the block source</summary>
+      <p>Copy the 26 files below into a folder of your choice. Preserve the three directory paths, then open <code>designbook/examples/editor-workspace/index.html</code> with <code>file://</code>. The preview uses the same files.</p>
+      <ul>
+        <li><code>designbook/examples/editor-workspace/</code>:
+          <a href="../../designbook/examples/editor-workspace/index.html">index.html</a>;
+          <a href="../../designbook/examples/editor-workspace/workspace.css">workspace.css</a>,
+          <a href="../../designbook/examples/editor-workspace/runtime.css">runtime.css</a>,
+          <a href="../../designbook/examples/editor-workspace/tools.css">tools.css</a>,
+          <a href="../../designbook/examples/editor-workspace/terminal.css">terminal.css</a>,
+          <a href="../../designbook/examples/editor-workspace/chat.css">chat.css</a>,
+          <a href="../../designbook/examples/editor-workspace/search.css">search.css</a>,
+          <a href="../../designbook/examples/editor-workspace/scm.css">scm.css</a>,
+          <a href="../../designbook/examples/editor-workspace/navigation.css">navigation.css</a>;
+          <a href="../../designbook/examples/editor-workspace/wayline.js">wayline.js</a>,
+          <a href="../../designbook/examples/editor-workspace/files.js">files.js</a>,
+          <a href="../../designbook/examples/editor-workspace/workspace.js">workspace.js</a>,
+          <a href="../../designbook/examples/editor-workspace/workbench.js">workbench.js</a>,
+          <a href="../../designbook/examples/editor-workspace/runtime.js">runtime.js</a>,
+          <a href="../../designbook/examples/editor-workspace/tools.js">tools.js</a>,
+          <a href="../../designbook/examples/editor-workspace/terminal.js">terminal.js</a>,
+          <a href="../../designbook/examples/editor-workspace/chat.js">chat.js</a>,
+          <a href="../../designbook/examples/editor-workspace/search.js">search.js</a>,
+          <a href="../../designbook/examples/editor-workspace/scm.js">scm.js</a>,
+          <a href="../../designbook/examples/editor-workspace/navigation.js">navigation.js</a>,
+          <a href="../../designbook/examples/editor-workspace/studio.js">studio.js</a>.
+        </li>
+        <li><code>designbook/examples/studio/</code>: <a href="../../designbook/examples/studio/app-bridge.js">app-bridge.js</a>.</li>
+        <li><code>library/workspace/</code>: <a href="panes.css">panes.css</a>, <a href="panes.js">panes.js</a>, <a href="tabs.css">tabs.css</a>, and <a href="tree.css">tree.css</a>.</li>
+      </ul>
+      <p><code>wayline.js</code> supplies the sample project. <code>workspace.js</code> owns document buffers, tabs, and editor positions. <code>search.js</code> owns search results and replacement history. Saving updates the example’s working files in memory; it does not write to the copied source files.</p>
+    </details>
+    <p class="sources">Studio references: <a href="../../designbook/examples/index.html#app=editor-workspace">Editor Workspace</a> · <a href="../../designbook/examples/index.html#app=project-workspace">Project Workspace</a></p>
+  </section>
+
+  <section id="resolve-file-conflict" class="specimen">
+    <h2>File Bay · Keep both files</h2>
+    <p class="sources"><a href="../../designbook/examples/file-bay/full-app/index.html" target="_blank" rel="noopener">Open File Bay in a new tab</a></p>
+    <iframe class="document-workbench-preview" loading="lazy" src="../../designbook/examples/file-bay/full-app/index.html" title="File Bay file manager"></iframe>
+    <ol class="instructions">
+      <li>Open <strong>Project</strong> in Favorites. Select <strong>Mix.wav</strong> and choose <strong>Edit → Copy</strong>.</li>
+      <li>Open <strong>Delivery</strong> and choose <strong>Edit → Paste Item</strong>. The comparison shows 160,044 bytes for the existing Delivery file and 192,044 bytes for the incoming Project file. Choose <strong>Stop</strong> to leave Delivery unchanged.</li>
+      <li>Choose <strong>Edit → Paste Item</strong> again. Try <code>Mix.wav</code> under <strong>Name of the copy</strong> and choose <strong>Keep Both</strong>. The dialog rejects the duplicate name. Change it to <code>Bridge Revision.wav</code>, then choose <strong>Keep Both</strong> again. Delivery now contains both names.</li>
+      <li>Choose <strong>Edit → Undo Copy</strong>. Only <strong>Bridge Revision.wav</strong> disappears. <strong>Mix.wav</strong> stays in both Delivery and Project.</li>
+    </ol>
+    <details>
+      <summary>Copy the runnable files</summary>
+      <p>Preserve the paths below under a new folder. Open <code>designbook/examples/file-bay/full-app/index.html</code> with <code>file://</code>.</p>
+      <ul>
+        <li><code>designbook/examples/file-bay/full-app/</code>:
+          <a href="../../designbook/examples/file-bay/full-app/index.html">index.html</a>,
+          <a href="../../designbook/examples/file-bay/full-app/finder.css">finder.css</a>,
+          <a href="../../designbook/examples/file-bay/full-app/nav.css">nav.css</a>,
+          <a href="../../designbook/examples/file-bay/full-app/inspect.css">inspect.css</a>,
+          <a href="../../designbook/examples/file-bay/full-app/operations.css">operations.css</a>,
+          <a href="../../designbook/examples/file-bay/full-app/objects.js">objects.js</a>,
+          <a href="../../designbook/examples/file-bay/full-app/navigation.js">navigation.js</a>,
+          <a href="../../designbook/examples/file-bay/full-app/inspection.js">inspection.js</a>, and
+          <a href="../../designbook/examples/file-bay/full-app/app.js">app.js</a>.
+        </li>
+        <li><code>designbook/examples/file-bay/full-app/assets/</code>:
+          <a href="../../designbook/examples/file-bay/full-app/assets/project.wav">project.wav</a> and
+          <a href="../../designbook/examples/file-bay/full-app/assets/delivery.wav">delivery.wav</a>.
+        </li>
+        <li><code>library/workspace/</code>: <a href="toolbar.css">toolbar.css</a> and <a href="panes.js">panes.js</a>.</li>
+      </ul>
+      <p>Change the sample folders, files, and metadata in <code>objects.js</code>. Its <code>conflict()</code> and <code>transfer()</code> functions control the decision and commit. <code>transaction()</code> records changes for Undo. <code>app.js</code> binds the Edit menu and shortcuts. The commands change only the example's file records, not files on your device.</p>
+    </details>
+  </section>
+
+  <section id="keep-a-chat-draft" class="specimen">
+    <h2>Channel Chat · Keep a draft across channels</h2>
+    <p class="sources"><a href="../../designbook/examples/channel-chat/experience/index.html" target="_blank" rel="noopener">Open Channel Chat in a new tab</a></p>
+    <iframe class="document-workbench-preview" loading="lazy" src="../../designbook/examples/channel-chat/experience/index.html" title="Channel Chat workspace" allow="display-capture 'none'; camera 'none'; microphone 'none'"></iframe>
+    <p>Use the example's local preview only. It animates a sample proof without capturing your display, using an account, or contacting a service.</p>
+    <ol class="instructions">
+      <li>In <strong>Lantern Workshop</strong>, type <code>Check ochre pass before blue</code> in <strong>#workbench</strong> without sending it. Place the caret after <code>Check </code>. If the sidebar is hidden, open <strong>Conversations</strong> first.</li>
+      <li>Select <strong>Lounge</strong> to join the local call. Choose <strong>Share Your Screen</strong>, then select <strong>Proof board</strong> under <strong>Applications</strong>. Press Escape to close the picker without starting a preview. The call stays connected and focus returns to <strong>Share Your Screen</strong>.</li>
+      <li>Reopen the picker, select <strong>Proof board</strong>, and choose <strong>Start local preview</strong>. Open <strong>#notices</strong>. The preview stays visible, but the draft does not follow you into <strong>#notices</strong>.</li>
+      <li>Use the app's <strong>Back</strong> button twice to revisit <strong>Lounge</strong> and then <strong>#workbench</strong>. Check the draft, input focus, and caret position. Opening <strong>#workbench</strong> directly from the sidebar restores the text, but not the caret.</li>
+      <li>Choose <strong>Stop screen share preview</strong> on the floating preview. <strong>Voice Connected</strong> remains, and the draft is focused. Type <code>the </code> without clicking the input again to check where typing resumes.</li>
+    </ol>
+    <details>
+      <summary>Copy the runnable files</summary>
+      <p>Preserve the paths below under a new folder. Open <code>designbook/examples/channel-chat/experience/index.html</code> with <code>file://</code>. The proof artwork and call samples come from the scripts.</p>
+      <ul>
+        <li><code>designbook/examples/channel-chat/experience/</code>:
+          <a href="../../designbook/examples/channel-chat/experience/index.html">index.html</a>;
+          <a href="../../designbook/examples/channel-chat/experience/chat.css">chat.css</a>,
+          <a href="../../designbook/examples/channel-chat/experience/server-spaces.css">server-spaces.css</a>,
+          <a href="../../designbook/examples/channel-chat/experience/local-share.css">local-share.css</a>,
+          <a href="../../designbook/examples/channel-chat/experience/people-search.css">people-search.css</a>,
+          <a href="../../designbook/examples/channel-chat/experience/personal-catalog.css">personal-catalog.css</a>,
+          <a href="../../designbook/examples/channel-chat/experience/preferences.css">preferences.css</a>,
+          <a href="../../designbook/examples/channel-chat/experience/membership.css">membership.css</a>,
+          <a href="../../designbook/examples/channel-chat/experience/discover-library.css">discover-library.css</a>,
+          <a href="../../designbook/examples/channel-chat/experience/community-access.css">community-access.css</a>,
+          <a href="../../designbook/examples/channel-chat/experience/moderation.css">moderation.css</a>,
+          <a href="../../designbook/examples/channel-chat/experience/events.css">events.css</a>,
+          <a href="../../designbook/examples/channel-chat/experience/composer-extras.css">composer-extras.css</a>, and
+          <a href="../../designbook/examples/channel-chat/experience/group-dm.css">group-dm.css</a>.
+        </li>
+        <li><code>designbook/examples/channel-chat/experience/</code> scripts:
+          <a href="../../designbook/examples/channel-chat/experience/icons.js">icons.js</a>,
+          <a href="../../designbook/examples/channel-chat/experience/community.js">community.js</a>,
+          <a href="../../designbook/examples/channel-chat/experience/chat.js">chat.js</a>,
+          <a href="../../designbook/examples/channel-chat/experience/local-audio.js">local-audio.js</a>,
+          <a href="../../designbook/examples/channel-chat/experience/local-share.js">local-share.js</a>,
+          <a href="../../designbook/examples/channel-chat/experience/server-spaces.js">server-spaces.js</a>,
+          <a href="../../designbook/examples/channel-chat/experience/people-search.js">people-search.js</a>,
+          <a href="../../designbook/examples/channel-chat/experience/personal-catalog.js">personal-catalog.js</a>,
+          <a href="../../designbook/examples/channel-chat/experience/preferences.js">preferences.js</a>,
+          <a href="../../designbook/examples/channel-chat/experience/membership.js">membership.js</a>,
+          <a href="../../designbook/examples/channel-chat/experience/discover-library.js">discover-library.js</a>,
+          <a href="../../designbook/examples/channel-chat/experience/community-access.js">community-access.js</a>,
+          <a href="../../designbook/examples/channel-chat/experience/moderation.js">moderation.js</a>,
+          <a href="../../designbook/examples/channel-chat/experience/events.js">events.js</a>,
+          <a href="../../designbook/examples/channel-chat/experience/composer-extras.js">composer-extras.js</a>,
+          <a href="../../designbook/examples/channel-chat/experience/group-dm.js">group-dm.js</a>,
+          <a href="../../designbook/examples/channel-chat/experience/navigation-controls.js">navigation-controls.js</a>, and
+          <a href="../../designbook/examples/channel-chat/experience/studio.js">studio.js</a>.
+        </li>
+        <li><code>library/workspace/</code>: <a href="navigation.css">navigation.css</a> and <a href="panes.js">panes.js</a>.</li>
+      </ul>
+      <p>Edit the sample rooms and messages in <code>community.js</code>. <code>chat.js</code> keys draft text and selection by participant and room. <code>server-spaces.js</code> keeps the Lounge session and preview source separate from the active room. Change the animated proof in <code>local-share.js</code>. Drafts survive channel changes, not a reload.</p>
+    </details>
+  </section>
+
+  <section id="return-tv-focus" class="specimen">
+    <h2>Orbit TV · Return to the same card</h2>
+    <p class="sources"><a href="../../designbook/examples/orbit-tv/full-app/index.html" target="_blank" rel="noopener">Open Orbit TV in a new tab</a></p>
+    <iframe class="document-workbench-preview" loading="lazy" src="../../designbook/examples/orbit-tv/full-app/index.html" title="Orbit TV launcher"></iframe>
+    <ol class="instructions">
+      <li>Use the new tab for the keyboard walkthrough. From <strong>Bracken</strong>, press Right to reach <strong>Folio</strong>. Press Enter to open <strong>Photo albums</strong>, then Enter again to open <strong>Along the Coast</strong>.</li>
+      <li>Press Escape once. Focus returns to <strong>Along the Coast</strong>. Press Escape again and check for the focus ring on <strong>Folio</strong>, not on <strong>Bracken</strong>.</li>
+      <li>Press Left, then Down twice to reach <strong>Pelagic</strong> in <strong>Watch Next</strong>. Press Enter to open it at 0:12 on a fresh copy. If playback is paused, press Enter on <strong>Play</strong>.</li>
+      <li>Play past 0:12 without finishing the video. Press Enter on <strong>Pause</strong>, then press Escape. Check the updated time on the same card. Press Enter again to resume at the updated time rather than at the beginning.</li>
+    </ol>
+    <details>
+      <summary>Copy the runnable files</summary>
+      <p>Preserve the paths below under a new folder. Open <code>designbook/examples/orbit-tv/full-app/index.html</code> with <code>file://</code>.</p>
+      <ul>
+        <li><code>designbook/examples/orbit-tv/full-app/</code>:
+          <a href="../../designbook/examples/orbit-tv/full-app/index.html">index.html</a>;
+          <a href="../../designbook/examples/orbit-tv/full-app/home.css">home.css</a>,
+          <a href="../../designbook/examples/orbit-tv/full-app/apps.css">apps.css</a>,
+          <a href="../../designbook/examples/orbit-tv/full-app/settings.css">settings.css</a>,
+          <a href="../../designbook/examples/orbit-tv/full-app/appearance.css">appearance.css</a>;
+          <a href="../../designbook/examples/orbit-tv/full-app/model.js">model.js</a>,
+          <a href="../../designbook/examples/orbit-tv/full-app/host-lifecycle.js">host-lifecycle.js</a>,
+          <a href="../../designbook/examples/orbit-tv/full-app/shell.js">shell.js</a>,
+          <a href="../../designbook/examples/orbit-tv/full-app/home.js">home.js</a>,
+          <a href="../../designbook/examples/orbit-tv/full-app/apps.js">apps.js</a>,
+          <a href="../../designbook/examples/orbit-tv/full-app/settings.js">settings.js</a>, and
+          <a href="../../designbook/examples/orbit-tv/full-app/appearance.js">appearance.js</a>.
+        </li>
+        <li><code>library/media/</code>: <a href="../media/tv-shelf.css">tv-shelf.css</a> and <a href="../media/tv-shelf.js">tv-shelf.js</a>.</li>
+        <li><code>designbook/examples/orbit-tv/full-app/media/</code> artwork:
+          <a href="../../designbook/examples/orbit-tv/full-app/media/app-bracken.svg">app-bracken.svg</a>,
+          <a href="../../designbook/examples/orbit-tv/full-app/media/app-folio.svg">app-folio.svg</a>,
+          <a href="../../designbook/examples/orbit-tv/full-app/media/app-local-video.svg">app-local-video.svg</a>,
+          <a href="../../designbook/examples/orbit-tv/full-app/media/app-album.svg">app-album.svg</a>,
+          <a href="../../designbook/examples/orbit-tv/full-app/media/app-music.svg">app-music.svg</a>,
+          <a href="../../designbook/examples/orbit-tv/full-app/media/estuary.svg">estuary.svg</a>,
+          <a href="../../designbook/examples/orbit-tv/full-app/media/ridge.svg">ridge.svg</a>,
+          <a href="../../designbook/examples/orbit-tv/full-app/media/folio-breakwater.svg">folio-breakwater.svg</a>,
+          <a href="../../designbook/examples/orbit-tv/full-app/media/folio-window.svg">folio-window.svg</a>,
+          <a href="../../designbook/examples/orbit-tv/full-app/media/harbour.svg">harbour.svg</a>,
+          <a href="../../designbook/examples/orbit-tv/full-app/media/market.svg">market.svg</a>,
+          <a href="../../designbook/examples/orbit-tv/full-app/media/night-train.svg">night-train.svg</a>,
+          <a href="../../designbook/examples/orbit-tv/full-app/media/orbit.svg">orbit.svg</a>,
+          <a href="../../designbook/examples/orbit-tv/full-app/media/tidal.svg">tidal.svg</a>,
+          <a href="../../designbook/examples/orbit-tv/full-app/media/shorelines-cover.svg">shorelines-cover.svg</a>, and
+          <a href="../../designbook/examples/orbit-tv/full-app/media/switchyard-cover.svg">switchyard-cover.svg</a>.
+        </li>
+        <li><code>designbook/examples/orbit-tv/full-app/media/</code> recordings:
+          <a href="../../designbook/examples/orbit-tv/full-app/media/harbour.mp4">harbour.mp4</a> (Pelagic),
+          <a href="../../designbook/examples/orbit-tv/full-app/media/market.mp4">market.mp4</a>,
+          <a href="../../designbook/examples/orbit-tv/full-app/media/night-train.mp4">night-train.mp4</a>,
+          <a href="../../designbook/examples/orbit-tv/full-app/media/orbit.mp4">orbit.mp4</a>,
+          <a href="../../designbook/examples/orbit-tv/full-app/media/ridge.mp4">ridge.mp4</a>,
+          <a href="../../designbook/examples/orbit-tv/full-app/media/tidal.mp4">tidal.mp4</a>,
+          <a href="../../designbook/examples/orbit-tv/full-app/media/afterimage.wav">afterimage.wav</a>,
+          <a href="../../designbook/examples/orbit-tv/full-app/media/glass-jetty.wav">glass-jetty.wav</a>, and
+          <a href="../../designbook/examples/orbit-tv/full-app/media/switchyard.wav">switchyard.wav</a>.
+        </li>
+      </ul>
+      <p>Edit the apps, films, shelf order, and starting Watch Next positions in <code>model.js</code>. <code>shell.js</code> handles remote keys and returns from layers. <code>home.js</code> finds the original card by key. <code>apps.js</code> owns the photo routes and player and records playback position through <code>model.js</code>.</p>
+    </details>
+  </section>
+</main>
+</body>
+</html>

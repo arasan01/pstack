@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spatial workspace components</title>
+  <link rel="stylesheet" href="catalog.css">
+  <link rel="stylesheet" href="coordinate-viewport.css">
+  <link rel="stylesheet" href="inspection-view.css">
+  <link rel="stylesheet" href="comparison-reveal.css">
+  <link rel="stylesheet" href="comparison-marks.css">
+  <script defer src="coordinate-viewport.js"></script>
+  <script defer src="inspection-view.js"></script>
+  <script defer src="comparison-reveal.js"></script>
+  <script defer src="comparison-drag.js"></script>
+  <script defer src="comparison-marks.js"></script>
+  <script defer src="catalog.js"></script>
+</head>
+<body>
+  <header class="catalog-header">
+    <p><a href="../index.html">Component library</a></p>
+    <h1>Spatial workspace components</h1>
+    <p>Copy the files a component lists, then adapt its markup and styles in your project. Each component works without a loader or a shared core.</p>
+  </header>
+  <nav class="catalog-nav" aria-label="On this page">
+    <a href="#sightline-and-hold">Seat Plan</a>
+    <a href="#annotate-and-version">Condition Map</a>
+    <a href="#physical-proof">Fold Proof</a>
+    <a href="#roof-plan">Roof anchor survey</a>
+    <a href="#object-inspection">3D object inspection</a>
+    <a href="#coordinate-viewport">Coordinate viewport</a>
+    <a href="#inspection-controls">Inspection controls</a>
+    <a href="#registered-reveal">Registered reveal</a>
+    <a href="#pointer-drag">Pointer drag</a>
+    <a href="#annotation-marks">Annotation marks</a>
+  </nav>
+  <main>
+    <section id="sightline-and-hold">
+      <p class="catalog-overline">Worked example</p>
+      <h2>Seat Plan: inspect a sightline before holding a seat</h2>
+      <p>This rehearsal does not reserve seats, issue tickets, or take payment.</p>
+      <ol>
+        <li>In <b>Performances</b>, open <b>Night Crossing</b> and choose <b>Order now</b>. Open <b>Lower Balcony</b>, then <b>Row D, Seat 14</b>. Use <b>Seat List</b> to find the seat by name.</li>
+        <li>Open <b>Virtual View</b>. Look around with a drag or the direction buttons and check the aisle rail. Close the view. <b>Seats Selected</b> stays at 0.</li>
+        <li>Open seat 14 again and choose <b>Select Seat</b> to start a hold. Open <b>Cart</b>, choose <b>Check out</b>, then choose <b>Confirm rehearsal order</b>. The receipt lists seat 14.</li>
+        <li>Return to <b>Seat map</b> and select <b>Row D, Seat 15</b> instead. Choose <b>Expire rehearsal hold</b>, then <b>Browse released seats</b>. Seat 15 is available again. Seat 14 still shows <b>Rehearsal Order</b> and remains the only seat on the receipt in <b>Cart</b>.</li>
+      </ol>
+      <p class="catalog-examples"><a href="../../designbook/examples/seat-plan/experience/index.html" target="_blank" rel="noopener">Open Seat Plan in a new tab</a></p>
+      <iframe class="catalog-workspace" src="../../designbook/examples/seat-plan/experience/index.html" loading="lazy" title="Seat Plan rehearsal workspace"></iframe>
+      <details>
+        <summary>Copy the workspace</summary>
+        <p>Save the files under the paths shown in an empty folder. Open the copied <code>designbook/examples/seat-plan/experience/index.html</code> with <code>file://</code>.</p>
+        <ul class="catalog-files">
+          <li><code>designbook/examples/seat-plan/experience/</code>:
+            <a href="../../designbook/examples/seat-plan/experience/index.html">index.html</a>,
+            <a href="../../designbook/examples/seat-plan/experience/app.css">app.css</a>,
+            <a href="../../designbook/examples/seat-plan/experience/performance.css">performance.css</a>,
+            <a href="../../designbook/examples/seat-plan/experience/venue-workspace.css">venue-workspace.css</a>,
+            <a href="../../designbook/examples/seat-plan/experience/order.css">order.css</a>,
+            <a href="../../designbook/examples/seat-plan/experience/booking-state.js">booking-state.js</a>,
+            <a href="../../designbook/examples/seat-plan/experience/performance.js">performance.js</a>,
+            <a href="../../designbook/examples/seat-plan/experience/venue-hall.js">venue-hall.js</a>,
+            <a href="../../designbook/examples/seat-plan/experience/venue-workspace.js">venue-workspace.js</a>,
+            <a href="../../designbook/examples/seat-plan/experience/order.js">order.js</a>,
+            <a href="../../designbook/examples/seat-plan/experience/app.js">app.js</a>
+          </li>
+          <li><code>designbook/examples/studio/</code>: <a href="../../designbook/examples/studio/app-bridge.js">app-bridge.js</a></li>
+          <li><code>library/spatial/</code>: <a href="inspection-view.css">inspection-view.css</a>, <a href="inspection-view.js">inspection-view.js</a></li>
+        </ul>
+        <p>Change performances, seat stock, and hold rules in <code>booking-state.js</code>. <code>venue-hall.js</code> draws the hall and projects the sightline. <code>venue-workspace.js</code> opens the preview without adding a seat. <code>order.js</code> calls the booking state to confirm the cart.</p>
+      </details>
+    </section>
+
+    <section id="annotate-and-version">
+      <p class="catalog-overline">Worked example</p>
+      <h2>Condition Map: resume a photo annotation and compare report versions</h2>
+      <ol>
+        <li>Open <b>Stoneware bowl</b> (CM-107). <b>History</b> shows the submitted <b>Report version 1 · Intake</b>. Choose <b>Update</b>, then <b>Images</b> and <b>Edit Rim close-up</b>.</li>
+        <li>Choose <b>Zoom in</b>, then <b>Chip</b>. Drag a rectangle on the photo. Enter <code>Chip at outer rim</code> in <b>Notes</b> without saving the note.</li>
+        <li>Use <b>Condition Map</b> in the header to open the reports list. Visit <b>Slipware plate</b>. Return to the list, open <b>My drafts</b>, and choose <b>Stoneware bowl</b>. Check that <b>Rim close-up</b> is still at 125% and shows the selected chip and its unsaved note.</li>
+        <li>Choose <b>Save note</b>, then <b>Save</b> to add the annotation to the draft. Open <b>Videos</b>, keep <b>Submit version</b> selected, enter <code>Arrival</code> as the version name, and choose <b>Finish</b>.</li>
+        <li>In <b>History</b>, compare <b>Report version 2 · Arrival</b> and <b>Report version 1 · Intake</b>. In each version, open <b>Images</b> and choose <b>Rim close-up</b>. Both show the existing abrasion. Only Arrival shows the new chip.</li>
+      </ol>
+      <p class="catalog-examples"><a href="../../designbook/examples/condition-map/experience/index.html" target="_blank" rel="noopener">Open Condition Map in a new tab</a></p>
+      <iframe class="catalog-workspace" src="../../designbook/examples/condition-map/experience/index.html" loading="lazy" title="Condition Map report and photo workspace"></iframe>
+      <details>
+        <summary>Copy the workspace</summary>
+        <p>Save the files under the paths shown in an empty folder. Open the copied <code>designbook/examples/condition-map/experience/index.html</code> with <code>file://</code>. Start with fresh browser storage to see the sample at version 1.</p>
+        <ul class="catalog-files">
+          <li><code>designbook/examples/condition-map/experience/</code>:
+            <a href="../../designbook/examples/condition-map/experience/index.html">index.html</a>,
+            <a href="../../designbook/examples/condition-map/experience/app.css">app.css</a>,
+            <a href="../../designbook/examples/condition-map/experience/collection.css">collection.css</a>,
+            <a href="../../designbook/examples/condition-map/experience/report.css">report.css</a>,
+            <a href="../../designbook/examples/condition-map/experience/handoff.css">handoff.css</a>,
+            <a href="../../designbook/examples/condition-map/experience/report-images.css">report-images.css</a>,
+            <a href="../../designbook/examples/condition-map/experience/reports-state.js">reports-state.js</a>,
+            <a href="../../designbook/examples/condition-map/experience/collection.js">collection.js</a>,
+            <a href="../../designbook/examples/condition-map/experience/report.js">report.js</a>,
+            <a href="../../designbook/examples/condition-map/experience/handoff.js">handoff.js</a>,
+            <a href="../../designbook/examples/condition-map/experience/report-images.js">report-images.js</a>
+          </li>
+          <li><code>designbook/examples/condition-map/experience/assets/</code>:
+            <a href="../../designbook/examples/condition-map/experience/assets/bowl.svg">bowl.svg</a>,
+            <a href="../../designbook/examples/condition-map/experience/assets/bowl-rim.svg">bowl-rim.svg</a>,
+            <a href="../../designbook/examples/condition-map/experience/assets/plate.svg">plate.svg</a>,
+            <a href="../../designbook/examples/condition-map/experience/assets/painting.svg">painting.svg</a>,
+            <a href="../../designbook/examples/condition-map/experience/assets/box.svg">box.svg</a>,
+            <a href="../../designbook/examples/condition-map/experience/assets/pitcher.svg">pitcher.svg</a>,
+            <a href="../../designbook/examples/condition-map/experience/assets/bronze.svg">bronze.svg</a>,
+            <a href="../../designbook/examples/condition-map/experience/assets/drawing.svg">drawing.svg</a>,
+            <a href="../../designbook/examples/condition-map/experience/assets/weave.svg">weave.svg</a>
+          </li>
+          <li><code>designbook/examples/studio/</code>: <a href="../../designbook/examples/studio/app-bridge.js">app-bridge.js</a></li>
+          <li><code>library/spatial/</code>: <a href="comparison-marks.css">comparison-marks.css</a>, <a href="comparison-marks.js">comparison-marks.js</a></li>
+        </ul>
+        <p>Change sample reports, photo paths, and submitted snapshots in <code>reports-state.js</code>. <code>report-images.js</code> keeps each draft image’s annotation and viewport while <code>collection.js</code> remembers where to resume the draft. <code>report.js</code> handles the update steps and opens submitted versions from History.</p>
+      </details>
+    </section>
+
+    <section id="physical-proof">
+      <p class="catalog-overline">Worked example</p>
+      <h2>Fold Proof: check a fold without moving the camera</h2>
+      <ol>
+        <li>In the <b>Browser Window</b>, open the menu beside <b>Folding Sheet 1</b> and choose <b>Folding Sheet Animation…</b>. The sheet opens flat at 0°.</li>
+        <li>Choose <b>90°</b> and watch the sheet fold. Choose <b>Rotate right</b> or drag in <b>Rotate</b> mode. The viewpoint changes and the fold stays at 90°.</li>
+        <li>Choose <b>Reset camera</b> if you lose your bearings. The original viewpoint returns without flattening the sheet.</li>
+        <li>Select page 4, <b>The outer light</b>, on the sheet. Open <b>Reader’s spread</b>. Page 4 is now selected as the back cover, with a separate action to inspect page 3 on the reverse.</li>
+      </ol>
+      <p class="catalog-examples"><a href="../../designbook/examples/fold-proof/experience/index.html" target="_blank" rel="noopener">Open Fold Proof in a new tab</a></p>
+      <iframe class="catalog-workspace" src="../../designbook/examples/fold-proof/experience/index.html" loading="lazy" title="Fold Proof imposition workspace"></iframe>
+      <details>
+        <summary>Copy the workspace</summary>
+        <p>Save the files under the paths shown in an empty folder. Open the copied <code>designbook/examples/fold-proof/experience/index.html</code> with <code>file://</code>. The sample artwork is embedded in <code>fixtures.js</code>.</p>
+        <ul class="catalog-files">
+          <li><code>designbook/examples/fold-proof/experience/</code>:
+            <a href="../../designbook/examples/fold-proof/experience/index.html">index.html</a>,
+            <a href="../../designbook/examples/fold-proof/experience/workbench.css">workbench.css</a>,
+            <a href="../../designbook/examples/fold-proof/experience/production.css">production.css</a>,
+            <a href="../../designbook/examples/fold-proof/experience/simulation.css">simulation.css</a>,
+            <a href="../../designbook/examples/fold-proof/experience/output.css">output.css</a>,
+            <a href="../../designbook/examples/fold-proof/experience/fixtures.js">fixtures.js</a>,
+            <a href="../../designbook/examples/fold-proof/experience/job.js">job.js</a>,
+            <a href="../../designbook/examples/fold-proof/experience/production.js">production.js</a>,
+            <a href="../../designbook/examples/fold-proof/experience/simulation.js">simulation.js</a>,
+            <a href="../../designbook/examples/fold-proof/experience/output.js">output.js</a>,
+            <a href="../../designbook/examples/fold-proof/experience/workbench.js">workbench.js</a>
+          </li>
+          <li><code>library/spatial/</code>: <a href="comparison-drag.js">comparison-drag.js</a></li>
+        </ul>
+        <p>Change the supplied artwork in <code>fixtures.js</code>. <code>job.js</code> defines the job, sheet slots, and undo history. <code>simulation.js</code> handles fold progress, camera commands, and selection in the reader without editing the job.</p>
+      </details>
+    </section>
+
+    <section id="roof-plan">
+      <p class="catalog-overline">Workspace block</p>
+      <h2>Roof anchor survey</h2>
+      <p>Select an anchor. Zoom in, then use <b>Place on plan</b> or enter coordinates. Apply the draft, then undo the edit. Zoom stays where you left it.</p>
+      <iframe class="catalog-workspace" src="roof-plan.html" title="Roof anchor survey workspace"></iframe>
+      <details open>
+        <summary>Copy the workspace</summary>
+        <p>Put all seven files in one folder. Open <a href="roof-plan.html" download>roof-plan.html</a> locally. The drawing lives in that HTML file, so you do not need image assets.</p>
+        <ul class="catalog-files">
+          <li>Workspace: <a href="roof-plan.html">open the HTML</a>, <a href="roof-plan.css">roof-plan.css</a>, <a href="roof-plan.js">roof-plan.js</a></li>
+          <li>Coordinate viewport: <a href="coordinate-viewport.css">coordinate-viewport.css</a>, <a href="coordinate-viewport.js">coordinate-viewport.js</a></li>
+          <li>Inspection controls: <a href="inspection-view.css">inspection-view.css</a>, <a href="inspection-view.js">inspection-view.js</a></li>
+        </ul>
+        <p>Change the anchor records in <code>roof-plan.js</code> and match their IDs to the drawing markers in <code>roof-plan.html</code>. The workspace owns the draft, saved positions, zoom, and undo history.</p>
+      </details>
+    </section>
+
+    <section id="object-inspection">
+      <p class="catalog-overline">Workspace block</p>
+      <h2>3D object inspection</h2>
+      <ol>
+        <li>Select <b>Courtyard</b>, then click <b>Edit</b>.</li>
+        <li>In <b>3D</b>, use <b>View</b> → <b>Orbit Left</b> or drag with the middle mouse button. Click <b>SupplyCrate</b> in the view or the Scene tree.</li>
+        <li>Enable <b>Move mode</b> and drag a world-axis handle. For an exact move, enter a value in <b>Inspector</b> → <b>Transform</b> → <b>Position</b> and press <kbd>Enter</kbd>.</li>
+        <li>Use <b>Scene</b> → <b>Undo</b> or <b>Redo</b>. The object position changes while the camera stays put.</li>
+      </ol>
+      <iframe class="catalog-workspace" src="../../designbook/examples/scene-tree/workspace-extension/index.html" title="Scene Tree 3D object inspection workspace"></iframe>
+      <details open>
+        <summary>Copy the workspace</summary>
+        <p>Create an empty folder. Inside it, save the files below under the directory printed before each group. Keep the file names and directory structure.</p>
+        <ul class="catalog-files">
+          <li><code>designbook/examples/scene-tree/workspace-extension/</code>:
+            <a href="../../designbook/examples/scene-tree/workspace-extension/index.html">index.html</a>,
+            <a href="../../designbook/examples/scene-tree/workspace-extension/editor.js">editor.js</a>,
+            <a href="../../designbook/examples/scene-tree/workspace-extension/animation.css">animation.css</a>,
+            <a href="../../designbook/examples/scene-tree/workspace-extension/animation.js">animation.js</a>,
+            <a href="../../designbook/examples/scene-tree/workspace-extension/shader.css">shader.css</a>,
+            <a href="../../designbook/examples/scene-tree/workspace-extension/shader.js">shader.js</a>,
+            <a href="../../designbook/examples/scene-tree/workspace-extension/audio.css">audio.css</a>,
+            <a href="../../designbook/examples/scene-tree/workspace-extension/audio.js">audio.js</a>,
+            <a href="../../designbook/examples/scene-tree/workspace-extension/docks.css">docks.css</a>
+          </li>
+          <li><code>designbook/examples/scene-tree/experience/</code>:
+            <a href="../../designbook/examples/scene-tree/experience/editor.css">editor.css</a>,
+            <a href="../../designbook/examples/scene-tree/experience/resources.css">resources.css</a>,
+            <a href="../../designbook/examples/scene-tree/experience/game.css">game.css</a>,
+            <a href="../../designbook/examples/scene-tree/experience/project-data.js">project-data.js</a>,
+            <a href="../../designbook/examples/scene-tree/experience/resources.js">resources.js</a>,
+            <a href="../../designbook/examples/scene-tree/experience/viewport.js">viewport.js</a>,
+            <a href="../../designbook/examples/scene-tree/experience/game.js">game.js</a>
+          </li>
+          <li><code>designbook/examples/studio/</code>:
+            <a href="../../designbook/examples/studio/app-bridge.js">app-bridge.js</a>
+          </li>
+          <li><code>library/spatial/</code>:
+            <a href="inspection-view.css">inspection-view.css</a>,
+            <a href="inspection-view.js">inspection-view.js</a>
+          </li>
+        </ul>
+        <p>Open <code>designbook/examples/scene-tree/workspace-extension/index.html</code> with <code>file://</code>. Select <b>Courtyard</b>, then click <b>Edit</b>. On a narrow screen, open the <b>Scene</b> and <b>Inspector</b> docks with the buttons above the viewport. Scroll inside <b>Inspector</b> to reach <b>Position</b>.</p>
+        <p>Edit the starting nodes in <code>experience/project-data.js</code>. The editor in <code>workspace-extension/editor.js</code> owns selection, drafts, and history. The viewport in <code>experience/viewport.js</code> handles projection, picking, and camera controls.</p>
+      </details>
+      <p class="catalog-examples">Open <a href="../../designbook/examples/scene-tree/workspace-extension/index.html">Scene Tree on its own</a> or <a href="../../designbook/examples/index.html#app=scene-tree">in Interface Studio</a>.</p>
+    </section>
+
+    <section id="coordinate-viewport">
+      <p class="catalog-overline">Component</p><h2>Coordinate viewport</h2>
+      <p>Pick a point on the grid. The readout uses drawing units, even when the drawing is scaled. Focus the drawing and use the arrow keys to nudge the point.</p>
+      <div class="catalog-preview catalog-coordinate">
+        <svg id="coordinate-sample" class="hid-coordinate-viewport" viewBox="0 0 240 100" role="group" tabindex="0" aria-label="Position picker">
+          <defs><pattern id="sample-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" stroke="#b9c6d4" fill="none"/></pattern></defs>
+          <rect width="240" height="100" fill="#edf3f7"/><rect width="240" height="100" fill="url(#sample-grid)"/>
+          <circle cx="120" cy="50" r="5" fill="#176890"/>
+        </svg>
+        <output id="coordinate-value" aria-live="polite">120 × 50</output>
+      </div>
+      <details><summary>Copy the coordinate viewport</summary>
+        <p>Copy <a href="coordinate-viewport.css">coordinate-viewport.css</a> and <a href="coordinate-viewport.js">coordinate-viewport.js</a>. Pass an SVG element for SVG user units or an HTML element for local CSS pixels. Capture a starting frame with <code>begin(event)</code> when the view can change during a gesture.</p>
+        <pre><code>&lt;link rel="stylesheet" href="coordinate-viewport.css"&gt;
+&lt;svg id="drawing" class="hid-coordinate-viewport" viewBox="0 0 240 100"
+     width="360" aria-label="Point picker" tabindex="0"&gt;
+  &lt;rect width="240" height="100" fill="#edf3f7"/&gt;
+  &lt;circle cx="120" cy="50" r="5" fill="#176890"/&gt;
+&lt;/svg&gt;
+&lt;script src="coordinate-viewport.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+  const drawing = document.querySelector('#drawing');
+  const mark = drawing.querySelector('circle');
+  const viewport = HID.spatial.coordinateViewport(drawing);
+  function move(x, y) {
+    mark.setAttribute('cx', Math.max(0, Math.min(240, x)));
+    mark.setAttribute('cy', Math.max(0, Math.min(100, y)));
+  }
+  drawing.addEventListener('click', (event) =&gt; {
+    move(...viewport.point(event));
+  });
+  drawing.addEventListener('keydown', (event) =&gt; {
+    const delta = {ArrowLeft: [-1,0], ArrowRight: [1,0],
+                   ArrowUp: [0,-1], ArrowDown: [0,1]}[event.key];
+    if (!delta) return;
+    event.preventDefault();
+    move(Number(mark.getAttribute('cx')) + delta[0],
+         Number(mark.getAttribute('cy')) + delta[1]);
+  });
+&lt;/script&gt;</code></pre>
+      </details>
+      <p class="catalog-examples">Used in <a href="../../designbook/examples/index.html#app=sketch-plane">Sketch Plane</a>, <a href="../../designbook/examples/index.html#app=room-plan">Room Plan</a>, <a href="../../designbook/examples/index.html#app=loom-card">Loom Card</a>, and <a href="../../designbook/examples/index.html#app=shelf-plan">Shelf Plan</a>.</p>
+    </section>
+
+    <section id="inspection-controls">
+      <p class="catalog-overline">Component</p><h2>Inspection controls</h2>
+      <p>Inspect the same bracket from the front or the end. Use the buttons or press <kbd>1</kbd> or <kbd>2</kbd> while the drawing has focus.</p>
+      <div class="catalog-preview catalog-inspection">
+        <div id="inspection-sample-tools"></div>
+        <canvas id="inspection-sample" width="330" height="116" tabindex="0" aria-label="Bracket drawing"></canvas>
+        <output id="inspection-sample-label" aria-live="polite">B-17 · Front</output>
+      </div>
+      <details><summary>Copy the inspection controls</summary>
+        <p>Copy <a href="inspection-view.css">inspection-view.css</a> and <a href="inspection-view.js">inspection-view.js</a>. Pass your drawing and your commands. Keep the current view and selection in your app.</p>
+        <pre><code>&lt;link rel="stylesheet" href="inspection-view.css"&gt;
+&lt;div id="controls"&gt;&lt;/div&gt;
+&lt;output id="view" tabindex="0" aria-label="Bracket drawing"&gt;B-17 · Front&lt;/output&gt;
+&lt;script src="inspection-view.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+  const view = document.querySelector('#view');
+  const controls = HID.spatial.createInspectionView(view, {
+    commands: {
+      front: () =&gt; show('front', 'Front'),
+      end: () =&gt; show('end', 'End')
+    },
+    keys: {'1': 'front', '2': 'end'}
+  });
+  const buttons = controls.mountControls(document.querySelector('#controls'), [
+    {command: 'front', text: 'Front'}, {command: 'end', text: 'End'}
+  ], 'View direction');
+  function show(direction, label) {
+    view.textContent = `B-17 · ${label}`;
+    for (const [name, button] of buttons) {
+      button.setAttribute('aria-pressed', String(name === direction));
+    }
+  }
+  show('front', 'Front');
+&lt;/script&gt;</code></pre>
+      </details>
+      <p class="catalog-examples">Used in <a href="../../designbook/examples/index.html#app=scene-tree">Scene Tree</a>, <a href="../../designbook/examples/index.html#app=seat-plan">Seat Plan</a>, and <a href="../../designbook/examples/index.html#app=gauge-bench">Gauge Bench</a>.</p>
+    </section>
+
+    <section id="registered-reveal">
+      <p class="catalog-overline">Component</p><h2>Registered reveal</h2>
+      <p>Compare two layouts at the same scale and position. Drag the divider, use the arrow keys for fine changes, or press <kbd>Home</kbd> or <kbd>End</kbd> for a full view.</p>
+      <div class="catalog-preview catalog-reveal" id="reveal-sample">
+        <svg aria-hidden="true" width="100%" height="100%">
+          <defs>
+            <clipPath id="reveal-sample-cut"><rect id="reveal-sample-rect"/></clipPath>
+            <symbol id="window-sample" viewBox="0 0 480 120" preserveAspectRatio="xMidYMid slice"><path d="M32 95H448M112 96V24H368V96M240 24V96" fill="none" stroke="currentColor" stroke-width="4"/></symbol>
+          </defs>
+          <rect width="100%" height="100%" fill="#d1e4e9"/><use href="#window-sample" width="100%" height="100%" color="#28566a"/>
+          <g clip-path="url(#reveal-sample-cut)"><rect width="100%" height="100%" fill="#e9d7bb"/><use href="#window-sample" width="100%" height="100%" color="#6f4b30"/></g>
+        </svg>
+      </div>
+      <details id="registered-reveal-source"><summary>Copy the registered reveal</summary>
+        <p>Copy <a href="comparison-reveal.css">comparison-reveal.css</a> and <a href="comparison-reveal.js">comparison-reveal.js</a>. Place both layers in one coordinate system. Give the reveal control the clip rectangle for the leading layer.</p>
+        <pre><code>&lt;link rel="stylesheet" href="comparison-reveal.css"&gt;
+&lt;div id="stage" style="position:relative;overflow:hidden;height:140px"&gt;
+  &lt;svg width="100%" height="100%" aria-hidden="true"&gt;
+    &lt;defs&gt;&lt;clipPath id="cut"&gt;&lt;rect id="clip"/&gt;&lt;/clipPath&gt;&lt;/defs&gt;
+    &lt;rect width="100%" height="100%" fill="#354160"/&gt;
+    &lt;g clip-path="url(#cut)"&gt;&lt;rect width="100%" height="100%" fill="#e5d6b4"/&gt;&lt;/g&gt;
+    &lt;path d="M0 20L300 110" stroke="#78704b"/&gt;
+  &lt;/svg&gt;
+&lt;/div&gt;
+&lt;script src="comparison-reveal.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+  const stage = document.querySelector('#stage');
+  let position = 50;
+  const draw = () =&gt; reveal.render({value: position});
+  const reveal = HID.spatial.mountReveal(stage, {
+    clip: document.querySelector('#clip'), label: 'Compare layouts',
+    change(next) { position = next; draw(); }
+  });
+  new ResizeObserver(draw).observe(stage);
+  draw();
+&lt;/script&gt;</code></pre>
+      </details>
+      <p class="catalog-examples">Used in <a href="../../designbook/examples/index.html#app=map-layers">Map Layers</a>.</p>
+    </section>
+
+    <section id="pointer-drag">
+      <p class="catalog-overline">Component</p><h2>Pointer drag</h2>
+      <p>Slide the stop along the rail. A completed drag commits a position. The step buttons move the same stop without a drag.</p>
+      <div class="catalog-preview catalog-rail" id="drag-sample">
+        <div class="catalog-track" tabindex="0" aria-label="Rail stop. Use arrow keys to move"><div class="catalog-stop" aria-hidden="true"></div></div>
+        <div class="catalog-rail-controls" role="group" aria-label="Position steps"><button type="button" data-step="-1" aria-label="Move left">−</button><output id="drag-sample-position" aria-live="polite">50 cm</output><button type="button" data-step="1" aria-label="Move right">+</button></div>
+      </div>
+      <details id="pointer-drag-source"><summary>Copy pointer drag</summary>
+        <p>Copy <a href="comparison-drag.js">comparison-drag.js</a>. Your app owns the draft position and final position. It supplies the outline, handle, and alternate input path.</p>
+        <pre><code>&lt;div id="rail" tabindex="0" style="touch-action:none;cursor:ew-resize"
+     aria-label="Stop position. Use arrow keys to move"&gt;&lt;output&gt;0 cm&lt;/output&gt;&lt;/div&gt;
+&lt;script src="comparison-drag.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+  const rail = document.querySelector('#rail');
+  let saved = 0;
+  let draft = saved;
+  const draw = () =&gt; rail.firstElementChild.value = `${draft} cm`;
+  const drag = HID.spatial.mountDrag(rail, {
+    start: (event) =&gt; event.isPrimary &amp;&amp; event.button === 0 ? saved : null,
+    move(_event, base, {dx, moved}) {
+      if (moved) { draft = base + dx; draw(); }
+    },
+    end() { saved = draft; },
+    cancel() { draft = saved; draw(); }
+  });
+  rail.addEventListener('keydown', (event) =&gt; {
+    if (event.key === 'Escape') drag.cancel();
+    if (event.key !== 'ArrowLeft' &amp;&amp; event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    drag.cancel();
+    saved += event.key === 'ArrowLeft' ? -1 : 1;
+    draft = saved;
+    draw();
+  });
+&lt;/script&gt;</code></pre>
+      </details>
+      <p class="catalog-examples">Used in <a href="../../designbook/examples/index.html#app=fold-proof">Fold Proof</a> and <a href="../../designbook/examples/index.html#app=tile-course">Tile Course</a>.</p>
+    </section>
+
+    <section id="annotation-marks">
+      <p class="catalog-overline">Component</p><h2>Annotation marks</h2>
+      <p>Choose a mark to see how it renders on the same specimen. Keep the points in source coordinates so the mark and the specimen scale together.</p>
+      <div class="catalog-preview catalog-annotation">
+        <div id="mark-sample-tools" role="group" aria-label="Visible annotations">
+          <button type="button" data-marks="chip" aria-pressed="false">Chip only</button>
+          <button type="button" data-marks="both" aria-pressed="true">Both marks</button>
+        </div>
+        <div id="mark-sample">
+          <svg aria-label="Mineral specimen" role="img" viewBox="0 0 100 65" preserveAspectRatio="none">
+            <path d="M28 23 38 9h13l17 8 9 16-3 15-10 8-20 3-13-9-7-14Z" fill="#9eacc2" stroke="#557388"/>
+            <path d="M33 30 46 17l16 9-4 9 13 8-18 9-11-3 2-10Z" fill="none" stroke="#6c8799" stroke-dasharray="1 2"/>
+          </svg>
+        </div>
+        <ol id="mark-sample-legend" aria-label="Specimen annotations"><li>Edge chip</li><li>Fracture</li></ol>
+      </div>
+      <details id="annotation-marks-source"><summary>Copy annotation marks</summary>
+        <p>Copy <a href="comparison-marks.css">comparison-marks.css</a> and <a href="comparison-marks.js">comparison-marks.js</a>. Store coordinates from 0 to 1000 along each source dimension. Align the numbered overlay with its image. In an editable drawing, use <code>markGeometry(tool, strokes)</code> to draw the same marks.</p>
+        <pre><code>&lt;link rel="stylesheet" href="comparison-marks.css"&gt;
+&lt;div id="specimen" style="position:relative;width:240px"&gt;
+  &lt;svg viewBox="0 0 100 100" style="display:block;width:100%"
+       role="img" aria-label="Specimen drawing"&gt;
+    &lt;path d="M18 63 26 21 75 15 88 50 76 79 51 94Z" fill="#9eacc2"/&gt;
+  &lt;/svg&gt;
+&lt;/div&gt;
+&lt;ol aria-label="Specimen annotations"&gt;&lt;li&gt;Edge chip&lt;/li&gt;&lt;/ol&gt;
+&lt;script src="comparison-marks.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+  document.querySelector('#specimen').insertAdjacentHTML('beforeend',
+    HID.spatial.numberedMarks([{
+      tool: 'ellipse', strokes: [[{x: 180, y: 420}, {x: 380, y: 720}]]
+    }]));
+&lt;/script&gt;</code></pre>
+      </details>
+      <p class="catalog-examples">Used in <a href="../../designbook/examples/index.html#app=condition-map">Condition Map</a>.</p>
+    </section>
+  </main>
+</body>
+</html>

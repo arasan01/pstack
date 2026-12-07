@@ -26,7 +26,7 @@
   const link = (action, label, key, extra = '') => button(action, h(label), key, ` class="dl-link"${extra}`);
   const empty = (title, detail = '') => `<div class="dl-empty"><strong>${h(title)}</strong>${detail ? `<p>${h(detail)}</p>` : ''}</div>`;
   const head = (title, actions = '', trail = '') => `<header class="dl-head">${trail ? `<div class="dl-trail">${trail}</div>` : ''}<div class="dl-headline"><h1>${h(title)}</h1><div class="dl-actions">${actions}</div></div></header>`;
-  const wrap = (cols, rows, name) => `<div class="dl-table-wrap" tabindex="0" role="region" aria-label="${h(name)}"><table><thead><tr>${cols}</tr></thead><tbody>${rows}</tbody></table></div>`;
+  const wrap = (cols, rows, name) => `<div class="dl-table-wrap hid-data-scroll" tabindex="0" role="region" aria-label="${h(name)}"><table class="hid-data-table"><thead><tr>${cols}</tr></thead><tbody>${rows}</tbody></table></div>`;
   const col = name => `<th scope="col">${h(name)}</th>`;
   const read = (form, key) => String(form.get(key) ?? '').trim();
   const words = value => String(value ?? '').split(',').map(word => word.trim()).filter(Boolean);

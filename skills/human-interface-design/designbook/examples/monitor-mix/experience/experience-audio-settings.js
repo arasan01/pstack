@@ -33,9 +33,9 @@
             <h4>Status</h4>
             <div>
               <p class="audio-setup-run" role="status"></p>
-              <div class="audio-setup-meter" role="group" aria-label="Monitored bus peak, dBFS">
-                <span aria-hidden="true">L</span><span class="audio-setup-rail" aria-hidden="true"><i></i></span><span class="audio-setup-db" aria-label="Left peak"></span>
-                <span aria-hidden="true">R</span><span class="audio-setup-rail" aria-hidden="true"><i></i></span><span class="audio-setup-db" aria-label="Right peak"></span>
+              <div class="audio-setup-meter hid-meter-bank" role="group" aria-label="Monitored bus peak, dBFS">
+                <span aria-hidden="true">L</span><span class="audio-setup-rail hid-meter-lane hid-meter-horizontal hid-meter-stretch" aria-hidden="true"><i class="hid-meter-live"></i></span><span class="audio-setup-db" aria-label="Left peak"></span>
+                <span aria-hidden="true">R</span><span class="audio-setup-rail hid-meter-lane hid-meter-horizontal hid-meter-stretch" aria-hidden="true"><i class="hid-meter-live"></i></span><span class="audio-setup-db" aria-label="Right peak"></span>
               </div>
               <p class="audio-setup-meter-label">Post-fader bus peak · dBFS</p>
             </div>
@@ -60,7 +60,7 @@
     const start = root.querySelector('#audio-rec-start');
     const detail = root.querySelector('#audio-rec-start-detail');
     const status = root.querySelector('.audio-setup-run');
-    const bars = [...root.querySelectorAll('.audio-setup-rail i')];
+    const bars = [...root.querySelectorAll('.audio-setup-rail')];
     const values = [...root.querySelectorAll('.audio-setup-db')];
     const updateText = (node, text) => { if (node.textContent !== text) node.textContent = text; };
 
@@ -103,8 +103,8 @@
       for (let i = 0; i < bars.length; i++) {
         const db = levels?.[i] > 0 ? 20 * Math.log10(levels[i]) : -Infinity;
         const scale = Math.round(100 * Math.max(0, Math.min(1, (db - floorDb) / -floorDb)));
-        const transform = `scaleX(${scale / 100})`;
-        if (bars[i].style.transform !== transform) bars[i].style.transform = transform;
+        const level = `${scale}%`;
+        if (bars[i].style.getPropertyValue('--hid-meter-level') !== level) bars[i].style.setProperty('--hid-meter-level', level);
         updateText(values[i], !levels ? '—' : db < floorDb ? '−∞' : db.toFixed(0).replace('-', '−'));
       }
     }
@@ -120,7 +120,7 @@
         position();
         lastReading = -Infinity;
         for (let i = 0; i < bars.length; i++) {
-          bars[i].style.transform = 'scaleX(0)';
+          bars[i].style.setProperty('--hid-meter-level', '0%');
           updateText(values[i], '—');
         }
         updateText(status, '');

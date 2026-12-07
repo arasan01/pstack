@@ -475,7 +475,6 @@
     if (view().selected && !M.featureById(doc.state.fixture, view().selected)) view().selected = view().draft = null;
     render(); message(`${redo ? 'Redo' : 'Undo'} · routine changed; camera unchanged.`);
   }
-  const moves = {left: [-29, 0], right: [29, 0], up: [0, 12], down: [0, -12]};
   function orbit(dx, dy) {
     const pose = view().pose;
     pose.azimuth = ((Math.round(pose.azimuth + dx) + 540) % 360) - 180;
@@ -514,7 +513,6 @@
   });
   canvas.addEventListener('lostpointercapture', () => {drag = null;});
   canvas.addEventListener('pointerleave', () => {if (hover) {hover = null; paint();}});
-  new ResizeObserver(paint).observe(canvas);
 
   const actions = {
     new: () => dialog('new'), open: () => dialog('open'), cad: () => dialog('cad'), save, run,
@@ -523,9 +521,30 @@
     command: () => {view().mode = 'command'; switchArea('program');}, summary: () => {view().mode = 'summary'; switchArea('program');},
     fit: () => {view().pose = M.pose(); switchArea('program');}, top: () => {view().pose.elevation = 90; switchArea('program');},
     feature: () => {switchArea('program'); if (view().selected) begin(view().selected); $('feature').focus();},
-    'cancel-feature': cancelFeature, 'zoom-in': () => zoom(.1), 'zoom-out': () => zoom(-.1),
+    'cancel-feature': cancelFeature,
     'report-html': () => exportReport('html'), 'report-csv': () => exportReport('csv'), contacts: exportContacts
   };
+  const controls = HID.spatial.createInspectionView(canvas, {
+    commands: {
+      left: () => orbit(-29, 0), right: () => orbit(29, 0),
+      up: () => orbit(0, 12), down: () => orbit(0, -12),
+      top: actions.top, 'zoom-in': () => zoom(.1), 'zoom-out': () => zoom(-.1),
+    },
+    keys: {ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down'},
+    acceptsKey: () => !$('file-dialog').open,
+    onResize: paint,
+  });
+  controls.mountControls($('orbit-controls'), [
+    {command: 'left', text: '◀', label: 'Orbit left', data: {orbit: 'left'}},
+    {command: 'right', text: '▶', label: 'Orbit right', data: {orbit: 'right'}},
+    {command: 'up', text: '▲', label: 'Tilt up', data: {orbit: 'up'}},
+    {command: 'down', text: '▼', label: 'Tilt down', data: {orbit: 'down'}},
+  ], 'Orbit without dragging');
+  controls.mountControls($('display-controls'), [
+    {command: 'top', text: 'Top view'},
+    {command: 'zoom-in', text: '＋', label: 'Zoom in'},
+    {command: 'zoom-out', text: '−', label: 'Zoom out'},
+  ], undefined, $('selection'));
   document.addEventListener('click', event => {
     const button = event.target.closest('button');
     const activeMenu = event.target.closest('.menubar details');
@@ -534,7 +553,6 @@
     if (button.dataset.do) actions[button.dataset.do]();
     if (button.dataset.view) switchArea(button.dataset.view);
     if (button.dataset.command) {begin(button.dataset.command); $('feature').focus();}
-    if (button.dataset.orbit) orbit(...moves[button.dataset.orbit]);
     if (button.dataset.document) {
       if ($('file-dialog').open) $('file-dialog').close();
       switchDoc(documents.find(item => item.key === Number(button.dataset.document)));
@@ -547,9 +565,6 @@
       menus.forEach(menu => {menu.open = false;}); menus[0].querySelector('summary').focus(); return;
     }
     if (event.key === 'Escape' && view().area === 'program' && view().draft) {cancelFeature(); return;}
-    if (event.target === canvas && event.key.startsWith('Arrow')) {
-      const move = moves[event.key.slice(5).toLowerCase()]; if (move) {event.preventDefault(); orbit(...move); return;}
-    }
     const editable = event.target.matches('input,select,textarea');
     const key = event.key.toLowerCase();
     const action = event.key === 'F9' ? 'run' : (event.ctrlKey || event.metaKey) ?

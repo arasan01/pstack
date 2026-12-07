@@ -832,17 +832,18 @@
       searchSignature = signature;
       options.replaceChildren();
       if (!search) return;
-      const bar = element('div', 'fb-search-bar');
+      const bar = element('div', 'fb-search-bar hid-toolbar hid-segments');
       bar.append(element('strong', 'fb-scope-label', 'Search:'));
       const scopeIds = [...new Set(['mac', search.origin, search.scope])];
       for (const scope of scopeIds) {
         if (scope === 'root') continue;
         const name = scope === 'mac' ? 'This Mac' : label(scope);
         const scopeButton = searchControl(name, name, `scope-${scope}`, () => changeSearch(rules => { rules.scope = scope; }));
+        scopeButton.classList.add('hid-segment');
         scopeButton.setAttribute('aria-pressed', search.scope === scope);
         bar.append(scopeButton);
       }
-      const actions = element('div', 'fb-search-actions');
+      const actions = element('div', 'fb-search-actions hid-toolbar');
       actions.append(searchControl(isSmart(state.location) ? 'Save Changes' : 'Save', 'Save Search', 'save', () => app.run('save-search')),
         searchControl('+', 'Add Search Criterion', 'plus', () => {
           const id = ++serial;
@@ -852,7 +853,7 @@
       bar.append(actions);
       options.append(bar);
       for (const rule of search.criteria) {
-        const row = element('div', 'fb-search-rule');
+        const row = element('div', 'fb-search-rule hid-toolbar');
         const field = choice(Object.entries(fields), rule.field, 'Search Attribute', `field-${rule.id}`);
         const updateRule = patch => changeSearch(rules => Object.assign(rules.criteria.find(item => item.id === rule.id), patch));
         field.addEventListener('change', () => updateRule({ field: field.value, relation: field.value === 'name' ? 'contains' : 'is', value: '' }));

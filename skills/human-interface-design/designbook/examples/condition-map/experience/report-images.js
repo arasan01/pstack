@@ -2,6 +2,7 @@
   'use strict';
   const CM = window.CM;
   const {store} = CM;
+  const {markBounds: extents, markGeometry: geometry} = HID.spatial;
   const categories = Object.entries({
     Abrasion:'#af7720', Scuff:'#aa4060', Dent:'#167ca4', 'Handling dent':'#247fa7', Knock:'#6553ad',
     Crease:'#a43164', Scratch:'#8a4098', Delamination:'#597e30', Chip:'#8a5519', Loss:'#ac5723',
@@ -294,25 +295,6 @@
       }
     });
     draw(CM.route.restoreImageFocus && (state.focus || {key:'gallery-open'}));
-  }
-
-  function extents(strokes) {
-    let left = Infinity, top = Infinity, right = -Infinity, bottom = -Infinity;
-    for (const stroke of strokes) for (const {x,y} of stroke) {
-      left = Math.min(left,x); top = Math.min(top,y); right = Math.max(right,x); bottom = Math.max(bottom,y);
-    }
-    return {left, top, width:right-left, height:bottom-top};
-  }
-
-  function geometry(tool, strokes) {
-    if (!strokes[0]?.length) return '';
-    if (tool === 'line' || tool === 'shape') {
-      const path = strokes.map(stroke => stroke.map(({x,y}, index) => `${index ? 'L' : 'M'}${x} ${y}`).join(' ')).join(' ');
-      return `<path d="${path}${tool === 'shape' ? 'Z' : ''}"/>`;
-    }
-    const {left,top,width,height} = extents(strokes);
-    return tool === 'rect' ? `<rect x="${left}" y="${top}" width="${width}" height="${height}"/>`
-      : `<ellipse cx="${left+width/2}" cy="${top+height/2}" rx="${width/2}" ry="${height/2}"/>`;
   }
 
   function closedEnough(tool, stroke) {

@@ -103,7 +103,7 @@ Not in pstack:
 
 ### Choose an interface workflow
 
-Recommend [`/skill:human-interface-design`](../human-interface-design/SKILL.md) for focused UI work or `/poteto-mode` when the task needs a broader engineering playbook. Read the workflow the request calls for before explaining it.
+For focused UI work, start the request with [`/skill:human-interface-design`](../human-interface-design/SKILL.md). Put the command before the task, without backticks. OMP includes the skill body in the first turn. Use `/skill:poteto-mode` for broader engineering work. Read the workflow before explaining it.
 
 Explain where the work stops. For a new visual direction, the designer reads the project `DESIGN.md`, operates a worked example, and reads the code behind that operation. The user can try an HTML preview before approving production edits. A review alone reports findings. A specification check does not verify the whole task. A full-app example covers the agreed journey across workspaces and researches live products without changing them.
 
@@ -124,7 +124,7 @@ Without `/poteto-mode`, a phrase such as "babysit this pr" can start pstack's st
 
 pstack has no planning skill. For work that spans phases or stacked PRs, asking `/poteto-mode` for a plan runs the [Multi-phase plan playbook](../poteto-mode/playbooks/multi-phase-plan.md), which writes the plan and doesn't implement it. Use `skill:architect` for software structure. Use the [Prototype playbook](../poteto-mode/playbooks/prototype.md) to try a design in code without starting the production implementation.
 
-The [general principles index](../poteto-mode/SKILL.md#principles) lists rules that apply across tasks. The [interface principle index](../human-interface-design/foundations/principles.md#choose-a-principle-for-the-decision) starts with UI decisions. Users can name the principle they want to steer by, such as "apply Prove It Works and show me the real output." They do not need to invoke each internal skill.
+The [general principles index](../poteto-mode/SKILL.md#principles) lists rules that apply across tasks. [Human interface design](../human-interface-design/SKILL.md#interface-design-principles) includes all the interface design principles in one skill. Users can still name a principle they want to steer by, such as "apply Prove It Works and show me the real output."
 
 ## Fix a run that went wrong
 

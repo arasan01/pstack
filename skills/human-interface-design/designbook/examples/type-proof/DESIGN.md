@@ -105,7 +105,7 @@ The selected tab, composition, and overset cues change without an authored trans
 
 ## Components
 
-**Copyfit boundary.** `.tp-copyfit-break` marks the limit in the source. A 3px `#ad343e` left rule marks overrun rows. In the 240px Night ferry fixture at 54px, the editable story still contains **Evening edition**. Only **Evening** fits in the Layout frame. The bottom Copyfit meter reports **OVER: 1 LINE** in a cell with a 104px minimum width, and the frame shows its overset port. At 34px both words fit. The port points to the source location, not to text that would print.
+**Copyfit boundary.** `.hid-copy-boundary` marks the limit in the source. A 3px `#ad343e` left rule marks overrun rows. In the 240px Night ferry fixture at 54px, the editable story still contains **Evening edition**. Only **Evening** fits in the Layout frame. The bottom Copyfit meter reports **OVER: 1 LINE** in a cell with a 104px minimum width, and the frame shows its overset port. At 34px both words fit. The port points to the source location, not to text that would print.
 
 **Reader proof and source proof.** Generate both proofs from the checked-in revision, not the checked-out draft. The reader proof shows only the text that fits and omits the port, frame outlines, rulers, and editor chrome. The source proof includes the full checked-in copy and shows line numbers, notes, or change marks when enabled. `@experience/proof.js` generates the proof, and `@experience/views.css` and `@experience/proof.css` supply the screen and print treatments.
 

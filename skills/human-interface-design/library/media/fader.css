@@ -1,0 +1,118 @@
+.hid-fader-layer {
+  position: relative;
+}
+
+.hid-fader-overlap > .hid-meter-bank {
+  grid-area: 1 / 1;
+  pointer-events: none;
+}
+
+.hid-fader-overlap > .hid-fader-layer {
+  grid-area: 1 / 1;
+  z-index: 1;
+}
+
+.hid-fader {
+  -webkit-appearance: none;
+  appearance: none;
+  margin: 0;
+  padding: 0;
+  background: var(--hid-fader-bed, transparent);
+  cursor: ew-resize;
+}
+
+.hid-fader-vertical {
+  writing-mode: vertical-lr;
+  direction: rtl;
+  cursor: ns-resize;
+}
+
+.hid-fader-hit {
+  position: absolute;
+  inset: var(--hid-fader-hit-inset, 0);
+  width: var(--hid-fader-hit-width, 100%);
+  height: var(--hid-fader-hit-height, 100%);
+}
+
+.hid-fader-hit-transparent {
+  z-index: 1;
+  opacity: 0;
+}
+
+.hid-fader-track::-webkit-slider-runnable-track {
+  width: var(--hid-fader-track-width, 4px);
+  height: var(--hid-fader-track-height, 100%);
+  background: var(--hid-fader-track, #50636d);
+  border-radius: var(--hid-fader-track-radius, 2px);
+}
+
+.hid-fader-track::-moz-range-track {
+  width: var(--hid-fader-track-width, 4px);
+  height: var(--hid-fader-track-height, 100%);
+  background: var(--hid-fader-track, #50636d);
+  border-radius: var(--hid-fader-track-radius, 2px);
+}
+
+.hid-fader::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: var(--hid-fader-thumb-width, 12px);
+  height: var(--hid-fader-thumb-height, 16px);
+  margin-inline: var(--hid-fader-thumb-margin-inline, revert);
+  margin-left: var(--hid-fader-thumb-offset, revert);
+  border: var(--hid-fader-thumb-border, 0);
+  border-radius: var(--hid-fader-thumb-radius, 2px);
+  background: var(--hid-fader-thumb, #f1f4fa);
+  box-shadow: var(--hid-fader-thumb-shadow, none);
+}
+
+.hid-fader::-moz-range-thumb {
+  width: var(--hid-fader-thumb-width-moz, var(--hid-fader-thumb-width, 12px));
+  height: var(--hid-fader-thumb-height-moz, var(--hid-fader-thumb-height, 16px));
+  border: var(--hid-fader-thumb-border-moz, var(--hid-fader-thumb-border, 0));
+  border-radius: var(--hid-fader-thumb-radius-moz, revert);
+  background: var(--hid-fader-thumb-moz, var(--hid-fader-thumb, #f1f4fa));
+}
+
+.hid-fader-slot::before {
+  content: '';
+  position: absolute;
+  inset: var(--hid-fader-slot-inset, auto);
+  width: var(--hid-fader-slot-width, auto);
+  height: var(--hid-fader-slot-height, auto);
+  border: var(--hid-fader-slot-border, 0);
+  border-radius: var(--hid-fader-slot-radius, 0);
+  background: var(--hid-fader-track, #50636d);
+  box-shadow: var(--hid-fader-slot-shadow, none);
+  pointer-events: none;
+}
+
+.hid-fader-cap {
+  position: absolute;
+  inset: var(--hid-fader-cap-inset, 8px calc(50% - 10px));
+  pointer-events: none;
+}
+
+.hid-fader-cap::before {
+  content: '';
+  position: absolute;
+  bottom: var(--hid-fader-position, 0%);
+  transform: translateY(50%);
+  inset-inline: 0;
+  height: var(--hid-fader-cap-height, 16px);
+  border: var(--hid-fader-cap-border, 0);
+  border-radius: var(--hid-fader-cap-radius, 3px);
+  background: var(--hid-fader-cap-face, #f1f4fa);
+  box-shadow: var(--hid-fader-cap-shadow, none);
+}
+
+.hid-fader-readout {
+  position: absolute;
+  z-index: 3;
+  visibility: hidden;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.hid-fader-layer:is(:hover, :focus-within) > .hid-fader-readout {
+  visibility: visible;
+}

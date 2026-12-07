@@ -285,7 +285,7 @@ startSavedFold(${JSON.stringify(snapshot)});
     const settings = Object.fromEntries([...dialog.querySelectorAll('[data-setting]')].map(el => [el.dataset.setting, el]));
     const readerNav = [...reader.querySelectorAll('.sim-reader-nav button, .sim-margin')];
     const sessions = new Map();
-    let active, sheet, pages, foldFaces, trackedLeaf, turn, drag;
+    let active, sheet, pages, foldFaces, trackedLeaf, turn;
 
     function session(partId) {
       if (!sessions.has(partId)) {
@@ -440,7 +440,7 @@ startSavedFold(${JSON.stringify(snapshot)});
     function showMode(mode, reveal = false) {
       stopFold();
       stopTurn();
-      finishDrag();
+      cameraDrag.cancel();
       active.mode = mode;
       dialog.dataset.mode = mode;
       fold.hidden = mode !== 'fold';
@@ -534,42 +534,29 @@ startSavedFold(${JSON.stringify(snapshot)});
       moveCamera(operation, x * step, y * step);
     }
 
-    function finishDrag() {
-      if (!drag) return;
-      const {pointer} = drag;
-      drag = undefined;
-      foldStage.removeAttribute('data-dragging');
-      if (foldStage.hasPointerCapture(pointer)) foldStage.releasePointerCapture(pointer);
-    }
-
     let completedDrag = false;
-    foldStage.addEventListener('pointerdown', event => {
-      if (!event.isPrimary || (event.button !== 0 && event.button !== 2)) return;
-      completedDrag = false;
-      const tool = event.button === 2 ? 'pan' : foldState().tool;
-      if (tool === 'select') return;
-      drag = {pointer: event.pointerId, x: event.clientX, y: event.clientY, tool, moved: false};
+    const endDrag = () => foldStage.removeAttribute('data-dragging');
+    const cameraDrag = HID.spatial.mountDrag(foldStage, {
+      capture: 'move',
+      start(event) {
+        if (!event.isPrimary || (event.button !== 0 && event.button !== 2)) return;
+        completedDrag = false;
+        const tool = event.button === 2 ? 'pan' : foldState().tool;
+        if (tool !== 'select') return tool;
+      },
+      move(event, tool, {stepX, stepY, moved, crossed}) {
+        if (!moved) return;
+        if (crossed) foldStage.setAttribute('data-dragging', '');
+        if (tool === 'orbit') moveCamera('orbit', stepX * .65, stepY * .5);
+        if (tool === 'pan') moveCamera('pan', stepX, stepY);
+        if (tool === 'zoom') moveCamera('zoom', Math.exp(-stepY / 150));
+      },
+      end(event, tool, moved) {
+        completedDrag = moved;
+        endDrag();
+      },
+      cancel: endDrag,
     });
-    foldStage.addEventListener('pointermove', event => {
-      if (drag?.pointer !== event.pointerId) return;
-      const dx = event.clientX - drag.x, dy = event.clientY - drag.y;
-      if (!drag.moved && Math.hypot(dx, dy) < 4) return;
-      if (!drag.moved) {
-        drag.moved = true;
-        foldStage.setPointerCapture(event.pointerId);
-        foldStage.setAttribute('data-dragging', '');
-      }
-      drag.x = event.clientX;
-      drag.y = event.clientY;
-      if (drag.tool === 'orbit') moveCamera('orbit', dx * .65, dy * .5);
-      if (drag.tool === 'pan') moveCamera('pan', dx, dy);
-      if (drag.tool === 'zoom') moveCamera('zoom', Math.exp(-dy / 150));
-    });
-    foldStage.addEventListener('pointerup', () => {
-      completedDrag = Boolean(drag?.moved);
-      finishDrag();
-    });
-    for (const event of ['pointercancel', 'lostpointercapture']) foldStage.addEventListener(event, finishDrag);
     foldStage.addEventListener('click', event => {
       if (!event.detail) return;
       if (completedDrag) event.stopPropagation();
@@ -578,7 +565,6 @@ startSavedFold(${JSON.stringify(snapshot)});
         moveCamera('zoom', event.altKey ? 1 / 1.2 : 1.2);
       }
     });
-    foldStage.addEventListener('pointerleave', () => { if (!drag?.moved) finishDrag(); });
     foldStage.addEventListener('contextmenu', event => event.preventDefault());
     foldStage.addEventListener('wheel', event => {
       event.preventDefault();
@@ -658,7 +644,7 @@ startSavedFold(${JSON.stringify(snapshot)});
     dialog.addEventListener('close', () => {
       stopFold();
       stopTurn();
-      finishDrag();
+      cameraDrag.cancel();
       const invoker = active?.invoker;
       active = undefined;
       focusReturn(invoker)?.focus({preventScroll: true});

@@ -1,41 +1,6 @@
-# Foundations
+# Worked design decisions
 
-## Choose a principle for the decision
-
-Read the principle that answers your open decision. Carry its check into later passes where it still applies.
-
-| What needs a decision? | Read |
-| --- | --- |
-| Which workspaces, tools, and evidence belong together for the task? | [`skill:interface-design-principle-organize-around-the-work`](../../interface-design-principle-organize-around-the-work/SKILL.md) |
-| Which object does an action affect, when, and with what side effects? | [`skill:interface-design-principle-make-action-effects-predictable`](../../interface-design-principle-make-action-effects-predictable/SKILL.md) |
-| What should the user be able to do next after a switch, interruption, or failure? | [`skill:interface-design-principle-preserve-task-continuity`](../../interface-design-principle-preserve-task-continuity/SKILL.md) |
-| Can users acquire this target without hitting its neighbor or stealing a scroll gesture? | [`skill:interface-design-principle-separate-hit-area-from-appearance`](../../interface-design-principle-separate-hit-area-from-appearance/SKILL.md) |
-| Can users complete the same task with the supported input methods? | [`skill:interface-design-principle-provide-equivalent-input-paths`](../../interface-design-principle-provide-equivalent-input-paths/SKILL.md) |
-| What should catch the eye first, and is everything required still readable? | [`skill:interface-design-principle-prioritize-decision-cues`](../../interface-design-principle-prioritize-decision-cues/SKILL.md) |
-| What layer, control position, or physical relation should the material explain? | [`skill:interface-design-principle-make-material-explain-structure`](../../interface-design-principle-make-material-explain-structure/SKILL.md) |
-| What can the user tell from the movement, and what happens when they interrupt it? | [`skill:interface-design-principle-tie-motion-to-state`](../../interface-design-principle-tie-motion-to-state/SKILL.md) |
-| What work can the user perform in the spatial view? | [`skill:interface-design-principle-make-spatial-work-operable`](../../interface-design-principle-make-spatial-work-operable/SKILL.md) |
-
-Read both action effects and continuity if a task can change the right object but resume in the wrong place. For an appearance-only change, reopen a behavior decision only if the design would change the task.
-
-## Start with the decisions users make
-
-Write the user's task and how they know it is complete. For example: "Find the noisy source and mute only that channel while the current scene remains live." Walk the task once as a newcomer and once as a frequent user under pressure.
-
-| Supporting concept | Where to apply it |
-| --- | --- |
-| Recognition over recall | In [findability](findability.md), start with clues the user recognizes rather than requiring them to recall a filename or mode. |
-| Proximity and similarity | In [composition](../visual-design/composition.md#budget-space-by-relationship), relate labels, units, and values using spacing and alignment. |
-| Choice and familiarity | In [density](../visual-design/density-direction.md#choose-density-for-familiarity-and-frequency), compare how novice and frequent users find the same command. Do not use the Hick–Hyman law to hide items users need to compare. |
-| Progressive disclosure | In a [narrow layout](../visual-design/density-direction.md#spend-density-where-it-buys-simultaneous-visibility), defer setup details while keeping evidence needed for the current decision. |
-
-Use [interaction states](../interaction/states.md) to map the component's actual values, input events, and cues.
-
-## Make access part of the primary path
-
-Use the [input-path principle](../../interface-design-principle-provide-equivalent-input-paths/SKILL.md) for supported input and assistive technology. Record spoken or exposed state changes without announcing every meter sample.
-
-Test Japanese and long translated labels, bidirectional text where supported, localized decimal input, and reduced motion on the target platform. Apply the relevant platform guidance and web standard. A threshold in CSS pixels does not translate directly to iOS points, Android dp, or host editor pixels.
+These examples apply the [interface design principles](../SKILL.md#interface-design-principles) to a task. The principles themselves are in the main skill.
 
 Sources: [NN/g usability heuristics](https://www.nngroup.com/articles/ten-usability-heuristics/), [Apple accessibility](https://developer.apple.com/design/human-interface-guidelines/accessibility), and [WCAG 2.2](https://www.w3.org/TR/WCAG22/).
 
@@ -58,7 +23,7 @@ In the OBS Studio Mode capture, the break card is in preview and a different sce
 
 ## Carry one principle through all four passes
 
-In [Monitor mix](../designbook/examples/index.html#app=monitor-mix), stop Music from reaching Broadcast without muting the track. Use the [action-effect principle](../../interface-design-principle-make-action-effects-predictable/SKILL.md) at each pass. Hold the same intended result throughout: Music stays on Master and Speech stays on Broadcast.
+In [Monitor mix](../designbook/examples/index.html#app=monitor-mix), stop Music from reaching Broadcast without muting the track. Use the [action-effect principle](../SKILL.md#make-action-effects-predictable) at each pass. Hold the same intended result throughout: Music stays on Master and Speech stays on Broadcast.
 
 | Pass | Decision | Check |
 | --- | --- | --- |

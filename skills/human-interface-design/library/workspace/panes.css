@@ -1,0 +1,11 @@
+.hid-pane {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0%;
+  min-width: 0;
+  min-height: 0;
+}
+
+.hid-pane-separator {
+  touch-action: none;
+}

@@ -67,7 +67,7 @@ If OMP cannot load a helper, tell the user and continue with the existing writin
 
 ## Principles
 
-Read each applicable principle's leaf skill in full. For entries in this list, use **principle-<title>** in kebab case unless an entry specifies a name. For interface-specific principles, use the [decision index](../human-interface-design/foundations/principles.md#choose-a-principle-for-the-decision) rather than a naming convention.
+Read each applicable general principle's leaf skill in full. Use **principle-<title>** in kebab case unless an entry specifies a name. For interface work, [`skill:human-interface-design`](../human-interface-design/SKILL.md) contains all the interface design principles.
 
 **Core**
 

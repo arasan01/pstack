@@ -632,7 +632,7 @@
       const type = layer.kind === 'group' ? '' : linked ? 'Linked cel' : cel ? 'Cel' : 'Empty cel';
       const current = d.view.layer === l && d.view.frame === f;
       const inRange = selected && f >= selected.f0 && f <= selected.f1 && l >= selected.l0 && l <= selected.l1;
-      return `<button type="button" class="motion-cell${current ? ' current' : ''}${inRange ? ' in-range' : ''}${d.view.frame === f ? ' playhead' : ''}" data-scope="cel" data-layer="${l}" data-frame="${f}" data-focus-key="motion-cell-${escape(layer.id)}-${f}" aria-label="${escape(`${layer.name}, frame ${f + 1}${type ? `, ${type}` : ''}`)}" aria-pressed="${current}" tabindex="${current ? 0 : -1}" title="${escape(type)}"><i class="${layer.kind === 'group' ? 'group' : linked ? 'linked' : cel ? 'filled' : 'empty'}"></i></button>`;
+      return `<button type="button" class="motion-cell${current ? ' current' : ''}${inRange ? ' hid-timeline-range-cell' : ''}${d.view.frame === f && !current ? ' hid-timeline-cursor-cell' : ''}" data-scope="cel" data-layer="${l}" data-frame="${f}" data-focus-key="motion-cell-${escape(layer.id)}-${f}" aria-label="${escape(`${layer.name}, frame ${f + 1}${type ? `, ${type}` : ''}`)}" aria-pressed="${current}" tabindex="${current ? 0 : -1}" title="${escape(type)}"><i class="${layer.kind === 'group' ? 'group' : linked ? 'linked' : cel ? 'filled' : 'empty'}"></i></button>`;
     }).join('');
   }
 
@@ -647,8 +647,8 @@
       const color = /^#[\da-f]{6}$/i.test(tag.color) ? tag.color : '#688b79';
       track.markup.push(`<button type="button" data-scope="tag" data-tag="${index}" data-focus-key="motion-tag-${index}" class="motion-tag" style="grid-column:${tag.from + 2} / ${tag.to + 3};--tag-ink:${color}" aria-pressed="${memory(d).focusTag === tag}" title="${escape(`${tag.name} · Frames ${tag.from + 1}–${tag.to + 1}`)}">${escape(tag.name)}</button>`);
     }
-    if (!lanes.length) return `<div class="motion-row motion-tag-lane"><div class="motion-sticky"></div></div>`;
-    return lanes.map(track => `<div class="motion-row motion-tag-lane"><div class="motion-sticky"></div>${track.markup.join('')}</div>`).join('');
+    if (!lanes.length) return `<div class="hid-timeline-row motion-tag-lane"><div class="hid-timeline-sticky-head motion-sticky"></div></div>`;
+    return lanes.map(track => `<div class="hid-timeline-row motion-tag-lane"><div class="hid-timeline-sticky-head motion-sticky"></div>${track.markup.join('')}</div>`).join('');
   }
 
   function renderTimeline(d) {
@@ -658,7 +658,7 @@
     transport.querySelector('[data-motion-command="Onion Skin"]').setAttribute('aria-pressed', d.view.onion);
     const m = memory(d), selected = scope(d, 'cel');
     for (const parent of parents(d, d.layers[d.view.layer])) m.closed.delete(parent.id);
-    const header = d.frames.map(({ duration }, f) => `<button type="button" data-scope="frame" data-frame="${f}" data-focus-key="motion-frame-${f}" class="motion-frame${d.view.frame === f ? ' current' : ''}${f >= selected.f0 && f <= selected.f1 ? ' in-range' : ''}" aria-label="Frame ${f + 1}, ${duration} ms" aria-current="${d.view.frame === f}" title="Frame ${f + 1} · ${duration} ms">${f + 1}</button>`).join('');
+    const header = d.frames.map(({ duration }, f) => `<button type="button" data-scope="frame" data-frame="${f}" data-focus-key="motion-frame-${f}" class="motion-frame${d.view.frame === f ? ' current' : ''}${f >= selected.f0 && f <= selected.f1 ? ' hid-timeline-range-cell' : ''}" aria-label="Frame ${f + 1}, ${duration} ms" aria-current="${d.view.frame === f}" title="Frame ${f + 1} · ${duration} ms">${f + 1}</button>`).join('');
     const layers = d.layers.map((layer, l) => {
       const ancestry = parents(d, layer);
       if (ancestry.some(parent => m.closed.has(parent.id))) return '';
@@ -667,9 +667,9 @@
       const detail = tilemap ? `${name} · Tilemap (${layer.tileset.tileWidth} × ${layer.tileset.tileHeight} px)` : name;
       const current = d.view.layer === l;
       const left = `${iconButton(`${layer.visible ? 'Hide' : 'Show'} ${layer.name}`, layer.visible ? 'eye' : 'hide', `class="motion-layer-toggle" data-layer-toggle="visible" data-layer="${l}" data-focus-key="motion-visible-${id}" aria-pressed="${layer.visible}"`)}${iconButton(`${layer.locked ? 'Unlock' : 'Lock'} ${layer.name}`, layer.locked ? 'lock' : 'unlock', `class="motion-layer-toggle" data-layer-toggle="locked" data-layer="${l}" data-focus-key="motion-lock-${id}" aria-pressed="${layer.locked}"`)}<div class="motion-layer-caption" style="--nest:${ancestry.length}">${group ? `<button type="button" class="motion-disclosure" aria-label="${m.closed.has(layer.id) ? 'Expand' : 'Collapse'} ${name}" aria-expanded="${!m.closed.has(layer.id)}" data-layer-toggle="group" data-layer="${l}" data-focus-key="motion-group-${id}">${m.closed.has(layer.id) ? '▸' : '▾'}</button>` : ''}<button type="button" class="motion-layer-name" data-scope="layer" data-layer="${l}" data-focus-key="motion-layer-${id}" aria-pressed="${current}" aria-label="${detail}" title="${detail}">${group ? icon('folder') : tilemap ? icon('tiles') : ''}<span>${name}</span></button></div>`;
-      return `<div class="motion-row motion-layer-row${current ? ' current' : ''}${group ? ' group' : ''}${layer.visible && !ancestry.some(parent => !parent.visible) ? '' : ' dim'}"><div class="motion-sticky motion-layer-head">${left}</div>${cells(d, layer, l, selected)}</div>`;
+      return `<div class="hid-timeline-row motion-layer-row${current ? ' current' : ''}${group ? ' group' : ''}${layer.visible && !ancestry.some(parent => !parent.visible) ? '' : ' dim'}"><div class="hid-timeline-sticky-head motion-sticky motion-layer-head">${left}</div>${cells(d, layer, l, selected)}</div>`;
     }).join('');
-    const html = `<div class="motion-sheet" style="--frames:${d.frames.length}">${tagBands(d)}<div class="motion-row motion-frame-row"><div class="motion-sticky motion-corner"><span>Layers</span><button type="button" data-motion-command="New Layer" title="New Layer (Shift+N)" aria-label="New Layer">${icon('plus')}</button></div>${header}</div>${layers}</div>`;
+    const html = `<div class="hid-timeline-sheet motion-sheet" style="--frames:${d.frames.length}">${tagBands(d)}<div class="hid-timeline-row hid-timeline-ruler hid-timeline-sticky-ruler motion-frame-row"><div class="hid-timeline-sticky-head motion-sticky motion-corner"><span>Layers</span><button type="button" data-motion-command="New Layer" title="New Layer (Shift+N)" aria-label="New Layer">${icon('plus')}</button></div>${header}</div>${layers}</div>`;
     if (html === gridHtml) return;
     const key = grid.contains(document.activeElement) ? document.activeElement.dataset.focusKey : null;
     grid.innerHTML = gridHtml = html;

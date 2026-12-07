@@ -547,7 +547,7 @@
   }
   function cellButton(m, ui, source = 'table', content = '', extra = '') {
     if (!m) return '—';
-    return '<button type="button" class="cl-report-cell" ' + markAttrs(m, ui.selected, source) + ' ' + extra + '>' + (content || format(m)) + '</button>';
+    return '<button type="button" class="cl-report-cell hid-data-cell-action" ' + markAttrs(m, ui.selected, source) + ' ' + extra + '>' + (content || format(m)) + '</button>';
   }
   function svgMark(shape, m, ui, props, id = 'plot') {
     return '<' + shape + ' ' + props + (ui.preview ? '' : ' role="button" tabindex="0" ' + markAttrs(m, ui.selected, id)) + '><title>' + h(markTitle(m)) + '</title></' + shape + '>';
@@ -631,7 +631,7 @@
       }).join('');
     }).join('');
     const plot = svg('Funnel Steps', width, height, axis(max, unit, width, plotHeight, left, top) + chart, 'cl-report-funnel');
-    return '<div class="cl-report-scroll cl-report-funnel-scroll" style="--funnel-plot-width:' + width + 'px">' + plot + '</div>';
+    return '<div class="cl-report-scroll cl-report-funnel-scroll hid-data-scroll" style="--funnel-plot-width:' + width + 'px">' + plot + '</div>';
   }
   function totalBars(rows, ui, metric = false) {
     const visible = rows.filter(r => !ui.hidden.has(r.visibilityId ?? r.id));
@@ -685,7 +685,7 @@
             (node.bar > 27 ? '<text class="cl-report-flow-count" x="' + (node.x + 6) + '" y="' + (node.y + 25) + '">' + n.format(node.cell.value) + ' · ' + n.format(ratio(node.cell.value, graph.size)) + '%</text>' : '');
         }).join('');
       }).join('');
-      return '<section class="cl-report-flow-lane"><div><strong>' + h(graph.label) + '</strong><span>' + n.format(graph.size) + ' anchor entries</span></div><div class="cl-report-scroll">' + svg('Weighted paths around anchor', width, height, edges + bodies, 'cl-report-sankey') + '</div></section>';
+      return '<section class="cl-report-flow-lane"><div><strong>' + h(graph.label) + '</strong><span>' + n.format(graph.size) + ' anchor entries</span></div><div class="cl-report-scroll hid-data-scroll">' + svg('Weighted paths around anchor', width, height, edges + bodies, 'cl-report-sankey') + '</div></section>';
     }).join('');
   }
 
@@ -758,6 +758,8 @@
     if (!result.valid) return '';
     const { q, current, prior } = result;
     const flows = report.type === 'flows', funnels = report.type === 'funnels', retention = report.type === 'retention';
+    const pinned = funnels ? ' class="hid-data-pinned-column"' : '';
+    const pinnedTotal = funnels ? ' class="hid-data-pinned-column cl-report-pinned-total"' : '';
     const mode = compareMode(q);
     const timeMode = q.chart === 'Trends';
     const columns = timeMode && funnels ? current.bucketColumns : current.columns;
@@ -798,15 +800,15 @@
         return '<td' + pale + '>' + cellButton(cell, ui, 'table', reading) + loss + (priorCells?.[i] ? '<span class="cl-report-prior">' + cellButton(priorCells[i], ui, 'table', '<small>' + format(priorCells[i]) + ' prior</small>') + '</span>' : '') + '</td>';
       }).join('');
       const swatch = segmentColors.has(row.id) ? dot(segmentColors.get(row.id)) : '';
-      return '<tr' + (row.overall ? ' class="cl-report-overall"' : '') + '><th scope="row">' + swatch + h(row.label) + (row.onlyPrior ? ' · Previous' : '') +
+      return '<tr' + (row.overall ? ' class="cl-report-overall"' : '') + '><th scope="row"' + pinned + '>' + swatch + h(row.label) + (row.onlyPrior ? ' · Previous' : '') +
         (flows && q.breakdown ? '<small>' + h(row.groupLabel) + '</small>' : '') + '</th>' + (retention ? '<td>' + cellButton(row.size, ui) + '</td>' : '') +
-        '<td>' + cellButton(m, ui) + (priorM ? '<span class="cl-report-prior">' + cellButton(priorM, ui, 'table', '<small>' + format(priorM) + ' prior</small>') + '</span>' : '') +
+        '<td' + pinnedTotal + '>' + cellButton(m, ui) + (priorM ? '<span class="cl-report-prior">' + cellButton(priorM, ui, 'table', '<small>' + format(priorM) + ' prior</small>') + '</span>' : '') +
         (flows ? '<small>' + n.format(ratio(m.value, m.denominator)) + '% of anchors</small>' : (mode === 'overall' || mode === 'segment' || q.compare?.display === 'change') ? delta(m, baseline, mode !== 'overall') : '') + '</td>' +
         (row.average != null ? '<td>' + n.format(row.average) + '</td>' : '') + values + '</tr>';
     }).join('');
     const width = funnels ? ' style="--funnel-step-count:' + columns.length + '"' : '';
-    return '<div class="cl-report-scroll" tabindex="0" aria-label="' + names[report.type] + ' data table"' + width + '><table class="cl-report-table"><thead><tr><th>' + head + '</th>' +
-      (retention ? '<th>Size</th>' : '') + '<th>' + sortButton('total', totalHead) + '</th>' + (q.chart === 'Table' && report.type === 'insights' ? '<th>Average</th>' : '') +
+    return '<div class="cl-report-scroll hid-data-scroll" tabindex="0" aria-label="' + names[report.type] + ' data table"' + width + '><table class="cl-report-table hid-data-table hid-data-tabular"><thead><tr><th' + pinned + '>' + head + '</th>' +
+      (retention ? '<th>Size</th>' : '') + '<th' + pinnedTotal + '>' + sortButton('total', totalHead) + '</th>' + (q.chart === 'Table' && report.type === 'insights' ? '<th>Average</th>' : '') +
       columns.map((c, i) => '<th>' + sortButton(i, funnels && !timeMode ? (i + 1) + ' · ' + eventName(c.label) : c.label) + '</th>').join('') + '</tr></thead><tbody>' +
       (bodies || '<tr><td colspan="' + (columns.length + 4) + '">No matching rows</td></tr>') + '</tbody></table></div>';
   }

@@ -87,7 +87,7 @@
 [data-area="bank"] .bank-scroll { border: 1px solid var(--line); scroll-padding-inline: 3px; }
 [data-area="bank"] .bank-scroll:focus-visible { outline-offset: 1px; }
 [data-area="bank"] .bank-scroll :is(th, td) { vertical-align: middle; }
-[data-area="bank"] .bank-scroll :is(th, td).num { min-width: 74px; }
+[data-area="bank"] .bank-scroll :is(th, td).hid-worklist-number { min-width: 74px; }
 [data-area="bank"] .bank-scroll input:not([type="checkbox"]) { min-width: 140px; }
 [data-area="bank"] .bank-scroll select { min-width: 155px; }
 [data-area="bank"] .bank-candidates table { min-width: 500px; }
@@ -145,8 +145,8 @@
   [data-area="bank"] .bank-candidates :is(th, td) { padding-inline: 4px; overflow-wrap: anywhere; }
   [data-area="bank"] .bank-candidates th:nth-child(1) { width: 44px; white-space: nowrap; }
   [data-area="bank"] .bank-candidates th:nth-child(2) { width: 58px; }
-  [data-area="bank"] .bank-candidates th.num { width: 76px; min-width: 0; }
-  [data-area="bank"] .bank-candidates td.num { min-width: 0; }
+  [data-area="bank"] .bank-candidates th.hid-worklist-number { width: 76px; min-width: 0; }
+  [data-area="bank"] .bank-candidates td.hid-worklist-number { min-width: 0; }
   [data-area="bank"] .bank-candidates :is(th, td):nth-child(3),
   [data-area="bank"] .bank-candidates:not(.bank-candidates-spent) :is(th, td):nth-child(5),
   [data-area="bank"] .bank-candidates-spent :is(th, td):nth-child(6) { display: none; }

@@ -424,7 +424,7 @@
         <span class="mbg-caption">AUDIO RECORDER</span>
         <div class="mbg-tape-strip"><div class="mbg-button-stack"><button type="button" data-g-pref="Broadcasting" title="Broadcasting is unavailable locally" aria-label="Broadcast settings">◉</button><button type="button" class="mbg-red" data-tape-rec aria-label="Record master mix" aria-pressed="false">●</button></div>
           ${knob('GAIN', 'record-gain', 'Audio Recorder gain', -18, 12, .5)}
-          <div class="mbg-tape-display"><div class="mbg-tape-readout"><span data-tape-time>Not Rec.</span><a data-download hidden>WAV ↓</a></div><div class="mbg-meter" data-tape-meter aria-label="Stereo recording levels" role="img"><span>L</span><i></i><span>R</span><i></i></div></div>
+          <div class="mbg-tape-display"><div class="mbg-tape-readout"><span data-tape-time>Not Rec.</span><a data-download hidden>WAV ↓</a></div><div class="mbg-meter hid-meter-bank" data-tape-meter aria-label="Stereo recording levels" role="img"><span>L</span><i class="hid-meter-lane hid-meter-horizontal hid-meter-stretch hid-meter-ticks"><span class="hid-meter-live"></span></i><span>R</span><i class="hid-meter-lane hid-meter-horizontal hid-meter-stretch hid-meter-ticks"><span class="hid-meter-live"></span></i></div></div>
           <button type="button" data-tape-cut aria-label="Cut to a new recording">CUT</button>
         </div>
       </section></div>

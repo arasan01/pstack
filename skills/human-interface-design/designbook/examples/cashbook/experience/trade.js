@@ -46,8 +46,8 @@
   const select = (label, name, choices) => `<label>${e(label)}<select name="${name}" aria-label="${e(label)}">${choices}</select></label>`;
   const errorBox = '<p class="trade-error error" role="alert" tabindex="-1" hidden></p>';
   const grouped = (label, items) => `<details class="trade-menu"><summary class="button">${label} <span aria-hidden="true">▾</span></summary><div>${items}</div></details>`;
-  const table = (label, head, rows, classes = '') => `<div class="table-scroll trade-scroll" tabindex="0" role="region" aria-label="${e(label)}"><table class="${classes}"><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table></div>`;
-  const th = (label, numeric = false) => `<th scope="col"${numeric ? ' class="num"' : ''}>${label}</th>`;
+  const table = (label, head, rows, classes = '') => `<div class="hid-worklist-scroll trade-scroll" tabindex="0" role="region" aria-label="${e(label)}"><table class="hid-worklist-table ${classes}"><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table></div>`;
+  const th = (label, numeric = false) => `<th scope="col"${numeric ? ' class="hid-worklist-hid-worklist-number"' : ''}>${label}</th>`;
   const td = (value, classes = '') => `<td${classes ? ` class="${classes}"` : ''}>${value}</td>`;
   const amount = (cents, currency = false) => `${currency ? `${book().org.currency} ` : ''}${money(cents)}`;
 
@@ -108,7 +108,7 @@
     view(root, `${areaNames[area]} overview`, '', anchor(`New ${modes[main].name.toLowerCase()}`, editUrl(main), 'button primary') + anchor(`New ${modes[secondary].name.toLowerCase()}`, editUrl(secondary), 'button'), `
       <div class="trade-overview ${area}"><section class="trade-queue"><h2>${anchor(modes[main].plural, destination(main))}</h2><div class="trade-balances">${balances(open, 'awaitingPayment')}${balances(overdue, 'overdue')}</div><ul class="trade-queue-links">${['draft', 'awaitingApproval', 'paid'].map(tab => `<li>${anchor(labels[tab], destination(main, tab))}<span>${docs.filter(doc => statusOf(doc) === tab).length}</span></li>`).join('')}</ul></section>
       <section class="trade-queue"><h2>${anchor(modes[secondary].plural, destination(secondary))}</h2><ul class="trade-queue-links">${shortcuts}</ul><div class="trade-related">${selling ? link('Products and services', 'products') : ''}${link(selling ? 'Customers' : 'Suppliers', 'contacts', { tab: selling ? 'customers' : 'suppliers' })}${link(`${areaNames[area]} settings`, 'settings', { section: area })}</div></section></div>
-      <section class="trade-recent"><div class="bar"><h2>${selling ? 'Recent invoices' : 'Bills due for payment'}</h2>${reportLink(main)}</div>${table(selling ? 'Recent invoices' : 'Bills due for payment', th(selling ? 'Number' : 'Reference') + th(selling ? 'Customer' : 'Supplier') + th(selling ? 'Date' : 'Due date') + th(selling ? 'Status' : 'Planned date') + th(selling ? 'Total' : 'Due', true), recent.map(doc => `<tr>${td(docLink(doc, href(area)))}${td(contactLink(doc.contactId))}${td(e(date(selling ? doc.date : doc.due)), !selling && doc.due < today ? 'trade-nowrap overdue' : 'trade-nowrap')}${td(selling ? labels[statusOf(doc)] : e(date(doc.planned) || '—'))}${td(amount(selling ? CB.docTotal(doc) : CB.due(doc)), 'num')}</tr>`).join('') || `<tr><td colspan="5">${selling ? 'No approved invoices yet.' : 'No bills awaiting payment.'}</td></tr>`)}</section>`);
+      <section class="trade-recent"><div class="bar"><h2>${selling ? 'Recent invoices' : 'Bills due for payment'}</h2>${reportLink(main)}</div>${table(selling ? 'Recent invoices' : 'Bills due for payment', th(selling ? 'Number' : 'Reference') + th(selling ? 'Customer' : 'Supplier') + th(selling ? 'Date' : 'Due date') + th(selling ? 'Status' : 'Planned date') + th(selling ? 'Total' : 'Due', true), recent.map(doc => `<tr>${td(docLink(doc, href(area)))}${td(contactLink(doc.contactId))}${td(e(date(selling ? doc.date : doc.due)), !selling && doc.due < today ? 'trade-nowrap overdue' : 'trade-nowrap')}${td(selling ? labels[statusOf(doc)] : e(date(doc.planned) || '—'))}${td(amount(selling ? CB.docTotal(doc) : CB.due(doc)), 'hid-worklist-number')}</tr>`).join('') || `<tr><td colspan="5">${selling ? 'No approved invoices yet.' : 'No bills awaiting payment.'}</td></tr>`)}</section>`);
   }
 
   function queueColumns(kind, tab, back) {
@@ -120,11 +120,11 @@
       date: [mode.date, doc => e(date(doc.date)), 'trade-nowrap'],
       due: [mode.due, doc => `${e(date(doc.due) || '—')}${statusOf(doc) === 'awaitingPayment' && doc.due && doc.due < today ? '<br><small class="overdue">Overdue</small>' : ''}`, 'trade-nowrap'],
       planned: ['Planned date', doc => e(date(doc.planned) || '—'), 'trade-nowrap'],
-      paid: ['Paid', doc => amount(CB.paid(doc)), 'num'],
-      dueAmount: ['Due', doc => isPosted(doc) ? amount(CB.due(doc)) : '—', 'num'],
-      credited: ['Credited', doc => amount(CB.allocatedCredit(doc)), 'num'],
-      files: ['Files', doc => doc.attachments?.length || '—', 'num'],
-      total: ['Amount', doc => amount(CB.docTotal(doc)), 'num'],
+      paid: ['Paid', doc => amount(CB.paid(doc)), 'hid-worklist-number'],
+      dueAmount: ['Due', doc => isPosted(doc) ? amount(CB.due(doc)) : '—', 'hid-worklist-number'],
+      credited: ['Credited', doc => amount(CB.allocatedCredit(doc)), 'hid-worklist-number'],
+      files: ['Files', doc => doc.attachments?.length || '—', 'hid-worklist-number'],
+      total: ['Amount', doc => amount(CB.docTotal(doc)), 'hid-worklist-number'],
       sent: ['Sent', doc => doc.sent ? 'Sent' : '—'],
       status: ['Status', doc => statusBadge(statusOf(doc))],
       quick: ['View', doc => `<button type="button" class="trade-inline" data-quick="${e(doc.id)}" aria-label="Quick View ${e(display(doc))}">Quick View</button>`],
@@ -188,9 +188,9 @@
     let contents;
     if (creditTab) {
       head = th('Credit note #') + th(mode.contact) + th('Reference') + th('Date') + th('Status') + th('Total', true) + th('Available', true);
-      contents = rows.map(note => `<tr>${td(anchor(note.number, creditDetailUrl(note.id, back)))}${td(contactLink(note.contactId))}${td(e(note.reference || '—'))}${td(e(date(note.date)), 'trade-nowrap')}${td(statusBadge(note.status))}${td(amount(CB.docTotal(note)), 'num')}${td(note.status === 'approved' ? amount(creditAvailable(note)) : '—', 'num')}</tr>`).join('');
+      contents = rows.map(note => `<tr>${td(anchor(note.number, creditDetailUrl(note.id, back)))}${td(contactLink(note.contactId))}${td(e(note.reference || '—'))}${td(e(date(note.date)), 'trade-nowrap')}${td(statusBadge(note.status))}${td(amount(CB.docTotal(note)), 'hid-worklist-number')}${td(note.status === 'approved' ? amount(creditAvailable(note)) : '—', 'hid-worklist-number')}</tr>`).join('');
     } else {
-      head = `${selectRows ? '<th scope="col"><input type="checkbox" aria-label="Select all visible documents" data-select-all></th>' : ''}${visible.map(([, label, , css]) => th(label, css === 'num')).join('')}`;
+      head = `${selectRows ? '<th scope="col"><input type="checkbox" aria-label="Select all visible documents" data-select-all></th>' : ''}${visible.map(([, label, , css]) => th(label, css === 'hid-worklist-number')).join('')}`;
       contents = rows.map(doc => `<tr class="${selected.includes(doc) ? 'trade-selected' : ''}">${selectRows ? td(`<input type="checkbox" data-select="${e(doc.id)}" aria-label="Select ${e(display(doc))}"${selected.includes(doc) ? ' checked' : ''}>`) : ''}${visible.map(([, , cell, css]) => td(cell(doc), css)).join('')}</tr>`).join('');
     }
     const batch = selected.length ? `<div class="trade-batch trade-tools"><strong>${selected.length} selected</strong>${selected.every(doc => statusOf(doc) === 'awaitingPayment') ? button('Record payment', 'batch-payment') : ''}${kind === 'bill' && selected.every(doc => statusOf(doc) === 'awaitingPayment') ? button('Add planned date', 'batch-plan') : ''}${selected.every(doc => doc.status === 'draft') ? button('Delete drafts', 'batch-delete') : ''}${button('Clear selection', 'clear-selection')}</div>` : '';
@@ -435,7 +435,7 @@
       const proceed = () => send ? emailDialog(root, prepared, saveRecord, action === 'sent' ? 'Send quote' : 'Approve & email') : saveRecord();
       const duplicate = !draft && kind === 'bill' && !note && prepared.reference && book().docs.find(doc => doc.id !== record?.id && doc.kind === 'bill' && doc.status !== 'void' && doc.contactId === prepared.contactId && doc.reference.toLowerCase() === prepared.reference.toLowerCase());
       if (duplicate) {
-        modal(root, 'Review possible duplicate', `<p>${e(contact(duplicate.contactId)?.name)} already has a bill with reference ${e(duplicate.reference)}.</p>${table('Compare bills', th('Bill') + th('Date') + th('Total', true), `<tr>${td(docLink(duplicate, href(route.name, route.params), 'Existing bill'))}${td(e(date(duplicate.date)))}${td(amount(CB.docTotal(duplicate)), 'num')}</tr><tr>${td('This bill')}${td(e(date(prepared.date)))}${td(amount(CB.docTotal(prepared)), 'num')}</tr>`)}`, 'Continue with this bill', () => { proceed(); });
+        modal(root, 'Review possible duplicate', `<p>${e(contact(duplicate.contactId)?.name)} already has a bill with reference ${e(duplicate.reference)}.</p>${table('Compare bills', th('Bill') + th('Date') + th('Total', true), `<tr>${td(docLink(duplicate, href(route.name, route.params), 'Existing bill'))}${td(e(date(duplicate.date)))}${td(amount(CB.docTotal(duplicate)), 'hid-worklist-number')}</tr><tr>${td('This bill')}${td(e(date(prepared.date)))}${td(amount(CB.docTotal(prepared)), 'hid-worklist-number')}</tr>`)}`, 'Continue with this bill', () => { proceed(); });
       } else proceed();
     };
     page(root).onclick = event => {
@@ -502,11 +502,11 @@
     const grid = table('Document lines', th('Item') + th('Description') + th('Qty', true) + th(direction === 'expense' ? 'Unit price' : 'Price', true) + th('Account') + th('Tax rate') + th('Amount', true) + th('Row actions'), lines.map((line, index) => {
       const num = index + 1;
       const productOptions = option('', 'Select item', line.itemId) + products.map(row => option(row.id, row.code, line.itemId)).join('');
-      const cells = `<td><select name="itemId" aria-label="Item, line ${num}">${productOptions}</select></td><td><input name="description" aria-label="Description, line ${num}" value="${e(line.description)}"></td><td><input class="num" name="qty" inputmode="decimal" aria-label="Quantity, line ${num}" value="${e(line.qty)}"></td><td><input class="num" name="price" inputmode="decimal" aria-label="Unit price, line ${num}" value="${e(line.price)}"></td><td><select name="accountId" aria-label="Account, line ${num}">${selectedAccount(kind, line.accountId)}</select></td><td class="trade-nowrap">${line.tax ? `${e(line.tax)}%` : 'Tax Exempt'}</td><td class="num" data-line-total="${index}"></td>`;
+      const cells = `<td><select name="itemId" aria-label="Item, line ${num}">${productOptions}</select></td><td><input name="description" aria-label="Description, line ${num}" value="${e(line.description)}"></td><td><input class="hid-worklist-hid-worklist-number" name="qty" inputmode="decimal" aria-label="Quantity, line ${num}" value="${e(line.qty)}"></td><td><input class="hid-worklist-hid-worklist-number" name="price" inputmode="decimal" aria-label="Unit price, line ${num}" value="${e(line.price)}"></td><td><select name="accountId" aria-label="Account, line ${num}">${selectedAccount(kind, line.accountId)}</select></td><td class="trade-nowrap">${line.tax ? `${e(line.tax)}%` : 'Tax Exempt'}</td><td class="hid-worklist-hid-worklist-number" data-line-total="${index}"></td>`;
       const actions = `<td><div class="trade-line-controls">${line.sourceLine === undefined ? `<button class="trade-icon" type="button" data-action="copy-row" aria-label="Copy line ${num}" title="Copy line">⧉</button>` : ''}<button class="trade-icon" type="button" data-action="remove-row" aria-label="Remove line ${num}" title="Remove line">×</button></div></td>`;
       return `<tr data-line="${index}">${cells}${actions}</tr>`;
     }).join(''), 'trade-line-grid');
-    return grid.replace('table-scroll trade-scroll', 'table-scroll trade-scroll trade-grid-scroll');
+    return grid.replace('hid-worklist-scroll trade-scroll', 'hid-worklist-scroll trade-scroll trade-grid-scroll');
   }
 
   function calculated(line) {
@@ -591,8 +591,8 @@
   }
 
   function totalsMarkup(totals, live = false, settlement) {
-    const row = (label, key, cents, css = '') => `<tr class="${css}"><th scope="row">${label}</th><td class="num"${live ? ` data-total="${key}"` : ''}>${money(cents)}</td></tr>`;
-    return `<table class="trade-totals"><tbody>${row('Subtotal', 'subtotal', totals.subtotal)}${row('Total tax', 'tax', totals.tax)}${row(`Total ${e(book().org.currency)}`, 'total', totals.total, 'trade-total')}${settlement ?? ''}</tbody></table>`;
+    const row = (label, key, cents, css = '') => `<tr class="${css}"><th scope="row">${label}</th><td class="hid-worklist-hid-worklist-number"${live ? ` data-total="${key}"` : ''}>${money(cents)}</td></tr>`;
+    return `<table class="hid-worklist-table trade-totals"><tbody>${row('Subtotal', 'subtotal', totals.subtotal)}${row('Total tax', 'tax', totals.tax)}${row(`Total ${e(book().org.currency)}`, 'total', totals.total, 'trade-total')}${settlement ?? ''}</tbody></table>`;
   }
 
   function statusBadge(status) {
@@ -631,7 +631,7 @@
     return table('Document line items', headers, doc.items.map((line, index) => {
       const product = book().items.find(item => item.id === line.itemId);
       const account = book().accounts.find(row => row.id === line.accountId);
-      return `<tr>${td(product ? link(product.code, 'products', { id: product.id }) : '—')}${td(e(line.description))}${td(e(line.qty), 'num')}${remaining ? td(e(Number(remaining[index].toFixed(8))), 'num') : ''}${td(amount(line.unit), 'num')}${td(account ? link(accountName(account), 'account-edit', { id: account.id }) : '—')}${td(line.tax ? `${e(line.tax)}%` : 'Tax Exempt', 'trade-nowrap')}${td(amount(CB.lineTotal(line)), 'num')}</tr>`;
+      return `<tr>${td(product ? link(product.code, 'products', { id: product.id }) : '—')}${td(e(line.description))}${td(e(line.qty), 'hid-worklist-number')}${remaining ? td(e(Number(remaining[index].toFixed(8))), 'hid-worklist-number') : ''}${td(amount(line.unit), 'hid-worklist-number')}${td(account ? link(accountName(account), 'account-edit', { id: account.id }) : '—')}${td(line.tax ? `${e(line.tax)}%` : 'Tax Exempt', 'trade-nowrap')}${td(amount(CB.lineTotal(line)), 'hid-worklist-number')}</tr>`;
     }).join('') || `<tr><td colspan="${remaining ? 8 : 7}">No line items.</td></tr>`, 'trade-read-grid');
   }
 
@@ -686,7 +686,7 @@
       modal(root, 'Create invoice from quote', choice, 'Create', fields => make(structuredClone(source.items), fields.has('markInvoiced')), root.querySelector('[data-action="convert"]'));
       return;
     }
-    const rows = remaining.map((qty, index) => qty > 1e-8 ? `<tr>${td(e(source.items[index].description))}${td(e(Number(qty.toFixed(8))), 'num')}${td(`<input aria-label="Quantity to bill, line ${index + 1}" name="line-${index}" value="${e(Number(qty.toFixed(8)))}" inputmode="decimal">`, 'num')}</tr>` : '').join('');
+    const rows = remaining.map((qty, index) => qty > 1e-8 ? `<tr>${td(e(source.items[index].description))}${td(e(Number(qty.toFixed(8))), 'hid-worklist-number')}${td(`<input aria-label="Quantity to bill, line ${index + 1}" name="line-${index}" value="${e(Number(qty.toFixed(8)))}" inputmode="decimal">`, 'hid-worklist-number')}</tr>` : '').join('');
     modal(root, 'Create bill from purchase order', `<p>${e(source.number)} · ${e(contact(source.contactId)?.name)}. Set a quantity to zero to leave it on the order.</p>${table('Quantities to bill', th('Description') + th('Remaining', true) + th('Quantity to bill', true), rows)}`, 'Create draft bill', fields => {
       const lines = [];
       for (const [name, value] of fields) {
@@ -785,10 +785,10 @@
     if (options.length) actions.push(grouped('Options', options.join('')));
     const paymentRows = payments.map(tx => {
       const reconciled = book().reconciliations.some(link => link.transactionIds.includes(tx.id));
-      return `<tr>${td(e(date(tx.date)), 'trade-nowrap')}${td(link(book().bankAccounts.find(bank => bank.id === tx.bankId)?.name ?? 'Bank transaction', 'bank-transaction', { id: tx.id, return: current }))}${td(e(tx.reference || '—'))}${td(reconciled ? 'Reconciled' : 'Unreconciled')}${td(amount(Math.abs(tx.cents)), 'num')}</tr>`;
+      return `<tr>${td(e(date(tx.date)), 'trade-nowrap')}${td(link(book().bankAccounts.find(bank => bank.id === tx.bankId)?.name ?? 'Bank transaction', 'bank-transaction', { id: tx.id, return: current }))}${td(e(tx.reference || '—'))}${td(reconciled ? 'Reconciled' : 'Unreconciled')}${td(amount(Math.abs(tx.cents)), 'hid-worklist-number')}</tr>`;
     }).join('');
-    const allocationSection = allocationRows.length ? `<section class="trade-subsection"><h2>Credit allocations</h2>${table('Credit allocations', th('Date') + th('Credit note') + th('Amount', true), allocationRows.map(([note, row]) => `<tr>${td(e(date(row.date)), 'trade-nowrap')}${td(anchor(note.number, creditDetailUrl(note.id, current)))}${td(amount(row.cents), 'num')}</tr>`).join(''))}</section>` : '';
-    const balance = isPosted(doc) ? `<tr><th scope="row">Payments</th>${td(amount(CB.paid(doc)), 'num')}</tr>${allocationRows.length ? `<tr><th scope="row">Credits applied</th>${td(amount(CB.allocatedCredit(doc)), 'num')}</tr>` : ''}<tr class="trade-total"><th scope="row">Amount due</th>${td(amount(CB.due(doc)), 'num')}</tr>` : '';
+    const allocationSection = allocationRows.length ? `<section class="trade-subsection"><h2>Credit allocations</h2>${table('Credit allocations', th('Date') + th('Credit note') + th('Amount', true), allocationRows.map(([note, row]) => `<tr>${td(e(date(row.date)), 'trade-nowrap')}${td(anchor(note.number, creditDetailUrl(note.id, current)))}${td(amount(row.cents), 'hid-worklist-number')}</tr>`).join(''))}</section>` : '';
+    const balance = isPosted(doc) ? `<tr><th scope="row">Payments</th>${td(amount(CB.paid(doc)), 'hid-worklist-number')}</tr>${allocationRows.length ? `<tr><th scope="row">Credits applied</th>${td(amount(CB.allocatedCredit(doc)), 'hid-worklist-number')}</tr>` : ''}<tr class="trade-total"><th scope="row">Amount due</th>${td(amount(CB.due(doc)), 'hid-worklist-number')}</tr>` : '';
     const matching = available ? matchingLinks(doc) : '';
     const currentBill = kind === 'bill' ? `<div class="trade-bill-context">${billNeighbors(doc, route.params.return)}${anchor('Close bill', back, 'button')}</div>` : '';
     const quoteExtra = kind === 'quote' ? `<div class="trade-copy">${doc.title ? `<h2>${e(doc.title)}</h2>` : ''}${doc.summary ? `<p>${e(doc.summary)}</p>` : ''}</div>` : '';
@@ -864,9 +864,9 @@
     const actions = note.status === 'draft' ? anchor('Edit credit note', creditUrl(kind, { id: note.id, return: current, sourceReturn: back, doc: route.params.doc }), 'button primary') + button('Delete draft', 'delete-credit') : note.status === 'approved' ? `${available && candidates.length ? button('Allocate credit', 'allocate', true) : ''}${appliedRows.length || CB.isLocked(note.date) ? '' : button('Void', 'void-credit')}` : '';
     const allocation = appliedRows.length ? table('Credit applications', th('Date') + th(mode.name) + th('Amount', true) + th('Action'), appliedRows.map(row => {
       const doc = book().docs.find(doc => doc.id === row.docId);
-      return `<tr>${td(e(date(row.date)), 'trade-nowrap')}${td(doc ? docLink(doc, current) : '—')}${td(amount(row.cents), 'num')}${td(CB.isLocked(row.date) ? 'Locked period' : `<button type="button" class="trade-inline" data-reverse="${note.allocations.indexOf(row)}">Remove allocation</button>`)}</tr>`;
+      return `<tr>${td(e(date(row.date)), 'trade-nowrap')}${td(doc ? docLink(doc, current) : '—')}${td(amount(row.cents), 'hid-worklist-number')}${td(CB.isLocked(row.date) ? 'Locked period' : `<button type="button" class="trade-inline" data-reverse="${note.allocations.indexOf(row)}">Remove allocation</button>`)}</tr>`;
     }).join('')) : '<p class="muted">No allocations.</p>';
-    const settlement = note.status === 'approved' ? `<tr><th scope="row">Allocated</th>${td(amount(CB.docTotal(note) - available), 'num')}</tr><tr class="trade-total"><th scope="row">Remaining credit</th>${td(amount(available), 'num')}</tr>` : '';
+    const settlement = note.status === 'approved' ? `<tr><th scope="row">Allocated</th>${td(amount(CB.docTotal(note) - available), 'hid-worklist-number')}</tr><tr class="trade-total"><th scope="row">Remaining credit</th>${td(amount(available), 'hid-worklist-number')}</tr>` : '';
     const allocationSection = note.status === 'approved' ? `<section class="trade-subsection"><h2>Allocations</h2>${allocation}${available && !candidates.length ? `<p class="muted">No open ${mode.plural.toLowerCase()} for this contact.</p>` : ''}</section><div class="trade-related">${reportLink(kind)}</div>` : '';
     view(root, `Credit note ${note.number}`, anchor(`${mode.plural} / Credit notes`, href(mode.list, { tab: 'credits' })), actions, `${documentFields(note, true)}${readLines(note)}${totalsMarkup(getTotals(note.items), false, settlement)}${allocationSection}${attachmentMarkup(note.attachments)}${historyMarkup(note)}<footer class="trade-editor-footer">${anchor('Back', back)}</footer>`, 'trade-document trade-credit-detail', `<p class="trade-draft-state">${statusBadge(note.status)}</p>`);
     const changeNote = mutate => CB.change(data => mutate(data, data.docs.find(row => row.id === note.id)));
@@ -934,7 +934,7 @@
       ${table(title, th('Code') + th('Name / Description') + th('Sale price', true) + th('Sales account') + th('Purchase price', true) + th('Purchase account'), visible.map(row => {
         const sales = cellAccount(row, 'income');
         const cost = cellAccount(row, 'expense');
-        return `<tr>${td(link(row.code, 'products', { id: row.id }))}${td(e(row.name || row.description))}${td(sales === '—' ? '—' : amount(row.unit), 'num')}${td(sales)}${td(cost === '—' ? '—' : amount(row.unit), 'num')}${td(cost)}</tr>`;
+        return `<tr>${td(link(row.code, 'products', { id: row.id }))}${td(e(row.name || row.description))}${td(sales === '—' ? '—' : amount(row.unit), 'hid-worklist-number')}${td(sales)}${td(cost === '—' ? '—' : amount(row.unit), 'hid-worklist-number')}${td(cost)}</tr>`;
       }).join('') || '<tr><td colspan="6">No items match this search.</td></tr>', 'trade-list')}
       ${item ? `<section class="trade-subsection trade-product-detail"><div class="bar"><h2>${e(item.code)} · ${e(item.name || item.description)}</h2><div class="trade-tools">${button('Edit item', 'edit-item', true)}${link('Close', 'products', {}, 'button')}</div></div><p>${e(item.description)}</p><dl class="trade-fields">${detailField('Unit price', amount(item.unit, true))}${detailField('Account', cellAccount(item, 'income') === '—' ? cellAccount(item, 'expense') : cellAccount(item, 'income'))}</dl></section>` : ''}`, 'trade-products');
     const form = root.querySelector('form');
@@ -984,7 +984,7 @@
     const visible = templates.filter(row => `${row.name} ${contact(row.contactId)?.name ?? ''} ${row.reference}`.toLowerCase().includes(q.trim().toLowerCase()))
       .sort((a, b) => a.next.localeCompare(b.next));
     const headings = th('Template') + th(mode.contact) + th('Schedule') + th('Next date') + th('Status') + th('Amount', true);
-    const contents = visible.map(row => `<tr>${td(anchor(row.name, repeatUrl(kind, { id: row.id, return: back })))}${td(contactLink(row.contactId))}${td(e(repeatCadence(row.every, row.unit)))}${td(repeatingStatus(row) === 'Completed' ? '—' : e(date(row.next)), 'trade-nowrap')}${td(repeatingStatus(row))}${td(amount(CB.docTotal(row)), 'num')}</tr>`).join('');
+    const contents = visible.map(row => `<tr>${td(anchor(row.name, repeatUrl(kind, { id: row.id, return: back })))}${td(contactLink(row.contactId))}${td(e(repeatCadence(row.every, row.unit)))}${td(repeatingStatus(row) === 'Completed' ? '—' : e(date(row.next)), 'trade-nowrap')}${td(repeatingStatus(row))}${td(amount(CB.docTotal(row)), 'hid-worklist-number')}</tr>`).join('');
     const action = anchor(`New repeating ${mode.name.toLowerCase()}`, repeatUrl(kind, { contact: filterContact?.id, return: back }), 'button primary');
     view(root, mode.plural, link(areaNames[mode.area], mode.area), action, `${nav}
       ${filterContact ? `<p class="trade-resume">Showing ${contactLink(filterContact.id)} · ${link('All contacts', route.name, { tab: 'repeating' })}</p>` : ''}

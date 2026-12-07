@@ -1,0 +1,25 @@
+.hid-tab-rail {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.hid-tab,
+.hid-tab-trigger {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.hid-tab-trigger {
+  height: 100%;
+}
+
+.hid-tab-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

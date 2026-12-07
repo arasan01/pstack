@@ -186,7 +186,7 @@
     }
     const actionTools=[['Action Note','Action note'],['Omit Action','Omit action'],['Insert Dialog','Insert dialogue'],['Alternate Dialog','Alternate dialogue'],['Omit Dialog','Omit dialogue']];
     actionTools.forEach(([caption,kind],index)=>{const item=button(caption,()=>annotationDialog(state,kind),index<2?'se-secondary':'shot-red');item.disabled=readonly;item.id='shot-action-'+index;tools.append(item);});
-    const submitRow=el('div',undefined,'shot-submit');
+    const submitRow=el('div',undefined,'shot-submit hid-evidence-line');
     const cameras=draft.cameraIds.length>1?slate.cameras.filter(c=>draft.cameraIds.includes(c.id)):slate.cameras;
     const camera=choice(cameras.map(c=>[c.id,'Camera '+c.label]),draft.cameraId);
     camera.id='shot-camera';camera.setAttribute('aria-label','Draft camera');camera.disabled=readonly;camera.onchange=()=>{
@@ -195,6 +195,7 @@
       rerender('shot-camera');
     };
     const time=input(draft.timecode);time.id='shot-timecode';time.placeholder='HH:MM:SS:FF';time.spellcheck=false;time.readOnly=readonly;time.setAttribute('aria-label','Timecode');time.setAttribute('aria-describedby','shot-timecode-source shot-problem');
+    time.className='hid-evidence-value '+(readonly?'hid-evidence-result':'hid-evidence-input');
     if(draft.problem)time.setAttribute('aria-invalid','true');
     time.oninput=()=>{draft.timecode=time.value;draft.problem='';time.removeAttribute('aria-invalid');document.getElementById('shot-problem').textContent='';};
     const submit=el('button',readonly?'Take '+pad(draft.number)+' logged':'Log take '+pad(draft.number),'se-primary');submit.id='shot-log';submit.type='submit';submit.disabled=readonly||running;
@@ -282,14 +283,14 @@
 
   function takeRow(take,state) {
     const {slate,draft,scene,revision}=state;
-    const node=el('div',undefined,'shot-take-wrap');
+    const node=el('div',undefined,'shot-take-wrap hid-evidence-columns hid-evidence-result');
     const review=pressed('',()=>{
       if(take.revisionId!==revision.id)app.openWorkspace('shot',{sceneId:scene.id,slateId:slate.id,takeId:take.id,revisionId:take.revisionId});
       else {state.reviewId=take.id;rerender('review-'+take.id);}
     },take.id===state.reviewId);
     review.id='review-'+take.id;review.className='shot-list-row shot-take';review.setAttribute('aria-label','Review '+cameraTakeLabel(take,slate)+(take.circle?' · Circled':''));
-    const title=el('span',undefined,'shot-take-title');title.append(el('b',takeLabel(take)),el('span',cameraOf(slate,take.cameraId)?.label??'—'),el('time',duration(take.durationMs)));
-    const foot=el('span',take.timecode+(draft.recordedIds.includes(take.id)?' · Logged':''),'shot-record-code');
+    const title=el('span',undefined,'shot-take-title hid-evidence-line hid-evidence-value');title.append(el('b',takeLabel(take)),el('span',cameraOf(slate,take.cameraId)?.label??'—'),el('time',duration(take.durationMs)));
+    const foot=el('span',take.timecode+(draft.recordedIds.includes(take.id)?' · Logged':''),'shot-record-code hid-evidence-value');
     review.append(title,el('span',take.note||slate.setup||take.type),foot);
     const circle=pressed(take.circle?'◉':'○',()=>{take.circle=!take.circle;app.save();localStatus(takeLabel(take)+(take.circle?' circled':' not circled'));rerender(state.circledOnly&&!take.circle?'shot-circle-filter':'circle-'+take.id);},take.circle);
     circle.id='circle-'+take.id;circle.className='shot-circle';circle.setAttribute('aria-label',(take.circle?'Uncircle ':'Circle ')+cameraTakeLabel(take,slate));

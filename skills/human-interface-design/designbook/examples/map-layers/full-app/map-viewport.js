@@ -5,9 +5,7 @@
   const clamp = (n, min, max) => Math.max(min, Math.min(max, n));
   const point = (a,b) => [(a[0]+b[0])/2,(a[1]+b[1])/2];
   const distance = (a,b) => Math.hypot(a[0]-b[0],a[1]-b[1]);
-  const normalized = (value) => Math.round(clamp(value,0,100)*2)/2;
   const use = (id) => `<use href="#${id}"/>`;
-  const label = 'Swipe';
 
   function mountMapViewport(element, intents) {
     const id = `greywater-map-${++nextId}`;
@@ -22,18 +20,6 @@
       .map-viewport:focus-visible {outline:2px solid #007ac2;outline-offset:-3px}
       .map-viewport [hidden] {display:none!important}
       .map-viewport > svg {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden}
-      .map-swipe {position:absolute;top:0;bottom:0;width:2px;background:#f9f9f9;box-shadow:0 0 3px #111;pointer-events:none}
-      .map-swipe-grip {position:absolute;top:50%;width:48px;height:48px;box-sizing:border-box;transform:translate(-50%,-50%);display:grid;place-items:center;cursor:ew-resize;touch-action:none;outline:none}
-      .map-swipe-grip > span {width:32px;height:32px;display:grid;place-items:center;color:#f5f5f5;background:#333;border:1px solid #eee;border-radius:50%;box-shadow:0 1px 4px #1117;pointer-events:none;box-sizing:border-box}
-      .map-swipe-grip.light > span {color:#292929;background:#fafafa;border-color:#626262}
-      .map-swipe-grip:focus-visible > span {position:relative}
-      .map-swipe-grip:focus-visible > span::after {
-        content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
-        box-shadow:inset 0 0 0 2px #191919,inset 0 0 0 4px #fff
-      }
-      @media (forced-colors:active) {
-        .map-swipe-grip:focus-visible > span::after {box-shadow:none;outline:2px solid Highlight;outline-offset:-3px}
-      }
       .map-feature-target {position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;padding:0;border:0;border-radius:50%;background:none;pointer-events:none;color:transparent}
       .map-feature-target:focus-visible {outline:2px solid #003d67;outline-offset:1px;background:#fff4;box-shadow:0 0 0 1px #fff}
     </style>
@@ -42,22 +28,24 @@
       <g data-world><g data-basemap></g></g>
       <g clip-path="url(#${id}-reveal)"><g data-world><g data-leader></g></g></g>
       <g data-world><g data-feature></g></g>
-    </svg>
-    <div class="map-swipe" data-swipe-rule hidden></div>
-    <div class="map-swipe-grip" role="slider" tabindex="0" aria-label="${label}" aria-valuemin="0" aria-valuemax="100" aria-orientation="horizontal" data-swipe-grip hidden>
-      <span aria-hidden="true"><svg width="18" height="15" viewBox="0 0 18 15" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 4 3 7.5 6 11m6-7 3 3.5-3 3.5"/></svg></span>
-    </div>`;
+    </svg>`;
     if (getComputedStyle(element).position === 'static') element.style.position = 'relative';
     element.append(surface);
     const pick = (name) => surface.querySelector(`[data-${name}]`);
     const svg = surface.querySelector('svg');
     const planes = surface.querySelectorAll('[data-world]');
-    const clip = pick('clip-rect');
     const basemap = pick('basemap');
     const leading = pick('leader');
     const feature = pick('feature');
-    const rule = pick('swipe-rule');
-    const grip = pick('swipe-grip');
+    const reveal = HID.spatial.mountReveal(surface, {
+      clip: pick('clip-rect'),
+      label: 'Swipe',
+      beforeStart: () => !gesture,
+      change(value) {
+        cancelGesture();
+        intents.divider(value, {commit: true});
+      },
+    });
     const featureTargets = new Map();
     for (const place of Object.values(places)) {
       if (!place.polygon) continue;
@@ -72,7 +60,7 @@
       featureTargets.set(place.id,target);
     }
 
-    let profile, view, gesture, draftCamera, draftDivider;
+    let profile, view, gesture, draftCamera;
     let artKey, selectionKey;
     const pointers = new Map();
     const currentCamera = () => draftCamera ?? view?.camera ?? home;
@@ -123,20 +111,7 @@
         target.style.left = `${x}px`;
         target.style.top = `${y}px`;
       }
-      paintSwipe();
-    }
-    function paintSwipe() {
-      if (!view || profile.id === 'maryland') return;
-      const width = surface.clientWidth;
-      const percent = draftDivider ?? view.divider;
-      const edge = width*percent/100;
-      clip.setAttribute('width',edge);
-      clip.setAttribute('height',surface.clientHeight);
-      rule.style.left = `${clamp(edge,0,width-2)}px`;
-      grip.style.left = `${clamp(edge,17,width-17)}px`;
-      grip.setAttribute('aria-valuenow',percent);
-      grip.setAttribute('aria-valuetext',`${percent}%`);
-      grip.title = `${label}: ${percent}%`;
+      if (view) reveal.render({value: view.divider, hidden: profile.id === 'maryland', light: profile.id === 'noaa'});
     }
     function drawArt() {
       const mode = profile.id === 'noaa' ? 'noon' : profile.id === 'maryland' ? 'thematic' : 'night';
@@ -146,8 +121,6 @@
       artKey = key;
       basemap.innerHTML = use(`${id}-${mode}`) + (mode === 'thematic' ? use(`${id}-thematic-features`) : '');
       leading.innerHTML = mode === 'night' ? use(`${id}-historic`) : order.map(layer => use(`${id}-${layer}`)).join('');
-      grip.hidden = rule.hidden = mode === 'thematic';
-      grip.classList.toggle('light',mode==='noon');
     }
     function drawSelection() {
       const place = profile.id === 'ny' ? null : places[view.selectedPlaceId];
@@ -189,29 +162,23 @@
       const box = surface.getBoundingClientRect();
       return [event.clientX-box.left,event.clientY-box.top];
     };
-    const moveDivider = (position) => {
-      draftDivider = normalized(position[0]/surface.clientWidth*100);
-      paintSwipe();
-    };
     function cancelGesture() {
+      reveal.cancel();
       if (!gesture) return;
       const captured = [...pointers.keys()];
-      gesture = draftCamera = draftDivider = undefined;
+      gesture = draftCamera = undefined;
       pointers.clear();
       surface.style.cursor = 'grab';
       for (const pointerId of captured) if (surface.hasPointerCapture(pointerId)) surface.releasePointerCapture(pointerId);
       paintCamera();
     }
     surface.addEventListener('pointerdown', event => {
-      if (!view || event.button !== 0 || event.target.closest('button')) return;
+      if (!view || event.button !== 0 || reveal.active || (!gesture && reveal.contains(event.target)) || event.target.closest('button')) return;
       const at = offset(event);
       if (gesture) {
         if (gesture.kind!== 'pan' || pointers.size!==1 || event.pointerType!=='touch') return;
         const start = pointers.values().next().value;
         gesture = {kind:'pinch',center:point(start,at),distance:Math.max(1,distance(start,at)),camera:currentCamera()};
-      } else if (event.target.closest('[data-swipe-grip]')) {
-        gesture = {kind:'swipe',start:at,edge:surface.clientWidth*view.divider/100};
-        grip.focus({preventScroll:true});
       } else {
         gesture = {kind:'pan',start:at,camera:currentCamera(),moved:false};
       }
@@ -222,11 +189,6 @@
       if (!pointers.has(event.pointerId)) return;
       const at = offset(event);
       pointers.set(event.pointerId,at);
-      if (gesture.kind==='swipe') {
-        const edge = gesture.edge+at[0]-gesture.start[0];
-        if (Math.abs(at[0]-gesture.start[0]) > 1 || draftDivider!==undefined) moveDivider([edge,at[1]]);
-        return;
-      }
       if (gesture.kind==='pinch') {
         const [a,b] = pointers.values();
         draftCamera = zoomAt(gesture.camera,distance(a,b)/gesture.distance,gesture.center,point(a,b));
@@ -247,10 +209,9 @@
         return;
       }
       const selection = gesture.kind==='pan' && !gesture.moved && profile.id==='maryland';
-      const nextCamera = draftCamera, nextDivider = draftDivider;
+      const nextCamera = draftCamera;
       cancelGesture();
       if (nextCamera !== undefined) intents.camera(nextCamera,{commit:true});
-      if (nextDivider !== undefined) intents.divider(nextDivider,{commit:true});
       if (selection) {
         const placeId = hitThematic(...screenToWorld(offset(event)));
         (featureTargets.get(placeId) ?? surface).focus({preventScroll:true});
@@ -261,20 +222,11 @@
       if (pointers.has(event.pointerId)) cancelGesture();
     });
     surface.addEventListener('wheel',event => {
-      if (!view || gesture || event.ctrlKey || event.metaKey || event.deltaY===0) return;
+      if (!view || gesture || reveal.active || event.ctrlKey || event.metaKey || event.deltaY===0) return;
       event.preventDefault();
       intents.camera(zoomAt(view.camera,event.deltaY<0?1.17:1/1.17,offset(event)),{commit:true});
     },{passive:false});
     surface.addEventListener('dragstart', event => event.preventDefault());
-    grip.addEventListener('keydown',event => {
-      const prev = draftDivider ?? view.divider;
-      const next = {Home:0,End:100,ArrowLeft:prev-.5,ArrowDown:prev-.5,ArrowRight:prev+.5,ArrowUp:prev+.5,PageDown:prev-10,PageUp:prev+10}[event.key];
-      if (next===undefined) return;
-      event.preventDefault();
-      event.stopPropagation();
-      cancelGesture();
-      intents.divider(normalized(next),{commit:true});
-    });
     surface.addEventListener('keydown',event => {
       if (!view || event.metaKey || event.ctrlKey || event.altKey) return;
       if (event.key==='Escape' && gesture) {

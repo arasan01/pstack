@@ -39,7 +39,7 @@
   };
   const action = (name, label, body = h(label), extra = '') => `<button type="button" aria-label="${h(label)}" data-aw="${name}" data-focus="agent-${name}" ${extra}>${body}</button>`;
   const buttonIcon = (name, label, glyph, extra = '') => action(name, label, icon(glyph), `class="icon-button" title="${h(label)}" ${extra}`);
-  const table = (headers, rows, title = '') => `<div class="scroll-table"><table${title ? ` aria-label="${h(title)}"` : ''}><thead><tr>${headers.map(label => `<th scope="col">${h(label)}</th>`).join('')}</tr></thead><tbody>${rows.map(row => `<tr><th scope="row">${h(row[0])}</th>${row.slice(1).map(value => `<td>${h(value)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  const table = (headers, rows, title = '') => `<div class="hid-data-scroll"><table class="hid-data-table"${title ? ` aria-label="${h(title)}"` : ''}><thead><tr>${headers.map(label => `<th scope="col">${h(label)}</th>`).join('')}</tr></thead><tbody>${rows.map(row => `<tr><th scope="row">${h(row[0])}</th>${row.slice(1).map(value => `<td>${h(value)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 
   function vocabulary(question, previous) {
     const value = question.toLowerCase().replace(/[’']/g, '');
@@ -488,8 +488,8 @@
   }
 
   function renderConversations(rows, ui, users) {
-    return `<div class=\"aw-conversation-list\"><div class=\"scroll-table\"><table aria-label=\"Agent conversations\"><thead><tr><th scope=\"col\">Conversation</th><th scope=\"col\">Started (UTC)</th><th scope=\"col\" class=\"numeric\">Turns</th><th scope=\"col\" class=\"numeric\">Tools called</th><th scope=\"col\" class=\"numeric\">Tokens</th><th scope=\"col\" class=\"numeric\">Cost</th></tr></thead>
-      <tbody>${rows.map(({ trace, metrics }) => `<tr class=\"${trace.id === ui.selected ? 'aw-selected-row' : ''}\"><th scope=\"row\"><button type=\"button\" data-trace=\"${h(trace.id)}\" data-focus=\"intelligence-${h(trace.id)}\" aria-expanded=\"${trace.id === ui.selected}\">${h(trace.turns[0].input)}</button><small>${h(users.get(trace.anchor.userId).name)} · ${h(trace.agent)}</small></th><td>${traceTime(trace.anchor)}</td><td class=\"numeric\">${metrics.turns}</td><td class=\"numeric\">${metrics.tools}</td><td class=\"numeric\">${metrics.tokens.toLocaleString('en-US')}</td><td class=\"numeric\">${dollars(metrics.cost)}</td></tr>`).join('')}</tbody></table></div></div>`;
+    return `<div class=\"aw-conversation-list\"><div class=\"hid-data-scroll\"><table class=\"hid-data-table\" aria-label=\"Agent conversations\"><thead><tr><th scope=\"col\">Conversation</th><th scope=\"col\">Started (UTC)</th><th scope=\"col\" class=\"hid-data-number\">Turns</th><th scope=\"col\" class=\"hid-data-number\">Tools called</th><th scope=\"col\" class=\"hid-data-number\">Tokens</th><th scope=\"col\" class=\"hid-data-number\">Cost</th></tr></thead>
+      <tbody>${rows.map(({ trace, metrics }) => `<tr class=\"${trace.id === ui.selected ? 'aw-selected-row' : ''}\"><th scope=\"row\"><button type=\"button\" data-trace=\"${h(trace.id)}\" data-focus=\"intelligence-${h(trace.id)}\" aria-expanded=\"${trace.id === ui.selected}\">${h(trace.turns[0].input)}</button><small>${h(users.get(trace.anchor.userId).name)} · ${h(trace.agent)}</small></th><td>${traceTime(trace.anchor)}</td><td class=\"hid-data-number\">${metrics.turns}</td><td class=\"hid-data-number\">${metrics.tools}</td><td class=\"hid-data-number\">${metrics.tokens.toLocaleString('en-US')}</td><td class=\"hid-data-number\">${dollars(metrics.cost)}</td></tr>`).join('')}</tbody></table></div></div>`;
   }
 
   app.views['agent-intelligence'] = (root, route) => {

@@ -86,7 +86,7 @@ Place reader controls over a single map. An anchored popup has a small tail poin
 
 ## Shapes
 
-Show a 2 px divider and a 32 px grip within a 48 px pointer target. The dark historical grip has 2 px corners and parallel marks. The light grip is circular, with a direction glyph. Keyboard focus adds a 2 px `#191919` band and a 2 px white band inside the grip. The inner white band remains distinct on the night map, and the dark band remains distinct against the paper survey. In forced colors, use a 2 px inset `Highlight` outline. See the [viewport styles](full-app/map-viewport.js#L25).
+Show a 2 px divider and a 32 px grip within a 48 px pointer target. The dark historical grip has 2 px corners and parallel marks. The light grip is circular, with a direction glyph. Keyboard focus adds a 2 px `#191919` band and a 2 px white band inside the grip. The inner white band remains distinct on the night map, and the dark band remains distinct against the paper survey. In forced colors, use a 2 px inset `Highlight` outline. See the [reveal styles](../../../library/spatial/comparison-reveal.css).
 
 At either end of the divider's travel, keep the focus ring inside the 32 px grip. The ring must not change the divider position or the pointer target.
 
@@ -100,7 +100,7 @@ Name sites and layers. Include the exact depth in each depth layer's label. Pair
 
 ## Components
 
-- **Registered comparison.** `.map-swipe-grip` is a horizontal slider with `Home`, `End`, and arrow steps. Map **Home** resets the camera without changing the reveal position.
+- **Registered comparison.** `.hid-reveal-grip` is a horizontal slider with `Home`, `End`, and arrow steps. Map **Home** resets the camera without changing the reveal position.
 - **Layers and legend.** `.reader-panel-layers` shows named visibility and reorder controls in the flood publication. In the thematic publication, `.reader-panel-legend` explains the polygon colors without adding a reveal control. See [reader controls](full-app/reader-controls.js).
 - **Feature details.** `.reader-popup` shows the feature name and groups its attributes. Use one stable ID for the selected feature's marker and details. After Back or reload, the [reader](full-app/reader.js) restores the committed camera, divider, layer order and visibility, selected feature, and popup state.
 

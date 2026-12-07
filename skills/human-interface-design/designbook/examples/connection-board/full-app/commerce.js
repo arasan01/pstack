@@ -13,7 +13,7 @@
   const card = body => `<div class="cb-card">${body}</div>`;
   const quiet = copy => `<p class="cb-quiet">${copy}</p>`;
   const issue = copy => `<p class="cb-issue" role="status">${copy}</p>`;
-  const segment = (label, name, current, options, red = false) => `<div class="cb-segment${red ? ' cb-red-segment' : ''}" role="group" aria-label="${label}">${options.map(([key, value]) => `<button type="button" data-cb="${name}:${key}" aria-pressed="${key === current}">${value}</button>`).join('')}</div>`;
+  const segment = (label, name, current, options, red = false) => `<div class="cb-segment hid-toolbar hid-segments${red ? ' cb-red-segment' : ''}" role="group" aria-label="${label}">${options.map(([key, value]) => `<button type="button" class="hid-segment" data-cb="${name}:${key}" aria-pressed="${key === current}">${value}</button>`).join('')}</div>`;
   const select = (label, name, current, options) => `<label class="cb-select"><span>${label}</span><select data-cb-field="${name}">${options.map(([value, name]) => `<option value="${value}"${value === current ? ' selected' : ''}>${name}</option>`).join('')}</select></label>`;
   const count = Array.from({length: 10}, (_, value) => [value, value]);
   const classes = [['2', '2nd class'], ['1', '1st class']];

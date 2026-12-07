@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gauge Bench · PC-DMIS CAD++ Offline study</title>
+<link rel="stylesheet" href="../../../../library/spatial/inspection-view.css">
+<script defer src="../../../../library/spatial/inspection-view.js"></script>
 <link rel="stylesheet" href="workbench.css">
 <script defer src="plane.js"></script>
 <script defer src="tactile.js"></script>
@@ -39,12 +41,12 @@
   <section class="pane graphics" aria-labelledby="cad-heading">
     <h2 class="pane-title" id="cad-heading">Graphic Display Window <small id="cad-name"></small></h2>
     <div class="scene">
-      <canvas id="model" tabindex="0" aria-label="Orbitable fixture CAD" aria-describedby="scene-hint">Choose a target in the feature editor.</canvas>
+      <canvas id="model" aria-label="Orbitable fixture CAD" aria-describedby="scene-hint">Choose a target in the feature editor.</canvas>
       <span class="scene-hint" id="scene-hint">Drag or use arrows to orbit. Pick a bore, datum face or edge.</span>
-      <div class="orbit" aria-label="Orbit without dragging"><button data-orbit="left" aria-label="Orbit left">◀</button><button data-orbit="right" aria-label="Orbit right">▶</button><button data-orbit="up" aria-label="Tilt up">▲</button><button data-orbit="down" aria-label="Tilt down">▼</button></div>
+      <div class="orbit" id="orbit-controls"></div>
       <output class="pose" id="pose" aria-label="Camera pose"></output>
     </div>
-    <div class="cad-foot"><button data-do="top">Top view</button><button data-do="zoom-in" aria-label="Zoom in">＋</button><button data-do="zoom-out" aria-label="Zoom out">−</button><output id="selection">No feature selected</output></div>
+    <div class="cad-foot" id="display-controls"><output id="selection">No feature selected</output></div>
   </section>
   <section class="pane strategy" aria-labelledby="feature-heading">
     <h2 class="pane-title" id="feature-heading">Measured Feature</h2>

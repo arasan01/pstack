@@ -99,7 +99,7 @@ A dispatcher can open a case to see who needs which file before taking ownership
 
 ## Colors
 
-`@experience/shell.css` distinguishes the pale gray-violet navigation and thread canvas from white customer mail. The pane divider uses `#e3e0e7`. In `@experience/navigation.css`, `.sqn-conversation.sqn-selected` uses a `#b7acef` border and a violet fill. Its `::before` adds a 3px dark-violet marker at the start of the row. The marker identifies the selected case even after keyboard focus moves. The row button marks that case with `aria-current`. Yellow marks query matches without selecting the result.
+`@experience/shell.css` distinguishes the pale gray-violet navigation and thread canvas from white customer mail. The pane divider uses `#e3e0e7`. In the [worklist styles](../../../library/records/worklists.css), `.hid-worklist-list-row.hid-worklist-selected` uses a `#b7acef` border and a violet fill. Its `::before` adds a 3px dark-violet marker at the start of the row. The marker identifies the selected case even after keyboard focus moves. The row button marks that case with `aria-current`. Yellow marks query matches without selecting the result.
 
 A tinted `.sq-c-bubble` distinguishes an internal comment from customer mail. The author line also identifies it as internal. The idle comment composer uses the same tint. When expanded, it becomes white with an outline.
 
@@ -133,7 +133,7 @@ Use **Assign** until the case has an owner, then show the owner's name. Keep **O
 
 ## Components
 
-- **Dispatch list.** `.sqn-row-button`, `.sqn-row-status`, and `.sqn-selected` in `@experience/navigation.css` make sender, subject, disposition, and selection comparable. Distinguish Orbit Foods and Acme Supply by customer and requested file even when the subject matches.
+- **Dispatch list.** The `.hid-worklist-action-stack` button groups the sender, subject, and disposition. The `.hid-worklist-selected` row marks the open case, and `.sqn-row-status` shows its status. Distinguish Orbit Foods and Acme Supply by customer and requested file even when the subject matches.
 - **Owner and disposition.** `.sq-c-head-actions` in `@experience/conversation.js` renders adjacent controls, not a shared status chip. Reopen the owner picker to restore the previous owner. Inspect the disposition and the sibling case after changing the owner.
 - **Customer message and team comment.** `.sq-c-message`, `.sq-c-editor`, `.sq-c-bubble`, and `.sq-c-note-box` in `@experience/conversation.css` separate their reading and writing targets. The outlined comment editor can share white with reply when open, so its label, placement, and visibility hint are essential.
 

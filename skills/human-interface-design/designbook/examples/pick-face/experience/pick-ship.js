@@ -97,8 +97,8 @@
     };
     return {view, error, report};
   }
-  function table(columns, rows, lineCells, choose, selected, sort, setSort, widths) {
-    const grid = node('table', undefined, 'wh-grid out-grid');
+  function table(columns, rows, lineCells, choose, selected, sort, setSort, widths, numberColumn) {
+    const grid = node('table', undefined, 'hid-worklist-table out-grid');
     const head = grid.createTHead().insertRow();
     columns.forEach(([key, name]) => {
       const th = node('th');
@@ -106,7 +106,7 @@
       th.dataset.column = key;
       if (widths?.[key]) th.style.width = `${widths[key]}ch`;
       if (sort?.key === key) th.setAttribute('aria-sort', sort.direction === 1 ? 'ascending' : 'descending');
-      if (setSort) th.append(button(name + (sort?.key === key ? (sort.direction === 1 ? ' ↑' : ' ↓') : ''), () => setSort(key)));
+      if (setSort) th.append(button(name + (sort?.key === key ? (sort.direction === 1 ? ' ↑' : ' ↓') : ''), () => setSort(key), 'hid-worklist-action hid-worklist-action-cell'));
       else th.textContent = name;
       head.append(th);
     });
@@ -114,15 +114,16 @@
     for (const line of rows) {
       const cells = lineCells(line);
       const tr = body.insertRow();
-      tr.classList.toggle('out-selected', line.id === selected);
+      tr.className = line.id === selected ? 'hid-worklist-table-row hid-worklist-selected' : 'hid-worklist-table-row';
       tr.addEventListener('click', () => choose(line));
       for (const [index, value] of cells.entries()) {
         const td = tr.insertCell();
+        if (index === numberColumn) td.className = 'hid-worklist-number';
         if (index === 0) {
           const control = button(value || '—', event => {
             event.stopPropagation();
             choose(line);
-          });
+          }, 'hid-worklist-action hid-worklist-action-cell');
           control.setAttribute('aria-label', `${value || 'Unassigned bin'}, ${cells.slice(1).join(', ')}`);
           if (line.id === selected) control.setAttribute('aria-current', 'true');
           td.append(control);
@@ -233,7 +234,7 @@
 
   function openQueue(kind) {
     const {view, error, report} = frame();
-    const cover = node('div', undefined, 'out-list');
+    const cover = node('div', undefined, 'hid-worklist-scroll out-list');
     const filter = node('input');
     filter.type = 'search';
     filter.placeholder = 'filter';
@@ -318,7 +319,7 @@
     const pref = preferences[kind];
     const {view, error, report} = frame();
     const header = node('div', undefined, 'out-doc-head');
-    const stage = node('div', undefined, 'out-stage');
+    const stage = node('div', undefined, 'hid-worklist-scroll out-stage');
     const detail = node('div', undefined, 'out-detail');
     const dockNotice = node('div', undefined, 'out-dock');
     dockNotice.hidden = true;
@@ -456,7 +457,7 @@
       else if (mode === 'card' && line) renderCard(line, rows);
       else if (mode === 'tile') stage.replaceChildren(...rows.map(renderTile));
       else stage.replaceChildren(table(columns.map(({key, label}) => [key, label]), rows,
-        row => columns.map(column => String(column.value(row))), row => select(row, true), selected, pref.sort, changeSort, pref.detail.widths));
+        row => columns.map(column => String(column.value(row))), row => select(row, true), selected, pref.sort, changeSort, pref.detail.widths, 2));
       detail.replaceChildren();
       if (line) {
         const data = [
@@ -720,7 +721,7 @@
     function assign() {
       const assignment = frame();
       assignment.view.classList.add('out-queue');
-      const content = node('div', undefined, 'out-list');
+      const content = node('div', undefined, 'hid-worklist-scroll out-list');
       const selectedTotes = node('div', undefined, 'out-detail');
       const sourceRows = [...new Set(lines.map(line => line.source))].map(source => ({id: source}));
       let source = current()?.source || sourceRows[0].id;

@@ -1,0 +1,13 @@
+:where(.hid-inspection-controls) {
+  display: flex;
+  gap: var(--hid-inspection-gap, 0px);
+}
+
+:where(.hid-inspection-controls)[hidden] {
+  display: none;
+}
+
+:where(.hid-inspection-canvas, .hid-inspection-controls button):focus-visible {
+  outline: 2px solid var(--hid-inspection-focus, #1765c0);
+  outline-offset: -2px;
+}

@@ -14,9 +14,8 @@
 .dl-list-title small, .dl-feed-head small, .dl-person small, .dl-block { display: block; margin-top: 3px; }
 .dl-source { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 12px 22px 0; border: 1px solid var(--line); border-inline-start: 3px solid var(--accent); border-radius: var(--radius); padding: 8px 12px; background: var(--accent-surface); }
 .dl-source small { display: block; }
-.dl-table-wrap { overflow: auto; max-width: 100%; }
 .dl-table-wrap:focus-visible { outline-offset: -2px; }
-.dl-table-wrap td, .dl-table-wrap th { padding: 8px 13px; }
+.dl-table-wrap .hid-data-table { --hid-data-cell-padding: 8px 13px; }
 .dl-table-wrap tr > :first-child { padding-inline-start: 20px; }
 .dl-table-wrap th[scope=col] { height: 37px; }
 .dl-table-wrap th[scope=row] { font-weight: 600; }

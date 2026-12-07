@@ -191,10 +191,15 @@
 .rg-check-head { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; padding: 10px; background: var(--rg-inset); }
 .rg-check-head dt { font-size: 11px; color: var(--rg-muted); }
 .rg-check-head dd { margin-top: 3px; overflow-wrap: anywhere; }
-.rg-check-lines { width: 100%; border-collapse: collapse; margin-block: 10px; color: var(--rg-text); }
+.rg-check-lines {
+  --hid-data-cell-padding: 7px 4px;
+  --hid-data-row-rule: 1px solid var(--rg-line);
+  margin-block: 10px;
+  color: var(--rg-text);
+}
 .rg-check-lines caption { text-align: start; font-weight: 650; padding-block: 5px; }
-.rg-check-lines td { padding: 7px 4px; border-bottom: 1px solid var(--rg-line); }
-.rg-check-lines td:last-child, .rg-check-totals dd { text-align: end; font-variant-numeric: tabular-nums; white-space: nowrap; }
+:is(.rg-check-lines, .rg-check-totals) { --hid-data-number-align: end; }
+:is(.rg-check-lines, .rg-check-totals) .hid-data-number { white-space: nowrap; }
 .rg-check-totals { display: grid; grid-template-columns: 1fr auto; gap: 8px 12px; width: min(240px, 100%); margin-inline-start: auto !important; padding-block: 12px; }
 .rg-check-totals dt:last-of-type, .rg-check-totals dd:last-of-type { font-weight: 700; }
 .rg-confirm-mask { position: fixed; inset: 0; z-index: 12; background: #10131ccc; display: grid; place-items: center; padding: 12px; }

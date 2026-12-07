@@ -72,7 +72,7 @@ const cancelConnectionTripGesture = (() => {
       area.title(title,editorBack);root.innerHTML=editorView();return;
     }
     area.title('Trips');
-    root.innerHTML=`<div class="trip-switch"><div role="group" aria-label="Trips sections">${button('Single Trips','single',`aria-pressed="${section==='single'}"`)}${button('Commuting','commuting',`aria-pressed="${section==='commuting'}"`)}</div></div><div class="trip-list">${section==='single'?singleView():commuteView()}</div>`;
+    root.innerHTML=`<div class="trip-switch"><div class="hid-toolbar hid-segments" role="group" aria-label="Trips sections">${button('Single Trips','single',`class="hid-segment" aria-pressed="${section==='single'}"`)}${button('Commuting','commuting',`class="hid-segment" aria-pressed="${section==='commuting'}"`)}</div></div><div class="trip-list">${section==='single'?singleView():commuteView()}</div>`;
   }
 
   function tripRow(id,saved) {

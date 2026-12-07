@@ -1,6 +1,6 @@
 # Motion, continuity, and interruption
 
-Use the [motion principle](../../interface-design-principle-tie-motion-to-state/SKILL.md) to decide whether to animate. These examples show what to inspect during a transition and after it is interrupted.
+Use the [motion principle](../SKILL.md#tie-motion-to-state) to decide whether to animate. These examples show what to inspect during a transition and after it is interrupted.
 
 ![Room tone moves from second to third in the queue and stays selected. Interview moves up.](../assets/appearance/motion.webp)
 

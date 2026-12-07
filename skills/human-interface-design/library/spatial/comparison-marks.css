@@ -1,0 +1,27 @@
+.hid-numbered-marks {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.hid-mark-geometry > * {
+  stroke: var(--hid-mark-stroke, #c92c2c);
+  stroke-width: 8;
+  fill: var(--hid-mark-fill, #f7676627);
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.hid-mark-line > * { fill: none; }
+.hid-mark-number circle {
+  fill: var(--hid-mark-badge, #fce2dd);
+  stroke: var(--hid-mark-badge-stroke, #a22121);
+  stroke-width: 4;
+}
+.hid-mark-number text {
+  font-size: 43px;
+  fill: var(--hid-mark-badge-ink, #6b1717);
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: central;
+}

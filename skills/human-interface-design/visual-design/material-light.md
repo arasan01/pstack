@@ -1,6 +1,6 @@
 # Directing light on a control surface
 
-Use the [material principle](../../interface-design-principle-make-material-explain-structure/SKILL.md) to decide which relationships need material or depth. Use the treatments below to render and inspect them.
+Use the [material principle](../SKILL.md#make-material-explain-structure) to decide which relationships need material or depth. Use the treatments below to render and inspect them.
 
 Use light and shadow to show a control's shape, finish, and height above the panel. A highlight marks a face turned toward the light. A contact shadow shows where the control meets its support. Brushed metal spreads reflections differently along and across the grain. Choose a finish, such as machined, satin, polished, or flat, before choosing colors or gradients. Color or a gradient alone does not make a control look luxurious.
 

@@ -345,7 +345,7 @@
     }
     const master = meters.inserts[0]?.levels ?? [0, 0];
     for (const [index, rail] of toolMeter.entries()) {
-      rail.style.transform = `scaleX(${Math.max(0, Math.min(1, (20 * Math.log10(master[index] || 1e-8) + 60) / 60))})`;
+      rail.style.setProperty('--hid-meter-level', `${Math.max(0, Math.min(1, (20 * Math.log10(master[index] || 1e-8) + 60) / 60)) * 100}%`);
     }
     for (const [name, controller] of controllers) {
       if (!(name === 'browser' ? !browserOpen : windows.get(name).hidden)) controller.tick?.(transport, meters);
@@ -692,7 +692,7 @@
     });
   }
 
-  const toolMeter = $$('.tool-meter i');
+  const toolMeter = $$('.tool-meter > .hid-meter-lane');
   for (const [name, create] of [['browser', createBrowser], ['rack', createRack], ['sample', createSample], ['playlist', createPlaylist], ['piano', createPiano], ['mixer', createMixer]]) {
     controllers.set(name, create(app, $(`#${name}-content`)));
   }

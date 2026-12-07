@@ -316,6 +316,9 @@ const RoomPlanEditor = (() => {
     const q = (el,s)=>el.querySelector(s);
     const tree=q(catalog,'[data-rp-tree]'), category=q(catalog,'select'), query=q(catalog,'input'), addButton=q(catalog,'[data-rp-add]');
     const table=q(furniture,'table'), map=q(plan,'.rp-map'), svg=q(plan,'.rp-canvas'), levels=q(plan,'.rp-levels'), readout=q(plan,'.rp-plan-readout');
+    svg.classList.add('hid-coordinate-viewport');
+    const coordinateViewport=globalThis.HID.spatial.coordinateViewport;
+    const coordinates=coordinateViewport(svg);
     const drawer=q(plan,'.rp-editor'), imagePicker=q(plan,'[data-rp-image]'), modelPicker=q(plan,'[data-rp-model]');
     const cat=()=>{
       if (!catalogState.has(active().id)) catalogState.set(active().id,{category:'',query:'',item:null,open:new Set(),sort:'name',descending:false});
@@ -559,11 +562,6 @@ const RoomPlanEditor = (() => {
         lastProject=active().id;lastLevel=level().id;
       }
       renderCatalog();renderFurniture();renderLevels();renderPlan();renderDraft();
-    }
-
-    function getXY(e) {
-      const r=svg.getBoundingClientRect(), t=transform;
-      return [(e.clientX-r.left-t.ox)/t.scale,(e.clientY-r.top-t.oy)/t.scale];
     }
 
     function snap(p,anchor,disable=false) {
@@ -1189,7 +1187,7 @@ const RoomPlanEditor = (() => {
       const id=e.dataTransfer.getData('application/x-room-furniture'),model=filteredCatalog().find(o=>o.id===id);
       if(!model) return;
       e.preventDefault(); if(!canOpen()) {feedback('Apply or cancel the open editor first.');return;}
-      cat().item=id;place(model,getXY(e),undefined,e.altKey);svg.focus({preventScroll:true});
+      cat().item=id;place(model,coordinates.point(e),undefined,e.altKey);svg.focus({preventScroll:true});
     });
     const toggleSelection=(id,multi)=>{
       const unit=selectionUnit(id);
@@ -1228,12 +1226,12 @@ const RoomPlanEditor = (() => {
     });
     levels.addEventListener('dblclick',e=>{const id=e.target.closest('[data-level]')?.dataset.level;if(id)modifyLevel(id);});
     svg.addEventListener('wheel',e=>{
-      e.preventDefault();const r=svg.getBoundingClientRect();zoom(Math.exp(-e.deltaY*.002),[e.clientX-r.left,e.clientY-r.top]);
+      e.preventDefault();zoom(Math.exp(-e.deltaY*.002),coordinates.point(e,{space:'element'}));
     },{passive:false});
     svg.addEventListener('pointerdown',e=>{
       if(e.button!==0&&e.button!==1) return;
       svg.focus({preventScroll:true});
-      const start=getXY(e), id=e.target.closest('[data-id]')?.dataset.id, handle=e.target.dataset.handle;
+      const id=e.target.closest('[data-id]')?.dataset.id, handle=e.target.dataset.handle;
       const pan=e.button===1||mode()==='pan';
       let kind=pan?'pan':mode()==='select'?'empty':'draw';
       const visitorTarget=e.target.closest('[data-visitor]');
@@ -1245,15 +1243,15 @@ const RoomPlanEditor = (() => {
           kind=handle!==undefined?'handle':view().selection.includes(id)?'move':'empty';
         } else if(!e.shiftKey&&!e.metaKey&&!e.ctrlKey) select([]);
       }
-      drag={id,handle,kind,start,client:[e.clientX,e.clientY],dx:pv().dx||0,dy:pv().dy||0,scale:transform.scale,camera:[view().camera.x,view().camera.y],pointer:e.pointerId,moved:false,multi:e.shiftKey};
+      drag={id,handle,kind,motion:coordinates.begin(e,{min:3}),dx:pv().dx||0,dy:pv().dy||0,camera:[view().camera.x,view().camera.y],pointer:e.pointerId,moved:false,multi:e.shiftKey};
       svg.setPointerCapture(e.pointerId);
       e.preventDefault();
     });
     svg.addEventListener('pointermove',e=>{
-      pointer=getXY(e);
-      if(!drag||drag.pointer!==e.pointerId) {if(mode()!=='select'&&mode()!=='pan')renderPlan();return;}
-      const dx=(e.clientX-drag.client[0])/drag.scale,dy=(e.clientY-drag.client[1])/drag.scale;
-      if(!drag.moved&&Math.hypot(dx,dy)*drag.scale<3) return;
+      pointer=coordinates.point(e);
+      if(!drag?.motion.matches(e)) {if(mode()!=='select'&&mode()!=='pan')renderPlan();return;}
+      if(!drag.moved&&!drag.motion.crossed(e)) return;
+      const [dx,dy]=drag.motion.delta(e);
       drag.moved=true;
       if(drag.kind==='pan') {store.changeView(v=>Object.assign(v.plan,{dx:drag.dx+dx,dy:drag.dy+dy}));return;}
       if(drag.kind==='visitor') {store.changeView(v=>Object.assign(v.camera,{x:cm(drag.camera[0]+dx),y:cm(drag.camera[1]+dy)}));return;}
@@ -1288,23 +1286,23 @@ const RoomPlanEditor = (() => {
       renderPlan();
     });
     svg.addEventListener('pointerup',e=>{
-      if(!drag||drag.pointer!==e.pointerId) return;
+      if(!drag?.motion.matches(e)) return;
       const action=drag,data=preview;
       drag=null;preview=null;
       if(action.kind==='draw') {
-        const now=performance.now(), previous=screenGeometry;
-        const detail=previous?.project===active().id&&previous.mode===mode()&&now-previous.time<450&&length(previous.point,action.client)<6?2:1;
-        screenGeometry={project:active().id,mode:mode(),point:action.client,time:now};
-        drawPoint(snap(getXY(e),pv().path?.at(-1),e.altKey),detail);
+        const now=performance.now(), previous=screenGeometry, point=action.motion.clientStart;
+        const detail=previous?.project===active().id&&previous.mode===mode()&&now-previous.time<450&&length(previous.point,point)<6?2:1;
+        screenGeometry={project:active().id,mode:mode(),point,time:now};
+        drawPoint(snap(coordinates.point(e),pv().path?.at(-1),e.altKey),detail);
         return;
       }
       if(data?.size) {
         store.commit(action.kind==='handle'?'Reshape selection':'Move selection',d=>data.forEach((delta,id)=>Object.assign(find(d,id),delta)));
       } else renderPlan();
       if(!action.moved&&action.kind==='move'&&!action.multi) {
-        const now=performance.now(), previous=screenGeometry;
-        screenGeometry={project:active().id,id:action.id,point:action.client,time:now};
-        if(previous?.project===active().id&&previous.id===action.id&&now-previous.time<450&&length(previous.point,action.client)<6) edit(action.id);
+        const now=performance.now(), previous=screenGeometry, point=action.motion.clientStart;
+        screenGeometry={project:active().id,id:action.id,point,time:now};
+        if(previous?.project===active().id&&previous.id===action.id&&now-previous.time<450&&length(previous.point,point)<6) edit(action.id);
       }
     });
     svg.addEventListener('pointercancel',()=>{drag=null;preview=null;pointer=null;renderPlan();});
@@ -1343,9 +1341,9 @@ const RoomPlanEditor = (() => {
     drawer.addEventListener('click',e=>{
       if(e.target.closest('[data-draft-close]')){closeDraft();return;}
       const image=e.target.closest('[data-calibration]');if(!image)return;
-      const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(image.getScreenCTM().inverse()), draft=ownDraft(), key=q(drawer,'[data-calibration-mode]').value;
+      const [px,py]=coordinateViewport(image).point(e), draft=ownDraft(), key=q(drawer,'[data-calibration-mode]').value;
       const x=q(drawer,`[name="${key}X"]`),y=q(drawer,`[name="${key}Y"]`);
-      x.value=round(Math.min(Number(draft.values.pixelW),Math.max(0,p.x)),1);y.value=round(Math.min(Number(draft.values.pixelH),Math.max(0,p.y)),1);
+      x.value=round(Math.min(Number(draft.values.pixelW),Math.max(0,px)),1);y.value=round(Math.min(Number(draft.values.pixelH),Math.max(0,py)),1);
       recordDraft(x);recordDraft(y);paintCalibration(ownDraft().values);
     });
     drawer.addEventListener('submit',e=>{

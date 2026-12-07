@@ -258,7 +258,7 @@
   }
 
   function lineHeader(view, row, lane, mode) {
-    const head = `bs-head${view.row === row.id ? ' is-selected' : ''}`;
+    const head = `hid-timeline-sticky-head bs-head${view.row === row.id ? ' is-selected' : ''}`;
     const data = rowData(row, lane);
     if (lane === 'main') {
       const expand = view.openRows.has(row.id);
@@ -315,11 +315,11 @@
     const start = view.page * PAGE;
     const end = Math.min(start + PAGE, pattern.length);
     const steps = Array.from({ length: end - start }, (_, index) => start + index);
-    const ruler = `<div class="bs-ruler" aria-hidden="true"><span class="bs-ruler-label">${start + 1}–${end}</span>${steps.map(step => `<span class="${step % 4 === 0 ? 'bs-downbeat' : ''}">${step + 1}</span>`).join('')}</div>`;
+    const ruler = `<div class="hid-timeline-row hid-timeline-ruler hid-timeline-sticky-ruler bs-ruler" aria-hidden="true"><span class="hid-timeline-sticky-head bs-ruler-label">${start + 1}–${end}</span>${steps.map(step => `<span class="${step % 4 === 0 ? 'bs-downbeat' : ''}">${step + 1}</span>`).join('')}</div>`;
     const soloed = rowsOf(pattern).some(row => row.solo);
     const lines = rowsOf(pattern).map(row => {
       const lanes = [['main', view.mode], ...visibleSubrows(view, row.id).map((mode, index) => [`${index}`, mode])];
-      return lanes.map(([lane, mode]) => `<div class="bs-line${lane !== 'main' ? ' bs-subrow' : ''}" style="--bs-color:${escape(row.color)}" role="group" aria-label="${escape(`${row.name} ${MODES[mode].label}`)}">
+      return lanes.map(([lane, mode]) => `<div class="hid-timeline-row bs-line${lane !== 'main' ? ' bs-subrow' : ''}" style="--bs-color:${escape(row.color)}" role="group" aria-label="${escape(`${row.name} ${MODES[mode].label}`)}">
         ${lineHeader(view, row, lane, mode)}${steps.map(step => lineCell(view, pattern, row, lane, mode, step, row.mute || (soloed && !row.solo))).join('')}
       </div>`).join('');
     }).join('');
@@ -539,11 +539,11 @@
       const step = rowPositions?.[id];
       const previous = playCells.get(id);
       if (step === previous?.step) continue;
-      previous?.node?.classList.remove('is-playhead');
+      previous?.node?.classList.remove('hid-timeline-cursor-cell');
       if (step == null) playCells.delete(id);
       else {
         const node = findFocus(focusKey({ row: id, step, lane: 'main' }));
-        node?.classList.add('is-playhead');
+        node?.classList.add('hid-timeline-cursor-cell');
         playCells.set(id, { step, node });
       }
     }

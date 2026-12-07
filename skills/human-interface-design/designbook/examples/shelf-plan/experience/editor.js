@@ -98,6 +98,8 @@
       <dialog class="ed-dialog" aria-labelledby="ed-dialog-title"><h2 id="ed-dialog-title">Save before sending</h2><p>Only a saved planogram version can be sent for execution. Save revision <b data-ed-dialog-version></b> and continue?</p><menu>${btn('stay','Cancel')}${btn('save-send','Save and continue','save')}</menu></dialog>
     </section>`;
     const el=(selector)=>root.querySelector(selector), ed=el('.ed-work'), svg=el('[data-ed-svg]'), scene=el('[data-ed-scene]'), ghost=el('[data-ed-ghost]');
+    svg.classList.add('hid-coordinate-viewport');
+    const coordinates=globalThis.HID.spatial.coordinateViewport(svg);
     const form=el('.ed-placement'), fit=el('#ed-fit'), dialog=el('.ed-dialog'), search=el('[data-ed-search]'), display=el('[data-ed-display]');
     const picker=el('#ed-shelf-picker'), pickerToggle=el('[data-ed-act="pick-shelf"]');
     const pickScope=el('[data-ed-pick-scope]'), pickChoices=el('[data-ed-pick-choices]'), pickStatus=el('[data-ed-pick-status]');
@@ -519,42 +521,39 @@
     });
     dialog.addEventListener('close',()=>dialogOrigin?.focus());
     for(const type of ['focusin','input','select','keyup'])ed.addEventListener(type,captureFocus);
-    const fromPointer=(event,matrix)=>new DOMPoint(event.clientX,event.clientY).matrixTransform(matrix);
     svg.addEventListener('pointerdown',event=>{
       if(event.button!==0||!event.isPrimary||gesture)return;
       const hit=event.target.closest('.ed-hit')?.closest('[data-ed-pick]'), placementId=hit?.dataset.edPick;
-      const pointAtPointer=()=>{const matrix=svg.getScreenCTM().inverse();return {matrix,pt:fromPointer(event,matrix)};};
       if(panMode()||event.altKey){
-        gesture={kind:'pan',pointer:event.pointerId,...pointAtPointer(),x:camera().x,y:camera().y};
+        gesture={kind:'pan',pointer:event.pointerId,motion:coordinates.begin(event),x:camera().x,y:camera().y};
       } else if(isOrbit()&&(ui.orbitMode||!placementId)){
         const {yaw,pitch}=camera();
-        gesture={kind:'orbit',pointer:event.pointerId,x:event.clientX,y:event.clientY,yaw,pitch};
+        gesture={kind:'orbit',pointer:event.pointerId,motion:coordinates.begin(event,{space:'client'}),yaw,pitch};
       } else if(placementId){
         const plane=isOrbit()&&!arranging()?projector:null;
-        const beforePick=plane?pointAtPointer():null;
+        const beforePick=plane?coordinates.begin(event):null;
         const shelfId=plane?hit.dataset.edOrbitShelf:null;
-        const start=plane?.pointOnShelf(beforePick.pt.x,beforePick.pt.y,shelfId);
+        const start=plane?.pointOnShelf(...beforePick.point(event),shelfId);
         if(!pick(placementId,!!start))return;
         if(isOrbit())event.preventDefault();
         focusKey(`pick:${placementId}`);
         if(arranging()||(plane&&!start))return;
         const d=ui.draft, placed=current(), p=plane?next()?.p||placed:placed;
-        gesture={kind:'move',pointer:event.pointerId,...(beforePick??pointAtPointer()),x:p.x,y:p.y,raw:{...d.raw},moved:false,view:ui.view,plane,start,shelfId};
+        gesture={kind:'move',pointer:event.pointerId,motion:beforePick??coordinates.begin(event),x:p.x,y:p.y,raw:{...d.raw},moved:false,view:ui.view,plane,start,shelfId};
       }
       if(gesture)svg.setPointerCapture(event.pointerId);
     });
     svg.addEventListener('pointermove',event=>{
-      const g=gesture;if(!g||g.pointer!==event.pointerId)return;
+      const g=gesture;if(!g?.motion.matches(event))return;
+      let [dx,dy]=g.motion.delta(event);
       if(g.kind==='orbit'){
         Object.assign(camera(),{yaw:g.yaw,pitch:g.pitch});
-        O.turn(camera(),(event.clientX-g.x)*.45,(g.y-event.clientY)*.45);scheduleDraw(drawPose);return;
+        O.turn(camera(),dx*.45,-dy*.45);scheduleDraw(drawPose);return;
       }
-      const pt=fromPointer(event,g.matrix);
-      let dx=pt.x-g.pt.x,dy=pt.y-g.pt.y;
       if(g.kind==='pan'){Object.assign(camera(),{x:g.x-dx,y:g.y-dy});drawCamera();return;}
       if(!g.moved&&Math.hypot(dx,dy)<5)return;
       if(g.plane){
-        const point=g.plane.pointOnShelf(pt.x,pt.y,g.shelfId);
+        const point=g.plane.pointOnShelf(...g.motion.point(event),g.shelfId);
         if(!point)return;
         dx=point.x-g.start.x;dy=point.y-g.start.y;
       }
@@ -566,7 +565,7 @@
       else scheduleDraw(()=>{drawChrome();drawPlacement();});
     });
     function end(event,canceled){
-      const g=gesture;if(!g||g.pointer!==event.pointerId)return;
+      const g=gesture;if(!g?.motion.matches(event))return;
       gesture=null;
       if(queued){cancelAnimationFrame(queued);queued=false;}
       if(g.kind==='move'){

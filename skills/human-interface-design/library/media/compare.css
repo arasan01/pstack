@@ -1,0 +1,74 @@
+/* Comparison layers share one coordinate space. Pan and zoom apply equally to both. */
+.hid-compare {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.hid-compare-plane {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.hid-compare-layer {
+  position: absolute;
+  display: block;
+  left: var(--hid-compare-layer-x, 0px);
+  top: var(--hid-compare-layer-y, 0px);
+  width: var(--hid-compare-layer-width, 100%);
+  height: var(--hid-compare-layer-height, 100%);
+  max-width: none;
+}
+.hid-compare-overlay {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+}
+.hid-compare[data-comparison="split"] .hid-compare-before {
+  clip-path: inset(0 var(--hid-compare-end, calc(100% - var(--hid-compare-position, 50%))) 0 0);
+}
+.hid-compare[data-comparison="split"] .hid-compare-after {
+  clip-path: inset(0 0 0 var(--hid-compare-start, var(--hid-compare-position, 50%)));
+}
+.hid-compare[data-comparison="full"] .hid-compare-overlay.hid-compare-after { visibility: hidden; }
+.hid-compare-label,
+.hid-compare-divider { position: absolute; z-index: 3; }
+.hid-compare-label {
+  top: var(--hid-compare-label-inset, 10px);
+  padding: 3px 9px;
+  border-radius: var(--hid-compare-label-radius, 2px);
+  background: var(--hid-compare-label-background, #151515bf);
+  color: var(--hid-compare-label-color, #fff);
+  pointer-events: none;
+}
+.hid-compare-before-label { left: var(--hid-compare-label-inset, 10px); }
+.hid-compare-after-label { right: var(--hid-compare-label-inset, 10px); }
+.hid-compare-divider {
+  top: 0;
+  bottom: 0;
+  left: var(--hid-compare-position, 50%);
+  width: var(--hid-compare-target, 40px);
+  transform: translateX(-50%);
+  display: grid;
+  place-items: center;
+  touch-action: none;
+  cursor: ew-resize;
+  outline-offset: -3px;
+}
+.hid-compare-divider::before {
+  position: absolute;
+  content: '';
+  height: 100%;
+  width: var(--hid-compare-rule-width, 1.5px);
+  background: var(--hid-compare-rule, #fffffff4);
+}
+.hid-compare-divider > svg {
+  z-index: 1;
+  width: var(--hid-compare-handle, 38px);
+  height: var(--hid-compare-handle, 38px);
+  color: var(--hid-compare-handle-color, white);
+  stroke: currentColor;
+  stroke-width: 1.7;
+}
+.hid-compare-divider circle { fill: var(--hid-compare-handle-background, #28232570); }
+.hid-compare-divider path { fill: currentColor; stroke: none; }
+:is(.hid-compare-layer, .hid-compare-divider)[hidden] { display: none; }

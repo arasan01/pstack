@@ -426,8 +426,10 @@
   }
 
   function timeline(grid) {
-    const head = grid.createTHead().insertRow();
-    headerCell(head, 'ht-sticky ht-layer-heading', 'Layers');
+    const ruler = grid.createTHead();
+    ruler.className = 'hid-timeline-ruler hid-timeline-sticky-ruler';
+    const head = ruler.insertRow();
+    headerCell(head, 'hid-timeline-sticky-head ht-layer-heading', 'Layers');
     for (let frame = 1; frame <= H.scene.length; frame++) {
       const control = frameButton(frame, 'ht-frame');
       const cell = headerCell(head, 'ht-frame-head', control);
@@ -441,7 +443,7 @@
       timelineRows.push(layer);
       const row = body.insertRow();
       row.dataset.track = layer.id;
-      headerCell(row, 'ht-sticky ht-layer', makeLayerName(item)).scope = 'row';
+      headerCell(row, 'hid-timeline-sticky-head ht-layer', makeLayerName(item)).scope = 'row';
       const cells = [], marks = new Set(layer.exposureKeys);
       for (let frame = 1; frame <= H.scene.length; frame++) {
         const control = trackButton(layer, frame, false, marks);
@@ -454,8 +456,10 @@
 
   function xsheet(grid) {
     sheetColumns = H.scene.layers.filter(drawingColumn);
-    const head = grid.createTHead().insertRow();
-    headerCell(head, 'ht-sticky ht-sheet-corner', 'Fr');
+    const ruler = grid.createTHead();
+    ruler.className = 'hid-timeline-ruler hid-timeline-sticky-ruler';
+    const head = ruler.insertRow();
+    headerCell(head, 'hid-timeline-sticky-head ht-sheet-corner', 'Fr');
     const marks = new Map();
     for (const layer of sheetColumns) {
       const choose = button(layer.name, () => pick(H.view.frame, layer.id), layer.name, 'ht-sheet-layer');
@@ -470,7 +474,7 @@
     for (let frame = 1; frame <= H.scene.length; frame++) {
       const row = body.insertRow();
       const control = frameButton(frame, 'ht-frame');
-      const cell = headerCell(row, 'ht-sticky ht-sheet-frame', control);
+      const cell = headerCell(row, 'hid-timeline-sticky-head ht-sheet-frame', control);
       cell.scope = 'row';
       headers[frame] = { control, cell, row };
       for (const layer of sheetColumns) {
@@ -504,7 +508,7 @@
     currentNodes = [];
     rangeNodes = [];
     timeNodes = [];
-    const grid = node('table', 'ht-grid');
+    const grid = node('table', 'hid-timeline-sheet ht-grid');
     grid.setAttribute('aria-label', mode === 'timeline' ? 'Timeline tracks' : 'Xsheet drawing exposures');
     if (mode === 'timeline') timeline(grid);
     else xsheet(grid);
@@ -546,11 +550,12 @@
     }
     for (const item of rangeNodes) item.classList.remove('is-range');
     rangeNodes = [];
-    for (const item of timeNodes) item.classList.remove('is-time');
+    for (const item of timeNodes) item.classList.remove('hid-timeline-cursor-cell');
     const { frame, layer } = H.view;
     const header = headers[frame], chosen = layerButtons.get(layer), track = activeTrack(), cell = track?.[frame];
     timeNodes = mode === 'timeline' ? timelineRows.map(item => tracks.get(item.id)[frame]) : [];
-    for (const item of timeNodes) item.classList.add('is-time');
+    if (mode === 'timeline' && header) timeNodes.push(header.cell);
+    for (const item of timeNodes) item.classList.add('hid-timeline-cursor-cell');
     currentNodes = [header?.cell, header?.control, header?.row, chosen, cell].filter(Boolean);
     header?.control.setAttribute('aria-current', 'step');
     header?.cell.classList.add('is-current');

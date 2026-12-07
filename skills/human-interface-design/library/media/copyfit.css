@@ -1,0 +1,59 @@
+/* Capacity state and the source boundary are separate cues. */
+.hid-capacity-meter {
+  box-sizing: border-box;
+  min-width: var(--hid-capacity-width, 104px);
+  padding: 2px 7px;
+  border: 1px solid var(--hid-capacity-border, #828288);
+  background: var(--hid-capacity-background, #42434a);
+  color: var(--hid-capacity-color, #fff);
+  text-align: center;
+  white-space: nowrap;
+  font: var(--hid-capacity-font, 650 11px/1.3 system-ui, sans-serif);
+  font-variant-numeric: tabular-nums;
+}
+.hid-capacity-meter[data-capacity="over"] {
+  background: var(--hid-capacity-over-background, #a6313e);
+  border-color: var(--hid-capacity-over-border, #ce6e7c);
+}
+.hid-capacity-meter[data-capacity="fit"] {
+  background: var(--hid-capacity-fit-background, #316950);
+  border-color: var(--hid-capacity-fit-border, #6f9d87);
+}
+.hid-capacity-meter[data-capacity="under"] {
+  background: linear-gradient(90deg, var(--hid-capacity-under-used, #356995) var(--hid-capacity-fill, 0%), var(--hid-capacity-under-free, #303942) var(--hid-capacity-fill, 0%));
+  border-color: var(--hid-capacity-under-border, #768eaa);
+}
+.hid-copy-boundary {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 1px 0;
+  color: var(--hid-copy-boundary-color, #535761);
+  font: var(--hid-copy-boundary-font, 11px/1.2 system-ui, sans-serif);
+  user-select: none;
+}
+.hid-copy-boundary::after {
+  content: '';
+  flex: 1 1 auto;
+  border-top: 1px solid var(--hid-copy-boundary-rule, #7a7d86);
+}
+.hid-copy-overflow { box-shadow: calc(-1 * var(--hid-copy-overflow-width, 3px)) 0 var(--hid-copy-overflow-color, #ad343e); }
+.hid-copy-port {
+  position: absolute;
+  right: var(--hid-copy-port-offset, -7px);
+  bottom: var(--hid-copy-port-offset, -7px);
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: var(--hid-copy-port-size, 16px);
+  height: var(--hid-copy-port-size, 16px);
+  padding: 0;
+  border: 1px solid var(--hid-copy-port-border, #a9303c);
+  background: var(--hid-copy-port-background, #fffafa);
+  color: var(--hid-copy-port-color, #922634);
+  font: bold 15px/1 Arial, sans-serif;
+  cursor: pointer;
+}
+.hid-copy-port::before { content: ''; position: absolute; inset: calc(-1 * var(--hid-copy-port-hit-extension, 4px)); }
+.hid-copy-port:hover { background: var(--hid-copy-port-hover, #f9d5db); }
+.hid-copy-port:focus-visible { outline: 2px solid var(--hid-copy-port-focus, #2673b1); outline-offset: 2px; }

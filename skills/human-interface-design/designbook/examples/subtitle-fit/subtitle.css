@@ -277,35 +277,7 @@ button.icon.outline:enabled:hover { background: #343434; }
   padding: 0 3px;
   background: #212121;
 }
-.picture {
-  display: grid;
-  place-items: center;
-  position: relative;
-  min-height: 0;
-  container-type: size;
-  isolation: isolate;
-  overflow: hidden;
-  background: #080808;
-}
-.picture :is(canvas, video, .empty-video) { grid-area: 1 / 1; }
-.picture :is(canvas, video) { display: block; width: 100%; height: 100%; object-fit: contain; }
-.empty-video { display: grid; place-items: center; width: 100%; height: 100%; background: #323741; color: #dadde3; }
-.picture output {
-  --image-height: min(100cqh, 56.25cqw);
-  position: absolute;
-  bottom: calc((100cqh - var(--image-height)) / 2 + var(--image-height) * .07);
-  max-width: 90%;
-  text-align: center;
-  color: white;
-  font-size: clamp(16px, 2.25vw, 30px);
-  font-weight: 700;
-  line-height: 1.15;
-  white-space: pre-line;
-  -webkit-text-stroke: 4px #080808;
-  paint-order: stroke fill;
-  text-shadow: 0 1px 3px #000;
-  pointer-events: none;
-}
+.empty-video.hid-preview-picture-layer { display: grid; place-items: center; background: #323741; color: #dadde3; }
 .media, .clock { display: flex; align-items: center; min-width: 0; gap: 4px; padding: 2px 4px; }
 .media #seek { flex: 1; min-width: 25px; }
 .volume { display: flex; align-items: center; gap: 3px; }
@@ -522,8 +494,7 @@ button.icon.outline:enabled:hover { background: #343434; }
   .editor { padding: 4px 5px; grid-template-columns: 141px minmax(0, 1fr); }
   .length, .texteditor label output, .draft-bar output { font-size: 10px; }
   .player { grid-template-rows: auto 30px auto; }
-  .picture { aspect-ratio: 16 / 9; }
-  .picture output { font-size: 18px; }
+  .picture { aspect-ratio: 16 / 9; --hid-preview-caption-size: 18px; }
   .timing { padding-inline: 4px; }
   .waveToolbar { gap: 3px 5px; }
   .waveToolbar .icon { width: 27px; }

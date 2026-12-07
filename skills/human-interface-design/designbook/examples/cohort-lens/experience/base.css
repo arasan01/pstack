@@ -59,12 +59,17 @@ kbd { color: var(--muted); font: inherit; font-size: 11px; }
 
 .tool-row, .work-header { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .work-header { justify-content: space-between; padding: 13px 18px; border-bottom: 1px solid var(--line); min-height: 54px; }
-.scroll-table { overflow: auto; max-width: 100%; }
-table { border-collapse: collapse; text-align: left; width: 100%; }
-th, td { padding: 8px 12px; border-bottom: 1px solid var(--line); vertical-align: middle; }
-thead th { font-size: 12px; font-weight: 600; color: var(--muted); background: var(--subtle); }
-tbody th { font-weight: 550; }
-.numeric { font-variant-numeric: tabular-nums; text-align: right; }
+.hid-data-scroll { --hid-data-scroll-max: 100%; }
+.hid-data-table {
+  --hid-data-table-align: left;
+  --hid-data-cell-padding: 8px 12px;
+  --hid-data-row-rule: 1px solid var(--line);
+  --hid-data-header-surface: var(--subtle);
+  --hid-data-header-ink: var(--muted);
+  --hid-data-header-size: 12px;
+  --hid-data-header-weight: 600;
+}
+:where(.hid-data-table) tbody th { font-weight: 550; }
 .empty-state { padding: 26px 20px; color: var(--muted); }
 
 #action-dialog {

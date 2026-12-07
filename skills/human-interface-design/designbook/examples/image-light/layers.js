@@ -142,7 +142,7 @@ const photoLayers = (() => {
     const radius = range('Radius', 'mask-controls', 1, 250, 'px');
     const hint = element('p', 'mask-hint');
     root.replaceChildren(header, tools, actions, list, opacity.label, radius.label, hint);
-    const overlay = element('canvas', 'mask-overlay');
+    const overlay = element('canvas', 'mask-overlay hid-compare-overlay hid-compare-after');
     const cursor = element('span', 'mask-brush-cursor');
     for (const node of [overlay, cursor]) {
       node.hidden = true;
@@ -340,7 +340,6 @@ const photoLayers = (() => {
       overlay.style.top = `${box.top}px`;
       overlay.style.width = `${box.width}px`;
       overlay.style.height = `${box.height}px`;
-      overlay.style.clipPath = view.comparing ? `inset(0 0 0 ${Math.max(0, picture.clientWidth * view.split - box.left)}px)` : 'none';
     }
 
     function pointerPosition(clientX, clientY) {

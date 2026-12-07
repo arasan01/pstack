@@ -1,0 +1,59 @@
+.hid-meter-bank {
+  display: grid;
+  grid-template-columns: var(--hid-meter-columns, minmax(0, 1fr));
+  gap: var(--hid-meter-gap, 1px);
+}
+
+.hid-meter-lane {
+  display: block;
+  position: relative;
+  min-width: 0;
+  background: var(--hid-meter-bed, #242a2e);
+}
+
+.hid-meter-live {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--hid-meter-fill, #94d75c);
+  clip-path: inset(calc(100% - var(--hid-meter-level, 0%)) 0 0);
+}
+
+.hid-meter-horizontal > .hid-meter-live {
+  clip-path: inset(0 calc(100% - var(--hid-meter-level, 0%)) 0 0);
+}
+
+.hid-meter-stretch > .hid-meter-live {
+  inset: auto 0 0;
+  height: var(--hid-meter-level, 0%);
+  clip-path: none;
+}
+
+.hid-meter-stretch.hid-meter-horizontal > .hid-meter-live {
+  inset: 0 auto 0 0;
+  width: var(--hid-meter-level, 0%);
+  height: auto;
+}
+
+.hid-meter-ticks::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--hid-meter-ticks);
+}
+
+.hid-meter-peak {
+  position: absolute;
+  inset: auto 0 var(--hid-meter-held, 0%);
+  height: var(--hid-meter-peak-size, 1px);
+  z-index: 1;
+  pointer-events: none;
+  background: var(--hid-meter-peak-color, #eff7a2);
+}
+
+.hid-meter-horizontal > .hid-meter-peak {
+  inset: 0 auto 0 var(--hid-meter-held, 0%);
+  height: auto;
+  width: var(--hid-meter-peak-size, 1px);
+}

@@ -202,25 +202,15 @@
       };
       handle.setAttribute('aria-valuemax',maxWidth());
       handle.setAttribute('aria-valuenow', previewWidth || Math.max(176,preview.clientWidth));
-      let drag;
-      handle.addEventListener('pointerdown',event => {
-        if (event.button !== 0) return;
-        drag = {pointer:event.pointerId,x:event.clientX,width:preview.clientWidth};
-        handle.setPointerCapture(event.pointerId);
-      });
-      handle.addEventListener('pointermove',event => {
-        if (drag?.pointer === event.pointerId) resize(drag.width+drag.x-event.clientX);
-      });
-      handle.addEventListener('pointerup',event => {
-        if (drag?.pointer !== event.pointerId) return;
-        const close = drag.width+drag.x-event.clientX < 75;
-        drag = null;
-        if (close) {
+      globalThis.HID.workspace.bindPointerDrag(handle, {
+        start: event => ({x:event.clientX,width:preview.clientWidth}),
+        move: (event, drag) => resize(drag.width+drag.x-event.clientX),
+        end(event, drag) {
+          if (drag.width+drag.x-event.clientX >= 75) return;
           togglePreview();
           app.nav.focusSelection();
         }
       });
-      handle.addEventListener('pointercancel',() => { drag = null; });
       handle.addEventListener('keydown',event => {
         const dx = {ArrowLeft:20,ArrowRight:-20}[event.key];
         if (!dx) return;

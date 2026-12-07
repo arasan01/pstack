@@ -21,8 +21,8 @@
 .library-dialog h2, .library-dialog h3 { margin: 0; }
 .library-browser { width: min(880px, calc(100% - 26px)); overflow: hidden; }
 .library-split { display: grid; grid-template-columns: 158px minmax(0, 1fr); height: min(550px, calc(100dvh - 32px)); }
-.library-rail { background: #efeeec; border-right: 1px solid #e0dfdd; padding: 13px 9px; overflow: auto; }
-.library-rail button { display: flex; align-items: center; gap: 7px; width: 100%; padding: 0 8px; text-align: left; }
+.library-rail { background: #efeeec; border-right: 1px solid #e0dfdd; padding: 13px 9px; }
+.library-rail button { gap: 7px; padding: 0 8px; }
 .library-rail button[aria-pressed=true] { background: #dad9d6; font-weight: 650; }
 .library-glyph { color: #a94f05; flex: none; }
 .library-glyph svg { width: 15px; height: 15px; }

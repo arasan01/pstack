@@ -186,7 +186,7 @@
       row.append(left, right); tint.push([left, right]);
     }
     const dissolve = document.createElement('span');
-    dissolve.className = 'dissolve-span';
+    dissolve.className = 'dissolve-span hid-timeline-band';
     dissolve.hidden = true;
     $('video').append(dissolve, holder);
     return {holder, buttons, tint, dissolve};

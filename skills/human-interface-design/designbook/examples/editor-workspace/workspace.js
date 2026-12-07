@@ -47,10 +47,10 @@ function announce(message) {
 function newGroup() {
   const region = document.createElement('section');
   const number = groups.length + 1;
-  region.className = 'group';
+  region.className = 'group hid-pane';
   region.dataset.group = number;
   region.setAttribute('aria-label', `Editor group ${number}`);
-  region.innerHTML = '<div class="editor-bar"><div class="tabs" aria-label="Open editor tabs"></div><div class="editor-actions"></div></div><div class="breadcrumbs" aria-label="File path"></div><div class="group-body"><div class="surface"></div></div>';
+  region.innerHTML = '<div class="editor-bar"><div class="tabs hid-tab-rail" aria-label="Open editor tabs"></div><div class="editor-actions"></div></div><div class="breadcrumbs" aria-label="File path"></div><div class="group-body"><div class="surface"></div></div>';
   groupHost.append(region);
   const group = { number, region, tabs: [], active: null, positions: new Map() };
   region.addEventListener('focusin', () => activate(group));
@@ -410,7 +410,7 @@ function moveEditor(from, tab, to) {
 function makeGroupDivider(axis) {
   const vertical = axis === 'x';
   const divider = document.createElement('div');
-  divider.className = 'group-divider';
+  divider.className = 'group-divider hid-pane-separator';
   divider.dataset.axis = axis;
   divider.tabIndex = 0;
   divider.setAttribute('role', 'separator');
@@ -419,25 +419,23 @@ function makeGroupDivider(axis) {
   divider.setAttribute('aria-valuemin', '22');
   divider.setAttribute('aria-valuemax', '78');
   let ratio = 50;
-  let start;
   function setRatio(next) {
     ratio = Math.max(22, Math.min(78, Math.round(next)));
     groupHost.style.setProperty(`--group-${axis}`, `${ratio}%`);
     divider.setAttribute('aria-valuenow', String(ratio));
   }
-  divider.addEventListener('pointerdown', event => {
-    if (event.button !== 0) return;
-    start = { pointer: event.pointerId, ratio };
-    divider.setPointerCapture(event.pointerId);
-    divider.classList.add('dragging');
+  globalThis.HID.workspace.bindPointerDrag(divider, {
+    start() {
+      divider.classList.add('dragging');
+      return ratio;
+    },
+    move(event) {
+      const box = groupHost.getBoundingClientRect();
+      setRatio(100 * (vertical ? (event.clientX - box.left) / box.width : (event.clientY - box.top) / box.height));
+    },
+    cancel(_event, initialRatio) { setRatio(initialRatio); },
+    lost() { divider.classList.remove('dragging'); }
   });
-  divider.addEventListener('pointermove', event => {
-    if (event.pointerId !== start?.pointer) return;
-    const box = groupHost.getBoundingClientRect();
-    setRatio(100 * (vertical ? (event.clientX - box.left) / box.width : (event.clientY - box.top) / box.height));
-  });
-  divider.addEventListener('lostpointercapture', () => { start = null; divider.classList.remove('dragging'); });
-  divider.addEventListener('pointercancel', () => { if (start) setRatio(start.ratio); });
   divider.addEventListener('dblclick', () => setRatio(50));
   divider.addEventListener('keydown', event => {
     const backward = vertical ? 'ArrowLeft' : 'ArrowUp';
@@ -850,7 +848,7 @@ function updateChrome() {
     const markup = group.tabs.map(tab => {
       const active = group.active === tab;
       const dirty = !tab.diff && drafts.has(tab.path);
-      return `<div class="tab${active ? ' current-tab' : ''}${tab.preview ? ' preview-tab' : ''}${dirty ? ' dirty-tab' : ''}" data-tab="${esc(tab.key)}"><button type="button" class="tab-select" data-command="tab" draggable="${groups.length > 1}" aria-pressed="${active}" title="${esc(tab.path ?? tab.aux.label)}${tab.preview ? ' · Preview (double-click to keep open)' : ''}" aria-label="${esc(nameFor(tab))}${tab.preview ? ', preview' : ''}${dirty ? ', unsaved' : ''}">${tab.aux ? '' : fileIcon(tab.path)}<span>${esc(nameFor(tab))}</span></button>${iconButton('close', `Close ${esc(nameFor(tab))}`, 'close')}</div>`;
+      return `<div class="tab hid-tab${active ? ' current-tab' : ''}${tab.preview ? ' preview-tab' : ''}${dirty ? ' dirty-tab' : ''}" data-tab="${esc(tab.key)}"><button type="button" class="tab-select hid-tab-trigger" data-command="tab" draggable="${groups.length > 1}" aria-pressed="${active}" title="${esc(tab.path ?? tab.aux.label)}${tab.preview ? ' · Preview (double-click to keep open)' : ''}" aria-label="${esc(nameFor(tab))}${tab.preview ? ', preview' : ''}${dirty ? ', unsaved' : ''}">${tab.aux ? '' : fileIcon(tab.path)}<span class="hid-tab-label">${esc(nameFor(tab))}</span></button>${iconButton('close', `Close ${esc(nameFor(tab))}`, 'close')}</div>`;
     }).join('');
     if (tabs.dataset.markup !== markup) {
       const focused = document.activeElement?.closest('[data-tab]');
@@ -945,10 +943,10 @@ function renderExplorer() {
     return Object.entries(folder).sort(([a, one], [b, two]) => (Number(typeof one === 'string') - Number(typeof two === 'string')) || a.localeCompare(b)).map(([name, item]) => {
       if (typeof item === 'string') {
         const code = changedFiles.get(item);
-        return `<button type="button" class="nav-file tree-file" data-path="${esc(item)}" style="--depth:${depth}" title="${esc(item)}">${fileIcon(item)}<span class="filename">${esc(name)}</span><span class="modified" aria-label="${decorationLabel(code)}"${code ? '' : ' hidden'}>${code ?? ''}</span></button>`;
+        return `<button type="button" class="nav-file tree-file hid-tree-row" data-path="${esc(item)}" style="--hid-tree-depth:${depth}" title="${esc(item)}">${fileIcon(item)}<span class="filename">${esc(name)}</span><span class="modified" aria-label="${decorationLabel(code)}"${code ? '' : ' hidden'}>${code ?? ''}</span></button>`;
       }
       const path = `${parent}${name}/`;
-      return `<div><button type="button" class="nav-file folder" data-folder="${esc(path)}" style="--depth:${depth}" aria-expanded="${!collapsed.has(path)}"><span class="disclosure">${icon(collapsed.has(path) ? 'right' : 'down')}</span>${icon('folder')}${esc(name)}</button><div ${collapsed.has(path) ? 'hidden' : ''}>${entries(item, path, depth + 1)}</div></div>`;
+      return `<div><button type="button" class="nav-file folder hid-tree-row" data-folder="${esc(path)}" style="--hid-tree-depth:${depth}" aria-expanded="${!collapsed.has(path)}"><span class="disclosure">${icon(collapsed.has(path) ? 'right' : 'down')}</span>${icon('folder')}${esc(name)}</button><div ${collapsed.has(path) ? 'hidden' : ''}>${entries(item, path, depth + 1)}</div></div>`;
     }).join('');
   }
   byId('explorer').innerHTML = `<section><button type="button" class="section-heading" data-folder="open" aria-expanded="${!collapsed.has('open')}"><span class="disclosure">${icon(collapsed.has('open') ? 'right' : 'down')}</span>Open Editors</button><div id="open-editors" ${collapsed.has('open') ? 'hidden' : ''}></div></section><section><button type="button" class="section-heading" data-folder="root" aria-expanded="${!collapsed.has('root')}"><span class="disclosure">${icon(collapsed.has('root') ? 'right' : 'down')}</span>${workspaceName}</button><div ${collapsed.has('root') ? 'hidden' : ''}>${entries(tree, '', 0)}</div></section>`;

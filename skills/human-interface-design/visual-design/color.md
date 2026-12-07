@@ -21,7 +21,7 @@ For web content, [WCAG 2.2 SC 1.4.3](https://www.w3.org/WAI/WCAG22/Understanding
 
 ## Control the area and intensity of an accent
 
-Apply the [priority principle](../../interface-design-principle-prioritize-decision-cues/SKILL.md) before choosing an accent. In a launcher, give the app name and icon more emphasis than the category label. Put a warning that requires action beside the affected value.
+Apply the [priority principle](../SKILL.md#prioritize-the-cues-for-the-next-decision) before choosing an accent. In a launcher, give the app name and icon more emphasis than the category label. Put a warning that requires action beside the affected value.
 
 Compare the screen at rest with the same screen when the user needs to act. Look at both versions in grayscale at the intended size. Check whether you can identify the first target without relying on hue. Measure contrast separately against the colors that actually appear, including the lightest and darkest areas behind a translucent panel.
 

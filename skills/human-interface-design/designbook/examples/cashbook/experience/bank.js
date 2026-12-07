@@ -22,7 +22,7 @@
   const option = (value, title, current) => `<option value="${esc(value)}"${selected(value, current)}>${esc(title)}</option>`;
   const lower = value => String(value ?? '').toLowerCase();
   const amount = n => money(Math.abs(n));
-  const sums = n => `<td class="num">${n < 0 ? amount(n) : '—'}</td><td class="num">${n > 0 ? amount(n) : '—'}</td>`;
+  const sums = n => `<td class="hid-worklist-hid-worklist-number">${n < 0 ? amount(n) : '—'}</td><td class="hid-worklist-hid-worklist-number">${n > 0 ? amount(n) : '—'}</td>`;
   const findBank = (data, id) => data.bankAccounts.find(bank => bank.id === id);
   const statementLink = (data, id) => data.reconciliations.find(item => item.statementId === id);
   const transactionLink = (data, id) => data.reconciliations.find(item => item.transactionIds.includes(id));
@@ -42,7 +42,7 @@
   const bankOptions = (data, current, exclude) => data.bankAccounts.filter(bank => bank.id !== exclude).map(bank => option(bank.id, bank.name, current)).join('');
   const chartOptions = (data, current) => option('', 'Select an account', current) + data.accounts.filter(account => account.type !== 'bank' && !account.archived).map(account => option(account.id, `${account.code} – ${account.name}`, current)).join('');
   const contactOptions = (data, current) => option('', 'No contact', current) + data.contacts.filter(contact => !contact.archived).map(contact => option(contact.id, contact.name, current)).join('');
-  const table = (name, cols, rows, empty = 'No results match these filters.') => `<div class="table-scroll bank-scroll" role="region" tabindex="0" aria-label="${esc(name)}"><table><thead><tr>${cols.map(col => `<th scope="col"${['Spent', 'Received', 'Amount', 'Balance'].includes(col) ? ' class="num"' : ''}>${col}</th>`).join('')}</tr></thead><tbody>${rows || `<tr><td colspan="${cols.length}" class="bank-empty">${esc(empty)}</td></tr>`}</tbody></table></div>`;
+  const table = (name, cols, rows, empty = 'No results match these filters.') => `<div class="hid-worklist-scroll bank-scroll" role="region" tabindex="0" aria-label="${esc(name)}"><table class="hid-worklist-table"><thead><tr>${cols.map(col => `<th scope="col"${['Spent', 'Received', 'Amount', 'Balance'].includes(col) ? ' class="hid-worklist-hid-worklist-number"' : ''}>${col}</th>`).join('')}</tr></thead><tbody>${rows || `<tr><td colspan="${cols.length}" class="bank-empty">${esc(empty)}</td></tr>`}</tbody></table></div>`;
 
   function page(root, title, { crumb = '', actions = '', extra = '', content = '' } = {}) {
     root.dataset.area = 'bank';
@@ -332,7 +332,7 @@
   function matchPane(data, line, sheet, suggestion, rule) {
     if (sheet) return '<p class="muted">Compare the bank line with the selected transactions below.</p><div class="bank-selected-at-line"></div>';
     const account = rule && data.accounts.find(item => item.id === rule.accountId);
-    const proposed = suggestion ? `<div class="bank-suggestion"><div><strong>${esc(suggestion.payee || line.payee)}</strong><small>${esc(suggestion.number || suggestion.reference || 'No reference')} · ${date(suggestion.date)}</small></div><strong class="num">${amount(suggestion.cents)}</strong></div>` : rule ? `<div class="bank-suggestion"><div><strong>Bank rule: ${esc(rule.name)}</strong><small>Code to ${esc(account?.name)}</small></div><strong class="num">${amount(line.cents)}</strong></div>` : `<p class="muted">${line.memo ? `Discussion: ${esc(line.memo)}` : 'No suggested match selected'}</p>`;
+    const proposed = suggestion ? `<div class="bank-suggestion"><div><strong>${esc(suggestion.payee || line.payee)}</strong><small>${esc(suggestion.number || suggestion.reference || 'No reference')} · ${date(suggestion.date)}</small></div><strong class="hid-worklist-hid-worklist-number">${amount(suggestion.cents)}</strong></div>` : rule ? `<div class="bank-suggestion"><div><strong>Bank rule: ${esc(rule.name)}</strong><small>Code to ${esc(account?.name)}</small></div><strong class="hid-worklist-hid-worklist-number">${amount(line.cents)}</strong></div>` : `<p class="muted">${line.memo ? `Discussion: ${esc(line.memo)}` : 'No suggested match selected'}</p>`;
     const locked = CB.isLocked(line.date);
     return `${proposed}${locked ? `<p class="muted">${lockMessage} Existing entries can still be matched.</p>` : ''}<div class="bank-tools">${suggestion ? button('OK', 'data-quick aria-label="OK, reconcile suggested match"', 'primary') : rule && !locked ? button('Apply rule', 'data-accept-rule', 'primary') : ''}${button('Find & Match', 'data-find')}</div>`;
   }
@@ -368,7 +368,7 @@
       selection.innerHTML = rows.length ? `<ul>${rows.map(choice => {
         const title = `${choice.payee || line.payee} · ${choice.reference || 'No reference'}${choice.number ? ` · ${choice.number}` : ''}`;
         const identity = `<strong>${esc(title)}</strong><small class="bank-cell-note">${date(choice.date)}</small>`;
-        if (!choice.doc) return `<li><span>${identity}</span><b class="num">${amount(choice.cents)}</b></li>`;
+        if (!choice.doc) return `<li><span>${identity}</span><b class="hid-worklist-hid-worklist-number">${amount(choice.cents)}</b></li>`;
         const id = esc(choice.id);
         const split = splits.has(choice.id);
         return `<li class="bank-split-row" data-split-row="${id}">
@@ -376,7 +376,7 @@
           <div class="bank-tools bank-split-controls">
             ${split ? label(choice.kind === 'bill' ? 'Payment amount' : 'Receipt amount',
               input('allocation', splits.get(choice.id), `inputmode="decimal" aria-describedby="bank-split-${id}-error"`))
-              : '<b class="num" data-allocated></b>'}
+              : '<b class="hid-worklist-hid-worklist-number" data-allocated></b>'}
             ${button(split ? 'Use full amount' : 'Split', `data-split aria-label="${split ? 'Use full amount for' : 'Split'} ${esc(choice.number)}"`)}
           </div>
           <small class="bank-cell-note" data-split-balance></small>
@@ -411,9 +411,9 @@
       difference.textContent = invalid ? 'Check split amount' : balanced ? 'Difference 0.00' : `${amount(diff)} ${diff > 0 ? 'short' : 'over'}`;
       difference.className = balanced ? 'bank-status reconciled' : 'bank-status conflict';
       sheet.querySelector('[data-selected-total]').textContent = amount(total);
-      pane.innerHTML = rows.length ? `<div class="bank-selected-total"><strong>${rows.length} selected</strong><b class="num">${amount(total)}</b></div>
+      pane.innerHTML = rows.length ? `<div class="bank-selected-total"><strong>${rows.length} selected</strong><b class="hid-worklist-hid-worklist-number">${amount(total)}</b></div>
         <ul>${applied.map(choice => `<li><span><b>${esc(choice.reference || choice.number || 'No reference')}</b><small>${date(choice.date)}</small></span>
-          <b class="num">${choice.cents ? amount(choice.cents) : '—'}</b></li>`).join('')}</ul>` : '<p class="muted">No transactions selected.</p>';
+          <b class="hid-worklist-hid-worklist-number">${choice.cents ? amount(choice.cents) : '—'}</b></li>`).join('')}</ul>` : '<p class="muted">No transactions selected.</p>';
       commit.disabled = !applied.length || !balanced;
       return applied;
     }
@@ -741,14 +741,14 @@
       const first = group[0];
       const spent = group.reduce((sum, line) => sum + Math.max(0, -line.cents), 0);
       const received = group.reduce((sum, line) => sum + Math.max(0, line.cents), 0);
-      return `<tr><td><button type="button" class="bank-inline-link" data-import-group="${esc(statementGroup(first))}">${esc(first.source || 'Bank feed')}</button></td><td>${date(first.date)}</td><td>${date(group.at(-1).date)}</td><td>${group.length}</td><td class="num">${money(spent)}</td><td class="num">${money(received)}</td></tr>`;
+      return `<tr><td><button type="button" class="bank-inline-link" data-import-group="${esc(statementGroup(first))}">${esc(first.source || 'Bank feed')}</button></td><td>${date(first.date)}</td><td>${date(group.at(-1).date)}</td><td>${group.length}</td><td class="hid-worklist-hid-worklist-number">${money(spent)}</td><td class="hid-worklist-hid-worklist-number">${money(received)}</td></tr>`;
     }).join(''), 'No statements match these filters.');
   }
 
   function statementDetail(data, bank, line) {
     const group = statementLink(data, line.id);
     const related = group?.transactionIds.map(id => data.transactions.find(tx => tx.id === id)).filter(Boolean) || [];
-    return `<section class="bank-record" aria-labelledby="bank-statement-detail"><div class="bar"><h2 id="bank-statement-detail" tabindex="-1">Statement line · ${esc(line.payee)}</h2>${status(statementStatus(data, line))}</div><dl class="bank-evidence"><div><dt>Date</dt><dd>${date(line.date)}</dd></div><div><dt>Reference</dt><dd>${esc(line.reference || '—')}</dd></div><div><dt>${line.cents < 0 ? 'Spent' : 'Received'}</dt><dd class="num">${amount(line.cents)}</dd></div><div><dt>Description</dt><dd>${esc(line.description || '—')}</dd></div><div><dt>Source</dt><dd>${esc(line.source || 'Bank feed')}</dd></div>${line.memo ? `<div><dt>Discussion</dt><dd>${esc(line.memo)}</dd></div>` : ''}</dl>${related.length ? `<h3>Linked account transactions</h3><ul>${related.map(tx => `<li>${link(`${tx.payee} · ${tx.reference || date(tx.date)} · ${amount(tx.cents)}`, bankTxHref(tx.id))}</li>`).join('')}</ul>` : ''}<div class="bank-tools">${!related.length && !line.deleted ? link('Reconcile this line', bankHref(bank.id, 'reconcile', { statement: line.id }), 'button primary') : ''}${button(line.deleted ? 'Restore statement line' : 'Delete statement line', 'data-line-action')}</div></section>`;
+    return `<section class="bank-record" aria-labelledby="bank-statement-detail"><div class="bar"><h2 id="bank-statement-detail" tabindex="-1">Statement line · ${esc(line.payee)}</h2>${status(statementStatus(data, line))}</div><dl class="bank-evidence"><div><dt>Date</dt><dd>${date(line.date)}</dd></div><div><dt>Reference</dt><dd>${esc(line.reference || '—')}</dd></div><div><dt>${line.cents < 0 ? 'Spent' : 'Received'}</dt><dd class="hid-worklist-hid-worklist-number">${amount(line.cents)}</dd></div><div><dt>Description</dt><dd>${esc(line.description || '—')}</dd></div><div><dt>Source</dt><dd>${esc(line.source || 'Bank feed')}</dd></div>${line.memo ? `<div><dt>Discussion</dt><dd>${esc(line.memo)}</dd></div>` : ''}</dl>${related.length ? `<h3>Linked account transactions</h3><ul>${related.map(tx => `<li>${link(`${tx.payee} · ${tx.reference || date(tx.date)} · ${amount(tx.cents)}`, bankTxHref(tx.id))}</li>`).join('')}</ul>` : ''}<div class="bank-tools">${!related.length && !line.deleted ? link('Reconcile this line', bankHref(bank.id, 'reconcile', { statement: line.id }), 'button primary') : ''}${button(line.deleted ? 'Restore statement line' : 'Delete statement line', 'data-line-action')}</div></section>`;
   }
 
   function readCSV(text) {
@@ -874,7 +874,7 @@
         <td>${index}</td><td>${line.date ? date(line.date) : esc(rawDate || '—')}</td>
         <td>${esc(line.payee || '—')}</td><td>${esc(line.reference || '—')}</td>
         <td>${esc(line.description || '—')}</td>
-        <td class="num">${Number.isFinite(line.cents) ? money(line.cents) : esc(rawAmount || '—')}</td>
+        <td class="hid-worklist-hid-worklist-number">${Number.isFinite(line.cents) ? money(line.cents) : esc(rawAmount || '—')}</td>
         <td class="${error ? 'error' : ''}">${esc(error || 'Ready')}</td>
       </tr>`).join('');
       review.innerHTML = `<h3 tabindex="-1">Review ${esc(filename)}</h3>
@@ -943,7 +943,7 @@
     page(root, esc(txTitle(tx)), {
       crumb: `${back}${link(bank.name, bankHref(bank.id))} <span aria-hidden="true">/</span> ${link('Account transactions', bankHref(bank.id, 'transactions'))}`,
       actions: `${status(group ? 'reconciled' : 'unreconciled')}${menu('Options', commands, 'bank-options')}`,
-      content: `<section class="bank-record"><h2>Account transaction</h2><dl class="bank-evidence"><div><dt>Bank account</dt><dd>${link(bank.name, bankHref(bank.id, 'transactions'))}</dd></div><div><dt>Date</dt><dd>${date(tx.date)}</dd></div><div><dt>Reference</dt><dd>${esc(tx.reference || '—')}</dd></div><div><dt>${tx.cents < 0 ? 'Spent' : 'Received'}</dt><dd class="num">${amount(tx.cents)} ${esc(data.org.currency)}</dd></div>${account ? `<div><dt>Account</dt><dd>${esc(`${account.code} – ${account.name}`)}</dd></div>` : ''}${doc ? `<div><dt>Source ${doc.kind}</dt><dd>${link(doc.number, href('document', { kind: doc.kind, id: doc.id, return: bankTxHref(tx.id, params.return) }))}</dd></div>` : ''}${counterpart ? `<div><dt>Other side</dt><dd>${link(findBank(data, counterpart.bankId).name, bankTxHref(counterpart.id))}</dd></div>` : ''}${tx.memo ? `<div><dt>Description</dt><dd>${esc(tx.memo)}</dd></div>` : ''}</dl></section><section class="bank-record"><h2>Bank statement link</h2>${line ? `<p>${link(`${line.payee} · ${line.reference || date(line.date)}`, bankHref(bank.id, 'statements', { statement: line.id }))} · ${line.cents < 0 ? 'Spent' : 'Received'} ${amount(line.cents)}</p>${related.length ? `<h3>Other transactions matched to this line</h3><ul>${related.map(item => `<li>${link(`${txTitle(item)} · ${amount(item.cents)}`, bankTxHref(item.id))}</li>`).join('')}</ul>` : ''}` : `<p>This transaction is not linked to a bank statement line.</p>${link('Go to Reconcile', bankHref(bank.id))}`}</section>`,
+      content: `<section class="bank-record"><h2>Account transaction</h2><dl class="bank-evidence"><div><dt>Bank account</dt><dd>${link(bank.name, bankHref(bank.id, 'transactions'))}</dd></div><div><dt>Date</dt><dd>${date(tx.date)}</dd></div><div><dt>Reference</dt><dd>${esc(tx.reference || '—')}</dd></div><div><dt>${tx.cents < 0 ? 'Spent' : 'Received'}</dt><dd class="hid-worklist-hid-worklist-number">${amount(tx.cents)} ${esc(data.org.currency)}</dd></div>${account ? `<div><dt>Account</dt><dd>${esc(`${account.code} – ${account.name}`)}</dd></div>` : ''}${doc ? `<div><dt>Source ${doc.kind}</dt><dd>${link(doc.number, href('document', { kind: doc.kind, id: doc.id, return: bankTxHref(tx.id, params.return) }))}</dd></div>` : ''}${counterpart ? `<div><dt>Other side</dt><dd>${link(findBank(data, counterpart.bankId).name, bankTxHref(counterpart.id))}</dd></div>` : ''}${tx.memo ? `<div><dt>Description</dt><dd>${esc(tx.memo)}</dd></div>` : ''}</dl></section><section class="bank-record"><h2>Bank statement link</h2>${line ? `<p>${link(`${line.payee} · ${line.reference || date(line.date)}`, bankHref(bank.id, 'statements', { statement: line.id }))} · ${line.cents < 0 ? 'Spent' : 'Received'} ${amount(line.cents)}</p>${related.length ? `<h3>Other transactions matched to this line</h3><ul>${related.map(item => `<li>${link(`${txTitle(item)} · ${amount(item.cents)}`, bankTxHref(item.id))}</li>`).join('')}</ul>` : ''}` : `<p>This transaction is not linked to a bank statement line.</p>${link('Go to Reconcile', bankHref(bank.id))}`}</section>`,
     });
     const options = root.querySelector('.bank-options');
     const trigger = options.querySelector('summary');

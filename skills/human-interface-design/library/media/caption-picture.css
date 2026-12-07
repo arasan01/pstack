@@ -1,0 +1,35 @@
+/* The caption follows the contained picture, not the letterbox. */
+.hid-preview-picture {
+  display: grid;
+  place-items: center;
+  position: relative;
+  min-height: 0;
+  container-type: size;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--hid-preview-picture-background, #080808);
+}
+.hid-preview-picture > .hid-preview-picture-layer {
+  grid-area: 1 / 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.hid-preview-caption {
+  --hid-preview-image-height: min(100cqh, calc(100cqw / (var(--hid-preview-picture-ratio, 16 / 9))));
+  position: absolute;
+  bottom: calc((100cqh - var(--hid-preview-image-height)) / 2 + var(--hid-preview-image-height) * var(--hid-preview-caption-inset, .07));
+  max-width: var(--hid-preview-caption-width, 90%);
+  text-align: center;
+  color: var(--hid-preview-caption-color, white);
+  font-size: var(--hid-preview-caption-size, clamp(16px, 2.25vw, 30px));
+  font-weight: 700;
+  line-height: 1.15;
+  white-space: pre-line;
+  -webkit-text-stroke: var(--hid-preview-caption-stroke, 4px #080808);
+  paint-order: stroke fill;
+  text-shadow: var(--hid-preview-caption-shadow, 0 1px 3px #000);
+  pointer-events: none;
+}
+.hid-preview-picture > .hid-preview-picture-layer[hidden] { display: none; }

@@ -203,7 +203,7 @@
         ${isFlag ? '' : `<label><span class="cl-exp-sr">Creator</span><select data-filter="creator" data-focus="${area}-creator">${option('', filters.creator, 'All creators')}${options([...new Set(rows.map(row => row.creator))], filters.creator)}</select></label>`}
         ${isFlag ? '' : `<details class="cl-exp-popover"><summary>Edit columns</summary><div class="cl-exp-menu">${columns.map(([id, title]) => `<label><input type="checkbox" data-column="${id}"${filters.columns.includes(id) ? ' checked' : ''}> ${title}</label>`).join('')}</div></details>`}
         <label class="cl-exp-search"><span class="cl-exp-sr">Search ${label.toLowerCase()}</span><input type="search" data-filter="search" data-focus="${area}-search" placeholder="Search ${label.toLowerCase()}" value="${text(filters.search)}"></label>
-      </div><div class="scroll-table" tabindex="0" aria-label="${label} table" data-inventory></div></section></div>`;
+      </div><div class="hid-data-scroll" tabindex="0" aria-label="${label} table" data-inventory></div></section></div>`;
     const list = root.querySelector('[data-inventory]');
     function renderRows() {
       const search = filters.search.trim().toLowerCase();
@@ -211,7 +211,7 @@
         (!filters.status || row.status === filters.status) && (!filters.creator || row.creator === filters.creator));
       root.querySelector('[data-count]').textContent = `${shown.length} result${shown.length === 1 ? '' : 's'}`;
       const visible = columns.filter(([id]) => filters.columns.includes(id));
-      list.innerHTML = `<table class="cl-exp-inventory-table"><thead><tr><th scope="col">Name${isFlag ? ' / Key' : ''}</th>${visible.map(([, title]) => `<th scope="col">${title}</th>`).join('')}</tr></thead>
+      list.innerHTML = `<table class="cl-exp-inventory-table hid-data-table"><thead><tr><th scope="col">Name${isFlag ? ' / Key' : ''}</th>${visible.map(([, title]) => `<th scope="col">${title}</th>`).join('')}</tr></thead>
         <tbody>${shown.map(row => `<tr><th scope="row"><button class="cl-exp-record" type="button" data-action="open" data-id="${text(row.id)}" data-focus="${area}-${text(row.id)}"><span class="cl-exp-object" aria-hidden="true">${isFlag ? '⚑' : '◫'}</span><span>${text(row.name)}${isFlag ? `<code>${text(row.key)}</code>` : ''}</span></button></th>${visible.map(([id]) => `<td>${id === 'status' ? badge(row.status, ['Enabled', 'In progress'].includes(row.status) ? 'active' : '') : text(row[id])}</td>`).join('')}</tr>`).join('') || `<tr><td class="empty-state" colspan="${visible.length + 1}">${rows.length ? 'No records match these filters.' : `No ${noun}s in this project yet.`}</td></tr>`}</tbody></table>`;
     }
     const page = root.firstElementChild;
@@ -241,14 +241,14 @@
     const rows = [['primary', config.metric, 'Primary'], ['guardrail', config.guardrail, 'Guardrail']]
       .filter(([, metric]) => metric && metric.toLowerCase().includes(search));
     if (!rows.length) return '<p class="empty-state">No metrics match this search.</p>';
-    return `<div class="cl-exp-result-table scroll-table" tabindex="0" aria-label="Results comparison"><table><thead><tr><th scope="col">Metric / Variant</th><th scope="col" class="numeric">Lift</th><th scope="col" class="numeric">Control</th><th scope="col" class="numeric">Treatment</th><th scope="col">Difference</th></tr></thead><tbody>
+    return `<div class="cl-exp-result-table hid-data-scroll" tabindex="0" aria-label="Results comparison"><table class="hid-data-table"><thead><tr><th scope="col">Metric / Variant</th><th scope="col" class="hid-data-number">Lift</th><th scope="col" class="hid-data-number">Control</th><th scope="col" class="hid-data-number">Treatment</th><th scope="col">Difference</th></tr></thead><tbody>
       ${rows.flatMap(([field, metric, type]) => variants.map(variant => {
         const base = control.exposed ? control[field] / control.exposed : null;
         const rate = variant.exposed ? variant[field] / variant.exposed : null;
         const diff = base !== null && rate !== null ? rate - base : null;
         const lift = base && rate !== null ? (rate - base) / base : null;
         const width = diff === null ? 0 : Math.abs(diff) * 50;
-        return `<tr><th scope="row"><small>${type}</small><strong>${text(metric)}</strong><span>${text(variant.name)}</span></th><td class="numeric"><strong>${signed(lift === null ? null : lift * 100, '%')}</strong></td><td class="numeric"><strong>${percent(base)}</strong><small>${control[field]} / ${control.exposed}</small></td><td class="numeric"><strong>${percent(rate)}</strong><small>${variant[field]} / ${variant.exposed}</small></td><td><span class="cl-exp-difference">${signed(diff === null ? null : diff * 100, ' pp')}</span><div class="cl-exp-zero" aria-hidden="true"><span style="--left:${diff < 0 ? 50 - width : 50}%;--width:${width}%"></span></div></td></tr>`;
+        return `<tr><th scope="row"><small>${type}</small><strong>${text(metric)}</strong><span>${text(variant.name)}</span></th><td class="hid-data-number"><strong>${signed(lift === null ? null : lift * 100, '%')}</strong></td><td class="hid-data-number"><strong>${percent(base)}</strong><small>${control[field]} / ${control.exposed}</small></td><td class="hid-data-number"><strong>${percent(rate)}</strong><small>${variant[field]} / ${variant.exposed}</small></td><td><span class="cl-exp-difference">${signed(diff === null ? null : diff * 100, ' pp')}</span><div class="cl-exp-zero" aria-hidden="true"><span style="--left:${diff < 0 ? 50 - width : 50}%;--width:${width}%"></span></div></td></tr>`;
       })).join('')}
     </tbody></table></div><p class="cl-exp-footnote">Rates show unique users who triggered the metric after exposure. Difference in percentage points (pp); relative lift is unavailable at a zero control rate. No statistical significance is inferred.</p>`;
   }

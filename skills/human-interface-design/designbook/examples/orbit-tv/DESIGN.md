@@ -68,7 +68,7 @@ components:
 
 ## Colors
 
-Keep window chrome dark so original app and program artwork can carry color. The home wallpaper is visible through a cool dark gradient. Use the warm light focus rim on the active cover, the pale strip for playback progress, and the lavender fill for a focused settings row. Do not tint provider artwork to show focus or use the progress fill on channel programs that do not resume. See `#home`, `.orbit-face`, and `.orbit-progress` in [Home styles](full-app/home.css).
+Keep window chrome dark so original app and program artwork can carry color. The home wallpaper is visible through a cool dark gradient. Use the warm light focus rim on the active cover, the pale strip for playback progress, and the lavender fill for a focused settings row. Do not tint provider artwork to show focus or use the progress fill on channel programs that do not resume. See [`#home`](full-app/home.css) and the [shared shelf card styles](../../../library/media/tv-shelf.css).
 
 ## Typography
 
@@ -80,7 +80,7 @@ Fit one 1280 × 720 stage into the available window and center the remaining let
 
 ## Elevation & Depth
 
-On Home, the current button itself has no transform or outline. Its child `.orbit-face` grows to `scale(1.11)` and raises a 2 px `#fff2dd` rim with a box shadow. The soft option uses `#f7d7ae70` with a 16 px blur and 3 px spread around the face. The rim stays when glow is off. Settings dim Home and present an inset 404 px drawer. A focused settings row changes its fill and border. A switch shows its own state inside the focused row. See `.projectivy-panel` and `.projectivy-menu-row:focus` in [settings styles](full-app/settings.css).
+On Home, the current button itself has no transform or outline. Its child `.hid-tv-face` grows to `scale(1.11)` and raises a 2 px `#fff2dd` rim with a box shadow. The soft option uses `#f7d7ae70` with a 16 px blur and 3 px spread around the face. The rim stays when glow is off. Settings dim Home and present an inset 404 px drawer. A focused settings row changes its fill and border. A switch shows its own state inside the focused row. See `.projectivy-panel` and `.projectivy-menu-row:focus` in [settings styles](full-app/settings.css).
 
 ## Shapes
 
@@ -88,7 +88,7 @@ Round the cover face by 13 px. Keep the card button's unscaled layout box stable
 
 ## Motion & Micro-interaction
 
-Home eases row opacity, cover transform, and cover shadow over 150 ms. Reduced motion disables these transitions and leaves the settled rim, scale, and caption. Chromium's reduced-motion mode reports a zero-duration transition on `.orbit-face`. [Settings styles](full-app/settings.css) also disable the 120 ms switch-thumb transition in reduced motion. Do not autoplay a title because the viewer moved the directional focus.
+Home eases row opacity, cover transform, and cover shadow over 150 ms. Reduced motion disables these transitions and leaves the settled rim, scale, and caption. [Settings styles](full-app/settings.css) also disable the 120 ms switch-thumb transition in reduced motion. Do not autoplay a title because the viewer moved the directional focus.
 
 ## Voice & Content Strategy
 

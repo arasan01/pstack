@@ -1,0 +1,6 @@
+.hid-coordinate-viewport {
+  touch-action: var(--hid-coordinate-touch-action, none);
+  user-select: var(--hid-coordinate-user-select, auto);
+  background-color: var(--hid-coordinate-background, transparent);
+  cursor: var(--hid-coordinate-cursor, inherit);
+}

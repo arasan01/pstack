@@ -258,7 +258,7 @@
   ).sort((a, b) => a.date.localeCompare(b.date) || byTime(a, b));
 
   function table(headers, rows, empty = 'No records in this selection.') {
-    return `<div class="so-table-wrap"><table class="so-table"><thead><tr>${headers.map(header => `<th scope="col">${e(header)}</th>`).join('')}</tr></thead><tbody>${rows.length ? rows.map(cells => `<tr>${cells.map(cell => `<td>${cell}</td>`).join('')}</tr>`).join('') : `<tr><td colspan="${headers.length}">${e(empty)}</td></tr>`}</tbody></table></div>`;
+    return `<div class="hid-data-scroll"><table class="so-table hid-data-table hid-data-tabular"><thead><tr>${headers.map(header => `<th scope="col">${e(header)}</th>`).join('')}</tr></thead><tbody>${rows.length ? rows.map(cells => `<tr>${cells.map(cell => `<td>${cell}</td>`).join('')}</tr>`).join('') : `<tr><td colspan="${headers.length}">${e(empty)}</td></tr>`}</tbody></table></div>`;
   }
 
   function summary(values) {
@@ -302,7 +302,7 @@
         const bucket = intervals.get(minute);
         slots.push(`<div><time>${e(timeLabel(minute))}</time>${bucket ? `<strong class="so-cell" aria-label="${bucket.total} covers">${bucket.total}</strong><span class="so-aux">${bucket.sizes.join(' + ')}</span>` : '<span class="so-cell">—</span>'}</div>`);
       }
-      return `<section><h3>${shift}</h3><div class="so-table-wrap"><div class="so-spread">${slots.join('')}</div></div></section>`;
+      return `<section><h3>${shift}</h3><div class="hid-data-scroll"><div class="so-spread">${slots.join('')}</div></div></section>`;
     }).join('');
   }
 

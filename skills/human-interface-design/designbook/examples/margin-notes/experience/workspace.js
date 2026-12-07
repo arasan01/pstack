@@ -401,7 +401,7 @@ function renderNavigator() {
     }));
   } else if (view.nav === 'contents') {
     $('contents').replaceChildren(...(index.contents.length ? index.contents.map(entry=>{
-      const item = button(entry.title,()=>navigate(entry.pageId,true,entry.blockId),'contents-item');
+      const item = button(entry.title,()=>navigate(entry.pageId,true,entry.blockId),'contents-item hid-nav-row');
       item.dataset.page = entry.pageId;
       item.id = `contents-${entry.blockId ?? entry.pageId}`;
       if (entry.blockId) item.dataset.block = entry.blockId;

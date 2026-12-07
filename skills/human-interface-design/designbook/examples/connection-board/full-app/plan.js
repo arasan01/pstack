@@ -29,7 +29,8 @@ const cancelConnectionPlanGesture = (() => {
     filter:svg('<path d="M3 5h18l-7 8v6l-4 2v-8z"/>')
   };
   const btn = (text,act,attributes='') => `<button type="button" data-plan-act="${act}" ${attributes}>${text}</button>`;
-  const marked = (text,act,value,selected) => btn(text,act,`data-value="${value}" aria-pressed="${selected}"`);
+  const marked = (text,act,value,selected,attributes='') => btn(text,act,`data-value="${value}" aria-pressed="${selected}" ${attributes}`);
+  const segment = (text,act,value,selected) => marked(text,act,value,selected,'class="hid-segment"');
   const fieldNames = {from:'Departure',to:'Destination',via:'Via station'};
   const newState = () => ({route:'home',mode:'standard',query:{from:'',to:'',via:'',date:demoDate,time:'13:00',direction:'depart',mode:'all'},recent:[sample.from,'Bern','Thun',sample.to],favorites:[sample.from,sample.to,'Bern','Zürich HB','Basel SBB','Lugano'],touchStart:'',picker:null,options:null,connection:null,results:[],page:0,issue:'',near:{station:'Thun',filter:'all',poi:null,board:'depart',x:0,y:0,layers:true,panel:null},resume:null});
   let s = newState(), gesture, suppressClick = false, clickTimer;
@@ -143,7 +144,7 @@ const cancelConnectionPlanGesture = (() => {
   root.addEventListener('board:clear',()=>{s=newState();render();});
 
   function planSwitch() {
-    return `<div class="plan-switch"><div role="group" aria-label="Plan methods">${marked('Timetable','mode','standard',s.mode==='standard')}${marked('Touch-Timetable','mode','touch',s.mode==='touch')}</div></div>`;
+    return `<div class="plan-switch"><div class="hid-segments" role="group" aria-label="Plan methods">${segment('Timetable','mode','standard',s.mode==='standard')}${segment('Touch-Timetable','mode','touch',s.mode==='touch')}</div></div>`;
   }
   function endpoints() {
     const p=s.query;
@@ -175,7 +176,7 @@ const cancelConnectionPlanGesture = (() => {
   }
   function optionView() {
     const p=s.options.draft;
-    return `<form class="plan-subpage" data-plan-form="options"><div class="plan-option-fields"><div role="group" aria-label="Time reference" class="plan-selector">${marked('Departure','direction','depart',p.direction==='depart')}${marked('Arrival','direction','arrive',p.direction==='arrive')}</div><label>Date<input type="date" name="date" value="${esc(p.date)}" min="2026-12-06" max="2027-01-03" required></label><label>Time<input type="time" name="time" value="${esc(p.time)}" required></label><label>Transport<select name="mode">${Object.entries(modes).map(([value,label])=>`<option value="${value}" ${p.mode===value?'selected':''}>${label}</option>`).join('')}</select></label>${btn(`<span>Via station</span><b>${esc(p.via||'Add stop')}</b>`,'place','data-value="via" class="plan-place-row"')}<p class="plan-empty">Sample times repeat on dates in this fixture. They do not represent a live timetable.</p></div><div class="plan-inline-actions"><button class="plan-primary" type="submit">Apply</button>${btn('Cancel','cancel-options')}</div></form>`;
+    return `<form class="plan-subpage" data-plan-form="options"><div class="plan-option-fields"><div role="group" aria-label="Time reference" class="plan-selector hid-segments">${segment('Departure','direction','depart',p.direction==='depart')}${segment('Arrival','direction','arrive',p.direction==='arrive')}</div><label>Date<input type="date" name="date" value="${esc(p.date)}" min="2026-12-06" max="2027-01-03" required></label><label>Time<input type="time" name="time" value="${esc(p.time)}" required></label><label>Transport<select name="mode">${Object.entries(modes).map(([value,label])=>`<option value="${value}" ${p.mode===value?'selected':''}>${label}</option>`).join('')}</select></label>${btn(`<span>Via station</span><b>${esc(p.via||'Add stop')}</b>`,'place','data-value="via" class="plan-place-row"')}<p class="plan-empty">Sample times repeat on dates in this fixture. They do not represent a live timetable.</p></div><div class="plan-inline-actions"><button class="plan-primary" type="submit">Apply</button>${btn('Cancel','cancel-options')}</div></form>`;
   }
   function lineBadge(line) {return `<span class="plan-line${/^(IC|IR|TGV)/.test(line)?' plan-express':''}">${esc(line)}</span>`;}
   function saveButton(id) {
@@ -237,7 +238,7 @@ const cancelConnectionPlanGesture = (() => {
   function nearbyBoard(station) {
     const kind=s.near.board;
     const hits=boardAt(station,kind);
-    return `<div class="plan-selector" role="group" aria-label="Station board">${marked('Departures','board','depart',kind==='depart')}${marked('Arrivals','board','arrive',kind==='arrive')}</div><div class="plan-place-list">${hits.map(({leg,time,id})=>btn(`<b>${time}</b>${lineBadge(leg.line)}<span>${esc(kind==='depart'?leg.to:leg.from)}</span><small>Pl. ${esc(kind==='depart'?leg.platform:leg.arrivePlatform)}</small>`,'board-detail',`class="plan-board-line" data-id="${esc(id)}"`)).join('') || '<p class="plan-empty">No sample services at this stop. Try Thun railway station or Thun, Bahnhof.</p>'}</div>`;
+    return `<div class="plan-selector hid-segments" role="group" aria-label="Station board">${segment('Departures','board','depart',kind==='depart')}${segment('Arrivals','board','arrive',kind==='arrive')}</div><div class="plan-place-list">${hits.map(({leg,time,id})=>btn(`<b>${time}</b>${lineBadge(leg.line)}<span>${esc(kind==='depart'?leg.to:leg.from)}</span><small>Pl. ${esc(kind==='depart'?leg.platform:leg.arrivePlatform)}</small>`,'board-detail',`class="plan-board-line" data-id="${esc(id)}"`)).join('') || '<p class="plan-empty">No sample services at this stop. Try Thun railway station or Thun, Bahnhof.</p>'}</div>`;
   }
   const parkingBars=[5,14,30,42,44,56,38,34,23,30,49,40,31,26,19,14,10,6,4,2];
   function parking() {

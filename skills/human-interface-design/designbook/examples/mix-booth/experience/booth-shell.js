@@ -301,7 +301,7 @@
       const dB = peaks[channel] > 0 ? Math.max(-48, Math.min(0, Math.round(20 * Math.log10(peaks[channel])))) : -48;
       if (dB === lastMeter[channel]) continue;
       const bar = meter[channel];
-      bar.style.setProperty('--meter-inset', `${-dB * 100 / 48}%`);
+      bar.style.setProperty('--hid-meter-level', `${(dB + 48) * 100 / 48}%`);
       bar.setAttribute('aria-valuenow', dB);
       bar.setAttribute('aria-valuetext', dB === -48 ? 'At or below −48 dBFS' : `${dB} dBFS`);
       lastMeter[channel] = dB;

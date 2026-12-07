@@ -31,7 +31,7 @@
   let project = ProjectWorkspace.fresh('Entry vestibule');
   let workspace = 'project', tool = 'region', view = 'three', lastPlan = 'floor';
   let pose = fittedPose(project), selection = null, selectionEnabled = true, addingRegion = false;
-  let frame = 0, size, camera, cameraPose, gesture, sceneState, sceneModel;
+  let frame = 0, size, camera, cameraPose, sceneState, sceneModel;
   let cutModel, pickerKey;
   let needsStudioConnect = false, hostState;
 
@@ -176,7 +176,7 @@
       if (next === 'tile') ({ tool, addingRegion } = bookmark);
       bookmarks.delete(next);
     }
-    gesture = null;
+    canvasDrag.cancel();
     showLayers(false);
     clearHit();
     refresh();
@@ -833,30 +833,22 @@
       DeliveryWorkspace.render();
     } else if (e.key === 'Enter') { e.preventDefault(); openTouchedSurface(); }
   });
-  canvas.addEventListener('pointerdown', e => {
-    if (e.button !== 0 || !e.isPrimary) return;
-    canvas.setPointerCapture(e.pointerId);
-    gesture = { id: e.pointerId, x: e.clientX, y: e.clientY, yaw: pose.yaw, tilt: pose.tilt, orbit: !activeOrigin() || e.shiftKey, moved: false, viewOnly: e.shiftKey };
+  const canvasDrag = HID.spatial.mountDrag(canvas, {
+    threshold: distance => distance > 4,
+    start(e) {
+      if (e.button !== 0 || !e.isPrimary) return;
+      return { yaw: pose.yaw, tilt: pose.tilt, orbit: !activeOrigin() || e.shiftKey, viewOnly: e.shiftKey };
+    },
+    move(e, start, {dx, dy, moved}) {
+      if (!start.orbit) hoverOrigin(e);
+      else if (moved) orbit(start.yaw - pose.yaw + dx * .008, start.tilt - pose.tilt + dy * .007);
+    },
+    end(e, start, moved) {
+      if (!moved && !start.viewOnly) clickSurface(e);
+      else if (start.orbit) DeliveryWorkspace.render();
+    },
   });
-  canvas.addEventListener('pointermove', e => {
-    if (gesture?.id === e.pointerId) {
-      const dx = e.clientX - gesture.x, dy = e.clientY - gesture.y;
-      gesture.moved ||= Math.hypot(dx, dy) > 4;
-      if (gesture.orbit) {
-        if (gesture.moved) orbit(gesture.yaw - pose.yaw + dx * .008, gesture.tilt - pose.tilt + dy * .007);
-        return;
-      }
-    }
-    hoverOrigin(e);
-  });
-  canvas.addEventListener('pointerup', e => {
-    if (gesture?.id !== e.pointerId) return;
-    const previous = gesture;
-    gesture = null;
-    if (!previous.moved && !previous.viewOnly) clickSurface(e);
-    else if (previous.orbit) DeliveryWorkspace.render();
-  });
-  canvas.addEventListener('lostpointercapture', () => { gesture = null; });
+  canvas.addEventListener('pointermove', e => { if (!canvasDrag.active) hoverOrigin(e); });
   for (const svg of [plan, elevation]) {
     svg.addEventListener('pointermove', hoverOrigin);
     svg.addEventListener('click', clickSurface);
@@ -871,10 +863,8 @@
   function acceptStudioState(state) {
     hostState = state;
     document.documentElement.toggleAttribute('data-studio-host', true);
-    if ((state.active && state.visible) || !gesture) return;
-    const { id } = gesture;
-    gesture = null;
-    if (canvas.hasPointerCapture(id)) canvas.releasePointerCapture(id);
+    if ((state.active && state.visible) || !canvasDrag.active) return;
+    canvasDrag.cancel();
     clearHit();
   }
 

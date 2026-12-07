@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>File Bay — Finder</title>
+  <link rel="stylesheet" href="../../../../library/workspace/toolbar.css">
   <link rel="stylesheet" href="finder.css">
   <link rel="stylesheet" href="nav.css">
   <link rel="stylesheet" href="inspect.css">
@@ -46,23 +47,23 @@
         </div>
         <nav id="sidebar" class="finder-sidebar" aria-label="Finder destinations"></nav>
       </div>
-      <header class="finder-toolbar" aria-label="Finder toolbar">
-        <div class="finder-tool-group finder-history" role="group" aria-label="History">
+      <header class="finder-toolbar hid-toolbar" aria-label="Finder toolbar">
+        <div class="finder-tool-group finder-history hid-toolbar" role="group" aria-label="History">
           <button class="finder-tool" type="button" data-cmd="back" title="Back" aria-label="Back"><svg class="shell-icon" aria-hidden="true"><use href="#shell-chevron-left"/></svg></button>
           <button class="finder-tool" type="button" data-cmd="forward" title="Forward" aria-label="Forward"><svg class="shell-icon" aria-hidden="true"><use href="#shell-chevron-right"/></svg></button>
         </div>
         <h1 id="location-title" class="finder-location"></h1>
-        <div class="finder-tool-group finder-arrange" role="group" aria-label="View and grouping">
+        <div class="finder-tool-group finder-arrange hid-toolbar" role="group" aria-label="View and grouping">
           <button class="finder-tool finder-tool-disclosure" type="button" data-cmd="view-menu" title="View as" aria-label="View as" aria-haspopup="true"><svg class="shell-icon" aria-hidden="true"><use href="#shell-view"/></svg><svg class="shell-chevron" aria-hidden="true"><use href="#shell-chevron-down"/></svg></button>
           <button class="finder-tool finder-tool-disclosure" type="button" data-cmd="group-menu" title="Group items" aria-label="Group items" aria-haspopup="true"><svg class="shell-icon" aria-hidden="true"><use href="#shell-group"/></svg><svg class="shell-chevron" aria-hidden="true"><use href="#shell-chevron-down"/></svg></button>
         </div>
-        <div class="finder-tool-group finder-file-actions" role="group" aria-label="File actions">
+        <div class="finder-tool-group finder-file-actions hid-toolbar" role="group" aria-label="File actions">
           <button class="finder-tool finder-secondary" type="button" data-cmd="share" title="Share" aria-label="Share"><svg class="shell-icon" aria-hidden="true"><use href="#shell-share"/></svg></button>
           <button class="finder-tool finder-secondary" type="button" data-cmd="tags" title="Tags" aria-label="Tags"><svg class="shell-icon" aria-hidden="true"><use href="#shell-tag"/></svg></button>
           <button class="finder-tool" type="button" data-cmd="actions" title="Actions" aria-label="Actions" aria-haspopup="true"><svg class="shell-icon shell-more" aria-hidden="true"><use href="#shell-more"/></svg></button>
           <button class="finder-tool" type="button" data-cmd="preview" title="Preview pane" aria-label="Preview pane" aria-controls="preview"><svg class="shell-icon" aria-hidden="true"><use href="#shell-preview"/></svg></button>
         </div>
-        <div class="finder-tool-group finder-search" role="search" aria-label="Search files">
+        <div class="finder-tool-group finder-search hid-toolbar" role="search" aria-label="Search files">
           <button class="finder-tool" type="button" data-cmd="search" title="Search" aria-label="Search" aria-controls="search-input"><svg class="shell-icon" aria-hidden="true"><use href="#shell-search"/></svg></button>
           <input id="search-input" type="search" aria-label="Search files" placeholder="Search" autocomplete="off" spellcheck="false">
         </div>
@@ -80,6 +81,7 @@
   </div>
   <script src="objects.js"></script>
   <script src="navigation.js"></script>
+  <script src="../../../../library/workspace/panes.js"></script>
   <script src="inspection.js"></script>
   <script src="app.js"></script>
 </body>

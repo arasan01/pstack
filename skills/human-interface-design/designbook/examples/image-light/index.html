@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Capture One — Still Life Session</title>
+<link rel="stylesheet" href="../../../library/media/compare.css">
 <link rel="stylesheet" href="studio.css">
 <link rel="stylesheet" href="editor.css">
 <script defer src="photos.js"></script>
@@ -220,12 +221,12 @@
     </div>
     <div class="viewer-stage">
     <div class="viewport" id="viewport">
-      <div class="picture-window" id="picture">
-        <div class="image-plane" id="image-plane" role="img" aria-label="Still life of sliced blood oranges on a ceramic plate, with linen and a glass">
-          <canvas id="adjusted" aria-hidden="true"></canvas><canvas id="original" aria-hidden="true" hidden></canvas>
+      <div class="picture-window hid-compare" id="picture">
+        <div class="hid-compare-plane" id="image-plane" role="img" aria-label="Still life of sliced blood oranges on a ceramic plate, with linen and a glass">
+          <canvas class="hid-compare-layer hid-compare-after" id="adjusted" aria-hidden="true"></canvas><canvas class="hid-compare-layer hid-compare-before" id="original" aria-hidden="true" hidden></canvas>
         </div>
-        <span class="tag tag-before" id="tag-before" hidden>Before</span><span class="tag tag-after" id="tag-after" hidden>After</span>
-        <div id="divider" class="divider" role="slider" tabindex="0" aria-label="Before/After divider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50% Before, 50% After" hidden>
+        <span class="hid-compare-label hid-compare-before-label" id="tag-before" hidden>Before</span><span class="hid-compare-label hid-compare-after-label" id="tag-after" hidden>After</span>
+        <div id="divider" class="hid-compare-divider" role="slider" tabindex="0" aria-label="Before/After divider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50% Before, 50% After" hidden>
           <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19"/><path d="M16 14l-6 6 6 6zm8 0 6 6-6 6z"/></svg>
         </div>
       </div>

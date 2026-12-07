@@ -1,6 +1,6 @@
 # Design states and input behavior
 
-Name the work object and the system that owns each value. Specify its component name, role, value, units, valid inputs, and how each state is shown. Use the [action-effect principle](../../interface-design-principle-make-action-effects-predictable/SKILL.md) for what commits and the [task continuity principle](../../interface-design-principle-preserve-task-continuity/SKILL.md) for what resumes.
+Name the work object and the system that owns each value. Specify its component name, role, value, units, valid inputs, and how each state is shown. Use the [action-effect principle](../SKILL.md#make-action-effects-predictable) for what commits and [task continuity](../SKILL.md#preserve-task-continuity) for what resumes.
 
 | Rename event | Visible behavior | Check |
 | --- | --- | --- |

@@ -631,10 +631,10 @@ const Desk = (() => {
       const id = esc(source.id);
       return `<section class="channel-strip" data-audio="${id}" data-scope="${scope}" aria-label="${name} · ${scope}">
         <h3>${name}</h3><span class="channel-scope" title="${live ? 'On Program' : preview ? 'In Preview only' : 'No active route'}">${scope}</span>
-        <div class="meter-fader"><div class="meter-pair">
-          <i class="meter-l" aria-hidden="true"></i><i class="meter-r" aria-hidden="true"></i><b class="held-peak" aria-hidden="true"></b>
+        <div class="meter-fader hid-fader-layer"><div class="meter-pair hid-meter-bank">
+          <i class="meter-l hid-meter-lane" aria-hidden="true"><span class="hid-meter-live"></span></i><i class="meter-r hid-meter-lane" aria-hidden="true"><span class="hid-meter-live"></span></i><b class="hid-meter-peak" aria-hidden="true"></b>
           <span class="input-signal" role="img" aria-label="No pre-fader input signal"></span>
-        </div><input class="channel-fader" type="range" min="-60" max="12" step="0.1" value="${Number(source.gain ?? 0)}" data-gain="${id}" aria-label="${name} level" aria-valuetext="${gainText(source.gain)}">
+        </div><input class="channel-fader hid-fader hid-fader-vertical hid-fader-hit hid-fader-track" type="range" min="-60" max="12" step="0.1" value="${Number(source.gain ?? 0)}" data-gain="${id}" aria-label="${name} level" aria-valuetext="${gainText(source.gain)}">
         </div>
         <button class="channel-gain" type="button" data-action="exact-gain" data-id="${id}" aria-label="Set ${name} gain">${gainText(source.gain)}</button>
         <output class="channel-peak" aria-live="off" title="Measured Program peak, track 1"></output>
@@ -686,7 +686,7 @@ const Desk = (() => {
       }
       strip.style.setProperty('--meter-l', `${meterAt(left)}%`);
       strip.style.setProperty('--meter-r', `${meterAt(right)}%`);
-      strip.style.setProperty('--meter-held', `${meterAt(held.peak)}%`);
+      strip.style.setProperty('--hid-meter-held', `${meterAt(held.peak)}%`);
       const output = strip.querySelector('.channel-peak');
       const text = !measured ? 'Not started' : `${db(peak < -90 ? -Infinity : peak)} dBFS`;
       strip.classList.toggle('clipping', peak >= 0);

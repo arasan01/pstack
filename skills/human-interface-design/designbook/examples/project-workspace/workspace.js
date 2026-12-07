@@ -253,8 +253,8 @@
       const close = tab.pinned ? '<span class="tab-close" aria-hidden="true"></span>' : button(`Close ${file.name}`, icon('close'), `class="tab-close" data-close="${tab.id}"`);
       const pin = button(`${tab.pinned ? 'Unpin' : 'Pin'} ${file.name}`, icon('pin'), `class="tab-pin" data-pin="${tab.id}" aria-pressed="${tab.pinned}"`);
       const state = dirty(file.id) ? '<span class="dirty-dot" title="Session draft"></span>' : '';
-      return `<div class="tab-item ${active ? 'selected' : ''} ${tab.pinned ? 'pinned' : ''}" data-tab-id="${tab.id}">${close}
-        <button type="button" class="tab-name" id="${tab.id}" data-tab="${tab.id}" data-file="${file.id}" role="tab" aria-selected="${active}" aria-controls="${pane.parts.document.id}" tabindex="${active ? 0 : -1}">${fileIcon(file)}<span>${esc(file.name)}</span>${state}</button>${pin}</div>`;
+      return `<div class="tab-item hid-tab ${active ? 'selected' : ''} ${tab.pinned ? 'pinned' : ''}" data-tab-id="${tab.id}">${close}
+        <button type="button" class="tab-name hid-tab-trigger" id="${tab.id}" data-tab="${tab.id}" data-file="${file.id}" role="tab" aria-selected="${active}" aria-controls="${pane.parts.document.id}" tabindex="${active ? 0 : -1}">${fileIcon(file)}<span class="hid-tab-label">${esc(file.name)}</span>${state}</button>${pin}</div>`;
     }).join('');
     if (focused) {
       for (const key of ['tab', 'pin', 'close']) if (focused[key]) root.querySelector(`[data-${key}="${focused[key]}"]`)?.focus({ preventScroll: true });
@@ -423,7 +423,7 @@
   }
 
   function fileRow(file, depth) {
-    return `<div class="tree-row" style="--depth:${depth}">${button(file.name, `${fileIcon(file)}<span>${esc(file.name)}</span><i class="dirty-dot" hidden></i>`, `class="tree-main" data-open="${file.id}"`)}${button(`Open ${file.name} in New Tab`, icon('new'), `class="new-action" data-new="${file.id}"`)}</div>`;
+    return `<div class="tree-row hid-tree-row" style="--hid-tree-depth:${depth}">${button(file.name, `${fileIcon(file)}<span>${esc(file.name)}</span><i class="dirty-dot" hidden></i>`, `class="tree-main" data-open="${file.id}"`)}${button(`Open ${file.name} in New Tab`, icon('new'), `class="new-action" data-new="${file.id}"`)}</div>`;
   }
 
   function renderTree() {
@@ -434,11 +434,11 @@
         : groupRow(item, depth + 1)).join('');
       if (filter && !children) return '';
       const open = expanded.has(group.id) || Boolean(filter);
-      return `<div class="tree-row group-row" style="--depth:${depth}">${button(`${open ? 'Collapse' : 'Expand'} ${group.name}`, `${icon(open ? 'down' : 'next', 'disclosure')}${icon('group', 'group')}<span>${esc(group.name)}</span>`, `data-group="${group.id}" class="group-button" aria-expanded="${open}"`)}</div>${open ? children : ''}`;
+      return `<div class="tree-row group-row hid-tree-row" style="--hid-tree-depth:${depth}">${button(`${open ? 'Collapse' : 'Expand'} ${group.name}`, `${icon(open ? 'down' : 'next', 'disclosure')}${icon('group', 'group')}<span>${esc(group.name)}</span>`, `data-group="${group.id}" class="group-button" aria-expanded="${open}"`)}</div>${open ? children : ''}`;
     };
     const children = tree.map(item => groupRow(item, 1)).join('');
     const open = expanded.has('root') || Boolean(filter);
-    $('project-tree').innerHTML = `<div class="tree-row root-row" style="--depth:0">${button(`${open ? 'Collapse' : 'Expand'} Harbor project`, icon(open ? 'down' : 'next', 'disclosure'), `data-group="root" class="root-disclosure" aria-expanded="${open}"`)}${button('Harbor', `${fileIcon(files.project)}<span>Harbor</span>`, 'class="tree-main" data-open="project"')}${button('Open Harbor project in New Tab', icon('new'), 'class="new-action" data-new="project"')}</div>${open ? children || '<p class="nav-empty">No matching files.</p>' : ''}`;
+    $('project-tree').innerHTML = `<div class="tree-row root-row hid-tree-row">${button(`${open ? 'Collapse' : 'Expand'} Harbor project`, icon(open ? 'down' : 'next', 'disclosure'), `data-group="root" class="root-disclosure" aria-expanded="${open}"`)}${button('Harbor', `${fileIcon(files.project)}<span>Harbor</span>`, 'class="tree-main" data-open="project"')}${button('Open Harbor project in New Tab', icon('new'), 'class="new-action" data-new="project"')}</div>${open ? children || '<p class="nav-empty">No matching files.</p>' : ''}`;
     updateTreeSelection();
   }
 

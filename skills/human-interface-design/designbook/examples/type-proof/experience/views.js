@@ -289,7 +289,7 @@
   }
 
   function markCopyfit() {
-    const mark=el('div','tp-copyfit-break','Copyfit');
+    const mark=el('div','hid-copy-boundary','Copyfit');
     mark.dataset.sourceIgnore='';
     mark.contentEditable='false';
     return mark;
@@ -311,7 +311,7 @@
       for (const [index,line] of rows.entries()) {
         const over=index>=composition.fitted.length && composition.overset.length>0;
         if (over && index===composition.fitted.length) editor.append(markCopyfit());
-        const row=el('div',`tp-galley-row${over?' is-over':''}`);
+        const row=el('div',`tp-galley-row${over?' hid-copy-overflow':''}`);
         if (info) {
           row.dataset.number=String(index+1);
           if (index===0 || rev.text[line.start-1]==='\n') row.dataset.style=style;
@@ -323,7 +323,7 @@
       const boundaries=composition.overset.length?[{start:0,end:composition.fitEnd,over:false},{start:composition.fitEnd,end:rev.text.length,over:true}]:[{start:0,end:rev.text.length,over:false}];
       for (const {start,end,over} of boundaries) {
         if (over) editor.append(markCopyfit());
-        const block=el('div',`tp-story-block${over?' is-over':''}`);
+        const block=el('div',`tp-story-block${over?' hid-copy-overflow':''}`);
         if (info && !over) block.dataset.style=style;
         block.append(sourceSpan(story,rev,start,end,view));
         editor.append(block);
@@ -405,7 +405,7 @@
         if (event.target===frame && (event.key==='Enter' || event.key===' ')) { event.preventDefault();select(event); }
       });
       if (composition.overset.length) {
-        const port=actionButton(`Show overset text in ${item.title}`,'+',()=>focusRange(item.id,composition.fitEnd,rev.text.length,{view:'galley'}),'tp-overset-port');
+        const port=actionButton(`Show overset text in ${item.title}`,'+',()=>focusRange(item.id,composition.fitEnd,rev.text.length,{view:'galley'}),'hid-copy-port');
         port.dataset.sourceIgnore='';
         frame.append(port);
       }
@@ -467,8 +467,9 @@
       const remaining=Math.floor(story.frame.height/lineHeight)-lines.length;
       const mode=overset.length?'over':remaining>0?'under':'fit';
       const value=overset.length?`OVER: ${overset.length} ${overset.length===1?'LINE':'LINES'}`:remaining>0?`UNDER: ${remaining} ${remaining===1?'LINE':'LINES'}`:'COPYFIT';
-      const progress=el('span',`tp-copyfit-meter is-${mode}`,value);
-      progress.style.setProperty('--filled',`${Math.min(100,100*lines.length*lineHeight/story.frame.height)}%`);
+      const progress=el('span','hid-capacity-meter',value);
+      progress.dataset.capacity=mode;
+      progress.style.setProperty('--hid-capacity-fill',`${Math.min(100,100*lines.length*lineHeight/story.frame.height)}%`);
       info.append(stats,progress);
       bar.append(info);
     }

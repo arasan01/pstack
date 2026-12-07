@@ -4,7 +4,7 @@
 
 **Route before planning.** If the deliverable is a standalone UI preview for feedback, use [Prototype](prototype.md) and stop at the runnable preview. Do not treat the preview as a production feature.
 
-For production interface work, use [`skill:interface-design-workflow-design`](../../interface-design-workflow-design/SKILL.md) before planning or delegating. Add its checkpoints to the existing `todo` list. For a new look and feel, use [`skill:interface-design-workflow-review-preview`](../../interface-design-workflow-review-preview/SKILL.md) to get approval before editing production UI.
+For production interface work, use [`skill:human-interface-design`](../../human-interface-design/SKILL.md) before planning or delegating. Track its design passes in the existing `todo` list. For a new look and feel, use [`skill:interface-design-workflow-review-preview`](../../interface-design-workflow-review-preview/SKILL.md) to get approval before editing production UI.
 
 1. Trace the affected subsystem using [pre-change grounding](../SKILL.md#before-choosing-a-change).
 2. Use `skill:architect` for the proposed design. Carry forward the current-state sketch and its constraints.

@@ -239,22 +239,8 @@
 .picture-window.color-picking:not(.panning) { cursor: crosshair; touch-action: none; }
 .picture-window .color-marker { width: 18px; height: 18px; z-index: 3; }
 
-/* Layers and portrait masks sit over the After plane, never the original. */
-.mask-overlay,
-[data-adjusted-overlay] {
-  position: absolute;
-  z-index: 1;
-  pointer-events: none;
-}
-.picture-window[data-comparison="split"] :is(.mask-overlay, [data-adjusted-overlay]) {
-  clip-path: inset(0 0 0 var(--mask-start));
-}
-.picture-window[data-comparison="full"] :is(.mask-overlay, [data-adjusted-overlay]) {
-  visibility: hidden;
-}
 .picture-window:not([data-tool-panel="adjust"]) .mask-overlay { visibility: hidden; }
 .picture-window:not([data-tool-panel="retouch"]) [data-adjusted-overlay] { visibility: hidden; }
-.picture-window :is(.tag, .divider) { z-index: 3; }
 .picture-window.mask-brushing:not(.panning) {
   touch-action: none;
   cursor: crosshair;

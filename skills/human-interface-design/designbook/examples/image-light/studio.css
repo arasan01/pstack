@@ -112,19 +112,9 @@ svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; s
 .viewer-footer > span { white-space: nowrap }
 .viewer-file { min-width: 0; text-overflow: ellipsis; overflow: hidden }
 .viewport { display: grid; place-items: center; overflow: hidden; background: #191919; min-height: 0; position: relative }
-.picture-window { position: relative; overflow: hidden; isolation: isolate; flex: none; --split: 50%; background: #202020 }
+.picture-window { flex: none; background: #202020 }
 .picture-window.pannable { touch-action: none; cursor: grab }
 .picture-window.panning { cursor: grabbing }
-.image-plane { position: absolute; inset: 0; pointer-events: none }
-.image-plane canvas { position: absolute; display: block; max-width: none }
-.tag { position: absolute; top: 10px; padding: 3px 9px; border-radius: 2px; background: #151515bf; color: #fff; pointer-events: none }
-.tag-before { left: 10px }
-.tag-after { right: 10px }
-.divider { position: absolute; top: 0; bottom: 0; left: var(--split); width: 40px; transform: translateX(-50%); touch-action: none; cursor: ew-resize; display: grid; place-items: center; outline-offset: -3px }
-.divider::before { position: absolute; content: ""; height: 100%; width: 1.5px; background: #fffffff4 }
-.divider svg { color: white; width: 38px; height: 38px; z-index: 1; stroke-width: 1.7 }
-.divider circle { fill: #28232570 }
-.divider path { fill: white; stroke: none }
 .proxy-image { position: absolute; inset: 8px; display: block; width: calc(100% - 16px); height: calc(100% - 16px); object-fit: contain }
 .empty-viewer { margin: 1rem; color: #bcbcbc; text-align: center }
 .viewer-stage { display: grid; grid-template-columns: minmax(0,1fr); min-height: 0; min-width: 0 }

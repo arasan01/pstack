@@ -10,7 +10,7 @@ For a new interface or a new look and feel, get explicit approval before editing
 
 ## Prepare the review
 
-Use the [review entry reference](references/review-entry.md) to assemble the preview, example study, reference capture, and layout comparison outside production routes. The user should be able to open the review without a server or a build.
+Use the [review entry reference](references/review-entry.md) to write a local HTML review outside production routes. Include the working preview, reference capture, and layout comparison. Make the review open without a server or a build.
 
 ## Verify the review
 

@@ -226,6 +226,7 @@
           <button type="button" class="sp-primary sp-preview-download">Download PDF</button>
         </div>`,'preview');
       const svg = panel.querySelector('svg');
+      const coordinates = globalThis.HID.spatial.coordinateViewport(svg);
       drawSvg(svg,scene,'sp-preview-clip');
       const camera = panel.querySelector('.sp-preview-tools');
       const zoomSteps = [1, 2, 4, 8];
@@ -236,7 +237,7 @@
         x = Math.max(w/2,Math.min(scene.width-w/2,x));
         y = Math.max(h/2,Math.min(scene.height-h/2,y));
         svg.setAttribute('viewBox',`${x-w/2} ${y-h/2} ${w} ${h}`);
-        svg.classList.toggle('sp-zoomed',zoomIndex > 0);
+        svg.classList.toggle('hid-coordinate-viewport',zoomIndex > 0);
         camera.querySelector('[data-preview-zoom=out]').disabled = zoomIndex === 0;
         camera.querySelector('[data-preview-zoom=in]').disabled = zoomIndex === zoomSteps.length-1;
       }
@@ -246,15 +247,14 @@
       };
       svg.onpointerdown = event => {
         if (!zoomIndex || event.button !== 0) return;
-        drag = {id:event.pointerId,x:event.clientX,y:event.clientY};
+        drag = coordinates.begin(event);
         svg.setPointerCapture(event.pointerId);
       };
       svg.onpointermove = event => {
-        if (drag?.id !== event.pointerId) return;
-        const scale = svg.getScreenCTM().a;
-        x -= (event.clientX-drag.x)/scale;
-        y -= (event.clientY-drag.y)/scale;
-        Object.assign(drag,{x:event.clientX,y:event.clientY});
+        if (!drag?.matches(event)) return;
+        const [dx, dy] = drag.step(event, { live: true });
+        x -= dx;
+        y -= dy;
         magnify(zoomIndex);
       };
       svg.onlostpointercapture = () => { drag = null; };

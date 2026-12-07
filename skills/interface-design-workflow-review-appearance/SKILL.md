@@ -19,7 +19,7 @@ If no comparable reference is available, report visible defects and leave the re
 | Look for | Send the design back if |
 | --- | --- |
 | First glance | The first thing you notice is not the evidence or action needed in that state. Check the initial screen and a state where action is needed. |
-| App identity | The working screen starts with a [branding header](../interface-design-principle-prioritize-decision-cues/SKILL.md) instead of the task or workspace. Small icons and labels still count. |
+| App identity | The working screen starts with an [app name or mark](../human-interface-design/SKILL.md#prioritize-the-cues-for-the-next-decision) instead of the task or workspace. Small icons and text-only headers count. |
 | Task-specific character | Hiding the title makes it hard to tell what the tool does. Make the timeline, waveform, ledger, spatial view, or other work object identifiable. |
 | Fit and finish | Alignment, color, type, material, or motion makes the content or a state harder to read. Inspect realistic values and long labels. |
 | Restraint | Copy or framing repeats an existing cue. Try removing it. Preserve information needed for consent, recovery, or a choice users cannot otherwise make. |

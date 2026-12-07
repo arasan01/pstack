@@ -121,8 +121,8 @@
   pointer-events: none;
 }
 .reader-dark .reader-attribution { color: #ddd; background: #272727e0; }
-.reader[data-publication='ny'] .map-viewport .map-swipe { width: 2px; background: #212121; box-shadow: 1px 0 #acaca570; }
-.reader[data-publication='ny'] .map-viewport .map-swipe-grip > span {
+.reader[data-publication='ny'] .map-viewport .hid-reveal-rule { background: #212121; box-shadow: 1px 0 #acaca570; }
+.reader[data-publication='ny'] .map-viewport .hid-reveal-grip > span {
   isolation: isolate;
   color: #b5b5b5;
   border: 1px solid #363636;
@@ -130,8 +130,8 @@
   background: #282828;
   box-shadow: 0 1px 2px #0006;
 }
-.reader[data-publication='ny'] .map-swipe-grip > span > svg { display: none; }
-.reader[data-publication='ny'] .map-swipe-grip > span::before {
+.reader[data-publication='ny'] .hid-reveal-grip > span > svg { display: none; }
+.reader[data-publication='ny'] .hid-reveal-grip > span::before {
   width: 1px;
   height: 10px;
   background: currentColor;
@@ -356,7 +356,7 @@
 @media (forced-colors: active) {
   .reader-tool, .reader-panel, .reader-popup, .reader-attribution { border: 1px solid ButtonBorder; }
   .reader-swatch { forced-color-adjust: none; }
-  .reader[data-publication='ny'] .map-swipe-grip > span::before {
+  .reader[data-publication='ny'] .hid-reveal-grip > span::before {
     forced-color-adjust: none;
     width: 7px;
     border-inline: 1px solid CanvasText;

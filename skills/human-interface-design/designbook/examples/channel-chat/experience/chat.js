@@ -95,7 +95,7 @@
       if (layout === 'icon') return clickable(action.label, action.icon || 'more', 'extension', attrs);
       if (layout === 'rail') return `<button class="rail-button rail-action${selected ? ' selected' : ''}" type="button" title="${esc(action.label)}" aria-label="${esc(action.label)}" data-action="extension" ${attrs} ${state}>${icon(action.icon || 'compass')}</button>`;
       const badge = typeof action.badge === 'function' ? action.badge(context) : action.badge;
-      return `<button class="location${selected ? ' selected' : ''}" type="button" data-action="extension" ${attrs} ${state}>${action.icon ? icon(action.icon) : ''}<span>${esc(action.label)}</span>${badge ? `<span class="badge">${esc(badge)}</span>` : ''}</button>`;
+      return `<button class="hid-nav-row location${selected ? ' selected' : ''}" type="button" data-action="extension" ${attrs} ${state}>${action.icon ? icon(action.icon) : ''}<span>${esc(action.label)}</span>${badge ? `<span class="badge">${esc(badge)}</span>` : ''}</button>`;
     }).join('');
   }
 
@@ -106,13 +106,13 @@
     const selected = route.room === id;
     const pending = unreadIn(item.ids);
     const count = pending.filter(mid => messages.get(mid).mention).length;
-    return `<button type="button" class="location channel-row${selected ? ' selected' : ''}${pending.length ? ' unread' : ''}" data-action="room" data-room="${id}" data-unread-count="${pending.length}" ${selected ? 'aria-current="page"' : ''}>${icon(item.kind === 'announcement' ? 'bell' : 'hash')}<span>${esc(item.title)}</span>${count ? `<span class="badge" aria-label="${count} new mention${count === 1 ? '' : 's'}">${count}</span>` : ''}</button>` +
-      threads(id).filter(thread => permits(thread.id, 'listed')).map(thread => `<button type="button" class="location thread-row${route.thread === thread.id ? ' selected' : ''}" data-action="thread" data-thread="${thread.id}" data-mode="solo" ${route.thread === thread.id ? 'aria-current="page"' : ''}>${icon('thread')}<span>${esc(thread.title)}</span></button>`).join('');
+    return `<button type="button" class="hid-nav-row location channel-row${selected ? ' selected' : ''}${pending.length ? ' unread' : ''}" data-action="room" data-room="${id}" data-unread-count="${pending.length}" ${selected ? 'aria-current="page"' : ''}>${icon(item.kind === 'announcement' ? 'bell' : 'hash')}<span>${esc(item.title)}</span>${count ? `<span class="badge" aria-label="${count} new mention${count === 1 ? '' : 's'}">${count}</span>` : ''}</button>` +
+      threads(id).filter(thread => permits(thread.id, 'listed')).map(thread => `<button type="button" class="hid-nav-row location thread-row${route.thread === thread.id ? ' selected' : ''}" data-action="thread" data-thread="${thread.id}" data-mode="solo" ${route.thread === thread.id ? 'aria-current="page"' : ''}>${icon('thread')}<span>${esc(thread.title)}</span></button>`).join('');
   }
 
   function dmLocation(room, route) {
     const selected = route.room === room.id;
-    return `<button type="button" class="location dm-row${selected ? ' selected' : ''}" data-action="room" data-room="${room.id}" ${selected ? 'aria-current="page"' : ''}><span class="dm-avatar">${dmAvatar(room)}${people[room.person]?.online ? '<i class="presence"></i>' : ''}</span><span>${esc(room.title)}</span>${isPinned(room.id) ? `<span class="dm-pin" aria-label="Pinned">${icon('pin')}</span>` : ''}</button>`;
+    return `<button type="button" class="hid-nav-row location dm-row${selected ? ' selected' : ''}" data-action="room" data-room="${room.id}" ${selected ? 'aria-current="page"' : ''}><span class="dm-avatar">${dmAvatar(room)}${people[room.person]?.online ? '<i class="presence"></i>' : ''}</span><span>${esc(room.title)}</span>${isPinned(room.id) ? `<span class="dm-pin" aria-label="Pinned">${icon('pin')}</span>` : ''}</button>`;
   }
 
   function renderNav() {
@@ -148,14 +148,14 @@
         const groupContext = { ...context, group };
         const special = [...extensions.values()].filter(ext => ext.channel?.server === selected && ext.channel.group === group);
         const rows = hide ? '' : ids.filter(id => !isPinned(id) && permits(id, 'listed')).map(id => channelLocation(id, route)).join('');
-        const extraRows = hide ? '' : special.map(ext => `<button type="button" class="location channel-row${route.destination === ext.id ? ' selected' : ''}" data-action="destination" data-destination="${esc(ext.id)}" ${route.destination === ext.id ? 'aria-current="page"' : ''}>${icon(ext.icon)}<span>${esc(ext.channel.label || ext.title)}</span></button>${ext.id === 'voice' ? '<div id="voice-roster"></div>' : ext.id === 'forum' ? '<div id="forum-posts"></div>' : ''}`).join('');
+        const extraRows = hide ? '' : special.map(ext => `<button type="button" class="hid-nav-row location channel-row${route.destination === ext.id ? ' selected' : ''}" data-action="destination" data-destination="${esc(ext.id)}" ${route.destination === ext.id ? 'aria-current="page"' : ''}>${icon(ext.icon)}<span>${esc(ext.channel.label || ext.title)}</span></button>${ext.id === 'voice' ? '<div id="voice-roster"></div>' : ext.id === 'forum' ? '<div id="forum-posts"></div>' : ''}`).join('');
         return `<section class="location-group"><header><button class="group-toggle" type="button" data-action="group" data-key="${esc(key)}" aria-expanded="${!hide}">${icon('down')}<span>${esc(group)}</span></button>${extensionButtons('server', 'icon', groupContext)}</header>${rows}${extraRows}</section>`;
       }).join('');
     } else if (route.destination === 'discover') {
       const pages = [['apps', 'Apps', 'plus'], ['servers', 'Servers', 'compass'], ['quests', 'Quests', 'bookmark']];
       $('locations').innerHTML = `<div class="location-group">${pages.map(([tab, label, glyph]) => {
         const active = (route.params?.tab || 'servers') === tab;
-        return `<button type="button" class="location${active ? ' selected' : ''}" data-action="destination" data-destination="discover" data-tab="${tab}" ${active ? 'aria-current="page"' : ''}>${icon(glyph)}<span>${label}</span></button>`;
+        return `<button type="button" class="hid-nav-row location${active ? ' selected' : ''}" data-action="destination" data-destination="discover" data-tab="${tab}" ${active ? 'aria-current="page"' : ''}>${icon(glyph)}<span>${label}</span></button>`;
       }).join('')}</div>`;
     } else {
       $('locations').innerHTML = '';

@@ -341,13 +341,11 @@ function drawAdjustment() {
 
 function updateClip() {
   const width = Math.min(viewport.clientWidth, drawWidth);
-  picture.style.setProperty('--split', `${view.split * 100}%`);
+  picture.style.setProperty('--hid-compare-position', `${view.split * 100}%`);
   const boundary = width * view.split - offsetX;
-  const split = view.comparing && view.mode === 'split';
-  original.style.clipPath = split ? `inset(0 ${Math.max(0, drawWidth - boundary)}px 0 0)` : 'none';
-  adjusted.style.clipPath = split ? `inset(0 0 0 ${Math.max(0, boundary)}px)` : 'none';
+  picture.style.setProperty('--hid-compare-start', `${Math.max(0, boundary)}px`);
+  picture.style.setProperty('--hid-compare-end', `${Math.max(0, drawWidth - boundary)}px`);
   picture.dataset.comparison = view.comparing ? view.mode : 'after';
-  picture.style.setProperty('--mask-start', `${Math.max(0, boundary)}px`);
   if (!geometry) return;
   const layout = { left: offsetX, top: offsetY, width: drawWidth, height: drawHeight };
   layersController.layout?.(layout);
@@ -426,12 +424,10 @@ function layoutPhoto() {
     picture.removeAttribute('aria-label');
     if (document.activeElement === picture) zoomControl.focus({ preventScroll: true });
   }
-  for (const plane of [original, adjusted]) {
-    plane.style.width = `${drawWidth}px`;
-    plane.style.height = `${drawHeight}px`;
-    plane.style.left = `${offsetX}px`;
-    plane.style.top = `${offsetY}px`;
-  }
+  picture.style.setProperty('--hid-compare-layer-width', `${drawWidth}px`);
+  picture.style.setProperty('--hid-compare-layer-height', `${drawHeight}px`);
+  picture.style.setProperty('--hid-compare-layer-x', `${offsetX}px`);
+  picture.style.setProperty('--hid-compare-layer-y', `${offsetY}px`);
   get('zoom-level').textContent = view.zoom === 'fit' ? `Fit · ${Math.round(scale * 100)}%` : `${Math.round(scale * 100)}%`;
   updateClip();
   updateSpotMarkers();
