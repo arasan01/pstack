@@ -2,6 +2,10 @@
 
 This file is the release changelog, with one `## <version> - <title>` entry per release, newest first.
 
+## 0.11.5 - remove nits files
+
+- Removed unnecessary omp tools
+
 ## 0.11.4 - reuse Studio work areas in interface designs
 
 - Added `/skill:human-interface-design` for designing and reviewing interfaces. Start with a working example that matches the task, then adapt it to the target platform. The skill covers color, typography, and layout across desktop, mobile, web, TV, OBS, and DAW interfaces.
