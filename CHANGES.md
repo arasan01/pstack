@@ -2,10 +2,14 @@
 
 This file is the release changelog, with one `## <version> - <title>` entry per release, newest first.
 
+## 0.11.4 - reuse Studio work areas in interface designs
+
+- Added `/skill:human-interface-design` for designing and reviewing interfaces. Start with a working example that matches the task, then adapt it to the target platform. The skill covers color, typography, and layout across desktop, mobile, web, TV, OBS, and DAW interfaces.
+- Studio examples and controls can be installed as shadcn items. Copy any required preview media separately. The release includes updated examples and a check for comparing retained work areas before and after adaptation.
+
 ## 0.11.3 - fix model configuration
 
 - change agents selection role
-- Added `/skill:human-interface-design` for UI design and review across mobile, desktop, web, OBS, and DAW plugins. The designbook covers platform and host conventions, while targeted tips cover high-density layouts, precise controls, and verification.
 
 ## 0.11.2 - fix the first start of the PR tools
 
