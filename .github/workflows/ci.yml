@@ -16,10 +16,23 @@ jobs:
   package-and-skills:
     name: OMP package and skills validation
     runs-on: ubuntu-latest
+    outputs:
+      toolchains: ${{ steps.scope.outputs.toolchains }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 2
+      - name: Scope auxiliary toolchain checks
+        id: scope
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = pull_request ] &&
+             git diff --quiet --no-ext-diff --no-renames HEAD^1 HEAD -- . \
+               ':(exclude,glob)**/*.md' ':(exclude,top)skills/human-interface-design'; then
+            printf 'toolchains=false\n' >> "$GITHUB_OUTPUT"
+          else
+            printf 'toolchains=true\n' >> "$GITHUB_OUTPUT"
+          fi
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
           bun-version: "1.3.14"
@@ -30,9 +43,19 @@ jobs:
       - name: Run root unit and invariant tests
         run: bun test tests/
 
-  windows-worktree-audit:
-    name: Windows workspace and subprocess safety
-    runs-on: windows-latest
+  worktree-audit:
+    name: ${{ matrix.name }}
+    needs: package-and-skills
+    if: needs.package-and-skills.outputs.toolchains != 'false'
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            name: Windows workspace and subprocess safety
+          - os: macos-latest
+            name: macOS workspace and subprocess safety
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -47,6 +70,8 @@ jobs:
 
   scripts:
     name: Vendored bun tooling
+    needs: package-and-skills
+    if: needs.package-and-skills.outputs.toolchains != 'false'
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -72,6 +97,8 @@ jobs:
 
   statechart:
     name: Statechart compiler
+    needs: package-and-skills
+    if: needs.package-and-skills.outputs.toolchains != 'false'
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -156,18 +183,3 @@ jobs:
             --offline --no-progress --include-fragments \
             --exclude '^file:///.*/skills/human-interface-design/designbook/examples/index\.html#app=[a-z-]+$' \
             --exclude-path node_modules --exclude-path .git '**/*.md'
-
-  macos-worktree-audit:
-    name: macOS workspace and subprocess safety
-    runs-on: macos-latest
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
-        with:
-          bun-version: "1.3.14"
-      - name: Install dependencies
-        run: bun install --frozen-lockfile
-      - name: Test the worktree audit
-        run: bun test --timeout 30000 tests/worktree-audit.test.mjs tests/omp-smoke.test.mjs

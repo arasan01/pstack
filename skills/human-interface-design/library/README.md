@@ -2,6 +2,8 @@
 
 Open the [component catalog](index.html) from a local checkout. These are browser sketches, not native implementations for SwiftUI, UIKit, or other platform toolkits.
 
+The shadcn registry is local only. Never publish it, host it as a remote registry, or upload Studio or project files and assets to a registry service. Use local item files and dependencies only.
+
 ## Adapt a working area
 
 1. [Find a Studio example by operation](../designbook/catalog.md#choose-a-studio-example-for-a-visual-reference). Start from a working view that already has the layout, controls, and interactions you need. If only the shell fits, choose another view. Find the item in [registry.json](../registry.json). `meta.entry` gives the installed app entry. For a block, `meta.reference` gives the installed entry and `meta.source` points to the files for that block.
@@ -14,11 +16,13 @@ skill=$(pwd -P)
 registry=$(mktemp -d)
 project=$(mktemp -d)
 item=subtitle-fit-cue-editor-synchronized-with-media
-npx --yes shadcn@4.24.1 build --cwd "$skill" --output "$registry"
-(cd "$registry" && npx --yes shadcn@4.24.1 add "$item.json" --cwd "$project")
+npm exec --offline --yes --package=shadcn@4.24.1 -- shadcn build --cwd "$skill" --output "$registry"
+(cd "$registry" && npm exec --offline --yes --package=shadcn@4.24.1 -- shadcn add "$item.json" --cwd "$project")
 ```
 
 Run `add` from the built registry directory so shadcn can resolve relative dependencies. Omit `--overwrite` to keep the CLI's conflict prompt. If a block depends on an app, adapt its installed view instead of creating a parallel view from utility classes. Open the result without a server; Node and shadcn are only for authoring.
+
+If the pinned CLI is not cached, [copy the source directly](#reuse-a-standalone-block-or-a-single-component) or copy the matching example and its local dependencies. Do not switch to an online registry.
 
 The manifest uses [shadcn's universal item contract](https://github.com/shadcn-ui/ui/blob/e4734c7c1a09272e5fad0713cee2b35979eedad4/packages/registry/src/registry/utils.ts#L28-L59): `registry:item` with explicit `registry:file` targets. List only UTF-8 source files in shadcn. Keep recordings, raster images, video, and fonts out of the registry, including item metadata.
 
@@ -69,7 +73,7 @@ For an app-specific part with separate media, set `item` to its `meta.example` *
 
 Shadcn does not install media. [studio-assets.json](../studio-assets.json) lists the existing assets each example needs, separately from the shadcn registry. For example, set `item=file-bay` **before** running `add` above to install the File Bay source. Then run this command with the same `item`, `skill`, and `project` values:
 
-<!-- CI exercises this copy procedure with the real assets. -->
+<!-- The local registry check exercises this copy procedure. -->
 ```sh
 node --input-type=module - "$skill" "$project" "$item" <<'JS'
 import { constants, copyFileSync, existsSync, mkdirSync, readFileSync } from 'node:fs'
@@ -91,7 +95,7 @@ The command copies the original bytes. It skips identical files and stops rather
 
 When registering an example, put its media paths under the same item name in `studio-assets.json`. Each `path` starts at the skill directory. Each `target` starts at the destination and preserves the relative layout under `studio/`. Omit the item from the asset list if it needs no separate assets.
 
-When updating the official CLI version, change the pin in this guide and in the Studio registry CI workflow together. To run the same check locally from the repository root, use `npm exec --yes --package=shadcn@4.24.1 -- node .github/scripts/check-studio-registry.mjs`. It builds the registry, installs the items with separate assets into empty directories, runs the copy command above, and compares the copies with their originals.
+To check local installation and asset copies, run `npm exec --offline --yes --package=shadcn@4.24.1 -- node tools/check-studio-registry.mjs` from the repository root. The check rejects remote registry dependencies and package installs before it invokes shadcn. It builds the registry in a temporary directory and compares the installed copies with their originals.
 
 ## Start a desktop preview in Studio Shell
 

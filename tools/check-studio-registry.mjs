@@ -5,8 +5,6 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
 const skill = resolve('skills/human-interface-design');
-const work = mkdtempSync(join(tmpdir(), 'studio-registry-'));
-const registry = join(work, 'registry');
 const json = (path) => JSON.parse(readFileSync(path, 'utf8'));
 const media = /\.(?:apng|avif|gif|ico|jpe?g|png|webp|aac|flac|mp3|ogg|wav|m4v|mov|mp4|webm|otf|ttf|woff2?)$/i;
 
@@ -16,15 +14,27 @@ function relativeFile(path) {
   return path;
 }
 
+const { items: sourceItems } = json(join(skill, 'registry.json'));
+const names = new Set(sourceItems.map(({ name }) => name));
+assert.equal(names.size, sourceItems.length, 'Duplicate registry items');
+const localItems = new Set([...names].map(name => `./${relativeFile(name)}.json`));
+for (const { name, registryDependencies = [], dependencies = [], devDependencies = [] } of sourceItems) {
+  for (const ref of registryDependencies) {
+    assert(localItems.has(ref), `${name} must reference a local registry item: ${ref}`);
+  }
+  assert(!dependencies.length && !devDependencies.length, `${name} must not install packages`);
+}
+
+const work = mkdtempSync(join(tmpdir(), 'studio-registry-'));
+const registry = join(work, 'registry');
+
 try {
   execFileSync('shadcn', ['build', '--cwd', skill, '--output', registry], { stdio: 'inherit' });
   const { items } = json(join(registry, 'registry.json'));
-  const names = new Set();
+  assert.deepEqual(items.map(({ name }) => name).sort(), [...names].sort());
   const textTargets = new Set();
   const definitions = new Map();
   for (const { name } of items) {
-    assert(!names.has(name), `Duplicate registry item: ${name}`);
-    names.add(name);
     const item = json(join(registry, `${relativeFile(name)}.json`));
     definitions.set(name, item);
     assert.equal(item.type, 'registry:item', name);
@@ -72,7 +82,7 @@ try {
 
   const assets = json(join(skill, 'studio-assets.json'));
   const guide = readFileSync(join(skill, 'library/README.md'), 'utf8');
-  const copy = guide.match(/<!-- CI exercises this copy procedure with the real assets\. -->\s*```sh\n([\s\S]*?)\n```/);
+  const copy = guide.match(/<!-- The local registry check exercises this copy procedure\. -->\s*```sh\n([\s\S]*?)\n```/);
   assert(copy, 'Missing documented asset copy procedure');
   for (const name of ['editor-workspace-navigation-and-tabs', 'scrollable-tab-rail', 'navigation-rail']) {
     const project = mkdtempSync(join(work, 'part-'));

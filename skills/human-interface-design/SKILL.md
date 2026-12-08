@@ -43,6 +43,8 @@ Name what an action changes. For a temporary change to one exposure, copy the ch
 
 For a new local HTML preview, [install the work area](library/README.md#adapt-a-working-area). Open the installed `meta.entry` or `meta.reference` in a browser. Perform the reference task before editing. Save a screenshot and [capture the regions under `Keep`](library/README.md#compare-the-rendered-work-area). Include the surrounding navigation and workspace, not only the central object. Record the original stylesheets in `DESIGN.md`. For an existing app, start with its current work area. To install one part, follow the [part installation steps](library/README.md#install-an-individual-part).
 
+Keep the shadcn registry and previews local. Never upload or publish the registry, Studio files, project files, or assets to a registry service. Use local item files with a cached CLI, or copy the source directly without the CLI.
+
 Edit the installed renderer. Replace the records, labels, and actions under `Replace`. Keep the markup, stylesheets, and interaction code for the regions under `Keep`. Do not wrap existing panes in cards, enlarge titles, or add gaps to give the new task a different look. Keep existing tokens for controls and state cues. Scope new CSS to a required new control or drawing.
 
 Start the work area with the object, queue, or location the user works on. Show its name in the switcher or in a heading, not in both side by side. If the heading names the object, label the nearby switcher by its action. Do not put a generic app name, workflow label, or decorative icon above the work, even in an unfilled row. Remove the space that row used. Put preview notices and design rationale on the review page.
