@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Records components</title>
+  <link rel="stylesheet" href="worklists.css">
+  <link rel="stylesheet" href="aligned-data.css">
+  <link rel="stylesheet" href="evidence.css">
+  <link rel="stylesheet" href="gallery.css">
+  <script src="gallery.js" defer></script>
+</head>
+<body>
+  <header>
+    <nav aria-label="Library"><a href="../index.html">Library</a></nav>
+    <h1>Records</h1>
+    <nav aria-label="On this page"><a href="#paper-proof">Paper batch proof</a><a href="#worklists">Work queue</a><a href="#aligned-data">Aligned measurements</a><a href="#evidence">Recorded evidence</a><a href="#verify-and-pick">Verify and pick</a><a href="#compare-original-receipts">Compare original receipts</a><a href="#reconcile-payments">Reconcile payments</a></nav>
+  </header>
+  <main>
+    <section id="paper-proof" aria-labelledby="paper-proof-title">
+      <h2 id="paper-proof-title">Paper batch proof</h2>
+      <p>Both proofs meet the trim specification. Choose the one within the fold limit and record its release. Undo that record or one of the two earlier releases at 09:10.</p>
+      <p><a href="workbench.html">Open the workbench on its own</a></p>
+      <iframe src="workbench.html" title="Paper batch proof workbench"></iframe>
+      <details>
+        <summary>Source and dependencies</summary>
+        <p>Copy these files to the same directory. Open <code>workbench.html</code>; no build or assets are required.</p>
+        <ul class="files">
+          <li><a href="workbench.html" download>workbench.html</a></li><li><a href="workbench.css">workbench.css</a></li><li><a href="workbench.js">workbench.js</a></li>
+          <li><a href="worklists.css">worklists.css</a></li><li><a href="aligned-data.css">aligned-data.css</a></li><li><a href="evidence.css">evidence.css</a></li>
+          <li><a href="evidence.js">evidence.js</a></li>
+        </ul>
+        <p>Edit the proof readings and limits in <code>workbench.js</code>. The table, warnings, and release action use the same readings and limits.</p>
+      </details>
+    </section>
+    <section id="worklists" aria-labelledby="worklists-title">
+      <h2 id="worklists-title">Work queue</h2>
+      <p>Choose the crate with a broken seal. The queue aligns counts with their labels and keeps the selector in the same row.</p>
+      <div class="specimen" data-example="queue-html"></div>
+      <details>
+        <summary>Copy markup and CSS</summary>
+        <p>Use <a href="worklists.css"><code>worklists.css</code></a>. Copy the scope and time line with the list. It wraps when space is tight and uses the list's background. Native radios manage selection. Use the selected radio's value to identify the crate.</p>
+        <pre><code data-source="queue-html"></code></pre>
+        <p>In Studio: <a href="../../designbook/examples/index.html#app=pick-face">Warehouse Picking</a>, <a href="../../designbook/examples/index.html#app=cashbook">Cashbook</a>, <a href="../../designbook/examples/index.html#app=service-queue">Service Queue</a>.</p>
+      </details>
+    </section>
+    <section id="aligned-data" aria-labelledby="aligned-data-title">
+      <h2 id="aligned-data-title">Aligned measurements</h2>
+      <p>Adjust the second tray count with the number field. Its digits stay aligned with the other counts.</p>
+      <div class="specimen" data-example="data-html"></div>
+      <details>
+        <summary>Copy markup and CSS</summary>
+        <p>Use <a href="aligned-data.css"><code>aligned-data.css</code></a>. Keep a real table for row and column relationships. The number field uses native keyboard input.</p>
+        <pre><code data-source="data-html"></code></pre>
+        <p>In Studio: <a href="../../designbook/examples/index.html#app=cell-book">Cell Book</a> and <a href="../../designbook/examples/index.html#app=cohort-lens">Cohort Lens</a>.</p>
+      </details>
+    </section>
+    <section id="evidence" aria-labelledby="evidence-title">
+      <h2 id="evidence-title">Recorded evidence</h2>
+      <p>The two frame copies have the same exposure date. Open the logged details and compare the edge marks.</p>
+      <div class="specimen" data-example="evidence-html"></div>
+      <details>
+        <summary>Copy markup and CSS</summary>
+        <p>Use <a href="evidence.css"><code>evidence.css</code></a>. The disclosure opens the evidence without changing either record.</p>
+        <pre><code data-source="evidence-html"></code></pre>
+        <p>In Studio: <a href="../../designbook/examples/index.html#app=receipt-library">Receipt Manager</a>.</p>
+      </details>
+      <details id="record-table">
+        <summary>Copy the record table component</summary>
+        <p>Copy <a href="evidence.js"><code>evidence.js</code></a>. No stylesheet is required. Give each column one title and one function that renders the corresponding value. Return text or a DOM node from the function. Use <code>rowHeader: true</code> for the identifying column.</p>
+        <pre><code>&lt;table id="dispatch"&gt;&lt;/table&gt;
+&lt;script src="evidence.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+  const { body, createRow } = HID.records.recordTable(document.querySelector('#dispatch'), [
+    { title: 'Dispatch', rowHeader: true, render: row =&gt; row.id },
+    { title: 'Time', render: row =&gt; row.time },
+  ]);
+  body.append(createRow({ id: 'D-17', time: '09:10' }));
+&lt;/script&gt;</code></pre>
+        <p>For a column with a button, return a new button from <code>render</code>. Append, insert, or update rows in your app. The component does not store records or run their actions. See the <a href="workbench.js">Paper batch proof source</a>.</p>
+      </details>
+    </section>
+    <section id="verify-and-pick" aria-labelledby="verify-and-pick-title">
+      <h2 id="verify-and-pick-title">Verify and pick · Pick Face</h2>
+      <p>The same item can be in two bins. Verify the bin and the order’s tote before registering a pick. The quantity stays in the editor while you check inventory.</p>
+      <p><a href="../../designbook/examples/pick-face/experience/index.html" target="_blank" rel="noopener">Open Pick Face in a new tab</a></p>
+      <iframe src="../../designbook/examples/pick-face/experience/index.html" title="Pick Face warehouse practice" loading="lazy"></iframe>
+      <details>
+        <summary>Try the pick and shipment</summary>
+        <p>Use the local sample warehouse. Type a barcode and press Enter to scan it.</p>
+        <ol>
+          <li>In <strong>Item Inquiry</strong>, open <code>C-100</code>. Compare 14 PCS in <code>A-01-01</code> with 3 PCS in <code>B-02-01</code>. Go back to the launcher and open <strong>Pick</strong>, then <code>P00442</code>.</li>
+          <li>Scan <code>ZZ-99-99</code>. The unavailable bin is rejected. Scan <code>A-01-01</code>, then <code>C-100</code>.</li>
+          <li>In <strong>Change Quantity</strong>, type <code>2</code> without submitting. Use <strong>Menu → Item Inquiry</strong> or F8, then <strong>Back</strong>. Check that focus returns to <strong>Quantity</strong> with <code>2</code> still entered. Change the quantity to <code>3</code> and choose <strong>OK</strong>.</li>
+          <li>Enter <code>TOTE-18</code> and choose <strong>OK</strong>. No placement is recorded because the tote does not belong to <code>SO10419</code>. Reenter <code>3</code> and confirm <code>TOTE-17</code>. Choose <strong>Post</strong>, check the line and tote, and choose <strong>OK</strong>. Only the confirmed line moves to <code>SHIP-01</code>. The warehouse on-hand total does not change.</li>
+          <li>Return to the launcher and open <strong>Ship</strong>. Scan <code>TOTE-17</code> to open <code>SH000003</code> and empty the tote at the dock. Scan <code>SHIP-01</code> and <code>C-100</code>. Try a count of <code>2</code>: the app rejects it because 3 PCS are staged. Correct the count to <code>3</code>, then choose <strong>Post → OK</strong>. The shipment deducts the counted goods from staging. Scan <code>TOTE-17</code> again and check that it has no staged shipment.</li>
+          <li>Return to <strong>Item Inquiry</strong> and open <code>C-100</code> again. Check that <code>A-01-01</code> has 11 PCS, <code>B-02-01</code> still has 3 PCS, and no <code>C-100</code> remains at <code>SHIP-01</code>.</li>
+        </ol>
+      </details>
+      <details>
+        <summary>Source and dependencies</summary>
+        <p>Keep these paths relative to the skill root in a new folder. Open the copied <code>index.html</code> with <code>file://</code>. No build or network is needed.</p>
+        <ul class="files">
+          <li><a href="../../designbook/examples/pick-face/experience/index.html"><code>designbook/examples/pick-face/experience/index.html</code></a></li>
+          <li><a href="../../designbook/examples/pick-face/experience/handset.css"><code>designbook/examples/pick-face/experience/handset.css</code></a></li>
+          <li><a href="../../designbook/examples/pick-face/experience/pick-ship.css"><code>designbook/examples/pick-face/experience/pick-ship.css</code></a></li>
+          <li><a href="../../designbook/examples/pick-face/experience/receive-putaway.css"><code>designbook/examples/pick-face/experience/receive-putaway.css</code></a></li>
+          <li><a href="../../designbook/examples/pick-face/experience/warehouse-stock.css"><code>designbook/examples/pick-face/experience/warehouse-stock.css</code></a></li>
+          <li><a href="../../designbook/examples/pick-face/experience/production-containers-scratchpad.css"><code>designbook/examples/pick-face/experience/production-containers-scratchpad.css</code></a></li>
+          <li><a href="../../designbook/examples/pick-face/experience/warehouse-ledger.js"><code>designbook/examples/pick-face/experience/warehouse-ledger.js</code></a></li>
+          <li><a href="../../designbook/examples/pick-face/experience/warehouse-home.js"><code>designbook/examples/pick-face/experience/warehouse-home.js</code></a></li>
+          <li><a href="../../designbook/examples/pick-face/experience/pick-ship.js"><code>designbook/examples/pick-face/experience/pick-ship.js</code></a></li>
+          <li><a href="../../designbook/examples/pick-face/experience/receive-putaway.js"><code>designbook/examples/pick-face/experience/receive-putaway.js</code></a></li>
+          <li><a href="../../designbook/examples/pick-face/experience/warehouse-stock.js"><code>designbook/examples/pick-face/experience/warehouse-stock.js</code></a></li>
+          <li><a href="../../designbook/examples/pick-face/experience/production-containers-scratchpad.js"><code>designbook/examples/pick-face/experience/production-containers-scratchpad.js</code></a></li>
+          <li><a href="../../designbook/examples/studio/app-bridge.js"><code>designbook/examples/studio/app-bridge.js</code></a></li>
+          <li><a href="worklists.css"><code>library/records/worklists.css</code></a></li>
+        </ul>
+        <p>Change tickets and tote assignments in <code>picks</code>, <code>sources</code>, and <code>toteOwners</code> in <code>pick-ship.js</code>. Follow <code>quantityEditor</code> and <code>confirmTote</code> for the pending line, then <code>commit</code> and <code>unload</code> for the handoff. <code>warehouse-ledger.js</code> holds bin stock and applies journal entries. <code>warehouse-home.js</code> restores the editor and focus in <code>back</code>.</p>
+      </details>
+    </section>
+    <section id="compare-original-receipts" aria-labelledby="compare-original-receipts-title">
+      <h2 id="compare-original-receipts-title">Compare original receipts · Receipt Manager</h2>
+      <p>Keep two £140.00 purchases when their printed details differ. Process and restore a third record without affecting either purchase.</p>
+      <p><a href="../../designbook/examples/receipt-library/experience/index.html" target="_blank" rel="noopener">Open Receipt Manager in a new tab</a></p>
+      <iframe src="../../designbook/examples/receipt-library/experience/index.html" title="Receipt Manager duplicate review" loading="lazy"></iframe>
+      <details>
+        <summary>Try the comparison and restore</summary>
+        <p>Use the local Foxbridge Studio sample business in a fresh browser session if you have reviewed these receipts before.</p>
+        <ol>
+          <li>Open <strong>Costs</strong>, using <strong>Show navigation</strong> if needed. Search for <code>Elm</code> in <strong>Search Costs</strong> and press Enter.</li>
+          <li>Open the <strong>Possible duplicate</strong> warning on <code>2191550120</code> and choose <strong>Review item</strong>. Compare <code>08:29:05</code> and <code>EH-0893</code> with <code>08:24:19</code> and <code>EH-0821</code> on the original <code>2191550110</code>. At narrow widths, switch between the two images with <strong>View original</strong> and <strong>View duplicate</strong>. Choose <strong>No, it's a different purchase</strong>. Both IDs stay in Costs.</li>
+          <li>Review the warning for <code>2191550130</code>. Its time and receipt number match <code>2191550110</code>. Choose <strong>Yes, it's the same purchase → Delete image</strong>. Only <code>2191550130</code> leaves the inbox.</li>
+          <li>Open <strong>Submission history → Costs and sales</strong>. Search for <code>2191550130</code>, press Enter, and choose <strong>Restore</strong> on that row. Return to Costs and check that all three IDs are present.</li>
+        </ol>
+      </details>
+      <details>
+        <summary>Source and dependencies</summary>
+        <p>Keep these paths relative to the skill root in a new folder. Open the copied <code>index.html</code> with <code>file://</code>. The receipt images are generated from the bundled records.</p>
+        <ul class="files">
+          <li><a href="../../designbook/examples/receipt-library/experience/index.html"><code>designbook/examples/receipt-library/experience/index.html</code></a></li>
+          <li><a href="../../designbook/examples/receipt-library/experience/shell.css"><code>designbook/examples/receipt-library/experience/shell.css</code></a></li>
+          <li><a href="../../designbook/examples/receipt-library/experience/queues.css"><code>designbook/examples/receipt-library/experience/queues.css</code></a></li>
+          <li><a href="../../designbook/examples/receipt-library/experience/review.css"><code>designbook/examples/receipt-library/experience/review.css</code></a></li>
+          <li><a href="../../designbook/examples/receipt-library/experience/bank.css"><code>designbook/examples/receipt-library/experience/bank.css</code></a></li>
+          <li><a href="../../designbook/examples/receipt-library/experience/expense.css"><code>designbook/examples/receipt-library/experience/expense.css</code></a></li>
+          <li><a href="../../designbook/examples/receipt-library/experience/settings.css"><code>designbook/examples/receipt-library/experience/settings.css</code></a></li>
+          <li><a href="../../designbook/examples/receipt-library/experience/model.js"><code>designbook/examples/receipt-library/experience/model.js</code></a></li>
+          <li><a href="../../designbook/examples/receipt-library/experience/files.js"><code>designbook/examples/receipt-library/experience/files.js</code></a></li>
+          <li><a href="../../designbook/examples/receipt-library/experience/queues.js"><code>designbook/examples/receipt-library/experience/queues.js</code></a></li>
+          <li><a href="../../designbook/examples/receipt-library/experience/review.js"><code>designbook/examples/receipt-library/experience/review.js</code></a></li>
+          <li><a href="../../designbook/examples/receipt-library/experience/bank.js"><code>designbook/examples/receipt-library/experience/bank.js</code></a></li>
+          <li><a href="../../designbook/examples/receipt-library/experience/expense.js"><code>designbook/examples/receipt-library/experience/expense.js</code></a></li>
+          <li><a href="../../designbook/examples/receipt-library/experience/settings.js"><code>designbook/examples/receipt-library/experience/settings.js</code></a></li>
+          <li><a href="../../designbook/examples/receipt-library/experience/app.js"><code>designbook/examples/receipt-library/experience/app.js</code></a></li>
+          <li><a href="evidence.css"><code>library/records/evidence.css</code></a></li>
+        </ul>
+        <p>Change the receipt IDs, times, and printed numbers in <code>seed</code> and <code>elm</code> in <code>model.js</code>. <code>queues.js</code> opens <code>duplicate</code> for the named row. In <code>review.js</code>, <code>comparison</code> displays the originals and <code>history</code> exposes recovery. In <code>model.js</code>, <code>compare</code>, <code>restore</code>, and <code>commit</code> update and log one receipt.</p>
+      </details>
+    </section>
+    <section id="reconcile-payments" aria-labelledby="reconcile-payments-title">
+      <h2 id="reconcile-payments-title">Reconcile payments · Cashbook</h2>
+      <p>A payment can match the full amount and still belong to another settlement. Compare references and balance the intended payments before linking them to one statement line.</p>
+      <p><a href="../../designbook/examples/cashbook/experience/index.html" target="_blank" rel="noopener">Open Cashbook in a new tab</a></p>
+      <iframe src="../../designbook/examples/cashbook/experience/index.html" title="Cashbook payment reconciliation" loading="lazy"></iframe>
+      <details>
+        <summary>Try the reconciliation and reversal</summary>
+        <p>Use the local Harbour Studio sample account in a fresh browser session if you have reconciled this line before. No real payments or bank connections are involved.</p>
+        <ol>
+          <li>Open <strong>Checking Account</strong>. Find the Northline statement line <code>SET-4831</code> for 1,248.00 and choose <strong>Find &amp; Match</strong> on that line.</li>
+          <li>Leave the 1,248.00 payment with reference <code>SET-4827</code> unselected. Select the 800.00 payment with reference <code>SET-4831</code>. Check that the worksheet shows <strong>448.00 short</strong> and disables <strong>Reconcile</strong>.</li>
+          <li>Select the 448.00 payment with the same <code>SET-4831</code> reference. Check <strong>Difference 0.00</strong> and choose <strong>Reconcile</strong>. The Northline line leaves the queue. The Bridge Terminal line <code>CARD-384</code> stays.</li>
+          <li>Open <strong>Bank statements</strong> and inspect the Northline line. Open its linked 800.00 transaction. Choose <strong>Options → Unreconcile</strong> and confirm <strong>Unreconcile</strong>, not <strong>Remove &amp; Redo</strong>. This removes the link to both payments without deleting them. Go back to the reconciliation queue and open <strong>Find &amp; Match</strong> on the restored line to check that both payments and <code>SET-4827</code> remain available.</li>
+          <li>Return to <strong>Bank statements</strong>. Check that the separate Ellery House line <code>EH-1104</code> is still reconciled.</li>
+        </ol>
+      </details>
+      <details>
+        <summary>Source and dependencies</summary>
+        <p>Keep these paths relative to the skill root in a new folder. Open the copied <code>index.html</code> with <code>file://</code>. No build or network is needed.</p>
+        <ul class="files">
+          <li><a href="../../designbook/examples/cashbook/experience/index.html"><code>designbook/examples/cashbook/experience/index.html</code></a></li>
+          <li><a href="../../designbook/examples/cashbook/experience/base.css"><code>designbook/examples/cashbook/experience/base.css</code></a></li>
+          <li><a href="../../designbook/examples/cashbook/experience/entry.css"><code>designbook/examples/cashbook/experience/entry.css</code></a></li>
+          <li><a href="../../designbook/examples/cashbook/experience/bank.css"><code>designbook/examples/cashbook/experience/bank.css</code></a></li>
+          <li><a href="../../designbook/examples/cashbook/experience/trade.css"><code>designbook/examples/cashbook/experience/trade.css</code></a></li>
+          <li><a href="../../designbook/examples/cashbook/experience/ledger.css"><code>designbook/examples/cashbook/experience/ledger.css</code></a></li>
+          <li><a href="../../designbook/examples/cashbook/experience/model.js"><code>designbook/examples/cashbook/experience/model.js</code></a></li>
+          <li><a href="../../designbook/examples/cashbook/experience/app.js"><code>designbook/examples/cashbook/experience/app.js</code></a></li>
+          <li><a href="../../designbook/examples/cashbook/experience/entry.js"><code>designbook/examples/cashbook/experience/entry.js</code></a></li>
+          <li><a href="../../designbook/examples/cashbook/experience/bank.js"><code>designbook/examples/cashbook/experience/bank.js</code></a></li>
+          <li><a href="../../designbook/examples/cashbook/experience/trade.js"><code>designbook/examples/cashbook/experience/trade.js</code></a></li>
+          <li><a href="../../designbook/examples/cashbook/experience/ledger.js"><code>designbook/examples/cashbook/experience/ledger.js</code></a></li>
+          <li><a href="worklists.css"><code>library/records/worklists.css</code></a></li>
+        </ul>
+        <p>Adjust the sample statements and payments in <code>harbour</code> in <code>model.js</code>. In <code>bank.js</code>, follow <code>candidates</code>, <code>bindWorksheet</code>, and <code>commitMatch</code> from search to balance to the stored link. The <code>bank-transaction</code> route removes the link by statement ID. <code>app.js</code> saves the change to the local organization through <code>change</code>.</p>
+      </details>
+    </section>
+  </main>
+
+  <template id="queue-html">
+    <div class="hid-worklist-context">
+      <h3 id="crate-queue">Crates at Gate 4</h3>
+      <p>Desk time <time datetime="09:10">09:10</time></p>
+    </div>
+    <fieldset aria-labelledby="crate-queue">
+      <div class="hid-worklist-scroll" tabindex="0" role="region" aria-label="Crate seal checks">
+        <table class="hid-worklist-table">
+          <thead><tr><th scope="col">Crate</th><th scope="col" class="hid-worklist-number">Vials</th><th scope="col">Seal</th></tr></thead>
+          <tbody>
+            <tr class="hid-worklist-table-row"><td><label class="hid-worklist-action hid-worklist-action-cell"><input type="radio" name="crate" value="C-17" checked> C-17</label></td><td class="hid-worklist-number">18</td><td>Intact</td></tr>
+            <tr class="hid-worklist-table-row"><td><label class="hid-worklist-action hid-worklist-action-cell"><input type="radio" name="crate" value="C-18"> C-18</label></td><td class="hid-worklist-number">18</td><td>Broken</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </fieldset>
+  </template>
+  <template id="data-html">
+    <div class="hid-data-scroll" role="region" tabindex="0" aria-label="Archive tray counts" style="max-block-size: 11rem; --hid-data-sticky-surface: #eeeae0">
+      <table class="hid-data-table">
+        <caption>Archive trays · North wall</caption>
+        <thead class="hid-data-sticky-header"><tr><th scope="col" class="hid-data-pinned-column">Tray</th><th scope="col" class="hid-data-number">Expected</th><th scope="col" class="hid-data-number">Counted</th></tr></thead>
+        <tbody>
+          <tr><th scope="row" class="hid-data-pinned-column">A-11</th><td class="hid-data-number">28</td><td class="hid-data-number">28</td></tr>
+          <tr><th scope="row" class="hid-data-pinned-column">A-12</th><td class="hid-data-number">30</td><td class="hid-data-number"><input class="hid-data-number" type="number" min="0" value="29" aria-label="Counted in A-12"></td></tr>
+          <tr><th scope="row" class="hid-data-pinned-column">A-13</th><td class="hid-data-number">32</td><td class="hid-data-number">32</td></tr>
+          <tr><th scope="row" class="hid-data-pinned-column">A-14</th><td class="hid-data-number">24</td><td class="hid-data-number">24</td></tr>
+          <tr><th scope="row" class="hid-data-pinned-column">A-15</th><td class="hid-data-number">24</td><td class="hid-data-number">24</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </template>
+  <template id="evidence-html">
+    <details>
+      <summary>Edge marks for 13 May</summary>
+      <div class="hid-evidence-columns" style="--hid-evidence-gap: 1rem">
+        <section><h3>Frame F-28A</h3><p>Triangle at the left edge</p><time class="hid-evidence-value">13 May, 14:00</time></section>
+        <section><h3>Frame F-28B</h3><p>Circle at the left edge</p><time class="hid-evidence-value">13 May, 14:00</time></section>
+      </div>
+    </details>
+  </template>
+</body>
+</html>

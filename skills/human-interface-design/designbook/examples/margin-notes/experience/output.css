@@ -1,0 +1,145 @@
+.output-dialog {
+  width: min(790px, calc(100vw - 20px));
+  max-height: calc(100dvh - 18px);
+}
+.output-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+}
+.output-heading h2 { flex: none; margin: 0; font-size: 13px; }
+.output-heading span {
+  color: var(--sub);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.output-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(265px, .8fr);
+  height: min(520px, calc(100dvh - 59px));
+}
+.output-preview-pane {
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+.output-preview-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 3px 12px;
+  border-bottom: 1px solid var(--line);
+  color: var(--sub);
+}
+.output-preview-tools button { min-height: 28px; padding: 0 8px; }
+.output-preview-tools button[aria-pressed=true] { background: #ffead8; color: #8c3800; }
+.output-preview {
+  overflow: auto;
+  container-type: inline-size;
+  padding: 14px 12px;
+  background: #dedee2;
+  color: #45464b;
+  text-align: center;
+}
+.output-preview > figure {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  margin: 0 0 16px;
+}
+.output-stock {
+  --output-view-scale: min(.55, (100cqw - 24px) / var(--paper-width));
+  position: relative;
+  overflow: hidden;
+  width: calc(var(--paper-width) * var(--output-view-scale));
+  height: calc(var(--paper-height) * var(--output-view-scale));
+  background: white;
+  box-shadow: 0 1px 5px #20202829;
+}
+.output-stock > .paper {
+  position: absolute;
+  inset: 0 auto auto 0;
+  margin: 0;
+  text-align: start;
+  box-shadow: none;
+  transform: scale(var(--output-view-scale));
+  transform-origin: top left;
+}
+.is-magnified > figure { justify-items: start; }
+.is-magnified .output-stock { --output-view-scale: 2; }
+.output-preview > figure > figcaption { font-size: 11px; }
+.output-preview > figure > figcaption label { display: flex; align-items: center; min-height: 28px; }
+.output-preview > .excluded > .output-stock { opacity: .55; }
+.output-controls {
+  align-self: start;
+  max-height: 100%;
+  min-height: 0;
+  overflow: auto;
+  padding: 4px 14px 14px;
+}
+.output-controls fieldset {
+  min-width: 0;
+  padding: 8px 0 2px;
+  margin: 12px 0 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+.output-controls legend { padding-right: 7px; font-weight: 650; }
+.output-controls label { display: flex; align-items: center; min-height: 28px; gap: 4px; }
+.output-controls input, .output-preview input { accent-color: var(--accent); }
+.output-controls select, .output-controls input[type=number] {
+  padding: 3px 4px;
+  border: 1px solid #c5c5c9;
+  border-radius: 5px;
+  background: white;
+}
+.output-controls input[type=number] { width: 6ch; }
+.output-controls input:disabled { opacity: .52; }
+.output-medium p { margin: 3px 0; }
+.output-medium select { margin-left: 6px; }
+.output-hint, .output-summary { color: var(--sub); line-height: 1.4; }
+.output-range { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.output-summary { margin: 12px 0 9px; }
+.output-actions button { min-height: 32px; }
+#print-output { display: none; }
+.output-measure {
+  position: fixed;
+  top: 0;
+  left: -10000px;
+  width: max-content;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media screen and (max-width: 600px) {
+  .output-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(96px, 1fr) minmax(0, max-content);
+    height: min(725px, calc(100dvh - 58px));
+  }
+  .output-controls { max-height: min(410px, 52dvh); }
+}
+
+@media print {
+  body.output-printing { display: block; margin: 0; padding: 0; height: auto; overflow: visible; background: none; }
+  body.output-printing > :not(#print-output) { display: none !important; }
+  body.output-printing > #print-output { display: block; }
+  .output-print-sheet {
+    width: var(--output-print-width);
+    height: calc(var(--output-print-height) - .25px);
+    break-inside: avoid;
+    break-after: page;
+  }
+  .output-print-sheet:last-child { break-after: auto; }
+  .output-print-sheet > .paper {
+    margin: 0;
+    box-shadow: none;
+    zoom: var(--output-print-scale);
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}

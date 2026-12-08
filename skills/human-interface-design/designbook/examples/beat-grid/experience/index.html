@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Breakwater — Tracks</title>
+<link rel="stylesheet" href="experience.css">
+<link rel="stylesheet" href="../../../../library/media/timeline.css">
+<link rel="stylesheet" href="experience-tracks.css">
+<link rel="stylesheet" href="experience-step.css">
+<link rel="stylesheet" href="experience-browser.css">
+<link rel="stylesheet" href="experience-editors.css">
+<link rel="stylesheet" href="experience-project.css">
+<link rel="stylesheet" href="experience-live.css">
+<link rel="stylesheet" href="experience-mixer.css">
+<link rel="stylesheet" href="experience-session.css">
+<link rel="stylesheet" href="experience-automation.css">
+<link rel="stylesheet" href="experience-flex.css">
+<link rel="stylesheet" href="experience-takes.css">
+<link rel="stylesheet" href="experience-project-audio.css">
+<script defer src="experience-flex.js"></script>
+<script defer src="experience-automation.js"></script>
+<script defer src="experience-takes.js"></script>
+<script defer src="experience-project-audio.js"></script>
+<script defer src="experience-audio.js"></script>
+<script defer src="experience-tracks.js"></script>
+<script defer src="experience-step.js"></script>
+<script defer src="experience-browser.js"></script>
+<script defer src="experience-editors.js"></script>
+<script defer src="experience-project.js"></script>
+<script defer src="experience-live.js"></script>
+<script defer src="experience-mixer.js"></script>
+<script defer src="experience-session.js"></script>
+<script defer src="../../studio/app-bridge.js"></script>
+<script defer src="experience.js"></script>
+</head>
+<body>
+<main id="logic-window" aria-label="Logic Pro project window">
+  <header class="control-bar">
+    <div class="title-bar"><span class="window-lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="document-icon" aria-hidden="true">▧</span><span id="document-title">Breakwater — Tracks</span></div>
+    <div class="controls">
+      <div id="views" class="cluster" aria-label="Views">
+        <button id="toggle-browser" type="button" title="Sound Browser (B)" aria-label="Sound Browser" aria-pressed="false"><svg viewBox="0 0 20 20"><path d="M3 4h11v11H3zM6 7h5M6 10h5m0 4h3v-4l4 1v3m-4 .5c0 2.4-4 2.4-4 .5"/></svg></button>
+        <button id="toggle-inspector" type="button" title="Inspector (I)" aria-label="Inspector" aria-pressed="false"><svg viewBox="0 0 20 20"><rect x="4" y="4" width="12" height="4" rx="2"/><rect x="4" y="12" width="12" height="4" rx="2"/><path d="M7 6h.1m6 8h.1"/></svg></button>
+        <button id="toggle-editor" type="button" title="Show or hide Editors (E)" aria-label="Editors" aria-pressed="false"><svg viewBox="0 0 20 20"><path d="m4 15 2.5-.4 9-9-2.2-2.2-9 9zM11.5 5l2.4 2.4"/></svg></button>
+        <button id="toggle-smart" type="button" title="Smart Controls (Y)" aria-label="Smart Controls" aria-pressed="false"><svg viewBox="0 0 20 20"><path d="M5 15a7 7 0 1 1 10 0m-5-4 3-4M10 2v2m-8 6h2m12 0h2"/><circle cx="10" cy="11" r="1"/></svg></button>
+        <button id="toggle-mixer" type="button" title="Mixer (X)" aria-label="Mixer" aria-pressed="false"><svg viewBox="0 0 20 20"><path d="M4 3v6m0 5v3m6-14v2m0 5v7m6-14v9m0 5v.1"/><rect x="2.5" y="9" width="3" height="5" rx="1"/><rect x="8.5" y="5" width="3" height="5" rx="1"/><rect x="14.5" y="12" width="3" height="5" rx="1"/></svg></button>
+        <button id="toggle-project-audio" type="button" title="Project Audio (Command-8)" aria-label="Project Audio" aria-pressed="false"><svg viewBox="0 0 20 20"><path d="M3 5h5l2 2h7v8H3zM5 11h2l1-2 2 4 2-3 1 1h2"/></svg></button>
+      </div>
+      <div class="transport">
+        <div class="cluster" aria-label="Project transport">
+          <button id="rewind" type="button" aria-label="Rewind one bar" title="Rewind one bar"><svg class="solid" viewBox="0 0 20 20"><path d="m2 10 8-5v10zm8 0 8-5v10z"/></svg></button>
+          <button id="forward" type="button" aria-label="Forward one bar" title="Forward one bar"><svg class="solid" viewBox="0 0 20 20"><path d="m2 5 8 5-8 5zm8 0 8 5-8 5z"/></svg></button>
+          <button id="stop" type="button" aria-label="Stop / Go to beginning" title="Stop / Go to beginning (Return)"><svg class="solid" viewBox="0 0 20 20"><rect x="5" y="5" width="10" height="10" rx="1"/></svg></button>
+          <button id="play" type="button" aria-label="Play project" aria-pressed="false" title="Play project (Space)"><svg class="solid" viewBox="0 0 20 20"><path d="m7 4 9 6-9 6z"/></svg></button>
+          <button id="cycle" type="button" aria-label="Cycle" aria-pressed="false" title="Cycle (C)"><svg viewBox="0 0 20 20"><path d="M4 8V6h11m-3-3 3 3-3 3M16 12v2H5m3 3-3-3 3-3"/></svg></button>
+        </div>
+        <div class="lcd" aria-label="Project display">
+          <div class="position"><output id="bar-beat">001.1</output><span>BAR&nbsp;&nbsp;&nbsp;&nbsp; BEAT</span></div>
+          <label class="tempo"><input id="tempo" aria-label="Tempo in beats per minute" type="number" value="118" min="30" max="300"><span>TEMPO</span></label>
+          <label class="signature"><span>4/4</span><select id="project-key" aria-label="Project key"><option>Amin</option><option>Cmaj</option><option>Dmin</option><option>Gmaj</option></select></label>
+        </div>
+        <div class="cluster" aria-label="Monitoring"><button id="metronome" type="button" aria-label="Metronome" aria-pressed="false" title="Metronome (K)"><svg viewBox="0 0 20 20"><path d="M4 16h12L12 4H8zM8 12l7-8M6 16l2-2"/></svg></button></div>
+      </div>
+      <div class="master"><meter id="master-meter" min="0" max="1" low=".6" high=".88" optimum=".5" aria-label="Project output level"></meter><input id="master-volume" aria-label="Project output volume" type="range" min="0" max="1" step=".01" value=".78"></div>
+    </div>
+    <div id="local-audio-paused" hidden>
+      <span role="status">Local speakers paused</span>
+      <button id="resume-local-audio" type="button">Resume local audio</button>
+    </div>
+  </header>
+  <div id="app-body">
+    <aside id="sound-browser" hidden aria-label="Sound Browser"></aside>
+    <aside id="inspector" hidden aria-label="Inspector"></aside>
+    <div id="workspaces">
+      <div id="main-workspace">
+        <section id="live" aria-label="Live Loops" hidden></section>
+        <section id="tracks" aria-label="Tracks area"></section>
+      </div>
+      <div id="lower" hidden>
+        <div id="editor-divider" role="separator" tabindex="0" aria-label="Resize lower workspace" aria-orientation="horizontal" aria-valuemin="35" aria-valuemax="80" aria-valuenow="55"></div>
+        <div id="editor-title" class="editor-title">Step Sequencer</div>
+        <div id="step-toolbar" hidden></div>
+        <div id="step-workspace" hidden><aside id="pattern-browser" aria-label="Pattern Browser" hidden></aside><section id="step" aria-label="Step Sequencer"></section></div>
+        <section id="mixer" aria-label="Mixer" hidden></section>
+        <section id="piano" aria-label="Piano Roll" hidden></section>
+        <section id="audio-editor" aria-label="Audio Track Editor" hidden></section>
+        <section id="smart" aria-label="Smart Controls" hidden></section>
+        <section id="events" aria-label="Event List" hidden></section>
+        <section id="session" aria-label="Session Player" hidden></section>
+      </div>
+    </div>
+    <aside id="project-audio" aria-label="Project Audio" hidden></aside>
+  </div>
+  <dialog id="undo-history" aria-labelledby="history-title">
+    <header><strong id="history-title">Undo History</strong><button type="button" data-history-close aria-label="Close Undo History">×</button></header>
+    <div class="history-scroll"><table><thead><tr><th scope="col">Number</th><th scope="col">Action</th><th scope="col">Date</th><th scope="col">Time</th></tr></thead><tbody id="history-actions"></tbody></table></div>
+    <footer><button id="history-undo" type="button">Undo</button><button id="history-redo" type="button">Redo</button></footer>
+  </dialog>
+  <div id="dialogs"></div>
+  <div id="project-status" role="status" aria-live="polite"></div>
+</main>
+</body>
+</html>

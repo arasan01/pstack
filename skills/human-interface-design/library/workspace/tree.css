@@ -1,0 +1,7 @@
+.hid-tree-row:not([hidden]) {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  padding-inline-start: calc(var(--hid-tree-inset, 8px) + var(--hid-tree-step, 14px) * var(--hid-tree-depth, 0));
+}
+.hid-tree-row:is(summary):not([hidden]) { display: list-item; cursor: pointer; }

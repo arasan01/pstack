@@ -1,0 +1,107 @@
+.fb-operation-dialog {
+  width: min(440px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  overflow: auto;
+  padding: 20px;
+  color: var(--finder-ink);
+  background: #f8f8fa;
+  border: 1px solid #b6b9c0;
+  border-radius: 15px;
+  box-shadow: 0 22px 60px #1b26334d, 0 2px 7px #1b26331c;
+}
+.fb-operation-dialog::backdrop { background: #151a2a32; }
+.fb-operation-dialog h2 {
+  font-size: 16px;
+  line-height: 1.28;
+  margin: 0 0 10px;
+  overflow-wrap: anywhere;
+}
+.fb-operation-dialog p { margin: 0 0 10px; overflow-wrap: anywhere; }
+.fb-operation-body { display: grid; gap: 8px; }
+.fb-operation-fields { display: grid; gap: 8px; }
+.fb-operation-field { display: grid; gap: 4px; min-width: 0; }
+.fb-operation-dialog :is(input:not([type='checkbox']), select) {
+  width: 100%;
+  min-width: 0;
+  min-height: 28px;
+  padding: 3px 7px;
+  color: var(--finder-ink);
+  background: white;
+  border: 1px solid #aeb2bd;
+  border-radius: 6px;
+}
+.fb-operation-dialog button {
+  min-height: 28px;
+  padding: 2px 13px;
+  color: var(--finder-ink);
+  background: #fff;
+  border: 1px solid #bfc1c9;
+  border-radius: 7px;
+  cursor: pointer;
+}
+.fb-operation-dialog button:hover { background: #e9eaf0; }
+.fb-operation-buttons {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 14px;
+}
+.fb-operation-buttons button { min-width: 68px; }
+.fb-operation-buttons .primary {
+  color: #fff;
+  background: var(--finder-accent);
+  border-color: var(--finder-accent);
+}
+.fb-operation-buttons .primary:hover { background: #005bbf; }
+.fb-operation-buttons .destructive { color: #a91624; }
+.fb-operation-buttons .destructive:hover { background: #fbe8eb; }
+.fb-operation-dialog .fb-operation-error { margin: 8px 0 0; color: #a91624; }
+.fb-operation-dialog .fb-operation-example { margin: 0; color: var(--finder-muted); }
+.fb-operation-comparison {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.fb-operation-comparison :is(th, td) {
+  padding: 4px 5px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--finder-line);
+  overflow-wrap: anywhere;
+}
+.fb-operation-comparison th:first-child { width: 23%; }
+.fb-operation-comparison tbody th { font-weight: normal; color: var(--finder-muted); }
+.fb-operation-comparison tbody tr:last-child td,
+.fb-operation-comparison tbody tr:nth-last-child(2) td { font-weight: 600; }
+.fb-operation-tag { display: flex; min-height: 26px; align-items: center; gap: 8px; }
+.fb-operation-tag input { accent-color: var(--finder-accent); }
+.fb-operation-tag-dot { width: 10px; height: 10px; flex: none; border-radius: 50%; }
+.fb-operation-tag-settings { display: grid; gap: 6px; }
+.fb-operation-tag-setting {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(76px, 100px) auto;
+  gap: 6px;
+}
+.fb-operation-add-tag { justify-self: start; }
+.fb-operation-notice {
+  position: absolute;
+  right: 16px;
+  bottom: 38px;
+  max-width: min(370px, calc(100vw - 32px));
+  padding: 6px 10px;
+  border: 1px solid #b6b9c0;
+  border-radius: 8px;
+  background: #fbfbfc;
+  color: var(--finder-ink);
+  box-shadow: 0 4px 14px #1b263329;
+  overflow-wrap: anywhere;
+  pointer-events: none !important;
+}
+@media (max-width: 520px) {
+  .fb-operation-dialog { padding: 14px; }
+  .fb-operation-dialog button, .fb-operation-dialog :is(input:not([type='checkbox']), select) { min-height: 36px; }
+  .fb-operation-tag { min-height: 38px; }
+}

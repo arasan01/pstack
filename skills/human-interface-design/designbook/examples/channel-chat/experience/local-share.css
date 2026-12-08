@@ -1,0 +1,89 @@
+.local-share-frame {
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  color: #f3f1ed;
+  background: #172427;
+  pointer-events: none;
+}
+.local-share-frame > svg {
+  display: block;
+  width: 100%;
+  max-height: 100%;
+  aspect-ratio: 16 / 9;
+  background: #172427;
+}
+.local-share-frame .local-share-caption {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  padding: 5px 7px;
+  color: #f3f1ed;
+  font-size: 11px;
+  line-height: 1.23;
+  text-align: start;
+  background: #172427;
+}
+.local-share-frame .local-share-caption > span {
+  display: block;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+  text-align: start;
+}
+.local-share-frame .local-share-caption > .local-share-badge {
+  font-size: 9px;
+  font-weight: 730;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: #b4dccb;
+}
+.local-share-frame[data-mode='picker'] { border-radius: 4px; }
+.local-share-frame[data-mode='picker'] .local-share-caption { border-top: 1px solid #99bbad3b; }
+.ss-pip-return > .local-share-frame, .ss-sources button > .local-share-frame {
+  display: grid;
+  padding: 0;
+  color: #f3f1ed;
+}
+.ss-pip-return > .local-share-frame .local-share-caption {
+  min-height: 43px;
+  align-content: center;
+}
+.ss-tile > .local-share-frame {
+  position: absolute;
+  inset: 0;
+  align-items: center;
+}
+.ss-tile > .local-share-frame > svg {
+  height: 100%;
+  aspect-ratio: auto;
+}
+.ss-tile > .local-share-frame .local-share-caption {
+  position: absolute;
+  inset: 34px auto auto 7px;
+  max-width: calc(100% - 14px);
+  padding: 4px 6px;
+  border-radius: 4px;
+  background: #142124ef;
+}
+.ss-tile > .local-share-frame .local-share-badge,
+.ss-stage-share > .local-share-frame .local-share-badge { display: none; }
+.ss-direct-tiles .ss-stage-share > .local-share-frame {
+  height: 100%;
+  min-height: 0;
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+.ss-direct-tiles .ss-stage-share > .local-share-frame > svg {
+  height: 100%;
+  min-height: 0;
+}
+.ss-stage-share > .local-share-frame .local-share-caption { text-align: center; }
+.ss-stage-share > .local-share-frame .local-share-caption > [data-local-share-step] { text-align: inherit; }
+.ss-featured .ss-call-tiles .local-share-caption { inset: auto 4px 24px 4px; }
+@media (max-width: 470px) {
+  .local-share-frame .local-share-caption { font-size: 10px; }
+  .ss-tile > .local-share-frame .local-share-caption { top: 23px; }
+  .ss-featured .ss-call-tiles .local-share-caption { top: auto; }
+}

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cohort Lens</title>
+  <link rel="stylesheet" href="../../../../library/records/aligned-data.css">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="project.css">
+  <link rel="stylesheet" href="reports.css">
+  <link rel="stylesheet" href="data.css">
+  <link rel="stylesheet" href="playback.css">
+  <link rel="stylesheet" href="experiments.css">
+  <link rel="stylesheet" href="metric-tree.css">
+  <link rel="stylesheet" href="agent-workspaces.css">
+  <link rel="stylesheet" href="destinations.css">
+  <script defer src="fixtures.js"></script>
+  <script defer src="core.js"></script>
+  <script defer src="reports.js"></script>
+  <script defer src="project.js"></script>
+  <script defer src="data.js"></script>
+  <script defer src="playback.js"></script>
+  <script defer src="experiments.js"></script>
+  <script defer src="metric-tree.js"></script>
+  <script defer src="agent-workspaces.js"></script>
+  <script defer src="destinations.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#workspace">Skip to work area</a>
+  <div class="application" id="application">
+    <aside id="project-navigation" aria-label="Project navigation"></aside>
+    <div class="application-work">
+      <div class="compact-navigation"><button type="button" id="nav-toggle" aria-controls="project-navigation" aria-expanded="false">☰ <span>Project navigation</span></button><span id="compact-project"></span></div>
+      <main id="workspace" tabindex="-1" aria-label="Work area"></main>
+    </div>
+  </div>
+  <dialog id="action-dialog" aria-labelledby="dialog-title">
+    <form id="dialog-form">
+      <header class="dialog-header"><h2 id="dialog-title"></h2><button class="icon-button" type="button" id="dialog-close" aria-label="Close dialog">×</button></header>
+      <div id="dialog-fields"></div>
+      <p id="dialog-error" role="alert" hidden></p>
+      <footer class="dialog-actions"><button type="button" id="dialog-cancel">Cancel</button><button type="submit" id="dialog-submit" class="primary">Save</button></footer>
+    </form>
+  </dialog>
+  <div id="notifications" class="notification" role="status" aria-live="polite"></div>
+</body>
+</html>

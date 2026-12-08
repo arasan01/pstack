@@ -61,6 +61,7 @@ The default answer is `/poteto-mode`, which runs most of the others when its ste
 | Catch up on what changed in this chat since their last message, in plain words and small visuals, with every item waiting on them listed and decidable from the reply alone | [`/ketchup`](../ketchup/SKILL.md) |
 | Catch up like `/ketchup`, in a short silent subtitled video of slides, with the waiting calls as text under it | [`/ketchup-video`](../ketchup-video/SKILL.md) |
 | Know what a small diff could break outside itself | [`/blast-radius`](../blast-radius/SKILL.md) |
+| Design or implement UI, review an interface, build a worked example, or work with a `DESIGN.md` | [`/skill:human-interface-design`](../human-interface-design/SKILL.md). See [which interface workflow to use](#choose-an-interface-workflow). |
 | Settle types and module shape before code that crosses a function boundary | [`/architect`](../architect/SKILL.md) |
 | Get several attempts at one brief, merged into the best one | [`/arena`](../arena/SKILL.md) |
 | Run parallel checks over slices, or race workers | [`/swarm`](../swarm/SKILL.md) |
@@ -100,6 +101,14 @@ Not in pstack:
 
 - There is no bundled product-specific driver. Use the project verification skill and native tools for the actual app, service, CLI, or library per poteto-mode's Non-negotiables.
 
+### Choose an interface workflow
+
+For focused UI work, start the request with [`/skill:human-interface-design`](../human-interface-design/SKILL.md). Put the command before the task, without backticks. OMP includes the skill body in the first turn. Use `/skill:poteto-mode` for broader engineering work. Read the workflow before explaining it.
+
+Explain where the work stops. For a new visual direction, the designer reads the project `DESIGN.md`, operates a worked example, and reads the code behind that operation. The user can try an HTML preview before approving production edits. A review alone reports findings. A specification check does not verify the whole task. A full-app example covers the agreed journey across workspaces and researches live products without changing them.
+
+Give the user a prompt that names their task and what must stay unchanged. Adapt an [interface prompt](references/recipes.md#設計と計画). If they ask for help rather than work, give them the prompt without running it.
+
 ## Playbooks and principles
 
 Playbooks are steps inside `/poteto-mode`. They have no slash commands of their own. Describe the task to select a playbook, or use one of these phrases:
@@ -113,9 +122,9 @@ Playbooks are steps inside `/poteto-mode`. They have no slash commands of their 
 
 Without `/poteto-mode`, a phrase such as "babysit this pr" can start pstack's standalone [`/babysit`](../babysit/SKILL.md) skill instead. The [Playbooks section](../poteto-mode/SKILL.md#playbooks) lists every playbook and when it applies. Read [Babysit](../poteto-mode/playbooks/babysit.md) or [Shipping](../poteto-mode/playbooks/shipping.md) for the PR workflow.
 
-pstack has no planning skill. For work that spans phases or stacked PRs, asking `/poteto-mode` for a plan runs the [Multi-phase plan playbook](../poteto-mode/playbooks/multi-phase-plan.md), which writes the plan and doesn't implement it. For a design question, the Prototype playbook or `/architect` settles it in code first.
+pstack has no planning skill. For work that spans phases or stacked PRs, asking `/poteto-mode` for a plan runs the [Multi-phase plan playbook](../poteto-mode/playbooks/multi-phase-plan.md), which writes the plan and doesn't implement it. Use `skill:architect` for software structure. Use the [Prototype playbook](../poteto-mode/playbooks/prototype.md) to try a design in code without starting the production implementation.
 
-Principles are one-rule skills that `/poteto-mode` reads and cites in its replies. The user rarely invokes one. They steer with the names instead, as in "apply prove it works. show me the real output." The [Principles index](../poteto-mode/SKILL.md#principles) lists them.
+The [general principles index](../poteto-mode/SKILL.md#principles) lists rules that apply across tasks. [Human interface design](../human-interface-design/SKILL.md#interface-design-principles) includes all the interface design principles in one skill. Users can still name a principle they want to steer by, such as "apply Prove It Works and show me the real output."
 
 ## Fix a run that went wrong
 

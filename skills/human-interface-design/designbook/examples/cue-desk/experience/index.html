@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cue Desk — OBS Studio study</title>
+<link rel="stylesheet" href="../../../../library/media/meter.css">
+<link rel="stylesheet" href="../../../../library/media/fader.css">
+<link rel="stylesheet" href="experience.css">
+<script src="../../studio/app-bridge.js" defer></script>
+<script src="fixture.js" defer></script>
+<script src="program-canvas.js" defer></script>
+<script src="program-audio.js" defer></script>
+<script src="composition.js" defer></script>
+<script src="operations.js" defer></script>
+<script src="experience.js" defer></script>
+</head>
+<body>
+<main id="studio" class="window" aria-label="Cue Desk main window">
+  <header class="switcher-chrome">
+    <nav id="menu-bar" aria-label="Application menu"></nav>
+    <div class="switcher-context"><span id="active-profile"></span><span id="active-collection"></span></div>
+  </header>
+  <div id="studio-body">
+    <section class="switcher" id="switcher" aria-label="Composition and transitions">
+      <figure id="preview-monitor">
+        <figcaption id="preview-label">Preview</figcaption>
+        <div class="canvas"><div class="picture" id="preview-picture"></div></div>
+        <div class="preview-scale" id="preview-scale" aria-label="Preview scaling">
+          <button data-action="zoom-out" aria-label="Zoom out">−</button>
+          <output id="preview-zoom">100%</output>
+          <button data-action="zoom-in" aria-label="Zoom in">+</button>
+          <select id="preview-fit" aria-label="Preview scaling mode"><option value="window">Scale to Window</option><option value="canvas">Canvas</option><option value="output">Output</option></select>
+        </div>
+      </figure>
+      <section id="rail" aria-label="Studio Mode transitions">
+        <div class="transition-main"><button id="transition" data-action="transition">Transition</button><button id="transition-options" data-action="transition-options" aria-label="Studio Mode options">⋮</button></div>
+        <div class="quick-head"><span>Quick Transitions</span><button data-action="add-quick" aria-label="Add Quick Transition">＋</button></div>
+        <div id="quick-buttons"></div>
+        <label class="manual"><input id="tbar" type="range" value="0" min="0" max="100" aria-label="T-bar" aria-describedby="tbar-help"><span id="tbar-help" class="sr">Use End to complete a manual fade. Press Escape or Home to cancel a partial fade.</span></label>
+      </section>
+      <figure id="program-monitor"><figcaption id="program-label">Program</figcaption><div class="canvas"><div class="picture" id="program-picture"></div></div></figure>
+    </section>
+    <section id="source-bar" aria-label="Selected source controls"><span id="source-context"></span><button id="properties" data-action="properties">⚙ Properties</button><button id="filters" data-action="filters">▤ Filters</button><button id="resume-properties" data-action="resume" hidden>Resume Properties…</button></section>
+    <div id="docks">
+      <section class="dock" id="dock-scenes"><h2>Scenes</h2><ul id="scenes" aria-label="Scenes"></ul><div class="dock-footer"><button title="Add Scene" aria-label="Add Scene" data-action="add-scene">＋</button><button title="Remove Scene" aria-label="Remove Scene" data-action="remove-scene">−</button><button title="Move scene up" aria-label="Move scene up" data-action="scene-up">⌃</button><button title="Move scene down" aria-label="Move scene down" data-action="scene-down">⌄</button></div></section>
+      <section class="dock" id="dock-sources"><h2>Sources</h2><ul id="sources" aria-label="Sources"></ul><div class="dock-footer"><button title="Add Source" aria-label="Add Source" data-action="add-source">＋</button><button title="Remove Source Item" aria-label="Remove Source Item" data-action="remove-source">−</button><button title="Properties" aria-label="Open selected source Properties" data-action="properties">⚙</button><button title="Move source item up" aria-label="Move source item up" data-action="source-up">⌃</button><button title="Move source item down" aria-label="Move source item down" data-action="source-down">⌄</button></div></section>
+      <section class="dock" id="dock-mixer"><h2>Audio Mixer</h2><div id="mixer" aria-label="Audio Mixer"></div><div class="dock-footer mixer-footer"><span id="audio-scope"></span><button data-action="advanced-audio" title="Advanced Audio Properties" aria-label="Advanced Audio Properties">⚙</button></div></section>
+      <section class="dock" id="dock-transitions"><h2>Scene Transitions</h2><div class="dock-form"><label><span class="sr">Scene Transition</span><select id="transition-type"><option>Fade</option><option>Cut</option><option>Fade to Black</option></select></label><label class="duration" id="duration-wrap">Duration <input type="number" id="duration" min="50" max="3000" step="50" value="300"> ms</label></div></section>
+      <section class="dock" id="dock-controls">
+        <h2>Controls</h2>
+        <div class="dock-form controls">
+          <button data-action="stream" id="stream" aria-describedby="stream-scope" title="Local rehearsal only. No network connection.">Start Stream Rehearsal</button>
+          <span id="stream-scope">No stream is sent.</span>
+          <div class="control-row"><button data-action="record" id="record">Start Recording</button><button data-action="record-pause" id="record-pause" hidden>Pause</button></div>
+          <div class="control-row"><button data-action="replay" id="replay" hidden>Start Replay Buffer</button><button data-action="save-replay" id="save-replay" hidden>Save Replay</button></div>
+          <div class="control-row"><button data-action="camera" id="camera">Start Virtual Camera</button><button data-action="camera-settings" aria-label="Virtual Camera settings">⚙</button></div>
+          <button id="studio-mode" data-action="studio-mode" aria-pressed="true">Studio Mode</button>
+          <button data-action="settings">Settings</button>
+        </div>
+      </section>
+    </div>
+  </div>
+  <footer class="status"><span id="status" role="status"></span><span id="output-status"></span></footer>
+</main>
+<section id="projector" class="projector window" aria-labelledby="projector-title" hidden>
+  <header class="titlebar"><strong id="projector-title">Projector - Multiview</strong><button id="show-studio" data-action="studio">Back to switcher</button><button class="window-close" data-action="close-projector" aria-label="Close projector">×</button></header>
+  <div id="projector-body" class="projector-body"><div id="multiview" aria-label="Multiview scene monitor"></div></div>
+  <footer class="status"><span id="monitor-status" role="status"></span><span id="monitor-scope"></span></footer>
+</section>
+<dialog id="dialog" aria-labelledby="dialog-title"><header class="titlebar"><strong id="dialog-title"></strong><button class="window-close" data-action="cancel-dialog" aria-label="Cancel dialog">×</button></header><div id="dialog-content"></div></dialog>
+<dialog id="properties-dialog" aria-labelledby="properties-title"><header class="titlebar"><strong id="properties-title"></strong><button class="window-close" data-action="cancel-properties" aria-label="Cancel Properties">×</button></header><div id="properties-content"></div></dialog>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sprite Proof — Aseprite study</title>
+  <link rel="stylesheet" href="sprite.css">
+  <link rel="stylesheet" href="files.css">
+  <link rel="stylesheet" href="editor.css">
+  <link rel="stylesheet" href="motion.css">
+  <link rel="stylesheet" href="../../../library/media/timeline.css">
+  <script defer src="model.js"></script>
+  <script defer src="formats.js"></script>
+  <script defer src="files.js"></script>
+  <script defer src="tilemap.js"></script>
+  <script defer src="editor.js"></script>
+  <script defer src="motion.js"></script>
+  <script defer src="../studio/app-bridge.js"></script>
+  <script defer src="shell.js"></script>
+</head>
+<body>
+  <main id="sprite-app">
+    <nav id="sprite-menus" aria-label="Application menu">
+      <div class="sprite-menubar" role="menubar" aria-label="Aseprite">
+        <button type="button" role="menuitem" aria-haspopup="menu" aria-expanded="false" data-menu="File">File</button>
+        <button type="button" role="menuitem" aria-haspopup="menu" aria-expanded="false" data-menu="Edit" tabindex="-1">Edit</button>
+        <button type="button" role="menuitem" aria-haspopup="menu" aria-expanded="false" data-menu="Sprite" tabindex="-1">Sprite</button>
+        <button type="button" role="menuitem" aria-haspopup="menu" aria-expanded="false" data-menu="Layer" tabindex="-1">Layer</button>
+        <button type="button" role="menuitem" aria-haspopup="menu" aria-expanded="false" data-menu="Frame" tabindex="-1">Frame</button>
+        <button type="button" role="menuitem" aria-haspopup="menu" aria-expanded="false" data-menu="Select" tabindex="-1">Select</button>
+        <button type="button" role="menuitem" aria-haspopup="menu" aria-expanded="false" data-menu="View" tabindex="-1">View</button>
+        <button type="button" role="menuitem" aria-haspopup="menu" aria-expanded="false" data-menu="Help" tabindex="-1">Help</button>
+      </div>
+      <div id="sprite-menu-overlay"></div>
+    </nav>
+    <nav id="tabs" aria-label="Workspace tabs"></nav>
+    <section id="home" aria-label="Home workspace" tabindex="-1"></section>
+    <section id="workspace" aria-label="Document workspace" hidden>
+      <div id="context" role="group" aria-label="Tool options"></div>
+      <aside id="colors" aria-label="Color bar"></aside>
+      <section id="editor" aria-label="Sprite editor"></section>
+      <aside id="tools" aria-label="Drawing tools"></aside>
+      <section id="timeline" aria-label="Timeline"></section>
+      <section id="preview" aria-label="Preview window" hidden></section>
+      <footer id="status" aria-label="Editor status"></footer>
+    </section>
+    <div id="file-dialogs"></div>
+    <div id="editor-dialogs"></div>
+    <div id="motion-dialogs"></div>
+    <dialog id="sprite-info" aria-labelledby="sprite-info-title" class="sprite-dialog">
+      <h2 id="sprite-info-title"></h2>
+      <div id="sprite-info-content"></div>
+      <form method="dialog" class="sprite-dialog-actions"><button autofocus>Close</button></form>
+    </dialog>
+    <dialog id="sprite-preferences" aria-labelledby="sprite-preferences-title" class="sprite-dialog">
+      <h2 id="sprite-preferences-title">Preferences</h2>
+      <label class="sprite-pref-search">Search preferences <input id="sprite-pref-query" type="search" autofocus></label>
+      <div id="sprite-pref-settings">
+        <fieldset data-pref-section>
+          <legend>General</legend>
+          <label><input id="sprite-pref-hover" type="checkbox" checked> Switch open menus on mouseover</label>
+        </fieldset>
+        <fieldset data-pref-section>
+          <legend>Grid</legend>
+          <label><input type="checkbox" data-pref-command="Grid"> Grid</label>
+          <label><input type="checkbox" data-pref-command="Pixel Grid"> Pixel Grid</label>
+          <label><input type="checkbox" data-pref-command="Snap to Grid"> Snap to Grid</label>
+        </fieldset>
+        <fieldset data-pref-section>
+          <legend>Timeline</legend>
+          <label><input type="checkbox" data-pref-command="Timeline"> Timeline</label>
+          <label><input type="checkbox" data-pref-command="Onion Skin"> Onion Skin</label>
+        </fieldset>
+        <fieldset data-pref-section>
+          <legend>Editor</legend>
+          <label><input type="checkbox" data-pref-command="Preview"> Preview</label>
+        </fieldset>
+        <fieldset data-pref-section>
+          <legend>Extensions</legend>
+          <p>Native extensions and Lua require the installed Aseprite app.</p>
+        </fieldset>
+      </div>
+      <p id="sprite-pref-empty" role="status" hidden>No matching preferences.</p>
+      <p id="sprite-pref-scope"></p>
+      <form method="dialog" class="sprite-dialog-actions"><button>Close</button></form>
+    </dialog>
+    <output id="announcement" class="sr-only" aria-live="polite"></output>
+  </main>
+</body>
+</html>

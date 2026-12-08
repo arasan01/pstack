@@ -1,0 +1,113 @@
+.bpa {
+  --bpa-chrome: #252527;
+  --bpa-border: #36363a;
+  --bpa-text: #ececef;
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 clamp(290px, 33vw, 430px);
+  min-block-size: 0;
+  min-inline-size: 0;
+  color: var(--bpa-text);
+  background: #1a1a1c;
+  border-inline-start: 1px solid #0e0e0f;
+  font: 12px/1.3 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color-scheme: dark;
+}
+.bpa[hidden], .bpa [hidden] { display: none; }
+.bpa button, .bpa input, .bpa-rename button, .bpa-rename input { color: inherit; font: inherit; }
+.bpa button, .bpa summary, .bpa-rename button { cursor: pointer; }
+.bpa button:disabled { cursor: default; opacity: .45; }
+.bpa button:focus-visible, .bpa summary:focus-visible, .bpa input:focus-visible, .bpa-rename :focus-visible { outline: 2px solid #8dcaff; outline-offset: -2px; }
+.bpa button, .bpa summary { border: 0; border-radius: 5px; background: #353538; }
+.bpa button:not(:disabled):hover, .bpa summary:hover { box-shadow: inset 0 0 0 100px #ffffff14; }
+.bpa button[aria-pressed="true"] { background: #0769ab; color: #fff; }
+.bpa svg { display: block; flex: none; }
+.bpa-tabs, .bpa-toolbar, .bpa-footer {
+  position: relative;
+  flex: 0 0 auto;
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  padding: 5px 7px;
+  background: var(--bpa-chrome);
+  border-block-end: 1px solid #171719;
+}
+.bpa-tabs { justify-content: center; }
+.bpa-tabs button { min-height: 23px; padding: 0 14px; }
+.bpa-tabs button + button { margin-inline-start: -3px; }
+.bpa-tabs .bpa-close { position: absolute; right: 7px; padding: 3px; background: transparent; color: #c0c0c8; }
+.bpa-toolbar > button, .bpa-toolbar summary { min-height: 22px; padding: 2px 8px; white-space: nowrap; }
+.bpa-toolbar details { position: relative; }
+.bpa-toolbar summary { display: list-item; list-style: none; }
+.bpa-toolbar summary::-webkit-details-marker { display: none; }
+.bpa-toolbar summary::after { content: "⌄"; margin-inline-start: 4px; color: #bbb; }
+.bpa-toolbar details[open] summary { background: #48484a; }
+.bpa-toolbar input { width: 100%; min-width: 0; background: #171719; border: 1px solid #353538; border-radius: 12px; padding: 2px 6px; }
+.bpa-popover {
+  position: absolute;
+  z-index: 12;
+  inset: calc(100% + 4px) auto auto 0;
+  display: grid;
+  min-inline-size: 140px;
+  padding: 4px;
+  background: #303034;
+  border: 1px solid #515157;
+  border-radius: 6px;
+  box-shadow: 0 8px 16px #0009;
+}
+.bpa-popover button { padding: 4px 7px; text-align: left; white-space: nowrap; background: transparent; }
+.bpa-path { flex: none; color: #c4c4c9; padding: 6px 8px; border-block-end: 1px solid #161617; background: #272729; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 11px; }
+.bpa-scroll { flex: 1; min-height: 0; overflow: auto; }
+.bpa table { width: 100%; border-spacing: 0; table-layout: fixed; text-align: left; }
+.bpa thead { position: sticky; top: 0; z-index: 2; background: #252527; }
+.bpa th { text-align: left; height: 22px; color: #aaaab0; font-weight: 500; padding: 3px 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border-block-end: 1px solid var(--bpa-border); }
+.bpa th:first-child { width: 36%; }
+.bpa th:nth-child(2) { width: 33%; }
+.bpa th:nth-child(3) { width: 10%; }
+.bpa[data-tab="local"] th:nth-child(2) { width: 48%; }
+.bpa[data-tab="local"] th:nth-child(3) { width: 16%; }
+.bpa :is(td, th) + :is(td, th) { border-inline-start: 1px solid var(--bpa-border); }
+.bpa tbody tr { background: #1e1e20; }
+.bpa tbody tr:nth-child(even) { background: #1a1a1c; }
+.bpa tbody tr.bpa-reference { background: #161618; }
+.bpa tbody tr[data-scope="Unused"] .bpa-name { color: #ff9a91; }
+.bpa tbody tr[aria-selected="true"] { background: #07517b; }
+.bpa td { height: 23px; padding: 1px 5px; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bpa td.bpa-row-name { position: relative; padding: 0; }
+.bpa-reference td { height: 32px; }
+.bpa-name {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding-inline: 19px 4px;
+  border-radius: 0 !important;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  background: transparent !important;
+}
+.bpa-reference .bpa-name { padding-inline-start: 25px; }
+.bpa-reference-title, .bpa-location { display: block; overflow: hidden; text-overflow: ellipsis; }
+.bpa-location { color: #b1b1b8; font-size: 10px; line-height: 1.15; }
+.bpa-reference[aria-selected="true"] .bpa-location { color: #e0eaf2; }
+.bpa .bpa-disclosure { position: absolute; inset: 0 auto 0 0; width: 18px; padding: 0; background: transparent; color: #c9c9cd; border-radius: 0; }
+.bpa-info { color: #d9d9dc; }
+.bpa-length, .bpa-bpm { color: #d9d9de; font-variant-numeric: tabular-nums; }
+.bpa-wave { position: relative; display: block; height: 22px; border-radius: 4px; overflow: hidden; border: 1px solid #0c0c0d; background: #38383b; color: #e7dfef; }
+.bpa-wave i { position: absolute; inset-block: 0; left: var(--start); width: var(--width); background: var(--region-color, #457db1); border-radius: 3px; }
+.bpa-wave svg { position: relative; width: 100%; height: 100%; }
+.bpa-empty { color: #b1b1b6; padding: 10px 7px !important; white-space: normal !important; }
+.bpa-message { background: #40302d; color: #ffd5c7; border-block-start: 1px solid #64443e; padding: 6px 8px; overflow-wrap: anywhere; }
+.bpa-footer { min-width: 0; border-block-start: 1px solid #121213; border-block-end: 0; }
+.bpa-footer button { padding: 3px 6px; flex: none; }
+.bpa-footer input { flex: 1; min-width: 28px; max-width: 115px; margin-inline: 3px auto; accent-color: #1689ec; }
+.bpa-rename { padding: 12px; min-width: min(280px, 80vw); color-scheme: dark; color: #eee; border: 1px solid #666; border-radius: 9px; background: #252527; }
+.bpa-rename form { display: grid; gap: 8px; }
+.bpa-rename input { border: 1px solid #4a4a50; border-radius: 4px; background: #181818; padding: 4px 6px; }
+.bpa-rename footer { display: flex; justify-content: flex-end; gap: 6px; }
+.bpa-rename button { border: 0; border-radius: 4px; padding: 4px 9px; background: #3c3c42; }
+.bpa-rename button:last-child { background: #057cdd; }
+@media(max-width: 840px) {
+  .bpa { position: absolute; z-index: 6; inset: 0 0 0 auto; inline-size: min(360px, 85vw); box-shadow: -5px 0 12px #0008; }
+}

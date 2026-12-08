@@ -1,0 +1,76 @@
+.hid-timeline-sheet {
+  inline-size: max-content;
+  min-inline-size: 100%;
+}
+
+.hid-timeline-row {
+  display: grid;
+  grid-template-columns: var(--hid-timeline-columns);
+  min-height: var(--hid-timeline-row-min, auto);
+}
+
+.hid-timeline-paired {
+  display: grid;
+  grid-template-rows: var(--hid-timeline-rows);
+  min-height: 0;
+  height: 100%;
+}
+
+.hid-timeline-ruler {
+  height: var(--hid-timeline-ruler-size, auto);
+  font-variant-numeric: tabular-nums;
+}
+
+.hid-timeline-sticky-ruler {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: var(--hid-timeline-ruler-z, 3);
+}
+
+.hid-timeline-sticky-head {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: var(--hid-timeline-head-z, 2);
+}
+
+.hid-timeline-time-grid {
+  background-image: linear-gradient(90deg, var(--hid-timeline-major-ink, currentColor) 1px, transparent 1px),
+                    linear-gradient(90deg, var(--hid-timeline-minor-ink, transparent) 1px, transparent 1px);
+  background-size: var(--hid-timeline-major-step, 100%) 100%, var(--hid-timeline-minor-step, 100%) 100%;
+}
+
+.hid-timeline-playhead {
+  position: absolute;
+  top: var(--hid-timeline-playhead-top, 0);
+  bottom: 0;
+  left: var(--hid-timeline-position, 0);
+  width: var(--hid-timeline-playhead-width, 1px);
+  background: var(--hid-timeline-playhead-ink, currentColor);
+  z-index: var(--hid-timeline-playhead-z, 3);
+  pointer-events: none;
+}
+
+.hid-timeline-cursor-cell::after {
+  content: '';
+  position: absolute;
+  inset: var(--hid-timeline-cursor-inset, 0);
+  z-index: var(--hid-timeline-cursor-z, auto);
+  border: var(--hid-timeline-cursor-border, 0 solid currentColor);
+  border-width: var(--hid-timeline-cursor-stroke, 0);
+  border-radius: var(--hid-timeline-cursor-radius, 0);
+  box-shadow: var(--hid-timeline-cursor-shadow, none);
+  pointer-events: none;
+}
+
+.hid-timeline-range-cell {
+  background: var(--hid-timeline-range-ink);
+  box-shadow: var(--hid-timeline-range-shadow, none);
+}
+
+.hid-timeline-band {
+  position: absolute;
+  inset-block: var(--hid-timeline-band-inset, 0);
+  left: var(--hid-timeline-band-start, auto);
+  width: var(--hid-timeline-band-width, auto);
+  background: var(--hid-timeline-band-ink, transparent);
+}

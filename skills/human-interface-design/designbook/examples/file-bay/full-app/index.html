@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>File Bay — Finder</title>
+  <link rel="stylesheet" href="../../../../library/workspace/toolbar.css">
+  <link rel="stylesheet" href="finder.css">
+  <link rel="stylesheet" href="nav.css">
+  <link rel="stylesheet" href="inspect.css">
+  <link rel="stylesheet" href="operations.css">
+</head>
+<body>
+  <svg class="shell-symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="shell-chevron-left" viewBox="0 0 20 20"><path d="m12 4.5-5.5 5.5 5.5 5.5"/></symbol>
+      <symbol id="shell-chevron-right" viewBox="0 0 20 20"><path d="m8 4.5 5.5 5.5L8 15.5"/></symbol>
+      <symbol id="shell-chevron-down" viewBox="0 0 12 12"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></symbol>
+      <symbol id="shell-view" viewBox="0 0 20 20"><rect x="3" y="3" width="5.5" height="5.5" rx="1"/><rect x="11.5" y="3" width="5.5" height="5.5" rx="1"/><rect x="3" y="11.5" width="5.5" height="5.5" rx="1"/><rect x="11.5" y="11.5" width="5.5" height="5.5" rx="1"/></symbol>
+      <symbol id="shell-group" viewBox="0 0 20 20"><path d="M2 3h16m-16 8h16"/><rect x="2" y="5.25" width="3.5" height="3.5" rx=".65"/><rect x="8.25" y="5.25" width="3.5" height="3.5" rx=".65"/><rect x="14.5" y="5.25" width="3.5" height="3.5" rx=".65"/><rect x="2" y="13.25" width="3.5" height="3.5" rx=".65"/><rect x="8.25" y="13.25" width="3.5" height="3.5" rx=".65"/><rect x="14.5" y="13.25" width="3.5" height="3.5" rx=".65"/></symbol>
+      <symbol id="shell-share" viewBox="0 0 20 20"><path d="M6.5 7H5A2 2 0 0 0 3 9v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-1.5M10 13V2m-3 3 3-3 3 3"/></symbol>
+      <symbol id="shell-tag" viewBox="0 0 20 20"><path d="M17.4 2.7h-6a1.7 1.7 0 0 0-1.2.5l-7.7 7.6a1.65 1.65 0 0 0 0 2.3l4.3 4.4c.64.65 1.7.66 2.35.02l7.75-7.66a1.7 1.7 0 0 0 .5-1.2z"/><circle cx="13.7" cy="6.35" r=".85"/></symbol>
+      <symbol id="shell-more" viewBox="0 0 20 20"><circle cx="4" cy="10" r="1.4"/><circle cx="10" cy="10" r="1.4"/><circle cx="16" cy="10" r="1.4"/></symbol>
+      <symbol id="shell-preview" viewBox="0 0 20 20"><rect x="2" y="3.3" width="16" height="13.4" rx="2"/><path d="M12 3.5v13m2-9h2m-2 2.6h2m-2 2.6h1"/></symbol>
+      <symbol id="shell-search" viewBox="0 0 20 20"><circle cx="8.5" cy="8.5" r="5"/><path d="m12.3 12.3 4.25 4.25"/></symbol>
+      <symbol id="shell-close" viewBox="0 0 14 14"><path d="m4 4 6 6m0-6-6 6"/></symbol>
+      <symbol id="shell-minimize" viewBox="0 0 14 14"><path d="M3 7h8"/></symbol>
+      <symbol id="shell-zoom" viewBox="0 0 14 14"><path d="M3.5 10.5v-7h7m0 0L8 6m2.5-2.5V7m0-3.5H7"/></symbol>
+    </defs>
+  </svg>
+  <div class="finder-shell">
+    <nav class="finder-menubar" aria-label="Finder menu bar">
+      <button type="button" data-menu="Finder">Finder</button>
+      <button type="button" data-menu="File">File</button>
+      <button type="button" data-menu="Edit">Edit</button>
+      <button type="button" data-menu="View">View</button>
+      <button type="button" data-menu="Go">Go</button>
+      <button type="button" data-menu="Window">Window</button>
+      <button type="button" data-menu="Help">Help</button>
+    </nav>
+    <main class="finder-window" aria-label="File Bay Finder window">
+      <div class="finder-sidebar-frame">
+        <div class="finder-window-controls" role="group" aria-label="Window controls">
+          <button class="traffic traffic-close" type="button" data-cmd="close-window" title="Close window" aria-label="Close window"><svg class="shell-icon" aria-hidden="true"><use href="#shell-close"/></svg></button>
+          <button class="traffic traffic-minimize" type="button" data-cmd="minimize-window" title="Minimize window" aria-label="Minimize window"><svg class="shell-icon" aria-hidden="true"><use href="#shell-minimize"/></svg></button>
+          <button class="traffic traffic-zoom" type="button" data-cmd="zoom-window" title="Zoom window" aria-label="Zoom window"><svg class="shell-icon" aria-hidden="true"><use href="#shell-zoom"/></svg></button>
+        </div>
+        <nav id="sidebar" class="finder-sidebar" aria-label="Finder destinations"></nav>
+      </div>
+      <header class="finder-toolbar hid-toolbar" aria-label="Finder toolbar">
+        <div class="finder-tool-group finder-history hid-toolbar" role="group" aria-label="History">
+          <button class="finder-tool" type="button" data-cmd="back" title="Back" aria-label="Back"><svg class="shell-icon" aria-hidden="true"><use href="#shell-chevron-left"/></svg></button>
+          <button class="finder-tool" type="button" data-cmd="forward" title="Forward" aria-label="Forward"><svg class="shell-icon" aria-hidden="true"><use href="#shell-chevron-right"/></svg></button>
+        </div>
+        <h1 id="location-title" class="finder-location"></h1>
+        <div class="finder-tool-group finder-arrange hid-toolbar" role="group" aria-label="View and grouping">
+          <button class="finder-tool finder-tool-disclosure" type="button" data-cmd="view-menu" title="View as" aria-label="View as" aria-haspopup="true"><svg class="shell-icon" aria-hidden="true"><use href="#shell-view"/></svg><svg class="shell-chevron" aria-hidden="true"><use href="#shell-chevron-down"/></svg></button>
+          <button class="finder-tool finder-tool-disclosure" type="button" data-cmd="group-menu" title="Group items" aria-label="Group items" aria-haspopup="true"><svg class="shell-icon" aria-hidden="true"><use href="#shell-group"/></svg><svg class="shell-chevron" aria-hidden="true"><use href="#shell-chevron-down"/></svg></button>
+        </div>
+        <div class="finder-tool-group finder-file-actions hid-toolbar" role="group" aria-label="File actions">
+          <button class="finder-tool finder-secondary" type="button" data-cmd="share" title="Share" aria-label="Share"><svg class="shell-icon" aria-hidden="true"><use href="#shell-share"/></svg></button>
+          <button class="finder-tool finder-secondary" type="button" data-cmd="tags" title="Tags" aria-label="Tags"><svg class="shell-icon" aria-hidden="true"><use href="#shell-tag"/></svg></button>
+          <button class="finder-tool" type="button" data-cmd="actions" title="Actions" aria-label="Actions" aria-haspopup="true"><svg class="shell-icon shell-more" aria-hidden="true"><use href="#shell-more"/></svg></button>
+          <button class="finder-tool" type="button" data-cmd="preview" title="Preview pane" aria-label="Preview pane" aria-controls="preview"><svg class="shell-icon" aria-hidden="true"><use href="#shell-preview"/></svg></button>
+        </div>
+        <div class="finder-tool-group finder-search hid-toolbar" role="search" aria-label="Search files">
+          <button class="finder-tool" type="button" data-cmd="search" title="Search" aria-label="Search" aria-controls="search-input"><svg class="shell-icon" aria-hidden="true"><use href="#shell-search"/></svg></button>
+          <input id="search-input" type="search" aria-label="Search files" placeholder="Search" autocomplete="off" spellcheck="false">
+        </div>
+      </header>
+      <div id="tabs" class="finder-tabs" aria-label="Finder tabs"></div>
+      <section id="search-options" class="finder-search-options" aria-label="Search scope and criteria"></section>
+      <div class="finder-workspace">
+        <section id="content" class="finder-content" aria-label="Files"></section>
+        <aside id="preview" class="finder-preview" aria-label="Preview" hidden></aside>
+      </div>
+      <nav id="pathbar" class="finder-pathbar" aria-label="Path Bar"></nav>
+      <p id="status" class="finder-status" role="status"></p>
+    </main>
+    <div id="floating" class="finder-floating"></div>
+  </div>
+  <script src="objects.js"></script>
+  <script src="navigation.js"></script>
+  <script src="../../../../library/workspace/panes.js"></script>
+  <script src="inspection.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

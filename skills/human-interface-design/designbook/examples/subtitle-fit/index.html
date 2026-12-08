@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Last Ferry.srt — Subtitle Edit</title>
+  <link rel="stylesheet" href="../../../library/media/caption-picture.css">
+  <link rel="stylesheet" href="subtitle.css">
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-new" viewBox="0 0 24 24"><path d="M7 10V3h8l5 5v13h-8m3-18v6h5"/><circle cx="7" cy="17" r="5"/><path d="M4.5 17h5M7 14.5v5"/></symbol>
+  <symbol id="i-open" viewBox="0 0 24 24"><path d="M2.5 20V6h6l2 2h10v3M2.5 20l3-9h16l-3 9z"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M4 3h13l3 3v15H4zM7 3v7h9V3M7 21v-7h10v7m-4-16v3"/></symbol>
+  <symbol id="i-find" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.2 15.2 5 5"/></symbol>
+  <symbol id="i-replace" viewBox="0 0 24 24"><path d="M21 8a9 9 0 0 0-15-3L3 8m0-5v5h5m-5 8a9 9 0 0 0 15 3l3-3m0 5v-5h-5"/></symbol>
+  <symbol id="i-fix" viewBox="0 0 24 24"><path d="M3 5h18M3 9h15M3 13h8m-8 4h7"/><circle cx="17" cy="16.5" r="5"/><path d="m14.8 16.3 1.4 1.5 2.8-3"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><path d="m10 2-1 3-2 1-3-.4-2 3.4 2 2v2l-2 2 2 3.4 3-.4 2 1 1 3h4l1-3 2-1 3 .4 2-3.4-2-2v-2l2-2-2-3.4-3 .4-2-1-1-3z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 5 3 11l6 5M3 11h12a5 5 0 0 1 0 10"/></symbol>
+  <symbol id="i-redo" viewBox="0 0 24 24"><path d="m15 5 6 6-6 5m6-5H9a5 5 0 0 0 0 10"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="m7 4 13 8-13 8Z" fill="currentColor"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 5v14m10-14v14" stroke-width="4"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><path d="M6 6h12v12H6Z" fill="currentColor"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="m5 6 9 6-9 6Z" fill="currentColor"/><path d="M18 5v14"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="m19 6-9 6 9 6Z" fill="currentColor"/><path d="M6 5v14"/></symbol>
+  <symbol id="i-chevron-up" viewBox="0 0 16 16"><path d="m4 10 4-4 4 4"/></symbol>
+  <symbol id="i-end" viewBox="0 0 24 24"><path d="M5 12h13m-4-4 4 4-4 4M21 5v14"/></symbol>
+  <symbol id="i-start" viewBox="0 0 24 24"><path d="M19 12H6m4-4-4 4 4 4M3 5v14"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M2 12h20M12 2v20"/><circle cx="12" cy="12" r="7"/></symbol>
+  <symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 10h4l5-5v14l-5-5H4zm13-2a6 6 0 0 1 0 8m2-11a10 10 0 0 1 0 14"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 5 2c-1 1-2 1-2 3m0 3v1"/></symbol>
+  <symbol id="i-layout" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 15h18M12 4v11"/></symbol>
+</svg>
+
+<main>
+  <header class="title" id="documentTitle">Last Ferry.srt — Subtitle Edit</header>
+  <nav class="menu" aria-label="Application menu">
+    <details>
+      <summary>File</summary>
+      <div class="menu-popup">
+        <button id="newDocument" type="button">New</button>
+        <button id="openFile" type="button">Open subtitle…</button>
+        <button id="saveFile" type="button">Save</button>
+        <button data-command="compare-files" type="button">Compare…</button>
+        <hr>
+        <div class="menu-label" id="recentLabel">Recent files</div>
+        <div id="recent" class="recent" role="group" aria-labelledby="recentLabel"></div>
+      </div>
+    </details>
+    <details>
+      <summary>Edit</summary>
+      <div class="menu-popup">
+        <button data-undo type="button">Undo <kbd>Ctrl/⌘ Z</kbd></button>
+        <button id="redo" data-redo type="button">Redo</button>
+        <hr>
+        <button data-command="find" type="button">Find…</button>
+        <button data-command="find-next" type="button">Find next <kbd>F3</kbd></button>
+        <button data-command="find-previous" type="button">Find previous <kbd>⇧ F3</kbd></button>
+        <button data-command="replace" type="button">Replace…</button>
+        <button data-command="source-view" type="button">Source view… <kbd>F2</kbd></button>
+        <hr>
+        <button id="insert" type="button">Insert subtitle after selected line</button>
+        <button id="remove" type="button">Delete selected subtitle</button>
+        <button data-command="merge" type="button">Merge with adjacent subtitle…</button>
+        <button data-command="split" type="button">Split selected subtitle…</button>
+        <button data-command="style" type="button">Style…</button>
+      </div>
+    </details>
+    <details>
+      <summary>Tools</summary>
+      <div class="menu-popup">
+        <button data-command="fix-common-errors" type="button">Fix common errors…</button>
+        <button data-command="change-casing" type="button">Change casing…</button>
+        <button data-command="sort" type="button">Sort subtitles…</button>
+        <hr>
+        <button data-command="batch-convert" type="button">Batch convert…</button>
+      </div>
+    </details>
+    <details>
+      <summary>Spell check</summary>
+      <div class="menu-popup"><button data-command="spell-check" type="button">Spell check…</button></div>
+    </details>
+    <details>
+      <summary>Video</summary>
+      <div class="menu-popup">
+        <button id="openVideo" type="button">Open video file…</button>
+        <button id="closeVideo" type="button">Close video file</button>
+        <hr>
+        <button data-command="go-to-timecode" type="button">Go to video position…</button>
+      </div>
+    </details>
+    <details class="menu-end">
+      <summary>Synchronization</summary>
+      <div class="menu-popup">
+        <button data-command="adjust-all-times" type="button">Adjust all times…</button>
+        <button data-command="visual-sync" type="button">Visual sync…</button>
+        <button data-command="point-sync" type="button">Point sync…</button>
+      </div>
+    </details>
+    <details class="menu-end">
+      <summary>Translate</summary>
+      <div class="menu-popup"><button data-command="copy-paste-translate" type="button">Copy / paste translate…</button></div>
+    </details>
+    <details class="menu-end">
+      <summary>Options</summary>
+      <div class="menu-popup">
+        <button data-command="preferences" type="button">Settings…</button>
+        <button id="toggleWave" type="button">Show / hide audio visualizer</button>
+      </div>
+    </details>
+    <details id="help" class="menu-end">
+      <summary>Help</summary>
+      <div class="menu-popup guide">
+        <strong>Time cue 2 to the shot change.</strong>
+        <p>At 24 fps, drag cue 2’s red end to 00:00:04,000, or focus the end and press End. Frame 95 should show cue 2; frame 96 should switch to cue 3. With Auto-select off, the blue row stays on cue 2.</p>
+        <p>Escape cancels a drag. Undo restores a committed trim. Use Apply to commit draft text and times before saving.</p>
+      </div>
+    </details>
+  </nav>
+
+  <div class="toolbar" aria-label="Editor toolbar">
+    <div class="tool-group">
+      <button class="icon outline" id="toolbarNew" type="button" aria-label="New subtitle" title="New subtitle"><svg aria-hidden="true"><use href="#i-new"/></svg></button>
+      <button class="icon outline" id="toolbarOpen" type="button" aria-label="Open subtitle" title="Open subtitle"><svg aria-hidden="true"><use href="#i-open"/></svg></button>
+      <button class="icon outline" id="toolbarSave" type="button" aria-label="Save subtitle" title="Save subtitle"><svg aria-hidden="true"><use href="#i-save"/></svg></button>
+    </div>
+    <div class="tool-group">
+      <button class="icon outline" data-command="find" type="button" aria-label="Find" title="Find"><svg aria-hidden="true"><use href="#i-find"/></svg></button>
+      <button class="icon outline" data-command="replace" type="button" aria-label="Replace" title="Replace"><svg aria-hidden="true"><use href="#i-replace"/></svg></button>
+    </div>
+    <div class="tool-group">
+      <button class="icon outline" data-command="fix-common-errors" type="button" aria-label="Fix common errors" title="Fix common errors"><svg aria-hidden="true"><use href="#i-fix"/></svg></button>
+      <button class="icon outline" data-command="preferences" type="button" aria-label="Settings" title="Settings"><svg aria-hidden="true"><use href="#i-settings"/></svg></button>
+      <button class="icon outline" data-undo type="button" aria-label="Undo" title="Undo"><svg aria-hidden="true"><use href="#i-undo"/></svg></button>
+      <button class="icon outline" data-redo type="button" aria-label="Redo" title="Redo"><svg aria-hidden="true"><use href="#i-redo"/></svg></button>
+    </div>
+    <div class="tool-group">
+      <button class="icon outline" id="locate" type="button" aria-label="Go to timing seam" title="Go to the last frame before the shot change"><svg aria-hidden="true"><use href="#i-pin"/></svg></button>
+      <button class="icon outline" id="waveFocus" type="button" aria-label="Focus selected cue end" title="Focus selected cue end"><svg aria-hidden="true"><use href="#i-layout"/></svg></button>
+      <button class="icon outline" id="helpButton" type="button" aria-label="Timing exercise help" title="Timing exercise help"><svg aria-hidden="true"><use href="#i-help"/></svg></button>
+    </div>
+    <label class="format" for="format">Format <select id="format"><option value="srt">SubRip</option></select></label>
+  </div>
+  <div id="documents" class="documents" role="group" aria-label="Open subtitles"></div>
+  <input id="subtitleFile" type="file" accept=".srt,.vtt,.ass,.ssa,.sbv,.sub" hidden>
+  <input id="videoFile" type="file" accept="video/*,.mp4,.webm,.m4v,.mov,.mkv,.ogv" hidden>
+
+  <section class="listing" aria-label="Subtitle list">
+    <table>
+      <colgroup><col class="num"><col class="time"><col class="time"><col class="dur"><col></colgroup>
+      <thead><tr><th scope="col">#</th><th scope="col">Show</th><th scope="col">Hide</th><th scope="col">Duration</th><th scope="col">Text</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </section>
+  <section class="editor" aria-label="Selected subtitle editor">
+    <div class="fields">
+      <label for="show">Show</label>
+      <div class="spinner">
+        <input id="show" spellcheck="false" inputmode="decimal">
+        <button data-adjust="in,1" type="button" aria-label="Show one frame later"><svg aria-hidden="true"><use href="#i-chevron-up"/></svg></button>
+        <button data-adjust="in,-1" type="button" aria-label="Show one frame earlier"><svg aria-hidden="true"><use href="#i-chevron-up"/></svg></button>
+      </div>
+      <label for="duration">Duration</label>
+      <div class="spinner">
+        <input id="duration" spellcheck="false" inputmode="decimal">
+        <button data-adjust="out,1" type="button" aria-label="Lengthen by one frame"><svg aria-hidden="true"><use href="#i-chevron-up"/></svg></button>
+        <button data-adjust="out,-1" type="button" aria-label="Shorten by one frame"><svg aria-hidden="true"><use href="#i-chevron-up"/></svg></button>
+      </div>
+    </div>
+    <div class="texteditor">
+      <label for="text">Text <output id="cps"></output></label>
+      <textarea id="text" spellcheck="false" aria-describedby="draftStatus"></textarea>
+      <div class="length"><output id="length"></output><output id="total"></output></div>
+    </div>
+    <div class="draft-bar">
+      <output id="draftStatus" aria-live="polite"></output>
+      <button id="discard" type="button" disabled>Discard</button>
+      <button id="apply" type="button" disabled>Apply</button>
+    </div>
+  </section>
+
+  <section class="player" aria-label="Video preview">
+    <div class="picture hid-preview-picture">
+      <canvas class="hid-preview-picture-layer" id="video" width="960" height="540" role="img" aria-label="Last Ferry video frame"></canvas>
+      <video class="hid-preview-picture-layer" id="fileVideo" playsinline preload="metadata" aria-label="Attached video" hidden></video>
+      <div id="emptyVideo" class="empty-video hid-preview-picture-layer" hidden>No video loaded</div>
+      <output id="caption" class="hid-preview-caption"></output>
+    </div>
+    <div class="media">
+      <div class="transport-buttons" role="group" aria-label="Video playback">
+        <button class="icon" id="play" type="button" aria-label="Play video" title="Play video"><svg aria-hidden="true"><use href="#i-play"/></svg></button>
+        <button class="icon" id="stop" type="button" aria-label="Stop video" title="Stop video"><svg aria-hidden="true"><use href="#i-stop"/></svg></button>
+      </div>
+      <div class="transport-buttons" role="group" aria-label="Frame stepping">
+        <button class="icon" id="prev" type="button" aria-label="Previous video frame" title="Previous video frame"><svg aria-hidden="true"><use href="#i-prev"/></svg></button>
+        <button class="icon" id="next" type="button" aria-label="Next video frame" title="Next video frame"><svg aria-hidden="true"><use href="#i-next"/></svg></button>
+      </div>
+      <input type="range" id="seek" min="0" value="95" aria-label="Video frame">
+      <label class="volume"><svg aria-hidden="true"><use href="#i-volume"/></svg><input type="range" id="volume" min="0" max="1" step="0.01" value="0.45" aria-label="Volume"></label>
+    </div>
+    <div class="clock"><output id="clock"></output><span id="mediaName">Last Ferry · 24 fps</span></div>
+  </section>
+
+  <section class="timing" aria-label="Audio visualizer">
+    <div id="waveform" aria-label="Audio waveform and subtitle ranges">
+      <canvas id="audioWave" aria-hidden="true"></canvas>
+      <div id="coverage"></div>
+      <i class="shot" title="Shot change at 00:00:04,000" aria-hidden="true"></i>
+      <i class="playhead" id="playhead" aria-hidden="true"></i>
+      <button id="startEdge" type="button" class="edge" data-bound="in" role="slider" aria-label="Selected cue start" aria-orientation="horizontal"></button>
+      <button id="endEdge" type="button" class="edge" data-bound="out" role="slider" aria-label="Selected cue end" aria-orientation="horizontal" aria-describedby="edgeHint"></button>
+      <output id="dragValue" hidden></output>
+      <output id="waveStatus" aria-live="polite"></output>
+    </div>
+    <div class="waveToolbar" aria-label="Audio visualizer controls">
+      <div class="wave-buttons">
+        <button class="icon" id="playCue" type="button" aria-label="Play selected cue" title="Play selected cue"><svg aria-hidden="true"><use href="#i-play"/></svg></button>
+        <button class="icon" id="setStart" type="button" aria-label="Set selected cue start to video position" title="Set selected cue start to video position"><svg aria-hidden="true"><use href="#i-start"/></svg></button>
+        <button class="icon" id="setEnd" type="button" aria-label="Set selected cue end to video position" title="Set selected cue end to video position (F12)"><svg aria-hidden="true"><use href="#i-end"/></svg></button>
+      </div>
+      <div class="wave-scales">
+        <label class="amplitude" title="Waveform vertical scale">↕ <input id="amplitude" type="range" min="0.5" max="2" step="0.1" value="1" aria-label="Waveform vertical scale"></label>
+        <label class="wave-zoom" title="Waveform horizontal zoom">↔ <input id="waveZoom" type="range" min="1" max="4" step="0.1" value="1" aria-label="Waveform horizontal zoom"></label>
+      </div>
+      <div class="wave-options">
+        <label class="speed">Speed <select id="speed" aria-label="Playback speed"><option value="0.5">0.5×</option><option value="1" selected>1.0×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select></label>
+        <label class="auto"><input id="auto" type="checkbox"> Auto-select</label>
+        <button id="waveDisplay" aria-controls="waveDisplayMenu" aria-expanded="false" type="button" title="Audio visualizer display (or press Shift+F10 in the visualizer)">Display ▾</button>
+        <div id="waveDisplayMenu" class="wave-menu" role="group" aria-label="Audio visualizer display" hidden>
+          <button type="button" data-wave-mode="waveform">Show only waveform</button>
+          <button type="button" data-wave-mode="spectrogram">Show only spectrogram</button>
+          <button type="button" data-wave-mode="both">Show waveform and spectrogram</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="status">
+    <button id="seam" type="button" title="Go to the last frame before the shot change">Shot change 00:00:04,000</button>
+    <output id="note" aria-live="polite"></output>
+    <output id="position"></output>
+  </footer>
+  <span id="edgeHint" class="sr">Use Left or Right Arrow to adjust one frame. Press Escape during a drag to cancel it.</span>
+</main>
+
+<dialog id="command" aria-labelledby="commandTitle">
+  <form id="commandForm" method="dialog">
+    <h2 id="commandTitle"></h2>
+    <div id="commandBody"></div>
+    <div class="dialog-buttons">
+      <button id="confirmCommand" value="apply">OK</button>
+      <button id="cancelCommand" value="cancel">Cancel</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="footage.js" defer></script>
+<script src="documents.js" defer></script>
+<script src="commands.js" defer></script>
+<script src="workflow.js" defer></script>
+<script src="../studio/app-bridge.js" defer></script>
+<script src="spectrogram.js" defer></script>
+<script src="subtitle.js" defer></script>
+</body>
+</html>

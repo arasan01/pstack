@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Type Proof</title>
+  <link rel="stylesheet" href="../../../../library/media/copyfit.css">
+  <link rel="stylesheet" href="workspace.css">
+  <link rel="stylesheet" href="assignments.css">
+  <link rel="stylesheet" href="views.css">
+  <link rel="stylesheet" href="editorial.css">
+  <link rel="stylesheet" href="proof.css">
+</head>
+<body>
+  <svg class="workspace-symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-open" viewBox="0 0 20 20"><path d="M2.5 15.5v-11h5l2 2h7.5v3M2.5 15.5l3-6h13l-2.5 6z"/></symbol>
+    <symbol id="icon-save" viewBox="0 0 20 20"><path d="M3 3.5h11l3 3v10H3zM6 3.5v5h7v-5M6 16.5v-5h8v5"/></symbol>
+    <symbol id="icon-undo" viewBox="0 0 20 20"><path d="M7 4 3 8l4 4M4 8h8a4 4 0 0 1 0 8"/></symbol>
+    <symbol id="icon-redo" viewBox="0 0 20 20"><path d="m13 4 4 4-4 4m3-4H8a4 4 0 0 0 0 8"/></symbol>
+    <symbol id="icon-page" viewBox="0 0 20 20"><path d="M5 2.5h7l3 3v12H5zM11.5 2.5v4H15M8 10h4m-4 3h4"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 20 20"><path d="m5 5 10 10M15 5 5 15"/></symbol>
+    <symbol id="icon-dock" viewBox="0 0 20 20"><rect x="3" y="4" width="14" height="12" rx=".5"/><path d="M12 4v12M14 7h1m-1 3h1m-1 3h1"/></symbol>
+    <symbol id="icon-assignments" viewBox="0 0 20 20"><path d="M3 4h3v3H3zM8.5 5.5H17M3 9h3v3H3zM8.5 10.5H17M3 14h3v3H3zM8.5 15.5H17"/></symbol>
+    <symbol id="icon-character" viewBox="0 0 20 20"><path d="M3 16 8.5 4 14 16M5 12h7m1-3h4m-2 0v7"/></symbol>
+    <symbol id="icon-notes" viewBox="0 0 20 20"><path d="M3 3.5h14v10H9l-4 3v-3H3zM6 7h8m-8 3h6"/></symbol>
+    <symbol id="icon-changes" viewBox="0 0 20 20"><path d="M4 5h8m-4-3v6m-4 6h8m1-3 2 2 3-4"/></symbol>
+  </svg>
+  <main id="type-proof" aria-label="Type Proof workbench">
+    <header class="workspace-chrome">
+      <div class="workspace-menu-strip">
+        <nav id="workspace-menus" role="menubar" aria-label="Application menu"></nav>
+      </div>
+      <div class="workspace-utility" role="group" aria-label="Quick commands">
+        <div class="workspace-command-group">
+          <button class="workspace-icon-button" type="button" data-command="file.open" aria-label="Open…" title="Open…"><svg aria-hidden="true"><use href="#icon-open"></use></svg></button>
+          <button class="workspace-icon-button" type="button" data-command="file.save" aria-label="Save Content" title="Save Content"><svg aria-hidden="true"><use href="#icon-save"></use></svg></button>
+        </div>
+        <div class="workspace-command-group">
+          <button class="workspace-icon-button" type="button" data-command="edit.undo" aria-label="Undo" title="Undo"><svg aria-hidden="true"><use href="#icon-undo"></use></svg></button>
+          <button class="workspace-icon-button" type="button" data-command="edit.redo" aria-label="Redo" title="Redo"><svg aria-hidden="true"><use href="#icon-redo"></use></svg></button>
+        </div>
+        <span id="workspace-document-name" aria-hidden="true" hidden></span>
+        <button id="workspace-toggle-dock" class="workspace-icon-button" type="button" aria-controls="workspace-dock" aria-expanded="false" aria-label="Expand panels" title="Expand panels"><svg aria-hidden="true"><use href="#icon-dock"></use></svg></button>
+      </div>
+      <div id="workspace-documents" class="workspace-documents" role="tablist" aria-label="Open documents" hidden></div>
+      <div class="workspace-modes" id="workspace-mode-strip" hidden>
+        <div id="workspace-modes" role="tablist" aria-label="Story view">
+          <button type="button" id="mode-galley" role="tab" aria-controls="workspace-view" data-command="view.galley" data-view="galley">Galley</button>
+          <button type="button" id="mode-story" role="tab" aria-controls="workspace-view" data-command="view.story" data-view="story">Story</button>
+          <button type="button" id="mode-layout" role="tab" aria-controls="workspace-view" data-command="view.layout" data-view="layout">Layout</button>
+        </div>
+        <div id="workspace-story" aria-label="Active story"></div>
+      </div>
+    </header>
+    <div class="workspace-body">
+      <div id="workspace-tools" class="workspace-tools" role="group" aria-label="Workspace tools"></div>
+      <div id="workspace-document" class="workspace-document">
+        <section id="workspace-view" tabindex="0" aria-label="Editing work area"></section>
+      </div>
+      <aside id="workspace-panels" class="workspace-panels" aria-label="Workspace panels">
+        <div id="workspace-panel-buttons" class="workspace-panel-buttons" role="group" aria-label="Choose a panel"></div>
+        <section id="workspace-dock" hidden>
+          <header class="workspace-dock-heading">
+            <h2 id="workspace-dock-title"></h2>
+            <button id="workspace-hide-dock" class="workspace-icon-button" type="button" aria-label="Collapse panel" title="Collapse panel"><svg aria-hidden="true"><use href="#icon-close"></use></svg></button>
+          </header>
+          <div id="workspace-panel-content"></div>
+        </section>
+      </aside>
+    </div>
+    <footer class="workspace-footer">
+      <span id="workspace-notice" role="status" aria-live="polite"></span>
+      <div id="workspace-status" class="workspace-status" aria-label="View controls and copyfit"></div>
+    </footer>
+  </main>
+  <script src="model.js"></script>
+  <script src="app.js"></script>
+  <script src="assignments.js"></script>
+  <script src="views.js"></script>
+  <script src="editorial.js"></script>
+  <script src="proof.js"></script>
+  <script>TypeProof.boot();</script>
+</body>
+</html>

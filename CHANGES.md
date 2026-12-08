@@ -2,6 +2,11 @@
 
 This file is the release changelog, with one `## <version> - <title>` entry per release, newest first.
 
+## 0.11.4 - reuse Studio work areas in interface designs
+
+- Added `/skill:human-interface-design` for designing and reviewing interfaces. Start with a working example that matches the task, then adapt it to the target platform. The skill covers color, typography, and layout across desktop, mobile, web, TV, OBS, and DAW interfaces.
+- Studio examples and controls can be copied from a local shadcn registry. Keep the registry on disk and copy any required preview media separately. The release includes updated examples and a check for comparing retained work areas before and after adaptation.
+
 ## 0.11.3 - fix model configuration
 
 - change agents selection role

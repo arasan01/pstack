@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Media components · Human Interface Design</title>
+<link rel="stylesheet" href="compare.css">
+<link rel="stylesheet" href="caption-picture.css">
+<link rel="stylesheet" href="copyfit.css">
+<link rel="stylesheet" href="timeline.css">
+<link rel="stylesheet" href="meter.css">
+<link rel="stylesheet" href="fader.css">
+<link rel="stylesheet" href="tv-shelf.css">
+<script src="tv-shelf.js" defer></script>
+<style>
+  * { box-sizing: border-box; }
+  :root { background: #eceee9; color: #142221; font: 16px/1.5 system-ui, sans-serif; }
+  body { max-width: 76rem; margin: auto; padding: clamp(16px, 4vw, 56px); }
+  a { color: #174d4c; text-underline-offset: 3px; }
+  h1 { font-size: clamp(38px, 6vw, 66px); line-height: 1; letter-spacing: -.05em; margin: 12px 0; }
+  h2 { margin: 0 0 8px; font-size: 26px; line-height: 1.2; }
+  p { margin: 8px 0; }
+  nav { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 20px 0 28px; }
+  section { border-top: 1px solid #a5b3ab; padding: 22px 0; }
+  article { padding: 20px; min-width: 0; border: 1px solid #c1ccc3; border-radius: 7px; background: #f9faf5; }
+  article h3 { margin: 0 0 8px; font-size: 20px; }
+  .parts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 12px; }
+  .demo { display: grid; align-content: start; gap: 8px; margin: 14px 0; }
+  .demo input { vertical-align: middle; }
+  details { padding-top: 8px; }
+  summary { cursor: pointer; font-weight: 600; }
+  pre { overflow: auto; padding: 12px; background: #e8eee8; font-size: 12px; }
+  iframe { width: 100%; height: 560px; border: 1px solid #394640; border-radius: 6px; background: #14191a; }
+  #linked-clip-edit iframe { min-height: 622px; }
+  button { font: inherit; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Media components</h1>
+  <p>Copy the markup and the linked files for the parts you use. The examples below run without a server, package, or build step.</p>
+  <nav aria-label="On this page"><a href="#transfer-bench">Tape transfer bench</a><a href="#live-switching">Live switching and routing</a><a href="#linked-clip-edit">Insert a linked clip</a><a href="#subtitle-boundaries">Trim a subtitle at a cut</a><a href="#animation-reference-frames">Compare animation references</a><a href="#components">Components</a><a href="#source-apps">Source apps</a></nav>
+</header>
+<main>
+<section id="transfer-bench">
+  <h2>Tape transfer bench</h2>
+  <p>Play or scrub Reel 4. Compare the restored picture and change monitor gain without affecting playback position. <strong>Reset</strong> restores the original comparison, gain, position, and held peaks. The meter uses simulated signals and emits no sound.</p>
+  <p><a href="transfer-bench.html">Open the bench on its own</a> · <a href="transfer-bench.html" download>Copy the complete HTML</a></p>
+  <p>Place <a href="compare.css">compare.css</a>, <a href="timeline.css">timeline.css</a>, <a href="meter.css">meter.css</a>, and <a href="fader.css">fader.css</a> beside <code>transfer-bench.html</code>. The HTML includes the art and the bench's playback and reset logic. Open the HTML file in your browser.</p>
+  <iframe title="Reel 4 tape transfer bench" src="transfer-bench.html"></iframe>
+</section>
+<section id="live-switching">
+  <h2>Live switching and routing</h2>
+  <p>Try picture switching and audio routing in their original workspaces. Each copy runs on its own from <code>file://</code>.</p>
+  <article>
+    <h3>Cut from Preview to Program in Cue Desk</h3>
+    <p>Select Framing Check in Scenes. Program stays on Color Bars until you choose <strong>Cut</strong>. Undo does not reverse a Cut. The previous Program becomes Preview, so cut again to take that scene back to Program.</p>
+    <p><a href="../../designbook/examples/cue-desk/experience/index.html">Open Cue Desk on its own</a> · <a href="../../designbook/examples/index.html#app=cue-desk">Open Cue Desk in Studio</a></p>
+    <details>
+      <summary>Copy Cue Desk and its dependencies</summary>
+      <p>Keep these files under <code>designbook/examples/cue-desk/experience/</code> in your copy:</p>
+      <ul>
+        <li><a href="../../designbook/examples/cue-desk/experience/index.html">index.html</a></li>
+        <li><a href="../../designbook/examples/cue-desk/experience/experience.css">experience.css</a></li>
+        <li><a href="../../designbook/examples/cue-desk/experience/fixture.js">fixture.js</a></li>
+        <li><a href="../../designbook/examples/cue-desk/experience/program-canvas.js">program-canvas.js</a></li>
+        <li><a href="../../designbook/examples/cue-desk/experience/program-audio.js">program-audio.js</a></li>
+        <li><a href="../../designbook/examples/cue-desk/experience/composition.js">composition.js</a></li>
+        <li><a href="../../designbook/examples/cue-desk/experience/operations.js">operations.js</a></li>
+        <li><a href="../../designbook/examples/cue-desk/experience/experience.js">experience.js</a></li>
+      </ul>
+      <p>Also copy <a href="../../designbook/examples/studio/app-bridge.js">designbook/examples/studio/app-bridge.js</a>, <a href="meter.css">library/media/meter.css</a>, and <a href="fader.css">library/media/fader.css</a> to the same paths under your copy's root. Open <code>designbook/examples/cue-desk/experience/index.html</code>.</p>
+      <p>To adapt the scenes, edit <code>fixture.js</code>. The scene selection and Program transition state belong to <code>experience.js</code>.</p>
+    </details>
+    <iframe title="Cue Desk picture switching" src="../../designbook/examples/cue-desk/experience/index.html" loading="lazy"></iframe>
+  </article>
+  <article>
+    <h3>Disconnect only the Music send to Broadcast in Monitor Mix</h3>
+    <p>Start song playback and open the Mixer (F9). Select Music and disconnect its Broadcast send. Music still feeds Master, and Speech still feeds Broadcast. Use the same send switch to reconnect Music to Broadcast.</p>
+    <p><a href="../../designbook/examples/monitor-mix/experience/index.html">Open Monitor Mix on its own</a> · <a href="../../designbook/examples/index.html#app=monitor-mix">Open Monitor Mix in Studio</a></p>
+    <details>
+      <summary>Copy Monitor Mix and its dependencies</summary>
+      <p>Keep these files under <code>designbook/examples/monitor-mix/experience/</code> in your copy:</p>
+      <ul>
+        <li><a href="../../designbook/examples/monitor-mix/experience/index.html">index.html</a></li>
+        <li><a href="../../designbook/examples/monitor-mix/experience/desktop.css">desktop.css</a></li>
+        <li><a href="../../designbook/examples/monitor-mix/experience/experience-library.css">experience-library.css</a></li>
+        <li><a href="../../designbook/examples/monitor-mix/experience/experience-arrange.css">experience-arrange.css</a></li>
+        <li><a href="../../designbook/examples/monitor-mix/experience/experience-mixer.css">experience-mixer.css</a></li>
+        <li><a href="../../designbook/examples/monitor-mix/experience/experience-record.css">experience-record.css</a></li>
+        <li><a href="../../designbook/examples/monitor-mix/experience/experience-project-files.css">experience-project-files.css</a></li>
+        <li><a href="../../designbook/examples/monitor-mix/experience/experience-audio-settings.css">experience-audio-settings.css</a></li>
+        <li><a href="../../designbook/examples/monitor-mix/experience/experience-speech.js">experience-speech.js</a></li>
+        <li><a href="../../designbook/examples/monitor-mix/experience/experience-audio.js">experience-audio.js</a></li>
+        <li><a href="../../designbook/examples/monitor-mix/experience/experience-library.js">experience-library.js</a></li>
+        <li><a href="../../designbook/examples/monitor-mix/experience/experience-arrange.js">experience-arrange.js</a></li>
+        <li><a href="../../designbook/examples/monitor-mix/experience/experience-mixer.js">experience-mixer.js</a></li>
+        <li><a href="../../designbook/examples/monitor-mix/experience/experience-record.js">experience-record.js</a></li>
+        <li><a href="../../designbook/examples/monitor-mix/experience/experience-project-files.js">experience-project-files.js</a></li>
+        <li><a href="../../designbook/examples/monitor-mix/experience/experience-audio-settings.js">experience-audio-settings.js</a></li>
+        <li><a href="../../designbook/examples/monitor-mix/experience/project.js">project.js</a></li>
+        <li><a href="../../designbook/examples/monitor-mix/experience/desktop.js">desktop.js</a></li>
+      </ul>
+      <p>Also copy <a href="../../designbook/examples/studio/app-bridge.js">designbook/examples/studio/app-bridge.js</a>, <a href="meter.css">library/media/meter.css</a>, and <a href="fader.css">library/media/fader.css</a> to the same paths under your copy's root. Open <code>designbook/examples/monitor-mix/experience/index.html</code>.</p>
+      <p>To adapt the tracks or default sends, edit <code>project.js</code>. <code>desktop.js</code> owns project history, and <code>experience-audio.js</code> applies sends to the audio graph.</p>
+    </details>
+    <iframe title="Monitor Mix audio routing" src="../../designbook/examples/monitor-mix/experience/index.html" loading="lazy"></iframe>
+  </article>
+</section>
+
+<section id="linked-clip-edit">
+  <h2>Insert a linked clip in Cut Room</h2>
+  <ol>
+    <li>Open <strong>Media</strong>. Select <strong>River Approach</strong> in Media Storage and check its picture in the Source Viewer. Focus the <strong>Source position</strong> slider and use the arrow keys for single frames. Set <strong>Mark In</strong> at <code>00:00:00:20</code> and <strong>Mark Out</strong> at <code>00:00:01:19</code>. Choose <strong>Import to Media Pool</strong> to add the source reference with its marks.</li>
+    <li>Open <strong>Edit</strong> and select <strong>Short Promo</strong>. Check that Source still shows the 24-frame range and the Timeline Viewer shows Viaduct at <code>01:00:01:04</code>. Choose <strong>Insert</strong>. At the same timeline timecode, the picture changes to River Approach. The V1 picture and A1 location audio appear as a selected pair. The timeline grows from <code>00:05:04</code> to <code>00:06:04</code>.</li>
+    <li>Choose <strong>Next timeline frame</strong> to see the tram move at <code>01:00:01:05</code>. Step back one frame and choose <strong>Undo</strong>. Both inserted clips disappear, and Viaduct and the original timeline length return. The River Approach marks remain ready for another insert.</li>
+  </ol>
+  <p><a href="../../designbook/examples/cut-room/index.html" target="_blank" rel="noopener">Open Cut Room in a new tab</a></p>
+  <details>
+    <summary>Copy Cut Room and its dependencies</summary>
+    <p>Keep these files under <code>designbook/examples/cut-room/</code>:</p>
+    <ul>
+      <li><a href="../../designbook/examples/cut-room/index.html">index.html</a></li>
+      <li><a href="../../designbook/examples/cut-room/shell.css">shell.css</a>, <a href="../../designbook/examples/cut-room/media-page.css">media-page.css</a>, <a href="../../designbook/examples/cut-room/photo-page.css">photo-page.css</a>, <a href="../../designbook/examples/cut-room/cut-page.css">cut-page.css</a>, <a href="../../designbook/examples/cut-room/edit.css">edit.css</a>, <a href="../../designbook/examples/cut-room/picture-pages.css">picture-pages.css</a>, <a href="../../designbook/examples/cut-room/fairlight.css">fairlight.css</a>, <a href="../../designbook/examples/cut-room/deliver.css">deliver.css</a></li>
+      <li><a href="../../designbook/examples/cut-room/media.js">media.js</a>, <a href="../../designbook/examples/cut-room/project.js">project.js</a>, <a href="../../designbook/examples/cut-room/renderer.js">renderer.js</a>, <a href="../../designbook/examples/cut-room/shell.js">shell.js</a>, <a href="../../designbook/examples/cut-room/media-page.js">media-page.js</a>, <a href="../../designbook/examples/cut-room/photo-page.js">photo-page.js</a>, <a href="../../designbook/examples/cut-room/cut-page.js">cut-page.js</a>, <a href="../../designbook/examples/cut-room/editor.js">editor.js</a>, <a href="../../designbook/examples/cut-room/picture-pages.js">picture-pages.js</a>, <a href="../../designbook/examples/cut-room/fairlight.js">fairlight.js</a>, <a href="../../designbook/examples/cut-room/deliver.js">deliver.js</a></li>
+    </ul>
+    <p>Also copy <a href="../../designbook/examples/studio/app-bridge.js">designbook/examples/studio/app-bridge.js</a> and <a href="timeline.css">library/media/timeline.css</a> to the same paths under your copy's root. Open <code>designbook/examples/cut-room/index.html</code> with <code>file://</code>.</p>
+    <p>Change the clip inventory and starting timelines in <code>project.js</code>. That file also owns the marked range, <code>insert()</code>, and timeline history. Trace the controls through <code>media-page.js</code> and <code>editor.js</code>. The sample pictures come from <code>media.js</code> and the timeline audio from <code>renderer.js</code>. You do not need any separate footage or audio files.</p>
+  </details>
+  <iframe title="Cut Room linked clip editing" src="../../designbook/examples/cut-room/index.html" loading="lazy"></iframe>
+</section>
+
+<section id="subtitle-boundaries">
+  <h2>Trim a subtitle at a cut in Subtitle Fit</h2>
+  <ol>
+    <li>In <strong>Last Ferry.srt</strong>, select subtitle 2, <strong>[Engine rises]</strong>. Leave <strong>Auto-select</strong> off. Choose <strong>Shot change 00:00:04,000</strong> to go to <code>F095</code>. Open <strong>Display</strong> below the audio visualizer and choose <strong>Show waveform and spectrogram</strong>.</li>
+    <li>Choose <strong>Focus selected cue end</strong> in the top toolbar, then press <kbd>End</kbd>. The <strong>Hide</strong> time becomes <code>00:00:04,000</code>. At frame <code>F095</code>, the picture shows <strong>[Engine rises]</strong>.</li>
+    <li>Choose <strong>Next video frame</strong>. At <code>F096</code>, the caption becomes <strong>[Latch clicks]</strong>, but subtitle 2 stays selected in the list and editor. To check the output, choose <strong>Save subtitle</strong> and open the downloaded <code>Last Ferry.srt</code>. Cue 2 ends at <code>00:00:04,000</code>, where cue 3 starts.</li>
+    <li>Choose <strong>Undo</strong> in the toolbar. The <strong>Hide</strong> time returns to <code>00:00:03,500</code>. The player returns to <code>F095</code> without a caption, and focus returns to the end handle.</li>
+  </ol>
+  <p><a href="../../designbook/examples/subtitle-fit/index.html" target="_blank" rel="noopener">Open Subtitle Fit in a new tab</a></p>
+  <details>
+    <summary>Copy Subtitle Fit and its dependencies</summary>
+    <p>Keep these files under <code>designbook/examples/subtitle-fit/</code>:</p>
+    <ul>
+      <li><a href="../../designbook/examples/subtitle-fit/index.html">index.html</a>, <a href="../../designbook/examples/subtitle-fit/subtitle.css">subtitle.css</a></li>
+      <li><a href="../../designbook/examples/subtitle-fit/footage.js">footage.js</a>, <a href="../../designbook/examples/subtitle-fit/documents.js">documents.js</a>, <a href="../../designbook/examples/subtitle-fit/commands.js">commands.js</a>, <a href="../../designbook/examples/subtitle-fit/workflow.js">workflow.js</a>, <a href="../../designbook/examples/subtitle-fit/spectrogram.js">spectrogram.js</a>, <a href="../../designbook/examples/subtitle-fit/subtitle.js">subtitle.js</a></li>
+    </ul>
+    <p>Also copy <a href="../../designbook/examples/studio/app-bridge.js">designbook/examples/studio/app-bridge.js</a> and <a href="caption-picture.css">library/media/caption-picture.css</a>. Save the <a href="../../designbook/examples/studio/media/subtitle-fit-sequence.mp4" download>North Gate video</a> as <code>designbook/examples/studio/media/subtitle-fit-sequence.mp4</code>. This second sample uses the bundled MP4. Open <code>designbook/examples/subtitle-fit/index.html</code> with <code>file://</code>.</p>
+    <p>Change the sample cues or attached media in <code>documents.js</code>. Last Ferry's picture and sound come from <code>footage.js</code>. In <code>subtitle.js</code>, follow <code>setBoundary()</code> for the trim, <code>jump()</code> for frame navigation, and <code>navigateHistory()</code> for Undo and focus restoration. Find local file output in <code>documents.js</code>.</p>
+  </details>
+  <iframe title="Subtitle Fit frame boundary editing" src="../../designbook/examples/subtitle-fit/index.html" loading="lazy"></iframe>
+</section>
+
+<section id="animation-reference-frames">
+  <h2>Compare references without changing a drawing in Onion View</h2>
+  <ol>
+    <li>In <strong>Default</strong>, keep <strong>Camera</strong> at frame 6. In <strong>Onion Skin</strong>, compare <strong>By Frames</strong> with <strong>By Drawings</strong>. With one reference on each side, the ghosts change from A3 at frames 5 and 7 to A2 at frame 4 and A4 at frame 8. The current drawing stays A3.</li>
+    <li>Choose the <strong>Hand-Drawn Animation</strong> workspace. In the <strong>Xsheet</strong>, select frame 6 on <strong>Tern</strong> and set <strong>Exposure</strong> to <strong>A4</strong>. Return to <strong>Default</strong> and check that the Timeline and Camera now show A4 at frame 6.</li>
+    <li>In the Timeline, select <strong>Tern</strong> at frame 6 and press <kbd>⌘Z</kbd> on Mac or <kbd>Ctrl+Z</kbd> on Windows and Linux. Frame 6 shows A3 again. The adjacent exposures, current frame, and <strong>By Drawings</strong> mode stay as they were.</li>
+  </ol>
+  <p><a href="../../designbook/examples/onion-view/index.html" target="_blank" rel="noopener">Open Onion View in a new tab</a></p>
+  <details>
+    <summary>Copy Onion View and its dependencies</summary>
+    <p>Keep these files under <code>designbook/examples/onion-view/</code>:</p>
+    <ul>
+      <li><a href="../../designbook/examples/onion-view/index.html">index.html</a></li>
+      <li><a href="../../designbook/examples/onion-view/workspace.css">workspace.css</a>, <a href="../../designbook/examples/onion-view/library.css">library.css</a>, <a href="../../designbook/examples/onion-view/art.css">art.css</a>, <a href="../../designbook/examples/onion-view/timing.css">timing.css</a>, <a href="../../designbook/examples/onion-view/output.css">output.css</a></li>
+      <li><a href="../../designbook/examples/onion-view/onion.js">onion.js</a>, <a href="../../designbook/examples/onion-view/art.js">art.js</a>, <a href="../../designbook/examples/onion-view/timing.js">timing.js</a>, <a href="../../designbook/examples/onion-view/output.js">output.js</a>, <a href="../../designbook/examples/onion-view/shell.js">shell.js</a></li>
+    </ul>
+    <p>Also copy <a href="../../designbook/examples/studio/app-bridge.js">designbook/examples/studio/app-bridge.js</a> and <a href="timeline.css">library/media/timeline.css</a> to the same paths under your copy's root. Open <code>designbook/examples/onion-view/index.html</code> with <code>file://</code>.</p>
+    <p>Replace the sample art in the SVG inside <code>index.html</code>. Change the drawing records and exposure map in <code>onion.js</code>. Its <code>sources()</code> picks reference frames without editing the scene. Follow <code>substitute()</code> in <code>timing.js</code> for exposure changes and <code>traverseHistory()</code> in <code>onion.js</code> for Undo.</p>
+  </details>
+  <iframe title="Onion View reference modes and exposure editing" src="../../designbook/examples/onion-view/index.html" loading="lazy"></iframe>
+</section>
+
+<section id="components">
+  <h2>Components</h2>
+  <div class="parts">
+    <article id="picture-comparison">
+      <h3>Picture comparison</h3>
+      <p>Two images share the same coordinates. Move the slider to reveal either exposure without moving the subject.</p>
+      <div class="demo hid-compare-preview" data-snippet>
+        <div class="hid-compare" data-comparison="split" style="height:104px;--hid-compare-position:50%" id="compare-demo" role="img" aria-label="Two exposures of the same facade">
+          <div class="hid-compare-plane">
+            <span class="hid-compare-layer hid-compare-before" style="background:repeating-linear-gradient(90deg,#383933 0 15%,#82816c 15% 22%)"></span>
+            <span class="hid-compare-layer hid-compare-after" style="background:repeating-linear-gradient(90deg,#69422c 0 15%,#dbb484 15% 22%)"></span>
+          </div>
+          <span class="hid-compare-label hid-compare-before-label">Raw</span>
+          <span class="hid-compare-label hid-compare-after-label">Graded</span>
+          <span class="hid-compare-divider" style="pointer-events:none" aria-hidden="true"></span>
+        </div>
+        <label>Split <input type="range" value="50" oninput="document.getElementById('compare-demo').style.setProperty('--hid-compare-position', this.value + '%')"></label>
+        <label class="hid-compare-light"><input type="checkbox"> Brighten graded preview</label>
+      </div>
+      <p>Copy <a href="compare.css">compare.css</a>. Replace the patterned spans with images or video. When the task needs a temporary brightness change, keep the checkbox beside the comparison and name the preview it changes. The checkbox affects only the second layer in its own comparison. Set <code>--hid-compare-light-gain</code> on the wrapper if the view needs a different gain.</p>
+    </article>
+    <article id="caption-picture">
+      <h3>Caption on picture</h3>
+      <p>Change the preview height. The caption keeps its distance from the picture edge, not the letterbox edge.</p>
+      <div class="demo" data-snippet>
+        <div id="caption-demo" class="hid-preview-picture" style="height:145px;--hid-preview-caption-size:18px">
+          <svg class="hid-preview-picture-layer" viewBox="0 0 320 180" role="img" aria-label="Snow fence at dusk">
+            <path fill="#567677" d="M0 0h320v180H0z"/><path fill="#a6b5ac" d="m0 117 58-15 124 31 138-40v87H0Z"/><path fill="none" stroke="#293837" stroke-width="4" d="m15 125 230-17m-225 9v24m40-28v23m42-26v22m42-24v20m42-23v20m42-24v21"/>
+          </svg>
+          <span class="hid-preview-caption">The snow fence ends here.</span>
+        </div>
+        <label><input type="checkbox" onchange="document.getElementById('caption-demo').style.height = this.checked ? '205px' : '145px'"> Taller preview</label>
+      </div>
+      <p>Copy <a href="caption-picture.css">caption-picture.css</a>. Set the preview size and match <code>--hid-preview-picture-ratio</code> to your picture. Your app chooses the caption text.</p>
+    </article>
+    <article id="copyfit">
+      <h3>Copyfit boundary</h3>
+      <p>The capacity label reports the amount of overflow. The divider marks the first line that will not print.</p>
+      <div class="demo" data-snippet>
+        <p><output class="hid-capacity-meter" id="copy-meter" data-capacity="over">OVER: 1 LINE</output></p>
+        <div style="padding:10px;background:#fffcf6;color:#262b2a;font-family:Georgia,serif">
+          <div>Trail register closes at dusk.</div>
+          <div class="hid-copy-boundary" id="copy-limit">End of printed lines</div>
+          <div class="hid-copy-overflow" id="copy-last">Leave a note at the gate.</div>
+        </div>
+        <label><input type="checkbox" onchange="const m = document.getElementById('copy-meter'); m.dataset.capacity = this.checked ? 'fit' : 'over'; m.value = this.checked ? 'FIT' : 'OVER: 1 LINE'; document.getElementById('copy-limit').hidden = this.checked; document.getElementById('copy-limit').style.display = this.checked ? 'none' : ''; document.getElementById('copy-last').classList.toggle('hid-copy-overflow', !this.checked)"> Allow a second line</label>
+      </div>
+      <p>Copy <a href="copyfit.css">copyfit.css</a>. Set <code>data-capacity</code> to <code>under</code>, <code>fit</code>, or <code>over</code> after composing the text. Keep the full source available even when part of it will not print.</p>
+    </article>
+    <article id="time-lanes">
+      <h3>Time lanes</h3>
+      <p>Move the playhead across two aligned lanes. The bands stay at their own positions.</p>
+      <div class="demo" data-snippet>
+        <div id="lane-demo" style="position:relative;--hid-timeline-columns:repeat(4,1fr);--hid-timeline-position:32%;padding:4px;background:#e5ede6;--hid-timeline-playhead-ink:#a24429">
+          <div class="hid-timeline-row hid-timeline-ruler"><span>0:00</span><span>0:05</span><span>0:10</span><span>0:15</span></div>
+          <div class="hid-timeline-row" style="height:24px;position:relative;border-top:1px solid #b6c5b9"><span class="hid-timeline-band" style="--hid-timeline-band-start:7%;--hid-timeline-band-width:53%;--hid-timeline-band-inset:4px;--hid-timeline-band-ink:#759889"></span></div>
+          <div class="hid-timeline-row" style="height:24px;position:relative;border-top:1px solid #b6c5b9"><span class="hid-timeline-band" style="--hid-timeline-band-start:43%;--hid-timeline-band-width:53%;--hid-timeline-band-inset:4px;--hid-timeline-band-ink:#99a77c"></span></div>
+          <div class="hid-timeline-playhead" aria-hidden="true"></div>
+        </div>
+        <label>Position <input type="range" value="32" oninput="document.getElementById('lane-demo').style.setProperty('--hid-timeline-position', this.value + '%')"></label>
+      </div>
+      <p>Copy <a href="timeline.css">timeline.css</a>. Set the column track list on the parent. Set the playhead position in the same coordinates as the bands.</p>
+    </article>
+    <article id="audio-controls">
+      <h3>Meter and fader</h3>
+      <p>Lower the signal. The small line holds the highest reading until you clear it. The native range responds to the arrow keys.</p>
+      <div class="demo" data-snippet>
+        <div id="level-demo" class="hid-meter-lane hid-meter-horizontal" style="height:14px;--hid-meter-level:64%;--hid-meter-held:64%" aria-hidden="true"><i class="hid-meter-live"></i><i class="hid-meter-peak"></i></div>
+        <label>Level <input id="gain-demo" class="hid-fader hid-fader-track" type="range" value="64" oninput="const s = document.getElementById('level-demo').style; s.setProperty('--hid-meter-level', this.value + '%'); s.setProperty('--hid-meter-held', Math.max(parseFloat(s.getPropertyValue('--hid-meter-held')), this.valueAsNumber) + '%')"></label>
+        <button type="button" onclick="document.getElementById('level-demo').style.setProperty('--hid-meter-held', document.getElementById('gain-demo').value + '%')">Clear peak</button>
+      </div>
+      <p>Copy <a href="meter.css">meter.css</a> for the meter or <a href="fader.css">fader.css</a> for the range. Feed live and held values separately. If your meter is the only output, provide a named text value for assistive technology.</p>
+    </article>
+    <article id="meter-overlap">
+      <h3>Fader over stereo meters</h3>
+      <p>Drag anywhere across the meter pair, or focus the range and use the arrow keys. The meters and fader share the same width.</p>
+      <div class="demo" data-snippet>
+        <div id="stereo-demo" class="hid-fader-overlap" style="display:grid;width:58px;height:110px;--hid-fader-position:56%;--hid-meter-columns:repeat(2,minmax(0,1fr));--hid-meter-gap:3px;--hid-meter-bed:#232c2f;--hid-meter-fill:#85c0a1;--hid-fader-cap-inset:8px 10px;--hid-fader-cap-height:11px">
+          <div class="hid-meter-bank" aria-hidden="true">
+            <div class="hid-meter-lane" style="--hid-meter-level:68%"><i class="hid-meter-live"></i></div>
+            <div class="hid-meter-lane" style="--hid-meter-level:49%"><i class="hid-meter-live"></i></div>
+          </div>
+          <div class="hid-fader-layer">
+            <input class="hid-fader hid-fader-vertical hid-fader-hit" aria-label="Stereo gain" type="range" value="56" style="--hid-fader-thumb:transparent;--hid-fader-thumb-border:0;--hid-fader-thumb-shadow:none" oninput="this.closest('.hid-fader-overlap').style.setProperty('--hid-fader-position', this.value + '%')">
+            <span class="hid-fader-cap" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
+      <p>Copy <a href="meter.css">meter.css</a> and <a href="fader.css">fader.css</a>. The meter lanes retain their own values when the gain cap moves. In your app, drive the meter values from the signal at the point you want to measure.</p>
+    </article>
+    <article id="tv-shelf">
+      <h3>Directional shelf</h3>
+      <p>Focus a card, then use the arrow keys. Press Enter to select. The rim moves with focus but does not change the selection.</p>
+      <div class="demo" data-snippet>
+        <section class="hid-tv-browse" aria-label="Choose a recording">
+          <div id="shelf-demo" class="hid-tv-shelf" style="position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,110px));gap:34px 12px;padding:15px 12px 36px;background:#233237;color:#fff;--hid-tv-card-width:100%;--hid-tv-card-height:56px;--hid-tv-caption-size:15px" onkeydown="moveShelf(event)" onclick="if (event.target.closest('button')) document.getElementById('shelf-choice').value = event.target.closest('button').getAttribute('aria-label')">
+            <button class="hid-tv-card" type="button" aria-label="Basalt"><span class="hid-tv-face" style="--hid-tv-art-color:#435365">Basalt</span><span class="hid-tv-caption" aria-hidden="true">Basalt</span></button>
+            <button class="hid-tv-card" type="button" aria-label="Driftwood"><span class="hid-tv-face" style="--hid-tv-art-color:#765b3d">Driftwood</span><span class="hid-tv-caption" aria-hidden="true">Driftwood</span></button>
+            <button class="hid-tv-card" type="button" aria-label="Glacier, resume at 24 seconds"><span class="hid-tv-face" style="--hid-tv-art-color:#496b71">Glacier<progress class="hid-tv-progress" aria-hidden="true" max="60" value="24"></progress></span><span class="hid-tv-caption" aria-hidden="true">Glacier · 0:24</span></button>
+            <button class="hid-tv-card" type="button" aria-label="Ridgeline"><span class="hid-tv-face" style="--hid-tv-art-color:#596849">Ridgeline</span><span class="hid-tv-caption" aria-hidden="true">Ridgeline</span></button>
+          </div>
+          <aside class="hid-tv-details" aria-label="Selection result">Selected: <output id="shelf-choice" aria-live="polite">none</output></aside>
+        </section>
+      </div>
+      <p>Copy <a href="tv-shelf.css">tv-shelf.css</a>. For remote keys, also copy <a href="tv-shelf.js">tv-shelf.js</a> and load it before calling <code>HID.media.verticalNeighbor(cards, from, step)</code>. Pass cards with the same offset parent and a step of <code>-1</code> or <code>1</code>. The helper returns a target without moving focus or activating it.</p>
+      <p>Put the shelves first in <code>hid-tv-browse</code>. Use the region's accessible name for the collection and let the shelf labels be the first visible headings. Add <code>hid-tv-details</code> beside the shelves only when the cards lack evidence or actions. At the smallest TV size, keep the choice labels and focus ring in view.</p>
+      <p>To choose among cards on another shelf, pass them and the source card's viewport center to <code>HID.media.nearestByCenter(cards, x)</code>. For managed navigation, place <code>data-hid-tv-managed</code> and <code>data-active</code> on the current shelf and <code>data-current</code> on its focused card.</p>
+      <details><summary>Copy the keyboard handler</summary><pre><code id="shelf-handler"></code></pre></details>
+    </article>
+  </div>
+</section>
+<section id="source-apps">
+  <h2>Source apps</h2>
+  <p><a href="../../designbook/examples/index.html#app=image-light">Image Light</a> · <a href="../../designbook/examples/index.html#app=subtitle-fit">Subtitle Fit</a> · <a href="../../designbook/examples/index.html#app=type-proof">Type Proof</a></p>
+  <p><a href="../../designbook/examples/index.html#app=cut-room">Cut Room</a> · <a href="../../designbook/examples/index.html#app=beat-grid">Beat Grid</a> · <a href="../../designbook/examples/index.html#app=sprite-proof">Sprite Proof</a> · <a href="../../designbook/examples/index.html#app=onion-view">Onion View</a></p>
+  <p><a href="../../designbook/examples/index.html#app=mix-booth">Mix Booth</a> · <a href="../../designbook/examples/index.html#app=cue-desk">Cue Desk</a> · <a href="../../designbook/examples/index.html#app=monitor-mix">Monitor Mix</a> · <a href="../../designbook/examples/index.html#app=orbit-tv">Orbit TV</a></p>
+</section>
+</main>
+<script>
+  function moveShelf(event) {
+    const from = event.target.closest('button');
+    if (!from) return;
+    let next;
+    switch (event.key) {
+      case 'ArrowLeft':
+      case 'ArrowRight': {
+        const sibling = event.key === 'ArrowLeft' ? from.previousElementSibling : from.nextElementSibling;
+        if (sibling?.offsetTop === from.offsetTop) next = sibling;
+        break;
+      }
+      case 'ArrowUp':
+      case 'ArrowDown':
+        next = HID.media.verticalNeighbor(event.currentTarget.children, from, event.key === 'ArrowUp' ? -1 : 1);
+        break;
+      default: return;
+    }
+    event.preventDefault();
+    next?.focus();
+  }
+  document.getElementById('shelf-handler').textContent = moveShelf.toString();
+  for (const demo of document.querySelectorAll('[data-snippet]')) {
+    const details = document.createElement('details');
+    const title = document.createElement('summary');
+    title.textContent = 'Copy the HTML';
+    const pre = document.createElement('pre');
+    const code = document.createElement('code');
+    const markup = demo.innerHTML.trimEnd();
+    const indent = markup.match(/^\n( +)/)?.[1] ?? '';
+    code.textContent = markup.split('\n').map(line => line.startsWith(indent) ? line.slice(indent.length) : line).join('\n').trim();
+    pre.append(code);
+    details.append(title, pre);
+    demo.parentNode.append(details);
+  }
+</script>
+</body>
+</html>

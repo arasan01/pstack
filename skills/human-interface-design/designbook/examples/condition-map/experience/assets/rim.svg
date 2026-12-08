@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="740" viewBox="0 0 1000 740">
+  <defs>
+    <radialGradient id="wall" cx=".32" cy=".35" r=".78"><stop stop-color="#a5a092"/><stop offset="1" stop-color="#77756e"/></radialGradient>
+    <radialGradient id="body" cx=".32" cy=".32" r=".72" gradientTransform="matrix(1 .27 -.18 1 .05 -.06)"><stop stop-color="#b19a64"/><stop offset=".32" stop-color="#9d8852"/><stop offset=".58" stop-color="#7a6940"/><stop offset=".84" stop-color="#5b4c30"/><stop offset="1" stop-color="#332c20"/></radialGradient>
+    <linearGradient id="neck"><stop stop-color="#8f7b51"/><stop offset=".25" stop-color="#b6a071"/><stop offset=".55" stop-color="#877346"/><stop offset="1" stop-color="#53432b"/></linearGradient>
+    <linearGradient id="inner" x1=".1" y1=".2" x2=".8" y2=".88"><stop stop-color="#211d15"/><stop offset=".66" stop-color="#4c3f28"/><stop offset="1" stop-color="#6d5837"/></linearGradient>
+    <filter id="glaze" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".26" numOctaves="4" seed="19"/><feColorMatrix type="saturate" values="0"/><feComposite in2="SourceAlpha" operator="in"/><feBlend in2="SourceGraphic" mode="soft-light"/></filter>
+  </defs>
+  <path fill="url(#wall)" d="M0 0h1000v740H0z"/>
+  <g transform="translate(527 366) scale(4.4) translate(-239 -274)" filter="url(#glaze)">
+    <path fill="url(#body)" d="M222 264c-6 32-4 62-24 78-41 32-81 80-92 147-11 72 25 139 74 171 44 29 98 36 138 33 54-3 117-20 151-68 36-52 41-105 23-156-19-55-55-91-94-127-15-14-14-46-15-72z"/>
+    <path fill="url(#neck)" d="M222 247c18-31 129-38 159-8l9 72q-16 22-86 22c-52 0-77-11-88-23z"/>
+    <path fill="none" stroke="#ddc48b" stroke-width="1.5" stroke-opacity=".35" d="M222 298c15 21 48 30 84 28 34-1 60-7 81-18m-169 1q20 26 90 24 56-1 81-23m-190 36c19 12 70 25 120 20 43-4 70-11 83-22"/>
+    <path fill="#a58d56" opacity=".34" d="M238 289c3 10 17 12 22 18 3 3-6 6-9 3-9-7-14-15-13-21zm31 2c1 7 0 14 7 17 4 2 9 1 8-2-2-3-9-6-10-14zm13-54 12-2 10 2-17 1z"/>
+    <ellipse cx="302" cy="250" rx="85" ry="34" transform="rotate(-3 302 250)" fill="url(#neck)"/>
+    <ellipse cx="302" cy="247" rx="71" ry="25" transform="rotate(-3 302 247)" fill="url(#inner)"/>
+    <path fill="none" stroke="#d6bd86" stroke-opacity=".74" stroke-width="2" d="M224 249c0-14 33-26 72-29 37-2 72 4 84 18m-156 18c19 24 69 29 112 20 24-5 43-14 48-24"/>
+    <path fill="#e6d6aa" d="m229 269 8 2 5-1 9 4 1 5-7 1-5-4-6 1-7-5z"/>
+    <path d="m230 270 8 2 5-1 8 4m-17 1 7-1 5 4 5-1" fill="none" stroke="#654d34" stroke-width=".45" opacity=".8"/>
+    <path d="m232 272 7 1 7 1 2 3" fill="none" stroke="#faedce" stroke-width=".75" opacity=".8"/>
+  </g>
+</svg>

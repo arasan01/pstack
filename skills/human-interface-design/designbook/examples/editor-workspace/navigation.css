@@ -1,0 +1,24 @@
+.ew-navigation { display: flex; flex-direction: column; min-height: 118px; height: 100%; color: var(--ink); font-size: 12px; }
+.ew-navigation-heading { margin: 0; padding: 5px 9px; border-bottom: 1px solid var(--edge); font-size: 12px; font-weight: 600; }
+.ew-navigation-note { margin: 0; padding: 5px 9px; color: var(--muted); }
+.ew-navigation-note:empty { display: none; }
+.ew-navigation-body { display: grid; grid-template-columns: minmax(150px, 36%) minmax(0, 1fr); flex: 1; min-height: 0; }
+.ew-navigation-tree, .ew-navigation-preview { min-height: 0; min-width: 0; overflow: auto; scrollbar-width: thin; }
+.ew-navigation-tree { border-right: 1px solid var(--edge); }
+.ew-navigation-tree summary { position: relative; padding: 4px 30px 4px 8px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; cursor: pointer; }
+.ew-navigation-tree summary > span { position: absolute; right: 8px; color: var(--muted); font-size: 11px; }
+.ew-navigation-location { display: flex; align-items: baseline; gap: 6px; width: 100%; padding: 4px 8px 4px 16px; }
+.ew-navigation-location[aria-current='true'] { background: var(--select); }
+.ew-navigation-location > span { min-width: 32px; color: var(--muted); font: 10px var(--mono); }
+.ew-navigation-location > code { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font: 11px var(--mono); }
+.ew-navigation-preview h3 { margin: 0; padding: 4px 7px; background: var(--select); color: var(--ink); font: 11px var(--mono); overflow-wrap: anywhere; }
+.ew-navigation-code { padding-top: 4px; font: 11px/1.55 var(--mono); }
+.ew-navigation-code > div { display: grid; grid-template-columns: 30px minmax(max-content, 1fr); }
+.ew-navigation-code span { padding-right: 6px; text-align: right; color: var(--muted); }
+.ew-navigation-code code { padding-right: 8px; white-space: pre; }
+.ew-navigation-hit { background: var(--select); }
+.ew-navigation-notice { position: fixed; z-index: 10; inset: auto 9px 30px auto; width: max-content; max-width: calc(100vw - 18px); padding: 7px 10px; border: 1px solid var(--edge); border-radius: 4px; background: var(--side); color: var(--ink); box-shadow: 0 5px 16px #0008; }
+@media (max-width: 620px) {
+  .ew-navigation-body { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(56px, 1fr) minmax(44px, 1fr); }
+  .ew-navigation-tree { border-right: 0; border-bottom: 1px solid var(--edge); }
+}

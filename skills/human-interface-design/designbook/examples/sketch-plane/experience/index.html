@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sketch Plane · 3D Modeling</title>
+  <link rel="stylesheet" href="../../../../library/spatial/coordinate-viewport.css">
+  <link rel="stylesheet" href="workspace.css">
+  <link rel="stylesheet" href="desk.css">
+  <link rel="stylesheet" href="paper.css">
+  <link rel="stylesheet" href="modeling-ribbon.css">
+  <style>
+    @media (max-width: 720px) {
+      .studio-embedded .quickbar {
+        flex: none;
+        min-height: 0;
+        gap: 3px;
+      }
+
+      .studio-embedded .app-mark,
+      .studio-embedded .quick-tools button {
+        height: 28px;
+      }
+
+      .studio-embedded .application-menu {
+        top: 100%;
+      }
+    }
+  </style>
+  <script>
+    if (window.parent !== window) {
+      const params = new URLSearchParams(location.search);
+      if (params.get('studio') === '1' && params.get('instance')) {
+        document.documentElement.classList.add('studio-embedded');
+      }
+    }
+  </script>
+  <script defer src="../geometry.js"></script>
+  <script defer src="drawings.js"></script>
+  <script defer src="model.js"></script>
+  <script defer src="modeling.js"></script>
+  <script defer src="modeling-ribbon.js"></script>
+  <script defer src="desk.js"></script>
+  <script defer src="../../../../library/spatial/coordinate-viewport.js"></script>
+  <script defer src="paper.js"></script>
+  <script defer src="viewport.js"></script>
+  <script defer src="../../studio/app-bridge.js"></script>
+  <script defer src="workspace.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="mark-file" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5zm9 0v5h5"/></symbol>
+    <symbol id="mark-open" viewBox="0 0 24 24"><path d="M3 19V6h8l2 3h8l-2 10zM4 19l3-8h15l-3 8"/></symbol>
+    <symbol id="mark-save" viewBox="0 0 24 24"><path d="M4 3h13l3 3v15H4zM8 3v6h8V3m-8 18v-7h8v7"/></symbol>
+    <symbol id="mark-print" viewBox="0 0 24 24"><path d="M7 8V3h10v5M6 17H3V8h18v9h-3M7 13h10v8H7zM17 10h2"/></symbol>
+    <symbol id="mark-undo" viewBox="0 0 24 24"><path d="m8 5-5 5 5 5M3 10h11a6 6 0 0 1 0 12"/></symbol>
+    <symbol id="mark-press" viewBox="0 0 36 36"><path d="m4 22 14-8 14 8-14 9zm0 0v5l14 8 14-8v-5M18 31v4" fill="#52697b"/><path d="M18 24V3m-5 5 5-5 5 5" stroke="#87c4ed" stroke-width="2.2"/></symbol>
+    <symbol id="mark-face" viewBox="0 0 36 36"><path d="m4 10 14-7 14 7v15l-14 8-14-8zm0 0 14 8 14-8m-14 8v15"/><path d="m6 13 10 6v10L6 23z" fill="#78bad7"/></symbol>
+    <symbol id="mark-layer" viewBox="0 0 36 36"><path d="M3 12 18 4l15 8-15 8zm0 6 15 8 15-8M3 24l15 8 15-8" stroke="#a4c3ec"/></symbol>
+    <symbol id="mark-dim" viewBox="0 0 36 36"><path d="M6 7v22m24-22v22M4 18h28m-26 0 5-3m-5 3 5 3m19-3-5-3m5 3-5 3" stroke="#edd48d"/><path d="M12 11h12"/></symbol>
+    <symbol id="mark-orbit" viewBox="0 0 36 36"><circle cx="18" cy="18" r="11"/><ellipse cx="18" cy="18" rx="16" ry="6" transform="rotate(-28 18 18)" stroke="#87c4ed"/><path d="m24 7 5-1-1 5" stroke="#87c4ed"/></symbol>
+    <symbol id="mark-zoom" viewBox="0 0 36 36"><circle cx="15" cy="14" r="9"/><path d="m22 21 9 9M11 14h8m-4-4v8" stroke="#87c4ed"/></symbol>
+  </svg>
+  <header class="quickbar">
+    <button id="app-menu" class="app-mark" type="button" aria-label="Application menu" aria-controls="app-actions" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14M5 12h14M5 19h9"/></svg></button>
+    <nav class="quick-tools" aria-label="Quick Access">
+      <button data-action="new" title="New" aria-label="New drawing"><svg><use href="#mark-file"/></svg></button>
+      <button data-action="open" title="Open" aria-label="Open drawing"><svg><use href="#mark-open"/></svg></button>
+      <button data-action="save" title="Save" aria-label="Save drawing"><svg><use href="#mark-save"/></svg></button>
+      <button data-action="plot" title="Plot" aria-label="Plot drawing"><svg><use href="#mark-print"/></svg></button>
+      <button data-action="undo" title="Undo (Ctrl+Z)" aria-label="Undo"><svg><use href="#mark-undo"/></svg></button>
+      <button data-action="redo" title="Redo (Ctrl+Y)" aria-label="Redo" class="redo"><svg><use href="#mark-undo"/></svg></button>
+    </nav>
+    <strong id="window-title" hidden></strong>
+    <div id="app-actions" class="application-menu" hidden>
+      <button data-action="new">New</button><button data-action="open">Open…</button><button data-action="save">Save</button><button data-action="saveas">Save As…</button><button data-action="plot">Plot…</button><button data-action="recover">Drawing Recovery Manager</button><button data-action="close">Close Drawing</button>
+      <button data-action="about" aria-haspopup="dialog">About study</button>
+    </div>
+  </header>
+  <div id="ribbon" class="ribbon-shell">
+    <nav class="ribbon-tabs" aria-label="Ribbon tabs">
+      <button data-ribbon="home" aria-pressed="true">Home</button><button data-ribbon="annotate" aria-pressed="false">Annotate</button><button data-ribbon="view" aria-pressed="false">View</button><button data-ribbon="layout" aria-pressed="false">Layout</button><button data-ribbon="output" aria-pressed="false">Output</button>
+    </nav>
+    <div class="ribbon-panels" data-panel="home">
+      <div class="ribbon-group" data-group="modeling"><button data-action="presspull" class="major"><svg><use href="#mark-press"/></svg>Presspull</button><button data-action="extrude" class="major"><svg><use href="#mark-face"/></svg>Extrude</button><div class="ribbon-stack"><button data-action="box">Box</button><button data-action="select">Select face</button><button data-action="clear">Clear selection</button></div><span class="panel-name">Modeling</span></div>
+      <div class="ribbon-group" data-group="annotation"><button data-action="dim" class="major"><svg><use href="#mark-dim"/></svg>Dimension</button><div class="ribbon-stack"><button data-action="distance">Measure</button><button data-action="dimheight">Height</button></div><span class="panel-name">Annotation</span></div>
+      <div class="ribbon-group"><button data-action="layers" class="major"><svg><use href="#mark-layer"/></svg>Layer Properties</button><label class="ribbon-layer"><span aria-hidden="true">■</span><select id="current-layer" aria-label="Current layer"></select></label><span class="panel-name">Layers</span></div>
+      <div class="ribbon-group"><button data-action="properties" class="major"><svg><use href="#mark-file"/></svg>Properties</button><div class="ribbon-stack"><button data-action="profile">Source profile</button><button data-action="grid">Grid</button></div><span class="panel-name">Properties</span></div>
+      <div class="ribbon-group"><button data-action="orbit" class="major"><svg><use href="#mark-orbit"/></svg>Orbit</button><button data-action="extents" class="major"><svg><use href="#mark-zoom"/></svg>Extents</button><span class="panel-name">View</span></div>
+    </div>
+    <div class="ribbon-panels" data-panel="annotate" hidden><div class="ribbon-group"><button data-action="dim" class="major"><svg><use href="#mark-dim"/></svg>Dimension</button><div class="ribbon-stack"><button data-action="dimheight">Linear Height</button><button data-action="dimwidth">Linear Width</button><button data-action="distance">Measure Distance</button></div><span class="panel-name">Dimensions</span></div></div>
+    <div class="ribbon-panels" data-panel="view" hidden><div class="ribbon-group"><button data-action="orbit" class="major"><svg><use href="#mark-orbit"/></svg>Orbit</button><button data-action="extents" class="major"><svg><use href="#mark-zoom"/></svg>Extents</button><div class="ribbon-stack"><button data-action="pan">Pan</button><button data-action="ucs">UCS Icon</button><button data-action="properties">Properties</button></div><span class="panel-name">Navigate</span></div></div>
+    <div class="ribbon-panels" data-panel="layout" hidden><div class="ribbon-group"><button data-action="pagesetup" class="major"><svg><use href="#mark-file"/></svg>Page Setup</button><div class="ribbon-stack"><button data-action="viewport">Viewport Properties</button><button data-action="layout">Layout1</button><button data-action="model">Model</button></div><span class="panel-name">Layout</span></div></div>
+    <div class="ribbon-panels" data-panel="output" hidden><div class="ribbon-group"><button data-action="plot" class="major"><svg><use href="#mark-print"/></svg>Plot</button><div class="ribbon-stack"><button data-action="pagesetup">Page Setup</button><button data-action="preview">Preview</button><button data-action="saveas">Save As…</button></div><span class="panel-name">Plot</span></div></div>
+  </div>
+  <nav id="drawing-tabs" aria-label="Drawing tabs"></nav>
+  <main id="start" aria-label="Start"></main>
+  <main id="editor" aria-label="Drawing workspace" hidden>
+    <section id="stage" aria-label="Model space">
+      <svg id="viewport" class="hid-coordinate-viewport" role="img" aria-label="Projection of the drawing" tabindex="0" xmlns="http://www.w3.org/2000/svg"></svg>
+      <div class="view-controls">
+        <details id="view-options"><summary aria-label="Preset views" id="view-label">[SW Isometric]</summary><div class="view-menu" id="named-views"></div></details>
+        <details id="style-options"><summary aria-label="Visual styles" id="style-label">[Realistic (Fast)]</summary><div class="view-menu" id="named-styles"></div></details>
+      </div>
+      <div class="navigation" aria-label="ViewCube navigation">
+        <button id="home-view" type="button" aria-label="Home view" title="Home view">⌂</button>
+        <svg id="cube" class="hid-coordinate-viewport" viewBox="0 0 120 123" aria-label="ViewCube" xmlns="http://www.w3.org/2000/svg"></svg>
+        <button id="orbit-left" type="button" aria-label="Orbit left" title="Orbit left 15°">‹</button>
+        <button id="orbit-right" type="button" aria-label="Orbit right" title="Orbit right 15°">›</button>
+        <span class="wcs">WCS</span>
+      </div>
+      <div class="viewport-feedback"><output id="selection" aria-live="polite"></output><output id="height-readout"></output></div>
+      <div id="select-entity" class="selection-rail" hidden><label for="entity-picker" id="entity-label">Visible face</label><select id="entity-picker" aria-labelledby="entity-label"></select><button data-action="pick">Select</button><button data-action="offset" hidden>Offset face</button></div>
+    </section>
+    <section id="paper" aria-label="Paper space" hidden></section>
+    <aside id="palette" hidden aria-label="Drawing palette"></aside>
+  </main>
+  <section id="command" class="command" aria-label="Command line" hidden>
+    <div class="history-row"><output id="history" aria-live="polite"></output><button data-action="history" aria-label="Command history" title="Command history (F2)">▴</button></div>
+    <form id="command-form"><label id="prompt" for="command-input">Command:</label><input id="command-input" autocomplete="off" spellcheck="false" aria-label="Command input" placeholder="Type a command"><button type="submit" aria-label="Enter command">↵</button><button id="cancel-command" data-action="cancel" type="button" hidden>Esc</button></form>
+    <output id="suggestions" aria-live="off" hidden></output>
+  </section>
+  <footer id="status" class="statusbar" hidden>
+    <nav class="space-tabs" aria-label="Model and layout"><button data-action="model" aria-pressed="true">Model</button><button data-action="layout" aria-pressed="false">Layout1</button></nav>
+    <output id="coordinates">0.000, 0.000, 0.000</output>
+    <span id="paper-status" hidden>PAPER</span>
+    <button data-action="grid" aria-label="Grid" title="Grid (F7)">▦</button>
+    <button data-action="snap" aria-label="Object Snap" title="Object Snap (F3)">◇</button>
+    <span>mm</span><select id="workspace-picker" aria-label="Workspace switching"><option>3D Modeling</option><option>3D Basics</option><option>Drafting &amp; Annotation</option></select>
+  </footer>
+  <output id="notice" aria-live="polite" hidden></output>
+  <dialog id="workspace-dialog"><section></section></dialog>
+</body>
+</html>

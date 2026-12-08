@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <rect width="400" height="400" fill="#d4d5b3"/>
+  <path fill="#173d39" d="M0 176Q53 204 105 182T212 165T305 151T400 113V400H0Z"/>
+  <path fill="#35736a" d="M0 245Q71 219 124 240T231 218T400 182V400H0Z"/>
+  <path fill="#244d48" d="M0 295Q89 255 163 282T285 259T400 245V400H0Z"/>
+  <g stroke="#e6daba" fill="none" stroke-width="2"><path d="M0 311q97-34 145-11t134-11t121-8M0 331q97-34 145-11t134-11t121-8M0 351q97-34 145-11t134-11t121-8"/></g>
+  <circle cx="287" cy="104" r="33" fill="#d27657"/>
+  <text x="26" y="64" fill="#173d39" font-family="serif" font-size="40">Shorelines</text>
+  <text x="29" y="89" fill="#31534c" font-family="monospace" font-size="12" letter-spacing="3">LARK SIGNAL</text>
+</svg>

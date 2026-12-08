@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Store plans · Shelf Plan</title>
+  <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="../../../../library/spatial/coordinate-viewport.css">
+  <link rel="stylesheet" href="editor.css">
+  <link rel="stylesheet" href="orbit.css">
+  <link rel="stylesheet" href="arrange.css">
+  <link rel="stylesheet" href="stores.css">
+  <link rel="stylesheet" href="products.css">
+  <link rel="stylesheet" href="execution.css">
+  <script defer src="model.js"></script>
+  <script defer src="orbit.js"></script>
+  <script defer src="arrange.js"></script>
+  <script defer src="../../../../library/spatial/coordinate-viewport.js"></script>
+  <script defer src="editor.js"></script>
+  <script defer src="stores.js"></script>
+  <script defer src="products.js"></script>
+  <script defer src="execution.js"></script>
+  <script defer src="../../studio/app-bridge.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body class="shelf-app">
+  <a class="shelf-skip" href="#shelf-work">Skip to work area</a>
+  <header id="shelf-chrome" class="shelf-chrome">
+    <div class="shelf-global">
+      <nav class="shelf-primary" aria-label="Workspace">
+        <button type="button" data-shelf-route="tasks">Tasks</button>
+        <button type="button" data-shelf-route="stores" aria-current="page">Store plans</button>
+        <button type="button" data-shelf-route="planograms">Planograms</button>
+        <button type="button" data-shelf-route="equipment">Equipment</button>
+        <button type="button" data-shelf-route="products">Products</button>
+        <button type="button" data-shelf-route="reports">Reports</button>
+        <button type="button" data-shelf-route="control">Control</button>
+      </nav>
+      <span id="shelf-current-area" class="shelf-current-area" aria-hidden="true">Store plans</span>
+      <div class="shelf-actions">
+        <button type="button" id="shelf-areas-toggle" aria-controls="shelf-area-menu" aria-expanded="false">
+          Work areas <svg aria-hidden="true" viewBox="0 0 12 12"><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        </button>
+        <nav id="shelf-area-menu" class="shelf-area-menu" aria-label="Work areas" hidden>
+          <div class="shelf-menu-primary">
+            <button type="button" data-shelf-route="tasks">Tasks</button>
+            <button type="button" data-shelf-route="stores">Store plans</button>
+            <button type="button" data-shelf-route="planograms">Planograms</button>
+            <button type="button" data-shelf-route="equipment">Equipment</button>
+            <button type="button" data-shelf-route="products">Products</button>
+            <button type="button" data-shelf-route="reports">Reports</button>
+            <button type="button" data-shelf-route="control">Control</button>
+          </div>
+          <button type="button" data-shelf-route="layout">Layout</button>
+        </nav>
+        <button type="button" class="shelf-notifications" data-shelf-route="notifications" aria-label="Notifications" title="Notifications">
+          <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5">
+            <path d="M10 3a4 4 0 0 0-4 4v3l-2 3h12l-2-3V7a4 4 0 0 0-4-4zm-1.5 12.5a1.5 1.5 0 0 0 3 0"/>
+          </svg>
+          <span>Notifications</span>
+        </button>
+      </div>
+    </div>
+    <nav id="shelf-documents" class="shelf-documents" aria-label="Open planograms" hidden>
+      <span aria-hidden="true">Open planograms</span>
+      <ul id="shelf-doc-list" class="shelf-doc-list"></ul>
+    </nav>
+  </header>
+  <p id="shelf-status" class="shelf-status" role="status" aria-atomic="true"></p>
+  <main id="shelf-work" class="shelf-work" aria-label="Store plans" tabindex="-1">
+    <div id="shelf-area" data-area="stores">
+      <section class="shelf-readonly" aria-labelledby="store-index-title">
+        <h1 id="store-index-title">Store plans</h1>
+        <table>
+          <thead><tr><th scope="col">Store</th><th scope="col">Format</th><th scope="col">Planograms</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">North Market</th><td>Supermarket</td><td>Sparkling water, Dry pantry</td></tr>
+            <tr><th scope="row">Harbor Market</th><td>Neighborhood</td><td>Harbor beverages</td></tr>
+          </tbody>
+        </table>
+        <p>Sample store plans. Changes and execution stay in this local workspace.</p>
+        <noscript><p>Enable JavaScript to open a floor plan or edit a planogram.</p></noscript>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

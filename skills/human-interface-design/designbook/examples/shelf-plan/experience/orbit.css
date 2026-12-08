@@ -1,0 +1,81 @@
+.ed-work[data-view=orbit] .ed-board {
+  border-color: #d4dbe1;
+  border-radius: 4px;
+  background: radial-gradient(ellipse at 50% 38%, #fdfefe, #ebeff2);
+}
+.ed-work[data-view=orbit] .ed-board svg:active,
+.ed-work[data-view=orbit] .ed-orbit-package:active { cursor: grabbing; }
+.ed-work[data-view=orbit] .ed-board svg:focus-visible { outline: 2px solid var(--ed-outline); outline-offset: -3px; }
+.ed-orbit-hint {
+  color: #3e4c57;
+  font-size: 11px;
+  line-height: 1.35;
+}
+.ed-orbit-fixture, .ed-hit.ed-orbit-package {
+  fill: var(--orbit-fill);
+  vector-effect: non-scaling-stroke;
+  pointer-events: fill;
+}
+.ed-orbit-fixture {
+  stroke: var(--orbit-fill);
+  stroke-width: .36px;
+}
+.ed-orbit-fixture.current-shelf {
+  fill: color-mix(in srgb, var(--orbit-fill), #4487af 20%);
+  stroke: color-mix(in srgb, var(--orbit-fill), #4487af 20%);
+}
+.ed-hit.ed-orbit-package {
+  stroke: var(--orbit-fill);
+  stroke-width: .35px;
+}
+.ed-orbit-package.related:not(.selected) {
+  stroke: #ffcc70;
+  stroke-width: 1px;
+}
+.ed-orbit-package.selected {
+  stroke: #86d3ff;
+  stroke-width: 1.15px;
+}
+.ed-orbit-package:hover { stroke: #fff; stroke-width: 1.1px; }
+.ed-orbit-package:focus-visible {
+  outline: none;
+  stroke: #fff;
+  stroke-width: 2px;
+  stroke-dasharray: 3 2;
+}
+.ed-orbit-brand, .ed-orbit-dimensions, .ed-orbit-draft { pointer-events: none; }
+.ed-orbit-brand {
+  fill: #fffcf1;
+  font: 700 1px ui-monospace, monospace;
+  text-anchor: middle;
+}
+.ed-orbit-dimensions path {
+  fill: none;
+  stroke: #465969;
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}
+.ed-orbit-dimensions text {
+  fill: #354957;
+  font: 600 30px system-ui, sans-serif;
+  paint-order: stroke;
+  stroke: #f3f7fa;
+  stroke-width: 5px;
+  text-anchor: middle;
+}
+.ed-orbit-draft { --orbit-edge: #0c6ba8; }
+.ed-orbit-draft.invalid { --orbit-edge: #a7231e; }
+.ed-orbit-draft-solids { opacity: .67; }
+.ed-orbit-draft-solids polygon {
+  fill: color-mix(in srgb, var(--orbit-fill), var(--orbit-edge) 29%);
+  stroke: var(--orbit-edge);
+  stroke-width: .52px;
+  vector-effect: non-scaling-stroke;
+}
+.ed-orbit-draft-footprint {
+  fill: none;
+  stroke: var(--orbit-edge);
+  stroke-width: 2px;
+  stroke-dasharray: 5px 3px;
+  vector-effect: non-scaling-stroke;
+}

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#181a1f">
+  <title>Editor Workspace — Wayline</title>
+  <link rel="stylesheet" href="../../../library/workspace/panes.css">
+  <link rel="stylesheet" href="../../../library/workspace/tabs.css">
+  <link rel="stylesheet" href="workspace.css">
+  <link rel="stylesheet" href="../../../library/workspace/tree.css">
+  <link rel="stylesheet" href="runtime.css">
+  <link rel="stylesheet" href="tools.css">
+  <link rel="stylesheet" href="terminal.css">
+  <link rel="stylesheet" href="chat.css">
+  <link rel="stylesheet" href="search.css">
+  <link rel="stylesheet" href="scm.css">
+  <link rel="stylesheet" href="navigation.css">
+  <script src="wayline.js" defer></script>
+  <script src="files.js" defer></script>
+  <script src="../../../library/workspace/panes.js" defer></script>
+  <script src="workspace.js" defer></script>
+  <script src="workbench.js" defer></script>
+  <script src="runtime.js" defer></script>
+  <script src="tools.js" defer></script>
+  <script src="terminal.js" defer></script>
+  <script src="chat.js" defer></script>
+  <script src="search.js" defer></script>
+  <script src="scm.js" defer></script>
+  <script src="navigation.js" defer></script>
+  <script src="../studio/app-bridge.js" defer></script>
+  <script src="studio.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-files" viewBox="0 0 20 20"><path d="M6.5 3.5h6l3.5 3.6v8H6.5zM12.5 3.5V7h3.4M4 6v11h9"/></symbol>
+    <symbol id="icon-search" viewBox="0 0 20 20"><circle cx="8.4" cy="8.5" r="4.8"/><path d="m12 12 4.2 4.3"/></symbol>
+    <symbol id="icon-branch" viewBox="0 0 20 20"><circle cx="5.5" cy="4.5" r="1.7"/><circle cx="5.5" cy="15.5" r="1.7"/><circle cx="14.5" cy="6" r="1.7"/><path d="M5.5 6.2v7.6m0-1.9c.3-3.2 7.9.5 8.9-4.2"/></symbol>
+    <symbol id="icon-right" viewBox="0 0 20 20"><path d="m8 5.5 4.5 4.5L8 14.5"/></symbol>
+    <symbol id="icon-down" viewBox="0 0 20 20"><path d="m5.5 8 4.5 4.5L14.5 8"/></symbol>
+    <symbol id="icon-up" viewBox="0 0 20 20"><path d="m5.5 12 4.5-4.5 4.5 4.5"/></symbol>
+    <symbol id="icon-folder" viewBox="0 0 20 20"><path d="M3 5.5h5l2 2h7v7.5H3z"/></symbol>
+    <symbol id="icon-new-file" viewBox="0 0 20 20"><path d="M11 16H4.5V4h6l3 3v2m-3-5v3.4h3m-3 5.6h7m-3.5-3.5v7"/></symbol>
+    <symbol id="icon-new-folder" viewBox="0 0 20 20"><path d="M3 5.5h5l2 2h7v2M3 5.5V15h6m3-2h7m-3.5-3.5v7"/></symbol>
+    <symbol id="icon-rename" viewBox="0 0 20 20"><path d="M3.5 7v6h4m5 0h4V7h-4m-4-2h3m-1.5 0v10m-1.5 0h3"/></symbol>
+    <symbol id="icon-delete" viewBox="0 0 20 20"><path d="M4 6.5h12M7.5 6.5V4h5v2.5M6 7l.7 9h6.6l.7-9M9 9.5v4m2-4v4"/></symbol>
+    <symbol id="icon-copy-editor" viewBox="0 0 20 20"><rect x="7" y="7" width="9" height="9" rx="1"/><path d="M13 4H4v9"/></symbol>
+    <symbol id="icon-detach-group" viewBox="0 0 20 20"><path d="M12 4h4v4m0-4-6 6m5 1v5H4V5h5"/></symbol>
+    <symbol id="icon-split" viewBox="0 0 20 20"><rect x="3.5" y="4.5" width="13" height="11" rx="1.1"/><path d="M10 4.5v11"/></symbol>
+    <symbol id="icon-move" viewBox="0 0 20 20"><path d="M4 10h11m-4-4 4 4-4 4M16.5 5v10"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 20 20"><path d="m6 6 8 8m0-8-8 8"/></symbol>
+    <symbol id="icon-keep" viewBox="0 0 20 20"><path d="m5.5 10 3 3 6-6"/></symbol>
+    <symbol id="icon-command" viewBox="0 0 20 20"><path d="m4 6 4 4-4 4m6 0h6"/></symbol>
+    <symbol id="icon-reopen" viewBox="0 0 20 20"><path d="M7 5.5H3.5V2m0 3.5A6.5 6.5 0 1 1 3.8 14"/></symbol>
+    <symbol id="icon-lock" viewBox="0 0 20 20"><rect x="5" y="8.5" width="10" height="7.5" rx="1"/><path d="M7 8.5V6a3 3 0 0 1 6 0v2.5"/></symbol>
+  </svg>
+  <div class="workbench" id="workbench">
+    <header class="command-bar" aria-label="Workspace commands">
+      <button class="quick-trigger" id="quick-trigger" type="button" aria-haspopup="dialog" aria-label="Quick Open"><svg aria-hidden="true"><use href="#icon-search"></use></svg><span>wayline</span><kbd>⌘ P</kbd></button>
+      <button class="icon-button palette-trigger" id="palette-trigger" type="button" aria-label="Command Palette" title="Command Palette (⌘⇧P / Ctrl+Shift+P)" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#icon-command"></use></svg></button>
+      <button class="icon-button reopen" id="reopen" type="button" aria-label="Reopen Closed Editor" title="Reopen Closed Editor (⌘⇧T / Ctrl+Shift+T)" hidden><svg aria-hidden="true"><use href="#icon-reopen"></use></svg></button>
+      <div class="layout-tools" data-layout-tools></div>
+    </header>
+    <nav class="activity" aria-label="Workspace views">
+      <button type="button" data-view="explorer" aria-label="Explorer" title="Explorer" aria-controls="sidebar"><svg aria-hidden="true"><use href="#icon-files"></use></svg></button>
+      <button type="button" data-view="search" aria-label="Search" title="Search (⌘⇧F / Ctrl+Shift+F)" aria-controls="sidebar"><svg aria-hidden="true"><use href="#icon-search"></use></svg></button>
+      <button type="button" data-view="scm" aria-label="Source Control" title="Source Control" aria-controls="sidebar"><svg aria-hidden="true"><use href="#icon-branch"></use></svg><span class="badge" id="change-badge" aria-hidden="true"></span></button>
+    </nav>
+    <aside id="sidebar" class="sidebar" aria-label="Workspace navigation">
+      <h1 id="view-title">Explorer</h1>
+      <div class="sidebar-body explorer-view" id="view-explorer">
+        <div class="file-actions" id="file-actions" role="toolbar" aria-label="Explorer file operations">
+          <button class="icon-button" id="new-file" type="button" data-file-operation="file" aria-label="New File" title="New File"><svg aria-hidden="true"><use href="#icon-new-file"></use></svg></button>
+          <button class="icon-button" type="button" data-file-operation="folder" aria-label="New Folder" title="New Folder"><svg aria-hidden="true"><use href="#icon-new-folder"></use></svg></button>
+          <button class="icon-button" id="rename-entry" type="button" data-file-operation="rename" aria-label="Rename" title="Rename" hidden><svg aria-hidden="true"><use href="#icon-rename"></use></svg></button>
+          <button class="icon-button" id="delete-entry" type="button" data-file-operation="delete" aria-label="Delete" title="Delete" hidden><svg aria-hidden="true"><use href="#icon-delete"></use></svg></button>
+          <button class="icon-button" id="undo-file" type="button" aria-label="Undo Explorer Change" title="Undo Explorer Change" hidden><svg aria-hidden="true"><use href="#icon-reopen"></use></svg></button>
+        </div>
+        <div id="explorer"></div>
+        <details class="file-timeline">
+          <summary>Timeline <span id="timeline-file"></span></summary>
+          <div id="file-timeline"></div>
+        </details>
+      </div>
+      <div class="sidebar-body" id="view-search" hidden></div>
+      <div class="sidebar-body" id="view-scm" hidden></div>
+    </aside>
+    <main class="editors" aria-label="Editor workspace">
+      <nav id="group-switch" class="group-switch" aria-label="Editor groups" hidden></nav>
+      <div id="groups" class="groups"></div>
+      <section id="detached-editor" class="detached-editor" aria-label="Detached editor group in this workspace" hidden>
+        <header class="detached-bar">
+          <strong id="detached-title"></strong>
+          <button class="text-button" id="reattach-group" type="button">Reattach to Grid</button>
+          <button class="icon-button" id="hide-detached-group" type="button" aria-label="Hide Detached Group" title="Hide Detached Group"><svg aria-hidden="true"><use href="#icon-close"></use></svg></button>
+        </header>
+        <div id="detached-groups" class="detached-groups"></div>
+      </section>
+      <section id="lower-panel" class="lower-panel" aria-label="Panel" hidden>
+        <header class="panel-bar"><nav id="panel-views" aria-label="Panel views"></nav><button id="close-panel" type="button" class="icon-button" aria-label="Hide Panel" title="Hide Panel"><svg aria-hidden="true"><use href="#icon-close"></use></svg></button></header>
+        <div id="panel-body" class="panel-body"></div>
+      </section>
+    </main>
+    <aside id="secondary-sidebar" class="secondary-sidebar" aria-label="Secondary Side Bar" hidden>
+      <header class="secondary-bar"><nav id="secondary-views" aria-label="Secondary views"></nav><button id="close-secondary" class="icon-button" type="button" aria-label="Hide Secondary Side Bar" title="Hide Secondary Side Bar"><svg aria-hidden="true"><use href="#icon-close"></use></svg></button></header>
+    </aside>
+    <footer class="status-bar" aria-label="Editor status">
+      <span class="branch"><svg aria-hidden="true"><use href="#icon-branch"></use></svg>map/freshness</span>
+      <span id="status-mode"></span><span class="status-space"></span><span id="status-position"></span><span id="status-language"></span>
+    </footer>
+  </div>
+  <dialog id="quick" aria-labelledby="quick-label">
+    <form id="quick-form" class="quick-form"><label class="sr-only" id="quick-label" for="quick-input">Quick Open</label><input id="quick-input" type="search" placeholder="Go to File…" spellcheck="false" autocomplete="off" autofocus></form>
+    <div id="quick-results" class="quick-results"></div>
+  </dialog>
+  <dialog id="group-destination" aria-labelledby="group-destination-title">
+    <h2 id="group-destination-title"></h2>
+    <div id="group-destination-list"></div>
+    <button class="text-button" id="cancel-group-destination" type="button">Cancel</button>
+  </dialog>
+  <dialog id="file-operation" aria-labelledby="file-operation-title">
+    <form id="file-operation-form">
+      <h2 id="file-operation-title"></h2>
+      <p id="file-operation-context"></p>
+      <label id="entry-field">Name<input id="entry-name" type="text" autocomplete="off" spellcheck="false" maxlength="128" aria-describedby="file-operation-error"></label>
+      <p id="file-operation-error" role="alert"></p>
+      <div class="file-operation-buttons"><button type="button" id="file-operation-cancel">Cancel</button><button type="submit" id="file-operation-submit"></button></div>
+    </form>
+  </dialog>
+  <div id="announcement" class="sr-only" role="status"></div>
+</body>
+</html>

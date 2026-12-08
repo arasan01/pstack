@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harbor Relay · FL Studio</title>
+<link rel="stylesheet" href="../../../../library/media/meter.css">
+<link rel="stylesheet" href="../../../../library/media/fader.css">
+<link rel="stylesheet" href="desktop.css">
+<link rel="stylesheet" href="experience-library.css">
+<link rel="stylesheet" href="experience-arrange.css">
+<link rel="stylesheet" href="experience-mixer.css">
+<link rel="stylesheet" href="experience-record.css">
+<link rel="stylesheet" href="experience-project-files.css">
+<link rel="stylesheet" href="experience-audio-settings.css">
+<script defer src="experience-speech.js"></script>
+<script defer src="experience-audio.js"></script>
+<script defer src="experience-library.js"></script>
+<script defer src="experience-arrange.js"></script>
+<script defer src="experience-mixer.js"></script>
+<script defer src="experience-record.js"></script>
+<script defer src="experience-project-files.js"></script>
+<script defer src="experience-audio-settings.js"></script>
+<script defer src="project.js"></script>
+<script defer src="../../studio/app-bridge.js"></script>
+<script defer src="desktop.js"></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-playlist" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 9h18M7 9v10M9 12h7m-7 4h10M11 6l2 2 2-2"/></symbol>
+  <symbol id="i-rack" viewBox="0 0 24 24"><path d="M3 4h14v4H3zm0 6h14v4H3zm0 6h14v4H3zM20 4h1v4h-1zm0 6h1v4h-1zm0 6h1v4h-1z"/></symbol>
+  <symbol id="i-piano" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM8 3v18M3 7h5m-5 5h5m-5 5h5m2-9h7m-4 4h6m-9 4h5"/></symbol>
+  <symbol id="i-browser" viewBox="0 0 24 24"><path d="M4 5v14m0-12h5L11 5h8v6h-9V7M4 16h6v-2h9v5h-9v-3"/></symbol>
+  <symbol id="i-mixer" viewBox="0 0 24 24"><path d="M6 3v6m0 4v8m6-18v11m0 4v3m6-18v3m0 4v11M4 9h4v4H4zm6 5h4v4h-4zm6-8h4v4h-4z"/></symbol>
+  <symbol id="i-sample" viewBox="0 0 24 24"><path d="M3 12h2l2-6 3 12 3-15 2 17 3-10 2 2h1"/></symbol>
+</svg>
+<header id="toolbar" aria-label="FL Studio toolbar">
+  <div class="menu-panel">
+    <div class="menu-line"><svg class="app-mark" viewBox="0 0 23 23" aria-hidden="true"><path d="M3.5 6h16v11h-16zM4.5 12h3l2-3.5 2 7 2-5 1.5 1.5h3.5"/></svg>
+      <nav aria-label="Main menu">
+        <button data-menu="file">File</button><button data-menu="edit">Edit</button><button data-menu="add">Add</button><button data-menu="patterns">Patterns</button><button data-menu="view">View</button><button data-menu="options">Options</button><button data-menu="tools">Tools</button><button data-menu="help">Help</button>
+      </nav>
+    </div>
+    <div class="hint-panel"><b id="project-title">Harbor Relay</b><span id="hint" role="status">Ready</span></div>
+  </div>
+  <div class="control-panel">
+    <div class="transport" aria-label="Transport">
+      <div class="mode" aria-label="Transport mode">
+        <button data-mode="pattern" aria-label="Pattern mode" title="Pattern mode (L)">PAT</button>
+        <button data-mode="song" aria-label="Song mode" title="Song mode (L)">SONG</button>
+      </div>
+      <button id="play" aria-label="Play" title="Play / stop (Space)"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M4 2 12 7 4 12Z"/></svg></button>
+      <button id="stop" aria-label="Stop" title="Stop and return to start"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 3h8v8H3Z"/></svg></button>
+      <button id="record" hidden aria-label="Record audio" title="Record audio"><svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/></svg></button>
+      <label class="tempo" title="Tempo"><input id="tempo" type="number" min="60" max="180" step="1" value="112" aria-label="Tempo, beats per minute"><span>.000</span></label>
+    </div>
+    <div class="pattern-select"><span aria-hidden="true">▸</span><select id="pattern-select" aria-label="Current pattern"></select><button id="new-pattern" title="New pattern" aria-label="New pattern">+</button></div>
+  </div>
+  <div class="status-panel">
+    <div class="readout"><output id="time" aria-label="Transport position" aria-live="off">1:01:00</output><span>BAR:BEAT:TICK</span></div>
+    <div class="tool-meter" aria-label="Master output meter"><div class="hid-meter-lane hid-meter-horizontal hid-meter-stretch"><i class="hid-meter-live"></i></div><div class="hid-meter-lane hid-meter-horizontal hid-meter-stretch"><i class="hid-meter-live"></i></div></div>
+    <nav class="views" aria-label="FL Studio windows">
+      <button data-open="playlist" aria-label="Playlist" title="Playlist (F5)"><svg><use href="#i-playlist"/></svg></button>
+      <button data-open="rack" aria-label="Channel Rack" title="Channel Rack (F6)"><svg><use href="#i-rack"/></svg></button>
+      <button data-open="piano" aria-label="Piano roll" title="Piano roll (F7)"><svg><use href="#i-piano"/></svg></button>
+      <button data-open="browser" aria-label="Browser" title="Browser (Alt+F8)"><svg><use href="#i-browser"/></svg></button>
+      <button data-open="mixer" aria-label="Mixer" title="Mixer (F9)"><svg><use href="#i-mixer"/></svg></button>
+    </nav>
+  </div>
+  <div id="local-audio" hidden>
+    <button id="local-audio-toggle" type="button" aria-describedby="local-audio-status" disabled>Resume local audio</button>
+    <span id="local-audio-status" role="status">Local audio muted. Transport and recording are independent.</span>
+  </div>
+</header>
+<div id="record-panel" hidden></div>
+<main id="desktop" aria-label="FL Studio project desktop">
+  <aside id="browser-dock" aria-label="Browser"><div id="browser-content"></div></aside>
+  <div id="window-area">
+    <section class="fl-window" id="window-playlist" aria-label="Playlist window" data-window="playlist">
+      <header class="window-cap"><span class="window-title" tabindex="-1"><svg><use href="#i-playlist"/></svg> Playlist <span class="cap-detail">– Arrangement</span></span><span class="window-buttons"><button data-max aria-label="Maximize Playlist" title="Maximize">□</button><button data-close aria-label="Close Playlist" title="Close">×</button></span></header>
+      <div class="window-content" id="playlist-content"></div>
+    </section>
+    <section class="fl-window" id="window-rack" aria-label="Channel Rack window" data-window="rack" hidden>
+      <header class="window-cap"><span class="window-title" tabindex="-1"><svg><use href="#i-rack"/></svg> Channel rack</span><span class="window-buttons"><button data-max aria-label="Maximize Channel Rack" title="Maximize">□</button><button data-close aria-label="Close Channel Rack" title="Close">×</button></span></header>
+      <div class="window-content" id="rack-content"></div>
+    </section>
+    <section class="fl-window" id="window-piano" aria-label="Piano roll window" data-window="piano" hidden>
+      <header class="window-cap"><span class="window-title" tabindex="-1"><svg><use href="#i-piano"/></svg> Piano roll <span class="cap-detail" id="piano-target"></span></span><span class="window-buttons"><button data-max aria-label="Maximize Piano roll" title="Maximize">□</button><button data-close aria-label="Close Piano roll" title="Close">×</button></span></header>
+      <div class="window-content" id="piano-content"></div>
+    </section>
+    <section class="fl-window" id="window-mixer" aria-label="Mixer window" data-window="mixer" hidden>
+      <header class="window-cap"><span class="window-title" tabindex="-1"><svg><use href="#i-mixer"/></svg> Mixer <span class="cap-detail" id="mixer-target">– Music</span></span><span class="window-buttons"><button data-max aria-label="Maximize Mixer" title="Maximize">□</button><button data-close aria-label="Close Mixer" title="Close">×</button></span></header>
+      <div class="window-content" id="mixer-content"></div>
+    </section>
+    <section class="fl-window" id="window-sample" aria-label="Channel settings window" data-window="sample" hidden>
+      <header class="window-cap"><span class="window-title" tabindex="-1"><svg><use href="#i-sample"/></svg> Channel settings <span class="cap-detail" id="sample-target"></span></span><span class="window-buttons"><button data-max aria-label="Maximize Channel settings" title="Maximize">□</button><button data-close aria-label="Close Channel settings" title="Close">×</button></span></header>
+      <div class="window-content" id="sample-content"></div>
+    </section>
+  </div>
+</main>
+<div id="menu" class="command-menu" hidden></div>
+<dialog id="project-dialog"><form method="dialog" id="project-form"></form></dialog>
+<dialog id="project-files"></dialog>
+<section id="audio-settings-panel" hidden></section>
+<input id="open-project" type="file" accept=".json" hidden>
+</body>
+</html>

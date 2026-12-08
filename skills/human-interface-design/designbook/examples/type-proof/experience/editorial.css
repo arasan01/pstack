@@ -1,0 +1,146 @@
+/* Editorial overlays are work marks, not part of the manuscript or reader proof. */
+.tp-note-inline {
+  display: inline;
+  padding: 0 2px;
+  border-radius: 2px;
+  color: #614618;
+  background: #f7e9bb;
+  font: .9em/1.35 'Segoe UI', sans-serif;
+  white-space: normal;
+}
+.tp-note-inline.is-current { background: #ffe298; }
+.tp-note-inline .tp-note-bookend,
+.tp-note-glyph { display: inline-block; color: #704b15; font-family: 'Segoe UI Symbol', sans-serif; }
+.tp-note-inline .tp-note-bookend {
+  min-width: 18px;
+  min-height: 22px;
+  padding: 0 2px;
+  border: 0;
+  color: #704b15;
+  background: transparent;
+  vertical-align: baseline;
+}
+.tp-inline-note-text { padding-inline: 2px; overflow-wrap: anywhere; }
+.tp-layout-note {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 16px;
+  min-height: 16px!important;
+  padding: 0!important;
+  border: 1px solid #825718!important;
+  border-radius: 2px;
+  color: #633c0b!important;
+  background: #ffe59a!important;
+  font: 12px/1 'Segoe UI Symbol', sans-serif!important;
+  box-shadow: 0 1px 2px #2c221a55;
+}
+.tp-layout-note::after { content: ''; position: absolute; inset: -4px; }
+.tp-layout-note.is-current { outline: 2px solid #6f4917; }
+.tp-layout-note:focus-visible { outline: 2px dashed #205fa3; outline-offset: 1px; }
+.tp-inline-inserted { color: #12496d; background: #d8effb; text-decoration: underline; }
+.tp-inline-deleted { color: #7c2841; background: #fae1e9; text-decoration: line-through; user-select: none; }
+.tp-inline-inserted.is-current, .tp-inline-deleted.is-current { outline: 1px solid #6d4e87; outline-offset: 1px; }
+.tp-found-text { color: inherit; background: #ffe6a3; box-shadow: inset 0 -2px #947141; }
+.tp-source-run.tp-changed-run { position: relative; }
+.tp-source-run.tp-changed-run::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -6px;
+  border-inline-start: 2px solid #6357a4;
+  pointer-events: none;
+}
+.tp-tracking-indicator { white-space: nowrap; color: #244f80; margin-inline-start: auto; }
+
+/* Named panel commands work identically by pointer and keyboard. */
+.tp-review-panel { display: grid; align-content: start; gap: 8px; padding: 8px; }
+.tp-review-panel h3, .tp-review-panel p { margin: 0; }
+.tp-review-tools, .tp-note-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 3px; }
+.tp-note-actions { justify-content: flex-end; }
+.tp-review-button, .tp-review-field {
+  box-sizing: border-box;
+  min-width: 24px;
+  min-height: 25px;
+  padding: 3px 6px;
+  border: 1px solid #73737d;
+  border-radius: 3px;
+  color: #f5f5f6;
+  background: #414147;
+  font: 12px/1.25 'Segoe UI', sans-serif;
+}
+.tp-review-button { cursor: pointer; }
+.tp-review-button:hover:not(:disabled) { background: #51515a; }
+.tp-review-button.strong, .tp-review-button[aria-pressed='true'] { background: #28537e; border-color: #6f9cca; }
+.tp-review-button.strong:hover:not(:disabled), .tp-review-button[aria-pressed='true']:hover:not(:disabled) { background: #336594; }
+.tp-review-button:disabled, .tp-review-field:disabled { opacity: .53; cursor: default; }
+.tp-review-field { width: 100%; background: #29292f; }
+.tp-review-field:focus-visible, .tp-review-button:focus-visible { outline: 2px solid #87c5ff; outline-offset: 1px; }
+.tp-review-meta { color: #ccced5; font: 11px/1.4 'Segoe UI', sans-serif; overflow-wrap: anywhere; }
+.tp-review-author { color: #ececf0; font: 650 12px/1.4 'Segoe UI', sans-serif; }
+.tp-note-body { color: #f3f3f4; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.tp-note-editor { display: grid; min-width: 0; gap: 5px; }
+.tp-note-editor textarea { min-height: 55px; resize: vertical; }
+.tp-note-editor.is-inline {
+  width: min(270px, 69vw);
+  display: inline-grid;
+  padding: 4px 2px;
+  vertical-align: middle;
+  box-shadow: inset 0 -1px #a78547;
+}
+.tp-note-editor.is-inline .tp-review-field { background: #fffcf2; border-color: #a78547; color: #222128; }
+.tp-change-before, .tp-change-after { display: block; padding: 4px 7px; overflow-wrap: anywhere; white-space: pre-wrap; }
+.tp-change-before { color:#fbdbe7; background: #633348; }
+.tp-change-after { color:#d5edff; background: #27485f; }
+
+/* Modeless so that selection and document navigation stay usable while Find is open. */
+.tp-find-panel {
+  position: absolute;
+  z-index: 5;
+  inset: auto 46px 44px auto;
+  width: min(437px,calc(100% - 63px));
+  max-height: calc(100% - 140px);
+  overflow: auto;
+  border: 1px solid #818189;
+  border-radius: 5px;
+  background: #36363c;
+  color: #f1f1f3;
+  box-shadow: 0 8px 24px #0007;
+  font: 12px/1.35 'Segoe UI', sans-serif;
+}
+#type-proof:has(#workspace-dock:not([hidden])) .tp-find-panel { right: 297px; width: min(437px,calc(100% - 339px)); }
+.tp-find-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 32px;
+  padding: 2px 6px 2px 10px;
+  border-bottom: 1px solid #656570;
+  background: #46474d;
+  font-weight: 650;
+}
+.tp-find-title button { min-height: 24px; }
+.tp-find-tab { width: max-content; padding: 4px 11px; border-bottom: 2px solid #78b4ef; }
+.tp-find-body { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 10px; padding: 9px; }
+.tp-find-fields, .tp-find-actions { display: grid; align-content: start; gap: 5px; min-width: 0; }
+.tp-find-label { display: grid; grid-template-columns: 65px minmax(0,1fr); align-items: center; gap: 5px; }
+.tp-find-flags { display: flex; flex-wrap: wrap; gap: 5px 11px; }
+.tp-find-flags label { display: inline-flex; align-items: center; gap: 4px; }
+.tp-find-flags input { margin: 0; }
+.tp-find-fields .tp-review-meta { margin: 0 0 2px 70px; }
+.tp-find-result { display: block; min-height: 31px; line-height: 1.3; color: #e2e5eb; overflow-wrap: anywhere; }
+
+@media(max-width: 720px) {
+  #type-proof:has(#workspace-dock:not([hidden])) .tp-find-panel, .tp-find-panel { right: 6px; width: min(410px,calc(100% - 12px)); }
+}
+@media(max-width: 440px) {
+  .tp-review-button, .tp-review-field { min-height: 29px; }
+  .tp-find-body { grid-template-columns: minmax(0,1fr); gap: 5px; }
+  .tp-find-actions { grid-template-columns: repeat(5,minmax(0,1fr)); }
+  .tp-find-actions button { padding-inline: 2px; }
+}
+@media print {
+  .tp-find-panel,.tp-layout-note,.tp-note-inline,.tp-inline-deleted,.tp-tracking-indicator { display: none!important; }
+}

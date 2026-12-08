@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Seat Plan · Cedar Concert Hall</title>
+  <link rel="stylesheet" href="../../../../library/spatial/inspection-view.css">
+  <script src="../../../../library/spatial/inspection-view.js" defer></script>
+  <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="performance.css">
+  <link rel="stylesheet" href="venue-workspace.css">
+  <link rel="stylesheet" href="order.css">
+  <script src="booking-state.js" defer></script>
+  <script src="performance.js" defer></script>
+  <script src="venue-hall.js" defer></script>
+  <script src="venue-workspace.js" defer></script>
+  <script src="order.js" defer></script>
+  <script src="../../studio/app-bridge.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="cedar-skip" href="#seat-plan-workspace">Skip to workspace</a>
+  <header class="cedar-header">
+    <div class="cedar-identity">
+      <strong>Cedar Concert Hall</strong>
+    </div>
+
+    <nav class="cedar-nav" aria-label="Booking workspaces">
+      <button type="button" id="workspace-back" class="cedar-back" aria-label="Back to previous workspace" disabled><span aria-hidden="true">‹</span></button>
+      <button type="button" data-open="performance" aria-controls="performance-workspace" aria-current="page">Performances</button>
+      <button type="button" data-open="venue" aria-controls="venue-workspace" aria-disabled="true" aria-describedby="choose-date-hint">Seat map</button>
+      <button type="button" data-open="order" aria-controls="order-workspace">Cart <span id="cart-count" aria-hidden="true">0</span></button>
+    </nav>
+  </header>
+  <section class="cedar-hold" id="rehearsal-hold" aria-labelledby="rehearsal-hold-title" hidden>
+    <div class="cedar-hold-copy">
+      <h2 id="rehearsal-hold-title">Rehearsal hold</h2>
+      <p><time id="rehearsal-hold-time"></time> <span id="rehearsal-hold-state"></span></p>
+      <p id="rehearsal-hold-note">All unconfirmed seats share this clock. It moves only when you advance it. No real seats are held and no payment is taken.</p>
+    </div>
+    <div class="cedar-hold-actions">
+      <button type="button" id="advance-rehearsal-minute" aria-describedby="rehearsal-hold-note">Advance 1 minute</button>
+      <button type="button" id="advance-rehearsal-clock" aria-describedby="rehearsal-hold-note">Expire rehearsal hold</button>
+      <button type="button" id="release-rehearsal-seats">Release rehearsal seats</button>
+      <button type="button" id="browse-released-seats" aria-describedby="rehearsal-hold-state" hidden>Browse released seats</button>
+    </div>
+  </section>
+  <main class="cedar-workspace" id="seat-plan-workspace" tabindex="-1">
+    <section id="performance-workspace" class="cedar-panel" aria-label="Performances"></section>
+    <section id="venue-workspace" class="cedar-panel" aria-label="Seat map" hidden></section>
+    <section id="order-workspace" class="cedar-panel" aria-label="Cart and order review" hidden></section>
+    <noscript><p class="cedar-notice">Enable JavaScript to explore the local performance and seating fixture.</p></noscript>
+  </main>
+  <p id="booking-announcement" class="cedar-announcement" role="status" aria-live="polite" aria-atomic="true"></p>
+  <p id="choose-date-hint" hidden>Choose a performance date to open the seat map.</p>
+</body>
+</html>

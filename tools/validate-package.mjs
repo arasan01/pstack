@@ -69,8 +69,8 @@ export function agentSkills(skillsDir) {
     }
 
     const hidden = front.hide === true;
-    if (name.startsWith("principle-") && !hidden) {
-      throw new Error(`${skillPath}: principle leaves must specify hide: true`);
+    if (/^(?:principle-|interface-design-(?:principle|workflow)-)/.test(name) && !hidden) {
+      throw new Error(`${skillPath}: internal principles and workflows must specify hide: true`);
     }
 
     skills.push({ name, description, hidden, filePath: skillPath });
@@ -106,7 +106,7 @@ function destination(raw) {
   return out;
 }
 
-function markdownTargets(text) {
+export function markdownTargets(text) {
   const targets = [];
   for (const [, raw] of text.matchAll(/\]\(([^)\n]*)\)/g)) targets.push(destination(raw));
   for (const [, raw] of text.matchAll(/^\s{0,3}\[(?!\^)[^\]\n]+\]:\s*(.+)$/gm)) {

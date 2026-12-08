@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paper batch proof</title>
+  <link rel="stylesheet" href="worklists.css">
+  <link rel="stylesheet" href="aligned-data.css">
+  <link rel="stylesheet" href="evidence.css">
+  <link rel="stylesheet" href="workbench.css">
+  <script src="evidence.js" defer></script>
+  <script src="workbench.js" defer></script>
+</head>
+<body>
+  <main aria-labelledby="batch">
+    <form id="inspection">
+      <fieldset>
+        <legend id="batch">Batch P-218 · Ivory cover stock</legend>
+        <div class="compare hid-data-scroll">
+          <table class="hid-data-table">
+            <thead>
+              <tr><th scope="col">Measure</th><th scope="col" class="hid-data-number">Limit</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="commands hid-evidence-line">
+          <span id="target"></span>
+          <button type="submit" disabled>Record release</button>
+        </div>
+      </fieldset>
+    </form>
+    <section aria-labelledby="recent">
+      <h2 id="recent">Recorded releases</h2>
+      <table id="release-table" class="hid-worklist-table"></table>
+    </section>
+    <output id="feedback" aria-live="polite"></output>
+  </main>
+</body>
+</html>

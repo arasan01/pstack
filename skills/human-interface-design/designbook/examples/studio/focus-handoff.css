@@ -1,0 +1,27 @@
+.work-focus-shield {
+  position: absolute;
+  inset: 0;
+  cursor: progress;
+  touch-action: none;
+}
+
+.work-focus-status {
+  position: absolute;
+  z-index: 2;
+  inset-inline: 12px;
+  inset-block-end: 12px;
+  margin: 0 auto;
+  width: fit-content;
+  max-inline-size: calc(100% - 24px);
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: Canvas;
+  color: CanvasText;
+  font-size: 12px;
+  pointer-events: none;
+}
+
+.work-focus-status:empty {
+  clip-path: inset(50%);
+}

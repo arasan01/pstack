@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Greywater Yesterday and Today (Media Map Swipe)</title>
+<link rel="stylesheet" href="../../../../library/spatial/comparison-reveal.css">
+<link rel="stylesheet" href="reader.css">
+<style>
+  html,body { margin: 0; }
+  html:has(.reader:not([hidden])) { overflow: hidden; }
+  .reader[hidden],.published-profile-links[hidden] { display:none; }
+  .published-profile-links { padding: 1rem; font: 16px/1.45 system-ui,sans-serif; color: #222; background: #f6f5f2; }
+  .published-profile-links header { margin-bottom: 1rem; }
+  .published-profile-links h1 { margin: 0 0 .5rem; font-size: 1.5rem; }
+  .published-profile-links p { margin: 0; }
+  .published-profile-links ul { display: grid; gap: .75rem; padding-inline-start: 1.5rem; }
+  .published-profile-links a { color: #086291; text-underline-offset: .2em; }
+  .published-profile-links a:focus-visible { outline: 2px solid #086291; outline-offset: 3px; }
+</style>
+<main class="reader" aria-label="Greywater Yesterday and Today (Media Map Swipe)">
+  <div class="reader-viewport">
+    <div class="reader-publications">
+      <a class="reader-review-link" href="?gallery=1">Compare maps</a>
+      <div class="reader-publication-picker" role="group" aria-label="Publication" hidden>
+        <button type="button" data-publication-choice value="ny" aria-pressed="true">History</button>
+        <button type="button" data-publication-choice value="noaa" aria-pressed="false">Flood</button>
+        <button type="button" data-publication-choice value="maryland" aria-pressed="false">District</button>
+      </div>
+    </div>
+  </div>
+</main>
+<nav class="published-profile-links" aria-label="Design review publications" hidden>
+  <header>
+    <h1>Map Layers</h1>
+    <p>Three published-reader configurations use the same fictional Greywater places. Each opens its own map.</p>
+  </header>
+  <ul>
+    <li><a href="?publication=ny">Greywater Yesterday and Today</a> — historical survey, modern streets, and saved extents</li>
+    <li><a href="?publication=noaa">Greywater Flood Inundation</a> — search and compare three river-rise layers</li>
+    <li><a href="?publication=maryland">Greywater District Conditions</a> — interpret district symbols and inspect features</li>
+  </ul>
+</nav>
+<script defer src="atlas.js"></script>
+<script defer src="../../../../library/spatial/comparison-reveal.js"></script>
+<script defer src="map-viewport.js"></script>
+<script defer src="reader-controls.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const loadReader = () => {
+      const script = document.createElement('script');
+      script.src = 'reader.js';
+      document.head.append(script);
+    };
+    const params = new URLSearchParams(location.search);
+    if (window.parent === window || params.get('studio') !== '1' || !params.get('instance') || params.get('gallery') === '1') {
+      loadReader();
+      return;
+    }
+    const bridge = document.createElement('script');
+    bridge.src = '../../studio/app-bridge.js';
+    bridge.addEventListener('load',loadReader,{once:true});
+    bridge.addEventListener('error',loadReader,{once:true});
+    document.head.append(bridge);
+  },{once:true});
+</script>
+</html>

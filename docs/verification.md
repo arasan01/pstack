@@ -15,6 +15,10 @@ Discovery installs this checkout into a temporary OMP agent directory, reads the
 
 The smoke runner requires Bun 1.3.14 or newer and the installed development dependencies. It uses OMP's native stable-process API for graceful termination and descendant cleanup, including detached verification commands. A deadline starts cancellation; teardown may take up to 16 additional seconds. Interrupting the suite stops subsequent scenarios. The implementation scenario also requires Node on `PATH` for its exported-API consumer.
 
+On a pull request that changes only Markdown or files under `skills/human-interface-design/`, CI keeps package validation, root tests, and lint checks. It skips the Windows and macOS workspace checks, the vendored CLI checks, and the Statechart compiler with TLC. Pushes to `main` still run those checks.
+
+The weekly security run scans dependency lockfiles. Workflow static analysis runs on pull requests and pushes to `main`, not on the weekly schedule.
+
 ## Check the packaged scripts
 
 For changes under `skills/poteto-mode/scripts/`, run these commands from that directory:

@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capture One — Still Life Session</title>
+<link rel="stylesheet" href="../../../library/media/compare.css">
+<link rel="stylesheet" href="studio.css">
+<link rel="stylesheet" href="editor.css">
+<script defer src="photos.js"></script>
+<script defer src="media.js"></script>
+<script defer src="session.js"></script>
+<script defer src="layers.js"></script>
+<script defer src="people.js"></script>
+<script defer src="../studio/app-bridge.js"></script>
+<script defer src="studio.js"></script>
+<script defer src="workspace.js"></script>
+</head>
+<body>
+<svg class="icon-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 19V5h7l2 3h9v11z"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M3 8h5l2-3h5l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.3"/></symbol>
+  <symbol id="i-shape" viewBox="0 0 24 24"><path d="M11 3 3 20m10-17 8 17M6 16h12m-6-7v10"/></symbol>
+  <symbol id="i-style" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 15 6 5m-4-7 7 6m-6-8 7 6"/></symbol>
+  <symbol id="i-adjust" viewBox="0 0 24 24"><path d="M3 6h11m5 0h2M3 12h3m6 0h9M3 18h11m5 0h2"/><circle cx="16.5" cy="6" r="2.2"/><circle cx="9" cy="12" r="2.2"/><circle cx="16.5" cy="18" r="2.2"/></symbol>
+  <symbol id="i-retouch" viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-7-7m4 2 3 3m-4-1 4-3m-11 9 2 1"/></symbol>
+  <symbol id="i-refine" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" stroke-dasharray="1 2.4"/><path d="M15 4a8 8 0 0 1 0 16"/></symbol>
+  <symbol id="i-import" viewBox="0 0 24 24"><path d="M3 14v6h18v-6M12 3v13m-4-4 4 4 4-4"/></symbol>
+  <symbol id="i-export" viewBox="0 0 24 24"><path d="M3 13v7h18v-7M12 16V3m-4 4 4-4 4 4"/></symbol>
+  <symbol id="i-cull" viewBox="0 0 24 24"><path d="M3 6h15v14H3zM6 3h15v14m-15-1 3-3 3 2 2-4 2 5"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M4 11l5-5v4h7a5 5 0 1 1 0 10h-3M4 11l5 5"/></symbol>
+  <symbol id="i-redo" viewBox="0 0 24 24"><path d="M20 11l-5-5v4H8a5 5 0 1 0 0 10h3m9-9-5 5"/></symbol>
+  <symbol id="i-fit" viewBox="0 0 24 24"><path d="M3 8V4h5m8 0h5v4m0 8v4h-5m-8 0H3v-4M8 8h8v8H8z"/></symbol>
+  <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5m-10-13v6m-3-3h6"/></symbol>
+  <symbol id="i-compare" viewBox="0 0 24 24"><path d="M2 6h7v12H2zM12 3v18"/><path d="M15 6h7v12h-7z" fill="currentColor"/></symbol>
+  <symbol id="i-proof" viewBox="0 0 24 24"><circle cx="6.5" cy="13" r="4"/><circle cx="17.5" cy="13" r="4"/><path d="M10.5 13c0-2 3-2 3 0M3 11l2-6m16 6-2-6"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol>
+  <symbol id="i-viewer" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM5 17l5-6 3 3 3-4 3 7"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M6 6l1 14h10l1-14M10 10v7m4-7v7"/></symbol>
+  <symbol id="i-selects" viewBox="0 0 24 24"><path d="M3 19h16v-6m-4 3 4-3 3 3M6 15V5h13v5M9 10l2 2 4-4"/></symbol>
+  <symbol id="i-output" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 2v4m0 12v4m10-10h-4M6 12H2m17-7-3 3M8 16l-3 3m14 0-3-3M8 8 5 5"/></symbol>
+  <symbol id="i-album" viewBox="0 0 24 24"><path d="M5 5h16v12H5zM2 8v12h16M7 14l4-4 3 3 3-2 2 3"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.5"/></symbol>
+</svg>
+<header class="toolbar" aria-label="Capture One toolbar">
+  <div class="toolbar-group">
+    <button type="button" class="tool" data-action="import"><svg aria-hidden="true"><use href="#i-import"/></svg><span>Import</span></button>
+    <button type="button" class="tool" data-action="export" data-editable disabled><svg aria-hidden="true"><use href="#i-export"/></svg><span>Export</span></button>
+    <button type="button" class="tool" id="cull" data-action="cull" aria-pressed="false"><svg aria-hidden="true"><use href="#i-cull"/></svg><span>Cull</span></button>
+  </div>
+  <div class="toolbar-group editing-tools" id="editing-tools">
+    <button type="button" class="tool" id="undo" title="Undo adjustment (⌘Z)" aria-label="Undo adjustment" disabled><svg aria-hidden="true"><use href="#i-undo"/></svg><span>Undo</span></button>
+    <button type="button" class="tool" id="redo" title="Redo adjustment (⇧⌘Z)" aria-label="Redo adjustment" disabled><svg aria-hidden="true"><use href="#i-redo"/></svg><span>Redo</span></button>
+    <button type="button" class="tool zoom-shortcut" id="fit" title="Fit image" aria-label="Fit image"><svg aria-hidden="true"><use href="#i-fit"/></svg><span>Fit</span></button>
+    <button type="button" class="tool zoom-shortcut" id="actual" title="Zoom to 100%" aria-label="Zoom to 100%"><svg aria-hidden="true"><use href="#i-zoom"/></svg><span>100%</span></button>
+  </div>
+  <div class="toolbar-menus" aria-label="Application menus">
+    <details class="command-menu" id="file-menu">
+      <summary>File</summary>
+      <div class="menu">
+        <button data-action="new-session">New Session…</button>
+        <button data-action="new-catalog">New Catalog…</button>
+        <hr><small>Open Recent</small>
+        <div id="recent-documents"></div>
+      </div>
+    </details>
+    <details class="command-menu">
+      <summary>Image</summary>
+      <div class="menu">
+        <button data-action="new-variant" data-editable>New Variant</button>
+        <button data-action="clone-variant" data-editable>Clone Variant</button>
+        <hr>
+        <button data-action="move-selects" data-editable>Move to Selects Folder</button>
+        <button data-action="pin-compare" data-editable>Set as Compare Variant</button>
+        <button data-action="unpin-compare" id="unpin-compare" hidden>Clear Compare Variant</button>
+        <button data-action="organize" data-editable>Move to Folder…</button>
+        <button data-action="add-to-album" data-editable>Add to Album…</button>
+        <button data-action="restore" id="restore" hidden>Restore from Trash</button>
+        <button data-action="trash" id="trash" data-editable>Move to Trash</button>
+      </div>
+    </details>
+    <details class="command-menu">
+      <summary>Select</summary>
+      <div class="menu options-menu">
+        <fieldset><legend>Select Next When</legend>
+          <label><input type="radio" name="advance" value="off" checked> Off</label>
+          <label><input type="radio" name="advance" value="rating"> Star Rated</label>
+          <label><input type="radio" name="advance" value="tag"> Color Tagged</label>
+        </fieldset>
+      </div>
+    </details>
+    <details class="command-menu view-menu">
+      <summary>View</summary>
+      <div class="menu">
+        <button type="button" data-compare>Before/After <kbd>Y</kbd></button>
+        <label><input type="radio" name="mode" value="full"> Full View</label>
+        <label><input type="radio" name="mode" value="split" checked> Split View Slider</label>
+        <small>Switch mode <kbd>⇧Y</kbd></small>
+        <hr>
+        <fieldset><legend>Browser Placement</legend>
+          <label><input type="radio" name="placement" value="below" checked> Below</label>
+          <label><input type="radio" name="placement" value="right"> Right</label>
+        </fieldset>
+      </div>
+    </details>
+  </div>
+  <div class="document" id="session-title">Still Life Session</div>
+  <div class="toolbar-group toolbar-end" id="compare-tools">
+    <button type="button" class="tool" id="proof" data-action="proof" data-editable aria-pressed="false" title="Recipe Proofing"><svg aria-hidden="true"><use href="#i-proof"/></svg><span>Proof</span></button>
+    <button type="button" class="tool compare" id="compare" data-compare aria-pressed="false" aria-label="Before/After" title="Before/After (Y)"><svg aria-hidden="true"><use href="#i-compare"/></svg><span>Before</span></button>
+  </div>
+</header>
+<main class="workspace" id="workspace" data-mode="edit" data-placement="below">
+  <aside class="tools" id="tools" aria-label="Tools">
+    <div class="tool-tabs" aria-label="Tool tabs">
+      <button data-panel="library" aria-pressed="false"><svg aria-hidden="true"><use href="#i-folder"/></svg>Library</button>
+      <button data-panel="tether" aria-pressed="false"><svg aria-hidden="true"><use href="#i-camera"/></svg>Tether</button>
+      <button data-panel="shape" aria-pressed="false"><svg aria-hidden="true"><use href="#i-shape"/></svg>Shape</button>
+      <button data-panel="style" aria-pressed="false"><svg aria-hidden="true"><use href="#i-style"/></svg>Style</button>
+      <button data-panel="adjust" aria-pressed="true"><svg aria-hidden="true"><use href="#i-adjust"/></svg>Adjust</button>
+      <button data-panel="retouch" aria-pressed="false"><svg aria-hidden="true"><use href="#i-retouch"/></svg>Retouch</button>
+      <button data-panel="refine" aria-pressed="false"><svg aria-hidden="true"><use href="#i-refine"/></svg>Refine</button>
+    </div>
+    <div id="library-panel" hidden>
+      <section aria-labelledby="library-label">
+        <h2 id="library-label">Library</h2>
+        <div class="session-name" id="session-name">Session: Still Life</div>
+        <nav id="collections" aria-label="Session collections">
+          <details open><summary>Shortcuts</summary><div id="shortcut-list"></div></details>
+          <details open id="album-tree"><summary>Session Albums</summary><button type="button" class="tree-add" data-action="album" aria-label="New Session Album" title="New Session Album">+</button><div id="album-list"></div></details>
+          <details open><summary>Session Folders</summary><div id="folder-list"></div></details>
+        </nav>
+      </section>
+      <section aria-labelledby="library-filters-label">
+        <h2 id="library-filters-label">Filters</h2>
+        <div class="field-stack" id="library-filters"></div>
+      </section>
+    </div>
+    <div id="catalog-panel" hidden>
+      <section>
+        <h2>Library</h2>
+        <div class="session-name" id="catalog-name"></div>
+        <nav class="catalog-collections" aria-label="Catalog collections">
+          <div id="catalog-list"></div>
+          <div class="catalog-albums-label">User Collections <button type="button" class="tree-add" data-action="album" aria-label="New Catalog Album">+</button></div>
+          <div id="catalog-albums"></div>
+        </nav>
+      </section>
+      <section><h2>Filters</h2><div class="field-stack" id="catalog-filters"></div></section>
+    </div>
+    <div id="tether-panel" hidden>
+      <section aria-labelledby="camera-label">
+        <h2 id="camera-label">Camera</h2>
+        <p class="tether-state"><svg aria-hidden="true"><use href="#i-camera"/></svg> No camera connected</p>
+        <p class="panel-note">This workspace receives local image files. Direct tethering and live view are not available here.</p>
+      </section>
+      <section aria-labelledby="capture-location-label">
+        <h2 id="capture-location-label">Next Capture Location</h2>
+        <div class="field-stack">
+          <label>Destination <select id="capture-destination" aria-label="Next Capture Location"></select></label>
+          <label class="option"><input id="follow-capture" type="checkbox" checked> Show destination after ingest</label>
+          <button type="button" data-action="handoff">Receive Local Captures…</button>
+          <button type="button" data-action="open-capture-destination">Show Capture Location</button>
+        </div>
+      </section>
+    </div>
+    <div id="adjust-panel">
+      <section class="histogram" aria-labelledby="hist-label">
+        <h2 id="hist-label">Histogram</h2>
+        <canvas id="hist" width="468" height="168" role="img" aria-label="RGB histogram of adjusted variant"></canvas>
+        <div class="metadata"><span id="viewer-iso">ISO 100</span><span id="viewer-shutter">1/80 s</span><span id="viewer-aperture">ƒ/8</span></div>
+      </section>
+      <section class="layers" id="adjust-layers" aria-label="Layers"></section>
+      <section class="exposure" aria-labelledby="exp-label">
+        <h2 id="exp-label">Exposure</h2>
+        <p class="editor-note" id="layer-exposure-scope" hidden></p>
+        <div class="adjustment">
+          <label for="exposure">Exposure</label>
+          <input id="exposure" type="range" min="-2" max="2" step=".01" value=".35">
+          <output for="exposure" hidden>+0.35</output>
+          <input id="exposure-value" type="text" inputmode="decimal" value="+0.35" aria-label="Exposure value (EV)"
+                 title="Exposure in EV, from −2 to +2. Typed values are previewed until Apply."
+                 autocomplete="off" spellcheck="false" disabled>
+        </div>
+        <p id="exposure-entry-error" class="editor-note" hidden>Enter −2 to +2 EV, with up to two decimal places.</p>
+        <div class="adjustment"><label for="contrast">Contrast</label><input id="contrast" type="range" min="-50" max="50" value="0"><output for="contrast">0</output></div>
+        <div class="adjustment"><label for="brightness">Brightness</label><input id="brightness" type="range" min="-50" max="50" value="0"><output for="brightness">0</output></div>
+        <div class="adjustment"><label for="saturation">Saturation</label><input id="saturation" type="range" min="-50" max="50" value="0"><output for="saturation">0</output></div>
+      </section>
+    </div>
+    <div id="editor-extra"></div>
+  </aside>
+  <aside class="cull-tools" id="cull-tools" aria-label="Cull tools" hidden>
+    <div class="cull-title"><svg aria-hidden="true"><use href="#i-cull"/></svg> Cull</div>
+    <section>
+      <h2>Group Overview</h2>
+      <label class="option"><input id="group-shots" type="checkbox" checked> Group by shot</label>
+      <nav id="cull-groups" aria-label="Shot groups"></nav>
+    </section>
+    <section>
+      <h2>Filters</h2>
+      <div class="field-stack" id="cull-filters"></div>
+    </section>
+  </aside>
+  <section class="viewer" aria-label="Viewer">
+    <div class="viewer-strip" id="edit-strip">
+      <span class="viewer-layer" id="viewer-layer"><svg aria-hidden="true"><use href="#i-eye"/></svg><span id="viewer-layer-name">Image Layer</span></span>
+      <span id="readout" aria-live="polite">After</span>
+      <span id="proof-label" hidden></span>
+      <button type="button" class="compact" id="download-output" data-action="download-output" hidden>Download</button>
+      <label for="zoom">Zoom</label><select id="zoom" aria-label="Viewer zoom"><option value="fit">Fit</option><option value=".5">50%</option><option value=".67">67%</option><option value="1">100%</option></select>
+    </div>
+    <div class="viewer-strip cull-strip" id="cull-strip" hidden>
+      <div class="segmented" aria-label="Cull layout">
+        <button type="button" data-action="cull-grid" id="cull-grid-button" aria-pressed="true"><svg aria-hidden="true"><use href="#i-grid"/></svg>Grid</button>
+        <button type="button" data-action="cull-viewer" id="cull-viewer-button" aria-pressed="false"><svg aria-hidden="true"><use href="#i-viewer"/></svg>Viewer</button>
+      </div>
+      <label class="thumbnail-size">Size <input id="cull-size" type="range" min="112" max="255" value="164" aria-label="Cull thumbnail size"></label>
+      <button type="button" data-action="cull" class="compact cull-done">Done</button>
+    </div>
+    <div class="viewer-stage">
+    <div class="viewport" id="viewport">
+      <div class="picture-window hid-compare" id="picture">
+        <div class="hid-compare-plane" id="image-plane" role="img" aria-label="Still life of sliced blood oranges on a ceramic plate, with linen and a glass">
+          <canvas class="hid-compare-layer hid-compare-after" id="adjusted" aria-hidden="true"></canvas><canvas class="hid-compare-layer hid-compare-before" id="original" aria-hidden="true" hidden></canvas>
+        </div>
+        <span class="hid-compare-label hid-compare-before-label" id="tag-before" hidden>Before</span><span class="hid-compare-label hid-compare-after-label" id="tag-after" hidden>After</span>
+        <div id="divider" class="hid-compare-divider" role="slider" tabindex="0" aria-label="Before/After divider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50% Before, 50% After" hidden>
+          <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19"/><path d="M16 14l-6 6 6 6zm8 0 6 6-6 6z"/></svg>
+        </div>
+      </div>
+      <img id="proxy-image" class="proxy-image" alt="" hidden>
+      <div class="cull-grid" id="cull-grid" role="group" aria-label="Cull image grid" hidden></div>
+      <p id="empty-viewer" class="empty-viewer" hidden></p>
+    </div>
+    <figure id="compare-reference" class="compare-reference" hidden>
+      <img id="compare-reference-image" alt="" hidden>
+      <figcaption>
+        <span id="compare-reference-label">Compare Variant</span>
+        <button type="button" class="compact" data-action="unpin-compare" aria-label="Clear Compare Variant" title="Clear Compare Variant">×</button>
+      </figcaption>
+    </figure>
+    </div>
+    <footer class="viewer-footer">
+      <span id="viewer-size"></span><span id="proxy-size" hidden></span><span id="viewer-file" class="viewer-file"></span><span id="zoom-level">Fit</span>
+    </footer>
+  </section>
+  <section class="browser" id="browser" aria-label="Browser">
+    <div class="browser-toolbar">
+      <div class="browser-scope"><strong id="browser-collection">Capture Folder</strong><span id="browser-count"></span></div>
+      <label class="browser-search"><svg aria-hidden="true"><use href="#i-search"/></svg><input id="search" type="search" placeholder="Search" aria-label="Search images"></label>
+      <select id="sort" aria-label="Sort images"><option value="sequence">Capture Order</option><option value="name">Name</option><option value="rating">Rating</option><option value="tag">Color Tag</option></select>
+      <button type="button" class="compact browser-filter" id="browser-filter" data-action="filters">Filters</button>
+      <button type="button" class="order-button compact" id="sort-direction" data-action="reverse" aria-label="Reverse sort order" title="Reverse sort order" aria-pressed="false">↑</button>
+    </div>
+    <div id="filmstrip" class="filmstrip" role="group" aria-label="Image Browser" tabindex="-1"></div>
+    <div class="browser-status">
+      <span id="status" role="status"></span>
+      <div class="classification" id="classification" hidden>
+        <div class="rating" id="rating" role="group" aria-label="Star Rating">
+          <button type="button" data-rating="0" aria-label="Clear rating" title="Clear rating (0)">×</button>
+          <button type="button" data-rating="1" aria-label="1 star" title="1 star (1)">☆</button>
+          <button type="button" data-rating="2" aria-label="2 stars" title="2 stars (2)">☆</button>
+          <button type="button" data-rating="3" aria-label="3 stars" title="3 stars (3)">☆</button>
+          <button type="button" data-rating="4" aria-label="4 stars" title="4 stars (4)">☆</button>
+          <button type="button" data-rating="5" aria-label="5 stars" title="5 stars (5)">☆</button>
+        </div>
+        <select id="color-tag" aria-label="Color Tag"></select>
+      </div>
+    </div>
+  </section>
+</main>
+<dialog id="import-dialog" aria-labelledby="import-title">
+  <form id="import-form">
+    <header class="dialog-title"><h1 id="import-title">Import Images</h1></header>
+    <section class="dialog-section"><h2>Import From</h2>
+      <input id="import-files" type="file" accept="image/*" multiple aria-label="Choose image files">
+      <ul class="import-list" id="import-list" aria-label="Files to import" hidden></ul>
+    </section>
+    <section class="dialog-section"><h2>Import To</h2>
+      <label>Destination <select id="import-destination"></select></label>
+    </section>
+    <div class="dialog-feedback" id="import-feedback" role="status"></div>
+    <footer><button type="button" data-close>Cancel</button><button type="submit" class="primary" id="import-submit" disabled>Import</button></footer>
+  </form>
+</dialog>
+<dialog id="album-dialog" aria-labelledby="album-title">
+  <form id="album-form">
+    <header class="dialog-title"><h1 id="album-title">New Session Album</h1></header>
+    <section class="dialog-section"><label>Name <input id="album-name" required maxlength="60" autocomplete="off"></label></section>
+    <div class="dialog-feedback" id="album-feedback" role="status"></div>
+    <footer><button type="button" data-close>Cancel</button><button type="submit" class="primary">Create</button></footer>
+  </form>
+</dialog>
+<dialog id="organize-dialog" aria-labelledby="organize-title">
+  <form id="organize-form">
+    <header class="dialog-title"><h1 id="organize-title"></h1></header>
+    <section class="dialog-section">
+      <p id="organize-source"></p>
+      <label>Destination <select id="organize-destination"></select></label>
+    </section>
+    <footer><button type="button" data-close>Cancel</button><button type="submit" id="organize-submit" class="primary"></button></footer>
+  </form>
+</dialog>
+<dialog id="document-dialog" aria-labelledby="document-title">
+  <form id="document-form">
+    <header class="dialog-title"><h1 id="document-title"></h1></header>
+    <section class="dialog-section"><label>Name <input id="document-name" required maxlength="60" autocomplete="off"></label></section>
+    <div class="dialog-feedback" id="document-feedback" role="status"></div>
+    <footer><button type="button" data-close>Cancel</button><button type="submit" class="primary">Create</button></footer>
+  </form>
+</dialog>
+<dialog id="export-dialog" class="export-dialog" aria-labelledby="export-title">
+  <form id="export-form">
+    <header class="dialog-title"><h1 id="export-title">Export Images</h1><span id="export-source"></span></header>
+    <div class="export-main">
+      <div class="export-settings">
+        <section class="dialog-section"><h2>Export Recipes</h2>
+          <div class="recipe-choices" aria-label="Export Recipe">
+            <label><input type="radio" name="recipe" value="jpeg" checked> JPEG – Delivery</label>
+            <label><input type="radio" name="recipe" value="png"> PNG – Lossless</label>
+          </div>
+        </section>
+        <section class="dialog-section"><h2>Location</h2><p>Output Folder + browser download</p><p>Uses applied adjustments.</p></section>
+        <section class="dialog-section"><h2>Naming</h2>
+          <label>File name <input type="text" id="export-name" required maxlength="120" autocomplete="off"></label>
+        </section>
+        <section class="dialog-section"><h2>Format &amp; Size</h2>
+          <label>Width <select id="export-width"><option value="">Original</option><option value="800">800 px</option><option value="1200">1200 px</option><option value="1600">1600 px</option><option value="2048">2048 px</option></select></label>
+          <label id="quality-control">Quality <input type="range" id="export-quality" min="35" max="100" value="85" aria-label="JPEG quality"><output id="quality-value" for="export-quality">85%</output></label>
+        </section>
+      </div>
+      <figure class="export-proof"><img id="export-preview" alt="Encoded recipe preview" hidden><figcaption id="export-preview-label">Recipe Proof</figcaption></figure>
+    </div>
+    <div class="dialog-feedback" id="export-feedback" role="status"></div>
+    <footer><button type="button" data-close>Cancel</button><button type="submit" class="primary" id="export-submit">Export</button></footer>
+  </form>
+</dialog>
+</body>
+</html>

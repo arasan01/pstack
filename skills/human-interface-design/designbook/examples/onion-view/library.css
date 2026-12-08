@@ -1,0 +1,208 @@
+.h-library {
+  --lib-line: #4b4b4b;
+  --lib-muted: #b8b8b8;
+  --lib-selected: #365b70;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  color: #e9e9e9;
+  background: #343434;
+  font-size: 11px;
+}
+
+.h-library [hidden], .h-library[hidden] { display: none; }
+.h-library button, .h-library input, .h-scene-dialog button, .h-scene-dialog input { font: inherit; }
+.h-library button, .h-scene-dialog button { color: inherit; cursor: pointer; }
+.h-library button:disabled { opacity: .5; cursor: default; }
+.h-library :focus-visible, .h-scene-dialog :focus-visible { outline: 2px solid #9cd3ed; outline-offset: -2px; }
+
+.h-lib-tools {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 6px;
+  background: #3e3e3e;
+  border-bottom: 1px solid #272727;
+}
+
+.h-lib-search {
+  min-width: 0;
+  width: 100%;
+  height: 22px;
+  padding-inline: 7px;
+  border: 1px solid #252525;
+  border-radius: 3px;
+  color: #f0f0f0;
+  background: #2b2b2b;
+  color-scheme: dark;
+}
+
+.h-lib-search::placeholder { color: #b1b1b1; }
+.h-lib-menu { position: relative; }
+.h-lib-menu > summary {
+  display: grid;
+  place-items: center;
+  width: 23px;
+  height: 22px;
+  list-style: none;
+  cursor: pointer;
+  border-radius: 2px;
+}
+.h-lib-menu > summary::-webkit-details-marker { display: none; }
+.h-lib-menu > summary:hover, .h-lib-menu[open] > summary { background: #565656; }
+.h-lib-menu-items {
+  position: absolute;
+  inset: calc(100% + 4px) auto auto 0;
+  z-index: 3;
+  width: max-content;
+  max-width: 210px;
+  padding: 3px;
+  border: 1px solid #686868;
+  background: #414141;
+  box-shadow: 0 5px 12px #0008;
+}
+.h-lib-menu-items button {
+  display: block;
+  width: 100%;
+  min-height: 23px;
+  padding: 3px 8px;
+  border: 0;
+  background: transparent;
+  text-align: left;
+}
+.h-lib-menu-items button:not(:disabled):hover { background: var(--lib-selected); }
+
+.h-lib-browser {
+  display: grid;
+  grid-template-columns: minmax(80px, 42%) minmax(0, 1fr);
+  min-height: 54px;
+  flex: 1 1 88px;
+  border-bottom: 1px solid #282828;
+}
+.h-lib-folders, .h-lib-items { overflow: auto; scrollbar-width: thin; }
+.h-lib-folders { border-right: 1px solid var(--lib-line); background: #303030; }
+.h-lib-folder, .h-lib-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  width: 100%;
+  min-height: 23px;
+  margin: 0;
+  padding: 3px 6px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  text-align: left;
+}
+.h-lib-folder::before { content: ''; flex: 0 0 9px; height: 6px; border: 1px solid #c5ad76; border-radius: 1px; }
+.h-lib-folder:hover, .h-lib-item:hover { background: #484848; }
+.h-lib-folder[aria-pressed="true"], .h-lib-item[aria-pressed="true"] { background: var(--lib-selected); }
+.h-lib-item + .h-lib-item { border-top: 1px solid #3e3e3e; }
+.h-lib-glyph { flex: none; color: #a8c4cd; }
+.h-lib-item-name { flex: 1; overflow-wrap: anywhere; }
+.h-lib-item small { flex: none; max-width: 40%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #c9c9c9; }
+.h-lib-empty { margin: 6px 7px; color: var(--lib-muted); }
+
+.h-lib-details {
+  display: grid;
+  grid-template-columns: minmax(64px, 44%) minmax(0, 1fr);
+  grid-template-rows: 1fr auto;
+  gap: 3px 7px;
+  min-height: 54px;
+  padding: 5px 6px;
+  border-bottom: 1px solid var(--lib-line);
+}
+.h-lib-preview {
+  grid-row: 1 / 3;
+  display: grid;
+  place-items: center;
+  block-size: clamp(46px, 8vh, 76px);
+  min-width: 0;
+  overflow: hidden;
+  color: #b8b8b8;
+  background: #272727;
+  border: 1px solid #262626;
+  text-align: center;
+}
+.h-lib-preview > span { padding-inline: 4px; font-size: 10px; }
+.h-lib-preview > svg { width: 100%; height: 100%; min-height: 0; background: #d9d2c4; }
+.h-lib-caption { min-width: 0; align-self: center; }
+.h-lib-title, .h-lib-meta, .h-lib-target { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.h-lib-title { display: block; font-size: 11px; font-weight: 600; }
+.h-lib-meta { color: var(--lib-muted); margin-top: 2px; }
+.h-lib-preview-controls { display: flex; align-items: center; gap: 3px; }
+.h-lib-preview-controls button {
+  flex: none;
+  min-height: 21px;
+  padding: 2px 4px;
+  border: 1px solid #606060;
+  border-radius: 2px;
+  background: #484848;
+  font-size: 10px;
+}
+.h-lib-scrub { flex: 1; min-width: 0; max-width: 100%; margin: 0; accent-color: #83b5cc; }
+.h-lib-footer { display: flex; align-items: center; justify-content: space-between; gap: 5px; padding: 4px 6px; }
+.h-lib-target { color: var(--lib-muted); }
+.h-lib-footer button {
+  flex: none;
+  min-height: 23px;
+  padding: 2px 8px;
+  border: 1px solid #678293;
+  border-radius: 3px;
+  background: #425866;
+}
+.h-lib-footer button:not(:disabled):hover, .h-lib-preview-controls button:hover { filter: brightness(1.22); }
+
+.h-scene-dialog {
+  box-sizing: border-box;
+  width: min(390px, calc(100% - 26px));
+  max-height: calc(100% - 26px);
+  padding: 0;
+  border: 1px solid #737373;
+  border-radius: 5px;
+  color: #f2f2f2;
+  background: #393939;
+  box-shadow: 0 12px 36px #0009;
+  font: 12px/1.35 system-ui, sans-serif;
+  color-scheme: dark;
+}
+.h-scene-dialog::backdrop { background: #0007; }
+.h-scene-dialog form { display: grid; gap: 9px; margin: 0; padding: 13px; }
+.h-scene-dialog h2 { margin: 0 0 3px; font-size: 14px; font-weight: 650; }
+.h-scene-message { margin: 0 0 3px; color: #dadada; }
+.h-scene-dialog label {
+  display: grid;
+  grid-template-columns: minmax(100px, 40%) minmax(0, 1fr);
+  gap: 7px;
+  align-items: center;
+}
+.h-scene-dialog input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 25px;
+  padding: 3px 6px;
+  border: 1px solid #6b6b6b;
+  border-radius: 3px;
+  color: inherit;
+  background: #282828;
+}
+.h-scene-actions { display: flex; justify-content: flex-end; gap: 7px; margin-top: 6px; }
+.h-scene-actions button {
+  min-height: 26px;
+  padding: 3px 10px;
+  border: 1px solid #6b6b6b;
+  border-radius: 3px;
+  background: #484848;
+}
+.h-scene-actions button:hover { filter: brightness(1.2); }
+.h-scene-actions .h-scene-primary { background: #3a5e72; border-color: #6f9bb0; }
+
+.h-lib-pose {
+  --ink: #2c3636;
+  --plumage: #e5dad0;
+  --wing: #9eaba6;
+  --dark: #4e5c59;
+  --beak: #ce7845;
+  --eye: #222d2e;
+}

@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tile Course — ViSoft Premium 2026 workspace study</title>
+  <link rel="stylesheet" href="workspace.css">
+  <script defer src="room.js"></script>
+  <script defer src="regions.js"></script>
+  <script defer src="viewport.js"></script>
+  <script defer src="project.js"></script>
+  <script defer src="delivery.js"></script>
+  <script defer src="optimize.js"></script>
+  <script defer src="finish-tools.js"></script>
+  <script defer src="../../studio/app-bridge.js"></script>
+  <script defer src="../../../../library/spatial/comparison-drag.js"></script>
+  <script defer src="workspace.js"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprites" aria-hidden="true">
+    <symbol id="home-icon" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8m-15-2v12h12V9m-8 12v-6h4v6"/></symbol>
+    <symbol id="undo-icon" viewBox="0 0 24 24"><path d="m8 5-5 5 5 5m-5-5h11a5 5 0 0 1 0 10"/></symbol>
+    <symbol id="redo-icon" viewBox="0 0 24 24"><path d="m16 5 5 5-5 5m5-5H10a5 5 0 0 0 0 10"/></symbol>
+    <symbol id="layers-icon" viewBox="0 0 24 24"><path d="m3 8 9-5 9 5-9 5zm0 4 9 5 9-5m-18 4 9 5 9-5"/></symbol>
+    <symbol id="top-icon" viewBox="0 0 24 24"><path d="m3 7 9-4 9 4v10l-9 4-9-4zm0 0 9 5 9-5m-9 5v9"/></symbol>
+    <symbol id="center-icon" viewBox="0 0 24 24"><path d="m12 2 8 5v10l-8 5-8-5V7Zm0 3 5 3v8l-5 3-5-3V8Z"/></symbol>
+    <symbol id="point-icon" viewBox="0 0 24 24"><path d="M3 3h18v18H3Z M12 8l4 4-4 4-4-4Z"/></symbol>
+    <symbol id="shape-icon" viewBox="0 0 70 44"><path d="m5 35 13-26h37l10 26z" fill="#f3f3f2" stroke="#676967"/><path d="M16 13h41M12 21h47M8 29h54M25 9l-5 26M35 9v26m11-26 5 26" fill="none" stroke="#999a99"/><path d="m22 14 28 0 5 16H17z" fill="#587184" stroke="#425363"/></symbol>
+  </svg>
+  <header class="topbar">
+    <button id="project-tab" class="workspace-label file-button" aria-pressed="true" aria-controls="project-workspace" title="File / Project"><svg aria-hidden="true"><use href="#home-icon"/></svg>Project</button>
+    <span id="project-name" class="project-name">Entry vestibule</span>
+    <div class="history-tools" aria-label="Document history">
+      <button id="undo" type="button" class="tool-icon" aria-label="Undo" title="Undo (Ctrl+Z)" disabled><svg aria-hidden="true"><use href="#undo-icon"/></svg></button>
+      <button id="redo" type="button" class="tool-icon" aria-label="Redo" title="Redo (Ctrl+Y)" disabled><svg aria-hidden="true"><use href="#redo-icon"/></svg></button>
+    </div>
+    <button id="study-info" type="button" class="study-info" aria-haspopup="dialog">About study</button>
+  </header>
+  <main class="main">
+    <nav class="module-tabs" aria-label="Work areas">
+      <button id="room-tab" type="button" aria-controls="room-workspace" aria-pressed="false">Room</button>
+      <button id="tile-tab" type="button" aria-controls="tile-workspace" aria-pressed="false">Tile</button>
+      <button id="object-tab" type="button" aria-controls="object-workspace" aria-pressed="false">Object</button>
+      <button id="view-tab" type="button" aria-controls="view-workspace" aria-pressed="false">View</button>
+      <button id="output-tab" type="button" aria-controls="output-workspace" aria-pressed="false">Output</button>
+    </nav>
+    <div class="working">
+      <div class="workview">
+        <div class="view-tabs" role="tablist" aria-label="Working views">
+          <button type="button" role="tab" id="floor-tab" data-view="floor" aria-controls="floor-panel" aria-selected="false" tabindex="-1" title="Floor plan">Floor</button>
+          <button type="button" role="tab" id="wall-tab" data-view="wall" aria-controls="wall-panel" aria-selected="false" tabindex="-1">Wall</button>
+          <button type="button" role="tab" id="three-tab" data-view="three" aria-controls="three-panel" aria-selected="true">3D</button>
+        </div>
+        <div id="three-panel" role="tabpanel" aria-labelledby="three-tab" class="surface" data-mode="select">
+          <canvas id="scene" tabindex="0" aria-label="3D working surface" aria-describedby="view-hint surface-keyboard"></canvas>
+          <div class="view-mode" id="view-mode">Perspective</div>
+          <div class="viewport-hint" id="view-hint">Drag to orbit · Click the floor to select Floor 1</div>
+        </div>
+        <div id="floor-panel" role="tabpanel" aria-labelledby="floor-tab" class="surface plan-surface" hidden>
+          <svg id="layout-plan" class="plan-svg" viewBox="-80 -67 560 445" tabindex="0" role="img" aria-label="Tiled floor plan" aria-describedby="surface-keyboard"></svg>
+        </div>
+        <div id="wall-panel" role="tabpanel" aria-labelledby="wall-tab" class="surface plan-surface" hidden>
+          <svg id="wall-plan" class="plan-svg" viewBox="-57 -42 520 340" tabindex="0" role="img" aria-label="Wall elevation"></svg>
+        </div>
+        <div class="working-preview" id="working-preview" hidden></div>
+        <p id="surface-keyboard" class="sr-only">For keyboard selection, use the Surface list in Tile. Enter opens the selected region’s starting point controls.</p>
+      </div>
+      <div class="taskbar" aria-label="Working surface controls">
+        <div class="camera-tools" id="camera-tools">
+          <button type="button" id="top" class="bar-button"><svg aria-hidden="true"><use href="#top-icon"/></svg>Top</button>
+          <button type="button" id="fit" class="bar-button"><svg aria-hidden="true"><use href="#center-icon"/></svg>Center</button>
+          <div class="stepper" aria-label="Orbit controls">
+            <button type="button" id="orbit-left" title="Orbit left (Left arrow)" aria-label="Orbit left">↶</button>
+            <button type="button" id="orbit-right" title="Orbit right (Right arrow)" aria-label="Orbit right">↷</button>
+            <button type="button" id="tilt-up" title="Tilt up (Up arrow)" aria-label="Tilt up">⌃</button>
+            <button type="button" id="tilt-down" title="Tilt down (Down arrow)" aria-label="Tilt down">⌄</button>
+          </div>
+          <select id="projection" aria-label="Projection"><option>Perspective</option><option>Parallel</option></select>
+          <label class="zoom-control">Zoom <input id="zoom" type="range" min="65" max="145" step="5" value="100"><output id="zoom-value" for="zoom">100%</output></label>
+        </div>
+        <div class="drawing">
+          <button id="selection" type="button" class="bar-button" aria-pressed="false"><svg aria-hidden="true"><use href="#point-icon"/></svg>Selection On/Off</button>
+          <button id="layers" type="button" class="bar-button" aria-controls="layer-options" aria-expanded="false"><svg aria-hidden="true"><use href="#layers-icon"/></svg>Drawing Layers</button>
+          <fieldset id="layer-options" class="layer-options" hidden>
+            <legend>Drawing Layers</legend>
+            <label><input type="checkbox" id="show-grid" checked>Tile grid</label>
+            <label><input type="checkbox" id="show-points" checked>Starting points of all tile regions</label>
+            <label><input type="checkbox" id="show-cuts" checked>Tile cuts</label>
+            <label><input type="checkbox" id="show-edges" checked>Tile cuts outline</label>
+            <label><input type="checkbox" id="show-outline" checked>Regions outline</label>
+          </fieldset>
+        </div>
+      </div>
+      <section id="output-stage" class="output-stage" aria-label="Output work surface" tabindex="-1" hidden></section>
+    </div>
+    <aside class="inspect" aria-label="Workspace controls">
+      <section id="project-workspace" class="workspace-panel" aria-labelledby="project-tab"></section>
+      <section id="room-workspace" class="workspace-panel" aria-labelledby="room-tab" hidden></section>
+      <section id="tile-workspace" class="workspace-panel" aria-labelledby="tile-tab" hidden>
+        <div class="tool-tabs" aria-label="Tile tools">
+          <button id="tile-fast-tab" type="button" aria-controls="tile-fast" aria-pressed="false">Fast</button>
+          <button id="tile-region" type="button" aria-controls="region-tools" aria-pressed="true">Region</button>
+          <button id="tile-place" type="button" aria-controls="place-tools" aria-pressed="false">Place</button>
+          <button id="tile-borders-tab" type="button" aria-controls="tile-borders" aria-pressed="false">Borders</button>
+          <button id="tile-edges-tab" type="button" aria-controls="tile-edges" aria-pressed="false">Edges</button>
+        </div>
+        <label class="surface-choice">Surface <select id="tile-surface"><option value="">Choose a surface</option></select></label>
+        <section id="place-tools" class="properties" aria-labelledby="place-heading" hidden>
+          <h2 id="place-heading">Tiles and grout</h2>
+          <p id="place-empty" class="minor">Choose a floor region or wall to place a finish.</p>
+          <form id="finish-editor" class="placement-fields" hidden>
+            <p id="finish-current" class="minor"></p>
+            <label>Material <select id="material"><option value="#b7aa97">Warm limestone</option><option value="#d8d0bd">Chalk stone</option><option value="#829790">Sage ceramic</option><option value="#617385">Slate blue</option></select></label>
+            <label>Tile format <span class="sized-field"><input id="pitch" type="number" min="10" max="150" step="any" list="tile-formats" required> cm</span></label>
+            <datalist id="tile-formats"><option value="20"><option value="30"><option value="45"><option value="60"><option value="80"></datalist>
+            <label>Project grout <input id="grout" type="color"></label>
+            <div class="form-actions"><button id="cancel-finish" type="button" disabled>Cancel</button><button id="apply-finish" type="submit" disabled>Apply finish</button></div>
+            <p id="finish-state" class="minor"></p>
+          </form>
+        </section>
+        <div id="region-tools">
+          <div class="region-type"><svg aria-hidden="true"><use href="#shape-icon"/></svg><span id="region-kind">Floor region</span></div>
+          <section class="properties region-properties" aria-labelledby="region-properties">
+            <h1 id="region-properties">Region Properties</h1>
+            <div id="region-material" class="material" role="img" aria-label="Warm limestone tile preview"></div>
+            <dl class="property-table"><dt>Name</dt><dd id="region-name">—</dd><dt>Width</dt><dd id="region-width">407 cm</dd><dt id="region-height-label">Height</dt><dd id="region-height">314 cm</dd><dt>Distance X</dt><dd id="region-x">0 cm</dd><dt id="region-y-label">Distance Y</dt><dd id="region-y">0 cm</dd><dt>Area</dt><dd id="area"></dd><dt>Tile</dt><dd id="region-format">60 × 60 cm</dd><dt>Starting point</dt><dd id="saved-origin">0, 0 cm</dd></dl>
+            <dl id="region-relations" class="property-table region-relations" hidden>
+              <dt>Visible area</dt><dd id="region-visible"></dd>
+              <dt>Peer overlap</dt><dd id="region-overlap"></dd>
+              <dt>Shared edge</dt><dd id="region-adjacent"></dd>
+            </dl>
+          </section>
+          <div class="properties" id="shape-tools">
+            <div class="shape-actions">
+              <button type="button" id="add-region" aria-controls="region-editor">Add region</button>
+              <button type="button" id="edit-region" aria-controls="region-editor" aria-pressed="false" hidden>Edit shape</button>
+              <button type="button" id="remove-region" hidden>Remove region</button>
+            </div>
+            <p id="region-stack" class="minor">Select a floor region in the plan or Surface list.</p>
+          </div>
+          <form id="region-editor" class="properties placement-fields" aria-labelledby="shape-heading" aria-describedby="shape-state" novalidate hidden>
+            <h2 id="shape-heading">Region shape</h2>
+            <label>Name <input name="name" type="text" maxlength="80" autocomplete="off" required></label>
+            <div class="shape-dimensions">
+              <label>X <span class="sized-field"><input name="x" type="text" inputmode="decimal" autocomplete="off" required> cm</span></label>
+              <label>Z <span class="sized-field"><input name="z" type="text" inputmode="decimal" autocomplete="off" required> cm</span></label>
+              <label>Width <span class="sized-field"><input name="width" type="text" inputmode="decimal" autocomplete="off" required> cm</span></label>
+              <label>Depth <span class="sized-field"><input name="depth" type="text" inputmode="decimal" autocomplete="off" required> cm</span></label>
+            </div>
+            <label>Tile format <span class="sized-field"><input name="pitch" type="text" inputmode="decimal" autocomplete="off" required> cm</span></label>
+            <label>Tile color <input name="color" type="color"></label>
+            <p id="shape-state" class="minor" role="status"></p>
+            <div class="form-actions"><button id="cancel-region" type="button">Cancel</button><button id="apply-region" type="submit">Apply region</button></div>
+          </form>
+          <div class="region-actions" id="region-actions" hidden>
+            <button type="button" id="modify" class="panel-action" aria-pressed="false"><svg aria-hidden="true"><use href="#point-icon"/></svg>Move starting point</button>
+            <button type="button" id="optimize-open" class="panel-action">Optimize Tiling…</button>
+          </div>
+          <form id="origin-editor" hidden>
+            <fieldset>
+              <legend id="origin-heading">Floor 1 · Starting point preview</legend>
+              <div class="coordinates">
+                <label>X <input id="x" type="text" inputmode="decimal" autocomplete="off" aria-describedby="input-error"><span>cm</span></label>
+                <label>Y <input id="y" type="text" inputmode="decimal" autocomplete="off" aria-describedby="input-error"><span>cm</span></label>
+              </div>
+              <p id="input-error" class="field-message" hidden>Enter X and Y within the L-shaped Floor 1.</p>
+              <div class="form-actions"><button type="button" id="cancel">Cancel</button><button type="submit" id="apply" disabled>OK</button></div>
+            </fieldset>
+          </form>
+          <section id="measurements" aria-labelledby="measure-title" hidden>
+            <h2 id="measure-title">Tile cuts <span id="measurement-mode">Current</span></h2>
+            <p class="cut-key"><span class="key-sample full"></span>Whole <span class="key-sample cut"></span>Cut <span class="key-sample critical"></span>Critical &lt; 15 cm</p>
+            <p id="piece-counts" class="cut-key"></p>
+            <table><thead><tr><th id="cut-surface" scope="col">Floor edge</th><th scope="col">Min. cut</th></tr></thead><tbody id="cuts"></tbody></table>
+          </section>
+        </div>
+        <section id="tile-fast" hidden aria-labelledby="tile-fast-tab"></section>
+        <section id="tile-borders" hidden aria-labelledby="tile-borders-tab"></section>
+        <section id="tile-edges" hidden aria-labelledby="tile-edges-tab"></section>
+      </section>
+      <section id="object-workspace" class="workspace-panel" aria-labelledby="object-tab" hidden></section>
+      <section id="view-workspace" class="workspace-panel" aria-labelledby="view-tab" hidden></section>
+      <section id="output-workspace" class="workspace-panel" aria-labelledby="output-tab" hidden></section>
+    </aside>
+  </main>
+  <footer><span id="status" role="status">Entry vestibule is open</span><span id="snap-status">cm</span></footer>
+  <div id="tile-optimize"></div>
+  <dialog id="study-dialog" aria-labelledby="study-heading">
+    <h2 id="study-heading">Tile Course · Premium 2026 study</h2>
+    <p>Local workspace study for planning and checking a tiled entry vestibule. The plan, elevation, 3D view and local deliverables use the same project geometry.</p>
+    <ul>
+      <li>Build the room and add openings before placing tiles or objects.</li>
+      <li>Use the 3D view to pick a tile region and move its starting point. Check the cut categories before saving.</li>
+      <li>Review the same layout in plan and elevation before exporting drawings.</li>
+    </ul>
+    <p>The 1 cm return head and 5 cm return jamb at X 140, Y 135 are measured in this fixture. Numeric entry, preview resume, and exact Undo behavior are study choices, not verified native behavior.</p>
+    <p>Local project files and output only. No native catalog, V-Ray rendering or ViSoft360 publishing.</p>
+    <form method="dialog" class="form-actions"><button autofocus>Close</button></form>
+  </dialog>
+</body>
+</html>

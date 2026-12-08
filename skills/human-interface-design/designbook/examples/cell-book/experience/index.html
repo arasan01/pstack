@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Cell Book</title>
+  <link rel="stylesheet" href="../../../../library/records/aligned-data.css">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="files.css">
+  <link rel="stylesheet" href="sheet.css">
+  <link rel="stylesheet" href="workareas.css">
+  <script defer src="model.js"></script>
+  <script defer src="files.js"></script>
+  <script defer src="sheet.js"></script>
+  <script defer src="workareas.js"></script>
+  <script defer src="studio.js"></script>
+</head>
+<body>
+  <header id="workbook-chrome" hidden>
+    <div id="titlebar" aria-label="Workbook controls">
+      <span id="autosave-state" title="Cloud AutoSave is unavailable in this local workbook. Use Save to keep changes.">AutoSave <span>Off</span></span>
+      <div id="quick-access" role="group" aria-label="Quick Access Toolbar"></div>
+      <button id="workbook-title" type="button" aria-haspopup="dialog" aria-controls="workbook-menu" aria-expanded="false"></button>
+      <div id="command-search-wrap">
+        <label class="search-frame"><span aria-hidden="true">⌕</span><input id="command-search" type="search" aria-label="Search for tools and help" placeholder="Search (Alt+Q)" autocomplete="off" aria-controls="commands" aria-expanded="false"></label>
+        <div id="commands" hidden></div>
+      </div>
+      <div id="workbook-menu" role="dialog" aria-label="Switch Windows" hidden></div>
+    </div>
+    <div id="tabs-bar">
+      <button id="file-button" type="button">File</button>
+      <button id="previous-tabs" class="tab-scroll" type="button" aria-controls="tabs" aria-label="Scroll ribbon tabs left" hidden>‹</button>
+      <div id="tabs" role="tablist" aria-label="Ribbon tabs"></div>
+      <button id="next-tabs" class="tab-scroll" type="button" aria-controls="tabs" aria-label="Scroll ribbon tabs right" hidden>›</button>
+      <div id="collaboration"></div>
+    </div>
+    <div id="ribbon" role="tabpanel" aria-label="Ribbon commands"></div>
+    <button id="ribbon-toggle" type="button" aria-controls="ribbon" aria-expanded="true" title="Ribbon display options (Ctrl+F1)">⌃</button>
+  </header>
+  <main id="files" aria-label="Workbook files"></main>
+  <main id="studio-work" aria-label="Workbook workspace" hidden>
+    <div id="worksheet"></div>
+    <aside id="sidebar" hidden aria-label="Worksheet pane"></aside>
+  </main>
+  <div id="panel"></div>
+  <div id="announcement" class="visually-hidden" aria-live="polite"></div>
+</body>
+</html>

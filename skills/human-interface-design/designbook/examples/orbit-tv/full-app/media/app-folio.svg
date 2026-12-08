@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180">
+  <path fill="#e5c2a0" d="M0 0h320v180H0z"/>
+  <path fill="#3f211c" d="M164 0h156v180H164z"/>
+  <g transform="rotate(-13 208 84)">
+    <path fill="#dba780" d="M180 17h117v139H180z"/>
+    <path fill="#947854" d="M187 24h103v107H187z"/>
+  </g>
+  <g transform="rotate(10 252 93)">
+    <path fill="#f7e3c5" d="M200 25h104v137H200z"/>
+    <path fill="#a36552" d="M206 31h92v106h-92z"/>
+    <circle cx="269" cy="61" r="15" fill="#f5cf93"/>
+    <path fill="#6f6f64" d="m206 95 24-18 19 17 25-9 24 17v35h-92z"/>
+    <path fill="#3d4b4b" d="m206 107 31 6 24-15 37 17v22h-92z"/>
+  </g>
+  <text x="22" y="108" fill="#39241d" font-family="Georgia, serif" font-style="italic" font-size="58" letter-spacing="-3">Folio</text>
+</svg>

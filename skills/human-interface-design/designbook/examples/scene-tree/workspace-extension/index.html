@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Godot Editor · Courtyard study</title>
+  <link rel="stylesheet" href="../../../../library/spatial/inspection-view.css">
+  <script defer src="../../../../library/spatial/inspection-view.js"></script>
+  <link rel="stylesheet" href="../experience/editor.css">
+  <link rel="stylesheet" href="../experience/resources.css">
+  <link rel="stylesheet" href="../experience/game.css">
+  <link rel="stylesheet" href="animation.css">
+  <link rel="stylesheet" href="shader.css">
+  <link rel="stylesheet" href="audio.css">
+  <link rel="stylesheet" href="docks.css">
+  <script defer src="../experience/project-data.js"></script>
+  <script defer src="../experience/resources.js"></script>
+  <script defer src="../experience/viewport.js"></script>
+  <script defer src="../experience/game.js"></script>
+  <script defer src="animation.js"></script>
+  <script defer src="shader.js"></script>
+  <script defer src="audio.js"></script>
+  <script defer src="../../studio/app-bridge.js"></script>
+  <script defer src="editor.js"></script>
+</head>
+<body>
+  <main id="project-manager" aria-label="Project Manager"></main>
+  <main id="editor" hidden aria-label="Godot Editor">
+    <header class="editor-header">
+      <nav class="top-menus" aria-label="Editor menus">
+        <details><summary>Scene</summary><div class="command-menu">
+          <button data-command="new">New Scene… <kbd>Ctrl+N</kbd></button><button data-command="open">Open Scene…</button><button data-command="instantiate">Instantiate Child Scene…</button><hr>
+          <button data-command="save">Save Scene <kbd>Ctrl+S</kbd></button><button data-command="save-all">Save All Scenes</button><button data-command="close-scene">Close Scene</button><hr>
+          <button data-command="undo">Undo <kbd>Ctrl+Z</kbd></button><button data-command="redo">Redo <kbd>Ctrl+Shift+Z</kbd></button>
+        </div></details>
+        <details><summary>Project</summary><div class="command-menu"><button data-command="project-settings">Project Settings…</button><button data-command="assets">Local Asset Library…</button><button data-command="manager">Quit to Project Manager…</button></div></details>
+        <details><summary>Debug</summary><div class="command-menu"><button data-command="collision" aria-pressed="false">Visible Collision Shapes</button><button data-command="debugger">Show Debugger</button><button data-command="output">Show Output</button></div></details>
+        <details><summary>Editor</summary><div class="command-menu"><button data-command="editor-settings">Editor Settings…</button><button data-command="focus-viewport">Focus Viewport</button></div></details>
+        <details><summary>Run</summary><div class="command-menu"><button data-command="run-project">Run Project <kbd>F5</kbd></button><button data-command="run-scene">Run Current Scene <kbd>F6</kbd></button><button data-command="pause">Pause / Resume</button><button data-command="step">Advance One Frame</button><button data-command="stop">Stop <kbd>F8</kbd></button></div></details>
+      </nav>
+      <nav class="workspace-buttons" aria-label="Workspaces">
+        <button data-workspace="2D"><span aria-hidden="true">⌑</span> 2D</button><button data-workspace="3D"><span aria-hidden="true">◈</span> 3D</button><button data-workspace="Script"><span aria-hidden="true">▤</span> Script</button><button data-workspace="Game"><span aria-hidden="true">♟</span> Game</button>
+      </nav>
+      <div class="run-buttons" aria-label="Play controls">
+        <button data-command="run-project" title="Run Project (F5)" aria-label="Run Project">▶</button><button data-command="pause" title="Pause or resume" aria-label="Pause or resume">Ⅱ</button><button data-command="stop" title="Stop (F8)" aria-label="Stop">■</button><button data-command="run-scene" title="Run Current Scene (F6)" aria-label="Run Current Scene">▣</button><button data-command="step" title="Advance One Frame" aria-label="Advance One Frame">▸|</button>
+      </div>
+    </header>
+    <nav class="compact-docks" aria-label="Compact editor docks"><button data-compact="tree" aria-pressed="false">Scene</button><button data-compact="files" aria-pressed="false">FileSystem</button><button data-compact="inspector" aria-pressed="false">Inspector</button></nav>
+    <div class="dock-layout" id="docks">
+      <aside class="left-docks" aria-label="Scene and files">
+        <section class="dock tree-dock" aria-label="Scene dock">
+          <div class="dock-tabs"><button data-scene-dock="scene" aria-pressed="true">Scene</button><button data-scene-dock="import" aria-pressed="false">Import</button></div>
+          <div id="scene-panel" class="dock-content">
+            <div class="dock-tools"><button data-command="add-node" title="Add Child Node" aria-label="Add Child Node">＋</button><button data-command="instantiate" title="Instantiate Child Scene" aria-label="Instantiate Child Scene">⚭</button><input id="filter-nodes" type="search" aria-label="Filter Nodes" placeholder="Filter Nodes"><button data-command="reparent" title="Reparent selected node" aria-label="Reparent selected node">↳</button></div>
+            <div id="tree" aria-label="Scene tree"></div>
+          </div>
+          <div id="import-panel" class="dock-content" hidden></div>
+        </section>
+        <section class="dock files-dock" aria-label="FileSystem and History">
+          <div class="dock-tabs"><button data-files-dock="files" aria-pressed="true">FileSystem</button><button data-files-dock="history" aria-pressed="false">History</button></div>
+          <div id="files-panel" class="dock-content">
+            <div class="dock-tools"><button data-command="file-back" aria-label="Previous resource">‹</button><button data-command="file-forward" aria-label="Next resource">›</button><output id="file-path">res://</output></div>
+            <div class="dock-tools"><input id="filter-files" type="search" aria-label="Filter Files" placeholder="Filter Files"></div>
+            <div id="files" aria-label="Project files"></div><div id="file-actions" class="resource-actions"></div>
+          </div>
+          <div id="history-panel" class="dock-content" hidden></div>
+        </section>
+      </aside>
+      <section class="center" aria-label="Workspace">
+        <div class="scene-strip"><div id="scene-tabs" role="tablist" aria-label="Open scenes"></div><button data-command="new" aria-label="New Scene" title="New Scene">＋</button></div>
+        <div class="workspace-tools" id="viewport-tools" aria-label="Viewport tools">
+          <button data-mode="select" title="Select (Q)" aria-label="Select mode">➤</button><button data-mode="move" title="Move (W)" aria-label="Move mode">✥</button><button data-command="rotation" title="Edit Rotation in Inspector (E)" aria-label="Edit Rotation in Inspector">⟳</button><button data-command="scale" title="Edit Scale in Inspector (R)" aria-label="Edit Scale in Inspector">⤢</button><span class="toolbar-separator"></span>
+          <button data-command="frame" title="Frame Selected (F)" aria-label="Frame Selected">⌗</button><button data-command="grid" title="Show Grid" aria-label="Show Grid" aria-pressed="true">▦</button><span class="toolbar-separator"></span>
+          <details><summary>Transform</summary><div class="command-menu"><button data-command="position">Edit Position…</button><button data-command="reset-transform">Reset Transform</button></div></details>
+          <details><summary>View</summary><div class="command-menu"><button data-view="perspective">Perspective</button><button data-view="top">Top Orthogonal</button><button data-view="front">Front Orthogonal</button><button data-view="right">Right Orthogonal</button><button data-command="orbit-left">Orbit Left</button><button data-command="orbit-right">Orbit Right</button></div></details>
+        </div>
+        <div class="surfaces">
+          <div id="viewport-surface" class="surface">
+            <canvas id="viewport" aria-label="Scene viewport" aria-describedby="viewport-help"></canvas>
+            <span id="viewport-help" class="visually-hidden">Middle-drag or use View commands to orbit. Click mesh geometry to select. For exact edits use the Inspector.</span>
+            <span id="selection-overlay" hidden></span>
+          </div>
+          <div id="script-workspace" class="surface" hidden></div><div id="game-workspace" class="surface" hidden></div><div id="asset-workspace" class="surface" hidden></div>
+        </div>
+        <section id="bottom-panel" aria-label="Editor bottom dock" hidden>
+          <div class="bottom-content" id="bottom-content"></div>
+          <div id="animation-dock" class="study-workspace-dock" hidden></div>
+          <div id="shader-dock" class="study-workspace-dock" hidden></div>
+          <div id="audio-dock" class="study-workspace-dock" hidden></div>
+          <div class="bottom-tools"><button data-command="clear-output">Clear</button><input id="log-filter" aria-label="Filter Messages" placeholder="Filter Messages" type="search"><output id="log-count"></output></div>
+        </section>
+        <footer class="bottom-strip">
+          <button data-bottom="output" aria-expanded="false">Output</button>
+          <button data-bottom="debugger" aria-expanded="false">Debugger</button>
+          <button data-bottom="audio" aria-expanded="false" aria-controls="audio-dock">Audio</button>
+          <button data-bottom="animation" aria-expanded="false" aria-controls="animation-dock">Animation</button>
+          <button data-bottom="shader" aria-expanded="false" aria-controls="shader-dock">Shader Editor</button>
+          <span id="pointer-readout" aria-hidden="true"></span><span class="version">4.7.2 stable reference</span>
+        </footer>
+      </section>
+      <aside class="dock inspector" aria-label="Inspector dock">
+        <div class="dock-tabs"><button data-inspector-dock="inspector" aria-pressed="true">Inspector</button><button data-inspector-dock="signals" aria-pressed="false">Signals</button><span class="dock-dot" aria-hidden="true">⋮</span></div>
+        <div id="inspection-panel" class="dock-content">
+          <div class="dock-tools"><button data-command="previous-node" aria-label="Previous selection">‹</button><button data-command="next-node" aria-label="Next selection">›</button><output id="inspector-title"></output></div>
+          <div class="dock-tools"><input id="filter-properties" type="search" aria-label="Filter Properties" placeholder="Filter Properties"></div>
+          <div id="properties" class="inspector-properties"></div>
+        </div>
+        <div id="signal-panel" class="dock-content" hidden></div>
+      </aside>
+    </div>
+  </main>
+  <dialog id="editor-dialog" aria-labelledby="dialog-title"><header><strong id="dialog-title"></strong><button type="button" id="dialog-close" aria-label="Close dialog">×</button></header><div id="dialog-body"></div></dialog>
+  <div id="status" class="visually-hidden" role="status"></div>
+</body>
+</html>

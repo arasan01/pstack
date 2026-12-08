@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="900" viewBox="0 0 600 900">
+  <defs>
+    <linearGradient id="wall" x2=".6" y2="1"><stop stop-color="#7a7a71"/><stop offset="1" stop-color="#d4cfc3"/></linearGradient>
+    <linearGradient id="metal" x2="1" y2=".34"><stop stop-color="#3e5142"/><stop offset=".27" stop-color="#8c9472"/><stop offset=".46" stop-color="#727958"/><stop offset=".71" stop-color="#485440"/><stop offset="1" stop-color="#2a352c"/></linearGradient>
+    <filter id="rough" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".23" numOctaves="4" seed="13"/><feColorMatrix type="saturate" values="0"/><feComposite in2="SourceAlpha" operator="in"/><feBlend in2="SourceGraphic" mode="soft-light"/></filter>
+    <filter id="shadow" x="-.2" y="-1" width="1.4" height="3"><feGaussianBlur stdDeviation="14"/></filter>
+  </defs>
+  <path d="M0 0h600v900H0z" fill="url(#wall)"/>
+  <ellipse cx="314" cy="687" rx="128" ry="26" fill="#453d31" opacity=".36" filter="url(#shadow)"/>
+  <path d="m195 651 184-2 26 25-186 10z" fill="#e0d7bd"/><path d="m219 684 186-10v25l-186 13-24-14v-47z" fill="#a89d87"/>
+  <g filter="url(#rough)">
+    <path d="M242 628c-27-34-40-85-37-127 3-44 30-95 53-125-2-46 4-84 26-106l5-42 29 26 29-22 5 43c17 18 30 50 22 73-9 22-30 35-56 34l-14 32c38 25 67 73 70 124 1 43-7 71-26 95 17 9 17 20 4 26-26 9-110 10-119 0-8-7 2-17 9-31z" fill="url(#metal)"/>
+    <path d="M258 408q-27 56-22 103c6 32 22 62 12 99m68-196q33 48 35 108c1 46-23 93-19 112m-9-359q27 11 35 38m-78-11c19-23 45-25 64-9" fill="none" stroke="#b4ae82" stroke-width="4" opacity=".51"/>
+    <path d="M268 466c36 23 37 107 13 159m-19-25c23 22 41 23 55-1m-54-254c22-6 39-16 48-31 17 16 39 20 58 19" fill="none" stroke="#323c2f" stroke-width="4" opacity=".73"/>
+    <ellipse cx="297" cy="302" rx="8" ry="5" fill="#2d362c"/><ellipse cx="342" cy="307" rx="7" ry="5" fill="#2d362c"/>
+  </g>
+</svg>

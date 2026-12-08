@@ -1,0 +1,17 @@
+:where(.hid-nav-scroll) {
+  overflow: auto;
+}
+
+:where(.hid-nav-stack:not([hidden])) {
+  display: flex;
+  flex-direction: column;
+  align-items: var(--hid-nav-stack-align, stretch);
+  gap: var(--hid-nav-stack-gap, normal);
+}
+
+:where(.hid-nav-row:not([hidden])) {
+  display: var(--hid-nav-row-display, flex);
+  align-items: center;
+  width: 100%;
+  text-align: left;
+}

@@ -1,0 +1,56 @@
+:root { color: #203a31; background: #f5f6f0; font: 16px/1.5 system-ui, sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+.library { max-width: 940px; margin: auto; padding: 36px clamp(16px, 5vw, 50px) 60px; }
+h1, h2, p { margin: 0; }
+h1 { font-size: clamp(1.8rem, 5.8vw, 2.7rem); letter-spacing: -.045em; }
+h2 { font-size: 1.22rem; letter-spacing: -.015em; }
+a { color: #275e49; text-underline-offset: 2px; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid #296c54; outline-offset: 2px; }
+.index-head { display: grid; gap: 12px; margin-bottom: 33px; }
+.index-head nav { display: flex; flex-wrap: wrap; gap: 3px 16px; }
+.specimen { display: grid; gap: 10px; border-top: 1px solid #c8d3c7; padding: 19px 0 31px; scroll-margin-top: 10px; }
+.specimen > :not(h2, .instructions, .sources, details, p) { border: 1px solid #b8c9bc; border-radius: 7px; }
+.instructions { color: #2c4c3e; }
+.sources { color: #435b4f; overflow-wrap: anywhere; font-size: .88rem; }
+summary { cursor: pointer; color: #275e49; font-size: .9rem; }
+pre { margin: 6px 0; padding: 12px; background: #eef1e9; border: 1px solid #d5ddd1; border-radius: 5px; overflow: auto; }
+code { font: .83rem ui-monospace, monospace; }
+details p, #intake > p:last-child { font-size: .92rem; }
+.window-stage { position: relative; min-height: 236px; background: #d9e6da; }
+.demo-window { border: 1px solid #819c89; border-radius: 7px; background: #f9faf6; box-shadow: 1px 5px 15px #30523a25; }
+.demo-title { min-height: 37px; padding: 4px 7px 4px 10px; gap: 4px; border-radius: 7px 7px 0 0; background: #e4ede5; }
+.demo-title strong { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .87rem; }
+.demo-title button { border: 1px solid #a7beaf; border-radius: 4px; background: #f5f9f3; font-size: .75rem; padding: 4px 6px; }
+.demo-body { display: grid; align-content: start; padding: 14px 17px; }
+.demo-body p { color: #426253; font-size: .83rem; }
+.demo-body strong { font-size: 1.9rem; }
+.demo-body small { color: #426253; font-size: 1rem; font-weight: 475; }
+.pane-stage { display: grid; grid-template-columns: var(--demo-pane-width, 180px) 8px minmax(0, 1fr); background: #eef3eb; min-height: 120px; }
+.demo-pane { padding: 12px; font-size: .86rem; }
+.demo-seam { border-inline: 1px solid #8fa99a; background: #c9dbcc; cursor: ew-resize; }
+.demo-seam:focus-visible, .demo-seam:hover { background: #94bba5; outline-offset: -2px; }
+.tab-stage { background: #eef3eb; }
+.demo-tabs { border-bottom: 1px solid #b8c9bc; }
+.demo-tabs .hid-tab-trigger { padding: 8px 13px; background: transparent; border: 0; border-bottom: 2px solid transparent; font-size: .9rem; }
+.demo-tabs .hid-tab-trigger[aria-selected='true'] { border-bottom-color: #347454; background: #e2ece1; }
+.tab-stage [role='tabpanel'] { padding: 13px; font-variant-numeric: tabular-nums; }
+.choice-stage, .rail-stage { display: flex; align-items: center; gap: 14px; padding: 10px; background: #eef3eb; }
+.choice-stage .hid-toolbar { --hid-toolbar-gap: 3px; }
+.choice-stage .hid-segments { --hid-segment-selected-background: #30664d; --hid-segment-selected-color: #fff; --hid-segment-selected-border-color: #30664d; }
+.choice-stage button, .rail-stage button { background: #f7f9f4; border: 1px solid #a9bdad; border-radius: 4px; padding: 5px 9px; }
+.rail-stage nav { --hid-nav-stack-gap: 4px; flex: 0 1 145px; max-height: 134px; }
+.rail-stage button[aria-current='true'] { background: #dceadb; border-color: #72967d; }
+.choice-stage output, .rail-stage output { font-size: .86rem; font-variant-numeric: tabular-nums; }
+.intake-preview { display: block; width: 100%; min-height: 440px; background: #edf1e9; }
+.document-workbench-preview { display: block; width: 100%; min-height: 520px; background: #181a1b; }
+@media (max-width: 560px) {
+  .intake-preview { min-height: 590px; }
+  .document-workbench-preview { min-height: 570px; }
+  .demo-title { gap: 2px; }
+}
+
+.tree-stage { padding: 8px 12px; background: #eef3eb; font-size: .88rem; }
+.tree-stage .hid-tree-row { min-height: 30px; padding-block: 4px; }
+.tree-stage summary:hover { background: #e2ece1; }

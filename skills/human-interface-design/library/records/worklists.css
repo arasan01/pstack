@@ -1,0 +1,132 @@
+:where(.hid-worklist-context) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .25rem .75rem;
+  margin-block-end: .375rem;
+}
+:where(.hid-worklist-context > *) { margin: 0; }
+:where(.hid-worklist-context > :is(h1, h2, h3)) { font-size: inherit; }
+:where(.hid-worklist-context time) { font-variant-numeric: tabular-nums; }
+
+:where(.hid-worklist-scroll) {
+  overflow: var(--hid-worklist-overflow, auto);
+  max-width: var(--hid-worklist-scroll-max, none);
+  overscroll-behavior: var(--hid-worklist-overscroll, auto);
+}
+
+:where(.hid-worklist-table) {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: var(--hid-worklist-table-layout, auto);
+  background: var(--hid-worklist-table-background, #fff);
+  font-size: var(--hid-worklist-table-size, inherit);
+}
+:where(.hid-worklist-table > :is(thead, tbody, tfoot) > tr > :is(th, td)) {
+  padding: var(--hid-worklist-cell-padding, 7px 10px);
+  border: var(--hid-worklist-cell-border, 0);
+  border-bottom: var(--hid-worklist-cell-rule, 1px solid #cdd6de);
+  text-align: var(--hid-worklist-cell-align, start);
+  vertical-align: var(--hid-worklist-cell-valign, top);
+  overflow-wrap: var(--hid-worklist-cell-wrap, inherit);
+}
+:where(.hid-worklist-table > :is(thead, tbody, tfoot) > tr > th) {
+  border-bottom: var(--hid-worklist-header-rule, var(--hid-worklist-cell-rule, 1px solid #cdd6de));
+  background: var(--hid-worklist-header-background, #f4f7f9);
+  color: var(--hid-worklist-header-color, inherit);
+  font-size: var(--hid-worklist-header-size, 12px);
+  font-weight: var(--hid-worklist-header-weight, 700);
+  text-align: var(--hid-worklist-header-align, var(--hid-worklist-cell-align, start));
+}
+:where(.hid-worklist-number) {
+  text-align: var(--hid-worklist-number-align, end);
+  font-variant-numeric: tabular-nums;
+  white-space: var(--hid-worklist-number-wrap, nowrap);
+}
+
+.hid-worklist-list { margin: 0; padding: 0; list-style: none; }
+.hid-worklist-list-row {
+  position: relative;
+  margin: 0;
+  border: 1px solid transparent;
+  border-bottom-color: var(--hid-worklist-list-rule, #dfdce4);
+}
+.hid-worklist-list-row:hover, .hid-worklist-table-row:hover > :is(th, td) {
+  background: var(--hid-worklist-hover, #eeedf2);
+}
+.hid-worklist-list-row:is(:hover, .hid-worklist-selected, .hid-worklist-marked) {
+  border-radius: var(--hid-worklist-row-radius, 7px);
+}
+.hid-worklist-list-row.hid-worklist-selected {
+  border-color: var(--hid-worklist-selected-border, #b7acef);
+  background: var(--hid-worklist-selected-background, #eeebff);
+}
+.hid-worklist-list-row.hid-worklist-selected::before {
+  content: '';
+  position: absolute;
+  inset-block: var(--hid-worklist-marker-inset, 25px 13px);
+  inset-inline-start: 2px;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--hid-worklist-marker, #4e3a99);
+  pointer-events: none;
+}
+.hid-worklist-list-row.hid-worklist-marked {
+  background: var(--hid-worklist-marked-background, #edebff);
+}
+.hid-worklist-table-row.hid-worklist-selected > :is(th, td) {
+  background: var(--hid-worklist-selected-background, #d6eefa);
+  color: var(--hid-worklist-selected-color, inherit);
+}
+.hid-worklist-table-row.hid-worklist-selected > :first-child {
+  box-shadow: inset 3px 0 0 var(--hid-worklist-marker, #246681);
+}
+
+.hid-worklist-action:is(.hid-worklist-action-cell, .hid-worklist-action-stack) {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  text-align: var(--hid-worklist-action-align, start);
+}
+.hid-worklist-action-cell {
+  display: block;
+  min-height: var(--hid-worklist-action-height, 2.25rem);
+  padding: var(--hid-worklist-action-padding, .25rem .35rem);
+  overflow-wrap: inherit;
+}
+.hid-worklist-action-stack {
+  display: grid;
+  min-width: 0;
+  min-height: var(--hid-worklist-action-height, 79px);
+  padding: var(--hid-worklist-action-padding, 8px 9px 8px 17px);
+  gap: var(--hid-worklist-action-gap, 2px);
+  border-radius: var(--hid-worklist-action-radius, 6px);
+  font-size: var(--hid-worklist-action-size, 13px);
+}
+.hid-worklist-action:is(.hid-worklist-action-cell, .hid-worklist-action-stack):focus-visible {
+  outline-offset: var(--hid-worklist-action-focus-offset, -2px);
+}
+.hid-worklist-table :is(th, td):has(> .hid-worklist-action-cell) { padding: 0; }
+.hid-worklist-line { display: flex; min-width: 0; align-items: baseline; gap: var(--hid-worklist-line-gap, 6px); }
+.hid-worklist-ellipsis { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.hid-worklist-mark {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: var(--hid-worklist-mark-width, 18px);
+  height: var(--hid-worklist-mark-height, 24px);
+  left: 0;
+  top: var(--hid-worklist-mark-top, 4px);
+}
+.hid-worklist-mark > input {
+  width: var(--hid-worklist-mark-size, 13px);
+  height: var(--hid-worklist-mark-size, 13px);
+  margin: 0;
+  opacity: var(--hid-worklist-mark-idle-opacity, 0);
+  accent-color: var(--hid-worklist-mark-accent, auto);
+  cursor: pointer;
+}
+.hid-worklist-list-row:is(:hover, :focus-within, .hid-worklist-marked) .hid-worklist-mark > input { opacity: 1; }

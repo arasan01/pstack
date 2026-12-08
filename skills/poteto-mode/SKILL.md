@@ -46,6 +46,7 @@ Load the skills that affect the next decision:
 
 - Start with `skill:in-your-own-words`. Carry the goal, problem, and smallest authorized change into worker briefs, PRs, and the reply without duplicating a strict-format deliverable.
 - Before a change, follow [the grounding steps](#before-choosing-a-change). Use `skill:why` for decision history, and test empirical choices with the [Prototype playbook](playbooks/prototype.md) before asking the user. Ask only for an unresolved product or preference decision the user owns.
+- For interface work, start with [`skill:human-interface-design`](../human-interface-design/SKILL.md). Follow the workflow for the requested outcome within the selected playbook.
 - Name the data shape before writing logic. Use `skill:architect` for structural design, `skill:swarm` for independent slices, `skill:arena` for competing candidates, and `skill:interrogate` for contested designs.
 - Use `skill:unslop` for prose, `skill:technical-writing` for docs and PRs, and the [authoring playbook](playbooks/authoring-a-skill.md) for skills. Use [Opening a PR](playbooks/opening-a-pr.md) for PR descriptions, `skill:deslop` before committing, and `skill:no-comments` before review.
 - For a strict structural audit, use `skill:nuclear-code-quality-review`. Its rubric does not replace independent correctness review or authorize repairs.
@@ -66,7 +67,7 @@ If OMP cannot load a helper, tell the user and continue with the existing writin
 
 ## Principles
 
-Read each applicable principle's leaf skill in full. Unless an entry gives the name, use **principle-<title>** with the title in kebab case. Keep hyphens and drop other punctuation.
+Read each applicable general principle's leaf skill in full. Use **principle-<title>** in kebab case unless an entry specifies a name. For interface work, [`skill:human-interface-design`](../human-interface-design/SKILL.md) contains all the interface design principles.
 
 **Core**
 
@@ -156,9 +157,9 @@ Use `skill:figure-it-out` for large, cross-cutting, or unattended work, or when 
 - **Hillclimb.** Sustained, scientific improvement of one metric against a target: loop hypotheses with before/after measurement, a decision log, and one commit per accepted win. Distinct from Perf issue, which is a one-off fix. `playbooks/hillclimb.md`.
 - **Runtime forensics.** Diagnose a runtime symptom (leak, idle-CPU spin, glitch) from live instrumentation. The deliverable is a diagnosis, not a fix. `playbooks/runtime-forensics.md`.
 - **Trace forensics.** Diagnose a captured profiling artifact (cpuprofile, trace, spindump, heap snapshot) handed to you after the fact. The deliverable is a diagnosis, not a fix. `playbooks/trace-forensics.md`.
-- **Feature.** New or changed behavior, built from a named data shape. `playbooks/feature.md`.
+- **Feature.** New production behavior or a change to an existing implementation. Read `playbooks/feature.md`. A request to make a runnable UI preview for feedback routes to **Prototype**, even if the user says "make an app."
 - **Refactoring.** A behavior-preserving change to structure or shape (rename, extract, inline, dedupe, move). `playbooks/refactoring.md`.
-- **Prototype.** A throwaway sketch to make a design or behavioral decision cheaply, or to settle an empirical fork by observing it instead of asking the human ("prototype", "mock it up", "try this layout", "sketch it to decide"). `playbooks/prototype.md`.
+- **Prototype.** A runnable design preview for feedback, or a scratch implementation to settle a decision. Read `playbooks/prototype.md`. A request for a runnable preview authorizes the preview, not production edits. When the user asks to see the working preview in the first reply, build it without waiting for a separate layout decision.
 - **Visual parity.** Pixel-exact UI equivalence: matching two implementations or migrating a styling system. `playbooks/visual-parity.md`.
 - **Authoring or modifying a skill.** Writing or editing a SKILL.md. `playbooks/authoring-a-skill.md`.
 - **Eval.** Testing how a skill, structure, or prompt change affects agent behavior before promoting it. `playbooks/eval.md`.

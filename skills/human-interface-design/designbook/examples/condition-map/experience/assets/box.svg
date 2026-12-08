@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="900" viewBox="0 0 600 900">
+  <defs>
+    <linearGradient id="bg" x2=".3" y2="1"><stop stop-color="#818580"/><stop offset="1" stop-color="#d2c9b7"/></linearGradient>
+    <linearGradient id="top" x2=".4" y2="1"><stop stop-color="#996751"/><stop offset="1" stop-color="#493329"/></linearGradient>
+    <linearGradient id="front" x2="1" y2=".1"><stop stop-color="#805138"/><stop offset=".7" stop-color="#633e2d"/><stop offset="1" stop-color="#482e25"/></linearGradient>
+    <linearGradient id="brass" x2=".35" y2="1"><stop stop-color="#dbc28b"/><stop offset="1" stop-color="#887049"/></linearGradient>
+    <filter id="texture" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".04 .26" numOctaves="4" seed="10"/><feColorMatrix type="saturate" values="0"/><feComposite in2="SourceAlpha" operator="in"/><feBlend in2="SourceGraphic" mode="soft-light"/></filter>
+    <filter id="shade" x="-.5" y="-1" width="2" height="3"><feGaussianBlur stdDeviation="19"/></filter>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h600v900H0z"/>
+  <ellipse cx="317" cy="598" rx="214" ry="51" fill="#382d25" opacity=".37" filter="url(#shade)"/>
+  <g filter="url(#texture)">
+    <path d="M108 437l304 43v130l-304-57z" fill="url(#front)"/>
+    <path d="M412 480l99-86v130l-99 86z" fill="#543728"/>
+    <path d="M94 417l116-95 311 52-108 94z" fill="url(#top)"/>
+    <path d="M94 416l319 52v33L95 443z" fill="url(#front)"/>
+    <path d="M413 468l108-94v32l-108 95z" fill="#513526"/>
+    <path d="m120 410 94-76 279 47-87 76zM129 442l269 47m3 103-280-52m293 47 83-73" fill="none" stroke="url(#brass)" stroke-width="3"/>
+    <path d="m215 401 59-29 111 21-58 35z" fill="none" stroke="url(#brass)" stroke-width="4"/>
+    <path d="M236 404q14-21 54-11l84 5m-93 17q65-15 62-24m-89 5 67 24" fill="none" stroke="url(#brass)" stroke-width="2"/>
+    <path d="M245 474l32 6-1 22-30-6z" fill="url(#brass)"/>
+    <path d="M260 483q-8-2-6 4l4 4 4 1 3-4q2-4-5-5" fill="#37291e"/>
+  </g>
+</svg>

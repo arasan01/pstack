@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Decision workflows · Interface component library</title>
+  <link rel="stylesheet" href="../catalog.css">
+  <style>
+    .workflow { border-block-start: 1px solid var(--rule); margin-block-start: 2rem; }
+    .workflow iframe { display: block; inline-size: 100%; block-size: 44rem; border: 1px solid var(--rule); margin-block: 1rem; }
+    .workflow code { overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#workflows">Skip to workflows</a>
+  <header class="masthead">
+    <a href="../index.html">Interface component library</a>
+    <nav aria-label="Related resources">
+      <a href="../README.md">Reuse instructions</a>
+      <a href="../../designbook/examples/index.html">Interface Studio</a>
+    </nav>
+  </header>
+  <main id="workflows" tabindex="-1">
+    <div class="intro">
+      <h1>Decision workflows</h1>
+      <p>Compare the evidence for a decision, act on the right object, and check what stays unchanged. Each preview opens the original local example. Use the direct link if you need a larger work area.</p>
+    </div>
+    <nav aria-label="Workflows on this page">
+      <ul>
+        <li><a href="#drill-into-a-cohort">Drill into a cohort</a></li>
+        <li><a href="#measure-against-datum">Measure against a datum</a></li>
+        <li><a href="#recover-a-delayed-connection">Recover a delayed connection</a></li>
+        <li><a href="#resume-a-waiting-ticket">Resume a waiting ticket</a></li>
+      </ul>
+    </nav>
+    <section class="workflow" id="drill-into-a-cohort">
+      <h2>Drill into a cohort</h2>
+      <p><a href="../../designbook/examples/cohort-lens/experience/index.html">Open Cohort Lens directly</a></p>
+      <ol>
+        <li>Under <strong>Pinned</strong>, open <strong>Checkout health</strong>, then <strong>First purchase</strong>. In <strong>Data</strong>, compare Organic and Email at <strong>Purchase Completed</strong>.</li>
+        <li>Both reach 50% from the first step. Organic has 60 purchases out of 120 entrants; Email has two out of four. Among people who added to their cart, Organic reaches 75% (60 of 80) and Email still reaches 50% (two of four).</li>
+        <li>In Organic's <strong>Purchase Completed</strong> cell, choose <strong>−15 dropped · 5 pending</strong>, then <strong>View Replays</strong>. Expect 15 recordings, excluding the five pending shoppers and unrelated sessions. Press <strong>Play</strong>, or inspect Toni Evans's <strong>Checkout Error</strong> at <strong>06:00</strong> under <strong>Activity</strong>.</li>
+        <li>Choose <strong>Back to source</strong>. Check that Organic's drop-off is still selected and <strong>View Replays</strong> has focus. Press Enter to reopen the same 15 recordings.</li>
+      </ol>
+      <iframe src="../../designbook/examples/cohort-lens/experience/index.html" title="Cohort Lens" loading="lazy"></iframe>
+      <details>
+        <summary>Copy the 22 source files</summary>
+        <p>Keep the paths below in your copy. Open <code>designbook/examples/cohort-lens/experience/index.html</code> with <code>file://</code>.</p>
+        <ul>
+          <li><code>designbook/examples/cohort-lens/experience/</code>:
+            <a href="../../designbook/examples/cohort-lens/experience/index.html">index.html</a>,
+            <a href="../../designbook/examples/cohort-lens/experience/base.css">base.css</a>,
+            <a href="../../designbook/examples/cohort-lens/experience/project.css">project.css</a>,
+            <a href="../../designbook/examples/cohort-lens/experience/reports.css">reports.css</a>,
+            <a href="../../designbook/examples/cohort-lens/experience/data.css">data.css</a>,
+            <a href="../../designbook/examples/cohort-lens/experience/playback.css">playback.css</a>,
+            <a href="../../designbook/examples/cohort-lens/experience/experiments.css">experiments.css</a>,
+            <a href="../../designbook/examples/cohort-lens/experience/metric-tree.css">metric-tree.css</a>,
+            <a href="../../designbook/examples/cohort-lens/experience/agent-workspaces.css">agent-workspaces.css</a>,
+            <a href="../../designbook/examples/cohort-lens/experience/destinations.css">destinations.css</a>,
+            <a href="../../designbook/examples/cohort-lens/experience/fixtures.js">fixtures.js</a>,
+            <a href="../../designbook/examples/cohort-lens/experience/core.js">core.js</a>,
+            <a href="../../designbook/examples/cohort-lens/experience/reports.js">reports.js</a>,
+            <a href="../../designbook/examples/cohort-lens/experience/project.js">project.js</a>,
+            <a href="../../designbook/examples/cohort-lens/experience/data.js">data.js</a>,
+            <a href="../../designbook/examples/cohort-lens/experience/playback.js">playback.js</a>,
+            <a href="../../designbook/examples/cohort-lens/experience/experiments.js">experiments.js</a>,
+            <a href="../../designbook/examples/cohort-lens/experience/metric-tree.js">metric-tree.js</a>,
+            <a href="../../designbook/examples/cohort-lens/experience/agent-workspaces.js">agent-workspaces.js</a>,
+            <a href="../../designbook/examples/cohort-lens/experience/destinations.js">destinations.js</a>, and
+            <a href="../../designbook/examples/cohort-lens/experience/app.js">app.js</a>.
+          </li>
+          <li><code>library/records/</code>: <a href="../records/aligned-data.css">aligned-data.css</a>.</li>
+        </ul>
+        <p>In <code>fixtures.js</code>, change the <code>cohort()</code> calls to vary the sample populations and <code>visit()</code> to edit recorded events. The <code>funnel-checkout</code> report defines the steps and channel breakdown.</p>
+      </details>
+    </section>
+    <section class="workflow" id="measure-against-datum">
+      <h2>Measure against a datum</h2>
+      <p><a href="../../designbook/examples/gauge-bench/experience/index.html">Open Gauge Bench directly</a></p>
+      <ol>
+        <li>In <strong>Flange Inspection</strong>, choose <strong>Program &amp; CAD</strong>. Select <strong>PLN1</strong>, <strong>LIN1</strong>, and <strong>CIR4</strong> in <strong>CAD target</strong>, choosing <strong>Create</strong> for each. Leave <strong>CIR1</strong> in the routine and choose <strong>Run Offline</strong> once.</li>
+        <li>In <strong>Probe &amp; Alignment</strong>, choose <strong>CIR1</strong> as the <strong>Origin circle</strong> and select <strong>Build datum A3</strong>. In <strong>Results</strong>, select <strong>CIR4 · Diameter</strong>. Change <strong>Coordinates</strong> from <strong>A1 · CAD</strong> to <strong>A3 · Measured datum</strong>. The center and contact coordinates change, but the diameter is still 12.018 mm in Run #1.</li>
+        <li>In <strong>Report</strong>, select <strong>CIR4 · Diameter</strong> and set <strong>Upper allowance (mm)</strong> to <code>0.025</code>. Choose <strong>Apply tolerance</strong>, then <strong>Regenerate report</strong> to establish <strong>PASS</strong>. Change only the upper allowance to <code>0.010</code> and apply it. The dimension now fails, but the report still shows its previous result until you regenerate it.</li>
+        <li>Regenerate the report to see <strong>FAIL</strong>. Choose <strong>Undo</strong> in the toolbar, then regenerate again to restore <strong>PASS</strong>. Run #1, the diameter, the other report rows, and the six contacts in A3 have not changed.</li>
+      </ol>
+      <iframe src="../../designbook/examples/gauge-bench/experience/index.html" title="Gauge Bench" loading="lazy"></iframe>
+      <details>
+        <summary>Copy the 13 source files</summary>
+        <p>Keep the paths below in your copy. Open <code>designbook/examples/gauge-bench/experience/index.html</code> with <code>file://</code>.</p>
+        <ul>
+          <li><code>designbook/examples/gauge-bench/experience/</code>:
+            <a href="../../designbook/examples/gauge-bench/experience/index.html">index.html</a>,
+            <a href="../../designbook/examples/gauge-bench/experience/workbench.css">workbench.css</a>,
+            <a href="../../designbook/examples/gauge-bench/experience/plane.js">plane.js</a>,
+            <a href="../../designbook/examples/gauge-bench/experience/tactile.js">tactile.js</a>,
+            <a href="../../designbook/examples/gauge-bench/experience/cad.js">cad.js</a>,
+            <a href="../../designbook/examples/gauge-bench/experience/metrology.js">metrology.js</a>,
+            <a href="../../designbook/examples/gauge-bench/experience/frames.js">frames.js</a>,
+            <a href="../../designbook/examples/gauge-bench/experience/delivery.js">delivery.js</a>,
+            <a href="../../designbook/examples/gauge-bench/experience/routine.js">routine.js</a>, and
+            <a href="../../designbook/examples/gauge-bench/experience/workbench.js">workbench.js</a>.
+          </li>
+          <li><code>designbook/examples/studio/</code>: <a href="../../designbook/examples/studio/app-bridge.js">app-bridge.js</a>.</li>
+          <li><code>library/spatial/</code>: <a href="../spatial/inspection-view.css">inspection-view.css</a> and <a href="../spatial/inspection-view.js">inspection-view.js</a>.</li>
+        </ul>
+        <p>Change the flange geometry in <code>cad.js</code> and its prepared contacts in <code>metrology.js</code> for circles or <code>tactile.js</code> for surfaces and edges. The starting routine and tolerance defaults are in <code>routine.js</code>, and <code>frames.js</code> defines A3.</p>
+      </details>
+    </section>
+    <section class="workflow" id="recover-a-delayed-connection">
+      <h2>Recover a delayed connection</h2>
+      <p><a href="../../designbook/examples/connection-board/full-app/index.html">Open Connection Board directly</a></p>
+      <ol>
+        <li>In <strong>Plan</strong>, choose <strong>Biel/Bienne</strong> as the departure and <strong>3604 Thun, Zeltweg 10</strong> as the destination. Keep <strong>Today · 13:00 Dep</strong> and choose <strong>Show connections</strong>. Open the 13:38–14:56 itinerary and choose <strong>Save trip</strong>, then <strong>Your journey</strong>.</li>
+        <li>In <strong>Trips</strong>, read <strong>Change in Bern</strong>. The incoming train arrives at 14:14 on platform 1A–D, and the onward train leaves from platform 7 at 14:22.</li>
+        <li>Choose <strong>Step-free</strong>, then <strong>Sample arrival delay</strong> and <strong>+8 min</strong>. You now reach platform 7 at 14:26, four minutes after the original train leaves.</li>
+        <li>Choose <strong>Open 14:42 alternative</strong>. You still reach platform 7 at 14:26, with 16 minutes to board. Switch to <strong>Plan</strong> to see the original itinerary, then back to <strong>Trips</strong> to see the retained alternative. To clear the delay and the step-free setting, choose <strong>Journey options</strong>, then <strong>Restore original journey</strong>.</li>
+      </ol>
+      <p>This exercise changes a local sample journey only. Do not use its timetable or walking times to plan a real trip.</p>
+      <iframe src="../../designbook/examples/connection-board/full-app/index.html" title="Connection Board" loading="lazy"></iframe>
+      <details>
+        <summary>Copy the 12 source files</summary>
+        <p>Keep the paths below in your copy. Open <code>designbook/examples/connection-board/full-app/index.html</code> with <code>file://</code>.</p>
+        <ul>
+          <li><code>designbook/examples/connection-board/full-app/</code>:
+            <a href="../../designbook/examples/connection-board/full-app/index.html">index.html</a>,
+            <a href="../../designbook/examples/connection-board/full-app/shell.css">shell.css</a>,
+            <a href="../../designbook/examples/connection-board/full-app/plan.css">plan.css</a>,
+            <a href="../../designbook/examples/connection-board/full-app/trips.css">trips.css</a>,
+            <a href="../../designbook/examples/connection-board/full-app/commerce.css">commerce.css</a>,
+            <a href="../../designbook/examples/connection-board/full-app/profile.css">profile.css</a>,
+            <a href="../../designbook/examples/connection-board/full-app/shell.js">shell.js</a>,
+            <a href="../../designbook/examples/connection-board/full-app/plan.js">plan.js</a>,
+            <a href="../../designbook/examples/connection-board/full-app/trips.js">trips.js</a>,
+            <a href="../../designbook/examples/connection-board/full-app/commerce.js">commerce.js</a>, and
+            <a href="../../designbook/examples/connection-board/full-app/profile.js">profile.js</a>.
+          </li>
+          <li><code>library/workspace/</code>: <a href="../workspace/toolbar.css">toolbar.css</a>.</li>
+        </ul>
+        <p>Change <code>sample</code> in <code>shell.js</code> and <code>bernLegs</code> in <code>plan.js</code> to edit the sample itinerary. The Bern transfer times, path duration, and alternative are also defined in <code>trips.js</code>; update them together when changing the timetable.</p>
+      </details>
+    </section>
+    <section class="workflow" id="resume-a-waiting-ticket">
+      <h2>Resume a waiting ticket</h2>
+      <p><a href="../../designbook/examples/service-queue/experience/index.html">Open Service Queue directly</a></p>
+      <ol>
+        <li>Search <strong>All inboxes</strong> for <code>subject:"Invoice export missing totals"</code> and press Enter. Compare Open <strong>SU-4173</strong> (Noor at Orbit, payroll CSV) with Waiting <strong>SU-4162</strong> (Elena at Acme, reseller PDF). Both are in Support, but only Acme is assigned to Sam Patel.</li>
+        <li>On Orbit's ticket, type in <strong>Add internal comment</strong> without posting. Open <strong>Help Center</strong> from <strong>Products</strong> and choose <strong>Preview site</strong>. Return via <strong>Inbox</strong>. In the compact layout, you can open <strong>Knowledge base</strong> and choose <strong>Back to Conversation</strong> instead. Check the selected ticket and draft, then return to the comment field to continue typing.</li>
+        <li>On Orbit's ticket, open <strong>Snooze conversation</strong>. Focus <strong>In 15 minutes</strong> and press Enter. Orbit is now Waiting with a <strong>Snoozed until</strong> time. Acme is Waiting without a time and has no copy of Orbit's draft.</li>
+        <li>On Orbit, choose <strong>Unsnooze</strong> to return to Open. Open the status menu, focus <strong>Waiting</strong>, and press Enter. The same ticket now waits without a deadline. Set it back to <strong>Open</strong> in the status menu and check that the draft remains unposted.</li>
+      </ol>
+      <iframe src="../../designbook/examples/service-queue/experience/index.html" title="Service Queue" loading="lazy"></iframe>
+      <details>
+        <summary>Copy the 11 source files</summary>
+        <p>Keep the paths below in your copy. Open <code>designbook/examples/service-queue/experience/index.html</code> with <code>file://</code>.</p>
+        <ul>
+          <li><code>designbook/examples/service-queue/experience/</code>:
+            <a href="../../designbook/examples/service-queue/experience/index.html">index.html</a>,
+            <a href="../../designbook/examples/service-queue/experience/shell.css">shell.css</a>,
+            <a href="../../designbook/examples/service-queue/experience/navigation.css">navigation.css</a>,
+            <a href="../../designbook/examples/service-queue/experience/conversation.css">conversation.css</a>,
+            <a href="../../designbook/examples/service-queue/experience/context.css">context.css</a>,
+            <a href="../../designbook/examples/service-queue/experience/fixtures.js">fixtures.js</a>,
+            <a href="../../designbook/examples/service-queue/experience/app.js">app.js</a>,
+            <a href="../../designbook/examples/service-queue/experience/navigation.js">navigation.js</a>,
+            <a href="../../designbook/examples/service-queue/experience/conversation.js">conversation.js</a>, and
+            <a href="../../designbook/examples/service-queue/experience/context.js">context.js</a>.
+          </li>
+          <li><code>library/records/</code>: <a href="../records/worklists.css">worklists.css</a>.</li>
+        </ul>
+        <p>Change <code>tickets</code> and <code>contacts</code> in <code>fixtures.js</code> to replace the sample conversations. A <code>waiting</code> ticket with a future <code>snooze</code> has a deadline. Draft internal comments are kept by ticket ID in <code>conversation.js</code>, separately from the ticket status.</p>
+      </details>
+    </section>
+  </main>
+</body>
+</html>

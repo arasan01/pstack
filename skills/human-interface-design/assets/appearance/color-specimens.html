@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Color and display specimens</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #edece8; color: #202927; font: 15px/1.35 system-ui, -apple-system, sans-serif; }
+  figure { width: 720px; margin: 0 0 28px; padding: 18px 18px 16px; background: #f3f2ee; }
+  h1, h2, p { margin: 0; }
+  h1 { font-size: 20px; font-weight: 680; letter-spacing: -.025em; }
+  h2 { font-size: 15px; font-weight: 660; letter-spacing: -.012em; }
+  .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .figure-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+  .detail, .key, .compare-label { color: #4d5957; font-size: 13px; }
+  .compare-label { margin-bottom: 6px; font-weight: 650; }
+  .pane { border: 1px solid #c9cfcb; border-radius: 6px; background: #fcfcfa; overflow: hidden; }
+  .column-head, .channel-row, .input-row { display: flex; align-items: center; justify-content: space-between; }
+  .column-head { padding: 7px 12px; color: #46514f; background: #edf0ed; font-size: 12px; font-weight: 660; }
+  .channel-row, .input-row { height: 38px; padding: 0 12px; }
+  .channel-row + .channel-row { border-top: 1px solid #e1e5e1; }
+  .badge { border: 1px solid transparent; border-radius: 4px; padding: 1px 7px 2px; font-size: 13px; font-weight: 670; }
+  .armed { background: #f5cd9d; border-color: #d9a46d; color: #653000; }
+  .room { background: #bae0d5; border-color: #9dc5ba; color: #174b40; }
+  .music { background: #cdd9f3; border-color: #adbee0; color: #253f71; }
+  .idle { background: #eeefec; border-color: #d8ddd7; color: #4d5956; }
+  .inputs { --surface: #fcfcfa; --text: #202927; --line: #d7dedc; --edge: #c9cfcb; --selected: #d8eafa; --warning: #873a00; --ring: #13547d; --button: #edf5fb; --button-edge: #587386; background: var(--surface); color: var(--text); border-color: var(--edge); }
+  .inputs.dark { --surface: #202b34; --text: #f2f5f7; --line: #405059; --edge: #34444f; --selected: #344c60; --warning: #ffbf83; --ring: #a8dfff; --button: #243a4b; --button-edge: #91a9ba; }
+  .input-row + .input-row { border-top: 1px solid var(--line); }
+  .input-row.selected { height: 44px; background: var(--selected); }
+  .meter-value, .readout, .scale-labels, .plot { font-variant-numeric: tabular-nums; }
+  .selected strong { font-weight: 730; }
+  .clip { display: inline-flex; align-items: center; gap: 5px; color: var(--warning); font-size: 13px; font-weight: 700; }
+  .triangle { display: inline-block; width: 11px; height: 10px; background: currentColor; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+  .row-actions { display: flex; align-items: center; gap: 13px; }
+  .reset { border: 1px solid var(--button-edge); border-radius: 4px; background: var(--button); color: var(--text); font: inherit; font-size: 13px; padding: 2px 9px 3px; outline: 2px solid var(--ring); outline-offset: 2px; }
+  .key { display: flex; align-items: center; flex-wrap: wrap; column-gap: 20px; row-gap: 7px; margin-top: 13px; }
+  .key span { display: inline-flex; align-items: center; gap: 6px; }
+  .key-selected { width: 20px; height: 11px; background: #d8eafa; border: 1px solid #809dae; }
+  .key-warning { color: #873a00; }
+  .key-focus { width: 18px; height: 12px; border: 2px solid #13547d; border-radius: 4px; }
+  .scale { padding: 10px 12px 0; }
+  .scale-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 12px; }
+  .readout { font-size: 14px; }
+  .readout strong { margin-left: 3px; font-size: 17px; }
+  .swatches, .scale-labels { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); text-align: center; }
+  .swatches { height: 32px; gap: 2px; overflow: hidden; border-radius: 3px; box-shadow: 0 0 0 1px #d7ddd7; }
+  .scale-axis { position: relative; margin-inline: 10%; height: 16px; border-bottom: 1px solid #7e8a86; }
+  .scale-tick { position: absolute; bottom: -4px; width: 1px; height: 7px; background: #7e8a86; }
+  .scale-marker { position: absolute; z-index: 1; top: -36px; bottom: -1px; width: 2px; margin-left: -1px; background: #182b32; box-shadow: 0 0 0 1px #fff; }
+  .scale-marker::after { position: absolute; bottom: -4px; left: -3px; width: 8px; height: 8px; border: 1px solid #fff; border-radius: 50%; background: #182b32; content: ''; }
+  .scale-labels { margin: 7px 0 10px; color: #46514f; font-size: 13px; }
+  .scale-labels .zero { color: #202927; font-weight: 690; }
+  .mark-legend { position: relative; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #182b32; }
+  .plot-pane { padding: 9px 9px 1px; }
+  .plot-pane h2 { margin: 0 4px 4px; }
+  .plot { display: block; width: 100%; font: 12px system-ui, -apple-system, sans-serif; overflow: visible; }
+  .plot .axis { fill: #455450; }
+  .plot .outage { fill: #e9ece7; }
+  .plot .outage-text { fill: #3a4a45; font-size: 11.5px; font-weight: 620; }
+  .plot .grid { stroke: #d1d8d3; }
+  .plot .axis-line { stroke: #86938e; }
+  .plot .limit { fill: none; stroke: #a35022; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  .plot .observed { fill: none; stroke: #0a675a; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  .plot .sample { fill: #fcfcfa; stroke: #0a675a; stroke-width: 2; }
+  .key-sample { width: 8px; height: 8px; border: 2px solid #0a675a; border-radius: 50%; }
+  .key-limit { width: 19px; border-top: 2px dashed #a35022; }
+  .key-outage { width: 15px; height: 11px; background: #e9ece7; border: 1px solid #9ca89e; }
+</style>
+<figure id="themes" aria-label="The same selected, clipped input in light and dark appearance">
+  <header class="figure-head"><h1>Inputs</h1><p class="detail">Same channel, same warning, same focus</p></header>
+  <div class="pair"></div>
+  <div class="key" aria-label="Legend">
+    <span><i class="key-selected" aria-hidden="true"></i> Selected row</span>
+    <span><i class="triangle key-warning" aria-hidden="true"></i> Held clip</span>
+    <span><i class="key-focus" aria-hidden="true"></i> Keyboard focus</span>
+  </div>
+</figure>
+<figure id="accent" aria-label="The same channels with color assigned to channel identity or recording state">
+  <header class="figure-head"><h1>Capture session</h1><p class="detail">Find the armed input</p></header>
+  <div class="pair"></div>
+</figure>
+<figure id="palettes" aria-label="Ordered buffer use and signed gain trim">
+  <header class="figure-head"><h1>Meter scales</h1><p class="detail">Two readings from the Room channel</p></header>
+  <div class="pair"></div>
+  <div class="key"><span><i class="mark-legend" aria-hidden="true"></i> Current reading on the scale</span></div>
+</figure>
+<figure id="signal" aria-label="The same cabinet temperature readings with and without interpolation through a sensor outage">
+  <header class="figure-head"><h1>Cabinet temperature</h1><p class="detail">0–30 s · Same observed samples</p></header>
+  <div class="pair"></div>
+  <div class="key" aria-label="Legend">
+    <span><i class="key-sample" aria-hidden="true"></i> Observed sample</span>
+    <span><i class="key-limit" aria-hidden="true"></i> 28 °C alarm threshold</span>
+    <span><i class="key-outage" aria-hidden="true"></i> Gap between samples</span>
+  </div>
+</figure>
+<script>
+  function place(group, panel) {
+    document.querySelector(`#${group} .pair`).insertAdjacentHTML('beforeend', panel);
+  }
+
+  for (const [label, appearance] of [['Light appearance', 'light'], ['Dark appearance', 'dark']]) {
+    place('themes', `<section>
+      <h2 class="compare-label">${label}</h2>
+      <div class="pane inputs ${appearance}">
+        <div class="input-row">Mic 1 <span class="meter-value">−18 dB</span></div>
+        <div class="input-row selected"><strong>Mic 2</strong><div class="row-actions"><span class="clip"><i class="triangle" aria-hidden="true"></i> Clip</span><span class="reset">Reset</span></div></div>
+        <div class="input-row">Line <span class="meter-value">−22 dB</span></div>
+      </div>
+    </section>`);
+  }
+
+  const channels = [['Dialogue', 'Armed', 'armed'], ['Room', 'Idle', 'room'], ['Music', 'Idle', 'music']];
+  for (const [label, byState] of [['Color by channel', false], ['Color by recording state', true]]) {
+    place('accent', `<section>
+      <h2 class="compare-label">${label}</h2>
+      <div class="pane">
+        <div class="column-head"><span>Channel</span><span>Recording</span></div>
+        ${channels.map(([name, status, channelColor]) => `<div class="channel-row"><span>${name}</span><span class="badge ${byState && status === 'Idle' ? 'idle' : channelColor}">${status}</span></div>`).join('')}
+      </div>
+    </section>`);
+  }
+
+  const scales = [
+    { title: 'Buffer use', value: 72, readout: '72%', stops: [0, 25, 50, 75, 100], labels: ['0%', '25%', '50%', '75%', '100%'], colors: ['#e4f0eb', '#abdbcf', '#6ab4a8', '#367f76', '#0c514e'] },
+    { title: 'Gain trim', value: 2, readout: '+2 dB', stops: [-6, -3, 0, 3, 6], labels: ['−6 dB', '−3 dB', '0 dB', '+3 dB', '+6 dB'], colors: ['#2d5c88', '#a5bdcf', '#e8e8e1', '#d1ad91', '#874e2f'] },
+  ];
+  for (const { title, value, readout, stops, labels, colors } of scales) {
+    const min = stops[0];
+    const span = stops.at(-1) - min;
+    const position = n => `${100 * (n - min) / span}%`;
+    place('palettes', `<section class="pane scale">
+      <header class="scale-heading"><h2>${title}</h2><p class="readout">Room <strong>${readout}</strong></p></header>
+      <div class="swatches" aria-hidden="true">${colors.map(color => `<i style="background:${color}"></i>`).join('')}</div>
+      <div class="scale-axis" aria-hidden="true">${stops.map(n => `<i class="scale-tick" style="left:${position(n)}"></i>`).join('')}<i class="scale-marker" style="left:${position(value)}"></i></div>
+      <div class="scale-labels">${labels.map(label => `<span${label === '0 dB' ? ' class="zero"' : ''}>${label}</span>`).join('')}</div>
+    </section>`);
+  }
+
+  const samples = [[0, 20], [9, 22], [20, 29], [30, 30]];
+  const alarm = 28;
+  const x = t => 34 + 259 * t / 30;
+  const y = c => 118 - 7 * (c - 20);
+  const line = points => points.map(([t, c], i) => `${i ? 'L' : 'M'}${x(t)} ${y(c)}`).join(' ');
+  const lastBefore = x(samples[1][0]);
+  const firstAfter = x(samples[2][0]);
+  for (const joined of [true, false]) {
+    place('signal', `<section class="pane plot-pane">
+      <h2>${joined ? 'Connected across the gap' : 'Break at missing samples'}</h2>
+      <svg class="plot" viewBox="0 0 314 155" role="img" aria-label="Cabinet temperature: 20 degrees Celsius at 0 seconds, 22 at 9 seconds, 29 at 20 seconds, 30 at 30 seconds. ${joined ? 'Line connects both sides of the outage.' : 'No line is drawn in the outage.'}">
+        <rect class="outage" x="${lastBefore}" y="13" width="${firstAfter - lastBefore}" height="105"/>
+        ${[20, 25, 30].map(c => `<path class="grid" d="M34 ${y(c)}H293"/><text class="axis" x="27" y="${y(c) + 4}" text-anchor="end">${c}</text>`).join('')}
+        <path class="axis-line" fill="none" d="M34 13V118H293"/>
+        <text class="axis" x="34" y="11">°C</text>
+        ${[0, 10, 20, 30].map(t => `<path class="axis-line" d="M${x(t)} 118v4"/><text class="axis" x="${x(t)}" y="137" text-anchor="middle">${t} s</text>`).join('')}
+        <path class="limit" d="M34 ${y(alarm)}H293"/>
+        <text class="outage-text" x="${(lastBefore + firstAfter) / 2}" y="28" text-anchor="middle">No samples</text>
+        <path class="observed" d="${joined ? line(samples) : `${line(samples.slice(0, 2))} ${line(samples.slice(2))}`}"/>
+        ${samples.map(([t, c]) => `<circle class="sample" cx="${x(t)}" cy="${y(c)}" r="3.2"/>`).join('')}
+      </svg>
+    </section>`);
+  }
+</script>
+</html>

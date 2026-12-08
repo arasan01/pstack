@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content" />
+    <title>Interface studio</title>
+    <link rel="stylesheet" href="studio/desktop-shell.css" />
+    <link rel="stylesheet" href="../../library/workspace/host/window.css" />
+    <link rel="stylesheet" href="studio/mobile-shell.css" />
+    <link rel="stylesheet" href="studio/desktop-chrome.css" />
+    <link rel="stylesheet" href="studio/home-layout.css" />
+    <link rel="stylesheet" href="studio/focus-handoff.css" />
+    <script src="studio/object-marks.js" defer></script>
+    <script src="studio/home-layout.js" defer></script>
+    <script src="../../library/workspace/host/window.js" defer></script>
+    <script src="studio/desktop-shell.js" defer></script>
+  </head>
+  <body>
+    <header class="desk-bar">
+      <button type="button" id="launcher" title="Launcher" aria-controls="directory" aria-expanded="true">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h5v5H2zM9 2h5v5H9zM2 9h5v5H2zM9 9h5v5H9z"/></svg>
+        Launcher
+      </button>
+      <nav id="running" aria-label="Studio Shelf"><span class="shelf-divider" aria-hidden="true" hidden></span></nav>
+      <span class="desk-name">Interface Studio</span>
+    </header>
+    <main id="desktop" aria-label="Interface Studio desktop">
+      <div id="windows"></div>
+      <section id="directory">
+        <div class="tools">
+          <h1><span class="desktop-directory-title">Studies</span><span class="mobile-only mobile-search-nameplate">Search</span></h1>
+          <div class="search-tools">
+            <label class="search-field" for="search">
+              Search by app, task, or industry
+              <input id="search" type="search" inputmode="search" enterkeyhint="search" placeholder="Try “video” or “chat”" />
+            </label>
+            <button id="search-clear" type="button" aria-label="Clear search" title="Clear search" hidden>
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8m0-8-8 8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </button>
+            <button id="study-options" type="button" aria-haspopup="menu" aria-controls="shelf-menu" aria-expanded="false" hidden>Options</button>
+          </div>
+          <span id="search-selection" class="studio-announcement" role="status"></span>
+        </div>
+        <div class="directory-meta">
+          <div class="tabs" role="group" aria-label="Filter studies">
+            <button type="button" aria-pressed="true">All studies</button>
+            <button type="button" aria-pressed="false">Edit and compose</button>
+            <button type="button" aria-pressed="false">Navigate and operate</button>
+            <button type="button" aria-pressed="false">Measure and reconcile</button>
+          </div>
+          <details id="mobile-filter" class="mobile-only">
+            <summary id="mobile-filter-label">Filter<span id="mobile-filter-value"></span></summary>
+            <select id="mobile-category" aria-label="Filter studies by category"></select>
+          </details>
+          <span class="result-count" id="result-count" role="status"></span>
+        </div>
+        <p id="route-error" role="status" hidden>That study isn’t in the launcher. Search for a study or choose one below.</p>
+        <div class="deck">
+          <a
+            class="card entry image-light"
+            href="#app=image-light"
+            data-entry="image-light/index.html"
+            data-category="Edit and compose"
+            data-keywords="photography image editor raw"
+            ><span class="caption"><strong>Photo Editor</strong><small>Exposure and color</small></span
+            ><span class="arrow" aria-hidden="true"></span></a
+          ><a
+            class="card entry cut-room"
+            href="#app=cut-room"
+            data-entry="cut-room/index.html"
+            data-category="Edit and compose"
+            data-keywords="davinci resolve film timeline"
+            ><span class="caption"><strong>Video Editor</strong><small>Editing and color grading</small></span
+            ><span class="arrow" aria-hidden="true"></span></a
+          ><a
+            class="card entry mix-booth"
+            href="#app=mix-booth"
+            data-entry="mix-booth/experience/index.html"
+            data-category="Edit and compose"
+            data-keywords="dj workstation crossfader"
+            ><span class="caption"><strong>DJ Mixer</strong><small>Decks and headphone cue</small></span
+            ><span class="arrow" aria-hidden="true"></span></a
+          ><a
+            class="card entry beat-grid"
+            href="#app=beat-grid"
+            data-entry="beat-grid/experience/index.html"
+            data-category="Edit and compose"
+            data-keywords="music production midi daw drum machine"
+            ><span class="caption"><strong>Music Studio</strong><small>Sequencing and recording</small></span
+            ><span class="arrow" aria-hidden="true"></span></a
+          ><a
+            class="card entry sketch-plane"
+            href="#app=sketch-plane"
+            data-entry="sketch-plane/experience/index.html"
+            data-category="Edit and compose"
+            data-keywords="autocad solid modeling"
+            ><span class="caption"><strong>CAD Editor</strong><small>3D parts and drawings</small></span
+            ><span class="arrow" aria-hidden="true"></span></a
+          ><a
+            class="card entry room-plan"
+            href="#app=room-plan"
+            data-entry="room-plan/experience/index.html"
+            data-category="Edit and compose"
+            data-keywords="interior simulator architecture"
+            ><span class="caption"><strong>Floor Planner</strong><small>Interiors and furniture</small></span
+            ><span class="arrow" aria-hidden="true"></span></a
+          ><a
+            class="card entry scene-tree"
+            href="#app=scene-tree"
+            data-entry="scene-tree/workspace-extension/index.html"
+            data-category="Edit and compose"
+            data-keywords="game development godot"
+            ><span class="caption"><strong>3D Game Editor</strong><small>Scenes and playtesting</small></span
+            ><span class="arrow" aria-hidden="true"></span></a
+          ><a
+            class="card entry margin-notes"
+            href="#app=margin-notes"
+            data-entry="margin-notes/experience/index.html"
+            data-category="Edit and compose"
+            data-keywords="text editor word processor"
+            ><span class="caption"><strong>Document Editor</strong><small>Page layout and review</small></span
+            ><span class="arrow" aria-hidden="true"></span></a
+          ><a
+            class="card entry loom-card"
+            href="#app=loom-card"
+            data-entry="loom-card/experience/index.html"
+            data-category="Edit and compose"
+            data-keywords="textile design loom"
+            ><span class="caption"><strong>Textile Designer</strong><small>Weaving patterns and drafts</small></span
+            ><span class="arrow" aria-hidden="true"></span></a
+          ><a
+            class="card entry type-proof"
+            href="#app=type-proof"
+            data-entry="type-proof/experience/index.html"
+            data-category="Edit and compose"
+            data-keywords="editorial design typography"
+            ><span class="caption"><strong>Copyfit Editor</strong><small>Editorial proofing</small></span
+            ><span class="arrow" aria-hidden="true"></span></a
+          ><a
+            class="card entry fold-proof"
+            href="#app=fold-proof"
+            data-entry="fold-proof/experience/index.html"
+            data-category="Edit and compose"
+            data-keywords="print finishing"
+            ><span class="caption"><strong>Print Imposition</strong><small>Sheet layout and folding</small></span
+            ><span class="arrow" aria-hidden="true"></span></a
+          ><a
+            class="card entry sprite-proof"
+            href="#app=sprite-proof"
+            data-entry="sprite-proof/index.html"
+            data-category="Edit and compose"
+            data-keywords="game art sprite animation"
+            ><span class="caption"><strong>Pixel Art Editor</strong><small>Sprites and tiles</small></span
+            ><span class="arrow" aria-hidden="true"></span></a
+          ><a
+            class="card entry onion-view"
+            href="#app=onion-view"
+            data-entry="onion-view/index.html"
+            data-category="Edit and compose"
+            data-keywords="onion skin animation"
+            ><span class="caption"><strong>Animation Editor</strong><small>Drawings and exposure</small></span
+            ><span class="arrow" aria-hidden="true"></span></a
+          ><a
+            class="card entry tile-course"
+            href="#app=tile-course"
+            data-entry="tile-course/experience/index.html"
+            data-category="Edit and compose"
+            data-keywords="interior architecture tile planner"
+            ><span class="caption"><strong>Tile Layout</strong><small>Tiling plans and cuts</small></span
+            ><span class="arrow" aria-hidden="true"></span></a
+          ><a
+            class="card entry project-workspace"
+            href="#app=project-workspace"
+            data-entry="project-workspace/index.html"
+            data-category="Edit and compose"
+            data-keywords="ide developer source code editor"
+            ><span class="caption"><strong>App IDE</strong><small>App development · Xcode reference</small></span
+            ><span class="arrow" aria-hidden="true"></span></a
+          ><a
+            class="card entry cue-desk"
+            href="#app=cue-desk"
+            data-entry="cue-desk/experience/index.html"
+            data-category="Navigate and operate"
+            data-keywords="broadcast production obs"
+            ><span class="caption"><strong>Streaming Studio</strong><small>Scenes and live output</small></span
+            ><span class="arrow" aria-hidden="true"></span></a
+          ><a
+            class="card entry"
+            href="#app=monitor-mix"
+            data-entry="monitor-mix/experience/index.html"
+            data-category="Navigate and operate"
+            data-keywords="audio monitoring stereo routing fader"
+            ><span class="caption"><strong>Audio Mixer</strong><small>Tracks and broadcast sends</small></span
+            ><span class="arrow" aria-hidden="true"></span></a
+          ><a
+            class="card entry orbit-tv"
+            href="#app=orbit-tv"
+            data-entry="orbit-tv/full-app/index.html"
+            data-category="Navigate and operate"
+            data-keywords="android tv home theater"
+            ><span class="caption"><strong>TV Launcher</strong><small>Apps and Watch Next</small></span
+            ><span class="arrow" aria-hidden="true"></span></a
+          ><a
+            class="card entry file-bay"
+            href="#app=file-bay"
+            data-entry="file-bay/full-app/index.html"
+            data-category="Navigate and operate"
+            data-keywords="finder file browser"
+            ><span class="caption"><strong>File Manager</strong><small>Files and folders</small></span
+            ><span class="arrow" aria-hidden="true"></span></a
+          ><a
+            class="card entry service-queue"
+            href="#app=service-queue"
+            data-entry="service-queue/experience/index.html"
+            data-category="Navigate and operate"
+            data-keywords="saas operations ticketing"
+            ><span class="caption"><strong>Support Inbox</strong><small>Customer support tickets</small></span
+            ><span class="arrow" aria-hidden="true"></span></a
+          ><a
+            class="card entry seat-plan"
+            href="#app=seat-plan"
+            data-entry="seat-plan/experience/index.html"
+            data-category="Navigate and operate"
+            data-keywords="performing arts theater tickets"
+            ><span class="caption"><strong>Seat Booking</strong><small>Local concert booking rehearsal</small></span
+            ><span class="arrow" aria-hidden="true"></span></a
+          ><a
+            class="card entry pick-face"
+            href="#app=pick-face"
+            data-entry="pick-face/experience/index.html"
+            data-category="Navigate and operate"
+            data-keywords="warehouse operations inventory"
+            ><span class="caption"><strong>Warehouse Picking</strong><small>Pick, pack, and ship</small></span
+            ><span class="arrow" aria-hidden="true"></span></a
+          ><a
+            class="card entry map-layers"
+            href="#app=map-layers"
+            data-entry="map-layers/full-app/index.html"
+            data-category="Navigate and operate"
+            data-keywords="cartography gis"
+            ><span class="caption"><strong>Map Viewer</strong><small>Compare map layers</small></span
+            ><span class="arrow" aria-hidden="true"></span></a
+          ><a
+            class="card entry condition-map"
+            href="#app=condition-map"
+            data-entry="condition-map/experience/index.html"
+            data-category="Navigate and operate"
+            data-keywords="museum conservation collections"
+            ><span class="caption"><strong>Art Inspection</strong><small>Museum condition reports</small></span
+            ><span class="arrow" aria-hidden="true"></span></a
+          ><a
+            class="card entry cashbook"
+            href="#app=cashbook"
+            data-entry="cashbook/experience/index.html"
+            data-category="Measure and reconcile"
+            data-keywords="financial tracker bookkeeping"
+            ><span class="caption"><strong>Accounting</strong><small>Ledger and bank reconciliation</small></span
+            ><span class="arrow" aria-hidden="true"></span></a
+          ><a
+            class="card entry cohort-lens"
+            href="#app=cohort-lens"
+            data-entry="cohort-lens/experience/index.html"
+            data-category="Measure and reconcile"
+            data-keywords="data analyzer conversion reports"
+            ><span class="caption"><strong>Product Analytics</strong><small>Funnels and cohorts</small></span
+            ><span class="arrow" aria-hidden="true"></span></a
+          ><a
+            class="card entry cell-book"
+            href="#app=cell-book"
+            data-entry="cell-book/experience/index.html"
+            data-category="Measure and reconcile"
+            data-keywords="spreadsheet"
+            ><span class="caption"><strong>Sheets</strong><small>Spreadsheet formulas and tables</small></span
+            ><span class="arrow" aria-hidden="true"></span></a
+          ><a
+            class="card entry receipt-library"
+            href="#app=receipt-library"
+            data-entry="receipt-library/experience/index.html"
+            data-category="Measure and reconcile"
+            data-keywords="expense management"
+            ><span class="caption"><strong>Receipt Manager</strong><small>Expense records and duplicates</small></span
+            ><span class="arrow" aria-hidden="true"></span></a
+          ><a
+            class="card entry connection-board"
+            href="#app=connection-board"
+            data-entry="connection-board/full-app/index.html"
+            data-category="Measure and reconcile"
+            data-keywords="rail operations itinerary"
+            ><span class="caption"><strong>Rail Planner</strong><small>Train routes and transfers</small></span
+            ><span class="arrow" aria-hidden="true"></span></a
+          ><a
+            class="card entry gauge-bench"
+            href="#app=gauge-bench"
+            data-entry="gauge-bench/experience/index.html"
+            data-category="Measure and reconcile"
+            data-keywords="precision manufacturing metrology cmm"
+            ><span class="caption"><strong>3D Inspection</strong><small>Part measurement and tolerances</small></span
+            ><span class="arrow" aria-hidden="true"></span></a
+          ><a
+            class="card entry subtitle-fit"
+            href="#app=subtitle-fit"
+            data-entry="subtitle-fit/index.html"
+            data-category="Measure and reconcile"
+            data-keywords="localization captions srt"
+            ><span class="caption"><strong>Subtitle Editor</strong><small>Caption timing and sync</small></span
+            ><span class="arrow" aria-hidden="true"></span></a
+          ><a
+            class="card entry shelf-plan"
+            href="#app=shelf-plan"
+            data-entry="shelf-plan/experience/index.html"
+            data-category="Measure and reconcile"
+            data-keywords="retail merchandising planogram"
+            ><span class="caption"><strong>Shelf Layout</strong><small>Retail planograms</small></span
+            ><span class="arrow" aria-hidden="true"></span
+          ></a>
+          <a
+            class="card entry"
+            href="#app=channel-chat"
+            data-entry="channel-chat/experience/index.html"
+            data-category="Edit and compose"
+            data-keywords="instant messaging messenger direct messages servers channels"
+            ><span class="caption"><strong>Chat App</strong><small>Text, voice, and threads · Discord reference</small></span
+            ><span class="arrow" aria-hidden="true"></span
+          ></a>
+          <a
+            class="card entry"
+            href="#app=editor-workspace"
+            data-entry="editor-workspace/index.html"
+            data-category="Edit and compose"
+            data-keywords="visual studio code vscode developer programming"
+            ><span class="caption"><strong>Code Editor</strong><small>Editor groups · VS Code reference</small></span
+            ><span class="arrow" aria-hidden="true"></span
+          ></a>
+        </div>
+        <div id="empty" hidden>
+          <p>No studies match this search and category.</p>
+          <button id="clear" type="button">Clear search and category</button>
+        </div>
+        <footer>
+          <a href="../design-md.md">Design specifications</a>
+          <a href="studio/media/credits.html">Image and type credits</a>
+        </footer>
+      </section>
+      <section id="mobile-home" class="mobile-only" aria-labelledby="studio-home" hidden>
+        <header class="home-header">
+          <h1 id="studio-home" class="studio-nameplate" tabindex="-1">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m1 13 4-10h2L3 13zm4 0L9 3h2L7 13zm4 0 4-10h2l-4 10z"/></svg>
+            Interface Studio
+          </h1>
+          <button id="edit-home" class="mobile-button" type="button">Edit Home</button>
+          <div id="home-edit-actions" hidden>
+            <button id="cancel-home" class="mobile-button" type="button">Cancel</button>
+            <button id="save-home" class="mobile-button" type="button">Done</button>
+          </div>
+        </header>
+        <div id="home-route-status"></div>
+        <p id="home-edit-hint" hidden>Drag or pick an app, then choose its new spot.</p>
+        <div id="mobile-home-scroll">
+          <div id="home-grid" aria-label="Home apps" role="group"></div>
+        </div>
+        <div id="home-dock" aria-label="Dock" role="group"></div>
+        <span id="home-announcement" class="studio-announcement" role="status"></span>
+      </section>
+      <section id="mobile-running" class="mobile-only" role="dialog" aria-modal="true" aria-labelledby="mobile-running-title" hidden>
+        <div class="mobile-running-sheet">
+          <div class="mobile-running-head">
+            <h1 id="mobile-running-title" tabindex="-1">Running</h1>
+            <button type="button" id="resume" class="mobile-button">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m8 4-5 5 5 5M3 9h9a4 4 0 0 1 0 8"/></svg>
+              Done
+            </button>
+          </div>
+          <div id="mobile-preview-stage">
+            <button type="button" id="resume-study" class="mobile-task" hidden>
+              <span id="preview-name"></span>
+              <span id="preview-status" hidden></span>
+            </button>
+            <p id="no-running">No studies are running.</p>
+          </div>
+          <div id="mobile-running-rail">
+            <div class="running-steps">
+              <button type="button" id="running-prev" class="mobile-button" aria-label="Previous study">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12 5-5 5 5 5"/></svg>
+              </button>
+              <span id="running-position" aria-hidden="true"></span>
+              <span id="running-selection" class="studio-announcement" role="status"></span>
+              <button type="button" id="running-next" class="mobile-button" aria-label="Next study">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg>
+              </button>
+            </div>
+            <button type="button" id="close-study" class="mobile-button">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 6 8 8m0-8-8 8"/></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+      <nav id="mobile-nav" class="mobile-only" aria-label="Studio navigation" hidden>
+        <button type="button" id="show-search" class="mobile-button" aria-controls="directory">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5"/><path d="m12 12 5 5"/></svg>
+          Search
+        </button>
+        <button type="button" id="search-home" class="mobile-button" aria-label="Studio Home" aria-controls="mobile-home" hidden>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12 4-6 6 6 6"/></svg>
+          Home
+        </button>
+        <button type="button" id="show-running" class="mobile-button" aria-controls="mobile-running">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3h11v11M3 6h11v11H3z"/></svg>
+          Running
+        </button>
+      </nav>
+      <span id="study-running-description" hidden>Running</span>
+    </main>
+    <div id="shelf-menu" role="menu" hidden>
+      <button id="shelf-pin" type="button" role="menuitem" tabindex="-1"></button>
+    </div>
+  </body>
+</html>

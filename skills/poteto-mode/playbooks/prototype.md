@@ -2,10 +2,12 @@
 
 **You own the design decision, not the code. The prototype is a throwaway instrument. The real build follows Feature.**
 
-The one playbook where the Laziness Protocol's "smallest change" and the verification bar invert. Speed over polish, code quality does not matter, no planning. The rigor is in picking the right design cheaply. Propose variations the user didn't ask for, throw an approach away and try another.
+**Runnable UI preview.** Use [`skill:human-interface-design`](../../human-interface-design/SKILL.md) for the complete design and build sequence. For a preview in the first reply, build the preview without waiting for approval. Use [`skill:interface-design-workflow-review-preview`](../../interface-design-workflow-review-preview/SKILL.md) to share it. Stop before production edits.
+
+**Other prototypes.** Use the lightest implementation that can settle the question. An experiment about timing or behavior does not need production polish. For a UI direction, the rendered hierarchy and appearance are part of the result, not optional polish.
 
 1. Scope the decision the prototype exists to make: which layout, which interaction, which density, or for an empirical fork which behavior, timing, or approach. No decision means no prototype. Route to Feature.
-2. Gather references when the design space is open. Search for prior art, summarize a moodboard of themes, palettes, and layouts, let the user pick directions before building. Skip when the direction is set.
+2. Gather additional references when the design space is open. Search for prior art, summarize a moodboard of themes, palettes, and layouts, let the user pick directions before building. Skip the moodboard when the direction is set, not the Studio reference for a new visual design.
 3. Build in an isolated scratch directory, separate from production source. Use the lightest setup that can answer the actual question: HTML for a browser decision, a native preview or simulator for native UI, a runnable command for CLI behavior, a local service for request effects, or a public-API consumer for a library. Reuse a required framework when the hypothesis depends on it. Skip production polish, unrelated abstractions, and a test suite that does not help the decision.
 4. When comparing alternatives, build them behind one switcher (buttons or a keypress), each variant labeled. This is the **exhaust-the-design-space** principle skill made cheap.
 5. Verify on the matching surface. For a visual decision, screenshot each variant via the driver skill and drive the interaction. For a behavioral or timing decision, observe the thing you are deciding by logging the timing, printing the output, or watching the render. The observation is the test here, not an assertion.

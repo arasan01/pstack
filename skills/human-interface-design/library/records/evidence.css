@@ -1,0 +1,45 @@
+.hid-evidence-line {
+  display: flex;
+  align-items: var(--hid-evidence-align, normal);
+  justify-content: var(--hid-evidence-justify, normal);
+  flex-wrap: var(--hid-evidence-wrap, nowrap);
+  gap: var(--hid-evidence-gap, 6px);
+}
+
+.hid-evidence-columns {
+  display: grid;
+  grid-template-columns: var(--hid-evidence-tracks, minmax(0, 1fr) minmax(0, 1fr));
+  gap: var(--hid-evidence-gap, 0);
+  padding: var(--hid-evidence-padding, 0);
+  border-block-end: var(--hid-evidence-divider, 0);
+}
+
+.hid-evidence-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.hid-evidence-input {
+  --hid-evidence-role-ink: var(--hid-evidence-input-ink);
+  --hid-evidence-role-surface: var(--hid-evidence-input-surface);
+}
+
+.hid-evidence-result {
+  --hid-evidence-role-ink: var(--hid-evidence-result-ink);
+  --hid-evidence-role-surface: var(--hid-evidence-result-surface);
+}
+
+.hid-evidence-reversal {
+  --hid-evidence-role-ink: var(--hid-evidence-reversal-ink);
+  --hid-evidence-role-surface: var(--hid-evidence-reversal-surface);
+}
+
+.hid-evidence-value {
+  font-variant-numeric: tabular-nums;
+  color: var(--hid-evidence-role-ink, var(--hid-evidence-ink, inherit));
+}
+
+input.hid-evidence-value {
+  background-color: var(--hid-evidence-role-surface, Field);
+}
