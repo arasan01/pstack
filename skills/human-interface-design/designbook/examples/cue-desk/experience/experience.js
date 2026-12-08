@@ -825,7 +825,8 @@ const Desk = (() => {
     $('studio').hidden = state.workspace !== 'studio';
     $('projector').hidden = state.workspace !== 'projector';
     if (state.workspace === 'studio') {
-      $('window-title').textContent = `Cue Desk — Profile: ${state.profiles[state.profileId]?.name ?? state.profileId ?? 'Untitled'} — Scenes: ${collection().name}`;
+      $('active-profile').textContent = `Profile: ${state.profiles[state.profileId]?.name ?? state.profileId ?? 'Untitled'}`;
+      $('active-collection').textContent = `Scenes: ${collection().name}`;
       renderMenus();
       renderDocks();
       renderStage();
@@ -1387,7 +1388,6 @@ const Desk = (() => {
     preview.parentElement.setAttribute('aria-label', 'Preview viewport');
     $('preview-fit').title = 'Zoomed views can be scrolled';
     $('projector-title').insertAdjacentHTML('afterend', '<button type="button" data-action="multiview-settings" aria-label="Multiview Settings" title="Multiview Settings">⚙</button>');
-    $('show-studio').textContent = 'Cue Desk';
     $('audio-scope').insertAdjacentHTML('afterend', '<button id="enable-audio" type="button" data-action="enable-audio" title="Start synthetic rehearsal inputs without turning on speakers">Enable Audio</button>');
     if (embedded) $('enable-audio').insertAdjacentHTML('afterend', '<button id="resume-monitoring" type="button" data-action="resume-monitoring" hidden>Resume Speaker Monitoring</button>');
     document.addEventListener('click', event => {

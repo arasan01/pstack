@@ -38,18 +38,6 @@ a { color: var(--accent-dark); }
 #autosave-state { display: inline-flex; gap: 4px; align-items: center; white-space: nowrap; color: #4c5459; font-size: 11px; }
 #autosave-state span { border: 1px solid #979fa0; border-radius: 9px; padding-inline: 5px; }
 #quick-access button { min-width: 28px; min-height: 28px; padding: 0; font-size: 16px; }
-.cell-book-mark {
-  width: 20px;
-  height: 20px;
-  display: grid;
-  place-items: center;
-  border-radius: 2px;
-  color: white;
-  background: linear-gradient(90deg, #136a3a 60%, #23814d 60%);
-  font-weight: 700;
-  font-size: 13px;
-  flex: none;
-}
 #workbook-title { min-width: 0; max-width: 32ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; height: 30px; padding: 0 8px; }
 #command-search-wrap { position: relative; width: min(38vw, 420px); margin-left: clamp(0px, 4vw, 46px); min-width: 125px; }
 .search-frame { display: flex; align-items: center; background: #fcfdfd; border: 1px solid #d4dadd; border-radius: 4px; height: 31px; }
@@ -149,7 +137,7 @@ a { color: var(--accent-dark); }
   #sidebar { position: absolute; inset: 30px 0 25px auto; width: min(290px, 83vw); z-index: 16; box-shadow: -4px 0 12px #1d303b20; }
 }
 @media (forced-colors: active) {
-  .cell-book-mark, .keytip, #collaboration .share { forced-color-adjust: none; }
+  .keytip, #collaboration .share { forced-color-adjust: none; }
   .ribbon-group, #workbook-chrome { border-color: CanvasText; }
   #tabs button[aria-selected=true]::after { background: Highlight; }
 }

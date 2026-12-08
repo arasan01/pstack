@@ -6,11 +6,17 @@ Use the [visual specification workflow](../../interface-design-workflow-visual-s
 
 When an image supports a rule, include the smallest capture that shows what the reader needs to notice and say how to check it. Use matched captures for changes in state, input, or layout. Credit product captures and identify original studies. Find examples in the [illustrated catalog](catalog.md).
 
-To start a project without a visual specification, [choose a reusable DESIGN.md by impression](baselines/index.md). The baselines are separate from the study specifications below.
+Start with the user's operation and the closest worked reference. If the reference does not settle a visual choice, use a [visual baseline](baselines/index.md) that fits the working conditions. For a specification-only setup, you can use the baseline directly.
+
+## Write decisions an implementer can draw
+
+In **Overview**, identify the person, opening object, and first operation. In **Layout**, name what the user must see together and why. In **Components**, give the control's target, its result, and what stays fixed. Under **Voice & Content Strategy**, quote the labels or conditional messages people will actually see. Leave research, alternatives, and testing instructions in the review. The specification's own section names, its description of the product, and its explanations of the design are not product strings.
+
+For example, "Warm, uncluttered schedule with clear status" tells an implementer little. Specify that room lanes share a time ruler and that the proposed booking keeps its full 45-minute width as the scheduler changes rooms. Name the conflicting booking at the point of overlap. Put **Move rehearsal** beside the proposed time. Leave the original booking in place until the move succeeds. These choices determine what must fit; the palette can now distinguish the saved and proposed intervals without introducing a row of status cards.
 
 ## Study specifications
 
-Each of the 37 apps in [Interface Studio](examples/index.html) has a visual specification. The [Mobile Shell specification](examples/mobile-shell/DESIGN.md) is separate. It covers the shared Home, Dock, and window handoff. Pocket Home is part of the shell.
+Each app in [Interface Studio](examples/index.html) has a visual specification. The [Mobile Shell specification](examples/mobile-shell/DESIGN.md) is separate. It covers the shared Home, Dock, and window handoff. Pocket Home is part of the shell.
 
 The Launcher and Home use names that describe the work, such as **Video Editor** and **Chat App**. The specifications below retain the study names used in the source, such as **Cut room** and **Channel Chat**.
 
@@ -44,14 +50,11 @@ The specification describes the local design. The product reference shows compar
 | [Cohort lens](examples/cohort-lens/DESIGN.md) | [Mixpanel Funnels](https://docs.mixpanel.com/docs/reports/funnels/funnels-quickstart) | Can readers compare rates while still seeing how many people they represent? |
 | [Receipt library](examples/receipt-library/DESIGN.md) | [Dext Costs](https://help.dext.com/en/articles/841401-why-was-my-cost-item-marked-as-a-duplicate) | What evidence distinguishes two apparently duplicate receipts? |
 | [Service queue](examples/service-queue/DESIGN.md) | [Front ticket status and Later](https://help.front.com/en/articles/1300288) | What happens to the conversation and the draft when a waiting ticket becomes open? |
-| [Split clock](examples/split-clock/DESIGN.md) | [GoSwim video and lap data](https://www.goswim.tv/lessons/3742-importing-video-and-adding-data) | How does the latest split relate to cumulative race time? |
 | [Fold proof](examples/fold-proof/DESIGN.md) | [Prinect Signa Station](https://onlinehelp.prinect-lounge.com/Prinect_Signa_Station/Version2020/en/Prinect/Menus/Menus-18.htm#XREF_49542_Falzbogen_Animation) | Which pages share a physical sheet, and which face each other in the finished piece? |
 | [Margin notes](examples/margin-notes/DESIGN.md) | [Pages Find & Replace](https://support.apple.com/guide/pages/welcome/mac) | Can an editor replace a single occurrence without changing identical text elsewhere? |
-| [Take log](examples/take-log/DESIGN.md) | [ScriptE for iPad](https://www.scriptesystems.com/scripte-s-for-ipad-manual/line-the-script) | Where does recorded coverage start and stop, independently of the editorial choice? |
 | [Type proof](examples/type-proof/DESIGN.md) | [InCopy Copyfitting](https://helpx.adobe.com/incopy/desktop/write-and-edit/add-and-edit-text/copyfitting-text.html) | What text is still in the story but does not appear on the printed page? |
 | [Pick face](examples/pick-face/DESIGN.md) | [Warehouse Insight picking](https://insight-works.com/apps/warehouse-insight/warehouse-picking-business-central/) | How does a worker verify the current shelf before moving a quantity? |
 | [Seat Plan](examples/seat-plan/DESIGN.md) | [Chicago Symphony Orchestra performance calendar](https://chicagosymphony.org/concerts-tickets/whats-on/) | Can a concertgoer compare two views before explicitly selecting a seat? |
-| [Table book](examples/table-book/DESIGN.md) | [Resy OS waitlist](https://helpdesk.resy.com/en_us/how-to-manage-your-waitlist:-adding-messaging-and-seating-guests-BJHGGvmId) | Can a host assign a table before seating the party? |
 | [Channel Chat](examples/channel-chat/DESIGN.md) | [Discord voice and screen share](https://support.discord.com/hc/en-us/articles/360040816151-Go-Live-and-Screen-Share) | Can someone stop sharing without leaving the call or losing a text draft? |
 | [Project Workspace](examples/project-workspace/DESIGN.md) | [Xcode workspace](https://developer.apple.com/xcode/) | Which context belongs to a tab and which draft belongs to a document? |
 | [Editor Workspace](examples/editor-workspace/DESIGN.md) | [VS Code custom layout](https://code.visualstudio.com/docs/configure/custom-layout) | What survives when an editor group moves out of the main workbench and back? |

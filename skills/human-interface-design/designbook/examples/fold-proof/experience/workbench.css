@@ -34,20 +34,15 @@ button:disabled { cursor: default; }
   overflow: hidden;
 }
 .wb-top { position: relative; z-index: 1; min-width: 0; }
-.wb-titlebar {
-  display: flex; align-items: center; gap: 7px; min-height: 26px; padding: 1px 9px;
-  background: linear-gradient(#fafbff, #ebedf2); border-bottom: 1px solid #c4c7cd;
-  color: #202328; font-size: 11px; white-space: nowrap;
-}
-.wb-titlebar span:last-child { overflow: hidden; text-overflow: ellipsis; }
-.wb-title-separator { color: #7b7e83; }
-.wb-emblem { display: inline-flex; align-items: center; flex: 0 0 16px; }
-.wb-emblem svg { width: 15px; height: 15px; fill: #bde7f0; stroke: #28576b; stroke-width: 1.1; }
 .wb-menubar {
-  display: flex; align-items: center; justify-content: space-between; min-width: 0; min-height: 35px; padding: 1px 10px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 8px; min-height: 35px; padding: 1px 10px;
   background: linear-gradient(#e5e5e8, #c9c9cd 75%, #c0c1c4); border-bottom: 1px solid #999ca0;
 }
-#wb-menus { display: flex; align-items: center; min-width: 0; }
+.wb-job-title {
+  min-width: 0; margin: 0; padding-block: 4px; overflow-wrap: anywhere;
+  color: #202328; font-size: 11px; font-weight: 600;
+}
+#wb-menus { display: flex; flex-wrap: wrap; align-items: center; }
 #wb-menus button, .wb-file-tools button, .wb-browser-switch button {
   border: 1px solid transparent; border-radius: 0; background: transparent; color: inherit; cursor: pointer;
 }

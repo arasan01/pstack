@@ -259,7 +259,7 @@
       grid.append(tile);
     }
     main.append(grid);
-    show({title: 'Warehouse Insight', status: homeStatus(), menu: [
+    show({title: 'Home', status: homeStatus(), menu: [
       {label: 'Reload Config', action: () => open('reload')},
       {label: 'Configure', action: () => open('config')},
       {label: 'Sign Out', action: signOut},

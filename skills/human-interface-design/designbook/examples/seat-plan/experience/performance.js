@@ -171,7 +171,7 @@ window.createPerformanceWorkspace = function createPerformanceWorkspace(root, bo
     const rows = byDay ? results : results.filter(({event}) => !seen.has(event.id) && seen.add(event.id));
     const filterCount = Object.values(filters).flat().length;
     return `<div class="sp-p-calendar">${breadcrumb('')}
-      <header class="sp-p-calendar-header"><div><p>What’s On</p>${heading('Calendar')}</div>
+      <header class="sp-p-calendar-header"><div>${heading('Calendar')}<p class="sp-p-rehearsal">Sample dates and availability. No live bookings.</p></div>
         <div class="sp-p-selects">
           <select aria-label="By program or date" data-focus-key="calendar-layout" data-perf-field="layout"><option value="program">View by program</option><option value="date" ${byDay ? 'selected' : ''}>View by date</option></select>
           <select aria-label="Paid or free" data-focus-key="calendar-cost" data-perf-field="cost"><option value="all">All events</option><option value="paid" ${calendar.cost === 'paid' ? 'selected' : ''}>Paid events</option><option value="free" ${calendar.cost === 'free' ? 'selected' : ''}>Free events</option></select>
@@ -210,7 +210,8 @@ window.createPerformanceWorkspace = function createPerformanceWorkspace(root, bo
         <div class="sp-p-hero"><div class="sp-p-hero-text"><p class="sp-p-eyebrow">${e(performerTypes(event).ensemble[0] || genres(event)[0])}</p>${heading(event.title)}
           <p class="sp-p-date-range">${e(datesText(event.performances))}</p>
           <div id="sp-p-schedule" tabindex="-1" data-focus-key="performance-schedule">${performanceSelect(event)}
-            <div class="sp-p-hero-actions">${performance.availability === 'sold-out' ? '<p class="sp-p-sold">Sold out for this date</p>' : button('order-seats','Order now','performance-order','primary',performance.id)}${button('packages','Subscribe','performance-subscribe','outline')}</div>
+            <p class="sp-p-rehearsal" id="sp-p-rehearsal">Rehearsal only. No real seats will be booked.</p>
+            <div class="sp-p-hero-actions">${performance.availability === 'sold-out' ? '<p class="sp-p-sold">Sold out for this date</p>' : button('order-seats','Order now','performance-order','primary',performance.id,'aria-describedby="sp-p-rehearsal"')}${button('packages','Subscribe','performance-subscribe','outline')}</div>
             ${performance.availability === 'limited' ? '<p class="sp-p-availability">Limited availability</p>' : ''}
             <p class="sp-p-selection" data-perf-selection data-performance-id="${e(performance.id)}" hidden></p>
           </div></div>
@@ -228,7 +229,7 @@ window.createPerformanceWorkspace = function createPerformanceWorkspace(root, bo
   }
 
   function performanceLinks(rows, action, label) {
-    return `<ul class="sp-p-eligibles">${rows.map(({event,performance}) => `<li><div><strong>${e(event.title)}</strong><span>${e(DAY.format(utc(performance.dateISO)))} · ${e(performance.time)} · ${availability[performance.availability]}</span></div>${performance.availability !== 'sold-out' ? button(action,label,`performance-${action}-${performance.id}`,'outline',performance.id) : ''}</li>`).join('')}</ul>`;
+    return `<p class="sp-p-rehearsal" id="sp-p-rehearsal">Rehearsal only. No real seats will be booked.</p><ul class="sp-p-eligibles">${rows.map(({event,performance}) => `<li><div><strong>${e(event.title)}</strong><span>${e(DAY.format(utc(performance.dateISO)))} · ${e(performance.time)} · ${availability[performance.availability]}</span></div>${performance.availability !== 'sold-out' ? button(action,label,`performance-${action}-${performance.id}`,'outline',performance.id,'aria-describedby="sp-p-rehearsal"') : ''}</li>`).join('')}</ul>`;
   }
 
   function aux(title, body, kicker = 'Concerts & Tickets') {

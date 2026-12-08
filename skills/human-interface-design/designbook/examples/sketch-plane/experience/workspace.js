@@ -76,7 +76,9 @@
     desk.render();
     for (const id of ['editor','command','status','ribbon']) byId(id).hidden=!drawing;
     byId('start').hidden=!!drawing;
-    byId('window-title').textContent=drawing?`${drawing.name}${drawing.dirty?'*':''} — Sketch Plane`:'Sketch Plane';
+    const title=byId('window-title');
+    title.hidden=!drawing;
+    title.textContent=drawing?`${drawing.name}${drawing.dirty?'*':''}`:'';
     for (const button of document.querySelectorAll('.quick-tools [data-action]')) {
       const action=button.dataset.action;
       if (['undo','redo','save','plot'].includes(action)) button.disabled=!drawing||action==='undo'&&!drawing.past.length||action==='redo'&&!drawing.future.length;
@@ -420,7 +422,7 @@
     field.focus();
   }
   function run(action) {
-    if (['new','open','save','saveas','close','recover'].includes(action)) { desk.command(action); return; }
+    if (['new','open','save','saveas','close','recover','about'].includes(action)) { desk.command(action); return; }
     const drawing=getDrawing();
     if (!drawing) return;
     const {view,data,command}=drawing;
@@ -544,8 +546,11 @@
     const button=event.target.closest('[data-action],[data-ribbon]');
     if (!button||button.disabled) return;
     if (button.dataset.ribbon) { setRibbon(button.dataset.ribbon);return; }
+    if (button.closest('#app-actions')) {
+      byId('app-menu').focus();
+      toggleMenu(false);
+    }
     run(button.dataset.action);
-    if (button.closest('#app-actions')) toggleMenu(false);
   });
   function toggleMenu(force) {
     const menu=byId('app-actions');

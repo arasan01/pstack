@@ -31,11 +31,8 @@ button:disabled { cursor: default; }
   border-bottom: 1px solid var(--cedar-line);
 }
 
-.cedar-identity { display: flex; align-items: center; gap: .625rem; padding-block: .625rem; }
-.cedar-identity strong, .cedar-identity span { display: block; }
+.cedar-identity { display: flex; align-items: center; padding-block: .625rem; }
 .cedar-identity strong { font: 600 1.1875rem/1.12 Georgia, serif; }
-.cedar-identity div > span { margin-top: .2rem; color: var(--cedar-muted); font-size: .75rem; }
-.cedar-mark { display: grid !important; place-items: center; color: var(--cedar-accent); }
 
 .cedar-nav { display: flex; align-self: stretch; min-inline-size: 0; gap: .25rem; }
 .cedar-nav button {

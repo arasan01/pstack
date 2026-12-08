@@ -4,6 +4,8 @@
 
 | Decision | Guide |
 | --- | --- |
+| Turn a short product brief into a working view | [A rehearsal move, from records to controls](../foundations/principles.md#derive-a-workspace-from-a-rehearsal-move) and [what to record in DESIGN.md](design-md.md#write-decisions-an-implementer-can-draw) |
+| Decide which heading, field label, or instruction the user needs | [Screen words by purpose and state](../visual-design/typography-icons.md#decide-which-words-belong-in-the-screen) |
 | Understand how an app organizes the task | [Application families](workspace-families.md) and [professional workspaces](pro-workspaces.md) |
 | Decide who owns state, how a component behaves, or how users reach an action | [Interface design principles](../SKILL.md#interface-design-principles), [interaction states](../interaction/states.md), and [component patterns](../components/patterns.md) |
 | Find why users miss or misread a control | [Findability](../foundations/findability.md), [interaction models](../foundations/interaction-models.md), and [perception](../foundations/perception.md) |

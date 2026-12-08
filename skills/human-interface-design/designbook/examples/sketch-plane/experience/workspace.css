@@ -145,16 +145,8 @@ button svg {
   text-overflow:ellipsis;
   white-space:nowrap;
   flex:1;
-  margin-left:clamp(6px,12vw,170px);
   font-weight:600;
 }
-
-.edition {
-  color:#aab7c6;
-  white-space:nowrap;
-  font-size:11px;
-}
-
 .application-menu,.view-menu {
   position:absolute;
   background:#344151;
@@ -771,14 +763,6 @@ dialog form input,dialog form select {
   margin:2px 0;
 }
 
-@media(max-width:720px) {
-  #window-title {
-    margin-left:5px;
-  }
-  .edition {
-    display:none;
-  }
-}
 
 @media(max-width:580px) {
   .quickbar {

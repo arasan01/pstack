@@ -13,6 +13,8 @@
   <link rel="stylesheet" href="gallery.css">
   <script defer src="host/window.js"></script>
   <script defer src="panes.js"></script>
+  <script defer src="tabs.js"></script>
+  <script defer src="navigation.js"></script>
   <script defer src="gallery.js"></script>
 </head>
 <body>
@@ -94,7 +96,7 @@
       <div id="humidity" role="tabpanel" aria-labelledby="humidity-tab" tabindex="0" hidden>76% at 08:46</div>
     </div>
     <p class="instructions">Choose another reading with a click or the arrow keys. Focus and selection move together in this specimen.</p>
-    <p class="sources"><a href="tabs.css">tabs.css</a> · <a href="gallery.css">gallery.css</a> (optional specimen styles) · <a href="gallery.js">gallery.js</a> (optional <code>tabSpecimen</code> behavior) · <a href="../../designbook/examples/index.html#app=project-workspace">Project Workspace</a> · <a href="../../designbook/examples/index.html#app=editor-workspace">Editor Workspace</a></p>
+    <p class="sources"><a href="tabs.css">tabs.css</a> · <a href="tabs.js">tabs.js</a> · <a href="../../designbook/examples/index.html#app=project-workspace">Project Workspace</a> · <a href="../../designbook/examples/index.html#app=editor-workspace">Editor Workspace</a></p>
     <details><summary>Copy a tab and its panel</summary><pre><code>&lt;div class="hid-tab-rail" role="tablist" aria-label="Weather readings"&gt;
   &lt;span class="hid-tab"&gt;
     &lt;button class="hid-tab-trigger" id="temperature-tab" type="button" role="tab"
@@ -103,7 +105,7 @@
     &lt;/button&gt;
   &lt;/span&gt;
 &lt;/div&gt;
-&lt;div id="temperature" role="tabpanel" aria-labelledby="temperature-tab" tabindex="0"&gt;4.3 °C&lt;/div&gt;</code></pre><p>Load only <code>tabs.css</code> to get the rail and label overflow. Repeat the tab/panel pair with different IDs. If you need the example keyboard behavior, copy <code>tabSpecimen</code> and call it with a root containing the tabs and panels. The CSS does not manage selection or keep a document history.</p></details>
+&lt;div id="temperature" role="tabpanel" aria-labelledby="temperature-tab" tabindex="0"&gt;4.3 °C&lt;/div&gt;</code></pre><p>Load <code>tabs.css</code> and <code>tabs.js</code>. Give each tab and panel its own ID. Call <code>HID.workspace.mountTabs(rail, root)</code> once, with the tablist and the root that contains its panels. The app retains document history.</p></details>
   </section>
 
   <section id="toolbar" class="specimen">
@@ -127,18 +129,18 @@
     <h2>Navigation rail</h2>
     <div class="rail-stage" id="rail-stage">
       <nav class="hid-nav-scroll hid-nav-stack" aria-label="Stations">
-        <button class="hid-nav-row" type="button" aria-current="true" data-station="Wind at 8.4 m/s">North saddle</button>
-        <button class="hid-nav-row" type="button" aria-current="false" data-station="Wind at 4.2 m/s">East ridge</button>
-        <button class="hid-nav-row" type="button" aria-current="false" data-station="Wind at 1.8 m/s">Upper basin</button>
+        <button class="hid-nav-row" type="button" aria-current="true" data-destination="Wind at 8.4 m/s">North saddle</button>
+        <button class="hid-nav-row" type="button" aria-current="false" data-destination="Wind at 4.2 m/s">East ridge</button>
+        <button class="hid-nav-row" type="button" aria-current="false" data-destination="Wind at 1.8 m/s">Upper basin</button>
       </nav>
       <output aria-live="polite">Wind at 8.4 m/s</output>
     </div>
     <p class="instructions">Choose a station to see its reading. Navigation does not alter the measurement.</p>
-    <p class="sources"><a href="navigation.css">navigation.css</a> · <a href="gallery.css">gallery.css</a> (optional specimen styles) · <a href="gallery.js">gallery.js</a> (optional <code>navigationSpecimen</code> behavior) · <a href="../../designbook/examples/index.html#app=channel-chat">Channel Chat</a> · <a href="../../designbook/examples/index.html#app=margin-notes">Margin Notes</a></p>
+    <p class="sources"><a href="navigation.css">navigation.css</a> · <a href="navigation.js">navigation.js</a> · <a href="../../designbook/examples/index.html#app=channel-chat">Channel Chat</a> · <a href="../../designbook/examples/index.html#app=margin-notes">Margin Notes</a></p>
     <details><summary>Copy the navigation HTML</summary><pre><code>&lt;nav class="hid-nav-scroll hid-nav-stack" aria-label="Stations"&gt;
-  &lt;button class="hid-nav-row" type="button" aria-current="true"&gt;North saddle&lt;/button&gt;
-  &lt;button class="hid-nav-row" type="button" aria-current="false"&gt;East ridge&lt;/button&gt;
-&lt;/nav&gt;</code></pre><p>Load only <code>navigation.css</code>. The parent supplies the rail’s available height. Update <code>aria-current</code> when the destination changes, and define its highlight in your theme. Buttons support Enter and Space without a component script.</p></details>
+  &lt;button class="hid-nav-row" type="button" aria-current="true" data-destination="saddle"&gt;North saddle&lt;/button&gt;
+  &lt;button class="hid-nav-row" type="button" aria-current="false" data-destination="ridge"&gt;East ridge&lt;/button&gt;
+&lt;/nav&gt;</code></pre><p>Load <code>navigation.css</code>. For buttons that open destinations inside the current app, load <code>navigation.js</code> and call <code>HID.workspace.mountNavigation(rail, open)</code> once. The rail updates <code>aria-current</code> and calls <code>open</code> with the chosen destination ID. The app owns the contents and drafts for each destination. Use ordinary links to navigate to another page.</p></details>
   </section>
 
   <section id="tree" class="specimen">

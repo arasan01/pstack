@@ -59,28 +59,6 @@
     resize(width);
   }
 
-  function tabSpecimen(stage) {
-    const tabs = [...stage.querySelectorAll('[role="tab"]')];
-    function select(tab, focus) {
-      for (const option of tabs) {
-        const active = option === tab;
-        option.setAttribute('aria-selected', String(active));
-        option.tabIndex = active ? 0 : -1;
-        stage.querySelector(`#${CSS.escape(option.getAttribute('aria-controls'))}`).hidden = !active;
-      }
-      if (focus) tab.focus();
-    }
-    for (const [index, tab] of tabs.entries()) {
-      tab.addEventListener('click', () => select(tab, false));
-      tab.addEventListener('keydown', (event) => {
-        const next = { ArrowLeft: (index + tabs.length - 1) % tabs.length, ArrowRight: (index + 1) % tabs.length, Home: 0, End: tabs.length - 1 }[event.key];
-        if (typeof next !== 'number') return;
-        event.preventDefault();
-        select(tabs[next], true);
-      });
-    }
-  }
-
   function toolbarSpecimen(stage) {
     const buttons = stage.querySelectorAll('[data-reading]');
     const output = stage.querySelector('output');
@@ -91,17 +69,14 @@
   }
 
   function navigationSpecimen(stage) {
-    const buttons = stage.querySelectorAll('[data-station]');
     const output = stage.querySelector('output');
-    for (const button of buttons) button.addEventListener('click', () => {
-      for (const choice of buttons) choice.setAttribute('aria-current', String(choice === button));
-      output.value = button.dataset.station;
-    });
+    HID.workspace.mountNavigation(stage.querySelector('nav'), reading => { output.value = reading; });
   }
 
   windowSpecimen(document.getElementById('window-stage'));
   paneSpecimen(document.getElementById('pane-stage'));
-  tabSpecimen(document.getElementById('tab-stage'));
+  const tabStage = document.getElementById('tab-stage');
+  HID.workspace.mountTabs(tabStage.querySelector('[role="tablist"]'), tabStage);
   toolbarSpecimen(document.getElementById('choice-stage'));
   navigationSpecimen(document.getElementById('rail-stage'));
 })();

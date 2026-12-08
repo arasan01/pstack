@@ -393,6 +393,14 @@
       dialog.showModal();
     }
 
+    function showAbout() {
+      const panel = openDialog('About study');
+      if (!panel) return;
+      panel.body.append(element('p', 'desk-note', 'Workflow reference: AutoCAD 2027.1. The study works with local .sketchplane.json drawings, not DWG files.'));
+      panel.actions.append(button('Close', closeDialog));
+      dialog.showModal();
+    }
+
     function focusKey(container) {
       return container.contains(document.activeElement) ? document.activeElement.dataset.deskFocus : null;
     }
@@ -612,6 +620,7 @@
       if (action === 'new') create();
       else if (action === 'open') openFile();
       else if (action === 'recover') showRecovery();
+      else if (action === 'about') showAbout();
       else if (action === 'save' || action === 'saveas' || action === 'close') {
         const drawing = session.drawings.get(id);
         if (!drawing) onNotice('No drawing is open.');

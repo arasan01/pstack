@@ -108,13 +108,15 @@ See `@experience/base.css` for root colors and controls. In `@experience/bank.cs
 
 ## Typography
 
-Use regular body text for transaction evidence and 12px bold text for ruled table headings. Date and reference remain text, while right-aligned `.num` amounts use tabular figures and never wrap. The statement amount is 17px bold; 19px balances sit above the bank tabs. The work area heading uses `clamp(21px, 3vw, 27px)`, not the amount style.
+Use regular body text for transaction evidence and 12px bold text for ruled table headings. Date and reference remain text, while right-aligned `.hid-worklist-number` amounts use tabular figures and never wrap. The statement amount is 17px bold; 19px balances sit above the bank tabs. The work area heading uses `clamp(21px, 3vw, 27px)`, not the amount style.
 
 ## Layout
 
 The wide `.bank-pair` places the statement beside the matching controls in `0.88fr` and `1.12fr` columns. Below, three numbered stages show search, selected records, and the difference. Show the reference on the statement, in the candidate table, and in the selected-record review. A zero difference does not establish that the references match.
 
 At a bank container width of 520px or less, the pair takes equal columns and bank controls grow to 44px minimum height. The comparison stacks at 285px or less. The 500px candidate table scrolls inside `.bank-scroll`. The selected-record review presents each selected date, reference, and amount together outside the scrolling table.
+
+Edit line items directly in the cells. Use the table rules to separate columns and rows. Outline only the cell being edited. In a wide invoice editor, line amounts, subtotal, tax, and total share a right edge. When the line table scrolls horizontally, the totals remain outside the scroll area.
 
 ## Elevation & Depth
 

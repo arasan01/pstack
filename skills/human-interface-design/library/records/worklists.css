@@ -1,3 +1,15 @@
+:where(.hid-worklist-context) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .25rem .75rem;
+  margin-block-end: .375rem;
+}
+:where(.hid-worklist-context > *) { margin: 0; }
+:where(.hid-worklist-context > :is(h1, h2, h3)) { font-size: inherit; }
+:where(.hid-worklist-context time) { font-variant-numeric: tabular-nums; }
+
 :where(.hid-worklist-scroll) {
   overflow: var(--hid-worklist-overflow, auto);
   max-width: var(--hid-worklist-scroll-max, none);

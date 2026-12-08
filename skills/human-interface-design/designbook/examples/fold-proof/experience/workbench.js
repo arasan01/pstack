@@ -218,10 +218,14 @@
     else if (kind === 'undo') status = `Undid ${label}`;
     else if (kind === 'redo') status = `Redid ${label}`;
     else if (kind === 'commit') status = label;
-    $('wb-title-job').textContent = `${jobName(job)}${FP.isDirty() ? ' *' : ''}`;
-    $('wb-status-job').textContent = FP.isDirty() ? 'Unsaved job changes' : 'Job snapshot';
+    const name = jobName(job);
+    const dirty = FP.isDirty();
+    const title = $('wb-title-job');
+    title.textContent = `${name}${dirty ? ' *' : ''}`;
+    title.title = title.textContent;
+    $('wb-status-job').textContent = dirty ? 'Unsaved job changes' : 'Job snapshot';
     if ($('wb-status-message').textContent !== status) $('wb-status-message').textContent = status;
-    document.title = `${jobName(job)} — Fold Proof`;
+    document.title = `${name} — Fold Proof`;
     updateWorkflow(job, context);
     renderBrowser(job, context);
     renderJobInspector(job, reset);

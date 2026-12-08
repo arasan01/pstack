@@ -14,18 +14,6 @@
   padding-inline: clamp(6px, 1.2vw, 18px);
 }
 
-[data-area="entry-chrome"] .entry-brand {
-  display: inline-flex;
-  align-items: center;
-  flex: none;
-  padding-inline: 10px 12px;
-  color: white;
-  font-size: 19px;
-  font-weight: 700;
-  letter-spacing: -.55px;
-  text-decoration: none;
-}
-
 [data-area="entry-chrome"] :is(.entry-desktop-nav, .entry-utilities, .entry-disclosure) { display: flex; }
 [data-area="entry-chrome"] .entry-utilities { margin-inline-start: auto; }
 [data-area="entry-chrome"] .entry-disclosure { position: relative; min-width: 0; }
@@ -53,7 +41,7 @@
 
 [data-area="entry-chrome"] .entry-nav-button:is(:hover, [aria-expanded="true"], .entry-active) { background: var(--nav-shade); }
 [data-area="entry-chrome"] .entry-nav-button.entry-active { box-shadow: inset 0 -3px #a7e3fb; }
-[data-area="entry-chrome"] :is(.entry-brand, .entry-nav-button):focus-visible { outline: 2px solid white; outline-offset: -3px; }
+[data-area="entry-chrome"] .entry-nav-button:focus-visible { outline: 2px solid white; outline-offset: -3px; }
 [data-area="entry-chrome"] .entry-organization > button { background: #00577f80; }
 [data-area="entry-chrome"] .entry-org-label { overflow: hidden; text-overflow: ellipsis; }
 [data-area="entry-chrome"] .entry-org-badge {
@@ -159,7 +147,7 @@
 [data-area="entry"] .entry-crumb { margin-bottom: 5px; font-size: 13px; }
 [data-area="entry"] .entry-contact-info { margin: 5px 0 0; white-space: pre-line; }
 [data-area="entry"] .entry-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 10px; }
-[data-area="entry"] .entry-home > .bar h2 { font-size: 20px; }
+[data-area="entry"] .entry-home > .bar h1 { font-size: 20px; }
 [data-area="entry"] .entry-board { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-items: start; }
 @media (min-width: 660px) { [data-area="entry"] .entry-board { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1060px) { [data-area="entry"] .entry-board { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
@@ -261,7 +249,6 @@
 }
 
 @media (max-width: 590px) {
-  [data-area="entry-chrome"] .entry-brand { display: none; }
   [data-area="entry-chrome"] .entry-organization { flex: 0 1 auto; }
   [data-area="entry-chrome"] .entry-org-badge { display: none; }
   [data-area="entry-chrome"] .entry-nav-button { padding-inline: 6px; font-size: 13px; }

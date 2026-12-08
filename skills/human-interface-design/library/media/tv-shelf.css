@@ -1,3 +1,17 @@
+.hid-tv-browse {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+}
+.hid-tv-browse:has(> .hid-tv-details) {
+  grid-template-columns: minmax(0, 1fr) minmax(0, var(--hid-tv-details-width, 28%));
+  column-gap: var(--hid-tv-details-gap, 20px);
+}
+.hid-tv-browse > .hid-tv-details {
+  padding-inline-start: var(--hid-tv-details-gap, 20px);
+  border-inline-start: 1px solid var(--hid-tv-details-rule, currentColor);
+}
+
 .hid-tv-card {
   position: relative;
   isolation: isolate;

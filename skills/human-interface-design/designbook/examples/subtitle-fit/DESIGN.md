@@ -69,6 +69,9 @@ Use 13 px system text for controls, 12 px for cue rows, and 11 px for the frame 
 ## Layout
 
 Keep the edit fields with the cue grid. Keep the picture clock and frame controls with the picture. Use the waveform to show cue timing. Use the selected row to show which cue receives text input. At 650 px and below, stack the work regions and keep the picture transport next to the picture.
+Long cue lists scroll inside the grid so they do not push the picture or waveform down the page.
+
+Use the same gaps between work regions in both layouts. Align the picture and cue grid at the top of the split view. Give the editor, transport, and waveform controls equal inner gutters. Align the top of the text area with Show and its bottom with Duration. Right-align the timing column headings and values. Keep related waveform controls together when the toolbar wraps.
 
 ## Elevation & Depth
 

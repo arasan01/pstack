@@ -17,8 +17,10 @@
 </head>
 <body>
 <main id="studio" class="window" aria-label="Cue Desk main window">
-  <header class="titlebar"><span class="study-mark" aria-hidden="true"></span><span id="window-title">Cue Desk</span><span class="local">Local rehearsal</span></header>
-  <nav id="menu-bar" aria-label="Application menu"></nav>
+  <header class="switcher-chrome">
+    <nav id="menu-bar" aria-label="Application menu"></nav>
+    <div class="switcher-context"><span id="active-profile"></span><span id="active-collection"></span></div>
+  </header>
   <div id="studio-body">
     <section class="switcher" id="switcher" aria-label="Composition and transitions">
       <figure id="preview-monitor">
@@ -48,7 +50,8 @@
       <section class="dock" id="dock-controls">
         <h2>Controls</h2>
         <div class="dock-form controls">
-          <button data-action="stream" id="stream">Start Streaming</button>
+          <button data-action="stream" id="stream" aria-describedby="stream-scope" title="Local rehearsal only. No network connection.">Start Stream Rehearsal</button>
+          <span id="stream-scope">No stream is sent.</span>
           <div class="control-row"><button data-action="record" id="record">Start Recording</button><button data-action="record-pause" id="record-pause" hidden>Pause</button></div>
           <div class="control-row"><button data-action="replay" id="replay" hidden>Start Replay Buffer</button><button data-action="save-replay" id="save-replay" hidden>Save Replay</button></div>
           <div class="control-row"><button data-action="camera" id="camera">Start Virtual Camera</button><button data-action="camera-settings" aria-label="Virtual Camera settings">⚙</button></div>
@@ -61,7 +64,7 @@
   <footer class="status"><span id="status" role="status"></span><span id="output-status"></span></footer>
 </main>
 <section id="projector" class="projector window" aria-labelledby="projector-title" hidden>
-  <header class="titlebar"><span class="study-mark" aria-hidden="true"></span><strong id="projector-title">Projector - Multiview</strong><button id="show-studio" data-action="studio">Cue Desk</button><button class="window-close" data-action="close-projector" aria-label="Close projector">×</button></header>
+  <header class="titlebar"><strong id="projector-title">Projector - Multiview</strong><button id="show-studio" data-action="studio">Back to switcher</button><button class="window-close" data-action="close-projector" aria-label="Close projector">×</button></header>
   <div id="projector-body" class="projector-body"><div id="multiview" aria-label="Multiview scene monitor"></div></div>
   <footer class="status"><span id="monitor-status" role="status"></span><span id="monitor-scope"></span></footer>
 </section>

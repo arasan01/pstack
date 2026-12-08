@@ -47,13 +47,16 @@
   const errorBox = '<p class="trade-error error" role="alert" tabindex="-1" hidden></p>';
   const grouped = (label, items) => `<details class="trade-menu"><summary class="button">${label} <span aria-hidden="true">▾</span></summary><div>${items}</div></details>`;
   const table = (label, head, rows, classes = '') => `<div class="hid-worklist-scroll trade-scroll" tabindex="0" role="region" aria-label="${e(label)}"><table class="hid-worklist-table ${classes}"><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table></div>`;
-  const th = (label, numeric = false) => `<th scope="col"${numeric ? ' class="hid-worklist-hid-worklist-number"' : ''}>${label}</th>`;
+  const th = (label, numeric = false) => `<th scope="col"${numeric ? ' class="hid-worklist-number"' : ''}>${label}</th>`;
   const td = (value, classes = '') => `<td${classes ? ` class="${classes}"` : ''}>${value}</td>`;
   const amount = (cents, currency = false) => `${currency ? `${book().org.currency} ` : ''}${money(cents)}`;
 
   function view(root, title, parent, actions, body, classes = '', note = '') {
     root.dataset.area = 'trade';
     root.innerHTML = `<section class="page trade-page ${classes}"><header class="trade-title">${parent ? `<nav class="trade-crumb" aria-label="Breadcrumb">${parent}</nav>` : ''}<div class="bar"><h1 tabindex="-1">${e(title)}</h1>${actions ? `<div class="trade-tools">${actions}</div>` : ''}</div>${note}</header><div class="trade-body">${body}</div></section>`;
+    page(root).addEventListener('focusin', ({ target }) => {
+      if (target.closest('.trade-line-grid td')) target.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    });
     page(root).onkeydown = event => {
       if (event.key !== 'Escape') return;
       const menu = page(root).querySelector('.trade-menu[open]');
@@ -360,6 +363,7 @@
     form.onsubmit = event => event.preventDefault();
     const update = () => updateGrid(form, work.items);
     update();
+    if (kind === 'invoice' && !note) alignInvoiceAmounts(form);
     const refreshAttachments = () => { form.querySelector('[data-attachments]').innerHTML = attachmentMarkup(work.attachments, true); };
     const remember = () => {
       state.dirty = true;
@@ -488,25 +492,43 @@
     if (action === 'remove-row') { items.splice(index, 1); if (!items.length) items.push(blankLine()); focusIndex = Math.min(index, items.length - 1); }
     const grid = form.querySelector('.trade-grid-scroll');
     const left = grid.scrollLeft;
-    grid.outerHTML = editorGrid(kind, items);
-    form.querySelector('.trade-grid-scroll').scrollLeft = left;
+    grid.querySelector('tbody').innerHTML = editorRows(kind, items);
     changed();
+    grid.scrollLeft = left;
     form.querySelector(`[data-line="${focusIndex}"] [name="description"]`).focus();
     return true;
   }
 
   function editorGrid(kind, lines) {
-    const mode = modes[kind];
-    const direction = mode.account;
+    const priceLabel = modes[kind].account === 'expense' ? 'Unit price' : 'Price';
+    const head = th('Item') + th('Description') + th('Qty', true) + th(priceLabel, true) + th('Account') + th('Tax rate') + th('Amount', true) + th('Row actions');
+    return table('Document lines', head, editorRows(kind, lines), 'trade-line-grid')
+      .replace('hid-worklist-scroll trade-scroll', 'hid-worklist-scroll trade-scroll trade-grid-scroll');
+  }
+
+  function editorRows(kind, lines) {
     const products = book().items.filter(item => ownedAccounts(kind).some(account => account.id === item.accountId && !account.archived));
-    const grid = table('Document lines', th('Item') + th('Description') + th('Qty', true) + th(direction === 'expense' ? 'Unit price' : 'Price', true) + th('Account') + th('Tax rate') + th('Amount', true) + th('Row actions'), lines.map((line, index) => {
+    return lines.map((line, index) => {
       const num = index + 1;
       const productOptions = option('', 'Select item', line.itemId) + products.map(row => option(row.id, row.code, line.itemId)).join('');
-      const cells = `<td><select name="itemId" aria-label="Item, line ${num}">${productOptions}</select></td><td><input name="description" aria-label="Description, line ${num}" value="${e(line.description)}"></td><td><input class="hid-worklist-hid-worklist-number" name="qty" inputmode="decimal" aria-label="Quantity, line ${num}" value="${e(line.qty)}"></td><td><input class="hid-worklist-hid-worklist-number" name="price" inputmode="decimal" aria-label="Unit price, line ${num}" value="${e(line.price)}"></td><td><select name="accountId" aria-label="Account, line ${num}">${selectedAccount(kind, line.accountId)}</select></td><td class="trade-nowrap">${line.tax ? `${e(line.tax)}%` : 'Tax Exempt'}</td><td class="hid-worklist-hid-worklist-number" data-line-total="${index}"></td>`;
+      const cells = `<td><select name="itemId" aria-label="Item, line ${num}">${productOptions}</select></td><td><input name="description" aria-label="Description, line ${num}" value="${e(line.description)}"></td><td><input class="hid-worklist-number" name="qty" inputmode="decimal" aria-label="Quantity, line ${num}" value="${e(line.qty)}"></td><td><input class="hid-worklist-number" name="price" inputmode="decimal" aria-label="Unit price, line ${num}" value="${e(line.price)}"></td><td><select name="accountId" aria-label="Account, line ${num}">${selectedAccount(kind, line.accountId)}</select></td><td class="trade-nowrap">${line.tax ? `${e(line.tax)}%` : 'Tax Exempt'}</td><td class="hid-worklist-number" data-line-total="${index}"></td>`;
       const actions = `<td><div class="trade-line-controls">${line.sourceLine === undefined ? `<button class="trade-icon" type="button" data-action="copy-row" aria-label="Copy line ${num}" title="Copy line">⧉</button>` : ''}<button class="trade-icon" type="button" data-action="remove-row" aria-label="Remove line ${num}" title="Remove line">×</button></div></td>`;
       return `<tr data-line="${index}">${cells}${actions}</tr>`;
-    }).join(''), 'trade-line-grid');
-    return grid.replace('hid-worklist-scroll trade-scroll', 'hid-worklist-scroll trade-scroll trade-grid-scroll');
+    }).join('');
+  }
+
+  function alignInvoiceAmounts(form) {
+    const grid = form.querySelector('.trade-grid-scroll');
+    const table = grid.querySelector('table');
+    const actions = table.tHead.rows[0].lastElementChild;
+    const observer = new ResizeObserver(() => {
+      if (!grid.isConnected) return observer.disconnect();
+      const inset = grid.scrollWidth > grid.clientWidth ? 0 : grid.getBoundingClientRect().right - actions.getBoundingClientRect().left;
+      form.style.setProperty('--trade-amount-inset', `${inset}px`);
+    });
+    observer.observe(grid);
+    observer.observe(table);
+    observer.observe(actions, { box: 'border-box' });
   }
 
   function calculated(line) {
@@ -591,7 +613,7 @@
   }
 
   function totalsMarkup(totals, live = false, settlement) {
-    const row = (label, key, cents, css = '') => `<tr class="${css}"><th scope="row">${label}</th><td class="hid-worklist-hid-worklist-number"${live ? ` data-total="${key}"` : ''}>${money(cents)}</td></tr>`;
+    const row = (label, key, cents, css = '') => `<tr class="${css}"><th scope="row">${label}</th><td class="hid-worklist-number"${live ? ` data-total="${key}"` : ''}>${money(cents)}</td></tr>`;
     return `<table class="hid-worklist-table trade-totals"><tbody>${row('Subtotal', 'subtotal', totals.subtotal)}${row('Total tax', 'tax', totals.tax)}${row(`Total ${e(book().org.currency)}`, 'total', totals.total, 'trade-total')}${settlement ?? ''}</tbody></table>`;
   }
 

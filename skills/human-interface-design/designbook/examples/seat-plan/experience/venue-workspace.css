@@ -72,23 +72,9 @@
 }
 .venue-header {
   display:grid;
-  grid-template-columns:minmax(142px,21%) 1fr auto;
+  grid-template-columns:minmax(0,1fr) auto;
   border-bottom:1px solid #756c68;
   min-height:85px
-}
-.venue-brand {
-  align-self:stretch;
-  align-content:center;
-  padding:12px clamp(12px,3vw,35px);
-  border-right:1px solid #756c68;
-  font-size:clamp(18px,2.5vw,31px);
-  line-height:.85;
-  font-weight:800;
-  letter-spacing:.015em
-}
-.venue-brand small {
-  font-size:.51em;
-  white-space:nowrap
 }
 .venue-event {
   padding:10px 16px
@@ -972,17 +958,9 @@
 }
 @media(max-width:680px) {
   .venue-workspace { --venue-map-height:clamp(295px,87vw,460px); }
-  .venue-header { grid-template-columns:minmax(0,1fr) auto; }
-  .venue-brand {
+  .venue-event {
     grid-row:1;
     grid-column:1;
-    border:0;
-    padding:13px 10px 7px;
-    font-size:22px;
-  }
-  .venue-event {
-    grid-row:2;
-    grid-column:1/-1;
     padding:8px 10px 10px;
   }
   .venue-event h2 { font-size:20px; }
@@ -992,11 +970,11 @@
     grid-row:1;
     grid-column:2;
     font-size:11px;
-    align-self:center;
-    margin-right:7px;
+    align-self:start;
+    margin:7px 7px 0 0;
   }
   .venue-promo {
-    grid-row:3;
+    grid-row:2;
     grid-column:1/-1;
     margin:0 9px 5px;
   }

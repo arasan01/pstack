@@ -51,13 +51,13 @@
 </svg>
 <main id="app" aria-label="Cut Room">
   <header class="top">
-    <span class="brand">Cut Room</span>
     <button id="poolBtn" class="tool" aria-pressed="true" hidden><svg class="ico" aria-hidden="true"><use href="#film"/></svg>Media Pool</button>
     <span class="project" id="projectTitle"></span>
     <span class="spacer"></span>
     <button id="insBtn" class="tool" aria-pressed="false" hidden><svg class="ico" aria-hidden="true"><use href="#ins"/></svg>Inspector</button>
     <button id="undoBtn" class="tool" title="Undo timeline edit (⌘Z / Ctrl+Z)" disabled hidden><svg class="ico" aria-hidden="true"><use href="#undo"/></svg>Undo</button>
   </header>
+
   <section id="media" class="media-page" data-workspace="media" aria-label="Media page" hidden></section>
 <div class="work" id="work" data-workspace="edit" hidden>
 <aside class="pool pane" id="pool" aria-label="Media Pool"><div class="pane-head"><span>Media Pool</span><span class="spacer"></span><small id="editCount"></small></div><div class="volume"><svg class="ico"><use href="#folder"/></svg> Master</div><div id="assets" class="assets"></div></aside>

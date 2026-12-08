@@ -741,9 +741,9 @@
       const page=supported.includes(state.fileView)&&(book||['Home','Open','New'].includes(state.fileView))?state.fileView:'Home';
       if(page!=='Save As')saveIntent=null;
       const started=!book;
-      const title=el('div','doc-title',el('span','cell-book-mark','X'),el('span','doc-title-name',book?`${book.title} — Cell Book`:'Cell Book'));
+      const title=el('div','doc-title',book?el('span','doc-title-name',book.title):null);
       const navigation=rail(page,started);
-      const caption=el('h1','doc-heading',page==='Home'?(started?'Welcome to Cell Book':'Home'):page);caption.tabIndex=-1;
+      const caption=el('h1','doc-heading',page);caption.tabIndex=-1;
       const body=el('section','doc-body',caption);
       const menu=button('',()=>{
         const open=files.classList.toggle('doc-menu-open');menu.setAttribute('aria-expanded',String(open));
@@ -751,7 +751,7 @@
       },{glyph:'Menu',className:'doc-nav-toggle',title:'File destinations'});
       menu.setAttribute('aria-controls',navigation.id);menu.setAttribute('aria-expanded','false');
       const backButton=button('',back,{glyph:'Back',className:'doc-back',title:'Back to workbook'});
-      title.append(menu,el('span','doc-narrow-path',page));
+      title.append(el('span','doc-location-compact',page),menu);
       if(!started) title.prepend(backButton);
       const pages={Home:home,New:newPage,Open:openPage,Info:info,'Save As':savePage,Print:printPage,Share:sharePage,Export:exportPage};
       body.append(...pages[page]());

@@ -180,7 +180,7 @@
     <article id="picture-comparison">
       <h3>Picture comparison</h3>
       <p>Two images share the same coordinates. Move the slider to reveal either exposure without moving the subject.</p>
-      <div class="demo" data-snippet>
+      <div class="demo hid-compare-preview" data-snippet>
         <div class="hid-compare" data-comparison="split" style="height:104px;--hid-compare-position:50%" id="compare-demo" role="img" aria-label="Two exposures of the same facade">
           <div class="hid-compare-plane">
             <span class="hid-compare-layer hid-compare-before" style="background:repeating-linear-gradient(90deg,#383933 0 15%,#82816c 15% 22%)"></span>
@@ -191,8 +191,9 @@
           <span class="hid-compare-divider" style="pointer-events:none" aria-hidden="true"></span>
         </div>
         <label>Split <input type="range" value="50" oninput="document.getElementById('compare-demo').style.setProperty('--hid-compare-position', this.value + '%')"></label>
+        <label class="hid-compare-light"><input type="checkbox"> Brighten graded preview</label>
       </div>
-      <p>Copy <a href="compare.css">compare.css</a>. Replace the two patterned spans with images or video. The example uses a native slider for input.</p>
+      <p>Copy <a href="compare.css">compare.css</a>. Replace the patterned spans with images or video. When the task needs a temporary brightness change, keep the checkbox beside the comparison and name the preview it changes. The checkbox affects only the second layer in its own comparison. Set <code>--hid-compare-light-gain</code> on the wrapper if the view needs a different gain.</p>
     </article>
     <article id="caption-picture">
       <h3>Caption on picture</h3>
@@ -267,15 +268,18 @@
       <h3>Directional shelf</h3>
       <p>Focus a card, then use the arrow keys. Press Enter to select. The rim moves with focus but does not change the selection.</p>
       <div class="demo" data-snippet>
-        <div id="shelf-demo" class="hid-tv-shelf" style="position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,110px));gap:34px 12px;padding:15px 12px 36px;background:#233237;color:#fff;--hid-tv-card-width:100%;--hid-tv-card-height:56px;--hid-tv-caption-size:15px" onkeydown="moveShelf(event)" onclick="if (event.target.closest('button')) document.getElementById('shelf-choice').value = event.target.closest('button').getAttribute('aria-label')">
-          <button class="hid-tv-card" type="button" aria-label="Basalt"><span class="hid-tv-face" style="--hid-tv-art-color:#435365">Basalt</span><span class="hid-tv-caption" aria-hidden="true">Basalt</span></button>
-          <button class="hid-tv-card" type="button" aria-label="Driftwood"><span class="hid-tv-face" style="--hid-tv-art-color:#765b3d">Driftwood</span><span class="hid-tv-caption" aria-hidden="true">Driftwood</span></button>
-          <button class="hid-tv-card" type="button" aria-label="Glacier, resume at 24 seconds"><span class="hid-tv-face" style="--hid-tv-art-color:#496b71">Glacier<progress class="hid-tv-progress" aria-hidden="true" max="60" value="24"></progress></span><span class="hid-tv-caption" aria-hidden="true">Glacier · 0:24</span></button>
-          <button class="hid-tv-card" type="button" aria-label="Ridgeline"><span class="hid-tv-face" style="--hid-tv-art-color:#596849">Ridgeline</span><span class="hid-tv-caption" aria-hidden="true">Ridgeline</span></button>
-        </div>
-        <p>Selected: <output id="shelf-choice" aria-live="polite">none</output></p>
+        <section class="hid-tv-browse" aria-label="Choose a recording">
+          <div id="shelf-demo" class="hid-tv-shelf" style="position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,110px));gap:34px 12px;padding:15px 12px 36px;background:#233237;color:#fff;--hid-tv-card-width:100%;--hid-tv-card-height:56px;--hid-tv-caption-size:15px" onkeydown="moveShelf(event)" onclick="if (event.target.closest('button')) document.getElementById('shelf-choice').value = event.target.closest('button').getAttribute('aria-label')">
+            <button class="hid-tv-card" type="button" aria-label="Basalt"><span class="hid-tv-face" style="--hid-tv-art-color:#435365">Basalt</span><span class="hid-tv-caption" aria-hidden="true">Basalt</span></button>
+            <button class="hid-tv-card" type="button" aria-label="Driftwood"><span class="hid-tv-face" style="--hid-tv-art-color:#765b3d">Driftwood</span><span class="hid-tv-caption" aria-hidden="true">Driftwood</span></button>
+            <button class="hid-tv-card" type="button" aria-label="Glacier, resume at 24 seconds"><span class="hid-tv-face" style="--hid-tv-art-color:#496b71">Glacier<progress class="hid-tv-progress" aria-hidden="true" max="60" value="24"></progress></span><span class="hid-tv-caption" aria-hidden="true">Glacier · 0:24</span></button>
+            <button class="hid-tv-card" type="button" aria-label="Ridgeline"><span class="hid-tv-face" style="--hid-tv-art-color:#596849">Ridgeline</span><span class="hid-tv-caption" aria-hidden="true">Ridgeline</span></button>
+          </div>
+          <aside class="hid-tv-details" aria-label="Selection result">Selected: <output id="shelf-choice" aria-live="polite">none</output></aside>
+        </section>
       </div>
       <p>Copy <a href="tv-shelf.css">tv-shelf.css</a>. For remote keys, also copy <a href="tv-shelf.js">tv-shelf.js</a> and load it before calling <code>HID.media.verticalNeighbor(cards, from, step)</code>. Pass cards with the same offset parent and a step of <code>-1</code> or <code>1</code>. The helper returns a target without moving focus or activating it.</p>
+      <p>Put the shelves first in <code>hid-tv-browse</code>. Use the region's accessible name for the collection and let the shelf labels be the first visible headings. Add <code>hid-tv-details</code> beside the shelves only when the cards lack evidence or actions. At the smallest TV size, keep the choice labels and focus ring in view.</p>
       <p>To choose among cards on another shelf, pass them and the source card's viewport center to <code>HID.media.nearestByCenter(cards, x)</code>. For managed navigation, place <code>data-hid-tv-managed</code> and <code>data-active</code> on the current shelf and <code>data-current</code> on its focused card.</p>
       <details><summary>Copy the keyboard handler</summary><pre><code id="shelf-handler"></code></pre></details>
     </article>

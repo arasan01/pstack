@@ -30,6 +30,9 @@
   clip-path: inset(0 0 0 var(--hid-compare-start, var(--hid-compare-position, 50%)));
 }
 .hid-compare[data-comparison="full"] .hid-compare-overlay.hid-compare-after { visibility: hidden; }
+:where(.hid-compare-preview:has(> .hid-compare-light > input:checked) > .hid-compare .hid-compare-layer.hid-compare-after) {
+  filter: brightness(var(--hid-compare-light-gain, 1.6));
+}
 .hid-compare-label,
 .hid-compare-divider { position: absolute; z-index: 3; }
 .hid-compare-label {

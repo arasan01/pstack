@@ -25,8 +25,7 @@
     if (view && root.contains(view.list)) {view.hooks = hooks;view.refresh();return;}
     root.innerHTML = `
       <section class="sr-manager" aria-label="Local project browser">
-        <header class="sr-manager-head"><strong class="sr-wordmark"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="m8 16 8-8M8 11v5h5"/></svg> Scene Tree</strong>
-        <nav aria-label="Project Manager views"><button type="button" data-manager-tab="projects" aria-pressed="true">▦ Projects</button><button type="button" data-manager-tab="store" aria-pressed="false">↓ Asset Store</button></nav></header>
+        <nav class="sr-manager-head" aria-label="Project Manager views"><button type="button" data-manager-tab="projects" aria-pressed="true">▦ Projects</button><button type="button" data-manager-tab="store" aria-pressed="false">↓ Asset Store</button></nav>
         <div class="sr-manager-body" data-manager-panel="projects">
           <div class="sr-controls sr-manager-tools"><label for="sr-project-filter">Filter Projects</label><input type="search" id="sr-project-filter" placeholder="Filter Projects" autocomplete="off"><span>1 bundled project</span></div>
           <div class="sr-manager-main"><div class="sr-projects" aria-label="Projects"><button type="button" class="sr-project-entry" data-project="courtyard" aria-pressed="true"><span class="sr-project-icon" aria-hidden="true">▣</span><span><strong>Courtyard</strong><small>Local study · Compatibility</small><small>res://</small></span></button><p class="sr-empty" data-no-projects hidden>No projects match this filter.</p></div>

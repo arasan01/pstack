@@ -1,6 +1,6 @@
 # Choose a visual baseline
 
-Start with the impression the user should have when they open the app. Use the working conditions to rule out a poor fit. Choose one baseline for the main workspace rather than combining the strongest accent from each.
+Use a baseline to settle unanswered choices about appearance after you know the user's task and working conditions. It does not supply the layout, copy, or interaction model. Keep the applicable specification for an existing app. For a new app, borrow one coherent set of roles and adapt it to the host rather than mixing accent colors from several baselines.
 
 | Desired impression | Choose when | Avoid when | Baseline |
 | --- | --- | --- | --- |

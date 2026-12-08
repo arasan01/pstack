@@ -402,7 +402,9 @@
       $('drafting').hidden = doc?.work.workspace === 'paper';
       $('drafting-status').hidden = doc?.work.workspace === 'paper';
       $('paper').hidden = doc?.work.workspace !== 'paper';
-      $('drawing-title').textContent = doc ? doc.name + (doc.dirty ? ' *' : '') : 'Loom Card';
+      const title = $('drawing-title');
+      title.hidden = !doc;
+      title.textContent = doc ? doc.name + (doc.dirty ? ' *' : '') : '';
       fileTabs(state);
       root.querySelectorAll('.loom-quick-tools button, #application-menu button').forEach((el) => {
         const action = el.dataset.action;

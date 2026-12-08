@@ -38,7 +38,6 @@ small { font-size: 10px; color: var(--sub); }
 #app > [data-workspace] { min-width: 0; min-height: 0; grid-row: 2; grid-column: 1; }
 .top, .footer { display: flex; align-items: center; gap: 5px; padding: 0 9px; min-width: 0; }
 .top { position: relative; background: #2c2c30; border-bottom: 1px solid var(--line); }
-.brand { font-weight: 650; white-space: nowrap; }
 .project {
   position: absolute;
   left: 50%;
@@ -167,7 +166,6 @@ small { font-size: 10px; color: var(--sub); }
 @media (max-width: 610px) {
   #app { grid-template-rows: 35px minmax(0, 1fr) 44px; min-height: 650px; }
   .top, .footer { padding-inline: 4px; }
-  .top:has(#poolBtn:not([hidden])) .brand { display: none; }
   .tool { font-size: 10px; padding-inline: 5px; }
   .footer { gap: 1px; }
   .page { flex: 1; width: auto; min-width: 0; font-size: 9px; }

@@ -28,7 +28,7 @@
       </header>
   <main id="loom" class="loom-window" aria-label="Drafting &amp; Annotation">
     <header class="loom-quickbar">
-      <button type="button" class="loom-app-mark" data-action="menu" data-focus-key="application-menu-toggle" aria-label="Application menu" aria-controls="application-menu" aria-expanded="false">A</button>
+      <button type="button" class="loom-app-mark" data-action="menu" data-focus-key="application-menu-toggle" aria-label="Application menu" aria-controls="application-menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14M5 12h14M5 19h9"/></svg></button>
       <nav class="loom-quick-tools" aria-label="Quick Access">
         <button type="button" data-action="new" data-icon="file" aria-label="New drawing" title="New drawing"></button>
         <button type="button" data-action="open" data-icon="open" aria-label="Open drawing" title="Open drawing (Ctrl+O)"></button>
@@ -37,8 +37,7 @@
         <button type="button" data-action="undo" data-icon="undo" aria-label="Undo" title="Undo (Ctrl+Z)"></button>
         <button type="button" data-action="redo" data-icon="redo" aria-label="Redo" title="Redo (Ctrl+Y)"></button>
       </nav>
-      <strong id="drawing-title" class="loom-title">Loom Card</strong>
-      <span class="loom-edition">AutoCAD 2027.1 · UI study</span>
+      <strong id="drawing-title" class="loom-title" hidden></strong>
       <button type="button" data-action="help" data-icon="help" aria-label="Study and keyboard help" title="Study and keyboard help"></button>
     </header>
     <nav id="application-menu" class="loom-flyout" aria-label="Application menu" hidden>
@@ -66,15 +65,13 @@
     </nav>
     <section id="start" class="loom-start" role="tabpanel" aria-label="Start">
       <nav class="loom-start-nav" aria-label="Start commands">
-        <h1>Loom Card</h1>
         <button type="button" data-action="new" data-icon="file">New Drawing…</button>
         <button type="button" data-action="open" data-icon="open">Open Drawing…</button>
         <button type="button" data-action="recovery" data-icon="recover">Drawing Recovery</button>
         <button type="button" data-action="help" data-icon="help">Study Help</button>
       </nav>
       <section class="loom-start-page" aria-labelledby="recent-heading">
-        <h2 id="recent-heading">Recent drawings</h2>
-        <p>Open a sample or return to a drawing in this session.</p>
+        <h1 id="recent-heading">Recent drawings</h1>
         <div id="recent-drawings" class="loom-recent"></div>
         <p class="loom-file-hint">Local drawing format: <code>.loom.json</code>. Open native DWG or DXF files in AutoCAD.</p>
       </section>

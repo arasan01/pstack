@@ -39,7 +39,7 @@
       <div class="specimen" data-example="queue-html"></div>
       <details>
         <summary>Copy markup and CSS</summary>
-        <p>Use <a href="worklists.css"><code>worklists.css</code></a>. Native radios manage selection. Use the selected radio's value to identify the crate.</p>
+        <p>Use <a href="worklists.css"><code>worklists.css</code></a>. Copy the scope and time line with the list. It wraps when space is tight and uses the list's background. Native radios manage selection. Use the selected radio's value to identify the crate.</p>
         <pre><code data-source="queue-html"></code></pre>
         <p>In Studio: <a href="../../designbook/examples/index.html#app=pick-face">Warehouse Picking</a>, <a href="../../designbook/examples/index.html#app=cashbook">Cashbook</a>, <a href="../../designbook/examples/index.html#app=service-queue">Service Queue</a>.</p>
       </details>
@@ -52,7 +52,7 @@
         <summary>Copy markup and CSS</summary>
         <p>Use <a href="aligned-data.css"><code>aligned-data.css</code></a>. Keep a real table for row and column relationships. The number field uses native keyboard input.</p>
         <pre><code data-source="data-html"></code></pre>
-        <p>In Studio: <a href="../../designbook/examples/index.html#app=table-book">Table Book</a>, <a href="../../designbook/examples/index.html#app=cell-book">Cell Book</a>, <a href="../../designbook/examples/index.html#app=cohort-lens">Cohort Lens</a>.</p>
+        <p>In Studio: <a href="../../designbook/examples/index.html#app=cell-book">Cell Book</a> and <a href="../../designbook/examples/index.html#app=cohort-lens">Cohort Lens</a>.</p>
       </details>
     </section>
     <section id="evidence" aria-labelledby="evidence-title">
@@ -63,7 +63,7 @@
         <summary>Copy markup and CSS</summary>
         <p>Use <a href="evidence.css"><code>evidence.css</code></a>. The disclosure opens the evidence without changing either record.</p>
         <pre><code data-source="evidence-html"></code></pre>
-        <p>In Studio: <a href="../../designbook/examples/index.html#app=receipt-library">Receipt Manager</a>, <a href="../../designbook/examples/index.html#app=take-log">Take Log</a>, <a href="../../designbook/examples/index.html#app=split-clock">Split Clock</a>.</p>
+        <p>In Studio: <a href="../../designbook/examples/index.html#app=receipt-library">Receipt Manager</a>.</p>
       </details>
       <details id="record-table">
         <summary>Copy the record table component</summary>
@@ -77,7 +77,7 @@
   ]);
   body.append(createRow({ id: 'D-17', time: '09:10' }));
 &lt;/script&gt;</code></pre>
-        <p>For a column with a button, return a new button from <code>render</code>. Append, insert, or update rows in your app. The component does not store records or run their actions. See the <a href="workbench.js">Paper batch proof source</a> or try <a href="../../designbook/examples/index.html#app=split-clock">Split Clock</a>, where Basic and Pro use different sets of measurement columns.</p>
+        <p>For a column with a button, return a new button from <code>render</code>. Append, insert, or update rows in your app. The component does not store records or run their actions. See the <a href="workbench.js">Paper batch proof source</a>.</p>
       </details>
     </section>
     <section id="verify-and-pick" aria-labelledby="verify-and-pick-title">
@@ -198,8 +198,11 @@
   </main>
 
   <template id="queue-html">
-    <fieldset>
-      <legend>Crates at Gate 4</legend>
+    <div class="hid-worklist-context">
+      <h3 id="crate-queue">Crates at Gate 4</h3>
+      <p>Desk time <time datetime="09:10">09:10</time></p>
+    </div>
+    <fieldset aria-labelledby="crate-queue">
       <div class="hid-worklist-scroll" tabindex="0" role="region" aria-label="Crate seal checks">
         <table class="hid-worklist-table">
           <thead><tr><th scope="col">Crate</th><th scope="col" class="hid-worklist-number">Vials</th><th scope="col">Seal</th></tr></thead>

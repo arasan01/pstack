@@ -25,11 +25,9 @@ svg { display: block }
 
 .topbar { min-height: 42px; display: flex; flex-wrap: wrap; align-items: center; gap: 3px 8px; padding: 3px 9px; background: #fafaf9; border-bottom: 1px solid #a9a9a6 }
 .topbar svg, .bar-button svg, .panel-action svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linejoin: round; stroke-linecap: round; flex: none }
-.brand { font-size: 15px; font-weight: 600; color: #353533; padding-inline: 4px 9px }
-.brand small { font-size: 11px; font-weight: 600; letter-spacing: 0; color: #454543; white-space: nowrap }
 .file-button { display: flex; align-items: center; gap: 5px; min-height: 33px; padding: 2px 8px; font-weight: 600 }
 .file-button[aria-pressed=true] { background: #f5e4d7; box-shadow: inset 0 -2px var(--accent) }
-.project-name { min-width: 0; padding-left: 10px; border-left: 1px solid var(--edge); color: #434342; overflow-wrap: anywhere }
+.project-name { min-width: 0; padding-left: 10px; border-left: 1px solid var(--edge); color: #434342; font-weight: 600; overflow-wrap: anywhere }
 .history-tools { display: flex; align-items: center; gap: 2px }
 .tool-icon { min-width: 31px; min-height: 31px; display: grid; place-items: center }
 .study-info { margin-left: auto; min-height: 31px; color: #494943 }
@@ -173,7 +171,6 @@ footer { display: flex; justify-content: space-between; gap: 8px; align-items: b
 
 @media (max-width: 740px) {
   body { height: auto; min-height: 100vh; min-height: 100dvh }
-  [data-studio-host] .brand { display: none }
   .main { grid-template-columns: minmax(0,1fr); grid-template-rows: auto auto 1fr; overflow: visible }
   .module-tabs { grid-column: 1; grid-row: 1 }
   .working { grid-column: 1; grid-row: 2; border-right: 0; border-bottom: 1px solid #aaa }
@@ -191,7 +188,6 @@ footer { display: flex; justify-content: space-between; gap: 8px; align-items: b
 }
 @media (max-width: 440px) {
   .topbar { gap: 3px 5px }
-  .brand { padding-inline: 1px 3px }
   .project-name { flex: 1 1 40%; font-size: 12px }
   .history-tools { margin-right: auto }
   .study-info { margin-left: 0 }

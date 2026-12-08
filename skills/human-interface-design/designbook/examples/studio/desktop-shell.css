@@ -31,8 +31,7 @@
   --icon-ground: #625477;
 }
 :is(
-  [data-app="monitor-mix"], [data-app="mix-booth"], [data-app="beat-grid"],
-  [data-app="take-log"], [data-app="cue-desk"]
+  [data-app="monitor-mix"], [data-app="mix-booth"], [data-app="beat-grid"], [data-app="cue-desk"]
 ) {
   --icon-ink: #ffefdc;
   --icon-ground: #795843;

@@ -6,6 +6,7 @@
   const root = byId('type-proof');
   const menus = byId('workspace-menus');
   const documents = byId('workspace-documents');
+  const documentName = byId('workspace-document-name');
   const modeStrip = byId('workspace-mode-strip');
   const modes = byId('workspace-modes');
   const view = byId('workspace-view');
@@ -15,7 +16,6 @@
   const toggleDock = byId('workspace-toggle-dock');
   const hideDock = byId('workspace-hide-dock');
   const notice = byId('workspace-notice');
-  const location = byId('workspace-location');
   const storyLine = byId('workspace-story');
   const menuNames = ['File', 'Edit', 'Type', 'Notes', 'Changes', 'View', 'Window'];
   const panelOrder = ['assignments', 'character', 'notes', 'changes'];
@@ -134,8 +134,9 @@
     const doc = model.activeDocument;
     const story = model.activeStory;
     documents.hidden = !doc;
+    documentName.hidden = !doc || model.documents.length < 2;
+    documentName.textContent = documentName.title = doc?.title ?? '';
     modeStrip.hidden = !doc;
-    location.textContent = doc?.title ?? 'Type Proof';
     storyLine.textContent = story ? `${story.title}  ·  ${model.canEdit() ? 'Checked out' : 'Read only'}` : '';
     for (const [id, controls] of docControls) {
       if (model.documents.some(document => document.id === id)) continue;

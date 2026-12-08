@@ -33,9 +33,13 @@ Hue can distinguish categories. Lightness separates a mark from its background. 
 
 For a warm or cool theme, tint adjacent neutrals slightly in the same direction and keep the differences in lightness visible. For a task accent, first try a small mark in a hue that differs from the surrounding neutrals. Complementary hues can still be hard to distinguish when their lightness is similar and their edges are thin. Establish lightness contrast between text and background before adjusting hue. Compare the same accent on the canvas, the selected row, and an elevated panel. Neighboring colors can change how it looks even when its value stays the same. Record the chosen foreground and background and how much area the accent covers.
 
+Check adjacent areas before changing the entire palette. In a worklist, the selected row, active filter, and inspector can end up with the same pale blue fill. The fill then signals three different things. Try a blue edge on the selected row, an underline on the active filter, and a neutral inspector. Keep the cue at its normal size and under keyboard focus. If the work still looks washed out, increase the contrast of the text or the cue that needs emphasis. Do not darken every surface or increase saturation across the theme.
+
 In a launcher that relies on recognizable icons, give the wallpaper, shelf, and icon backplates less visual weight than the app icons. Keep focus and selection distinct from the icon colors. Compare the full launcher with the same icons before applying a wallpaper tint to more than one layer.
 
 **Remove a color before replacing it.** Capture the same state with and without the cue. In an earlier [mixer](../designbook/examples/index.html#app=monitor-mix) treatment, matching track bands suggested groups, but the interface had no group names or group actions. Removing the bands preserved track names, selection, and routing. If your tool has groups, put a swatch beside a group name. Ask an operator to identify a group and distinguish it from the selected track before adding more emphasis.
+
+Before adapting a reference, put the normal state and the state that needs action beside each other. If a blue bar only labels the page, test the screen without the bar. The inventory row and Record action should still be easy to find. If the same hue fills both a warning and its surrounding chrome, keep the color on the warning. Read the [color rules for new interfaces](../SKILL.md#keep-color-tied-to-a-role) before adding a hue.
 
 ## Choose the palette from the variable
 

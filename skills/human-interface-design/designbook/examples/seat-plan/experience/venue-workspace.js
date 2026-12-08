@@ -19,12 +19,12 @@ window.createVenueWorkspace = (root, booking, navigation) => {
   const legend=flags.map(([k,t])=>`<li>${mark(k)}${t}</li>`).join('');
   root.classList.add('venue-workspace');
   root.innerHTML=`
-    <div class="venue-study">Seat selection rehearsal · No tickets are held or sold</div>
+    <div class="venue-study">Seat selection rehearsal. No real seats are held or sold.</div>
     <header class="venue-header">
-      <div class="venue-brand">CEDAR<br><small>CONCERT HALL</small></div>
       <div class="venue-event"><h2 tabindex="-1" data-focus-key="venue-heading"></h2><p><b data-vd="date"></b><span data-vd="hall"></span> <button type="button" class="venue-link" data-v="venue-info" data-focus-key="venue-info">View Seat Maps</button></p><details class="venue-dates"><summary data-focus-key="dates">Additional Dates and Times</summary><div data-vd="dates"></div></details></div>
       <div class="venue-aux"><button type="button" class="venue-link" data-v="calendar" data-focus-key="venue-calendar">Browse Calendar ↗</button><form class="venue-promo"><label class="venue-assist" for="venue-promo-code">Promo code</label><input id="venue-promo-code" name="code" data-focus-key="venue-promo" placeholder="Enter Promo Code" autocomplete="off" required><button class="venue-primary" type="submit">Apply</button><div class="venue-promo-result"><output aria-live="polite" data-vd="promo"></output> <button type="button" class="venue-link" data-v="remove-offer" hidden>Remove offer</button></div></form></div>
     </header>
+
     <nav class="venue-toolbar" aria-label="Booking view">
       <h3 data-vd="location"></h3>
       <button type="button" data-v="mode" data-mode="map" data-focus-key="mode-map">3D Seat View <span class="venue-mode-icon" aria-hidden="true">◫</span></button>

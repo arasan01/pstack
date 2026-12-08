@@ -1,0 +1,84 @@
+{
+  "file-bay": [
+    {"path": "designbook/examples/file-bay/full-app/assets/delivery.wav", "target": "studio/designbook/examples/file-bay/full-app/assets/delivery.wav"},
+    {"path": "designbook/examples/file-bay/full-app/assets/project.wav", "target": "studio/designbook/examples/file-bay/full-app/assets/project.wav"}
+  ],
+  "file-bay-batch-rename-and-tag-management": [
+    {"path": "designbook/examples/file-bay/full-app/assets/delivery.wav", "target": "studio/designbook/examples/file-bay/full-app/assets/delivery.wav"},
+    {"path": "designbook/examples/file-bay/full-app/assets/project.wav", "target": "studio/designbook/examples/file-bay/full-app/assets/project.wav"}
+  ],
+  "file-bay-transfer-conflict-and-undo": [
+    {"path": "designbook/examples/file-bay/full-app/assets/delivery.wav", "target": "studio/designbook/examples/file-bay/full-app/assets/delivery.wav"},
+    {"path": "designbook/examples/file-bay/full-app/assets/project.wav", "target": "studio/designbook/examples/file-bay/full-app/assets/project.wav"}
+  ],
+  "image-light": [
+    {"path": "designbook/examples/image-light/photos.js", "target": "studio/designbook/examples/image-light/photos.js"}
+  ],
+  "interface-studio": [
+    {"path": "designbook/examples/file-bay/full-app/assets/delivery.wav", "target": "studio/designbook/examples/file-bay/full-app/assets/delivery.wav"},
+    {"path": "designbook/examples/file-bay/full-app/assets/project.wav", "target": "studio/designbook/examples/file-bay/full-app/assets/project.wav"},
+    {"path": "designbook/examples/image-light/photos.js", "target": "studio/designbook/examples/image-light/photos.js"},
+    {"path": "designbook/examples/orbit-tv/full-app/media/afterimage.wav", "target": "studio/designbook/examples/orbit-tv/full-app/media/afterimage.wav"},
+    {"path": "designbook/examples/orbit-tv/full-app/media/glass-jetty.wav", "target": "studio/designbook/examples/orbit-tv/full-app/media/glass-jetty.wav"},
+    {"path": "designbook/examples/orbit-tv/full-app/media/harbour.mp4", "target": "studio/designbook/examples/orbit-tv/full-app/media/harbour.mp4"},
+    {"path": "designbook/examples/orbit-tv/full-app/media/market.mp4", "target": "studio/designbook/examples/orbit-tv/full-app/media/market.mp4"},
+    {"path": "designbook/examples/orbit-tv/full-app/media/night-train.mp4", "target": "studio/designbook/examples/orbit-tv/full-app/media/night-train.mp4"},
+    {"path": "designbook/examples/orbit-tv/full-app/media/orbit.mp4", "target": "studio/designbook/examples/orbit-tv/full-app/media/orbit.mp4"},
+    {"path": "designbook/examples/orbit-tv/full-app/media/ridge.mp4", "target": "studio/designbook/examples/orbit-tv/full-app/media/ridge.mp4"},
+    {"path": "designbook/examples/orbit-tv/full-app/media/switchyard.wav", "target": "studio/designbook/examples/orbit-tv/full-app/media/switchyard.wav"},
+    {"path": "designbook/examples/orbit-tv/full-app/media/tidal.mp4", "target": "studio/designbook/examples/orbit-tv/full-app/media/tidal.mp4"},
+    {"path": "designbook/examples/studio/earthrise.webp", "target": "studio/designbook/examples/studio/earthrise.webp"},
+    {"path": "designbook/examples/studio/fonts/dm-sans.woff", "target": "studio/designbook/examples/studio/fonts/dm-sans.woff"},
+    {"path": "designbook/examples/studio/fonts/instrument-serif.woff", "target": "studio/designbook/examples/studio/fonts/instrument-serif.woff"},
+    {"path": "designbook/examples/studio/media/subtitle-fit-sequence.mp4", "target": "studio/designbook/examples/studio/media/subtitle-fit-sequence.mp4"},
+    {"path": "designbook/examples/studio/previews/beat-grid.webp", "target": "studio/designbook/examples/studio/previews/beat-grid.webp"},
+    {"path": "designbook/examples/studio/previews/cashbook.webp", "target": "studio/designbook/examples/studio/previews/cashbook.webp"},
+    {"path": "designbook/examples/studio/previews/cell-book.webp", "target": "studio/designbook/examples/studio/previews/cell-book.webp"},
+    {"path": "designbook/examples/studio/previews/cohort-lens.webp", "target": "studio/designbook/examples/studio/previews/cohort-lens.webp"},
+    {"path": "designbook/examples/studio/previews/condition-map.webp", "target": "studio/designbook/examples/studio/previews/condition-map.webp"},
+    {"path": "designbook/examples/studio/previews/connection-board.webp", "target": "studio/designbook/examples/studio/previews/connection-board.webp"},
+    {"path": "designbook/examples/studio/previews/cue-desk.webp", "target": "studio/designbook/examples/studio/previews/cue-desk.webp"},
+    {"path": "designbook/examples/studio/previews/cut-room.webp", "target": "studio/designbook/examples/studio/previews/cut-room.webp"},
+    {"path": "designbook/examples/studio/previews/file-bay.webp", "target": "studio/designbook/examples/studio/previews/file-bay.webp"},
+    {"path": "designbook/examples/studio/previews/fold-proof.webp", "target": "studio/designbook/examples/studio/previews/fold-proof.webp"},
+    {"path": "designbook/examples/studio/previews/gauge-bench.webp", "target": "studio/designbook/examples/studio/previews/gauge-bench.webp"},
+    {"path": "designbook/examples/studio/previews/image-light.webp", "target": "studio/designbook/examples/studio/previews/image-light.webp"},
+    {"path": "designbook/examples/studio/previews/loom-card.webp", "target": "studio/designbook/examples/studio/previews/loom-card.webp"},
+    {"path": "designbook/examples/studio/previews/map-layers.webp", "target": "studio/designbook/examples/studio/previews/map-layers.webp"},
+    {"path": "designbook/examples/studio/previews/margin-notes.webp", "target": "studio/designbook/examples/studio/previews/margin-notes.webp"},
+    {"path": "designbook/examples/studio/previews/mix-booth.webp", "target": "studio/designbook/examples/studio/previews/mix-booth.webp"},
+    {"path": "designbook/examples/studio/previews/monitor-mix.webp", "target": "studio/designbook/examples/studio/previews/monitor-mix.webp"},
+    {"path": "designbook/examples/studio/previews/onion-view.webp", "target": "studio/designbook/examples/studio/previews/onion-view.webp"},
+    {"path": "designbook/examples/studio/previews/orbit-tv.webp", "target": "studio/designbook/examples/studio/previews/orbit-tv.webp"},
+    {"path": "designbook/examples/studio/previews/pick-face.webp", "target": "studio/designbook/examples/studio/previews/pick-face.webp"},
+    {"path": "designbook/examples/studio/previews/pocket-home.webp", "target": "studio/designbook/examples/studio/previews/pocket-home.webp"},
+    {"path": "designbook/examples/studio/previews/receipt-library.webp", "target": "studio/designbook/examples/studio/previews/receipt-library.webp"},
+    {"path": "designbook/examples/studio/previews/room-plan.webp", "target": "studio/designbook/examples/studio/previews/room-plan.webp"},
+    {"path": "designbook/examples/studio/previews/scene-tree.webp", "target": "studio/designbook/examples/studio/previews/scene-tree.webp"},
+    {"path": "designbook/examples/studio/previews/seat-plan.webp", "target": "studio/designbook/examples/studio/previews/seat-plan.webp"},
+    {"path": "designbook/examples/studio/previews/service-queue.webp", "target": "studio/designbook/examples/studio/previews/service-queue.webp"},
+    {"path": "designbook/examples/studio/previews/shelf-plan.webp", "target": "studio/designbook/examples/studio/previews/shelf-plan.webp"},
+    {"path": "designbook/examples/studio/previews/sketch-plane.webp", "target": "studio/designbook/examples/studio/previews/sketch-plane.webp"},
+    {"path": "designbook/examples/studio/previews/sprite-proof.webp", "target": "studio/designbook/examples/studio/previews/sprite-proof.webp"},
+    {"path": "designbook/examples/studio/previews/subtitle-fit.webp", "target": "studio/designbook/examples/studio/previews/subtitle-fit.webp"},
+    {"path": "designbook/examples/studio/previews/tile-course.webp", "target": "studio/designbook/examples/studio/previews/tile-course.webp"},
+    {"path": "designbook/examples/studio/previews/type-proof.webp", "target": "studio/designbook/examples/studio/previews/type-proof.webp"}
+  ],
+  "orbit-tv": [
+    {"path": "designbook/examples/orbit-tv/full-app/media/afterimage.wav", "target": "studio/designbook/examples/orbit-tv/full-app/media/afterimage.wav"},
+    {"path": "designbook/examples/orbit-tv/full-app/media/glass-jetty.wav", "target": "studio/designbook/examples/orbit-tv/full-app/media/glass-jetty.wav"},
+    {"path": "designbook/examples/orbit-tv/full-app/media/harbour.mp4", "target": "studio/designbook/examples/orbit-tv/full-app/media/harbour.mp4"},
+    {"path": "designbook/examples/orbit-tv/full-app/media/market.mp4", "target": "studio/designbook/examples/orbit-tv/full-app/media/market.mp4"},
+    {"path": "designbook/examples/orbit-tv/full-app/media/night-train.mp4", "target": "studio/designbook/examples/orbit-tv/full-app/media/night-train.mp4"},
+    {"path": "designbook/examples/orbit-tv/full-app/media/orbit.mp4", "target": "studio/designbook/examples/orbit-tv/full-app/media/orbit.mp4"},
+    {"path": "designbook/examples/orbit-tv/full-app/media/ridge.mp4", "target": "studio/designbook/examples/orbit-tv/full-app/media/ridge.mp4"},
+    {"path": "designbook/examples/orbit-tv/full-app/media/switchyard.wav", "target": "studio/designbook/examples/orbit-tv/full-app/media/switchyard.wav"},
+    {"path": "designbook/examples/orbit-tv/full-app/media/tidal.mp4", "target": "studio/designbook/examples/orbit-tv/full-app/media/tidal.mp4"}
+  ],
+  "subtitle-fit": [
+    {"path": "designbook/examples/studio/media/subtitle-fit-sequence.mp4", "target": "studio/designbook/examples/studio/media/subtitle-fit-sequence.mp4"}
+  ],
+  "subtitle-fit-caption-formats-and-batch-conversion": [
+    {"path": "designbook/examples/studio/media/subtitle-fit-sequence.mp4", "target": "studio/designbook/examples/studio/media/subtitle-fit-sequence.mp4"}
+  ]
+}

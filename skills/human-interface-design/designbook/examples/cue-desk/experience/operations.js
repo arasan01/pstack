@@ -122,8 +122,7 @@ const Operations = (() => {
       button.disabled = disabled;
     };
     const streamLabel = { starting: 'Cancel Stream Rehearsal', running: 'Stop Stream Rehearsal', stopping: 'Stopping Rehearsal…' };
-    setButton('stream', out.stream ? streamLabel[out.stream.phase] : 'Start Streaming', out.stream, out.stream?.phase === 'stopping');
-    Desk.$('stream').title = 'Local rehearsal only. No network connection.';
+    setButton('stream', out.stream ? streamLabel[out.stream.phase] : 'Start Stream Rehearsal', out.stream, out.stream?.phase === 'stopping');
     const phase = out.record?.phase;
     const recordingLabel = { preparing: 'Cancel Recording Setup', recording: 'Stop Recording', paused: 'Stop Recording', finalizing: 'Finalizing Recording…' };
     setButton('record', recordingLabel[phase] ?? 'Start Recording', out.record, phase === 'finalizing');
@@ -482,7 +481,7 @@ const Operations = (() => {
     };
     if (current && policy.confirmStop) Desk.openDialog('Stop Stream Rehearsal?', '<p>Stop the local rehearsal timer. There is no connected stream.</p>', () => { stop(); return true; }, { submitLabel: 'Stop' });
     else if (current) stop();
-    else if (policy.confirmStart) Desk.openDialog('Start Streaming', `<p>Service: ${escape(Desk, policy.service)}</p><p>This starts only a local rehearsal timer. Cue Desk cannot connect to a service or transmit Program.</p>`, () => { start(); return true; }, { submitLabel: 'Start Local Rehearsal' });
+    else if (policy.confirmStart) Desk.openDialog('Start Stream Rehearsal', `<p>Service: ${escape(Desk, policy.service)}</p><p>This starts only a local rehearsal timer. Cue Desk cannot connect to a service or transmit Program.</p>`, () => { start(); return true; }, { submitLabel: 'Start Local Rehearsal' });
     else start();
   }
 
