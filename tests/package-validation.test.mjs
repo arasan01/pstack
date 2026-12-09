@@ -132,15 +132,41 @@ describe("OMP package validation and boundary checks", () => {
       const pkg = { name: "pstack", version: "0.10.0" };
       writeFileSync(join(r, "package.json"), JSON.stringify(pkg));
     });
-    expect(() => validateOmpPackage(root)).toThrow(/missing required "omp" manifest field/);
+    expect(() => validateOmpPackage(root)).toThrow(/missing required "omp" manifest object/);
   });
 
-  test("empty omp.extensions fails", () => {
+  test("extension-free package passes with a metadata-only omp manifest", () => {
+    const root = createPackageFixture((r) => {
+      const pkg = { name: "pstack", version: "0.10.0", omp: {} };
+      writeFileSync(join(r, "package.json"), JSON.stringify(pkg));
+      rmSync(join(r, "omp"), { recursive: true });
+    });
+    expect(validateAll(root).publicSkillsCount).toBe(1);
+  });
+
+  test("extension-free package passes with an empty extension list", () => {
     const root = createPackageFixture((r) => {
       const pkg = { name: "pstack", version: "0.10.0", omp: { extensions: [] } };
       writeFileSync(join(r, "package.json"), JSON.stringify(pkg));
+      rmSync(join(r, "omp"), { recursive: true });
     });
-    expect(() => validateOmpPackage(root)).toThrow(/must list at least one extension/);
+    expect(validateAll(root).publicSkillsCount).toBe(1);
+  });
+
+  test("invalid extension list still fails", () => {
+    const root = createPackageFixture((r) => {
+      const pkg = { name: "pstack", version: "0.10.0", omp: { extensions: "./omp/index.ts" } };
+      writeFileSync(join(r, "package.json"), JSON.stringify(pkg));
+    });
+    expect(() => validateOmpPackage(root)).toThrow(/omp\.extensions must be an array/);
+  });
+
+  test("blank extension entries fail", () => {
+    const root = createPackageFixture((r) => {
+      const pkg = { name: "pstack", version: "0.10.0", omp: { extensions: [""] } };
+      writeFileSync(join(r, "package.json"), JSON.stringify(pkg));
+    });
+    expect(() => validateOmpPackage(root)).toThrow(/entries must be nonempty paths/);
   });
 
   test("missing declared extension file fails", () => {

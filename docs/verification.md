@@ -11,7 +11,7 @@ bun test tests/
 bun tools/omp-smoke.mjs --discovery-only
 ```
 
-Discovery installs this checkout into a temporary OMP agent directory, reads the installed `poteto-mode` skill, checks native extension command registration over RPC, and runs `/pstack` to completion. RPC initialization uses the default model selector from the base `config.yml` without loading its other settings, authenticating, or requesting inference. The readiness command must complete locally without invoking an agent turn. Discovery does not change the active user's plugin registration and does not qualify GPT inference.
+Discovery installs this checkout into a temporary OMP agent directory and reads the installed `poteto-mode` and `human-interface-design` skills. It checks that both paths resolve to this checkout, without authentication or inference. It does not change the active user's plugin registration or qualify GPT inference.
 
 The smoke runner requires Bun 1.3.14 or newer and the installed development dependencies. It uses OMP's native stable-process API for graceful termination and descendant cleanup, including detached verification commands. A deadline starts cancellation; teardown may take up to 16 additional seconds. Interrupting the suite stops subsequent scenarios. The implementation scenario also requires Node on `PATH` for its exported-API consumer.
 
@@ -50,7 +50,7 @@ Model scenarios use current native credentials, a temporary workspace, and a tem
 
 | Scenario | Observed acceptance |
 | --- | --- |
-| `discovery` | Native installation, installed skill read, command registration, and local `/pstack` completion succeed without inference. |
+| `discovery` | Native installation and reads of both installed skills succeed without inference. |
 | `investigation` | The answer computes region precedence from fixture inputs correctly, and workspace file contents remain unchanged. |
 | `planning` | The answer identifies the affected entry point and its verification; the workspace remains unchanged. |
 | `implementation` | A real Node consumer imports the edited API and checks whitespace normalization, Unicode preservation, and an empty result. |

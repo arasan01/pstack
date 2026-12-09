@@ -2,6 +2,11 @@
 
 This file is the release changelog, with one `## <version> - <title>` entry per release, newest first.
 
+## 0.11.6 - fix extension-free OMP packaging
+
+- Remove the stale extension entry point left by 0.11.5. OMP discovers the packaged skills without the retired extension.
+- Validate extension paths when declared, and smoke-test native discovery of poteto-mode and human-interface-design without inference.
+
 ## 0.11.5 - remove nits files
 
 - Removed unnecessary omp tools
