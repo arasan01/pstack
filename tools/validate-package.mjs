@@ -266,15 +266,21 @@ export function validateOmpPackage(repoRoot) {
     throw new Error(`VERSION file ("${versionFile}") does not match package.json version ("${pkg.version}")`);
   }
 
-  if (!pkg.omp || typeof pkg.omp !== "object") {
-    throw new Error(`package.json is missing required "omp" manifest field`);
+  // OMP's direct install discovers resources only for packages with a manifest,
+  // even when the package does not ship an executable extension.
+  if (!pkg.omp || typeof pkg.omp !== "object" || Array.isArray(pkg.omp)) {
+    throw new Error(`package.json is missing required "omp" manifest object`);
   }
 
-  if (!Array.isArray(pkg.omp.extensions) || pkg.omp.extensions.length === 0) {
-    throw new Error(`package.json omp.extensions must list at least one extension entry point`);
+  const extensions = pkg.omp.extensions;
+  if (extensions !== undefined && !Array.isArray(extensions)) {
+    throw new Error("package.json omp.extensions must be an array when declared");
   }
 
-  for (const ext of pkg.omp.extensions) {
+  for (const ext of extensions ?? []) {
+    if (typeof ext !== "string" || !ext.trim()) {
+      throw new Error("package.json omp.extensions entries must be nonempty paths");
+    }
     const resolved = resolve(root, ext);
     if (!existsSync(resolved)) {
       throw new Error(`declared extension "${ext}" does not exist at ${resolved}`);

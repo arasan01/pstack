@@ -2,7 +2,6 @@ import { randomUUID } from "node:crypto";
 import { mkdirSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
-import { parse as parseYaml } from "yaml";
 import { inspectTrace, isolatedEnvironment, makeWorkspace, parseEvents, requireSuccess, run, smokeConfig, snapshot } from "./runner.mjs";
 
 function requireCondition(condition, message) {
@@ -18,30 +17,22 @@ export async function packageDiscovery({ repoRoot, ompBin, outputDir, timeoutMs 
   const fixture = makeWorkspace();
   const env = isolatedEnvironment(fixture.root);
   try {
-    const installed = await run(ompBin, ["install", repoRoot, "--json"], { cwd: fixture.workspace, env, timeoutMs });
-    requireSuccess(installed, "Isolated OMP package installation");
-    const discovered = await run(ompBin, ["read", "skill://poteto-mode"], { cwd: fixture.workspace, env, timeoutMs });
-    writeFileSync(join(outputDir, "package-discovery.json"), JSON.stringify({ install: installed, skill: discovered }, null, 2));
-    requireSuccess(discovered, "Installed poteto-mode discovery");
-    const skillPath = discovered.stdout.match(/^\[Skill file: (.+)\]/)?.[1];
-    requireCondition(skillPath && realpathSync(skillPath) === realpathSync(join(repoRoot, "skills/poteto-mode/SKILL.md")), "Native reader did not resolve the installed checkout's skill");
-    const config = parseYaml(readFileSync(join(repoRoot, "config.yml"), "utf8"));
-    const bootstrapModel = config.modelRoles.default;
-    const commands = await run(ompBin, ["--model", bootstrapModel, "--no-session", "--no-title", "--no-ui", "--mode", "rpc"], {
-      cwd: fixture.workspace, env, timeoutMs,
-      input: [
-        { type: "get_available_commands", id: "pstack-discovery" },
-        { type: "prompt", id: "pstack-readiness", message: "/pstack" },
-      ].map(command => JSON.stringify(command)).join("\n") + "\n",
-      waitForOutput: text => parseEvents(text.slice(0, text.lastIndexOf("\n") + 1)).some(event => event.type === "prompt_result" && event.id === "pstack-readiness"),
-    });
-    writeFileSync(join(outputDir, "package-discovery.json"), JSON.stringify({ install: installed, skill: discovered, commands }, null, 2));
-    requireSuccess(commands, "Native extension command discovery");
-    const events = parseEvents(commands.stdout);
-    const response = events.find(event => event.type === "response" && event.id === "pstack-discovery");
-    requireCondition(response?.success === true && response.data?.commands?.some(command => command.name === "pstack"), "Native OMP did not register the pstack command");
-    requireCondition(events.some(event => event.type === "prompt_result" && event.id === "pstack-readiness" && event.agentInvoked === false && event.status === "completed"), "Native pstack command did not complete without invoking a model");
-    return { checks: ["isolated native install", "installed skill read", "native extension command registration", "read-only readiness command without inference"] };
+    const reportPath = join(outputDir, "package-discovery.json");
+    const install = await run(ompBin, ["install", repoRoot, "--json"], { cwd: fixture.workspace, env, timeoutMs });
+    const skills = {};
+    const saveEvidence = () => writeFileSync(reportPath, JSON.stringify({ install, skills }, null, 2));
+    saveEvidence();
+    requireSuccess(install, "Isolated OMP package installation");
+    for (const name of ["poteto-mode", "human-interface-design"]) {
+      const result = await run(ompBin, ["read", `skill://${name}`], { cwd: fixture.workspace, env, timeoutMs });
+      skills[name] = result;
+      saveEvidence();
+      requireSuccess(result, `Installed ${name} discovery`);
+      const skillPath = result.stdout.match(/^\[Skill file: (.+)\]/m)?.[1];
+      const expectedPath = join(repoRoot, "skills", name, "SKILL.md");
+      requireCondition(skillPath && realpathSync(skillPath) === realpathSync(expectedPath), `Native OMP did not resolve the installed checkout's ${name} skill`);
+    }
+    return { checks: ["isolated native install", "installed poteto-mode and human-interface-design reads without inference"] };
   } finally { fixture.dispose(); }
 }
 
