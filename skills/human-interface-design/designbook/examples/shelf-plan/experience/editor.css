@@ -70,7 +70,8 @@
 .ed-shelf-picker [aria-current=true] .ed-shelf-current {display:inline}
 .ed-work[data-pan=true] .ed-board svg,.ed-work[data-pan=true] .ed-hit {cursor:grab}
 .ed-fixture {fill:#fcfcfc;stroke:#777b81;stroke-width:1;vector-effect:non-scaling-stroke}
-.ed-svg-caption {font-size:15px;fill:#404951;letter-spacing:.04em;font-weight:600}
+.ed-svg-caption {font-size:27px;fill:#404951;letter-spacing:.04em;font-weight:600}
+@media(max-width:680px) { .ed-svg-caption {font-size:34px} }
 .ed-dimension {fill:none;stroke:#696e74;stroke-width:1;vector-effect:non-scaling-stroke}
 .ed-shelf-number {cursor:pointer}.ed-shelf-number rect {fill:#fff;stroke:#4f565d;stroke-width:1;vector-effect:non-scaling-stroke}.ed-shelf-number.selected rect {fill:#fff0e5;stroke:#ae5313}.ed-shelf-number text {pointer-events:none}
 .ed-hit {fill:transparent;pointer-events:all;cursor:grab}.ed-pack>g,.ed-pack>rect:not(.ed-hit),[data-ed-ghost] {pointer-events:none}

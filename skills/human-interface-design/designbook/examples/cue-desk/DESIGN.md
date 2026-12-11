@@ -14,8 +14,8 @@ colors:
     text: "#EDF0F5"
     focus: "#9CC9FF"
   light:
-    main: "#F1F1F4"
-    panel: "#E8E9ED"
+    main: "#C7CCD2"
+    panel: "#D4D8DD"
     text: "#171B24"
     focus: "#1D458E"
 typography:
@@ -49,7 +49,13 @@ The switcher operator prepares a shot in Preview while keeping Program visible. 
 
 Keep picture framing neutral and put the live marker beside the scene name, outside the picture. [OBS Studio Mode](https://obsproject.com/kb/obs-studio-overview#studio-mode) informs the left Preview, right Program, and separate transition. [OBS projectors](https://obsproject.com/kb/power-of-projectors) inform Multiview.
 
+Pair the monitor captions with tally marks and repeat the bus shapes in the scene dock. Give the manual transition a calibrated travel and show the blend position during a timed take.
+
+Keep the picture itself clean, the captions outside it, both buses visible at compact widths, and the existing scene and source commands. A partial fade can be cancelled before the tally changes.
+
 ## Colors
+
+Follow Pearl by default. Use satin gray docks in light mode and charcoal docks in dark mode. The operator can override Pearl in **Settings > Appearance**. Keep both pictures, meter bands, and tally colors unchanged.
 
 Blue marks selected controls. In Multiview, use green `#48CA68` for the Preview border and red `#F0484E` for the Program border. Use the same red for the live scene dot. Keep the light and dark themes on the same dark picture well so the surroundings do not recolor the shot. Keep keyboard focus separate from selection and from the red Program cue.
 

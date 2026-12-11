@@ -85,10 +85,13 @@
 .tp-empty-page { margin: 24px; color: #ddd; }
 
 /* Screen zoom changes scale only. The page and its frames retain fixed CSS-pixel dimensions. */
-.tp-pasteboard { display: grid; justify-items: start; width: max-content; min-width: 100%; min-height: 100%; padding: 25px 28px 54px; background: #57595e; }
+.tp-pasteboard { display: grid; justify-items: start; width: max-content; min-width: 100%; min-height: 100%; padding: 18px 24px 36px; background: #494c50; }
+@media (max-width:720px) {
+  .tp-pasteboard { padding: 10px; }
+}
 .tp-spread { position: relative; margin-inline: auto; width: calc((var(--tp-page-width) + 22px) * var(--tp-scale)); height: calc((var(--tp-page-height) + 22px) * var(--tp-scale)); }
 .tp-sheet { position: absolute; left: 22px; top: 22px; transform: scale(var(--tp-scale)); transform-origin: -22px -22px; }
-.tp-paper { box-shadow: 0 2px 8px #25282d; }
+.tp-paper { box-shadow: 0 1px 2px #191b20aa, 0 6px 18px #181b1f66; }
 .tp-frame { outline: 1px solid transparent; outline-offset: 0; cursor: text; }
 .tp-paper.show-edges .tp-frame { outline-color: #7390a1; }
 .tp-paper .tp-frame.is-active { outline: 1px solid #2776bc; z-index: 1; }
@@ -112,6 +115,8 @@
 .tp-pasteboard.tool-hand, .tp-pasteboard.tool-hand .tp-frame { cursor: grab; user-select: none; }
 .tp-pasteboard.is-dragging, .tp-pasteboard.is-dragging .tp-frame { cursor: grabbing; }
 .tp-tool {
+  display: grid;
+  place-items: center;
   width: 25px;
   min-height: 26px;
   margin: 0;

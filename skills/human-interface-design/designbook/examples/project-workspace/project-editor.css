@@ -352,3 +352,25 @@
   .pe-field { grid-template-columns: minmax(78px, 1fr) minmax(108px, 1.4fr); }
   .pe-panes button { padding-inline: 5px; }
 }
+
+:root[data-appearance="dark"] .pe-layout {
+  --pe-bg: var(--editor);
+  --pe-bar: var(--navigator);
+  --pe-field: var(--chrome);
+  --pe-text: var(--ink);
+  --pe-muted: var(--muted);
+  --pe-line: var(--line);
+  --pe-blue: var(--accent);
+  --pe-focus: var(--focus);
+  --pe-warning: var(--warning);
+  --pe-success: var(--on-added);
+
+  .pe-target .pe-icon { color: var(--accent); }
+  .pe-target[aria-current] .pe-icon { color: white; }
+  input[aria-invalid] { border-color: var(--error); }
+  .pe-field-error { color: var(--error); }
+  .pe-device { background: var(--selected); border-color: #6093ce; }
+  button:not([aria-current]):not([aria-selected=true]):not([aria-pressed=true]):hover { background: var(--hover); }
+  .pe-notice { background: #3c3321; border-color: #705b32; }
+  .pe-resolved, .pe-notice.is-clear { color: var(--on-added); background: var(--added); border-color: #406e54; }
+}

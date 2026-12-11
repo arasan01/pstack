@@ -11,8 +11,8 @@
   line-height: 1.35;
 }
 
-:root[data-theme=dark] .profile-pane {
-  --profile-switch-base: #626569;
+:root[data-appearance="dark"] .profile-pane {
+  --profile-switch-base: #80868d;
   --profile-highlight: #ff9292;
   --profile-selected: #3c2828;
 }
@@ -20,7 +20,7 @@
 .profile-pane[data-profile-contrast=true] {
   --profile-muted: var(--ink);
   --profile-line: var(--ink);
-  --profile-switch-off: #3b3c3d;
+  --profile-switch-off: light-dark(#3b3c3d, #99a0a9);
 }
 
 .profile-identity-band {

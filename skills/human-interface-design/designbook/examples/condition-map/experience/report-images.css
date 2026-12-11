@@ -1,3 +1,25 @@
+:root[data-appearance="dark"] {
+  .cmi-editor, .cmi-list, .cmi-gallery {
+    --cmi-border: var(--control-line);
+    --cmi-rule: var(--line);
+    --cmi-subtle: var(--hover);
+    --cmi-ink: var(--ink);
+    --cmi-muted: var(--muted);
+    --cmi-hover: var(--changed);
+  }
+  :is(.cmi-editor, .cmi-list, .cmi-gallery) {
+    :focus-visible { outline-color: var(--focus); }
+    button:not(.cmi-primary, .cmi-gallery-pin), input:not([type="range"]), textarea, select { background: var(--control); }
+    button.cmi-gallery-pin:not(:hover, [aria-pressed="true"]) { color: #182c30; }
+    button:not(.cmi-primary):hover:not(:disabled) { background: var(--hover); }
+    button[aria-pressed="true"] { color: var(--accent-ink); background: var(--changed); border-color: var(--accent-ink); }
+  }
+  .cmi-editor, .cmi-photo-dialog, .cmi-row-menu, .cmi-remove-confirm { background: var(--surface); color: var(--ink); }
+  .cmi-stage, .cmi-gallery-stage { background: var(--toolbar); }
+  .cmi-level-label output, .cmi-status { color: var(--accent-ink); }
+  .cmi-remove-confirm [data-confirm] { color: var(--error); }
+}
+
 .cmi-editor, .cmi-list, .cmi-gallery {
   --cmi-border: #dce3e4;
   --cmi-rule: #edf0f0;

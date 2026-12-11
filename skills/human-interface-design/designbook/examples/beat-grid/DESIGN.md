@@ -48,7 +48,13 @@ A producer works on the arrangement above and edits the selected pattern below. 
 
 Keep the frame neutral so blue controls and instrument colors can carry state without competing with the arrangement. [Logic Pro Step Sequencer](https://support.apple.com/en-us/102117) informs the kit rows, parameter subrows, and local Preview control, which sits apart from project playback.
 
+Group pads in fours under the beat ruler. In On/Off mode, show the relative strength of programmed hits without requiring a mode switch. Open the arrangement with its pattern editor available.
+
+Keep the sticky instrument column, page overview, independent project and pattern clocks, and direct parameter editing. An inactive step with a stored velocity must remain visibly silent.
+
 ## Colors
+
+Light uses satin silver controls and graphite lettering. Dark uses charcoal controls and pale lettering. Keep the step pads, transport display and meter wells dark in both appearances so the same hit, clock and peak remain easy to follow. Preserve instrument colors across the arrangement and step rows.
 
 Use blue in the project chrome and light blue for keyboard focus in the step editor. Keep the selected row neutral and mark the selected step with an amber inset. Use a dashed pale amber inset for an unfinished edit. Use instrument color for the programmed note and white for the playhead edge. The Preview Pattern button turns green while preview runs. Use a different color for keyboard focus and do not use green to mark an edit.
 

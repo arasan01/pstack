@@ -360,9 +360,19 @@
     }
     if (hadTabFocus) tabs.querySelector('[aria-selected="true"]')?.focus({ preventScroll: true });
   }
+  const nodeGlyphs = {
+    Node3D: 'M8 2 14 5.5V11L8 14 2 11V5.5Z M2 5.5 8 9 14 5.5 M8 9V14',
+    StaticBody3D: 'M2 4H14V12H2Z M2 8H14 M6 4V8 M10 8V12',
+    MeshInstance3D: 'M8 1 15 8 8 15 1 8Z M1 8H15 M8 1 5 8 8 15 11 8Z',
+    Marker3D: 'M1 8H15 M8 1V15 M3 8A5 5 0 1 0 13 8 5 5 0 1 0 3 8',
+    Area3D: 'M2 6V2H6 M10 2H14V6 M14 10V14H10 M6 14H2V10 M6 6H10V10H6Z',
+    AnimationPlayer: 'M2 8H14 M2 5V11 M6 11V5L11 8Z M14 5V11',
+  };
   function iconFor(node) {
-    const is2D = active.dimension === '2d';
-    return element('span', `node-icon${is2D ? ' blue' : node.role === 'beacon' ? ' green' : ''}`, node.type === 'Node3D' || node.type === 'Control' ? '◌' : node.type === 'Marker3D' ? '⌖' : node.boxes.length ? '◇' : '▪');
+    const icon = element('span', `node-icon${active.dimension === '2d' ? ' blue' : node.role === 'beacon' ? ' green' : ''}`);
+    const path = nodeGlyphs[node.type] ?? 'M2 3H14V13H2Z M2 6H14';
+    icon.innerHTML = `<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round"><path d="${path}"/></svg>`;
+    return icon;
   }
   const isDescendant = (ancestor, nodeId) => {
     for (let node = byId(active, nodeId); node?.parent; node = byId(active, node.parent)) if (node.parent === ancestor) return true;
@@ -1009,15 +1019,60 @@
   }
   function enterProject() {
     $('project-manager').hidden = true; $('editor').hidden = false;
-    if (!active) showScene('courtyard'); else renderEditor();
+    if (!active) {
+      showScene(project.mainScene);
+      const node = document.querySelector('.sr-scene-preview select').value;
+      if (node) selectNode(node);
+    } else renderEditor();
     document.title = `${project.title} · Godot Editor study`;
+  }
+  let inspection;
+  function inspectMainScene(manager) {
+    const preview = manager.querySelector('.sr-scene-preview');
+    const picker = preview.querySelector('select');
+    const scene = sceneFor(project.mainScene);
+    if (!scene) {
+      preview.hidden = true;
+      return;
+    }
+    const dimension = scene.dimension === '2d' ? 2 : 3;
+    const nodes = worldNodes(scene.nodes).filter(node => node.visible);
+    const view = {
+      camera: structuredClone(scene.cameras[dimension]), dimension, nodes,
+      selected: scene.selected, mode: 'inspect', grid: project.grid,
+    };
+    if (dimension===3 && !active) {
+      view.camera.pitch=.54;
+      view.camera.zoom=.82;
+    }
+    const caption = preview.querySelector('header span');
+    caption.textContent = scene.path;
+    picker.replaceChildren(new Option('Inspect node', ''));
+    for (const node of nodes) {
+      if (node.boxes.length || node.role === 'spawn') picker.add(new Option(node.name, node.id));
+    }
+    picker.value = view.selected ?? '';
+    if (picker.selectedIndex < 0) picker.selectedIndex = 0;
+    if (!inspection) {
+      inspection = window.SceneViewport(preview.querySelector('canvas'), {
+        pick(id) {
+          picker.value = id ?? '';
+          picker.dispatchEvent(new Event('change'));
+        },
+      });
+    }
+    picker.onchange = () => {
+      view.selected = picker.value || null;
+      inspection.render(view);
+    };
+    inspection.render(view);
   }
   function openManager() {
     if (Object.hasOwn(toolDocks, ui.bottom)) setBottom('');
     if (running) stopGame();
     const manager = $('project-manager'); $('editor').hidden = true; manager.hidden = false;
-    manager.replaceChildren();
     resources.mountManager(manager, { title: project.title, open: enterProject, run: () => { enterProject(); runGame(project.mainScene); } });
+    inspectMainScene(manager);
     document.title = 'Godot · Project Manager';
   }
   function runGame(id) {

@@ -1,3 +1,17 @@
+:root[data-appearance="light"] {
+  .scene-game { background:var(--inset); color:var(--ink); }
+  .scene-game__bar,.scene-game__foot { background:var(--bar); border-color:var(--edge); }
+  .scene-game__title,.scene-game__empty { color:var(--ink); }
+  .scene-game__keys,.scene-game__mode { color:var(--muted); }
+  .scene-game__mode::before { background:#80641c; }
+  .scene-game__mode[data-mode="running"]::before { background:var(--blue); }
+  .scene-game__mode[data-mode="complete"]::before { background:#286b42; }
+  .scene-game button:not(.scene-game__control) { background:var(--key); color:var(--ink); border-color:var(--edge); }
+  .scene-game button:not(.scene-game__control):hover { background:var(--hover); }
+  .scene-game button:is(:active,.is-held):not(:disabled) { background:var(--pressed); color:var(--blue); }
+  .scene-game button:focus-visible { outline-color:var(--blue); }
+}
+
 .scene-game {
   display: grid;
   grid-template-rows: auto minmax(150px, 1fr) auto;

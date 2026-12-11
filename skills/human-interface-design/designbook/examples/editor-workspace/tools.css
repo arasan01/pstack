@@ -268,3 +268,48 @@
   .ew-layout-tools { gap: 0; }
   .ew-title-tool { width: 22px; }
 }
+
+:root[data-appearance="light"] {
+  .ew-harbor-contrast {
+    --shell: #edf2f5;
+    --rail: #dbe4eb;
+    --side: #e6edf2;
+    --editor: #fff;
+    --tab: #e6edf2;
+    --edge: #8b9baa;
+    --ink: #111820;
+    --faint: #435367;
+    --accent: #885000;
+    --select: #c7deef;
+    color: var(--ink);
+  }
+  .ew-harbor-contrast .ink .current-line { background: #e6eff7; }
+  .ew-tools {
+    --tools-text: var(--ink);
+    --tools-muted: var(--muted);
+    --tools-line: var(--edge);
+    --tools-input: var(--editor);
+    --tools-hover: var(--hover);
+    --tools-accent: #1366aa;
+  }
+  .ew-tools :is(button, select, input):focus-visible, .ew-title-tool:focus-visible { outline-color: var(--focus); }
+  .ew-tools :is(input, select), .ew-action.ew-action-secondary { border-color: var(--border); }
+  .ew-action.ew-action-secondary { color: var(--ink); }
+  .ew-action.ew-action-secondary:hover, .ew-count, .ew-tools .ew-layout-heading button:hover,
+  .ew-tools .ew-notifications :is(header, li) button:hover { background: var(--hover); }
+  .ew-extension-icon { color: color-mix(in srgb, var(--extension-ink), black 44%); }
+  .ew-catalog-group > summary { background: var(--tab); }
+  .ew-extension-row[data-selected], .ew-tools .ew-menu button:is(:hover,:focus-visible),
+  .ew-tools .ew-layout-row:is(:hover,:focus-visible) { background: var(--select); }
+  .ew-menu, .ew-settings-dialog, .ew-layout-popover, .ew-notifications {
+    background: var(--shell);
+    border-color: var(--border);
+    box-shadow: var(--popup-shadow);
+  }
+  .ew-tools .ew-detail-tabs button[aria-selected=true] { color: var(--ink); border-bottom-color: var(--accent); }
+  .ew-settings-row[data-modified] { border-left-color: var(--accent); }
+  .ew-settings-row:is(:hover,:focus-within) { background: var(--tab); }
+  .ew-tools .ew-reset, .ew-layout-group > div, .ew-notification-row > svg { color: var(--accent); }
+  .ew-title-tool { color: var(--muted); }
+  .ew-title-tool:hover, .ew-title-tool[aria-pressed=true] { color: var(--ink); background: var(--hover); }
+}

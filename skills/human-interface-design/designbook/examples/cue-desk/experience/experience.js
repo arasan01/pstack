@@ -357,7 +357,7 @@ const Desk = (() => {
     if (!flight) return;
     cancelAnimationFrame(flight.timer);
     flight = null;
-    $('tbar').value = 0;
+    showBlend(0);
   }
 
   function finishTake(current) {
@@ -385,10 +385,18 @@ const Desk = (() => {
     else showProgress();
   }
 
+  function showBlend(progress) {
+    const tbar = $('tbar');
+    const percent = Math.round(progress * 100);
+    tbar.value = percent;
+    tbar.parentElement.style.setProperty('--blend', `${percent}%`);
+    $('blend-position').textContent = `${percent}%`;
+  }
+
   function showProgress() {
     if (!flight) return;
     for (const layer of document.querySelectorAll('.transition-layer')) layer.style.opacity = flight.progress;
-    $('tbar').value = Math.round(flight.progress * 100);
+    showBlend(flight.progress);
     ProgramAudio.sync(audio, flight.progress);
   }
 
@@ -535,7 +543,9 @@ const Desk = (() => {
     content($('scenes'), graph.scenes.map(candidate => {
       const active = candidate.id === graph.preview;
       const live = candidate.id === graph.program.sceneId && !blackout.has(graph);
-      return `<li class="scene-row${active ? ' selected' : ''}${live ? ' live' : ''}">${itemButton('select-scene', candidate.id, candidate.name, `<span>${esc(candidate.name)}</span>`, `aria-pressed="${active}"${live ? ' aria-description="On Program"' : ''}`)}</li>`;
+      const thumbnail = `<span class="picture scene-shot" aria-hidden="true">${picture(graphLayers(graph, candidate.id))}</span>`;
+      const key = itemButton('select-scene', candidate.id, candidate.name, `${thumbnail}<span class="scene-title">${esc(candidate.name)}</span>`, `aria-pressed="${active}"${live ? ' aria-description="On Program"' : ''}`);
+      return `<li class="scene-row${active ? ' selected' : ''}${active && state.studio ? ' prepared' : ''}${live ? ' live' : ''}">${key}</li>`;
     }).join(''));
     const icons = { image: '▧', text: 'T', scene: '▤', color: '■', audio: '♪' };
     content($('sources'), (current?.items ?? []).map(item => {
@@ -566,7 +576,7 @@ const Desk = (() => {
     if (document.activeElement !== $('duration')) $('duration').value = state.transition.duration;
     $('transition').disabled = Boolean(flight) || !scene();
     $('tbar').disabled = Boolean(flight && !flight.manual);
-    $('tbar').value = flight ? Math.round(flight.progress * 100) : 0;
+    showBlend(flight?.progress ?? 0);
     $('quick-buttons').innerHTML = state.quick.map(item => itemButton('quick', item.id, `${item.type}${item.duration ? ` (${item.duration}ms)` : ''}`, `${esc(item.type)}${item.duration ? ` <small>(${item.duration}ms)</small>` : ''}`, flight || !scene() ? 'disabled' : '')).join('');
   }
 

@@ -53,6 +53,8 @@ components:
 
 ## Colors
 
+Light uses midtone aluminum panels and dark labels. Dark uses slate panels and pale labels. Keep the monitor surround near black in both appearances. Preserve the pictures, waveforms, scopes and meter colors so a change of appearance cannot look like a change to the cut or grade.
+
 Keep toolbars and panels close to neutral so the frames carry the color. Mark the playhead in red and mark the affected trim edges in green. The pale roll glyph and the paired edge marks identify the active cut without requiring the editor to recognize green. Keep the red limit cue with the edge it constrains.
 
 ## Typography
@@ -61,7 +63,9 @@ Use the system sans stack at 12 px for workspace text. Use monospaced timecodes 
 
 ## Layout
 
-Align the video and linked audio tracks on one ruler. Keep the length readout on that timeline. In **2-Up**, place equal outgoing and incoming frames side by side, in playback order. At 610 px and below, put the source viewer above the trim pair rather than splitting the pair across rows.
+Keep the Edit page, transport, stable ruler and keyboard roll steps. In 2-Up, place a smaller source monitor beside two equal cut frames. Identify each take directly above its image and show source duration in the bin. At 480 px, stack the source above the pair. Check both names and timecodes through a roll and Undo.
+
+Align the video and linked audio tracks on one ruler. Keep the length readout on that timeline. In **2-Up**, place equal outgoing and incoming frames side by side, in playback order. At 720 px and below, put the source viewer above the trim pair rather than splitting the pair across rows. When a monitor is too narrow for a single label line, put the clock under its role.
 
 ## Elevation & Depth
 

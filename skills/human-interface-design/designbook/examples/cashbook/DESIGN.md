@@ -100,7 +100,13 @@ Ruled Register describes the [Cashbook example](experience/index.html) in Interf
 
 A bookkeeper must match a bank statement line without mistaking an equal amount for the same payment. White tables, flat blue controls, and thin rules keep dates, references, and amounts visible together. The statement remains a separate record from the account transactions it can match.
 
+## Bank reconciliation
+
+Show the dated statement history under each bank balance. Show how much of a line the draft covers as records are checked, without inferring identity from a zero balance. Keep Home customization, the independent statement and ledger, and explicit posting. From `experience/index.html`, follow the checking account into Find & Match by pointer or keyboard; at 320px compare references above the scrolling candidates.
+
 ## Colors
++
++Light mode uses white tables. Dark mode uses slate tables and lighter rules. Keep the blue selection distinct from the green suggestion in both modes so a checked record never implies a posted match.
 
 Blue identifies actions, links, and navigation, not match validity. The selected row and its summary have separate pale blue fills. A suggested match can also be mint, so color alone does not show that a reconciliation has been posted. The checkbox shows the draft selection. The difference text shows whether it balances, and the transaction status shows whether it was posted. `:where(:focus-visible)` draws a 2px blue outline with a 2px offset. The menu places the outline inside the row.
 

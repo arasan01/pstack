@@ -4,7 +4,7 @@
   min-block-size: 100%;
   gap: .35rem;
   padding: .35rem;
-  background: #fff;
+  background: var(--wh-panel);
 }
 
 .wh-stock > .ws-grid, .wh-stock > .ws-list { flex: 1 0 auto; }
@@ -38,7 +38,7 @@
   margin: 0;
   border-color: #638cae;
   border-radius: .3rem;
-  background: #edf5fc;
+  background: light-dark(#edf5fc, #21394d);
   font-size: .9rem;
   overflow-wrap: anywhere;
 }
@@ -54,15 +54,15 @@
   min-block-size: 2.65rem;
   border: 1px solid #777;
   padding: .35rem .55rem;
-  background: #fff;
+  background: var(--wh-panel);
 }
 .ws-scan button, .ws-actions button {
   min-block-size: 2.65rem;
   border: 1px solid var(--wh-blue-dark);
   border-radius: .2rem;
   padding: .35rem .75rem;
-  color: var(--wh-blue-dark);
-  background: #fff;
+  color: light-dark(var(--wh-blue-dark), #8dcfff);
+  background: var(--wh-panel);
 }
 .ws-scan button[type="submit"], .ws-actions button[type="submit"] {
   color: #fff;
@@ -75,12 +75,12 @@
   border: 1px solid #638cae;
   border-radius: .25rem;
   color: var(--wh-ink);
-  background: #fff;
+  background: var(--wh-panel);
 }
 .ws-dialog::backdrop { background: #12233766; }
 .ws-dialog form { display: grid; gap: .65rem; }
 .ws-dialog form > :is(h2, p) { margin: 0; }
 .ws-dialog h2 { font-size: 1.125rem; }
 .ws-dialog .ws-actions { justify-content: flex-end; }
-.ws-error { color: #8c2323; }
+.ws-error { color: light-dark(#8c2323, #ffb0ae); }
 .ws-error:empty { display: none; }

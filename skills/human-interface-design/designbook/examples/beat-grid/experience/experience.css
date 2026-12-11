@@ -5,6 +5,181 @@
 .controls{min-height:47px;display:grid;grid-template-columns:minmax(max-content,1fr) auto minmax(110px,1fr);align-items:center;gap:16px;padding:0 9px 6px}.transport,.cluster{display:flex;align-items:center;gap:3px}.transport{gap:8px}.cluster{justify-self:start;background:#333336;border:1px solid #4a4a4c;border-radius:50px;padding:2px 4px}.cluster button{border:0;border-radius:50px;display:grid;place-items:center;width:29px;height:26px;background:transparent;color:#efeff1;padding:5px}.cluster button:hover{background:#ffffff1c}.cluster button[aria-pressed=true]{background:#68686d}.cluster #play[aria-pressed=true]{background:#078938}.cluster #cycle[aria-pressed=true]{background:#e1b630;color:#1a180f}.cluster #metronome[aria-pressed=true]{background:#8552ba}.cluster svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}.cluster svg.solid{fill:currentColor;stroke:none}
 .lcd{display:flex;align-items:center;gap:0;border-radius:10px;overflow:hidden;min-height:42px;background:#111214;color:#e9eaee;border:1px solid #0d0e10;box-shadow:inset 0 1px 4px #000a}.lcd label,.position{display:grid;justify-items:center;align-content:center;padding:3px 9px;min-height:33px}.position output{font-size:24px;line-height:23px;font-weight:350;min-width:70px;font-variant-numeric:tabular-nums;text-align:center;letter-spacing:.045em;color:#dcebf2}.position span,.tempo span{font-size:8px;color:#a9aaad}.tempo,.signature{border-left:1px solid #262629}.tempo input,.signature select{border:0;background:transparent;text-align:center;font-size:11px}.tempo input{width:35px;appearance:textfield;-moz-appearance:textfield;font-weight:600}.tempo input::-webkit-inner-spin-button{appearance:none}.signature span{font-size:12px}
 .master{position:relative;justify-self:end;width:115px;height:18px;background:#121214;border-radius:12px;display:grid;align-items:center;padding:4px 5px}.master meter,.master input{grid-area:1/1;width:100%;height:10px;margin:0}.master input{background:transparent;appearance:none}.master input::-webkit-slider-thumb{appearance:none;width:13px;height:13px;border-radius:50%;background:#87888b9a;border:1px solid #cdd0ce70}.master input::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:#87888b9a;border:1px solid #cdd0ce70}
+:root[data-appearance="dark"] { color-scheme: dark; }
+:root[data-appearance="light"] {
+  color-scheme: light;
+  --divider: #818488;
+  --surface: #c4c6c9;
+  --chrome: #b3b6ba;
+  --ink: #191b1f;
+  --quiet: #383c43;
+  --key: #dadcdf;
+  --field: #e4e6e8;
+  --selected: #a0a4a9;
+  --metal: linear-gradient(#c9cbce, #b1b4b8);
+  --focus: #00549b;
+  color: var(--ink);
+  background: var(--chrome);
+
+  #logic-window, #lower, #pattern-browser, #sound-browser { background: var(--surface); }
+  .control-bar, .editor-title { background: var(--metal); color: var(--ink); border-color: var(--divider); }
+  .title-bar, .document-icon { color: var(--quiet); }
+  .cluster { background: #a8acb1; border-color: #84878c; box-shadow: inset 0 1px 1px #0002; }
+  .cluster > button:not([aria-pressed=true],#record) { color: var(--ink); }
+  .cluster > button:hover:not([aria-pressed=true]) { background: #ffffff57; }
+  #record.bp-record:not([aria-pressed=true]) { color: #971326; }
+  .lcd, .master, .ba-controls, .bs-pages, .ee-note-grid, .ee-wave-grid { color-scheme: dark; }
+  .bg-browser, .bp-dialog, .bpa, .bpa-rename, .bs-mode > select, .bs-sub-head select,
+  .ll-scroll, .lp-arr-scroll, .ba-exact { color-scheme: light; }
+  #undo-history, #undo-history tr:nth-child(even), #local-audio-paused { color: var(--ink); background: var(--surface); }
+  #undo-history :is(header, footer, th) { background: var(--chrome); }
+  #undo-history tr.is-undone { color: var(--quiet); }
+  #undo-history tr:has([aria-current=true]) { color: white; background: #075da2; }
+  #undo-history button:not(td button) { background: var(--key); }
+  #undo-history button:hover:not(:disabled) { background: #15365225; }
+  #logic-window :is(button,input,select,textarea,summary,[tabindex]):focus-visible,
+  dialog :focus-visible { outline-color: var(--focus); }
+  #logic-window :is(.bs-cell,.lp-arr-region,.bs-page,.ll-cell,.lcd *,[aria-pressed=true]):focus-visible {
+    outline-color: #9bd4ff;
+  }
+  #logic-window .bs-cell.is-selection:focus-visible { outline-offset: 0; }
+
+  #tracks.lp-tracks { background: #40434a; }
+  .lp-arr-toolbar, .lp-arr-corner, .bs-toolbar, .bs-overview, .ll-toolbar, .ll-stage-head, .ll-stage-space {
+    background: var(--metal);
+    color: var(--ink);
+  }
+  .lp-arr-group label, .ll-right label, .bs-menu summary::after, .bs-row-mode, .bs-inspector p { color: var(--quiet); }
+  .lp-arr-head, .bs-head, .bs-sub-head, .bs-inspector, .ll-track, .ll-scene, .ll-corner {
+    background: var(--surface);
+    color: var(--ink);
+    border-color: var(--divider);
+  }
+  .lp-arr-head.is-selected, .bs-head.is-selected, .ll-track.is-selected, .ll-scene.is-selected { background: var(--selected); }
+  .lp-arr-head:hover:not(.is-selected) { background: #d2d4d6; }
+  .lp-arr-track-number, .lp-arr-track-name, .ll-track-no, .bs-head .bs-disclose { color: var(--ink); }
+  .lp-arr-track-icon, .ll-track-icon { color: color-mix(in srgb, var(--track-color) 70%, black); }
+  #step .bs-head .bs-instrument { color: color-mix(in srgb, var(--bs-color) 64%, black); }
+  .lp-arr-corner button[aria-pressed=true] { background: #196fae; color: white; }
+  .lp-arr-lane { background-color: #34383f; }
+  .lp-arr-lane.is-selected { background-color: #474d56; }
+  .lp-arr-lane.is-drop { background-color: #3e586f; }
+  .lp-arr-marker-head { background-color: var(--chrome); color: var(--ink); }
+  .lp-arr-head-controls button:not([aria-pressed=true],.ba-scope),
+  :is(.lp-arr-toolbar,.lp-arr-corner,.ll-toolbar,.ll-track-switches,.ll-stage-head,.ll-corner) :is(button,select):not([aria-pressed=true]),
+  :is(.bs-toolbar,.bs-overview,.bs-head,.bs-inspector) :is(button,select,summary):not([aria-pressed=true],.bs-page,.bs-instrument,.bs-disclose,.bs-row-name,.bs-menu-content button) {
+    background: var(--key);
+    color: var(--ink);
+    border-color: var(--divider);
+    &:hover:not(:disabled) { background: #eef0f2; }
+  }
+  #step .bs-row-tools .bs-mute[aria-pressed=true], #step-toolbar button[aria-pressed=true],
+  #step .bs-inspector button[aria-pressed=true], .ll-toolbar button[aria-pressed=true] { color: white; }
+  #step-toolbar .bs-menu-content button:not(:disabled):is(:hover,:focus-visible) { color: white; }
+  .bs-overview strong { color: #604308; }
+  .bs-inspector input { background: var(--field); }
+  .bs-inspector .bs-input-error { color: #882618; }
+  .bs-menu-content, .lp-arr-menu, .ll-menu, .bt-menu, .ee-menu-popup, .bp-file-menu, .bg-browser-popover {
+    background: #d6d8db;
+    color: var(--ink);
+    border-color: var(--divider);
+  }
+  .lp-arr-menu kbd, .bp-file-menu kbd, .bt-menu .bt-menu-title { color: var(--quiet); }
+  :is(.bs-menu-content,.lp-arr-menu,.ll-menu,.bt-menu,.ee-menu-popup,.bp-file-menu,.bg-sound-context) button:not(:disabled):is(:hover,:focus-visible) {
+    background: #0767a9;
+    color: white;
+    & kbd { color: inherit; }
+  }
+  .ll-stage-space button:not([data-act=arm]), .ll-scene-fire:hover, .ll-scene[data-state=playing] .ll-scene-fire { color: white; }
+  .ll-rename { color: white; }
+
+  .bg-browser {
+    --bg-browser-chrome: var(--surface);
+    --bg-browser-sheet: #d0d2d4;
+    --bg-browser-line: var(--divider);
+    --bg-browser-quiet: var(--quiet);
+    --bg-browser-picked: var(--selected);
+    color: var(--ink);
+  }
+  .bg-browser-find input, .bg-browser-prompt input, .bg-sound-results { background: var(--field); }
+  .bg-browser-find input::placeholder, .bg-browser-find > svg, .bg-sound-meta, .bg-sound-result-count b,
+  .bg-pattern-columns .bg-browser-row > svg:last-child, .bg-sound-heart { color: var(--quiet); }
+  .bg-browser-row > .bg-browser-row-state { color: #14582d; }
+  .bg-browser-button:not([aria-pressed=true]), .bg-browser-menu:not([open]) > summary,
+  .bg-browser-compact .bg-sound-nav .bg-browser-row:not([aria-pressed=true]), .bg-sound-filter-box > div { background: var(--key); }
+  .bg-browser-button[aria-pressed=true], .bg-browser-menu[open] > summary,
+  .bg-browser-compact .bg-sound-nav .bg-browser-row[aria-pressed=true] { color: white; }
+  .bg-browser-prompt, .bg-sound-nav, .bg-sound-tags, .bg-sound-types, .bg-sound-preview { background: var(--surface); color: var(--ink); }
+  .bg-browser-prompt output { color: #8a2814; }
+  .bg-sound-entry:nth-child(even) { background: #d7d9db; }
+  .bg-sound-entry:has([aria-selected=true]), .bg-sound-filter-box { background: var(--selected); }
+  .bg-sound-filter-box .bg-browser-button:not([aria-pressed=true]) { color: #422879; }
+  .bg-sound-tags .bg-browser-button { background: #5d489b; }
+
+  #mixer, #inspector, #smart, #beat-mixer-dialogs {
+    --mx-edge: var(--divider);
+    --mx-button: var(--key);
+    --mx-muted: var(--quiet);
+    color: var(--ink);
+    background: var(--chrome);
+  }
+  .mx-toolbar, .mx-titlebar, .mx-plugin-header, .mx-bank-labels, .mx-disclosure, .mx-mapping {
+    background: var(--metal);
+    color: var(--ink);
+  }
+  .mx-bank, .mx-properties, .mx-plugin-fields, .mx-floating, .mx-strip.is-master { background: var(--surface); color: var(--ink); }
+  .mx-strip { background: linear-gradient(90deg,#c8cace,#b8bbbf 80%,#b0b3b7); color: var(--ink); }
+  .mx-strip.is-selected { background: linear-gradient(90deg,#e3e5e7,#d2d5d8); }
+  .mx-control output, .mx-disclosure::after, .mx-property small, .mx-empty, .mx-sends-on { color: var(--quiet); }
+  .mx-sends-on:has(select option:checked:not([value=""])) { color: #004875; }
+  :is(.mx-toolbar,.mx-plugin-header,.mx-properties) :is(button,select):not([aria-pressed=true]),
+  .mx-buttons button:not([aria-pressed=true]), .mx-property input, .mx-setting, .mx-input:not(.is-instrument), .mx-output,
+  .mx-send > button:not(.is-sending), .mx-mapping :is(b,span) { background: var(--key); color: var(--ink); }
+  .mx-disclosure:hover { background: var(--key); }
+  .mx-slot.is-effect:not(.is-bypassed), .mx-values, .mx-smart-eq, .mx-eq-zone,
+  .mx-toolbar button[aria-pressed=true], .mx-plugin-header button[aria-pressed=true],
+  .mx-buttons button[data-mix-act=mute][aria-pressed=true], .mx-properties button[aria-pressed=true] { color: white; }
+  .mx-inserts, .mx-values { color-scheme: dark; }
+
+  .ee-toolbar, .ee-tabs, .ee-event-status, .fx-toolbar, .fx-controls, .fx-footer,
+  .ee-inspector, .ee-info, .sp-toolbar, .sp-chord-dialog { background: var(--surface); color: var(--ink); }
+  .ee-toolbar .ee-field, .ee-part-box, .ee-group h3, .ee-tip, .ee-kicker, .ee-identity small,
+  .fx-mode, .fx-source, .fx-algorithm, .fx-project-tempo, .fx-marker-source, .fx-unit, .fx-status,
+  .sp-toolbar .sp-inline, .sp-chord-dialog p, .sp-chord-dialog label { color: var(--quiet); }
+  .ee-identity span:first-child { color: color-mix(in srgb, var(--ee-color,#86c8ad) 55%, black); }
+  .ee-tabs .ee-segment, .ee-tabs button:not([aria-pressed=true]), .ee-toolbar button:not([aria-pressed=true]),
+  .ee-toolbar select, .ee-inspector button:not([aria-pressed=true]), .ee-inspector :is(input,select),
+  .fx-panel :is(.fx-toolbar,.fx-controls,.fx-footer) button:not([aria-pressed=true],.fx-primary),
+  .fx-field select, .fx-field input, #session .sp-toolbar :is(button,select,summary), .sp-chord-dialog input {
+    background: var(--key);
+    color: var(--ink);
+  }
+  .ee-toolbar button[aria-pressed=true], .ee-inspector button[aria-pressed=true],
+  .fx-panel .fx-toolbar button[aria-pressed=true], .fx-primary, .sp-chord-dialog button { color: white; }
+  #session .sp-toolbar .sp-menu-content button { background: transparent; }
+  #session .sp-toolbar .sp-menu-content, #session .sp-toolbar .sp-player-menu { background: var(--key); color: var(--ink); }
+  #session .sp-toolbar .sp-menu-content button:hover { background: var(--selected); }
+  .sp-toolbar .sp-menu-content button[aria-pressed=true]::before { color: #755400; }
+
+  .bp-dialog, .bp-typing, .bp-notes, .bp-details, .bp-chooser-shell > :is(aside,header), .ba-exact,
+  .bpa-rename, .bpa-popover { background: var(--surface); color: var(--ink); }
+  .bp-file, .bp-details summary, .bp-notes h3, .bp-fields > :is(label,span,p,output), .bp-details summary span,
+  .bp-tile-empty, .ba-exact :is(p,small) { color: var(--quiet); }
+  .bp-file[open] summary, .bp-notes header > div, .bp-chooser-shell nav button[aria-pressed=true] { background: var(--selected); }
+  .bp-file-menu button, .bp-dialog button:not(.bp-primary,[aria-pressed=true]), .bp-notes button:not([aria-pressed=true]),
+  .bp-fields :is(input,select), .bp-notes :is(pre,textarea), .ba-exact input, .ba-exact button:not([type=submit]),
+  .bpa-rename input, .bpa-rename button:not(:last-child) { background: var(--field); color: var(--ink); }
+  .bp-track-options button[aria-pressed=true], .bp-bounce-type span, .bp-notes:has(textarea:not([hidden])) footer button:last-child,
+  .bpa-rename button:last-child { color: white; }
+  .bpa { --bpa-chrome: var(--chrome); --bpa-border: var(--divider); --bpa-text: var(--ink); background: var(--surface); }
+  .bpa :is(button,summary):not([aria-pressed=true],.bpa-disclosure), .bpa-toolbar input, .bpa tbody tr { background: var(--key); }
+  .bpa-path, .bpa thead, .bpa tbody tr:nth-child(even), .bpa tbody tr.bpa-reference { background: var(--surface); }
+  .bpa :is(.bpa-path,th,.bpa-location,.bpa-info,.bpa-length,.bpa-bpm,.bpa-empty,.bpa-disclosure,.bpa-close),
+  .bpa-toolbar summary::after { color: var(--quiet); }
+  .bpa tbody tr[data-scope="Unused"] .bpa-name { color: #8c291d; }
+  .bpa tbody tr[aria-selected=true] { background: #07517b; color: white; }
+  .bpa tbody tr[aria-selected=true] :is(.bpa-info,.bpa-name,.bpa-disclosure,.bpa-length,.bpa-bpm,.bpa-location) { color: white; }
+}
 #app-body,#workspaces{min-width:0;min-height:0;display:flex;position:relative}
 #app-body{isolation:isolate}
 #workspaces{flex:1;flex-direction:column}

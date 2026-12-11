@@ -510,16 +510,37 @@
   }
   function home(root, route) {
     if (homeBoard()) return boardView(root, {...route,id:homeBoard().id});
-    const recent = recentItems().slice(0,8), pinned = all(project().boards).filter(board=>board.pinned && discoverable(board)).map(board=>content('board',board));
-    root.innerHTML = '<header class="work-header"><h1>Home</h1>'+action('browse','Browse all content','search')+'</header><div class="cl-index cl-home"><form class="cl-home-agent"><label for="cl-home-question"><strong>Ask Mixpanel Agent</strong></label><div><input id="cl-home-question" type="search" placeholder="Ask a question about your project…" required><button type="submit">Open Agent</button></div></form><section><h2>Recently viewed</h2><div id="cl-recent">'+(recent.length ? recent.map(item=>resultButton(item,'home:recent:')).join('') : '<p class="empty-state">Recently viewed boards and reports will appear here. Use Search or Create New to get started.</p>')+'</div></section><section><h2>Pinned boards</h2><div id="cl-pinned">'+(pinned.length ? pinned.map(item=>resultButton(item,'home:pinned:')).join('') : '<p class="empty-state">No boards have been pinned in this project.</p>')+'</div></section></div>';
-    resultBinding(root.querySelector('#cl-recent'),recent);
+    const recent = recentItems().slice(0,8);
+    const boards = all(project().boards).filter(board=>board.pinned && discoverable(board));
+    const pinned = boards.map(board=>content('board',board));
+    const handlers = {browse:()=>launch('search')};
+    const featured = boards.find(board=>board.items.some(item=>item.kind==='report' && project().reports[item.id]));
+    function boardRow(board, i) {
+      const link = resultButton(pinned[i],'home:pinned:');
+      if (board!==featured) return link;
+      const reports = board.items.filter(item=>item.kind==='report' && project().reports[item.id]).slice(0,2);
+      const plots = reports.map(({id})=>{
+        const report = project().reports[id], key = 'pinned-report:'+id;
+        handlers[key] = ()=>launch('report',id,{boardId:board.id,boardFilter:board.filter});
+        return `<article><button type="button" data-action="${t(key)}" data-focus="${t(key)}">${icon(report.type)}${t(report.title)}</button>
+          ${app.reportPreview(report,board.filter,{legend:true})}</article>`;
+      }).join('');
+      return link+`<div class="cl-home-plots">${plots}</div>`;
+    }
+    root.innerHTML = `<header class="work-header"><h1>Home</h1>${action('browse','Browse all content','search')}</header>
+      <div class="cl-index cl-home">
+        <section><h2>Pinned boards</h2><div id="cl-pinned">${boards.length ? boards.map(boardRow).join('') : '<p class="empty-state">No boards have been pinned in this project.</p>'}</div></section>
+        ${recent.length ? `<section><h2>Recently viewed</h2><div id="cl-recent">${recent.map(item=>resultButton(item,'home:recent:')).join('')}</div></section>` : ''}
+        <form class="cl-home-agent"><label for="cl-home-question"><strong>Ask Mixpanel Agent</strong></label><div><input id="cl-home-question" type="search" placeholder="Ask a question about your project…" required><button type="submit">Open Agent</button></div></form>
+      </div>`;
+    if (recent.length) resultBinding(root.querySelector('#cl-recent'),recent);
     resultBinding(root.querySelector('#cl-pinned'),pinned);
     root.querySelector('.cl-home-agent').onsubmit=event=>{
       event.preventDefault();
       const question=event.currentTarget.querySelector('input').value.trim();
       if (question) launch('agent',null,{question});
     };
-    return bind(root,{browse:()=>launch('search')});
+    return bind(root,handlers);
   }
 
   function itemTitle(item) { return item.title ?? findRecord(item.kind,item.id)?.title ?? (item.kind==='media' ? 'Image' : 'Unavailable content'); }

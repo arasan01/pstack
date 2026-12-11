@@ -90,7 +90,9 @@ svg { display: block; }
 .location > span:not(.badge,.dm-avatar) { flex: 1 1 auto; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .location > .icon { color: var(--muted); width: 18px; height: 18px; }
 .location:hover { background: var(--hover); color: var(--strong); }
-.location.selected { background: var(--selected); color: var(--strong); font-weight: 650; }
+.location.selected { background: var(--selected); color: var(--strong); font-weight: 650; box-shadow: inset 0 1px var(--soft-line); }
+.location.selected > .icon { color: var(--strong); }
+.draft-mark { color: var(--text); font-size: 11px; font-style: italic; font-weight: 500; }
 .location.unread { color: var(--strong); font-weight: 650; }
 .location.unread::before { content: ''; position: absolute; top: calc(50% - 3px); left: -8px; width: 4px; height: 7px; background: var(--strong); border-radius: 0 4px 4px 0; }
 .thread-row { margin-left: 23px; width: calc(100% - 23px); min-height: 30px; padding-left: 7px; font-size: 13px; }
@@ -102,7 +104,7 @@ svg { display: block; }
 .dm-avatar, .account-avatar { position: relative; display: block; flex-shrink: 0; }
 .dm-avatar .avatar, .account-avatar .avatar { width: 32px; height: 32px; }
 .presence { position: absolute; right: -1px; bottom: -1px; width: 11px; height: 11px; border: 2px solid var(--side); border-radius: 50%; background: #42ab7a; }
-.account { grid-area: account; min-width: 0; margin: 0 8px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--side); z-index: 1; }
+.account { grid-area: account; min-width: 0; margin: 0 8px 8px; border-radius: 12px; border: 1px solid var(--line); background: linear-gradient(var(--soft-line),transparent), var(--side); box-shadow: 0 3px 9px #0002, inset 0 1px var(--soft-line); z-index: 1; }
 .account-row { display: flex; align-items: center; min-height: var(--account-height); gap: 1px; padding: 4px 6px; }
 .account-row > .icon-button { width: 31px; }
 .account-row > .icon-button .icon { width: 17px; height: 17px; }
@@ -158,12 +160,23 @@ svg { display: block; }
 .reaction { padding: 1px 7px; border-radius: 6px; margin-top: 4px; background: #5865f233; border: 1px solid var(--accent); font-size: 12px; }
 .attachment { display: block; width: min(228px, 100%); margin-top: 7px; border-radius: 5px; overflow: hidden; }
 .proof { width: 100%; height: auto; }
-.thread-link { display: flex; align-items: center; gap: 8px; margin-top: 7px; padding: 7px 9px; min-height: 45px; min-width: min(211px,100%); max-width: 100%; background: var(--raised); border: 1px solid var(--line); border-radius: 6px; text-align: left; }
+.linked-message { display: flex; align-items: center; gap: 12px; margin-top: 9px; padding: 3px 6px 3px 12px; width: min(100%, 540px); border-left: 3px solid var(--icon); text-align: left; border-radius: 2px 7px 7px 2px; color: var(--muted); font-size: 13px; }
+.linked-message:hover { background: var(--selected); color: var(--text); }
+.linked-message .proof { width: 29%; flex: none; border-radius: 4px; }
+.linked-message strong { color: var(--strong); margin-right: 7px; }
+.linked-message span span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; margin-top: 3px; }
+.linked-message .next { width: 16px; }
+.thread-link { display: flex; position: relative; align-items: center; gap: 8px; margin-top: 8px; padding: 8px 10px; min-height: 44px; width: min(420px,100%); background: var(--raised); border: 1px solid var(--line); border-radius: 9px; text-align: left; }
+.thread-link::before { content: ''; position: absolute; width: 13px; height: 24px; left: -15px; top: -6px; border: solid var(--icon); opacity: .35; border-width: 0 0 2px 2px; border-bottom-left-radius: 8px; }
 .thread-link:hover { background: var(--selected); }
-.thread-link span { flex: 1 1 auto; min-width: 0; }
-.thread-link strong, .thread-link small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.thread-link strong { font-size: 13px; color: var(--strong); }
-.thread-link small { font-size: 11px; color: var(--muted); }
+.thread-summary { flex: 1; min-width: 0; }
+.thread-subject, .thread-latest { display: flex; gap: 7px; align-items: center; min-width: 0; }
+.thread-link strong, .thread-latest b, .thread-latest span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.thread-link strong { font-size: 14px; color: var(--strong); }
+.thread-link small { font-size: 12px; color: var(--muted); white-space: nowrap; }
+.thread-latest { margin-top: 4px; color: var(--muted); font-size: 13px; }
+.thread-latest .avatar { width: 17px; height: 17px; }
+.thread-latest b { color: var(--text); font-weight: 600; flex: 0 0 auto; max-width: 38%; }
 .thread-link .icon { color: var(--muted); width: 17px; height: 17px; }
 .thread-pane { flex: 0 0 clamp(340px, 38%, 460px); border-left: 1px solid var(--line); }
 .thread-bar > #close-thread { margin-left: auto; }
@@ -178,8 +191,10 @@ svg { display: block; }
 .dm-intro strong, .channel-intro strong { color: var(--strong); font-size: 23px; line-height: 1.2; }
 .dm-intro p, .channel-intro p { margin-top: 8px; }
 .channel-intro .icon { width: 49px; height: 49px; border-radius: 50%; background: var(--raised); padding: 11px; margin-bottom: 9px; }
-.compose { flex: 0 0 auto; margin: 0 16px 22px; background: var(--composer); border: 1px solid var(--line); border-radius: 8px; }
-.compose:focus-within { border-color: #ffffff24; }
+.compose { flex: 0 0 auto; margin: 0 16px 16px; background: linear-gradient(var(--soft-line),transparent), var(--composer); border: 1px solid var(--line); border-radius: 13px; box-shadow: inset 0 1px var(--soft-line), 0 2px 6px #0001; }
+.compose:focus-within { border-color: var(--focus); }
+.compose .send:enabled { background: var(--accent); color: white; border-radius: 9px; }
+.compose .send:enabled:hover { filter: brightness(1.12); }
 .compose-row { display: flex; align-items: flex-end; gap: 4px; padding: 4px 7px; }
 .compose textarea { flex: 1 1 auto; width: 0; min-width: 0; min-height: 37px; max-height: 132px; padding: 8px 7px; border-radius: 4px; color: var(--strong); background: transparent; border: 0; resize: none; line-height: 21px; }
 .compose textarea::placeholder { color: var(--muted); }

@@ -65,7 +65,7 @@ Name what an action changes. For a temporary change to one exposure, copy the ch
 
 ### 3. Adapt the working area in place
 
-For a new local HTML preview, [install the work area](library/README.md#adapt-a-working-area). Open the installed `meta.entry` or `meta.reference` in a browser. Perform the reference task before editing. Save a screenshot and [capture the regions under `Keep`](library/README.md#compare-the-rendered-work-area). Include the surrounding navigation and workspace, not only the central object. Record the original stylesheets in `DESIGN.md`. For an existing app, start with its current work area. To install one part, follow the [part installation steps](library/README.md#install-an-individual-part).
+For a new local HTML preview, run `node scripts/studio-find.mjs <operation>` from this skill directory. Select by the evidence and action, not the top search rank. [Install the work area](library/README.md#adapt-a-working-area) with `node scripts/studio-add.mjs <item> <destination>`. Use `--shadcn` for the cached local CLI. Open the printed Studio window URL for desktop work or the standalone entry for other hosts. Perform the reference task before editing. Save a screenshot and [capture the regions under `Keep`](library/README.md#compare-the-rendered-work-area), including navigation. Record the original stylesheets in `DESIGN.md`. For an existing app, start with its current work area. For one control, follow the [part installation steps](library/README.md#install-an-individual-part).
 
 Keep the shadcn registry and previews local. Never upload or publish the registry, Studio files, project files, or assets to a registry service. Use local item files with a cached CLI, or copy the source directly without the CLI.
 

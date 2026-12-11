@@ -12,7 +12,8 @@ const Board = (() => {
   const sample = Object.freeze({id:'bern-transfer',from:'Biel/Bienne',to:'3604 Thun, Zeltweg 10',start:'13:38',end:'14:56',duration:'1 h 18 min',changes:2,lines:['S3','IC 6','B 1'],date:'Today',fare:23.6});
   const stations = Object.freeze([sample.from,'Bern','Thun',sample.to,'Zürich HB','Basel SBB','Spiez','Brig']);
   const trips = new Map([[sample.id,sample]]);
-  const defaults = {location:false,notifications:false,account:false,halfFare:false,stepFree:false,theme:'light',payment:'none',confirm:true,biometric:false};
+  const root = document.documentElement;
+  const defaults = {location:false,notifications:false,account:false,halfFare:false,stepFree:false,theme:root.dataset.appearance || 'light',payment:'none',confirm:true,biometric:false};
   const state = {saved:new Set(),tickets:[],preferences:{...defaults},ride:null,sampleCompanionSaved:false};
   const roots = new Map();
   let active;
@@ -73,16 +74,26 @@ const Board = (() => {
     note('Sample receipt available in Tickets & Travelcards. No payment made.');
     return receipt;
   }
+  const appearance = new MutationObserver(() => {
+    defaults.theme = state.preferences.theme = root.dataset.appearance;
+    const control = root.querySelector('[data-profile-action="toggle:theme"]');
+    control?.setAttribute('aria-checked', String(defaults.theme === 'dark'));
+  });
+  appearance.observe(root, {attributes:true, attributeFilter:['data-appearance']});
+
   function setPreference(key,value) {
     if (!(key in defaults)) return;
     state.preferences[key]=value;
-    document.documentElement.dataset.theme=state.preferences.theme;
+    if (key === 'theme') {
+      root.dataset.appearance=value;
+      appearance.takeRecords();
+    }
   }
   function clearData() {
     if(state.ride) return false;
     state.saved.clear(); state.tickets.length=0;
     Object.assign(state.preferences,defaults);
-    document.documentElement.dataset.theme=defaults.theme;
+    setPreference('theme',defaults.theme);
     for(const item of roots.values()) item.el.dispatchEvent(new Event('board:clear'));
     note('Sample data cleared.');
     return true;

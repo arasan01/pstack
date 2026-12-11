@@ -119,7 +119,7 @@
       id: 'wayline.harbor-contrast', name: 'Harbor Contrast', version: '1.0.0', publisher: 'Wayline Tools',
       category: 'Themes', icon: 'harbor', ink: '#e5b781', enabled: false,
       description: 'Increase contrast in the editor and workbench edges.',
-      details: 'Applies a charcoal editor surface, brighter source text and stronger dividers. Disable Harbor Contrast to recover the previous appearance without changing your files or editor settings.',
+      details: 'Strengthens dividers and marks the active editor group with an amber edge in light and dark modes. Disable Harbor Contrast to restore the standard colors without changing your files or editor settings.',
       command: 'Harbor Contrast: Toggle Contrast',
       notes: '1.0.0 · Includes the Harbor Contrast workbench appearance.',
       run: () => setContrast(!workbench.classList.contains('ew-harbor-contrast')),

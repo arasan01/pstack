@@ -66,8 +66,7 @@ const RoomPerspective = (() => {
         }
       }
       const aspect=width/height;
-      const minimum=.62*clamp(1/(aspect*.36),.3,1);
-      fx=Math.min(.91/fitX,Math.max(.93/(fitY*aspect),minimum/fitX));
+      fx=Math.min(.91/fitX,.93/(fitY*aspect));
       fy=fx*aspect;
     }
     fx *= zoom; fy *= zoom;
@@ -299,6 +298,22 @@ const RoomPerspective = (() => {
         else if (opacity>0) trans.push(solid);
       }
       batch(opaque,gl.TRIANGLES);
+      const shadows=[];
+      for (const item of doc.entities) {
+        if (item.type!=='furniture' || item.visible===false) continue;
+        const floor=floorById.get(item.levelId);
+        if (!floor || c.origin[1]<=floor.elevation) continue;
+        const {x,y}=movedPosition(item,preview);
+        const cs=Math.cos(item.angle??0),sn=Math.sin(item.angle??0);
+        const spread=10+item.elevation*.22;
+        const opacity=.33/(1+item.elevation/45);
+        const tint=[.16,.09,.04];
+        const point=(u,v)=>[clamp(x+u*cs-v*sn,0,doc.bounds.w),floor.elevation+.5,clamp(y+u*sn+v*cs,0,doc.bounds.d)];
+        const center=point(0,0);
+        const corners=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([u,v])=>point(u*(item.w*.54+spread),v*(item.d*.54+spread)));
+        for (let i=0;i<4;i++) shadows.push(...center,...tint,opacity,...corners[i],...tint,0,...corners[(i+1)%4],...tint,0);
+      }
+      gl.depthMask(false); batch(shadows,gl.TRIANGLES); gl.depthMask(true);
       if (trans.length) {
         trans.sort((a,b) => dot(sub(b.center,a.center),c.forward));
         const transparent=[];
@@ -381,13 +396,17 @@ const RoomPerspective = (() => {
           `<button type="button" data-action="${direction}" aria-label="${label}" title="${label}">${glyph}</button>`).join('')}
       </div>
       <output class="rp-view-scope" id="rp-view-scope" aria-live="polite"></output>
-      <span class="rp-view-hint" id="rp-view-hint"></span>
+      <div class="rp-view-mode">
+        <span class="rp-view-hint" id="rp-view-hint"></span>
+        <button type="button" data-action="move" aria-pressed="false">Edit furniture</button>
+      </div>
       <div class="rp-view-unavailable" hidden>WebGL is unavailable. The plan and furniture list remain editable.</div>
       <dialog class="rp-view-sheet" aria-labelledby="rp-view-title"><form>
         <h2 id="rp-view-title"></h2><div class="rp-view-fields"></div>
         <footer>${button('Close','close')}<button type="submit" data-accept></button></footer>
       </form></dialog>`);
     const canvas=viewport.querySelector('.rp-view-canvas'), hint=viewport.querySelector('.rp-view-hint');
+    const editMode=viewport.querySelector('[data-action=move]');
     const viewScope=viewport.querySelector('.rp-view-scope');
     const dialog=viewport.querySelector('dialog'), form=dialog.querySelector('form');
     const fields=dialog.querySelector('.rp-view-fields'), accept=dialog.querySelector('[data-accept]');
@@ -484,16 +503,20 @@ const RoomPerspective = (() => {
       const mode=visit?'Virtual visit':'Aerial view';
       viewScope.hidden=!project;
       const label=project ? `${mode} — ${describeScope(project)}` : '';
+      if (project) viewport.style.setProperty('--view-north',`${(project.document.compass?.angle??0)-pose(project).yaw}rad`);
       if (viewScope.textContent!==label) viewScope.textContent=label;
       for (const [direction,label] of [['up',visit?'Walk forward':'Tilt down'],['down',visit?'Walk backward':'Tilt up']]) {
         const control=viewport.querySelector(`[data-action=${direction}]`);
         control.title=label;
         control.setAttribute('aria-label',label);
       }
-      canvas.dataset.editing=Boolean(project && isEditing());
+      const editing=Boolean(isEditing());
+      canvas.dataset.editing=editing;
+      editMode.hidden=!capability() || !store.preferences().editIn3d;
+      editMode.setAttribute('aria-pressed',String(editing));
       hint.hidden=!capability();
       hint.textContent=project && !hasDisplayedLevel(project) ? 'No visible level in this view'
-        : visit ? 'Arrows to walk and turn' : 'Drag to orbit';
+        : visit ? 'Arrows to walk and turn' : editing ? 'Drag background to orbit' : 'Drag to orbit';
       const count=project?.view.selection.length;
       canvas.setAttribute('aria-label',`3D view${item ? `, ${item.name} selected` :
         count ? `, ${count} ${count===1?'object':'objects'} selected` : ''}`);

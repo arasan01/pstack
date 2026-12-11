@@ -1,14 +1,14 @@
 :root {
   color-scheme: light;
   --surface: #f8f8fa;
-  --sidebar: #edebf1;
+  --sidebar: #f0eff4;
   --rail: #f2f0f5;
   --paper: #fff;
   --ink: #201d2a;
   --muted: #63606d;
   --line: #e3e0e7;
   --accent: #5e47ec;
-  --selected: #f2f1ff;
+  --selected: #ebe9ff;
   --focus: #5140cc;
   --rail-width: 46px;
   --sidebar-width: clamp(176px, 18.5cqi, 224px);
@@ -18,6 +18,66 @@
   font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   color: var(--ink);
   background: var(--surface);
+}
+
+:root[data-appearance="dark"] {
+  color-scheme: dark;
+  --surface: #202027;
+  --sidebar: #1c1b22;
+  --rail: #18171e;
+  --paper: #303039;
+  --ink: #f0eef5;
+  --muted: #bcb9c8;
+  --line: #464450;
+  --accent: #baafff;
+  --selected: #413961;
+  --focus: #c6bdff;
+  --hover: #ffffff10;
+  --action: #644ee0;
+  --warning: #ffda90;
+  --success: #9fe2b4;
+  --error: #ff9da9;
+  --hid-worklist-hover: #383740;
+  --hid-worklist-marker: var(--accent);
+  --hid-worklist-marked-background: #37324e;
+
+  #sq-sidebar { background: linear-gradient(115deg, #ffffff06, transparent 58%), var(--sidebar); box-shadow: inset -1px 0 var(--line); }
+  #sq-notice { background: #474058; }
+  mark { color: #272018; }
+  .sqn-dialog::backdrop, .sqc-dialog::backdrop, .sq-c-modal::backdrop { background: #09081299; }
+
+  .sqn-plus, .sqc-btn.primary, .sq-c-primary { background: var(--action); border-color: var(--action); }
+  .sq-c-primary:is(:hover, [aria-expanded=true]), .sqc-btn.primary:not(:disabled):hover { background: #5640cd; border-color: #5640cd; }
+  .sqn-rail-top .sqn-icon-button, .sqn-rail-bottom .sqn-icon-button { color: var(--muted); }
+  .sqn-rail-top .sqn-icon-button[aria-current="page"] { background: var(--paper); color: var(--accent); }
+  .sqn-rail-top [data-product="inbox"][aria-current="page"] svg { fill: var(--accent); stroke: var(--accent); }
+  .sqn-rail-top [data-product="inbox"][aria-current="page"] svg path { fill: var(--accent); }
+  .sqn-icon-button:is(:hover, [aria-expanded=true]), .sqn-side-item:hover,
+  .sqn-group:hover, .sqn-open-disclosure:is(:hover, :focus-visible), .sqn-chip:hover,
+  .sqc-btn.sqc-navitem:not([aria-current]):hover, .sqc-table tbody tr:hover td { background: var(--hover); }
+  .sqn-side-item[aria-current=page], .sqc-btn.sqc-navitem[aria-current], .sqn-chip[aria-pressed=true] { background: #ffffff1c; border-color: var(--line); }
+  .sqn-side-item[data-view^="inbox:"] .sqn-icon, .sqn-suggestion > .sqn-icon,
+  .sqn-row-owner, .sqn-empty button, .sqn-filters-more, .sqc-btn.sqc-link,
+  .sqc-day.today .sqc-day-label, .sq-c-mention { color: var(--accent); }
+  .sqn-side-item[data-view="work"] .sqn-icon, .sqn-side-item[data-view$="live-chat"] .sqn-icon,
+  .sqc-tool-rail .relationships { color: #82d9dd; }
+  .sqn-side-item[data-view$="billing"] .sqn-icon, .sqc-tool-rail .knowledge { color: var(--success); }
+  .sqn-row-company, .sqc-section h3 { color: #d6d3e2; }
+  .sqn-row-deadline, .sq-c-snoozed { color: var(--warning); }
+  .sqc-btn.danger, .sqc-error:not(:empty), .sqc-tool-rail .calendar,
+  .sq-c-editor-error, .sq-c-dialog-error { color: var(--error); }
+
+  .sqn-list-chips .sqn-chip, .sqn-bulk, .sqn-on, .sqn-search-filter[aria-pressed=true],
+  .sqn-view-results, .sqc-btn.sqc-event { background: var(--selected); border-color: #615488; color: #e1dbff; }
+  .sqn-empty button:hover, .sqn-filters-more:hover, .sqn-list-scroll .hid-worklist-list-row:active { background: var(--selected); }
+  .sqn-select-chip, .sqn-date-chip, .sqn-search-filter, .sqn-query-tokens button, .sqn-dialog kbd,
+  .sqc-search, .sqc-tools .sqc-filter, .sqc-browse-tools > select, .sqc-library { background: var(--hover); color: var(--ink); }
+  .sqn-row-tag, .sqc-category, .sqc-avatar.company, .sq-c-meta .sq-c-tag { background: #494755; color: #eeebf7; }
+  .sqn-row-tag[data-tone=green], .sq-c-meta .sq-c-tag-vip { background: #274b3a; color: var(--success); }
+  .sqn-row-tag[data-tone=warm], .sqc-warning, .sq-c-meta .sq-c-tag-urgent,
+  .sq-c-sheet .sq-c-blank { background: #584322; color: var(--warning); }
+  .sqc-avatar, .sq-c-avatar { background: #514671; color: #eee8ff; }
+  .sq-c-message .sq-c-avatar { background: #365469; color: #d9efff; }
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -51,7 +111,8 @@ mark { border-radius: 2px; padding-inline: 1px; color: inherit; background: #fff
   grid-area: sidebar;
   position: relative;
   z-index: 2;
-  background: var(--sidebar);
+  background: linear-gradient(115deg, #ffffff60, transparent 58%), var(--sidebar);
+  box-shadow: inset -1px 0 #fff8;
   border-right: 1px solid var(--line);
 }
 #sq-workspace {

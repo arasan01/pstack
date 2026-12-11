@@ -7,7 +7,7 @@ colors:
   chrome-ink: '#222226'
   primary: '#ffffff'
   paper-ink: '#242422'
-  find-fill: '#fcfcfdf7'
+  find-fill: '#fcfcfde0'
   match: '#fff1aa'
   active-match: '#ffce44'
   replaced: '#e9efdc'
@@ -60,6 +60,12 @@ components:
 
 # Margin Notes
 
+## Manuscript navigation
+
+Open the editable manuscript directly. File → Open switches manuscripts. Make the rain scene a two-ink street print, give the selected miniature a narrow registration edge and float Find over the opaque page on frosted glass.
+
+Navigate by thumbnail or keyboard, replace the second Rain, then undo. At 320 × 700 keep the reading aid and inline controls together without changing the page geometry.
+
 ## Overview
 
 **Preliminary.** Quiet Folio is the theme for the [Margin Notes workbench](experience/index.html). In the Interface Studio Launcher, choose **Document Editor**. Independent review of the complete experience is on hold.
@@ -67,6 +73,8 @@ components:
 Read and edit the document on the same white page. Use Comments & Changes to review a quote or tracked change. Use Find to select an occurrence of the current query. Print and export show a separate reading preview. The page remains the editing canvas and retains its selection by default.
 
 ## Colors
+
+Light uses pearl-gray tools. Dark uses charcoal for the navigator, inspector, review pane and Find. Keep the manuscript, thumbnails, search marks and printed pages on the same white stock in both appearances.
 
 Keep the paper opaque and give the chrome a subtle `#d5d5d8` border. On `.paper`, ordinary matches use pale yellow. The active match uses stronger yellow and a 2px `#a86a17` lower edge. The replaced word uses pale green and a 2px `#77904a` lower edge. Apply these marks to the manuscript itself rather than duplicating its text in an excerpt. Mark keyboard focus separately, as with the 2px `#cd843e` outline on `.find-field:focus-within`. See `@experience/workspace.css`.
 
@@ -82,7 +90,7 @@ At wide widths, Find floats at the bottom right of the writing area and is up to
 
 ## Elevation & Depth
 
-`.paper` casts `0 1px 5px #20202829`. The nonmodal `.find` has a nearly opaque `#fcfcfdf7` fill and, when floating, `0 8px 24px #0003, 0 1px 4px #0002` shadow. The compact inline Find row has no shadow. Keep the paper and its text marks opaque in both layouts.
+A short contact shadow defines the paper edge. The nonmodal `.find` blurs content directly underneath it; the compact inline row and reduced-transparency mode use opaque material. Keep the paper and its text marks opaque in both layouts. Compact documents start at **Fit Width**, with thumbnails above the sheet. Selecting a numeric zoom restores the side rail and the `.78` scale floor before magnification.
 
 ## Shapes
 

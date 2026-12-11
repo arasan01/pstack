@@ -8,12 +8,12 @@
     dnd: ['Do Not Disturb', 'You won’t receive desktop notifications.'],
     invisible: ['Invisible', 'You’ll appear offline, but can still use the app.'],
   };
-  const themes = { light: 'Light', ash: 'Ash', dark: 'Dark', onyx: 'Onyx', system: 'Sync with computer' };
+  const themes = { pearl: 'Pearl', light: 'Light', ash: 'Ash', dark: 'Dark', onyx: 'Onyx', system: 'Sync with computer' };
   const density = { compact: 'Compact', default: 'Default', spacious: 'Spacious' };
   const profileDefaults = { name: 'Jules Rowan', pronouns: '', about: 'Making things at Lantern Workshop.' };
   const defaults = {
     profile: profileDefaults, mode: 'online', customStatus: '', expires: 0,
-    theme: 'dark', density: 'default', compactChat: false, fontSize: 16, groupSpacing: 12,
+    theme: 'pearl', density: 'default', compactChat: false, fontSize: 16, groupSpacing: 12,
     highContrast: false, saturation: 100, reducedMotion: false,
     desktopNotifications: true, unreadBadge: true, messageSound: true, voiceSound: true,
     inputMode: 'activity', inputVolume: 100, outputVolume: 100,
@@ -158,7 +158,8 @@
 
   function apply() {
     const root = document.documentElement;
-    root.dataset.channelTheme = state.theme === 'system' ? (systemTheme.matches ? 'light' : 'dark') : state.theme;
+    if (state.theme === 'pearl') delete root.dataset.channelTheme;
+    else root.dataset.channelTheme = state.theme === 'system' ? (systemTheme.matches ? 'light' : 'dark') : state.theme;
     root.dataset.channelDensity = state.density;
     root.toggleAttribute('data-channel-compact-chat', state.compactChat);
     root.toggleAttribute('data-channel-contrast', state.highContrast);

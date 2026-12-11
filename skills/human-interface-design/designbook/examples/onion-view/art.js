@@ -376,8 +376,11 @@
     const previousSource = html('div', '', { id: 'previous-source' });
     const nextSource = html('div', '', { id: 'next-source' });
     const sourceList = group('h-art-onion-sources', previousSource, nextSource);
+    const contactSheet = group('h-art-contact-sheet');
+    contactSheet.setAttribute('aria-hidden', 'true');
+    let sheetScene, sheetFrames;
     const onionPanel = group('h-art-panel', labelled('Opacity', onionOpacity),
-      group('h-art-inline h-art-onion-mode', previousColor, mode, nextColor), extentRow, sourceList);
+      group('h-art-inline h-art-onion-mode', previousColor, mode, nextColor), extentRow, sourceList, contactSheet);
     sourceList.setAttribute('aria-live', 'polite');
 
     const palette = group('h-art-palette');
@@ -1082,11 +1085,31 @@
         syncField(extentInputs[0], onion.before);
         syncField(extentInputs[1], onion.after);
         const sources = onionSources();
+        const frames = `${stageName}:${layer?.id}:${frame}:${sources.map(source => source.frame).join(',')}`;
+        if (scene !== sheetScene || frames !== sheetFrames) {
+          sheetScene = scene;
+          sheetFrames = frames;
+          contactSheet.replaceChildren();
+          contactSheet.hidden = !sources.length;
+          for (const side of ['previous', 'next']) {
+            const strip = group('h-art-strip');
+            for (const source of sources) {
+              if (source.side !== side) continue;
+              const image = svg('svg', { viewBox: `0 0 ${scene.width} ${scene.height}` });
+              const art = drawArtwork(source.drawing, source.drawing.strokes);
+              if (!isDrawing()) art.setAttribute('transform', placement(layer, source.frame, source.drawing));
+              image.append(art);
+              strip.append(image);
+            }
+            contactSheet.append(strip);
+          }
+        }
         for (const [side, node, ink] of [['previous', previousSource, onion.prevColor], ['next', nextSource, onion.nextColor]]) {
           const list = sources.filter(source => source.side === side).map(source => `Fr ${source.frame} / ${source.drawing.name}`);
           node.style.setProperty('--swatch', ink);
-          const text = `${sourceNames[side]}: ${list.join(', ') || (!onion.enabled ? 'Off' : !isDrawing() && preview ? 'Render View' : '—')}`;
-          if (node.textContent !== text) node.textContent = text;
+          const value = list.join(', ') || (!onion.enabled ? 'Off' : !isDrawing() && preview ? 'Render View' : '—');
+          const label = `${sourceNames[side]}: `;
+          if (node.textContent !== label + value) node.replaceChildren(label, html('span', value));
         }
       }
       if (!colourPanel.hidden) {

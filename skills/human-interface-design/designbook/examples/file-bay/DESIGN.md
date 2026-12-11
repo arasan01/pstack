@@ -55,9 +55,17 @@ In [File Bay](full-app/index.html), inspect the source file before copying it. I
 
 The window shows one folder or set of search results at a time. If the destination already contains a file with the same name, the conflict sheet shows the existing destination file and incoming source file side by side. Each comparison row shows the same fact for both files.
 
+## Recording comparison
+
+Keep the folder tabs, sortable columns, and keyboard selection in `full-app/navigation.js` and `full-app/nav.css`. At 520 px, use Quick Look for the same playback controls.
+
+Show the recording’s peak envelope in Preview. Start on Project's six-second mix. Seek by pointer or keyboard, then compare it with Delivery's five-second mix. Keep the filename and duration with the preview, not the clipboard.
+
 ## Colors
 
-Keep dense file rows flat on a white workspace. Use a pale sheet and thin rules to separate the comparison from the selected file behind it. In the sheet, **Keep Both** alone has a blue button fill. **Stop** is neutral, and **Replace** uses red text without a red fill. The red label on **Replace** is separate from the inline validation message. Sheet buttons use a 2 px blue focus outline with a 1 px outer offset. A focused, selected `.fb-file` uses a 2 px white outline with a 3 px inset against its blue selection. See `:focus-visible` in [window styles](full-app/finder.css), `.fb-operation-buttons` in [operation styles](full-app/operations.css), and `.fb-file[aria-pressed='true']:focus-visible` in [navigation styles](full-app/nav.css#L187).
+Light uses white file rows and a pale sheet. Dark uses charcoal rows, a translucent slate sidebar and a lighter graphite sheet. Keep the same blue selection and preserve the original artwork, document paper and waveform in both appearances.
+
+Keep dense file rows flat. Use thin rules to separate the comparison from the selected file behind it. In the sheet, **Keep Both** alone has a blue button fill. **Stop** is neutral, and **Replace** uses red text without a red fill. The red label on **Replace** is separate from the inline validation message. Sheet buttons use a 2 px blue focus outline with a 1 px outer offset. A focused, selected `.fb-file` uses a 2 px white outline with a 3 px inset against its blue selection. See `:focus-visible` in [window styles](full-app/finder.css), `.fb-operation-buttons` in [operation styles](full-app/operations.css), and `.fb-file[aria-pressed='true']:focus-visible` in [navigation styles](full-app/nav.css#L187).
 
 ## Typography
 

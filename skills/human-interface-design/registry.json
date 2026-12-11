@@ -14,9 +14,12 @@
         {"path": "designbook/design-md.md", "type": "registry:file", "target": "studio/designbook/design-md.md"},
         {"path": "designbook/examples/index.html", "type": "registry:file", "target": "studio/designbook/examples/index.html"},
         {"path": "designbook/examples/mobile-shell/DESIGN.md", "type": "registry:file", "target": "studio/designbook/examples/mobile-shell/DESIGN.md"},
+        {"path": "designbook/examples/studio/app-appearance.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-appearance.js"},
         {"path": "designbook/examples/studio/app-bridge.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-bridge.js"},
         {"path": "designbook/examples/studio/desktop-chrome.css", "type": "registry:file", "target": "studio/designbook/examples/studio/desktop-chrome.css"},
         {"path": "designbook/examples/studio/desktop-shell.css", "type": "registry:file", "target": "studio/designbook/examples/studio/desktop-shell.css"},
+        {"path": "designbook/examples/studio/appearance.js", "type": "registry:file", "target": "studio/designbook/examples/studio/appearance.js"},
+        {"path": "designbook/examples/studio/appearance.css", "type": "registry:file", "target": "studio/designbook/examples/studio/appearance.css"},
         {"path": "designbook/examples/studio/desktop-shell.js", "type": "registry:file", "target": "studio/designbook/examples/studio/desktop-shell.js"},
         {"path": "designbook/examples/studio/focus-handoff.css", "type": "registry:file", "target": "studio/designbook/examples/studio/focus-handoff.css"},
         {"path": "designbook/examples/studio/fonts/dmsans-OFL.txt", "type": "registry:file", "target": "studio/designbook/examples/studio/fonts/dmsans-OFL.txt"},
@@ -50,6 +53,7 @@
         {"path": "designbook/examples/image-light/studio.css", "type": "registry:file", "target": "studio/designbook/examples/image-light/studio.css"},
         {"path": "designbook/examples/image-light/studio.js", "type": "registry:file", "target": "studio/designbook/examples/image-light/studio.js"},
         {"path": "designbook/examples/image-light/workspace.js", "type": "registry:file", "target": "studio/designbook/examples/image-light/workspace.js"},
+        {"path": "designbook/examples/studio/app-appearance.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-appearance.js"},
         {"path": "designbook/examples/studio/app-bridge.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-bridge.js"},
         {"path": "library/media/compare.css", "type": "registry:file", "target": "studio/library/media/compare.css"}
       ]
@@ -82,6 +86,7 @@
         {"path": "designbook/examples/cut-room/renderer.js", "type": "registry:file", "target": "studio/designbook/examples/cut-room/renderer.js"},
         {"path": "designbook/examples/cut-room/shell.css", "type": "registry:file", "target": "studio/designbook/examples/cut-room/shell.css"},
         {"path": "designbook/examples/cut-room/shell.js", "type": "registry:file", "target": "studio/designbook/examples/cut-room/shell.js"},
+        {"path": "designbook/examples/studio/app-appearance.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-appearance.js"},
         {"path": "designbook/examples/studio/app-bridge.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-bridge.js"},
         {"path": "library/media/timeline.css", "type": "registry:file", "target": "studio/library/media/timeline.css"}
       ]
@@ -107,6 +112,7 @@
         {"path": "designbook/examples/mix-booth/experience/library-preparation.css", "type": "registry:file", "target": "studio/designbook/examples/mix-booth/experience/library-preparation.css"},
         {"path": "designbook/examples/mix-booth/experience/library-preparation.js", "type": "registry:file", "target": "studio/designbook/examples/mix-booth/experience/library-preparation.js"},
         {"path": "designbook/examples/mix-booth/experience/playlist-file.js", "type": "registry:file", "target": "studio/designbook/examples/mix-booth/experience/playlist-file.js"},
+        {"path": "designbook/examples/studio/app-appearance.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-appearance.js"},
         {"path": "designbook/examples/studio/app-bridge.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-bridge.js"},
         {"path": "library/media/fader.css", "type": "registry:file", "target": "studio/library/media/fader.css"},
         {"path": "library/media/meter.css", "type": "registry:file", "target": "studio/library/media/meter.css"}
@@ -148,6 +154,7 @@
         {"path": "designbook/examples/beat-grid/experience/experience.css", "type": "registry:file", "target": "studio/designbook/examples/beat-grid/experience/experience.css"},
         {"path": "designbook/examples/beat-grid/experience/experience.js", "type": "registry:file", "target": "studio/designbook/examples/beat-grid/experience/experience.js"},
         {"path": "designbook/examples/beat-grid/experience/index.html", "type": "registry:file", "target": "studio/designbook/examples/beat-grid/experience/index.html"},
+        {"path": "designbook/examples/studio/app-appearance.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-appearance.js"},
         {"path": "designbook/examples/studio/app-bridge.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-bridge.js"},
         {"path": "library/media/timeline.css", "type": "registry:file", "target": "studio/library/media/timeline.css"}
       ]
@@ -174,6 +181,7 @@
         {"path": "designbook/examples/sketch-plane/experience/workspace.css", "type": "registry:file", "target": "studio/designbook/examples/sketch-plane/experience/workspace.css"},
         {"path": "designbook/examples/sketch-plane/experience/workspace.js", "type": "registry:file", "target": "studio/designbook/examples/sketch-plane/experience/workspace.js"},
         {"path": "designbook/examples/sketch-plane/geometry.js", "type": "registry:file", "target": "studio/designbook/examples/sketch-plane/geometry.js"},
+        {"path": "designbook/examples/studio/app-appearance.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-appearance.js"},
         {"path": "designbook/examples/studio/app-bridge.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-bridge.js"},
         {"path": "library/spatial/coordinate-viewport.css", "type": "registry:file", "target": "studio/library/spatial/coordinate-viewport.css"},
         {"path": "library/spatial/coordinate-viewport.js", "type": "registry:file", "target": "studio/library/spatial/coordinate-viewport.js"}
@@ -198,6 +206,7 @@
         {"path": "designbook/examples/room-plan/project-state.js", "type": "registry:file", "target": "studio/designbook/examples/room-plan/project-state.js"},
         {"path": "designbook/examples/room-plan/studio.css", "type": "registry:file", "target": "studio/designbook/examples/room-plan/studio.css"},
         {"path": "designbook/examples/room-plan/studio.js", "type": "registry:file", "target": "studio/designbook/examples/room-plan/studio.js"},
+        {"path": "designbook/examples/studio/app-appearance.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-appearance.js"},
         {"path": "designbook/examples/studio/app-bridge.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-bridge.js"},
         {"path": "library/spatial/coordinate-viewport.css", "type": "registry:file", "target": "studio/library/spatial/coordinate-viewport.css"},
         {"path": "library/spatial/coordinate-viewport.js", "type": "registry:file", "target": "studio/library/spatial/coordinate-viewport.js"}
@@ -227,6 +236,7 @@
         {"path": "designbook/examples/scene-tree/workspace-extension/index.html", "type": "registry:file", "target": "studio/designbook/examples/scene-tree/workspace-extension/index.html"},
         {"path": "designbook/examples/scene-tree/workspace-extension/shader.css", "type": "registry:file", "target": "studio/designbook/examples/scene-tree/workspace-extension/shader.css"},
         {"path": "designbook/examples/scene-tree/workspace-extension/shader.js", "type": "registry:file", "target": "studio/designbook/examples/scene-tree/workspace-extension/shader.js"},
+        {"path": "designbook/examples/studio/app-appearance.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-appearance.js"},
         {"path": "designbook/examples/studio/app-bridge.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-bridge.js"},
         {"path": "library/spatial/inspection-view.css", "type": "registry:file", "target": "studio/library/spatial/inspection-view.css"},
         {"path": "library/spatial/inspection-view.js", "type": "registry:file", "target": "studio/library/spatial/inspection-view.js"}
@@ -258,6 +268,7 @@
         {"path": "designbook/examples/margin-notes/experience/text.js", "type": "registry:file", "target": "studio/designbook/examples/margin-notes/experience/text.js"},
         {"path": "designbook/examples/margin-notes/experience/workspace.css", "type": "registry:file", "target": "studio/designbook/examples/margin-notes/experience/workspace.css"},
         {"path": "designbook/examples/margin-notes/experience/workspace.js", "type": "registry:file", "target": "studio/designbook/examples/margin-notes/experience/workspace.js"},
+        {"path": "designbook/examples/studio/app-appearance.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-appearance.js"},
         {"path": "designbook/examples/studio/app-bridge.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-bridge.js"},
         {"path": "library/workspace/navigation.css", "type": "registry:file", "target": "studio/library/workspace/navigation.css"}
       ]
@@ -277,6 +288,7 @@
         {"path": "designbook/examples/loom-card/experience/paper.js", "type": "registry:file", "target": "studio/designbook/examples/loom-card/experience/paper.js"},
         {"path": "designbook/examples/loom-card/experience/shell.js", "type": "registry:file", "target": "studio/designbook/examples/loom-card/experience/shell.js"},
         {"path": "designbook/examples/loom-card/experience/style.css", "type": "registry:file", "target": "studio/designbook/examples/loom-card/experience/style.css"},
+        {"path": "designbook/examples/studio/app-appearance.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-appearance.js"},
         {"path": "designbook/examples/studio/app-bridge.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-bridge.js"},
         {"path": "library/spatial/coordinate-viewport.css", "type": "registry:file", "target": "studio/library/spatial/coordinate-viewport.css"},
         {"path": "library/spatial/coordinate-viewport.js", "type": "registry:file", "target": "studio/library/spatial/coordinate-viewport.js"}
@@ -289,6 +301,7 @@
       "description": "Check out a story, fit it to an assigned layout frame, then check in the revision and produce reader and source proofs.",
       "meta": {"kind": "example", "entry": "studio/designbook/examples/type-proof/experience/index.html", "host": "desktop", "components": ["type-proof-story-checkout-and-check-in", "type-proof-fixed-frame-copyfit", "type-proof-editorial-changes-and-search", "type-proof-reader-and-source-proof-output", "type-proof-navigation-and-tabs"]},
       "files": [
+        {"path": "designbook/examples/studio/app-appearance.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-appearance.js"},
         {"path": "designbook/examples/studio/app-bridge.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-bridge.js"},
         {"path": "designbook/examples/type-proof/DESIGN.md", "type": "registry:file", "target": "studio/designbook/examples/type-proof/DESIGN.md"},
         {"path": "designbook/examples/type-proof/experience/app.js", "type": "registry:file", "target": "studio/designbook/examples/type-proof/experience/app.js"},
@@ -325,6 +338,7 @@
         {"path": "designbook/examples/fold-proof/experience/simulation.js", "type": "registry:file", "target": "studio/designbook/examples/fold-proof/experience/simulation.js"},
         {"path": "designbook/examples/fold-proof/experience/workbench.css", "type": "registry:file", "target": "studio/designbook/examples/fold-proof/experience/workbench.css"},
         {"path": "designbook/examples/fold-proof/experience/workbench.js", "type": "registry:file", "target": "studio/designbook/examples/fold-proof/experience/workbench.js"},
+        {"path": "designbook/examples/studio/app-appearance.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-appearance.js"},
         {"path": "designbook/examples/studio/app-bridge.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-bridge.js"},
         {"path": "library/spatial/comparison-drag.js", "type": "registry:file", "target": "studio/library/spatial/comparison-drag.js"}
       ]
@@ -349,6 +363,7 @@
         {"path": "designbook/examples/sprite-proof/shell.js", "type": "registry:file", "target": "studio/designbook/examples/sprite-proof/shell.js"},
         {"path": "designbook/examples/sprite-proof/sprite.css", "type": "registry:file", "target": "studio/designbook/examples/sprite-proof/sprite.css"},
         {"path": "designbook/examples/sprite-proof/tilemap.js", "type": "registry:file", "target": "studio/designbook/examples/sprite-proof/tilemap.js"},
+        {"path": "designbook/examples/studio/app-appearance.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-appearance.js"},
         {"path": "designbook/examples/studio/app-bridge.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-bridge.js"},
         {"path": "library/media/timeline.css", "type": "registry:file", "target": "studio/library/media/timeline.css"}
       ]
@@ -372,6 +387,7 @@
         {"path": "designbook/examples/onion-view/timing.css", "type": "registry:file", "target": "studio/designbook/examples/onion-view/timing.css"},
         {"path": "designbook/examples/onion-view/timing.js", "type": "registry:file", "target": "studio/designbook/examples/onion-view/timing.js"},
         {"path": "designbook/examples/onion-view/workspace.css", "type": "registry:file", "target": "studio/designbook/examples/onion-view/workspace.css"},
+        {"path": "designbook/examples/studio/app-appearance.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-appearance.js"},
         {"path": "designbook/examples/studio/app-bridge.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-bridge.js"},
         {"path": "library/media/timeline.css", "type": "registry:file", "target": "studio/library/media/timeline.css"}
       ]
@@ -383,6 +399,7 @@
       "description": "Measure rooms and openings, lay out tiles on floor and wall regions, compare start points by cut severity, and issue installation drawings.",
       "meta": {"kind": "example", "entry": "studio/designbook/examples/tile-course/experience/index.html", "host": "desktop", "components": ["tile-course-room-and-region-modeling", "tile-course-start-point-adjustment-and-cut-comparison", "tile-course-finish-and-detail-tools", "tile-course-installation-sheets-and-captures", "tile-course-navigation-and-tabs"]},
       "files": [
+        {"path": "designbook/examples/studio/app-appearance.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-appearance.js"},
         {"path": "designbook/examples/studio/app-bridge.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-bridge.js"},
         {"path": "designbook/examples/tile-course/DESIGN.md", "type": "registry:file", "target": "studio/designbook/examples/tile-course/DESIGN.md"},
         {"path": "designbook/examples/tile-course/experience/delivery.js", "type": "registry:file", "target": "studio/designbook/examples/tile-course/experience/delivery.js"},
@@ -425,6 +442,7 @@
         {"path": "designbook/examples/project-workspace/workspace-source-control.js", "type": "registry:file", "target": "studio/designbook/examples/project-workspace/workspace-source-control.js"},
         {"path": "designbook/examples/project-workspace/workspace.css", "type": "registry:file", "target": "studio/designbook/examples/project-workspace/workspace.css"},
         {"path": "designbook/examples/project-workspace/workspace.js", "type": "registry:file", "target": "studio/designbook/examples/project-workspace/workspace.js"},
+        {"path": "designbook/examples/studio/app-appearance.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-appearance.js"},
         {"path": "designbook/examples/studio/app-bridge.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-bridge.js"},
         {"path": "library/workspace/panes.css", "type": "registry:file", "target": "studio/library/workspace/panes.css"},
         {"path": "library/workspace/tabs.css", "type": "registry:file", "target": "studio/library/workspace/tabs.css"},
@@ -447,6 +465,7 @@
         {"path": "designbook/examples/cue-desk/experience/operations.js", "type": "registry:file", "target": "studio/designbook/examples/cue-desk/experience/operations.js"},
         {"path": "designbook/examples/cue-desk/experience/program-audio.js", "type": "registry:file", "target": "studio/designbook/examples/cue-desk/experience/program-audio.js"},
         {"path": "designbook/examples/cue-desk/experience/program-canvas.js", "type": "registry:file", "target": "studio/designbook/examples/cue-desk/experience/program-canvas.js"},
+        {"path": "designbook/examples/studio/app-appearance.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-appearance.js"},
         {"path": "designbook/examples/studio/app-bridge.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-bridge.js"},
         {"path": "library/media/fader.css", "type": "registry:file", "target": "studio/library/media/fader.css"},
         {"path": "library/media/meter.css", "type": "registry:file", "target": "studio/library/media/meter.css"}
@@ -478,6 +497,7 @@
         {"path": "designbook/examples/monitor-mix/experience/experience-speech.js", "type": "registry:file", "target": "studio/designbook/examples/monitor-mix/experience/experience-speech.js"},
         {"path": "designbook/examples/monitor-mix/experience/index.html", "type": "registry:file", "target": "studio/designbook/examples/monitor-mix/experience/index.html"},
         {"path": "designbook/examples/monitor-mix/experience/project.js", "type": "registry:file", "target": "studio/designbook/examples/monitor-mix/experience/project.js"},
+        {"path": "designbook/examples/studio/app-appearance.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-appearance.js"},
         {"path": "designbook/examples/studio/app-bridge.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-bridge.js"},
         {"path": "library/media/fader.css", "type": "registry:file", "target": "studio/library/media/fader.css"},
         {"path": "library/media/meter.css", "type": "registry:file", "target": "studio/library/media/meter.css"}
@@ -519,6 +539,7 @@
         {"path": "designbook/examples/orbit-tv/full-app/settings.css", "type": "registry:file", "target": "studio/designbook/examples/orbit-tv/full-app/settings.css"},
         {"path": "designbook/examples/orbit-tv/full-app/settings.js", "type": "registry:file", "target": "studio/designbook/examples/orbit-tv/full-app/settings.js"},
         {"path": "designbook/examples/orbit-tv/full-app/shell.js", "type": "registry:file", "target": "studio/designbook/examples/orbit-tv/full-app/shell.js"},
+        {"path": "designbook/examples/studio/app-appearance.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-appearance.js"},
         {"path": "designbook/examples/studio/app-bridge.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-bridge.js"},
         {"path": "library/media/tv-shelf.css", "type": "registry:file", "target": "studio/library/media/tv-shelf.css"},
         {"path": "library/media/tv-shelf.js", "type": "registry:file", "target": "studio/library/media/tv-shelf.js"}
@@ -541,6 +562,7 @@
         {"path": "designbook/examples/file-bay/full-app/navigation.js", "type": "registry:file", "target": "studio/designbook/examples/file-bay/full-app/navigation.js"},
         {"path": "designbook/examples/file-bay/full-app/objects.js", "type": "registry:file", "target": "studio/designbook/examples/file-bay/full-app/objects.js"},
         {"path": "designbook/examples/file-bay/full-app/operations.css", "type": "registry:file", "target": "studio/designbook/examples/file-bay/full-app/operations.css"},
+        {"path": "designbook/examples/studio/app-appearance.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-appearance.js"},
         {"path": "designbook/examples/studio/app-bridge.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-bridge.js"},
         {"path": "library/workspace/panes.js", "type": "registry:file", "target": "studio/library/workspace/panes.js"},
         {"path": "library/workspace/toolbar.css", "type": "registry:file", "target": "studio/library/workspace/toolbar.css"}
@@ -564,6 +586,7 @@
         {"path": "designbook/examples/service-queue/experience/navigation.css", "type": "registry:file", "target": "studio/designbook/examples/service-queue/experience/navigation.css"},
         {"path": "designbook/examples/service-queue/experience/navigation.js", "type": "registry:file", "target": "studio/designbook/examples/service-queue/experience/navigation.js"},
         {"path": "designbook/examples/service-queue/experience/shell.css", "type": "registry:file", "target": "studio/designbook/examples/service-queue/experience/shell.css"},
+        {"path": "designbook/examples/studio/app-appearance.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-appearance.js"},
         {"path": "designbook/examples/studio/app-bridge.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-bridge.js"},
         {"path": "library/records/worklists.css", "type": "registry:file", "target": "studio/library/records/worklists.css"}
       ]
@@ -587,6 +610,7 @@
         {"path": "designbook/examples/seat-plan/experience/venue-hall.js", "type": "registry:file", "target": "studio/designbook/examples/seat-plan/experience/venue-hall.js"},
         {"path": "designbook/examples/seat-plan/experience/venue-workspace.css", "type": "registry:file", "target": "studio/designbook/examples/seat-plan/experience/venue-workspace.css"},
         {"path": "designbook/examples/seat-plan/experience/venue-workspace.js", "type": "registry:file", "target": "studio/designbook/examples/seat-plan/experience/venue-workspace.js"},
+        {"path": "designbook/examples/studio/app-appearance.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-appearance.js"},
         {"path": "designbook/examples/studio/app-bridge.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-bridge.js"},
         {"path": "library/spatial/inspection-view.css", "type": "registry:file", "target": "studio/library/spatial/inspection-view.css"},
         {"path": "library/spatial/inspection-view.js", "type": "registry:file", "target": "studio/library/spatial/inspection-view.js"}
@@ -612,6 +636,7 @@
         {"path": "designbook/examples/pick-face/experience/warehouse-ledger.js", "type": "registry:file", "target": "studio/designbook/examples/pick-face/experience/warehouse-ledger.js"},
         {"path": "designbook/examples/pick-face/experience/warehouse-stock.css", "type": "registry:file", "target": "studio/designbook/examples/pick-face/experience/warehouse-stock.css"},
         {"path": "designbook/examples/pick-face/experience/warehouse-stock.js", "type": "registry:file", "target": "studio/designbook/examples/pick-face/experience/warehouse-stock.js"},
+        {"path": "designbook/examples/studio/app-appearance.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-appearance.js"},
         {"path": "designbook/examples/studio/app-bridge.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-bridge.js"},
         {"path": "library/records/worklists.css", "type": "registry:file", "target": "studio/library/records/worklists.css"}
       ]
@@ -630,6 +655,7 @@
         {"path": "designbook/examples/map-layers/full-app/reader-controls.js", "type": "registry:file", "target": "studio/designbook/examples/map-layers/full-app/reader-controls.js"},
         {"path": "designbook/examples/map-layers/full-app/reader.css", "type": "registry:file", "target": "studio/designbook/examples/map-layers/full-app/reader.css"},
         {"path": "designbook/examples/map-layers/full-app/reader.js", "type": "registry:file", "target": "studio/designbook/examples/map-layers/full-app/reader.js"},
+        {"path": "designbook/examples/studio/app-appearance.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-appearance.js"},
         {"path": "designbook/examples/studio/app-bridge.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-bridge.js"},
         {"path": "library/spatial/comparison-reveal.css", "type": "registry:file", "target": "studio/library/spatial/comparison-reveal.css"},
         {"path": "library/spatial/comparison-reveal.js", "type": "registry:file", "target": "studio/library/spatial/comparison-reveal.js"}
@@ -666,6 +692,7 @@
         {"path": "designbook/examples/condition-map/experience/report.css", "type": "registry:file", "target": "studio/designbook/examples/condition-map/experience/report.css"},
         {"path": "designbook/examples/condition-map/experience/report.js", "type": "registry:file", "target": "studio/designbook/examples/condition-map/experience/report.js"},
         {"path": "designbook/examples/condition-map/experience/reports-state.js", "type": "registry:file", "target": "studio/designbook/examples/condition-map/experience/reports-state.js"},
+        {"path": "designbook/examples/studio/app-appearance.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-appearance.js"},
         {"path": "designbook/examples/studio/app-bridge.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-bridge.js"},
         {"path": "library/spatial/comparison-marks.css", "type": "registry:file", "target": "studio/library/spatial/comparison-marks.css"},
         {"path": "library/spatial/comparison-marks.js", "type": "registry:file", "target": "studio/library/spatial/comparison-marks.js"}
@@ -691,6 +718,7 @@
         {"path": "designbook/examples/cashbook/experience/model.js", "type": "registry:file", "target": "studio/designbook/examples/cashbook/experience/model.js"},
         {"path": "designbook/examples/cashbook/experience/trade.css", "type": "registry:file", "target": "studio/designbook/examples/cashbook/experience/trade.css"},
         {"path": "designbook/examples/cashbook/experience/trade.js", "type": "registry:file", "target": "studio/designbook/examples/cashbook/experience/trade.js"},
+        {"path": "designbook/examples/studio/app-appearance.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-appearance.js"},
         {"path": "designbook/examples/studio/app-bridge.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-bridge.js"},
         {"path": "library/records/worklists.css", "type": "registry:file", "target": "studio/library/records/worklists.css"}
       ]
@@ -724,6 +752,7 @@
         {"path": "designbook/examples/cohort-lens/experience/project.js", "type": "registry:file", "target": "studio/designbook/examples/cohort-lens/experience/project.js"},
         {"path": "designbook/examples/cohort-lens/experience/reports.css", "type": "registry:file", "target": "studio/designbook/examples/cohort-lens/experience/reports.css"},
         {"path": "designbook/examples/cohort-lens/experience/reports.js", "type": "registry:file", "target": "studio/designbook/examples/cohort-lens/experience/reports.js"},
+        {"path": "designbook/examples/studio/app-appearance.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-appearance.js"},
         {"path": "designbook/examples/studio/app-bridge.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-bridge.js"},
         {"path": "library/records/aligned-data.css", "type": "registry:file", "target": "studio/library/records/aligned-data.css"}
       ]
@@ -746,6 +775,7 @@
         {"path": "designbook/examples/cell-book/experience/studio.js", "type": "registry:file", "target": "studio/designbook/examples/cell-book/experience/studio.js"},
         {"path": "designbook/examples/cell-book/experience/workareas.css", "type": "registry:file", "target": "studio/designbook/examples/cell-book/experience/workareas.css"},
         {"path": "designbook/examples/cell-book/experience/workareas.js", "type": "registry:file", "target": "studio/designbook/examples/cell-book/experience/workareas.js"},
+        {"path": "designbook/examples/studio/app-appearance.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-appearance.js"},
         {"path": "designbook/examples/studio/app-bridge.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-bridge.js"},
         {"path": "library/records/aligned-data.css", "type": "registry:file", "target": "studio/library/records/aligned-data.css"}
       ]
@@ -773,6 +803,7 @@
         {"path": "designbook/examples/receipt-library/experience/settings.css", "type": "registry:file", "target": "studio/designbook/examples/receipt-library/experience/settings.css"},
         {"path": "designbook/examples/receipt-library/experience/settings.js", "type": "registry:file", "target": "studio/designbook/examples/receipt-library/experience/settings.js"},
         {"path": "designbook/examples/receipt-library/experience/shell.css", "type": "registry:file", "target": "studio/designbook/examples/receipt-library/experience/shell.css"},
+        {"path": "designbook/examples/studio/app-appearance.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-appearance.js"},
         {"path": "designbook/examples/studio/app-bridge.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-bridge.js"},
         {"path": "library/records/evidence.css", "type": "registry:file", "target": "studio/library/records/evidence.css"}
       ]
@@ -796,6 +827,7 @@
         {"path": "designbook/examples/connection-board/full-app/shell.js", "type": "registry:file", "target": "studio/designbook/examples/connection-board/full-app/shell.js"},
         {"path": "designbook/examples/connection-board/full-app/trips.css", "type": "registry:file", "target": "studio/designbook/examples/connection-board/full-app/trips.css"},
         {"path": "designbook/examples/connection-board/full-app/trips.js", "type": "registry:file", "target": "studio/designbook/examples/connection-board/full-app/trips.js"},
+        {"path": "designbook/examples/studio/app-appearance.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-appearance.js"},
         {"path": "designbook/examples/studio/app-bridge.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-bridge.js"},
         {"path": "library/workspace/toolbar.css", "type": "registry:file", "target": "studio/library/workspace/toolbar.css"}
       ]
@@ -818,6 +850,7 @@
         {"path": "designbook/examples/gauge-bench/experience/tactile.js", "type": "registry:file", "target": "studio/designbook/examples/gauge-bench/experience/tactile.js"},
         {"path": "designbook/examples/gauge-bench/experience/workbench.css", "type": "registry:file", "target": "studio/designbook/examples/gauge-bench/experience/workbench.css"},
         {"path": "designbook/examples/gauge-bench/experience/workbench.js", "type": "registry:file", "target": "studio/designbook/examples/gauge-bench/experience/workbench.js"},
+        {"path": "designbook/examples/studio/app-appearance.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-appearance.js"},
         {"path": "designbook/examples/studio/app-bridge.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-bridge.js"},
         {"path": "library/spatial/inspection-view.css", "type": "registry:file", "target": "studio/library/spatial/inspection-view.css"},
         {"path": "library/spatial/inspection-view.js", "type": "registry:file", "target": "studio/library/spatial/inspection-view.js"}
@@ -830,6 +863,7 @@
       "description": "Edit and synchronize subtitle cues against picture and sound. Use it for frame-accurate timing, bulk quality checks, translation alignment, or caption file conversion.",
       "meta": {"kind": "example", "entry": "studio/designbook/examples/subtitle-fit/index.html", "host": "desktop", "components": ["subtitle-fit-cue-editor-synchronized-with-media", "subtitle-fit-retiming-and-quality-checks", "subtitle-fit-caption-formats-and-batch-conversion", "subtitle-fit-translation-and-version-comparison", "subtitle-fit-navigation-and-tabs", "subtitle-fit-module-footage", "subtitle-fit-module-subtitle"]},
       "files": [
+        {"path": "designbook/examples/studio/app-appearance.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-appearance.js"},
         {"path": "designbook/examples/studio/app-bridge.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-bridge.js"},
         {"path": "designbook/examples/subtitle-fit/DESIGN.md", "type": "registry:file", "target": "studio/designbook/examples/subtitle-fit/DESIGN.md"},
         {"path": "designbook/examples/subtitle-fit/commands.js", "type": "registry:file", "target": "studio/designbook/examples/subtitle-fit/commands.js"},
@@ -867,6 +901,7 @@
         {"path": "designbook/examples/shelf-plan/experience/products.js", "type": "registry:file", "target": "studio/designbook/examples/shelf-plan/experience/products.js"},
         {"path": "designbook/examples/shelf-plan/experience/stores.css", "type": "registry:file", "target": "studio/designbook/examples/shelf-plan/experience/stores.css"},
         {"path": "designbook/examples/shelf-plan/experience/stores.js", "type": "registry:file", "target": "studio/designbook/examples/shelf-plan/experience/stores.js"},
+        {"path": "designbook/examples/studio/app-appearance.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-appearance.js"},
         {"path": "designbook/examples/studio/app-bridge.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-bridge.js"},
         {"path": "library/spatial/coordinate-viewport.css", "type": "registry:file", "target": "studio/library/spatial/coordinate-viewport.css"},
         {"path": "library/spatial/coordinate-viewport.js", "type": "registry:file", "target": "studio/library/spatial/coordinate-viewport.js"}
@@ -912,6 +947,7 @@
         {"path": "designbook/examples/channel-chat/experience/server-spaces.css", "type": "registry:file", "target": "studio/designbook/examples/channel-chat/experience/server-spaces.css"},
         {"path": "designbook/examples/channel-chat/experience/server-spaces.js", "type": "registry:file", "target": "studio/designbook/examples/channel-chat/experience/server-spaces.js"},
         {"path": "designbook/examples/channel-chat/experience/studio.js", "type": "registry:file", "target": "studio/designbook/examples/channel-chat/experience/studio.js"},
+        {"path": "designbook/examples/studio/app-appearance.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-appearance.js"},
         {"path": "designbook/examples/studio/app-bridge.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-bridge.js"},
         {"path": "library/workspace/navigation.css", "type": "registry:file", "target": "studio/library/workspace/navigation.css"},
         {"path": "library/workspace/panes.js", "type": "registry:file", "target": "studio/library/workspace/panes.js"}
@@ -946,6 +982,7 @@
         {"path": "designbook/examples/editor-workspace/workbench.js", "type": "registry:file", "target": "studio/designbook/examples/editor-workspace/workbench.js"},
         {"path": "designbook/examples/editor-workspace/workspace.css", "type": "registry:file", "target": "studio/designbook/examples/editor-workspace/workspace.css"},
         {"path": "designbook/examples/editor-workspace/workspace.js", "type": "registry:file", "target": "studio/designbook/examples/editor-workspace/workspace.js"},
+        {"path": "designbook/examples/studio/app-appearance.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-appearance.js"},
         {"path": "designbook/examples/studio/app-bridge.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-bridge.js"},
         {"path": "library/workspace/panes.css", "type": "registry:file", "target": "studio/library/workspace/panes.css"},
         {"path": "library/workspace/panes.js", "type": "registry:file", "target": "studio/library/workspace/panes.js"},
@@ -1072,6 +1109,9 @@
       "description": "Move, resize, maximize, and restore a desktop window. Pass the title and entry to the shared host.",
       "meta": {"kind": "primitive", "source": ["library/workspace/index.html#studio-app", "library/workspace/index.html#window"]},
       "files": [
+        {"path": "library/workspace/host/preview.html", "type": "registry:file", "target": "studio/library/workspace/host/preview.html"},
+        {"path": "designbook/examples/studio/appearance.js", "type": "registry:file", "target": "studio/designbook/examples/studio/appearance.js"},
+        {"path": "designbook/examples/studio/appearance.css", "type": "registry:file", "target": "studio/designbook/examples/studio/appearance.css"},
         {"path": "library/workspace/host/host.css", "type": "registry:file", "target": "studio/library/workspace/host/host.css"},
         {"path": "library/workspace/host/host.js", "type": "registry:file", "target": "studio/library/workspace/host/host.js"},
         {"path": "library/workspace/host/window.css", "type": "registry:file", "target": "studio/library/workspace/host/window.css"},
@@ -1249,12 +1289,16 @@
       "type": "registry:item",
       "title": "Studio launcher and shelf",
       "description": "Search the app directory, open a work window, and restore focus from the shelf.",
-      "meta": {"kind": "component", "example": "interface-studio", "source": ["designbook/examples/index.html#directory", "designbook/examples/studio/desktop-shell.js", "designbook/examples/studio/object-marks.js"]},
+      "meta": {"kind": "component", "example": "interface-studio", "reference": "studio/designbook/examples/index.html", "source": ["designbook/examples/index.html#directory", "designbook/examples/studio/desktop-shell.js", "designbook/examples/studio/object-marks.js"]},
+      "registryDependencies": ["./interface-studio.json"],
       "files": [
         {"path": "designbook/examples/index.html", "type": "registry:file", "target": "studio/designbook/examples/index.html"},
+        {"path": "designbook/examples/studio/app-appearance.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-appearance.js"},
         {"path": "designbook/examples/studio/app-bridge.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-bridge.js"},
         {"path": "designbook/examples/studio/desktop-chrome.css", "type": "registry:file", "target": "studio/designbook/examples/studio/desktop-chrome.css"},
         {"path": "designbook/examples/studio/desktop-shell.css", "type": "registry:file", "target": "studio/designbook/examples/studio/desktop-shell.css"},
+        {"path": "designbook/examples/studio/appearance.js", "type": "registry:file", "target": "studio/designbook/examples/studio/appearance.js"},
+        {"path": "designbook/examples/studio/appearance.css", "type": "registry:file", "target": "studio/designbook/examples/studio/appearance.css"},
         {"path": "designbook/examples/studio/desktop-shell.js", "type": "registry:file", "target": "studio/designbook/examples/studio/desktop-shell.js"},
         {"path": "designbook/examples/studio/focus-handoff.css", "type": "registry:file", "target": "studio/designbook/examples/studio/focus-handoff.css"},
         {"path": "designbook/examples/studio/home-layout.css", "type": "registry:file", "target": "studio/designbook/examples/studio/home-layout.css"},
@@ -1270,13 +1314,17 @@
       "type": "registry:item",
       "title": "Studio mobile Home",
       "description": "Arrange and launch apps from Home and its Dock. Switch between open apps without replacing the embedded document.",
-      "meta": {"kind": "component", "example": "interface-studio", "source": ["designbook/examples/mobile-shell/DESIGN.md", "designbook/examples/index.html", "designbook/examples/studio/home-layout.js", "designbook/examples/studio/desktop-shell.js"]},
+      "meta": {"kind": "component", "example": "interface-studio", "reference": "studio/designbook/examples/index.html", "source": ["designbook/examples/mobile-shell/DESIGN.md", "designbook/examples/index.html", "designbook/examples/studio/home-layout.js", "designbook/examples/studio/desktop-shell.js"]},
+      "registryDependencies": ["./interface-studio.json"],
       "files": [
         {"path": "designbook/examples/index.html", "type": "registry:file", "target": "studio/designbook/examples/index.html"},
         {"path": "designbook/examples/mobile-shell/DESIGN.md", "type": "registry:file", "target": "studio/designbook/examples/mobile-shell/DESIGN.md"},
+        {"path": "designbook/examples/studio/app-appearance.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-appearance.js"},
         {"path": "designbook/examples/studio/app-bridge.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-bridge.js"},
         {"path": "designbook/examples/studio/desktop-chrome.css", "type": "registry:file", "target": "studio/designbook/examples/studio/desktop-chrome.css"},
         {"path": "designbook/examples/studio/desktop-shell.css", "type": "registry:file", "target": "studio/designbook/examples/studio/desktop-shell.css"},
+        {"path": "designbook/examples/studio/appearance.js", "type": "registry:file", "target": "studio/designbook/examples/studio/appearance.js"},
+        {"path": "designbook/examples/studio/appearance.css", "type": "registry:file", "target": "studio/designbook/examples/studio/appearance.css"},
         {"path": "designbook/examples/studio/desktop-shell.js", "type": "registry:file", "target": "studio/designbook/examples/studio/desktop-shell.js"},
         {"path": "designbook/examples/studio/focus-handoff.css", "type": "registry:file", "target": "studio/designbook/examples/studio/focus-handoff.css"},
         {"path": "designbook/examples/studio/home-layout.css", "type": "registry:file", "target": "studio/designbook/examples/studio/home-layout.css"},
@@ -1292,9 +1340,13 @@
       "type": "registry:item",
       "title": "Studio work focus bridge",
       "description": "Keep the current editor target when a window is resized, moved, or resumed. Send focus back to the app without editing its state.",
-      "meta": {"kind": "component", "example": "interface-studio", "source": ["designbook/examples/studio/app-bridge.js", "designbook/examples/studio/desktop-shell.js"]},
+      "meta": {"kind": "component", "example": "interface-studio", "reference": "studio/designbook/examples/index.html", "source": ["designbook/examples/studio/app-bridge.js", "designbook/examples/studio/desktop-shell.js"]},
+      "registryDependencies": ["./interface-studio.json"],
       "files": [
+        {"path": "designbook/examples/studio/app-appearance.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-appearance.js"},
         {"path": "designbook/examples/studio/app-bridge.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-bridge.js"},
+        {"path": "designbook/examples/studio/appearance.js", "type": "registry:file", "target": "studio/designbook/examples/studio/appearance.js"},
+        {"path": "designbook/examples/studio/appearance.css", "type": "registry:file", "target": "studio/designbook/examples/studio/appearance.css"},
         {"path": "designbook/examples/studio/desktop-shell.js", "type": "registry:file", "target": "studio/designbook/examples/studio/desktop-shell.js"},
         {"path": "designbook/examples/studio/focus-handoff.css", "type": "registry:file", "target": "studio/designbook/examples/studio/focus-handoff.css"}
       ]
@@ -2163,6 +2215,7 @@
         {"path": "designbook/examples/margin-notes/experience/review-ui.js", "type": "registry:file", "target": "studio/designbook/examples/margin-notes/experience/review-ui.js"},
         {"path": "designbook/examples/margin-notes/experience/workspace.css", "type": "registry:file", "target": "studio/designbook/examples/margin-notes/experience/workspace.css"},
         {"path": "designbook/examples/margin-notes/experience/workspace.js", "type": "registry:file", "target": "studio/designbook/examples/margin-notes/experience/workspace.js"},
+        {"path": "designbook/examples/studio/app-appearance.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-appearance.js"},
         {"path": "designbook/examples/studio/app-bridge.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-bridge.js"}
       ]
     },
@@ -2371,6 +2424,7 @@
       "meta": {"kind": "component", "example": "type-proof", "source": ["designbook/examples/type-proof/experience/app.js", "designbook/examples/type-proof/experience/index.html:32-61", "designbook/examples/type-proof/experience/workspace.css"], "host": "desktop", "reference": "studio/designbook/examples/type-proof/experience/index.html"},
       "registryDependencies": ["./type-proof.json"],
       "files": [
+        {"path": "designbook/examples/studio/app-appearance.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-appearance.js"},
         {"path": "designbook/examples/studio/app-bridge.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-bridge.js"},
         {"path": "designbook/examples/type-proof/experience/app.js", "type": "registry:file", "target": "studio/designbook/examples/type-proof/experience/app.js"},
         {"path": "designbook/examples/type-proof/experience/index.html", "type": "registry:file", "target": "studio/designbook/examples/type-proof/experience/index.html"},
@@ -2464,6 +2518,7 @@
         {"path": "designbook/examples/fold-proof/experience/index.html", "type": "registry:file", "target": "studio/designbook/examples/fold-proof/experience/index.html"},
         {"path": "designbook/examples/fold-proof/experience/workbench.css", "type": "registry:file", "target": "studio/designbook/examples/fold-proof/experience/workbench.css"},
         {"path": "designbook/examples/fold-proof/experience/workbench.js", "type": "registry:file", "target": "studio/designbook/examples/fold-proof/experience/workbench.js"},
+        {"path": "designbook/examples/studio/app-appearance.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-appearance.js"},
         {"path": "designbook/examples/studio/app-bridge.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-bridge.js"}
       ]
     },
@@ -3084,6 +3139,7 @@
         {"path": "designbook/examples/orbit-tv/full-app/media/shorelines-cover.svg", "type": "registry:file", "target": "studio/designbook/examples/orbit-tv/full-app/media/shorelines-cover.svg"},
         {"path": "designbook/examples/orbit-tv/full-app/media/switchyard-cover.svg", "type": "registry:file", "target": "studio/designbook/examples/orbit-tv/full-app/media/switchyard-cover.svg"},
         {"path": "designbook/examples/orbit-tv/full-app/model.js", "type": "registry:file", "target": "studio/designbook/examples/orbit-tv/full-app/model.js"},
+        {"path": "designbook/examples/studio/app-appearance.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-appearance.js"},
         {"path": "designbook/examples/studio/app-bridge.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-bridge.js"}
       ]
     },
@@ -3396,6 +3452,7 @@
         {"path": "designbook/examples/file-bay/full-app/index.html", "type": "registry:file", "target": "studio/designbook/examples/file-bay/full-app/index.html"},
         {"path": "designbook/examples/file-bay/full-app/objects.js", "type": "registry:file", "target": "studio/designbook/examples/file-bay/full-app/objects.js"},
         {"path": "designbook/examples/file-bay/full-app/operations.css", "type": "registry:file", "target": "studio/designbook/examples/file-bay/full-app/operations.css"},
+        {"path": "designbook/examples/studio/app-appearance.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-appearance.js"},
         {"path": "designbook/examples/studio/app-bridge.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-bridge.js"}
       ]
     },
@@ -3412,6 +3469,7 @@
         {"path": "designbook/examples/file-bay/full-app/index.html", "type": "registry:file", "target": "studio/designbook/examples/file-bay/full-app/index.html"},
         {"path": "designbook/examples/file-bay/full-app/nav.css", "type": "registry:file", "target": "studio/designbook/examples/file-bay/full-app/nav.css"},
         {"path": "designbook/examples/file-bay/full-app/navigation.js", "type": "registry:file", "target": "studio/designbook/examples/file-bay/full-app/navigation.js"},
+        {"path": "designbook/examples/studio/app-appearance.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-appearance.js"},
         {"path": "designbook/examples/studio/app-bridge.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-bridge.js"}
       ]
     },
@@ -3480,6 +3538,7 @@
         {"path": "designbook/examples/service-queue/experience/navigation.css", "type": "registry:file", "target": "studio/designbook/examples/service-queue/experience/navigation.css"},
         {"path": "designbook/examples/service-queue/experience/navigation.js", "type": "registry:file", "target": "studio/designbook/examples/service-queue/experience/navigation.js"},
         {"path": "designbook/examples/service-queue/experience/shell.css", "type": "registry:file", "target": "studio/designbook/examples/service-queue/experience/shell.css"},
+        {"path": "designbook/examples/studio/app-appearance.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-appearance.js"},
         {"path": "designbook/examples/studio/app-bridge.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-bridge.js"}
       ]
     },
@@ -3966,6 +4025,7 @@
       "files": [
         {"path": "designbook/examples/cashbook/experience/app.js", "type": "registry:file", "target": "studio/designbook/examples/cashbook/experience/app.js"},
         {"path": "designbook/examples/cashbook/experience/index.html", "type": "registry:file", "target": "studio/designbook/examples/cashbook/experience/index.html"},
+        {"path": "designbook/examples/studio/app-appearance.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-appearance.js"},
         {"path": "designbook/examples/studio/app-bridge.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-bridge.js"}
       ]
     },
@@ -4107,6 +4167,7 @@
       "files": [
         {"path": "designbook/examples/cohort-lens/experience/app.js", "type": "registry:file", "target": "studio/designbook/examples/cohort-lens/experience/app.js"},
         {"path": "designbook/examples/cohort-lens/experience/index.html", "type": "registry:file", "target": "studio/designbook/examples/cohort-lens/experience/index.html"},
+        {"path": "designbook/examples/studio/app-appearance.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-appearance.js"},
         {"path": "designbook/examples/studio/app-bridge.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-bridge.js"}
       ]
     },
@@ -4311,6 +4372,7 @@
       "files": [
         {"path": "designbook/examples/cell-book/experience/index.html", "type": "registry:file", "target": "studio/designbook/examples/cell-book/experience/index.html"},
         {"path": "designbook/examples/cell-book/experience/studio.js", "type": "registry:file", "target": "studio/designbook/examples/cell-book/experience/studio.js"},
+        {"path": "designbook/examples/studio/app-appearance.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-appearance.js"},
         {"path": "designbook/examples/studio/app-bridge.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-bridge.js"}
       ]
     },
@@ -4430,6 +4492,7 @@
         {"path": "designbook/examples/receipt-library/experience/app.js", "type": "registry:file", "target": "studio/designbook/examples/receipt-library/experience/app.js"},
         {"path": "designbook/examples/receipt-library/experience/index.html", "type": "registry:file", "target": "studio/designbook/examples/receipt-library/experience/index.html"},
         {"path": "designbook/examples/receipt-library/experience/shell.css", "type": "registry:file", "target": "studio/designbook/examples/receipt-library/experience/shell.css"},
+        {"path": "designbook/examples/studio/app-appearance.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-appearance.js"},
         {"path": "designbook/examples/studio/app-bridge.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-bridge.js"}
       ]
     },
@@ -5024,6 +5087,7 @@
         {"path": "designbook/examples/channel-chat/experience/index.html", "type": "registry:file", "target": "studio/designbook/examples/channel-chat/experience/index.html"},
         {"path": "designbook/examples/channel-chat/experience/navigation-controls.js", "type": "registry:file", "target": "studio/designbook/examples/channel-chat/experience/navigation-controls.js"},
         {"path": "designbook/examples/channel-chat/experience/studio.js", "type": "registry:file", "target": "studio/designbook/examples/channel-chat/experience/studio.js"},
+        {"path": "designbook/examples/studio/app-appearance.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-appearance.js"},
         {"path": "designbook/examples/studio/app-bridge.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-bridge.js"}
       ]
     },

@@ -458,7 +458,9 @@
       if (!resolveRange(ref).length) fail('Enter a valid reference.');
       return change('Define Name',(s,b)=>{ (b.names ??= {})[key]={sheetId:s.id,address:ref}; });
     },
-    library: () => [...records.values()].map(({id,title,pinned,openedAt}) => ({id,title,pinned,openedAt})).sort((a,b) => b.openedAt-a.openedAt),
+    library: () => [...records.values()].map(({id,title,pinned,openedAt,sheets}) => ({
+      id,title,pinned,openedAt, sheetNames:sheets.map(sheet=>sheet.name)
+    })).sort((a,b) => b.openedAt-a.openedAt),
     books: () => [...openBooks.values()], open,
     create(t = 'blank') {
       let n = 1; const title = t === 'budget' ? 'Budget' : 'Book';

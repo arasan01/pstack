@@ -38,6 +38,6 @@ A result from one example belongs to that example. Before recommending a pattern
 
 - **Live DJ:** Change the private headphone feed. Check that the audience output stays visible and unchanged.
 - **Seat reservation:** Show which seats are adjacent and what a hold changes before confirmation.
-- **Earlier mixer study:** A solid fader cap covers the meters during a drag. The whole strip accepts input. When the cap recedes, the meters remain in place. The [current Monitor Mix](../human-interface-design/designbook/examples/monitor-mix/DESIGN.md#elevation--depth) uses separate zones.
+- **[Monitor Mix](../human-interface-design/designbook/examples/monitor-mix/DESIGN.md#elevation--depth):** Drag from the edge of a strip. A solid fader cap covers the stereo meter during adjustment. Release it and verify that the meter stays in place and the neighboring gain has not moved.
 - **Print proof:** Open the native select at minimum width. Check whether the user can reach the control and read its value in [Fold Proof](../human-interface-design/designbook/examples/index.html#app=fold-proof).
 - **Spatial editing:** Move the camera, select an object in 3D, and edit it. Check the linked view or measurement. Undo the edit without moving the camera.

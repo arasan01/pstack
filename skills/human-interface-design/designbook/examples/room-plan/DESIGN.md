@@ -63,9 +63,15 @@ components:
 
 In [standalone Room Plan](experience/index.html), a home planner can find, move, and inspect the same piece in the furniture schedule, measured plan, and 3D view. [Sweet Home 3D](https://www.sweethome3d.com/userGuide.jsp) is the workflow reference. Light work areas and thin dividers keep the rulers and dimensions legible. Blue ties the selected row to the footprint and the 3D object.
 
+## Furniture placement
+
+Open the living room shelf with silhouettes of the available furniture. Ground pieces with soft contact shadows that follow placement, not the camera. Keep the four resizable panes, ruler scale, selection handles, and exact edits. At 390 px the floating navigation pad must leave the plan and its clearance figures readable.
+
 ## Colors
 
-Use `paper` for the measured area (`.rp-map`) and `field` around the 3D view (`.rp-perspective`). Keep the floor and furniture in their material colors. Fill the selected table row with pale blue (`.rp-furniture-table tr[data-selected=true]`). Outline its footprint with a darker stroke and white handles, and draw a blue wire box around the selected object in 3D. The row and its text have 10.83:1 contrast.
+Pearl Dark uses slate for the catalog, furniture list, level tabs and property sheets. Keep the plan on drafting paper and leave the lighting of the perspective view alone. The blue selection in the list follows the selected object in both views.
+
+Use `paper` for the measured area (`.rp-map`) and `field` around the 3D view (`.rp-perspective`). Keep the floor and furniture in their material colors. Use pale blue for the selected table row in Light and deep blue with white text in Dark. Outline its footprint with a darker stroke and white handles, and draw a blue wire box around the selected object in 3D.
 
 Show focus on the control that has it. Give the 3D canvas a 2 px inset outline with `.rp-view-canvas:focus-visible`. Do not use the object's wire box for focus. A pressed toolbar control uses `--studio-selection`. A focused pane uses the thinner `--studio-accent` edge.
 

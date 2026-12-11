@@ -89,7 +89,6 @@
   const modeButtons = mode => `<div class="sp-switch" role="group" aria-label="Display mode">${['List', 'Thumbnails'].map(label => `<button type="button" data-do="mode" data-id="${label}" aria-pressed="${mode === label}">${label}</button>`).join('')}</div>`;
   const search = (label, value, esc) => `<label class="sp-search"><span>${label}</span><input type="search" value="${esc(value)}" placeholder="Search by name…" data-filter="query" /></label>`;
   const filter = (label, key, choices, value, esc) => `<label><span>${label}</span><select data-filter="${key}">${choices.map(([id, text]) => option(id, text, value, esc)).join('')}</select></label>`;
-  const count = (n, noun) => `${n} ${noun}${n === 1 ? '' : 's'}`;
 
   function floorDrawing(store, isMini = false) {
     const { checkout: [cx, cy, cw, ch], stock: [sx, sy, sw, sh], entry: [start, end], rooms } = planOf(store);
@@ -98,19 +97,45 @@
       <path class="sp-grid" d="${Array.from({ length: 33 }, (_, i) => `M${30+i*10} 24v212`).join(' ')} ${Array.from({ length: 21 }, (_, i) => `M20 ${26+i*10}h340`).join(' ')}"/>
       <rect class="sp-service" x="${sx}" y="${sy}" width="${sw}" height="${sh}"/>
       <path class="sp-wall" d="M${start} 236H20V24h340v212H${end} ${rooms}"/>
-      <path class="sp-door" d="M${start} 236v-22a22 22 0 0 1 22 22m13 0a22 22 0 0 1 22-22v22"/>
+      <path class="sp-door" d="M${start} 236v-22a22 22 0 0 1 22 22M${end} 236v-22a22 22 0 0 0 -22 22"/>
       <rect class="sp-service" x="${cx}" y="${cy}" width="${cw}" height="${ch}" rx="2"/>
       <path class="sp-divider" d="M${cx+cw/2} ${cy}v${ch}"/>
-      ${isMini ? onFloor(store).map(f => { const { w, h } = sizeOf(f); return `<rect class="sp-mini-fixture" x="${f.x}" y="${f.y}" width="${w}" height="${h}" rx="1"/>`; }).join('') : `
-        <text x="${sx+sw/2}" y="${sy+sh/2+2}" text-anchor="middle">Stockroom</text>
-        <text x="${cx+cw/2}" y="${cy-5}" text-anchor="middle">Checkouts</text>
-        <text x="${(start+end)/2}" y="249" text-anchor="middle">Entrance</text>
+      <text x="${sx+sw/2}" y="${sy+sh/2+2}" text-anchor="middle">Stockroom</text>
+      <text x="${cx+cw/2}" y="${cy-5}" text-anchor="middle">Checkouts</text>
+      <text x="${(start+end)/2}" y="249" text-anchor="middle">Entrance</text>
+      ${isMini ? onFloor(store).map((f, i) => {
+        const { w, h } = sizeOf(f);
+        return `<g transform="translate(${f.x} ${f.y})">
+          <rect class="sp-mini-fixture" width="${w}" height="${h}" rx="1"/>
+          <path d="M2 3H${w-2}M2 ${h-3}H${w-2}" stroke="#fff" stroke-opacity=".55" stroke-width="1.5"/>
+          <text class="sp-pin" x="${w/2}" y="${h/2}" text-anchor="middle" dominant-baseline="central">${i+1}</text>
+        </g>`;
+      }).join('') : `
         <path class="sp-divider" d="M25 250v-5m0 2h100m0-2v5"/><text x="75" y="256" text-anchor="middle">1 m</text>
       `}
     </svg>`;
   }
 
-  const storeList = { query: '', state: '', mode: 'List' };
+  function storeMap(store, esc) {
+    const fixtures = onFloor(store);
+    return `<article class="sp-store-map">
+      <button type="button" data-do="floor" data-id="${esc(store.id)}">
+        <strong>${esc(store.name)}</strong>${status(store.active)}
+        <small>${esc(store.format)} · ${esc(store.manager || 'No assigned manager')}</small>
+        ${floorDrawing(store, true)}
+      </button>
+      ${fixtures.map((f, i) => {
+        const { saved } = model.doc(f.id);
+        return `<button type="button" data-do="locate" data-id="${esc(f.id)}">
+          <b>${i + 1}</b>
+          <span>${esc(f.name)}<small>${f.width} × ${f.depth} mm</small></span>
+          ${planogramDrawing(f, saved.placements)}
+        </button>`;
+      }).join('') || '<p>No placed planograms</p>'}
+    </article>`;
+  }
+
+  const storeList = { query: '', state: '', mode: 'Thumbnails' };
   const floorSessions = new Map();
   areas.stores = (root, ctx) => {
     const store = storeById(ctx.params.storeId);
@@ -125,11 +150,11 @@
         body.querySelector('[data-filter="query"]').focus();
       }
       if (action === 'floor') go('stores', { storeId: id });
+      if (action === 'locate') go('stores', { storeId: fixtureById(id).storeId, fixtureId: id });
     });
-    body.innerHTML = `<header class="sp-header"><div><h1>Store Plans</h1><p>Sales floors and placed planograms</p></div><div data-modes></div></header>
+    body.innerHTML = `<header class="sp-header"><h1>Store Plans</h1><div data-modes></div></header>
       <div class="sp-filters">${search('Search store plans', storeList.query, esc)}${filter('Plan status', 'state', [['', 'All plans'], ['true', 'Active'], ['false', 'Inactive']], storeList.state, esc)}</div>
-      <div class="sp-count" data-count aria-live="polite"></div><div data-results></div>
-      <p class="sp-boundary">Local store plans. Native CAD/DXF import, POS, and account permissions are not connected.</p>`;
+      <div class="sp-count" data-count aria-live="polite"></div><div data-results></div>`;
     const paintMode = () => {
       body.querySelector('[data-modes]').innerHTML = modeButtons(storeList.mode);
       paintResults();
@@ -139,7 +164,7 @@
       body.querySelector('[data-count]').textContent = `${stores.length} of ${model.stores.length} store plans`;
       body.querySelector('[data-results]').innerHTML = !stores.length ? empty('No matching store plans', 'Search by store name or choose All plans.', clear) : storeList.mode === 'List' ?
         `<div class="sp-table-wrap"><table><thead><tr><th>Plan name</th><th>Store format</th><th>Store manager</th><th>Planograms</th><th>Status</th></tr></thead><tbody>${stores.map(store => `<tr><th scope="row"><button class="sp-text" data-do="floor" data-id="${esc(store.id)}">${esc(store.name)}</button></th><td>${esc(store.format)}</td><td>${esc(store.manager || 'Unassigned')}</td><td>${onFloor(store).length}</td><td>${status(store.active)}</td></tr>`).join('')}</tbody></table></div>` :
-        `<div class="sp-cards">${stores.map(store => `<article class="sp-card"><div class="sp-thumbnail">${floorDrawing(store, true)}</div><h2><button class="sp-text" data-do="floor" data-id="${esc(store.id)}">${esc(store.name)}</button></h2><p>${esc(store.format)} · ${count(onFloor(store).length, 'planogram')}</p>${status(store.active)}</article>`).join('')}</div>`;
+        `<div class="sp-store-grid">${stores.map(store => storeMap(store, esc)).join('')}</div>`;
     }
     body.addEventListener('input', event => {
       if (!event.target.dataset.filter) return;

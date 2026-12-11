@@ -12,6 +12,65 @@
   --shelf-focus: #1768c4;
 }
 
+@media screen {
+  :root[data-appearance=dark] {
+    color-scheme: dark;
+    --shelf-ink: #ecf1ef;
+    --shelf-muted: #b4c0bd;
+    --shelf-line: #47514f;
+    --shelf-surface: #212725;
+    --shelf-canvas: #161a1a;
+    --shelf-strip: #0f1212;
+    --shelf-accent-ink: #ffad75;
+    --shelf-accent-wash: #563723;
+    --shelf-focus: #8bcfff;
+    --picked: #24464d;
+
+    & .sp-planning {
+      --sp-paper: var(--shelf-surface);
+      --sp-work: var(--shelf-canvas);
+      --sp-rule: var(--shelf-line);
+      --sp-quiet: var(--shelf-muted);
+      --sp-ink: var(--shelf-ink);
+      --sp-pick: #9edce6;
+      --sp-picked: var(--picked);
+    }
+    & .sp-products {
+      --product-ink: var(--shelf-ink);
+      --product-muted: var(--shelf-muted);
+      --product-line: var(--shelf-line);
+      --product-paper: var(--shelf-surface);
+      --product-work: var(--shelf-canvas);
+      --product-tint: var(--shelf-accent-wash);
+    }
+    & .ed-work {
+      --ed-line: var(--shelf-line);
+      --ed-text: var(--shelf-ink);
+      --ed-muted: var(--shelf-muted);
+      --ed-pale: var(--shelf-canvas);
+      --ed-outline: var(--shelf-focus);
+      --ed-alert: #ffad9e;
+    }
+    & .shelf-ex { --ex-paper: var(--shelf-surface); --ex-accent-bg: var(--shelf-accent-wash); }
+    & :is(.ed-work, .ed-toolbar, .ed-catalog, .ed-table th, .ed-shelf-picker, .sp-arrange, .ex-rail, .ex-empty, .sp-empty, .ex-instruction, .ex-chart) { background: var(--shelf-surface); color: var(--shelf-ink); }
+    & :is(.ed-work, .sp-planning, .shelf-ex, .sp-products) :is(input, select, textarea) { color: var(--shelf-ink); background: var(--shelf-canvas); border-color: #63716e; }
+    & :is(.shelf-doc-list button:hover, .sp-planning button:not(.sp-primary):hover, .sp-products button:not(.sp-product-primary):hover:not(:disabled), .ed-work button:hover:not(:disabled), .shelf-ex .ex-button:not(.ex-primary):hover:not(:disabled), .sp-planning tbody tr:hover, .sp-product-table tbody tr:hover td) { background: #384441; color: white; }
+    & :is(.sp-planning button.sp-text, .sp-planning button.sp-back, .sp-planning .sp-feedback, .sp-product-link, .ed-crumb button, .ed-shelf-current) { color: #aaddf2; }
+    & :is(.ed-crumb > span, .sp-planning .sp-status, .ex-history p, .ed-work button:disabled) { color: var(--shelf-muted); }
+    & .sp-planning .sp-status[data-active=true], & .sp-products .sp-product-condition:not(.is-archived) { color: #92dfbd; }
+    & .sp-products .sp-product-condition:not(.is-archived)::before { background: currentColor; }
+    & :is(.sp-planning thead th, .sp-products .sp-product-table :is(thead, tfoot), .ed-group td, .shelf-ex table th, .shelf-ex tbody tr:nth-child(even), .ex-task-group > .ex-heading) {
+      color: var(--shelf-ink); background: #303a37;
+    }
+    & :is(.sp-planning .sp-switch button[aria-pressed=true], .ed-table tr.selected td, .ed-shelf-picker button[aria-current=true], .sp-arrange-target:has(:checked), .ed-work .sp-arrange-controls [type=submit]:not(:disabled)) {
+      background: var(--picked); color: #cff7ff;
+    }
+    & :is(.ed-work button[aria-pressed=true], .ex-rail-current, .ex-warning, .ex-tabs [aria-current=page]) { background: var(--shelf-accent-wash); color: #ffd3ab; }
+    & :is(.sp-thumbnail, .sp-floor-drawing, .sp-document-drawing, .ex-paper-sheet) { background: #fff; color: #202428; }
+    & :is(.sp-planning, .sp-products, .shelf-ex) :focus-visible { outline-color: var(--shelf-focus); }
+  }
+}
+
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
 

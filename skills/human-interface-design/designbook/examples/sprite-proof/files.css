@@ -1,4 +1,3 @@
-/* Workspace chrome and file windows share the editor's Light theme. */
 #tabs {
   display: flex;
   align-items: flex-end;
@@ -32,42 +31,22 @@
 #tabs :is(.sf-tab, .sf-tab-close) {
   background: var(--face);
   color: var(--ink);
-  box-shadow: inset 1px 1px var(--light), inset -1px -1px #a0999e;
+  box-shadow: inset 1px 1px var(--light), inset -1px -1px var(--shade);
 }
 #tabs .sf-tab[aria-selected="true"],
 #tabs .sf-tab[aria-selected="true"] + .sf-tab-close {
   background: var(--selected);
-  color: var(--light);
+  color: #fffdf5;
   border-block-end-color: var(--selected);
   box-shadow: inset 1px 1px #a8b3c2;
 }
 #tabs .sf-tab[aria-selected="true"].sf-tab-dirty::after { color: #ffe0a8; }
 #tabs .sf-tab[aria-selected="true"]:focus-visible,
-#tabs .sf-tab[aria-selected="true"] + .sf-tab-close:focus-visible { outline-color: var(--light); }
+#tabs .sf-tab[aria-selected="true"] + .sf-tab-close:focus-visible { outline-color: #fffdf5; }
 
 #home { padding: 8px; }
-.sf-home-header { display: flex; align-items: start; gap: 15px; padding: 6px 9px 13px; }
-.sf-logo {
-  position: relative;
-  display: block;
-  inline-size: 49px;
-  block-size: 44px;
-  margin: 7px 0 0 3px;
-  background: #e7e6db;
-  border: 4px solid #414454;
-  box-shadow: inset 3px 3px #fffef0, 3px 4px #545662;
-  transform: skew(-8deg, 4deg);
-}
-.sf-logo::before {
-  content: '';
-  position: absolute;
-  inset: 11px auto auto 9px;
-  inline-size: 4px;
-  block-size: 10px;
-  background: #414454;
-  box-shadow: 15px 0 #414454;
-}
-.sf-home-actions { display: grid; justify-items: start; gap: 1px; }
+.sf-home-header { padding: 4px 0 12px; }
+.sf-home-actions { display: flex; flex-wrap: wrap; gap: 6px; }
 .sf-link {
   min-block-size: 22px;
   padding: 2px 6px;
@@ -80,17 +59,24 @@
   text-underline-offset: 2px;
 }
 .sf-link:hover, .sf-link:focus-visible { background: #e7e0d8; }
-.sf-offline { margin-inline-start: auto; color: #302d35; align-self: center; font-size: .9em; }
 .sf-recovery-present { font-weight: bold; }
 .sf-home-grid {
   min-inline-size: 0;
   min-block-size: 200px;
-  block-size: calc(100% - 88px);
   display: grid;
-  grid-template: 3fr 2fr / minmax(0, 1fr) minmax(0, 1fr);
-  gap: 7px;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 10px;
 }
-.sf-home-grid > :last-child { grid-column: 2; grid-row: 1 / -1; }
+#sf-recent-files .sf-recent-row { grid-template-columns: 64px minmax(0, 1fr); gap: 2px 12px; padding: 7px; }
+#sf-recent-files .sf-recent-name { align-self: end; font-weight: 600; }
+.sf-thumb {
+  grid-row: 1 / span 2;
+  width: 64px;
+  height: 64px;
+  image-rendering: pixelated;
+  object-fit: contain;
+  background: repeating-conic-gradient(#c5c3c6 0 25%, #dbd9dd 0 50%) 0 0 / 12px 12px;
+}
 .sf-home-pane { display: flex; flex-direction: column; min-inline-size: 0; min-block-size: 0; }
 .sf-home-pane h2 {
   margin: 0;
@@ -256,12 +242,22 @@
 .sf-download-link { color: #302c6b; width: fit-content; overflow-wrap: anywhere; }
 
 @media (max-width: 540px) {
-  .sf-home-header { gap: 8px; }
-  .sf-home-grid { block-size: auto; grid-template: auto auto auto / minmax(0, 1fr); }
-  .sf-home-grid > :last-child { grid-row: 3; grid-column: 1; }
+  .sf-home-grid { grid-template-columns: minmax(0, 1fr); }
   .sf-home-well { max-block-size: 180px; }
   .sf-sheet { inset-block-end: 4px; }
 }
 @media (pointer: coarse) {
   .sf-tab, .sf-tab-close, .sf-link, .sf-dialog-actions > button { min-block-size: 32px; }
+}
+
+:root[data-appearance="dark"] {
+  .sf-tab-dirty::after { color: #ffb8be; }
+  .sf-home-pane h2 { color: var(--ink); }
+  .sf-home-well { background: var(--paper); box-shadow: inset 1px 1px var(--edge); }
+  .sf-link:is(:hover, :focus-visible), .sf-recent-row:hover:not([aria-pressed="true"]) { background: var(--face); }
+  .sf-empty { color: var(--muted); }
+  .sf-dialog-title { background: var(--panel); color: var(--ink); box-shadow: inset 1px 1px var(--light); }
+  .sf-dialog-actions, .sf-section-title::after, .sf-sheet-page + .sf-sheet-page { border-color: var(--line); }
+  .sf-dialog-message { background: var(--paper); }
+  .sf-download-link { color: #c8cbff; }
 }

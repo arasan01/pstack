@@ -337,12 +337,11 @@
           paths[Number(i % 5 === 0)] += screenLine(v, [low[0], i * step], [high[0], i * step]);
         }
       }
-      const [ox, oy] = v.screen([0, 0]);
-      const ux = bounded(ox, 20, Math.max(20, v.width - 50));
-      const uy = bounded(oy, 48, Math.max(48, v.height - 30));
+      const ux = 20;
+      const uy = v.height - 30;
       grid.replaceChildren(
-        svg('path', { d: paths[0], fill: 'none', stroke: '#2c3744', 'stroke-width': 0.65 }),
-        svg('path', { d: paths[1], fill: 'none', stroke: '#435166', 'stroke-width': 0.8 }),
+        svg('path', { d: paths[0], fill: 'none', stroke: '#28333f', 'stroke-width': 0.6 }),
+        svg('path', { d: paths[1], fill: 'none', stroke: '#384455', 'stroke-width': 0.8 }),
         svg('path', { d: `M${ux},${uy - 31}V${uy}H${ux + 31}`, fill: 'none', stroke: '#cad3dc', 'stroke-width': 1 }),
         svg('text', { x: ux + 34, y: uy + 4, fill: '#cad3dc', 'font-size': 10 }, 'X'),
         svg('text', { x: ux - 3, y: uy - 34, fill: '#cad3dc', 'font-size': 10 }, 'Y'),
@@ -366,6 +365,23 @@
         group.append(svg('text', { x, y: y - (item.type === 'dimension' ? 4 : 0), fill: stroke, 'font-size': Math.max(6, data.text.height * v.scale), 'text-anchor': data.text.anchor ?? 'start', 'font-family': 'monospace' }, data.text.text));
       }
       return group;
+    }
+
+    function thumbnail(content) {
+      const scene = Loom.documents.project(content);
+      const bounds = Loom.documents.bounds(scene);
+      const preview = svg('svg', { viewBox: '0 0 320 216', 'aria-hidden': 'true' });
+      if (!bounds) return preview;
+      const { minX, minY, maxX, maxY } = bounds;
+      const scale = Math.min(282 / Math.max(maxX - minX, 1), 180 / Math.max(maxY - minY, 1));
+      const cx = (minX + maxX) / 2;
+      const cy = (minY + maxY) / 2;
+      const view = { scale, screen: ([x, y]) => [160 + (x - cx) * scale, 108 - (y - cy) * scale] };
+      for (const item of scene) {
+        const group = drawItem(view, item, strokeData(item));
+        preview.append(...group.childNodes);
+      }
+      return preview;
     }
 
     function drawOverlay(doc, v) {
@@ -1797,7 +1813,7 @@
       if (doc && doc.work.workspace !== 'paper') drawCanvas(doc);
     });
     observer.observe(viewport);
-    return { render, run, dispose() { observer.disconnect(); listeners.abort(); } };
+    return { render, run, thumbnail, dispose() { observer.disconnect(); listeners.abort(); } };
   }
 
   Loom.drafting = { mount };

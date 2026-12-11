@@ -142,3 +142,28 @@
   .xd-compare strong { font-size: 14px; }
   .xd-shade { padding: 8px; }
 }
+
+:where(:root[data-appearance="dark"]) {
+  .xd-window {
+    --xd-ink: var(--ink);
+    --xd-muted: var(--muted);
+    --xd-line: var(--line);
+    --xd-selected: var(--selected);
+    border-color: var(--border);
+    background: var(--editor);
+    box-shadow: 0 22px 75px #0008, 0 3px 11px #0005;
+  }
+  .xd-window::backdrop, .xd-shade { background: #08090c70; }
+  .xd-window-bar, .xd-table th { background: var(--chrome); }
+  .xd-window-bar .xd-icon, .xd-check-failed { color: var(--error); }
+  .xd-sidebar { background: var(--navigator); }
+  .xd-button, .xd-field select { background: var(--control); }
+  .xd-button:hover:enabled { background: var(--hover); }
+  .xd-button.xd-primary:hover:enabled { background: #065dcf; }
+  .xd-window :is(button, select, input):focus-visible { outline-color: var(--focus); }
+  .xd-icon, .xd-status { color: var(--accent); }
+  .xd-bars { background: repeating-linear-gradient(to top, transparent 0, transparent calc(25% - 1px), var(--line) calc(25% - 1px), var(--line) 25%); }
+  .xd-bars .xd-button[aria-pressed=true] { background: #ffffff13; }
+  .xd-sheet { border-color: var(--border); background: var(--chrome); box-shadow: 0 11px 29px #0006; }
+  .xd-notice { border-color: #476994; background: var(--selected); color: #cee4ff; }
+}

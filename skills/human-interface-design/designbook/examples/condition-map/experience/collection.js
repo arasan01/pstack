@@ -38,6 +38,7 @@
   const sections = {report: 'summary', wizard: 'details', image: null};
   const modes = {report: 'view', wizard: 'update', image: 'draft'};
   const collectionViews = new Map();
+  let contactSheet = true;
   const draftRoutes = new Map();
   let collectionRoute = defaultRoute;
   let route = defaultRoute;
@@ -164,7 +165,8 @@
         <section class="cm-list-pane" aria-label="${h(label)}">
           <div class="cm-list-header"><h1 tabindex="-1">${h(label)}</h1><div class="cm-list-tools">
             ${group ? `${action('Manage reports', 'manage-group', 'groups')}<button class="cm-button" type="button" data-action="share-group" data-focus="share-group" aria-haspopup="dialog">${icon('share')}Share group</button>` : ''}
-            ${route.scope !== 'groups' ? `<button class="cm-button" type="button" data-action="filter" aria-expanded="${view().filtering}" aria-controls="cm-filter-fields">${icon('filter')}Filter${view().medium || view().status ? '<span class="cm-active-dot" aria-label="filters active"></span>' : ''}</button>` : ''}
+            ${route.scope !== 'groups' ? `<button class="cm-button" type="button" data-action="layout">${contactSheet ? icon('reports') + 'Table' : icon('image') + 'Photos'}</button>
+            <button class="cm-button" type="button" data-action="filter" aria-expanded="${view().filtering}" aria-controls="cm-filter-fields">${icon('filter')}Filter${view().medium || view().status ? '<span class="cm-active-dot" aria-label="filters active"></span>' : ''}</button>` : ''}
           </div></div>
           <div class="cm-list-content"></div>
         </section>
@@ -198,14 +200,15 @@
       const filter = (key, label, values) => `<label>${label}<select data-filter="${key}" data-focus="filter:${key}"><option value="">Any</option>${values.map(value => `<option ${value === state[key] ? 'selected' : ''}>${h(value)}</option>`).join('')}</select></label>`;
       body.innerHTML = `${state.filtering ? `<div class="cm-filter-fields" id="cm-filter-fields">${filter('medium', 'Media', options)}${filter('status', 'Status', statuses)}${action('Clear filters', 'clear-filters', '')}</div>` : ''}
         ${selected.length ? `<div class="cm-batch"><span>${selected.length} selected</span>${route.scope === 'archive' ? action('Restore', 'restore', 'archive') : `${action('Add to group', 'assign-group', 'groups')}${group ? action('Remove from group', 'remove-group', '') : ''}${action('Archive', 'archive', 'archive')}`}${action('Clear selection', 'deselect', '')}</div>` : ''}
-        <div class="cm-grid-scroll" role="region" aria-label="Reports table" tabindex="0">
-          <table class="cm-report-table"><colgroup><col class="cm-select-col"><col class="cm-preview-col"><col class="cm-title-col"><col class="cm-maker-col"><col class="cm-accession-col"><col class="cm-media-col"><col class="cm-date-col"><col class="cm-author-col"></colgroup>
+        <div class="cm-grid-scroll" role="region" aria-label="${contactSheet ? 'Report photos' : 'Reports table'}" tabindex="0">
+          ${contactSheet ? `<div class="cm-sheet">${visible.map(entry => reportRow(entry, state, activeIds.has(entry.report.id))).join('')}</div>` :
+          `<table class="cm-report-table"><colgroup><col class="cm-select-col"><col class="cm-preview-col"><col class="cm-title-col"><col class="cm-maker-col"><col class="cm-accession-col"><col class="cm-media-col"><col class="cm-date-col"><col class="cm-author-col"></colgroup>
             <thead><tr><th scope="col"><input type="checkbox" data-select-all data-focus="select-all" aria-label="Select visible reports" ${activeIds.size ? '' : 'disabled'} ${selected.length && selected.length === activeIds.size ? 'checked' : ''}></th><th scope="col"><span class="cm-sr-only">Overview</span></th>${columns.map(([key, title]) => `<th scope="col" ${state.sort === key ? `aria-sort="${state.direction === 1 ? 'ascending' : 'descending'}"` : ''}><button type="button" data-sort="${key}" data-focus="sort:${key}">${title}${state.sort === key ? `<span aria-hidden="true">${state.direction === 1 ? ' ↑' : ' ↓'}</span>` : ''}</button></th>`).join('')}</tr></thead>
             <tbody>${visible.map(entry => reportRow(entry, state, activeIds.has(entry.report.id))).join('')}</tbody>
-          </table>${visible.length ? '' : `<p class="cm-list-empty">${state.query || state.medium || state.status ? 'No reports match your search and filters.' : ({drafts: 'No drafts to resume.', archive: 'No archived reports.', group: 'No reports in this group.'}[route.scope] || 'No reports in this collection.')}</p>`}</div>
+          </table>`}${visible.length ? '' : `<p class="cm-list-empty">${state.query || state.medium || state.status ? 'No reports match your search and filters.' : ({drafts: 'No drafts to resume.', archive: 'No archived reports.', group: 'No reports in this group.'}[route.scope] || 'No reports in this collection.')}</p>`}</div>
         <div class="cm-list-footer" aria-live="polite">${visible.length} ${visible.length === 1 ? 'report' : 'reports'}${visible.length !== entries.length ? ` of ${entries.length}` : ''}</div>`;
       const all = body.querySelector('[data-select-all]');
-      all.indeterminate = selected.length > 0 && selected.length < activeIds.size;
+      if (all) all.indeterminate = selected.length > 0 && selected.length < activeIds.size;
       body.currentSelection = selected;
       body.visibleSelectable = activeIds;
     }
@@ -221,8 +224,17 @@
     const selected = selectable && state.selected.has(report.id);
     const thumbnail = snap.images.find(image => image.id === snap.overviewId);
     const title = snap.details.title || 'Untitled report';
+    const check = selectable ? `<input type="checkbox" aria-label="Select ${h(title)}" data-select="${h(report.id)}" data-focus="select:${h(report.id)}" ${selected ? 'checked' : ''}>` : '';
+    if (contactSheet) return `<div class="cm-print">
+      <button type="button" data-open="${h(report.id)}" data-focus="report:${h(report.id)}">
+        <span class="cm-exposure">${thumbnail ? `<img src="${h(thumbnail.src)}" alt="">` : `${icon('image')}No overview`}</span>
+        <strong>${h(title)}</strong>
+        <small>${h(snap.details.accession || 'No ID')} · ${snap.savedAt ? dateFormat.format(new Date(snap.savedAt)) : 'Unsaved'}</small>
+        ${!report.archived && report.draft ? `<span class="cm-draft-label">${report.versions.length && route.scope !== 'drafts' ? 'Draft in progress' : 'Draft'}</span>` : ''}
+      </button>${check ? `<label>${check}</label>` : ''}
+    </div>`;
     return `<tr class="${selected ? 'is-selected' : ''}">
-      <td>${selectable ? `<input type="checkbox" aria-label="Select ${h(title)}" data-select="${h(report.id)}" data-focus="select:${h(report.id)}" ${selected ? 'checked' : ''}>` : ''}</td>
+      <td>${check}</td>
       <td><span class="cm-report-thumb">${thumbnail ? `<img src="${h(thumbnail.src)}" alt="">` : icon('image')}</span></td>
       <td><button class="cm-title-link" type="button" data-open="${h(report.id)}" data-focus="report:${h(report.id)}">${h(title)}</button>${snap.details.accession ? `<span class="cm-compact-id" aria-hidden="true">${h(snap.details.accession)}</span>` : ''}${!report.archived && report.draft ? `<span class="cm-draft-label">${report.versions.length && route.scope !== 'drafts' ? 'Draft in progress' : 'Draft'}</span>` : ''}</td>
       <td>${h(snap.details.maker || '—')}</td><td>${h(snap.details.accession || '—')}</td>
@@ -453,6 +465,11 @@
     else if (command === 'share-group') {
       button.focus({preventScroll: true});
       CM.openGroupAccess(route.groupId);
+    } else if (command === 'layout') {
+      contactSheet = !contactSheet;
+      view().x = view().y = 0;
+      renderCollection(false);
+      root.querySelector('[data-action="layout"]').focus({preventScroll: true});
     } else if (command === 'toggle-groups' || command === 'toggle-rail' || command === 'filter') {
       if (command === 'toggle-groups') groupsExpanded = !groupsExpanded;
       if (command === 'toggle-rail') railExpanded = !railExpanded;
@@ -468,7 +485,7 @@
     } else if (command === 'deselect') {
       view().selected.clear();
       paintList();
-      root.querySelector('[data-select-all]').focus();
+      root.querySelector('[data-select-all], .cm-sheet [data-select]').focus();
     } else if (['archive', 'restore', 'assign-group', 'remove-group'].includes(command)) batchAction(command);
   });
   root.addEventListener('change', event => {

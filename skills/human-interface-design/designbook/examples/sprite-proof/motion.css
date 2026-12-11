@@ -1,7 +1,7 @@
 #timeline {
   --track-head: clamp(116px, 21vw, 184px);
-  --track-frame: 27px;
-  --track-row: 23px;
+  --track-frame: 42px;
+  --track-row: 25px;
   --track-rule: #8b8c97;
   --track-ground: #babac0;
   --hid-timeline-row-min: var(--track-row);
@@ -74,6 +74,17 @@
   border-right: 1px solid #6d6975;
   min-width: 0;
 }
+.motion-holds {
+  --hid-timeline-row-min: 19px;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: #353441;
+  background: #d1d4d9;
+  border-bottom: 1px solid var(--track-rule);
+}
+.motion-holds > * { display: grid; place-items: center; border-right: 1px solid var(--track-rule); }
+.motion-holds > span { font-size: 10px; }
+.motion-holds .motion-sticky { justify-items: start; padding-left: 6px; background: inherit; }
 .motion-tag-lane {
   align-items: stretch;
   --hid-timeline-row-min: 19px;
@@ -164,7 +175,7 @@
 .motion-cell .filled { background: currentColor; }
 .motion-cell .empty { opacity: .65; }
 .motion-cell .linked { width: 11px; height: 6px; border: 1px solid currentColor; border-radius: 4px; transform: rotate(-33deg); box-shadow: inset 2px 0 currentColor, inset -2px 0 currentColor; }
-.motion-layer-row:not(.current) .motion-cell:not(.current):hover,
+.motion-layer-row .motion-cell:not(.current):hover,
 .motion-layer-toggle:hover, .motion-layer-name:hover, .motion-disclosure:hover,
 .motion-frame:not(.current):hover { background-color: #d7d9e2; }
 #timeline button:focus-visible { outline-offset: -2px; }
@@ -180,9 +191,16 @@
   height: 155px;
   max-width: calc(100% - 4px);
   max-height: calc(100% - 4px);
-  border: 1px solid #342e3a;
-  box-shadow: inset 1px 1px #dfdce2, 2px 3px 0 #30273363;
-  background: var(--panel);
+  border: 1px solid #ffffff92;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px #16162091, 0 5px 18px #0c0b1659, inset 0 1px 1px #fff9;
+  background: #e0e6efdc;
+  backdrop-filter: blur(14px) saturate(125%);
+}
+.motion-preview-title, .motion-preview-footer {
+  padding: 4px;
+  background: transparent;
 }
 #preview.placed { grid-area: auto; place-self: start; right: auto; bottom: auto; }
 .motion-preview-title { color: #211c27; border-bottom: 1px solid var(--edge); cursor: move; touch-action: none; user-select: none; }
@@ -257,10 +275,43 @@
 .motion-dialog .sprite-dialog-actions { gap: 6px; }
 
 @media (max-width: 650px) {
-  #timeline { --track-head: 115px; --track-frame: 25px; }
-  #preview { width: 155px; height: 126px; right: 4px; bottom: 5px; }
+  #timeline { --track-head: 115px; --track-frame: 36px; }
+  #preview { width: 155px; height: 110px; right: 4px; bottom: 5px; }
+}
+@media (max-width: 650px) and (min-height: 610px) {
+  #workspace:has(#preview:not([hidden], .placed)) #editor { margin-bottom: 116px; }
+  #preview:not(.placed) { right: 50%; transform: translateX(50%); bottom: 0; }
 }
 @media (pointer: coarse) {
-  #timeline { --track-row: 29px; --track-frame: 30px; }
+  #timeline { --track-row: 29px; --track-frame: 38px; }
   .motion-transport button, .motion-preview-title button { min-inline-size: 26px; min-block-size: 25px; }
+}
+
+:root[data-appearance="dark"] {
+  #timeline {
+    --track-rule: #252530;
+    --track-ground: #32343f;
+    --hid-timeline-range-ink: #455a76;
+    box-shadow: inset 1px 1px var(--light);
+  }
+  .motion-transport { box-shadow: inset 0 1px var(--light); }
+  .motion-holds { color: var(--ink); background: var(--panel); }
+  .motion-tag-lane, .motion-layer-row { background: #393b47; border-bottom-color: var(--track-rule); }
+  .motion-tag-lane .motion-sticky, .motion-frame-row, .motion-corner { background: #363a46; }
+  .motion-frame { --hid-timeline-range-shadow: inset 0 1px #565a68; }
+  .motion-layer-row:nth-child(even) { background: var(--track-ground); }
+  .motion-layer-head, .motion-layer-row.group .motion-layer-head { background: var(--panel); }
+  .motion-layer-row:nth-child(even) .motion-layer-head { background: #383f4d; }
+  .motion-layer-row.current .motion-layer-head { color: var(--ink); background: var(--selected); }
+  .motion-layer-toggle, .motion-sticky { border-right-color: var(--track-rule); }
+  :is(.motion-cell, .motion-frame):not(.current):hover,
+  :is(.motion-layer-toggle, .motion-layer-name, .motion-disclosure):hover { background: #545b69; }
+  #preview {
+    background: #434957e6;
+    border-color: #ffffff38;
+    box-shadow: 0 0 0 1px #16162091, 0 5px 18px #0c0b1677, inset 0 1px 1px #ffffff26;
+  }
+  .motion-preview-title { color: var(--ink); }
+  .motion-resize { background: repeating-linear-gradient(135deg, transparent 0 4px, var(--muted) 4px 5px); }
+  .motion-tileset { border-color: var(--line); }
 }

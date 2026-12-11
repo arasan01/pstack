@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="../studio/app-appearance.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Capture One — Still Life Session</title>
 <link rel="stylesheet" href="../../../library/media/compare.css">
@@ -169,6 +170,9 @@
       <section class="histogram" aria-labelledby="hist-label">
         <h2 id="hist-label">Histogram</h2>
         <canvas id="hist" width="468" height="168" role="img" aria-label="RGB histogram of adjusted variant"></canvas>
+        <div id="pixel-probe" role="group" aria-label="RGB at pointer or divider, before and after" hidden>
+          <span>RGB</span><span id="sample-before"></span><span aria-hidden="true">→</span><span id="sample-after"></span>
+        </div>
         <div class="metadata"><span id="viewer-iso">ISO 100</span><span id="viewer-shutter">1/80 s</span><span id="viewer-aperture">ƒ/8</span></div>
       </section>
       <section class="layers" id="adjust-layers" aria-label="Layers"></section>

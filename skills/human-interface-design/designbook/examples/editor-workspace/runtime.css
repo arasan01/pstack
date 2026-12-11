@@ -122,3 +122,18 @@
 .ew-rt-repl { display: flex; align-items: center; padding: 3px 8px; border-top: 1px solid var(--rt-line); }
 .ew-rt-repl > span { font-size: 18px; }
 .ew-runtime .ew-rt-repl input { background: transparent; border-color: transparent; flex: 1; }
+
+:root[data-appearance="light"] .ew-runtime {
+  --rt-input: var(--editor);
+  --rt-hover: var(--hover);
+  --rt-pass: var(--pass);
+  --rt-fail: var(--error);
+  --rt-step: var(--accent);
+
+  :is(input:not([type='checkbox']), select) { color-scheme: inherit; border-color: var(--border); }
+  input::placeholder { color: var(--faint); }
+  .ew-rt-header { background: var(--tab); }
+  .ew-rt-session small, .ew-rt-value { color: var(--change); }
+  .ew-rt-row[aria-current=true] { background: var(--select); }
+  .ew-rt-var-name { color: #782577; }
+}

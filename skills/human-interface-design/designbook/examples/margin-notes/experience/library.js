@@ -549,5 +549,4 @@
       commands[group].push(command(label, run, shortcut, available));
     }
   });
-  openFiles();
 })();

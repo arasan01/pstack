@@ -21,7 +21,7 @@ colors:
   candidate-origin: '#a04487'
 typography:
   workbench:
-    fontFamily: 'Segoe UI, Tahoma, sans-serif'
+    fontFamily: 'Segoe UI, system-ui, sans-serif'
     fontSize: 13px
     lineHeight: 1.4
   measure:
@@ -45,7 +45,15 @@ components:
 
 In [Tile Course](experience/index.html), a tile planner moves the starting point and identifies which pieces become too short. [ViSoft Premium Tile Region](https://faq.visoft.de/docs/tile-region-optimize-tiling/) is the workflow reference for moving the starting point in 3D and finding whole, cut, and critical pieces on the floor. The measured labels and cut threshold describe this study, not native ViSoft behavior.
 
+## Tile placement
+
+Open the vestibule in 3D with Floor 1 selected. Move the origin by clicking the floor or entering coordinates. Compare the return cuts in plan, then cancel or undo without losing the camera.
+
+Group project setup under Project and put the starting point and measured cuts before region setup. Pair the counts with a proportional strip so a small critical group remains visible. Float only the view switcher and camera readouts above the drawing. Keep wall shadows anchored to the room as it turns. At 390 × 700 the drawing precedes the controls.
+
 ## Colors
+
+In Dark, use warm graphite for the tool panels and copper for the active tab. The room lighting, material swatch, plan paper and whole, cut and critical tile colors remain fixed across appearances.
 
 Use pale panels and square controls around the floor. Muted orange marks the active tool. Use green for whole pieces, yellow for cut pieces, and red for critical pieces. In plan, also mark critical pieces with hatching, leaders, and numeric labels. Keep the warm region outline distinct from short-piece marks and the 2 px blue keyboard focus outline.
 

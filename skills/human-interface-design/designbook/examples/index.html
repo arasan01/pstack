@@ -10,6 +10,8 @@
     <link rel="stylesheet" href="studio/desktop-chrome.css" />
     <link rel="stylesheet" href="studio/home-layout.css" />
     <link rel="stylesheet" href="studio/focus-handoff.css" />
+    <link rel="stylesheet" href="studio/appearance.css" />
+    <script src="studio/appearance.js"></script>
     <script src="studio/object-marks.js" defer></script>
     <script src="studio/home-layout.js" defer></script>
     <script src="../../library/workspace/host/window.js" defer></script>
@@ -18,11 +20,19 @@
   <body>
     <header class="desk-bar">
       <button type="button" id="launcher" title="Launcher" aria-controls="directory" aria-expanded="true">
-        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h5v5H2zM9 2h5v5H9zM2 9h5v5H2zM9 9h5v5H9z"/></svg>
+        <svg viewBox="0 0 20 20" aria-hidden="true">
+          <rect x="1" y="1" width="8" height="8" rx="2.5"/>
+          <rect x="11" y="1" width="8" height="8" rx="2.5"/>
+          <rect x="1" y="11" width="8" height="8" rx="2.5"/>
+          <rect x="11" y="11" width="8" height="8" rx="2.5"/>
+        </svg>
         Launcher
       </button>
       <nav id="running" aria-label="Studio Shelf"><span class="shelf-divider" aria-hidden="true" hidden></span></nav>
-      <span class="desk-name">Interface Studio</span>
+      <div class="desk-status">
+        <button class="appearance" type="button" aria-label="Dark mode"></button>
+        <time class="desk-clock"><span></span><small></small></time>
+      </div>
     </header>
     <main id="desktop" aria-label="Interface Studio desktop">
       <div id="windows"></div>
@@ -343,10 +353,10 @@
       </section>
       <section id="mobile-home" class="mobile-only" aria-labelledby="studio-home" hidden>
         <header class="home-header">
-          <h1 id="studio-home" class="studio-nameplate" tabindex="-1">
-            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m1 13 4-10h2L3 13zm4 0L9 3h2L7 13zm4 0 4-10h2l-4 10z"/></svg>
-            Interface Studio
+          <h1 id="studio-home" class="studio-nameplate" tabindex="-1" aria-label="Studio Home">
+            <time id="home-time"></time><span id="home-date"></span>
           </h1>
+          <button class="appearance" type="button" aria-label="Dark mode"></button>
           <button id="edit-home" class="mobile-button" type="button">Edit Home</button>
           <div id="home-edit-actions" hidden>
             <button id="cancel-home" class="mobile-button" type="button">Cancel</button>

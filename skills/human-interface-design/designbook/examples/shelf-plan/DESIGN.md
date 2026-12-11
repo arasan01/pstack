@@ -51,9 +51,17 @@ Use white and pale gray for the editor and compact corners around controls. Rese
 
 **Workflow reference.** [PlanoHero's manual layout guide](https://helpdesk.planohero.com/en/article/manual-product-layout-2q79ez/#3-how-to-place-a-product-on-a-shelf) shows the product list, numbered shelf, and Top view. The exact measurements on rejected placements and the edit-only Undo describe this study, not the commercial editor.
 
+## Store plans
+
+Open on the store floor drawings. Number the fixtures on each plan and match those numbers to the saved shelf elevations below. Open the whole floor or select one fixture in context.
+
+`stores.js` uses the same coordinates for the overview and floor editor. Keep List, filters, and separate saved revisions. Stack the plans at 390 px. Give each map and fixture its own keyboard and pointer target.
+
 ## Colors
 
-Keep navigation dark and most of the editor white. Use blue for the selected footprint and its row in the product table. Use `#9b281d` for the rejected outline and for the message that gives the measurement. Leave the committed package's color unchanged. Invalid-fit text on white has 7.73:1 contrast. Use a dashed black ring for keyboard focus and a solid blue outline for selection.
+Dark uses charcoal for the catalog, store list and editing controls. Teal marks the chosen plan. Keep floor drawings, product packs, shelf lighting and printed instructions independent of Pearl's appearance.
+
+In Light, keep navigation dark and most of the editor white. Use blue for the selected footprint and its row in the product table. Use `#9b281d` for the rejected outline and for the message that gives the measurement. Leave the committed package's color unchanged. Invalid-fit text on white has 7.73:1 contrast. Use a dashed black ring for keyboard focus and a solid blue outline for selection.
 
 ## Typography
 

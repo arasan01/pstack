@@ -357,7 +357,10 @@
         const ref=model.address(r.index,c.index), value=nodes.get(ref)?.firstElementChild.textContent ?? '';
         const n=slot('ws-split-cell',value,c.start,r.start,c.size,r.size);
         n.dataset.paneCell=ref; n.title=ref+(value?`: ${value}`:''); n.style.fontSize=`${13*s.view.zoom/100}px`;
-        n.style.backgroundColor=s.cells[ref]?.style.fill ?? '#fff'; n.style.textAlign=nodes.get(ref)?.style.textAlign ?? '';
+        const source=nodes.get(ref)?.style;
+        n.style.backgroundColor=source?.getPropertyValue('--cell-fill') ?? '';
+        n.style.color=source?.color ?? '';
+        n.style.textAlign=source?.textAlign ?? '';
         n.classList.toggle('ws-split-selected',selection.has(ref)); n.classList.toggle('ws-split-current',ref===activeRef);
       }
       if (columnRail && rowRail) {
@@ -487,8 +490,9 @@
         node.classList.toggle('ws-wrap',Boolean(style.wrap || content.includes('\n')));
         node.dataset.vertical=style.vertical ?? '';
         node.style.textAlign=style.align ?? (number?'right':typeof value==='boolean'?'center':'left');
-        node.style.setProperty('--cell-fill',conditional?.fill ?? style.fill ?? style.background ?? '#fff');
-        node.style.color=style.color ?? '';
+        const fill=conditional?.fill ?? style.fill ?? style.background;
+        node.style.setProperty('--cell-fill',fill || (style.color?'#fff':'var(--ws-paper)'));
+        node.style.color=style.color || (fill?'#242424':'');
         node.style.fontWeight=style.bold?'700':''; node.style.fontStyle=style.italic?'italic':'';
         node.style.textDecoration=style.underline?'underline':''; node.style.fontFamily=style.font ?? '';
         node.style.fontSize=style.fontSize?`${size*4/3*s.view.zoom/100}px`:'';
@@ -1518,28 +1522,34 @@
       const visible=p=>{
         if (p.sheetId!==s.id) return null;
         const n=nodes.get(p.address); if (!n || n.hidden || n.parentElement.hidden) return null;
-        const b=n.getBoundingClientRect(), x=b.left-frame.left+b.width*.28, y=b.top-frame.top+b.height*.48;
+        const b=n.getBoundingClientRect(), y=b.top-frame.top+b.height*.48;
         const startX=n.classList.contains('ws-frozen-col')?0:Number(grid.dataset.freezeWidth);
         const startY=n.classList.contains('ws-frozen-row')?0:Number(grid.dataset.freezeHeight);
-        return x>=Math.max(0,startX-.5) && y>=Math.max(0,startY-.5) && x<maxX && y<maxY?{x,y}:null;
+        const left=Math.max(startX,b.left-frame.left), right=Math.min(maxX,b.right-frame.left);
+        if (right-left<8 || y<Math.max(0,startY-.5) || y>=maxY) return null;
+        const inset=right-left<80 ? 4 : 13;
+        return {x:left+inset,y,half:b.height*.48};
       };
       for (const {source,dest} of edges) {
         let a=visible(source),z=visible(dest);
         if (!a && !z) continue;
         const offSheet=source.sheetId!==s.id || dest.sheetId!==s.id;
         const error=Boolean(errors[model.value(dest.address,book().sheets.find(t=>t.id===dest.sheetId))]);
-        const color=offSheet?'#333333':error?'#b32424':'#155fba';
+        const color=offSheet?'var(--trace-other)':error?'var(--trace-error)':'var(--trace)';
         const substitute=near=>({x:Math.max(Number(grid.dataset.freezeWidth)+8,Math.min(maxX-8,near.x+35)),y:Math.max(Number(grid.dataset.freezeHeight)+8,Math.min(maxY-8,near.y-22))});
         const missing=!a||!z;
         const ghost=!a?substitute(z):!z?substitute(a):null;
         if (!a) a=ghost; if (!z) z=ghost;
         if (a.x===z.x && a.y===z.y) z={x:z.x+13,y:z.y-5};
-        const θ=Math.atan2(z.y-a.y,z.x-a.x), len=7;
-        const path=`M${a.x} ${a.y} L${z.x} ${z.y} M${z.x-len*Math.cos(θ-.48)} ${z.y-len*Math.sin(θ-.48)} L${z.x} ${z.y} L${z.x-len*Math.cos(θ+.48)} ${z.y-len*Math.sin(θ+.48)}`;
+        const elbow=!missing && a.x!==z.x && a.y!==z.y;
+        const lane=elbow ? a.y+Math.sign(z.y-a.y)*a.half : a.y;
+        const θ=elbow ? Math.sign(z.y-lane)*Math.PI/2 : Math.atan2(z.y-a.y,z.x-a.x), len=7;
+        const bend=elbow ? ` V${lane} H${z.x}` : '';
+        const path=`M${a.x} ${a.y}${bend} L${z.x} ${z.y} M${z.x-len*Math.cos(θ-.48)} ${z.y-len*Math.sin(θ-.48)} L${z.x} ${z.y} L${z.x-len*Math.cos(θ+.48)} ${z.y-len*Math.sin(θ+.48)}`;
         drawing.append(drawingElement('path',{d:path,stroke:color,'stroke-width':1.5,fill:'none',...(missing?{'stroke-dasharray':'4 3'}:{})}));
         if (!missing || ghost!==a) drawing.append(drawingElement('circle',{cx:a.x,cy:a.y,r:2.7,fill:color}));
         if (missing) {
-          drawing.append(drawingElement('rect',{x:ghost.x-5,y:ghost.y-5,width:10,height:9,fill:'white',stroke:color}));
+          drawing.append(drawingElement('rect',{x:ghost.x-5,y:ghost.y-5,width:10,height:9,fill:'var(--ws-paper)',stroke:color}));
           drawing.append(drawingElement('path',{d:`M${ghost.x-5} ${ghost.y-2}h10 M${ghost.x-2} ${ghost.y-2}v6`,stroke:color,fill:'none'}));
         }
       }
@@ -1547,7 +1557,11 @@
     function traceLinks(anchor) {
       const edges=ui().traceEdges ?? traceEdges(sheet().trace), unique=new Map();
       for (const {source,dest} of edges) for (const p of [source,dest]) if (p.address!==sheet().trace.root || p.sheetId!==sheet().id) unique.set(coordKey(p),p);
-      popup(anchor,[...unique.values()].map(p=>[readable(p),()=>selectAndReveal(p.address,p.sheetId),!book().sheets.some(s=>s.id===p.sheetId)]));
+      popup(anchor,[...unique.values()].map(p=>{
+        const tab=book().sheets.find(s=>s.id===p.sheetId);
+        const value=tab ? model.display(p.address,tab) : '';
+        return [value ? `${readable(p)}  ·  ${value}` : readable(p),()=>selectAndReveal(p.address,p.sheetId),!tab];
+      }));
     }
     function checks() {
       const s=sheet(); return Object.keys(s.cells).filter(a=>s.cells[a].raw.startsWith('=') && errors[model.value(a,s)] && ui().ignored.get(a)!==s.cells[a].raw);

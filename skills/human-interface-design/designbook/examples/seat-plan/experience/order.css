@@ -9,6 +9,18 @@
   color:var(--order-ink);
 }
 
+:root[data-appearance="dark"] .order-workspace {
+  --order-paper:var(--cedar-paper);
+  --order-ink:var(--cedar-ink);
+  --order-muted:var(--cedar-muted);
+  --order-rule:var(--cedar-line);
+  --order-accent:var(--cedar-accent);
+  --order-focus:var(--cedar-focus);
+  .order-button:disabled { background:var(--cedar-raised); color:var(--order-muted); border-color:var(--order-rule); }
+  .order-empty,.order-extras { background:var(--cedar-raised); }
+  .order-hold-recovery { background:#422528; }
+}
+
 .order-frame {
   box-sizing:border-box;
   max-inline-size:1080px;

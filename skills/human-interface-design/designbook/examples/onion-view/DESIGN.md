@@ -50,6 +50,8 @@ components:
 
 # Exposure Rail
 
+Light mode sets the tools and timeline in silver with dark teal accents. Dark mode uses graphite and bright cyan. Keep the drawing, onion skins and paper Xsheet unchanged so the same marks guide frame comparisons in either mode.
+
 ## Overview
 
 [Onion View](./index.html) pairs the drawing stage with its exposure timing. [Toon Boom Harmony's frames and drawings modes](https://docs.toonboom.com/help/harmony-27/advanced/paperless-animation/select-drawings-by-frames-or-drawings-onion-skin.html) inform how the operator chooses neighboring drawings. Keep the tools neutral so cyan can mark focus and red and green can mark neighboring drawings.
@@ -63,6 +65,8 @@ Reserve red and green for the default earlier and later ghosts. Use cyan for foc
 Use 12 px system text for workspace controls and the timing grid. Use tabular digits in the ghost source readout so the columns stay stable when the operator changes mode or frame.
 
 ## Layout
+
+Keep the stage, editable exposure grid and source labels. Show the neighboring exposures at a common scale on a contact sheet. Include the peg position in Camera view. At 480 px keep the two sides together. Switching modes by keyboard or pointer should change the sheet without moving frame 6.
 
 Keep the Camera or Drawing view above the timing area and place onion controls in the property dock. **Timeline** and **Xsheet** show the same exposure at the selected frame. At 700 px and below, keep the stage and timing grid usable as separate regions. The timing grid can scroll without changing the selected drawing.
 

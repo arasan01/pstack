@@ -346,6 +346,10 @@
       CM.go({screen:returnTo || 'report', section, reportId, versionId, direct, accessGroup,
         mode:returnTo === 'wizard' ? (store.listVersions(reportId).length ? 'update' : 'create') : (reportMode || 'view'),
         restoreImageFocus:true});
+      if (section === 'summary') {
+        const detail = root.querySelector(`[data-command="overview"][data-id="${CSS.escape(imageId)}"]`);
+        (detail || root.querySelector('[data-command="overview"]'))?.focus();
+      }
     }
     const closeRoute = () => leave(returnSection);
     const editor = document.createElement('section');

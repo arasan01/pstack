@@ -62,7 +62,8 @@
   flex: 1;
   min-height: 0;
   overflow: hidden;
-  background: #6b6b6b;
+  background: #515355;
+  box-shadow: inset 0 2px 6px #0004;
 }
 #stage-art {
   position: absolute;
@@ -128,13 +129,22 @@
 .h-art-extents { justify-content: space-between; }
 .h-art-onion-mode > select, .h-art-colour-edit > input[type=text] { flex: 1; }
 .h-art-colour-edit > input[type=text] { padding-inline: 5px; }
-.h-art-onion-sources {
+.h-art-contact-sheet, .h-art-onion-sources {
   display: grid;
-  gap: 4px;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 6px;
+}
+.h-art-contact-sheet { align-items:start; }
+.h-art-strip { display:grid; gap:4px; }
+.h-art-strip svg { display:block; width:100%; max-height:88px; background:#eee9df; }
+.h-art-onion-sources {
+  font-size:11px;
+  overflow-wrap:anywhere;
   padding-top: 6px;
   border-top: 1px solid #575757;
   font-variant-numeric: tabular-nums;
 }
+.h-art-onion-sources span { display:block; margin-top:2px; color:#fff; font-size:12px; }
 .h-art-onion-sources > div::before {
   display: inline-block;
   margin-inline-end: 6px;
@@ -164,6 +174,24 @@
   .h-art-toolbar select:last-child { margin-inline-start: 0; }
   .h-art-panel { padding-inline: 9px; }
 }
+:root[data-appearance="light"] {
+  .h-art-tools button, .h-art-toolbar button, .h-art-panel strong, .h-art-onion-sources span { color: var(--ink); }
+  .h-art-tools button:is([aria-label="Brush"], [aria-label="Paint"]), .h-art-draft-label { color: #754a06; }
+  .h-art-toolbar, .h-art-status { background: var(--chrome); border-color: var(--edge); color: var(--ink); }
+  .h-art-camera-controls, .h-art-onion-sources, .h-art-draft, .h-art-transform > div { border-color: var(--line); }
+  .h-art-toolbar select, .h-art-panel select, .h-art-panel input:not([type=range], [type=checkbox]) {
+    background: var(--field); border-color: var(--edge);
+  }
+  .h-art-panel input[type=range] { accent-color: var(--cyan); }
+  .h-art-panel button { background: var(--raised); border-color: var(--edge); }
+  .h-art-panel button:not(:disabled):hover { background: var(--hover); }
+  :is(.h-art-tools, .h-art-toolbar, .h-art-panel) button[aria-pressed=true],
+  .h-art-draft-controls button:first-child:not(:disabled) {
+    background: var(--active); border-color: #17404a; color: white; --cyan: #9de7f6;
+  }
+  .h-art-hint { color: var(--soft); }
+}
+
 @media (forced-colors: active) {
   .h-art-tools button[aria-pressed=true], .h-art-toolbar button[aria-pressed=true], .h-art-panel button[aria-pressed=true] { border-color: Highlight; }
   .h-art-swatch, .h-art-onion-sources > div::before, #stage-art { forced-color-adjust: none; }

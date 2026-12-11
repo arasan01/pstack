@@ -21,6 +21,117 @@
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 body { margin: 0; }
+:root[data-appearance="light"] { color-scheme: light; }
+:root[data-appearance="dark"] {
+  color-scheme: dark;
+  --ink: #e9eff6;
+  --muted: #b3c0d0;
+  --line: #424f5d;
+  --canvas: #151b22;
+  --surface: #212a34;
+  --subnav: #293440;
+  --navy: #c6e2ff;
+  --blue: #87c8ff;
+  --accent: #ffa46f;
+  --orange: var(--accent);
+  --accent-bg: #503426;
+  --hover: #324152;
+  --field: #18222c;
+  --error: #ffa79f;
+  color: var(--ink);
+  background: var(--canvas);
+
+  .skip, .account-menu, .business-rail, .table-wrap, .table-wrap th, .shell-dialog, .sign-in-card {
+    background: var(--surface);
+    border-color: var(--line);
+  }
+  .table-wrap :is(th, td), :is(.context-rail, .compact-sections) hr { border-color: var(--line); }
+  .rail-row:hover, .tabs :is(button, a):hover { background: var(--hover); }
+  .rail-row[aria-current], .tabs :is([aria-current], [aria-selected="true"], [aria-pressed="true"], .active) { color: var(--accent); }
+  .rail-row[aria-current] { background: var(--accent-bg); }
+  .rail-row .rail-marker { color: #cdbbf7; }
+  :is(.context-rail, .compact-sections) .rail-row[aria-current] { background: #414f5e; color: var(--ink); }
+  .button { background: var(--subnav); border-color: #5f7185; }
+  .button.outline { border-color: #8aa2bc; }
+  .button.subtle, button.subtle { background: #364454; }
+  .button.danger, button.danger { color: var(--error); border-color: #aa5b55; }
+  .button:not(:disabled):hover { background: var(--hover); }
+  .button.primary, button.primary { background: #28567e; border-color: #648cb0; color: white; }
+  .button.primary:not(:disabled):hover, button.primary:not(:disabled):hover { background: #326a9d; }
+  .badge:not(.ready, .published, .review, .rejected, .waiting, .warning) { background: #384654; }
+  .shell-dialog::backdrop, .rv-overlay { background: #070d1599; }
+  .toast { background: #304e6a; }
+
+  .queue-readiness [aria-pressed="true"], .queue-intake-dest [aria-pressed="true"],
+  .ds-segments [aria-current], .button.ds-active-switch, .ds-active-switch { color: var(--accent); }
+  .queue-search-tools form, .queue-empty, .queue-actions > div, .shell-dialog:has(.queue-intake) .dialog-header,
+  .dext-bank-tools > div, .dext-payments-grid article, .dext-payments-gate { background: var(--surface); }
+  .queue-table tr.selected td, .dext-bank-table tr.selected > td { background: #593a28; }
+  .queue-table tr:hover:not(.selected) td, .dext-bank-table tr:not(.selected):hover > td,
+  .ex-table tr:not(.ex-selected):hover td, .ds-task:hover, .ds-recent-row:hover { background: var(--hover); }
+  .queue-table input[type="checkbox"] { accent-color: var(--accent); }
+  .queue-coded { border-color: #647387; }
+  .queue-coded.missing { color: #ffce83; border-color: #a38151; }
+  .queue-table mark { background: #594573; color: white; }
+  .queue-drop, .dext-bank-paper, .ds-source-scroll, .ex-source { background: var(--subnav); }
+  .queue-form-error, .ds-error, .ex-error, .rv-form-error { color: var(--error); }
+  .dext-bank-table th { color: var(--ink); }
+  .dext-bank-table .dext-bank-gap > td { background: #403628; }
+  .dext-bank-gap td:nth-child(2), .ex-discrepancy { color: #ffcc81; }
+  .dext-bank-text-paper, .ds-original-paper, .ex-source-canvas pre { color: #273543; color-scheme: light; }
+  .dext-payments .dext-payments-hero { background: #333245; color: var(--ink); }
+  .dext-payments-hero small { color: var(--muted); }
+
+  .rv-detail, .rv-duplicate-page, .rv-page { color: var(--ink); background: var(--canvas); }
+  .rv-top, .rv-actions > div, .rv-inspector, .rv-yes-menu, .rv-yes-menu .button,
+  .rv-overlay-dialog, .rv-line-table, .rv-history-table table, .rv-history-table th,
+  .rv-comparison .rv-compact { background: var(--surface); border-color: var(--line); }
+  .rv-arrows, .rv-field > span:first-child, .rv-foot-meta, .rv-meta, .rv-events small,
+  .rv-match-details dt, .rv-history-icons .button, .rv-ledger-intro { color: var(--muted); }
+  :is(.rv-form-section, .rv-note, .rv-match-details, .rv-pair) h3 { color: var(--ink); }
+  .rv-form-section, .rv-form fieldset, .rv-paper, .rv-page .tabs,
+  :is(.rv-history-table, .rv-line-table, .rv-balances) :is(th, td) { border-color: var(--line); }
+  .rv-match-details, .rv-compact, .rv-line-table th, .rv-note article, .rv-readonly {
+    background: var(--subnav);
+    color: var(--ink);
+    border-color: var(--line);
+  }
+  .rv-events {
+    --hid-evidence-divider: 1px solid var(--line);
+    --hid-evidence-ink: var(--muted);
+    --hid-evidence-reversal-ink: #ffcf8b;
+  }
+  .rv-choice .button, .rv-yes-wrap > button { background: #394858; color: var(--ink); }
+  .rv-compact [aria-pressed=true] { background: var(--accent-bg); color: var(--accent); }
+  .rv-overlay-dialog > header { border-color: var(--line); color: var(--accent); }
+  .rv-history-table tbody tr:hover, .rv-yes-menu .button:hover { background: var(--hover); }
+  .rv-publication:focus-visible { outline-color: var(--blue); }
+  .rv-paper-tools .button { color: white; background: #4b596a; }
+  .rv-paper-tools .button:not(:disabled):hover { background: #5c6b7f; }
+
+  .ex-tabs [aria-current="page"] .ex-count { color: #382313; }
+  .ex-page .ex-table th { box-shadow: 0 1px var(--line); }
+  .ex-status:not(.ex-green, .ex-amber, .ex-rose) { color: var(--ink); background: var(--hover); }
+  .ex-field { color: var(--ink); }
+  .ex-mile-readonly output, .ds-doc-token { background: var(--subnav); color: var(--ink); }
+  .ex-editor, .ex-party-rules, .ex-facts, .ex-mile-metrics, .ex-history, .ex-source figcaption,
+  .ex-statement-inspector, .ex-mile-metrics > div, .ex-trip-proof, .ex-product-register, .ds-popup,
+  .ds-card, .ds-incoming, .ds-task, .ds-summary, .ds-recent-row, .ds-feature, .ds-folder-tile,
+  .ds-file-card, .ds-guidance-usage { background: var(--surface); border-color: var(--line); }
+  .ds-incoming header span { color: var(--muted); }
+  .ds-card > :is(h2, header), .ds-figure-metrics, .ds-breakdown :is(th, td), .ds-usage > div,
+  .ds-info > div, .ds-checklist-row, .ds-portal, .ex-selection-list li + li { border-color: var(--line); }
+
+  :is(.queue-search-tools, .queue-fields, .queue-email, .rv-field, .rv-form, .rv-note, .rv-history-tools,
+    .rv-line-controls, .rv-line-table, .dext-bank, .dext-bank-dialog, .ex-search, .ex-page, .ex-form,
+    .ds-surface, .ds-form) :is(input:not([type=checkbox], [type=radio]), select, textarea) {
+    background: var(--field);
+    color: var(--ink);
+    border-color: #627284;
+    &:disabled { background: var(--subnav); color: var(--muted); }
+  }
+}
+
 button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
 button:disabled { opacity: .55; cursor: not-allowed; }

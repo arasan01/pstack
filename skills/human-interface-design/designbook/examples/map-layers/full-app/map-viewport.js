@@ -46,6 +46,10 @@
         intents.divider(value, {commit: true});
       },
     });
+    const rule = surface.querySelector('.hid-reveal-rule');
+    const leftSource = document.createElement('span');
+    const rightSource = document.createElement('span');
+    rule.append(leftSource, rightSource);
     const featureTargets = new Map();
     for (const place of Object.values(places)) {
       if (!place.polygon) continue;
@@ -119,6 +123,8 @@
       const key = `${mode}/${order.join(',')}`;
       if (key === artKey) return;
       artKey = key;
+      leftSource.textContent = mode === 'night' ? '1836 survey' : order.length ? [...order].reverse().map(layer => layer.replace('ft','')).join(' · ') + ' ft' : 'No layers';
+      rightSource.textContent = mode === 'night' ? 'Today' : 'Base map';
       basemap.innerHTML = use(`${id}-${mode}`) + (mode === 'thematic' ? use(`${id}-thematic-features`) : '');
       leading.innerHTML = mode === 'night' ? use(`${id}-historic`) : order.map(layer => use(`${id}-${layer}`)).join('');
     }

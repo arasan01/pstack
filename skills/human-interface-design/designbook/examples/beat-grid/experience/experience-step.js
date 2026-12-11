@@ -47,6 +47,7 @@
   let openMenu = '';
   const playCells = new Map();
   let playPage = null;
+  let playStep = null;
   let previewButton = null;
   let eventReadout = null;
   let lastAudition = null;
@@ -298,9 +299,10 @@
     return namedButton('cell', `<span class="bs-fill" aria-hidden="true"></span><span class="bs-value" aria-hidden="true">${escape(valueText)}</span>`, label, {
       ...rowData(row, lane), 'data-step': step, 'data-mode': mode, class: classes, 'data-focus': focusKey(target),
       'data-main': lane === 'main' ? '' : null, tabindex: tab ? 0 : -1,
-      'aria-description': valueCell ? 'Drag vertically or use Up and Down to change the value. Enter opens precision editing.' : null,
+      'aria-description': valueCell ? 'Drag vertically or use Up and Down to change the value. Enter opens precision editing.'
+        : mode === 'on' && on ? `Velocity ${cell?.velocity ?? MODES.velocity.initial}` : null,
       'aria-pressed': toggle ? String(Boolean(value)) : null, id: lane === 'main' || mode !== view.mode ? `${row.id}-${mode}-${step + 1}` : null,
-      style: valueCell ? valueStyle(mode, value) : null,
+      style: valueCell ? valueStyle(mode, value) : mode === 'on' ? valueStyle('velocity', cell?.velocity ?? MODES.velocity.initial) : null,
     });
   }
 
@@ -315,7 +317,7 @@
     const start = view.page * PAGE;
     const end = Math.min(start + PAGE, pattern.length);
     const steps = Array.from({ length: end - start }, (_, index) => start + index);
-    const ruler = `<div class="hid-timeline-row hid-timeline-ruler hid-timeline-sticky-ruler bs-ruler" aria-hidden="true"><span class="hid-timeline-sticky-head bs-ruler-label">${start + 1}–${end}</span>${steps.map(step => `<span class="${step % 4 === 0 ? 'bs-downbeat' : ''}">${step + 1}</span>`).join('')}</div>`;
+    const ruler = `<div class="hid-timeline-row hid-timeline-ruler hid-timeline-sticky-ruler bs-ruler" aria-hidden="true"><span class="hid-timeline-sticky-head bs-ruler-label">${start + 1}–${end}</span>${steps.map(step => `<span data-position="${step}" class="${step % 4 === 0 ? 'bs-downbeat' : ''}">${step + 1}</span>`).join('')}</div>`;
     const soloed = rowsOf(pattern).some(row => row.solo);
     const lines = rowsOf(pattern).map(row => {
       const lanes = [['main', view.mode], ...visibleSubrows(view, row.id).map((mode, index) => [`${index}`, mode])];
@@ -489,6 +491,7 @@
     active = view;
     playCells.clear();
     playPage = null;
+    playStep = null;
     if (!view) {
       toolbarRoot.replaceChildren();
       root.innerHTML = '<div class="bs-empty">Select a pattern region to edit steps.</div>';
@@ -549,6 +552,11 @@
     }
     const index = pos != null && pos >= 0 ? Math.floor(pos) : null;
     const page = index == null ? null : visiblePage(index);
+    if (playStep?.dataset.position !== String(index) && (playStep || page === active.page)) {
+      playStep?.classList.remove('is-playing');
+      playStep = index == null ? null : root.querySelector(`.bs-ruler [data-position="${index}"]`);
+      playStep?.classList.add('is-playing');
+    }
     if (playPage?.dataset.page !== String(page)) {
       playPage?.classList.remove('is-playing');
       playPage = page == null ? null : root.querySelector(`.bs-page[data-page="${page}"]`);
@@ -745,6 +753,9 @@
   function paintGestureValue(item, value, dirty) {
     for (const lane of ['main', ...visibleSubrows(active, item.row).map((_, index) => String(index))]) {
       const button = findFocus(focusKey({ ...item, lane }));
+      if (button?.dataset.mode === 'on' && item.mode === 'velocity') {
+        button.style.cssText = valueStyle('velocity', value);
+      }
       if (button?.dataset.mode !== item.mode) continue;
       button.classList.toggle('is-draft', dirty);
       if (item.mode === 'on') button.classList.toggle('is-on', value);

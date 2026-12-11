@@ -4,6 +4,23 @@
   const desktop = document.querySelector('#desktop');
   const surface = document.querySelector('#windows');
   const deskBar = document.querySelector('.desk-bar');
+  const clock = deskBar.querySelector('.desk-clock');
+  const homeTime = document.querySelector('#home-time');
+  const homeDate = document.querySelector('#home-date');
+  const clockTime = new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit' });
+  const clockDate = new Intl.DateTimeFormat(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
+  let clockTimer;
+
+  function updateClock() {
+    clearTimeout(clockTimer);
+    if (document.hidden) return;
+    const now = new Date();
+    (mobile ? homeTime : clock).dateTime = now.toISOString();
+    (mobile ? homeTime : clock.firstElementChild).textContent = clockTime.format(now);
+    (mobile ? homeDate : clock.lastElementChild).textContent = clockDate.format(now);
+    clockTimer = setTimeout(updateClock, 60000 - now.getTime() % 60000);
+  }
+  document.addEventListener('visibilitychange', updateClock);
   const launcher = document.querySelector('#launcher');
   const directory = document.querySelector('#directory');
   const running = document.querySelector('#running');
@@ -11,6 +28,7 @@
   const shelfMenu = document.querySelector('#shelf-menu');
   const shelfPin = document.querySelector('#shelf-pin');
   const search = document.querySelector('#search');
+  const mobilePlaceholder = search.placeholder;
   const clearSearch = document.querySelector('#search-clear');
   const studyOptions = document.querySelector('#study-options');
   const searchSelection = document.querySelector('#search-selection');
@@ -87,24 +105,9 @@
     'gauge-bench': 'M3 15a7 7 0 1 1 14 0zM10 13l4-4M5 11h1m4-4v1',
     'subtitle-fit': 'M3 4h14v12H3zM5 11h4m2 0h4M5 13h7',
     'shelf-plan': 'M2 17h16M3 6h14v11H3zM3 11h14m-12 0V8h3v3m3 6v-4h4v4',
-  };
-  const customMarks = {
-    'project-workspace': `
-      <rect x="7" y="11" width="50" height="42" rx="7" fill="#185496"/>
-      <path fill="#a8d7ff" d="M13 17h38v6H13zm0 10h10v20H13z"/>
-      <path fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
-        d="m34 31-5 5 5 5m9-10 5 5-5 5m-4-12-2 14"/>`,
-    'editor-workspace': `
-      <path fill="#174d50" d="M7 12a4 4 0 0 1 4-4h14l7 7h21a4 4 0 0 1 4 4v31a4 4 0 0 1-4 4H11a4 4 0 0 1-4-4z"/>
-      <path fill="#4bc5b6" d="M12 20h40v28H12z"/>
-      <path fill="#146963" d="m30 20 22 5v23H22z"/>
-      <path fill="none" stroke="#e8fff7" stroke-width="3" stroke-linecap="round"
-        d="M17 15h7m8 15h14M29 36h13m-16 6h8"/>`,
-    'channel-chat': `
-      <path fill="#503581" d="M28 25h23a8 8 0 0 1 8 8v10a8 8 0 0 1-8 8v7l-10-7H28a8 8 0 0 1-8-8V33a8 8 0 0 1 8-8z"/>
-      <path fill="#9b74d5" stroke="#503581" stroke-width="2" d="M14 8h23a8 8 0 0 1 8 8v13a8 8 0 0 1-8 8H24l-11 8v-8a8 8 0 0 1-7-8V16a8 8 0 0 1 8-8z"/>
-      <path fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"
-        d="M16 19h19M16 26h12m14 16h9"/>`,
+    'project-workspace': 'M2 3h16v14H2zM2 7h16M7 7v10m5-7-2 2 2 2m3-4 2 2-2 2',
+    'editor-workspace': 'M2 5h6l2 2h8v10H2zM2 9h16m-9 2-2 2 2 2m4-4 2 2-2 2',
+    'channel-chat': 'M2 3h12v9H7l-4 3v-3H2zM6 6h5M6 9h3m5-2h4v8h-2v3l-4-3H9',
   };
   const mobileIcons = {
     home: 'M3 3h5v5H3zm9 0h5v5h-5zm-9 9h5v5H3zm9 0h5v5h-5z',
@@ -239,9 +242,38 @@
     clearQuery();
   });
   clearSearch.addEventListener('click', clearQuery);
+  deck.addEventListener('focusin', (event) => {
+    if (!candidate) return;
+    const app = apps.get(event.target.dataset.app);
+    if (app && app !== candidate) selectCandidate(app);
+  });
+  deck.addEventListener('keydown', (event) => {
+    if (mobile || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
+      !event.key.startsWith('Arrow')) return;
+    const entries = deck.querySelectorAll('.entry:not([hidden])');
+    const index = Array.prototype.indexOf.call(entries, event.target);
+    if (index < 0) return;
+    const vertical = event.key === 'ArrowDown' || event.key === 'ArrowUp';
+    const step = vertical ? getComputedStyle(deck).gridTemplateColumns.split(' ').length : 1;
+    const forward = event.key === 'ArrowDown' || event.key === 'ArrowRight';
+    const next = entries[index + (forward ? step : -step)];
+    event.preventDefault();
+    if (next) next.focus();
+    else if (event.key === 'ArrowUp') search.focus();
+  });
   search.addEventListener('keydown', (event) => {
     if (mobile || event.isComposing || event.keyCode === 229 ||
-      event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || !candidate) return;
+      event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (!candidate) {
+      if (event.key === 'ArrowDown') {
+        const first = deck.querySelector('.entry:not([hidden])');
+        if (first) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+      return;
+    }
     if (event.key === 'Enter') {
       event.preventDefault();
       resumeApp(candidate, candidate.entry);
@@ -512,12 +544,8 @@
     const node = document.createElement('span');
     node.className = 'app-icon';
     node.setAttribute('aria-hidden', 'true');
-    if (appId && !path) {
-      node.innerHTML = `<svg class="object-mark" aria-hidden="true" viewBox="0 0 64 64">${customMarks[appId]}</svg>`;
-    } else {
-      node.innerHTML = `<svg viewBox="0 0 20 20"><path d="${path}"/></svg>`;
-      if (appId) node.insertAdjacentHTML('beforeend', studioObjectMark(appId));
-    }
+    node.innerHTML = `<svg viewBox="0 0 20 20"><path d="${path}"/></svg>`;
+    if (appId) node.insertAdjacentHTML('beforeend', studioObjectMark(appId));
     return node;
   }
 
@@ -758,12 +786,15 @@
     shield.setAttribute('aria-hidden', 'true');
     shield.addEventListener('click', () => openApp(app, 'push'));
 
-    const offset = (stack.length % 5) * 24;
+    const layer = stack.length % 4;
+    const x = Math.max(24, Math.round((width - 1100) / 2) - 60) + layer * 48;
+    const y = Math.max(margin, Math.round((height - 680) / 2) - 44) + (layer % 2) * 44;
+    const h = compact || !layer ? 680 : clamp(height - y - margin, minHeight, 680);
     const win = {
       app, node, title, bar, controls, body, waiting, message, actions, shield, recover,
       workFocusShield, workFocusStatus,
       minimized: false, maximized: false,
-      geometry: { x: 24 + offset, y: 18 + offset, w: 1100, h: 680 },
+      geometry: { x, y, w: 1100, h },
     };
     win.maxButton = controls.querySelector('.maximize');
     win.closeButton = controls.querySelector('.close');
@@ -956,7 +987,11 @@
     if (nextMobile && view === 'desk') view = 'home';
     if (switchingShell && nextMobile && !showingRunning() && view === 'home' &&
       (focused === search || categoryFocused)) view = 'search';
-    mobile = nextMobile;
+    if (mobile !== nextMobile) {
+      mobile = nextMobile;
+      search.placeholder = mobile ? mobilePlaceholder : 'Search by app, task, or industry';
+      updateClock();
+    }
     document.documentElement.dataset.shell = mobile ? 'mobile' : 'desktop';
     const nextHeight = desktop.clientHeight;
     const resized = nextWidth !== width || nextHeight !== height;
@@ -1001,6 +1036,9 @@
     document.documentElement.style.setProperty('--visible-height', clipped ? `${viewport.height}px` : '');
   }
 
+  surface.addEventListener('click', (event) => {
+    if (!mobile && browsing() && event.target === surface) dismissDesktopLauncher();
+  });
   launcher.addEventListener('pointerdown', () => {
     if (!browsing()) launcherPointerOrigin = document.activeElement;
   });

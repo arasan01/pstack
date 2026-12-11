@@ -98,6 +98,8 @@
       frame.tabIndex = -1;
     }
     const src = new URL(entryPath, location.href);
+    const { appearance } = document.documentElement.dataset;
+    if (appearance) src.searchParams.set('appearance', appearance);
     if (id) {
       win.instance = Array.from(crypto.getRandomValues(new Uint8Array(16)),
         (byte) => byte.toString(16).padStart(2, '0')).join('');

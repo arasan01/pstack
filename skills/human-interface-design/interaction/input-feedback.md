@@ -16,7 +16,7 @@ Both EQ editors show 1,250 Hz. The pointer editor lets the user drag the value. 
 
 Use the [hit-area principle](../SKILL.md#separate-the-hit-area-from-the-appearance) when setting target boundaries. If separate targets do not fit in a dense mixer, show a detail view for the selected channel or offer a touch layout. Keep keyboard activation, visible focus, and a way to enter exact values when users switch input methods.
 
-An earlier mixer study put the narrow fader cap over the meters and included both meter rails in its hit area. In that layout, start a drag on a rail beside the cap and check that only that channel changes. If the bank can scroll, swipe between channels and check that neither fader moves. The [current Monitor Mix specification](../designbook/examples/monitor-mix/DESIGN.md#elevation--depth) uses separate fader and meter zones.
+In [Monitor Mix](../designbook/examples/monitor-mix/DESIGN.md#elevation--depth), the fader's hit area includes both meter rails. Start a drag at the edge of a rail and check that only that channel changes. Swipe horizontally through the bank and check that no gain changes.
 
 For an overlapping fader, keep its position mark and hit area available at rest. Emphasize the mark on pointer approach or keyboard focus. Show the cap during a drag and update gain from the point the user grabbed. On release or cancel, restore the monitoring view without moving neighboring controls. Check that touch contact alone does not move the fader.
 

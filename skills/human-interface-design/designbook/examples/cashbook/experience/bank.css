@@ -41,9 +41,11 @@
 [data-area="bank"] .bank-line { margin-block-end: 11px; border: 1px solid var(--line); border-radius: 4px; background: var(--white); }
 [data-area="bank"] .bank-pair { display: grid; grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr); }
 [data-area="bank"] :is(.bank-source, .bank-destination) { min-width: 0; padding: 10px 13px 12px; }
-[data-area="bank"] .bank-source { border-inline-end: 1px solid var(--line); }
+[data-area="bank"] .bank-source { border-inline-end: 1px solid var(--line); background: #f0f6fa; }
 [data-area="bank"] .bank-caption { margin-block-end: 6px; color: var(--muted); font-size: 12px; }
-[data-area="bank"] .bank-statement-slip { display: grid; align-content: start; gap: 3px; min-width: 0; padding: 8px 10px; border: 1px solid #c8d5df; background: #f0f6fa; }
+[data-area="bank"] .bank-statement-slip { display: grid; align-content: start; gap: 3px; min-width: 0; font-variant-numeric: tabular-nums; }
+[data-area="bank"] .bank-line:has(.bank-worksheet) .bank-source { box-shadow: inset 3px 0 var(--blue); }
+[data-area="bank"] .bank-selected-at-line progress { display: block; width: 100%; height: 7px; margin: 8px 0; accent-color: var(--blue); }
 [data-area="bank"] .bank-statement-slip :is(h2, p, dl) { margin: 0; }
 [data-area="bank"] .bank-statement-slip h2 { font-size: 16px; overflow-wrap: anywhere; }
 [data-area="bank"] .bank-line-ref { display: flex; flex-wrap: wrap; gap: 0 8px; color: var(--muted); }
@@ -140,7 +142,7 @@
   [data-area="bank"] .bank-tabs a { flex: 1 1 45%; min-height: 44px; padding: 8px; }
   [data-area="bank"] .bank-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   [data-area="bank"] :is(.bank-source, .bank-destination, .bank-worksheet, .bank-account-card) { padding-inline: 6px; }
-  [data-area="bank"] .bank-statement-slip { padding-inline: 6px; }
+  [data-area="bank"] .bank-selected-at-line li, [data-area="bank"] .bank-selected-total { grid-template-columns: 1fr; gap: 1px; }
   [data-area="bank"] .bank-candidates table { min-width: 0; table-layout: fixed; }
   [data-area="bank"] .bank-candidates :is(th, td) { padding-inline: 4px; overflow-wrap: anywhere; }
   [data-area="bank"] .bank-candidates th:nth-child(1) { width: 44px; white-space: nowrap; }

@@ -1,3 +1,36 @@
+:root[data-appearance="light"] {
+  .mb-lib {
+    --ml-text: var(--booth-ink);
+    --ml-dim: var(--booth-dim);
+    --ml-well: #c5c8ca;
+    --ml-edge: var(--booth-seam);
+    --ml-selected: #07536b;
+    color-scheme: light;
+  }
+  .ml-preview, .ml-search, .ml-menu, .ml-dialog, .ml-editor, .ml-draft-bar {
+    --booth-focus: #fff0a4;
+    color: #e0e3e4;
+    color-scheme: dark;
+  }
+  .ml-favorites, .ml-status, .ml-scroll th, .ml-menu, .ml-dialog header {
+    background: var(--booth-metal);
+    color: var(--booth-ink);
+  }
+  .ml-menu { --booth-focus: #003d68; }
+  .ml-menu button:disabled { color: #53585c; }
+  .ml-status .ml-actions { color: #eee; }
+  .ml-node:not([data-selected]):hover, .ml-favorites button:hover:not([aria-current]),
+  .ml-scroll tbody tr:not([data-selected]):hover { background: #a7b8c0; }
+  .ml-node .ml-new:hover { color: #fff; }
+  .ml-node:not([data-selected]) svg, .ml-favorites button:not([aria-current]) svg { color: var(--booth-dim); }
+  .ml-scroll table, .ml-scroll tbody tr:not([data-selected], :hover) { background: #d0d2d3; }
+  .ml-scroll tbody tr:nth-child(even):not([data-selected], :hover) { background: #c4c7c9; }
+  .ml-scroll th button[data-direction]:not(:hover) { color: #043d58; }
+  .ml-scroll tr:not([data-selected]) :is(td:nth-child(2), .ml-marks, .ml-diamond) { color: var(--booth-dim); }
+  .ml-scroll tr:not([data-selected]) td a { color: #034868; }
+  .ml-node[data-selected], .ml-favorites [aria-current], .ml-scroll tr[data-selected],
+  .ml-menu button:is(:hover, :focus), .ml-status .ml-actions { --booth-focus: #fff0a4; }
+}
 .mb-lib {
   --ml-text: #b7b7b7;
   --ml-dim: #8b8b8b;

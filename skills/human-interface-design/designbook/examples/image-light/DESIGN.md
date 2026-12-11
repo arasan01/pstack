@@ -28,7 +28,7 @@ spacing:
   indicator-size: 38px
 rounded:
   control: 3px
-  comparison-tag: 2px
+  comparison-tag: 6px
 components:
   adjustment-panel:
     backgroundColor: '{colors.panel}'
@@ -48,6 +48,14 @@ components:
 ---
 
 # Neutral Darkroom
+
+Light mode uses silver panels and dark amber controls. Dark mode uses charcoal panels and bright amber controls. Keep the viewing mat, photographs, histogram and color samples identical so a change of appearance never looks like an edit.
+
+## Variant comparison
+
+Open the first variant in split view. Give the histogram a paired RGB probe: move across the image or focus the divider to compare the same pixel, not two nearby colors. Limit glass to the moving grip and its labels.
+
+Keep the shared comparison plane, filmstrip and adjustment order. Check the divider by drag and arrow key at Fit and 100%, including the stacked 390 × 844 view. Neither the swatches nor the grip enter the export.
 
 ## Overview
 

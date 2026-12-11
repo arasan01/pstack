@@ -1,7 +1,7 @@
 ---
 version: alpha
 name: Paper Ledger
-description: A light bookkeeping workspace with separate printed evidence and filing controls.
+description: A bookkeeping workspace with separate printed evidence and filing controls.
 colors:
   primary: '#132e48'
   on-primary: '#ffffff'
@@ -88,7 +88,13 @@ Paper Ledger describes the [Receipt Library example](experience/index.html) in I
 
 The bookkeeper checks the original document against the filing record. The queue identifies the filing record and its state. The paper shows the printed evidence. The inspector shows extracted values and available actions. Keep the three views distinct when the supplier, amount, and date agree but the printed receipt numbers differ.
 
+## Duplicate review
+
+Open on the papers awaiting duplicate review. A bookkeeper can open a pair from `experience/index.html` with the keyboard or pointer. Set the thermal print apart from the dark viewing surface and give the printed time and receipt number room at 320px. Keep the separate filing record, original image controls, review decision and recovery in history.
+
 ## Colors
++
++Light mode uses white filing surfaces. Dark mode uses slate surfaces and a burnt orange selection with light text. Keep the same paper, printed ink, and viewer in both modes so the bookkeeper can compare originals without a color shift.
 
 White keeps the queue and inspector readable. The slate viewer makes the edge of the warm paper easy to see. In `@experience/shell.css`, `.rail-row[aria-current]` uses a pale orange fill and darker bold text. The active tab uses an orange underline. The selected queue row has a different, lighter fill in `@experience/queues.css`, while the checkbox shows bulk selection. Navy fills `.button.primary`. Keyboard focus uses a 2px `#185e96` outline, distinct from the `#dae0e5` dividers. The amber `.queue-warning summary` contains an exclamation mark. Filing badges use text as well as color.
 
@@ -116,7 +122,7 @@ Use 4px corners on shell controls and 7px on `.shell-dialog`. The warning is a 2
 
 ## Motion & Micro-interaction
 
-The core shell, queue, and review CSS defines no transitions, animations, or separate reduced-motion rules. Rotation and zoom change the document view without changing the filing state. In the compact comparison, `display: none` hides the paper that is not selected. The decision, filing badge, and history update show the result. These statements describe the core styles, not observed motion on every destination.
+On the overview, lift only the paper under the pointer or keyboard focus. Skip the transition for reduced motion. Rotation and zoom change the document view without changing the filing state. In the compact comparison, show one paper at a time. Closing the comparison returns to the invoking paper or queue warning.
 
 ## Voice & Content Strategy
 

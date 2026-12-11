@@ -18,6 +18,46 @@
   background: var(--surface);
 }
 
+:root[data-appearance="dark"] {
+  color-scheme: dark;
+  --surface: #222127;
+  --subtle: #1b1a20;
+  --hover: #34323e;
+  --text: #f1eff8;
+  --muted: #bdb9cd;
+  --line: #403e49;
+  --line-strong: #625f70;
+  --accent: #a68afc;
+  --accent-ink: #c5afff;
+  --accent-surface: #40335e;
+  --plot-focus: #f2eaff;
+  --danger: #ff9da7;
+  --green: #78dab8;
+
+  :is(button.primary, .cl-report button.cl-report-primary):not(:disabled) { color: #1d1530; }
+  :is(input, textarea)::placeholder { color: var(--muted); }
+  .skip-link, .cl-popover, .cl-board, .cl-board-card, .cl-report-query { background: var(--surface); }
+  .cl-board-card, .cl-media-sample > span { border-color: var(--line); }
+  .cl-board-card > header [data-grip] { color: var(--muted); }
+  #project-navigation { background: var(--subtle); color: var(--text); }
+  #project-navigation :is(.cl-nav-link, .cl-nav-caption):hover { background: var(--hover); }
+  #project-navigation .cl-nav-link[aria-current=page] { background: var(--accent-surface); }
+  .cl-settings-directory, .cl-report-slot, .rec-stage, .rec-map-stage, .mt-canvas { background: var(--subtle); }
+  .cl-report-table .cl-report-overall,
+  .cl-report-funnels .cl-report-table tbody tr.cl-report-overall > :is(th[scope=row], :nth-child(2)) { background: var(--hover); }
+  .cl-report-table .cl-report-pending { background: repeating-linear-gradient(-45deg, var(--subtle) 0 4px, var(--line) 4px 5px); }
+  .cl-report-drill { background: #312a43; border-color: #66558d; }
+  .cl-report-svg :is(.cl-report-flow-label, .cl-report-flow-count) { fill: #292436; }
+  .mt-edges > path[data-related=true], .mt-note .mt-node-name .mt-icon { color: var(--accent-ink); }
+  .mt-node:is([data-selected=true], [data-connecting]) .mt-card { box-shadow: 0 0 0 3px var(--accent-surface); }
+  .mt-node[data-selected] .mt-card:hover { background: var(--hover); }
+  .mt-note .mt-card, .mt-period > span { background: var(--hover); border-color: var(--line-strong); }
+  .mt-text .mt-node-name { color: var(--text); }
+  .cl-exp-status.active { background: #193c34; }
+  .dest-status[data-tone='attention'] { color: #ffc789; }
+  .rec-store { --accent-ink: #5737c4; }
+}
+
 *, ::before, ::after { box-sizing: border-box; }
 html, body { width: 100%; height: 100%; margin: 0; }
 [hidden] { display: none !important; }

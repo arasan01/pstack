@@ -36,8 +36,13 @@ window.createVenueHall = physicalSeats => {
     if(!shades.has(hex))shades.set(hex,[0,2,4].map(i=>parseInt(hex.slice(i,i+2),16)/255));
     if(!buffers.has(layer))buffers.set(layer,[]);
     const normal=unit(cross(sub(b,a),sub(c,a))), shade=.60+.44*Math.abs(dot(normal,lamp));
-    const pigment=shades.get(hex).map(n=>n*shade), out=buffers.get(layer);
-    for(const p of [a,b,c])out.push(...p,...pigment);
+    const [r,g,blue]=shades.get(hex), out=buffers.get(layer);
+    for(const p of [a,b,c]){
+      const radius=p[0]**2+(p[2]+8)**2;
+      const spot=.38/(1+radius*.024);
+      const light=shade*(.75+spot);
+      out.push(...p,r*light,g*light*(.92+spot*.2),blue*light*(.87+spot*.28));
+    }
   }
   function surface(points,color){for(let i=1;i<points.length-1;i++)face(points[0],points[i],points[i+1],color)}
   function strip(a,b,count,color){for(let i=0;i<count;i++)surface([a(i/count),a((i+1)/count),b((i+1)/count),b(i/count)],color)}
@@ -138,7 +143,11 @@ window.createVenueHall = physicalSeats => {
   prism(piano,.41,'29211c','1b1615');
   surface(piano.map(([x,y,z])=>[x,y+.46+(x+1.05)*.43,z]),'4a3325');
   for(const [x,z] of [[-.8,-7.53],[.65,-7.6],[.17,-9.31]])beam([x,.48,z],[x,.83,z],.065,'211918');
-  box([-.12,.86,-7.34],1.36,.08,.17,'e0ceb4','27201d');box([-.22,.48,-6.85],.78,.4,.38,'3d2b25','2c211e');
+  box([-.12,.86,-7.34],1.36,.08,.17,'e0ceb4','27201d');
+  for(let i=0;i<51;i++)if([0,1,3,4,5].includes(i%7))box([-.775+i*.026,.94,-7.37],.014,.024,.10,'171316');
+  beam([.74,1.1,-7.6],[.74,1.9,-7.6],.019,'9d8655');
+  box([-.22,.83,-6.85],.78,.09,.38,'3d2b25','2c211e');
+  for(const x of [-.55,.11])for(const z of [-6.98,-6.72])box([x,.48,z],.045,.36,.045,'2c211e');
   layer='walls';
   box([0,0,-14.7],24,14.5,1,'a88e79','857362');
   for(const [i,y] of [2.4,2.68,6.6,6.88,10.32,12.05].entries())box([0,y,-14.02],23.7,.125,.43,i%2?'b49a7e':'dbc0a2');
@@ -187,13 +196,13 @@ window.createVenueHall = physicalSeats => {
   function mapCamera(width,height,level,move){
     const compact=width<680, focus=level?floorSpecs[level]:null;
     const terrace=level==='terrace';
-    const center=terrace?-10.4:focus?focus.start+focus.depth*.53-focus.arc*.22:1.9;
+    const center=terrace?-10.4:focus?focus.start+focus.depth*.53-focus.arc*.22:-1.8;
     const y=focus?focus.height+.55:2.4;
     const tilt=terrace?-18:level?12:20;
     // Frame vertically as well as horizontally so all six levels survive a very wide viewport.
     const span=(compact?(level?13.35:15.6):(level?18:25))/move.zoom;
     const c=camera([0,y+47,center+tilt],[0,y,center],width,height,{span,orthographic:true,shift:[move.x*2/width,-move.y*2/height]});
-    c.sy=Math.min(c.sy,(level?.101:.067)*move.zoom);
+    c.sy=Math.min(c.sy,(level?.101:.062)*move.zoom);
     return c;
   }
   function seatCamera(width,height,seat,move){

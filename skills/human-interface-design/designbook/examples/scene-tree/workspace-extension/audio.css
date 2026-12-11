@@ -1,3 +1,16 @@
+:root[data-appearance="light"] {
+  .scene-audio-resource,.scene-audio [data-audio-status],.scene-audio-scale,.scene-audio-readouts small,
+  .scene-audio-send > span,.scene-audio-legend,.scene-audio-transport button[aria-disabled=true] { color:var(--muted); }
+  .scene-audio-toolbar select,.scene-audio-send select { background:var(--inset); }
+  .scene-audio-transport button,.scene-audio-strip h3 { background:var(--key); }
+  .scene-audio-strip { background:var(--bar); border-color:var(--edge); }
+  .scene-audio-strip[data-audio-bus=master] h3 { background:var(--chrome); }
+  .scene-audio-switches { border-color:var(--edge); }
+  .scene-audio-effects,.scene-audio-send { background:var(--dock); color:var(--ink); }
+  .scene-audio-peak { color:var(--ink); }
+  .scene-audio-switches :is([data-audio-mute],[data-audio-bypass])[aria-pressed=true] { color:white; }
+}
+
 #audio-dock { container-type: inline-size; }
 .scene-audio {
   padding: 4px 6px;

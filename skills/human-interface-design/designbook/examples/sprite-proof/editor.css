@@ -21,8 +21,8 @@
   gap: 4px;
   padding: 4px;
   background: var(--surface);
-  border: 1px solid var(--line);
-  box-shadow: inset 1px 1px #b4c3c8, inset -1px -1px #586773;
+  overflow-y: auto;
+  scrollbar-width: thin;
 }
 
 #sp-add-color { align-self: start; min-block-size: 21px; min-inline-size: 25px; padding: 0; font: 700 16px/1 monospace; }
@@ -112,7 +112,7 @@
 #sp-hue::-moz-range-thumb { inline-size: 4px; block-size: 9px; border: 1px solid white; background: #28222e; border-radius: 0; }
 .sp-color-value { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 3px; min-block-size: 19px; font: 10px/1.25 ui-monospace, monospace; }
 .sp-color-value output { padding: 2px; background: var(--paper); box-shadow: inset 0 -2px var(--swatch); border: 1px solid var(--edge); }
-.sp-color-value span { padding-inline: 2px; background: #d7d0c7; color: var(--muted); }
+.sp-color-value span { padding-inline: 2px; background: light-dark(#d7d0c7, var(--menu)); color: var(--muted); }
 
 #palette button:focus-visible { z-index: 1; outline: 2px solid white; outline-offset: -3px; box-shadow: inset 0 0 0 1px #1a151c; }
 
@@ -170,7 +170,7 @@
   font-size: 11px;
   background: var(--face);
   border: 1px solid var(--edge);
-  box-shadow: inset 1px 1px var(--light), inset -1px -1px #a0999e;
+  box-shadow: inset 1px 1px var(--light), inset -1px -1px var(--shade);
   cursor: pointer;
 }
 
@@ -196,8 +196,8 @@
 .sp-raster {
   position: absolute;
   isolation: isolate;
-  background: repeating-conic-gradient(#8b898c 0 25%, #c6c4c7 0 50%) 0 0 / calc(var(--sp-check) * 2) calc(var(--sp-check) * 2);
-  box-shadow: 0 0 0 1px #342d37, 1px 2px 0 1px #2d253474;
+  background: repeating-conic-gradient(#b7b5ba 0 25%, #d2d0d3 0 50%) 0 0 / var(--sp-check) var(--sp-check);
+  box-shadow: 0 0 0 1px #19181e, 0 4px 14px #12111875;
   cursor: crosshair;
 }
 
@@ -257,10 +257,9 @@
 .sp-tool-group { position: relative; display: grid; min-block-size: 23px; }
 .sp-tool, .sp-tools-tail button { min-block-size: 23px; padding: 0; }
 .sp-tool[aria-pressed="true"] {
-  background: #c4d2dd;
-  outline: 1px solid #e9f1f8;
-  outline-offset: -3px;
-  box-shadow: inset 1px 1px #626e7b, inset -1px -1px #e0e6ea;
+  color: white;
+  background: #505e75;
+  box-shadow: inset 0 2px 3px #2f3545, 0 1px #ffffff9c;
 }
 
 .sp-tool:focus-visible, .sp-tools-tail button:focus-visible { position: relative; z-index: 1; outline: 2px solid var(--focus); outline-offset: -2px; }
@@ -352,4 +351,11 @@
 @media (pointer: coarse) {
   .sp-tool-group, .sp-tool, .sp-tools-tail button, .sp-tool-flyout button { min-block-size: 28px; }
   .sp-tool-more { inline-size: 15px; block-size: 15px; }
+}
+
+:root[data-appearance="dark"] {
+  #palette { box-shadow: 1px 1px var(--light); }
+  .sp-tool[aria-pressed="true"] { background: var(--selected); box-shadow: inset 0 2px 3px #2f3545, 0 1px var(--light); }
+  .sp-tool-more::after { border-block-end-color: var(--ink); }
+  .sp-tool-more:is(:hover, [aria-expanded="true"]) { background: var(--light); }
 }

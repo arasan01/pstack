@@ -212,7 +212,7 @@
     dialog.showModal();
   }
 
-  function mount({ form, trigger, input, roomId }) {
+  function mount({ form, trigger, input, roomId, onFilesChange }) {
     const staging = element('div', 'cx-staging');
     staging.hidden = true;
     staging.setAttribute('role', 'group');
@@ -233,7 +233,10 @@
       const files = drafts.get(roomId) || [];
       staging.replaceChildren(...files.map((file, index) => attachmentCard(file, () => {
         files.splice(index, 1);
-        if (!files.length) drafts.delete(roomId);
+        if (!files.length) {
+          drafts.delete(roomId);
+          onFilesChange(roomId);
+        }
         status.hidden = true;
         drawFiles();
         const next = staging.children[Math.min(index, files.length - 1)]?.querySelector('button');
@@ -250,6 +253,7 @@
       const accepted = files.slice(0, remaining);
       staged.push(...accepted);
       drafts.set(roomId, staged);
+      onFilesChange(roomId);
       const excess = files.length > remaining;
       status.hidden = !excess;
       status.textContent = excess ? `A message can have up to ${maxFiles} attachments.` : '';

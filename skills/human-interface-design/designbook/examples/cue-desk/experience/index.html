@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="../../studio/app-appearance.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cue Desk — OBS Studio study</title>
 <link rel="stylesheet" href="../../../../library/media/meter.css">
@@ -37,7 +38,7 @@
         <div class="transition-main"><button id="transition" data-action="transition">Transition</button><button id="transition-options" data-action="transition-options" aria-label="Studio Mode options">⋮</button></div>
         <div class="quick-head"><span>Quick Transitions</span><button data-action="add-quick" aria-label="Add Quick Transition">＋</button></div>
         <div id="quick-buttons"></div>
-        <label class="manual"><input id="tbar" type="range" value="0" min="0" max="100" aria-label="T-bar" aria-describedby="tbar-help"><span id="tbar-help" class="sr">Use End to complete a manual fade. Press Escape or Home to cancel a partial fade.</span></label>
+        <label class="manual"><input id="tbar" type="range" value="0" min="0" max="100" aria-label="T-bar" aria-describedby="tbar-help"><span id="blend-position" aria-hidden="true">0%</span><span id="tbar-help" class="sr">Use End to complete a manual fade. Press Escape or Home to cancel a partial fade.</span></label>
       </section>
       <figure id="program-monitor"><figcaption id="program-label">Program</figcaption><div class="canvas"><div class="picture" id="program-picture"></div></div></figure>
     </section>

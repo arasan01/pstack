@@ -1,7 +1,7 @@
 ---
 version: alpha
 name: Paper Register
-description: Dark copy desk chrome around editable source, fixed layout, and checked-in proofs.
+description: Light and dark copy desk controls around editable source, fixed layout, and checked-in proofs.
 colors:
   primary: '#29292b'
   chrome-ink: '#e5e5e7'
@@ -73,11 +73,19 @@ components:
 
 # Type Proof
 
+## Assignment and copyfit
+
+Open City edition in Layout. Set a waterfront engraving in the unassigned space of the fixed page. The line of copy, not a zoom change, determines whether the last word prints.
+
+Preserve the read-only opening, check-out, keyboard tool selection and proof path. Start with the dock collapsed at 390 × 844; leave the whole assignment tree beside the sheet on desktop.
+
 ## Overview
 
-Paper Register is the theme for Type Proof, the [admitted copy desk](experience/index.html). In the Interface Studio Launcher, choose **Copyfit Editor**. A production editor fits a checked-out story to a fixed frame, then checks the reader proof of the checked-in revision. The composed page uses warm paper and serif type. Compact sans-serif commands stay in the dark surround so interface colors do not carry over to the proof.
+Paper Register is the theme for Type Proof, the [admitted copy desk](experience/index.html). In the Interface Studio Launcher, choose **Copyfit Editor**. A production editor fits a checked-out story to a fixed frame, then checks the reader proof of the checked-in revision. The composed page uses warm paper and serif type. Compact sans-serif commands stay outside the proof.
 
 ## Colors
+
+Light uses silver-gray tools and a mid-gray mat. Dark uses graphite tools. Keep source copy, publication stock, proof inks and Copyfit signals identical when switching appearances.
 
 Keep chrome and its raised tab strip opaque. Use white for the editable Galley and Story views and `#fffdf8` for composed Layout stock on the gray mat. A red overset meter, green fit meter, and blue two-part underset meter report different conditions. Use their text and counts to disambiguate them. Keep the blue tab selection and blue keyboard outline separate through geometry and position. See `@experience/workspace.css`, `@experience/views.css`, and `@experience/views.js`.
 
@@ -93,7 +101,7 @@ At 390 × 844, an independent replay found that the open Character panel covered
 
 ## Elevation & Depth
 
-The paper shadow is `0 2px 8px #25282d` in Layout. Menus use a separate shadow and opaque fill because they cover commands. Printed pages remove the Layout shadow. Do not give source rows shadows or separate containers for fit and overset copy.
+A close contact shadow and a broader soft shadow lift the Layout sheet from the mat. Menus use a separate shadow and opaque fill because they cover commands. Printed pages remove the Layout shadow. Do not give source rows shadows or separate containers for fit and overset copy.
 
 ## Shapes
 

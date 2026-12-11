@@ -133,6 +133,34 @@ body:has(#tabs [data-ribbon-tab=Draw][aria-selected=true]) #worksheet[data-ink-m
   .analysis-check-list .analysis-field {min-height:32px;}
   #worksheet {--analysis-chart-width:300px;}
 }
+:root[data-appearance="dark"] {
+  .analysis-dialog, .analysis-fields, .analysis-comment, .analysis-wells section {
+    background: var(--panel);
+    border-color: var(--line);
+  }
+  .analysis-dialog h2, .analysis-dialog footer, .analysis-pane-head, .analysis-data-table th {
+    background: var(--soft);
+    border-color: var(--line);
+  }
+  .analysis-data-table :is(th, td) { border-color: var(--line); }
+  .analysis-scope, .analysis-wells section strong, .analysis-comment small { color: var(--muted); }
+  .analysis-error, .analysis-warning { color: var(--error); }
+  .analysis-error { background: #492e2b; border-color: #89534b; }
+  :is(.analysis-dialog, #sidebar) :is(input:not([type=checkbox], [type=radio]), select, textarea) {
+    background: var(--field);
+    border-color: var(--edge);
+    &:disabled { background: var(--soft); color: var(--muted); }
+  }
+  :is(.analysis-dialog, #sidebar) button:not(.analysis-primary) {
+    background: var(--soft);
+    border-color: var(--edge);
+    &:not(:disabled):hover { background: #414e4b; }
+    &[aria-pressed=true] { background: var(--select); }
+  }
+  .analysis-table-banded, .analysis-table-total, .analysis-pivot-band, .analysis-pivot-stripe { color: #242424; }
+  .analysis-outside-print { background-image: linear-gradient(#070d1166, #070d1166); }
+}
+
 @media (forced-colors:active) {
   .analysis-table-cell,.analysis-pivot-band,.analysis-chart,.analysis-dialog,.analysis-wells section {border-color:CanvasText;}
   .analysis-header-filter[aria-label^='Active filter'],.analysis-chart.selected {outline:2px solid Highlight;}

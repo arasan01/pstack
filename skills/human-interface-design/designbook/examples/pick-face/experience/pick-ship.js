@@ -332,10 +332,11 @@
     let buildingPlate = '';
     const scan = scanner('Bin, item, or container barcode', receiveScan);
     const foot = node('div', undefined, 'out-footer');
+    const target = node('div', undefined, 'out-target');
     const post = button('Post', review, 'out-primary');
     const postHint = node('p', undefined, 'out-post-hint');
     postHint.setAttribute('role', 'status');
-    foot.append(detail, error, postHint, scan.form, post);
+    foot.append(detail, postHint, target, error, scan.form, post);
     view.append(header, dockNotice, stage, foot);
     const mode = app.profile.displayMode || 'grid';
     view.dataset.display = mode;
@@ -359,6 +360,16 @@
       if (!pick && lines.every(line => !remaining(line))) return 'No registered quantities to ship.';
       const next = activeBin ? `Scan Item in ${activeBin}` : 'Scan Bin';
       return buildingPlate ? `${next} · Packing ${buildingPlate}` : next;
+    }
+    function showTarget() {
+      const line = current();
+      target.hidden = !pick || !line || !outstanding(line);
+      if (target.hidden) return;
+      const inBin = activeBin && activeBin === line.bin && !place;
+      const prompt = place ? 'Place in' : !inBin ? 'Bin' : line.plate ? 'License plate' : 'Item';
+      const code = inBin ? line.plate || line.item : binOf(line);
+      target.replaceChildren(node('span', prompt), node('strong', code || 'Unassigned'),
+        node('span', `${outstanding(line)} ${wh.items[line.item].uom}`));
     }
     function postBlocker() {
       if (pick) return draft.size ? '' : 'Confirm at least one pick quantity before posting.';
@@ -386,7 +397,6 @@
           pref.hide = !pref.hide;
           if (!visibleLines().some(line => line.id === selected)) {
             selected = visibleLines()[0]?.id;
-            if (pick && mode === 'card') activeBin = '';
           }
           render();
         }),
@@ -426,14 +436,13 @@
       return [
         {key: 'bin', label: 'Bin', required: true, value: binOf},
         {key: 'item', label: 'Item No.', required: true, value: line => line.item},
-        {key: 'open', label: pick ? 'Open Qty.' : 'Qty. Outstanding', required: true, value: line => outstanding(line)},
+        {key: 'open', label: 'Open Qty.', required: true, value: line => outstanding(line)},
         {key: 'uom', label: 'UOM', value: line => wh.items[line.item].uom},
         {key: 'source', label: 'Source No.', optional: true, value: line => line.source},
         {key: 'lot', label: 'Lot No.', optional: true, value: line => line.lot},
       ];
     }
     function select(line, focusRow = false) {
-      if (selected !== line.id && pick && mode === 'card' && activeBin !== binOf(line)) activeBin = '';
       selected = line.id;
       report('');
       render();
@@ -452,6 +461,7 @@
       if (doc.user) header.append(node('span', `Assigned User ID: ${doc.user}`, 'out-doc-sub'));
       const rows = visibleLines();
       const line = current();
+      if (pick && line?.bin !== activeBin) activeBin = '';
       const columns = shownColumns(lineColumns(), pref.detail);
       if (!rows.length) stage.replaceChildren(node('p', lines.length ? 'No open lines.' : 'Register the linked pick to stage goods for this shipment.', 'out-prompt'));
       else if (mode === 'card' && line) renderCard(line, rows);
@@ -471,6 +481,7 @@
         detail.append(node('div', lineDescription(line)), facts(data));
       }
       detail.hidden = !line;
+      showTarget();
       if (updateStatus) remount();
     }
     function renderCard(line, rows) {
@@ -517,6 +528,11 @@
       if (pick && mode === 'card' && line?.bin !== code) return report(`Bin ${code} does not match the current line. Scan ${line?.bin || 'the assigned bin'}.`);
       if (!lines.some(row => row.bin === code && remaining(row) > 0)) return report(`No open line uses bin ${code}.`);
       activeBin = code;
+      if (pick && line?.bin !== activeBin) {
+        const match = visibleLines().find(row => row.bin === activeBin && outstanding(row) > 0);
+        if (match) select(match);
+      }
+      showTarget();
       report('');
       app.status(status());
       return true;
@@ -633,7 +649,6 @@
       draft.set(line.id, line);
       const next = visibleLines().find(candidate => candidate.id !== line.id && outstanding(candidate) > 0);
       if (!outstanding(line) && next) selected = next.id;
-      if (pick && mode === 'card' && current()?.bin !== activeBin) activeBin = '';
       report('');
       render();
     }

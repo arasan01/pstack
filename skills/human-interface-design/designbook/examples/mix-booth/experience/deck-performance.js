@@ -42,7 +42,11 @@
         <div class="mbp-sync">${b('sync', 'SYNC', 'Sync', 'aria-pressed="false"')}${b('master', 'MASTER', 'set Tempo Master', 'aria-pressed="false"')}<span class="mbp-phase" aria-hidden="true"><i></i></span>${b('bend-down', '◀ı', 'nudge backward one sixteenth of a beat')}${b('bend-up', 'ı▶', 'nudge forward one sixteenth of a beat')}</div>
         <div class="mbp-wave"><canvas data-part="wave" aria-hidden="true"></canvas></div>
         <div class="mbp-stems" data-part="stems" hidden>${sampleSlots.map((slot, i) => `<div class="mbp-stem" data-stem="${slot}" style="--stem-color:${stemColors[i]}"><button type="button"></button><canvas aria-hidden="true"></canvas>${range(`stem-${slot}`,`Deck ${id} stem ${slot} volume`,0,1,.01,1)}</div>`).join('')}</div>
-        <span class="mbp-empty" data-part="empty" hidden>Drop a track to load</span><div class="mbp-zoom">${b('zoom-out', '−', 'zoom out waveform')}${b('zoom-in', '+', 'zoom in waveform')}</div>
+        <div class="mbp-empty" data-part="empty" hidden>
+          <button type="button" data-action="load-selected"><strong data-part="candidate"></strong><small data-part="candidate-info"></small><span>Load into Deck ${id}</span></button>
+          <span data-part="drop">Drop a track to load</span>
+        </div>
+        <div class="mbp-zoom">${b('zoom-out', '−', 'zoom out waveform')}${b('zoom-in', '+', 'zoom in waveform')}</div>
         <div class="mbp-stripe">${b('start', 'ı◀', 'seek to start')}<div class="mbp-stripe-track"><canvas data-part="stripe" aria-hidden="true"></canvas><canvas data-part="stripe-overlay" aria-hidden="true"></canvas>${range('seek', `Deck ${id} track position`, 0, 1, .001, 0)}</div>${b('key-lock', 'KEY', 'Key Lock', `aria-pressed="false" aria-describedby="mbp-key-lock-${id}"`)}</div>
         <span id="mbp-key-lock-${id}" data-part="key-note" hidden></span>
         <label class="mbp-pitch"><span class="mbp-vrail hid-fader-layer hid-fader-slot">${range('pitch', `Deck ${id} tempo`, -16, 16, .01, 0, `class="hid-fader hid-fader-vertical hid-fader-hit" aria-describedby="mbp-key-lock-${id}"`)}</span></label>
@@ -203,6 +207,22 @@
       return [id, {id, node, channel, parts, actions, fields, wave, stripe, overlay, stemRows, samples, trackId: undefined, type: undefined, track: null, cuePoints: {}, grid: snapGrid, floatCue: 0, selected: null, zoom: 1, beats: 4, bounds: null, entrance: null, hold: null, sync: false, masterBpm: 0, advanced: null, editor: null, dirty: true, stripeDirty: true, lastDraw: NaN, peak: 0, peakUntil: 0}];
     }));
     const state = (deck) => audio.getDeck(deck.id);
+    let candidate = null;
+    function showCandidate(deck) {
+      const {id, actions, parts} = deck;
+      const reason = candidate ? MB.trackLoadBlock(id, candidate.id) : '';
+      actions['load-selected'].hidden = !candidate;
+      actions['load-selected'].disabled = Boolean(reason);
+      parts.drop.hidden = Boolean(candidate);
+      label(parts.candidate, candidate?.title ?? '');
+      const bpm = candidate && (project.beatgrid(candidate.id)?.bpm ?? candidate.bpm);
+      label(parts['candidate-info'], candidate ? `${candidate.artist} · ${bpm.toFixed(2)} BPM` : '');
+      actions['load-selected'].title = reason || (candidate ? `${candidate.artist} · ${candidate.title}` : '');
+    }
+    events.addEventListener('browser-selection', ({detail}) => {
+      candidate = detail;
+      for (const deck of Object.values(decks)) if (!deck.track) showCandidate(deck);
+    });
     function focus(deck) {
       focused = deck.id;
       for (const id of ids) decks[id].node.classList.toggle('mbp-focused', id === focused);
@@ -245,6 +265,7 @@
       deck.node.classList.toggle('mbp-unloaded', empty);
       parts.empty.hidden = !empty;
       for (const [key, el] of Object.entries(actions)) if (key !== 'focus' && key !== 'advanced' && !key.startsWith('type-')) el.disabled = empty;
+      if (empty) showCandidate(deck);
       renderKeyLock(deck, vm);
       for (const type of Object.keys(flavors)) {
         const el = actions[`type-${type}`];
@@ -391,12 +412,16 @@
       const left = Math.round((1-crossfader) * 100);
       label(part(fade,'balance'), `L ${left}% · R ${100-left}%`);
     }
+    const masterFeed = part(fade, 'master-feed');
+    const cueFeed = part(fade, 'cue-feed');
     function renderFeeds(levels) {
       const routes = audio.routes();
       const description = (names, pair) => `${names.length ? names.join(' + ') : '—'} · ${dbText(Math.max(pair[0], pair[1]))}`;
       const cue = routes.preview ? [...routes.cue, 'Preview'] : routes.cue;
-      label(part(fade,'master-feed'), description(routes.master, levels.master));
-      label(part(fade,'cue-feed'), description(cue, levels.cue));
+      label(masterFeed, description(routes.master, levels.master));
+      label(cueFeed, description(cue, levels.cue));
+      setMeter(masterFeed, levels.master);
+      setMeter(cueFeed, levels.cue);
     }
     function renderAdvanced(deck) {
       const compactMixer = container.dataset.layout === 'Mixer' && container.dataset.count === '4';
@@ -639,6 +664,11 @@
           const next = parts.flavor.hidden;
           parts.flavor.hidden = !next;
           actions.focus.setAttribute('aria-expanded', String(next));
+        },
+        'load-selected': () => {
+          if (!candidate || deck.track || !MB.loadTrack(id, candidate.id)) return;
+          focus(deck);
+          actions.play.focus({preventScroll: true});
         },
         unload: () => {
           if (state(deck).playing) return;

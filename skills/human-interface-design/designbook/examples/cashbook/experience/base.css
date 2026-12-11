@@ -1,8 +1,8 @@
 :root {
   color-scheme: light;
   font: 14px/1.45 Arial, Helvetica, sans-serif;
-  color: #192b3a;
-  background: #f1f3f5;
+  color: var(--ink);
+  background: var(--bg);
   --white: #fff;
   --bg: #f1f3f5;
   --surface: #fff;
@@ -29,6 +29,100 @@
   --hid-worklist-cell-rule: 1px solid var(--line);
   --hid-worklist-header-background: var(--wash);
   --hid-worklist-header-color: var(--ink);
+}
+
+:root[data-appearance="light"] { color-scheme: light; }
+:root[data-appearance="dark"] {
+  color-scheme: dark;
+  --bg: #151c23;
+  --surface: #202b35;
+  --panel: var(--surface);
+  --white: var(--surface);
+  --ink: #edf3f8;
+  --text: var(--ink);
+  --muted: #b5c3d0;
+  --blue: #63bbf2;
+  --blue-dark: #b7e4ff;
+  --blue-pale: #204866;
+  --link: #84ceff;
+  --line: #465664;
+  --border: var(--line);
+  --rule: var(--line);
+  --wash: #293641;
+  --green: #89dfb9;
+  --red: #ffabb2;
+  --danger: var(--red);
+  --focus: #9cddff;
+  --success-fill: #1d4339;
+  --error-fill: #522b35;
+
+  :where(.button, button.primary):disabled { background: var(--wash); color: var(--muted); }
+  :where(input, select, textarea) { border-color: #718698; }
+  dialog::backdrop { background: #070e177d; }
+  #notice:not(:empty) { border-color: var(--line); }
+
+  [data-area="entry-chrome"] {
+    --nav-blue: #124e70;
+    --nav-shade: #103953;
+    .entry-menu { background: var(--surface); border-color: var(--line); }
+    .entry-results-group .entry-notice-new { background: var(--wash); }
+  }
+  [data-area="entry"] {
+    .entry-trend svg, .entry-plot {
+      background: repeating-linear-gradient(to top, var(--line) 0 1px, transparent 1px 20px);
+    }
+    .entry-widget-list li, .entry-plot { border-color: var(--line); }
+    .entry-tag.overdue { background: var(--error-fill); }
+  }
+
+  [data-area="bank"] {
+    .bank-source { background: #213748; }
+    .bank-suggestion, .bank-status.reconciled {
+      background: var(--success-fill);
+      color: var(--green);
+      border-color: #497668;
+    }
+    .bank-suggestion small { color: #bfdbcf; }
+    .bank-selected-at-line { background: #253d50; color: var(--ink); }
+    .bank-selected-at-line, .bank-selected-at-line li { border-color: #486781; }
+    .bank-status { background: var(--wash); }
+    .bank-status.conflict { background: var(--error-fill); }
+    .bank-status.deleted { background: #413934; color: #e1c7b4; }
+  }
+
+  [data-area="trade"] {
+    :is(.trade-status-approved, .trade-status-paid, .trade-status-accepted) { color: var(--green); }
+    :is(.trade-list, .trade-read-grid) tbody tr:hover,
+    .trade-document .trade-title, .trade-legacy .trade-editor { background: var(--wash); }
+    .trade-legacy :is(.trade-editor, .trade-editor-footer) { border-color: var(--line); }
+    .trade-error { background: var(--error-fill); }
+  }
+
+  [data-area="ledger"] {
+    background: var(--bg);
+    .ledger-title::before, .ledger-sheet, .ledger-pop { background: var(--surface); }
+    .ledger-title::before, .ledger-body, .ledger-formats, .ledger-sheet, .ledger-pop,
+    .ledger-categories li, .ledger-column-list li, .ledger-journal-editor-grid :is(th, td, input, select) {
+      border-color: var(--line);
+    }
+    :is(.ledger-tools, .ledger-form-sheet, .ledger-layout-details, dialog) label:not(.ledger-check),
+    .ledger-sheet > header > p, .ledger-star { color: var(--muted); }
+    .ledger-star[aria-pressed="true"] { color: #ffcf74; }
+    .ledger-star:hover, .ledger-formats button:hover, .ledger-layout-details, .ledger-status,
+    .ledger-table > tbody > .ledger-group > th, .ledger-table > tbody > .ledger-total > :is(th, td),
+    .ledger-table .ledger-note td, .ledger-note { background: var(--wash); color: var(--ink); }
+    .ledger-note { border-color: var(--line); }
+    .ledger-selected :is(th, td), .ledger-formats button[aria-pressed="true"] {
+      background: var(--blue-pale);
+      color: var(--ink);
+    }
+    .is-posted { background: var(--success-fill); color: var(--green); border-color: #497668; }
+    .ledger-error, .ledger-journal-editor-grid input[aria-invalid="true"] {
+      background: var(--error-fill);
+      color: var(--red);
+      border-color: var(--red);
+    }
+  }
 }
 
 *, *::before, *::after { box-sizing: border-box; }

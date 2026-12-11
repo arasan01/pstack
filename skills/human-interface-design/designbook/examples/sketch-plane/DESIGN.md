@@ -56,7 +56,13 @@ components:
 
 ## Overview
 
+Use brushed silver for the light ribbon and drawing tabs, and slate for dark mode. Keep the model stage dark and the sheet white in both modes so the drafter can distinguish model space from paper space.
+
 In [standalone Sketch Plane](experience/index.html), a drafter can inspect and edit a bracket face, then place a measured view on a scaled drawing. [Autodesk AutoCAD 2027.1 documentation](https://help.autodesk.com/cloudhelp/2027/ENU/AutoCAD-GettingStarted/files/GUID-5B6347C1-B458-4336-AB2A-C16AF161B755.htm) is the workflow reference. The dark model view and bright paper distinguish the two work areas. Compact tools, a monospaced command line, and narrow face outlines leave room for the geometry.
+
+## Drawing selection
+
+Projected thumbnails show the fixture before the drafter opens a drawing. Distinguish solid faces with directional light and show the selected top face's live height without adding an annotation. Keep list mode, the AutoCAD-style ribbon, ViewCube, layer visibility, exact command input and paper scale. At 390 px the drawing still takes priority over the palette.
 
 ## Colors
 

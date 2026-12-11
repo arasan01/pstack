@@ -151,6 +151,27 @@
   .ho-player-row .ho-fields { margin-inline-start: 0; }
   .ho-export-form input:not([type="radio"]), .ho-export-form select { min-height: 31px; }
 }
+:root[data-appearance="light"] {
+  #h-transport, .ho-player, .ho-dialog > header { background: var(--chrome); border-color: var(--edge); }
+  .ho-tools > button, .ho-fields > label, .ho-fields > span, .ho-format-note,
+  .ho-export-form legend, .ho-export-form label { color: var(--soft); }
+  .ho-tools > button:is([data-transport="play"], [data-transport="render"], [data-transport="loop"]) { color: var(--cyan); }
+  .ho-jog input, .ho-player > input, .ho-range input[type="radio"] { accent-color: var(--cyan); }
+  .ho-fields input, .ho-export-form input:not([type="radio"]), .ho-export-form select, .ho-result ul {
+    color: var(--ink); background: var(--field); border-color: var(--edge);
+  }
+  .ho-dialog, .ho-export-form :is(footer button, .ho-image-alternative) {
+    color: var(--ink); background: var(--raised); border-color: var(--edge);
+  }
+  .ho-export-form fieldset { border-color: var(--line); }
+  .ho-export-form input:disabled { color: #575f62; background: var(--rail); }
+  .ho-export-form :is(footer button, .ho-image-alternative):not(:disabled):hover { background: var(--hover); }
+  .ho-tools > button[aria-pressed="true"], .ho-export-form .ho-primary:not(:disabled) {
+    color: white; background: var(--active); --cyan: #9de7f6; border-color: #17404a;
+  }
+  .ho-export-form .ho-primary:not(:disabled):hover { background: #24454e; }
+}
+
 @media (forced-colors: active) {
   .ho-tools > button[aria-pressed="true"], .ho-export-form .ho-primary:not(:disabled) { border-color: Highlight; }
 }

@@ -1,4 +1,8 @@
 #worksheet {
+  --ws-paper: #fff;
+  --trace: #155fba;
+  --trace-error: #b32424;
+  --trace-other: #333;
   --ws-green: #107c41;
   --ws-rule: #e3e5e5;
   --ws-axis: #f2f3f3;
@@ -382,8 +386,8 @@
   .ws-assist { inset: auto 4px 4px; min-width: 0; max-width: none; }
   .ws-assist-fill { inset-inline-start: auto; }
 }
-@container (max-width: 300px) {
-  .ws-formula-bar { grid-template-columns: 70px max-content; }
+@container (max-width: 380px) {
+  .ws-formula-bar { grid-template-columns: 70px minmax(0, 1fr); }
   .ws-formula { grid-column: 1/-1; }
 }
 @media (pointer: coarse) {
@@ -395,6 +399,54 @@
   .ws-status { min-height: 30px; }
   .ws-resize { display: none; }
 }
+:root[data-appearance="dark"] {
+  #worksheet {
+    --ws-paper: #1b2223;
+    --ws-rule: #374042;
+    --ws-axis: #2a3334;
+    --ws-axis-rule: #495556;
+    --ws-green: #299960;
+    --trace: #398deb;
+    --trace-error: #f25f59;
+    --trace-other: #939999;
+    background: var(--ws-paper);
+  }
+  .ws-stage { background: var(--edge); }
+  .ws-viewport, .ws-split-pane { background: var(--ws-paper); }
+  .ws-grid { color: var(--ink); }
+  .ws-grid th, .ws-status { color: var(--muted); }
+  .ws-grid .ws-coordinate-selected, .ws-sheet-tab[aria-selected=true] {
+    background: var(--select);
+    color: var(--accent-dark);
+  }
+  .ws-formula-bar, .ws-sheets, .ws-status, .ws-assist, .ws-popup, .ws-dialog,
+  .ws-fill-options, #ribbon .ws-command-jump { background: var(--panel); border-color: var(--line); color: var(--ink); }
+  .ws-field, .ws-formula, .ws-cell-editor, .ws-function-list, .ws-evaluate pre, .ws-formula-syntax,
+  .ws-ribbon-select, .ws-dialog-actions .ws-button, .ws-assist-actions button {
+    background: var(--field);
+    border-color: var(--edge);
+    color: var(--ink);
+  }
+  .ws-dialog-actions .ws-button:not(:disabled):hover, .ws-assist-actions button:not(:disabled):hover {
+    background: var(--soft);
+  }
+  .ws-dialog-title, .ws-dialog-actions, .ws-sheet-tabs .ws-sheet-tab, .ws-assist-title,
+  :is(.ws-watch-table, .ws-name-table) :is(th, td) { border-color: var(--line); }
+  .ws-watch-table th, .ws-name-table th, .ws-dialog-actions .ws-button:disabled { background: var(--soft); }
+  .ws-formula-tools .ws-button:disabled, .ws-ribbon-select:disabled,
+  .ws-dialog-actions .ws-button:disabled { color: #9ba6a3; }
+  .ws-editing .ws-formula-tools .ws-button:first-child, .ws-dialog-error { color: var(--error); }
+  .ws-editing .ws-formula-tools .ws-button:nth-child(2) { color: var(--accent); }
+  .ws-formula:focus, .ws-cell-editor:focus { outline-color: var(--accent); }
+  .ws-grid:focus-visible .ws-cell.ws-active { outline-color: currentColor; }
+  .ws-cell.ws-copied::after { border-color: var(--accent); }
+  .ws-cell.ws-fill-preview::after, .ws-cell.ws-reference::after { border-color: var(--focus); }
+  .ws-cell.ws-selected, .ws-split-selected { background-image: linear-gradient(#46cf8c35, #46cf8c35); }
+  .ws-cell.ws-end::before { outline-color: var(--ws-paper); }
+  .ws-cell-editor[aria-invalid=true] { border-color: var(--error); }
+  .ws-zoom { accent-color: var(--accent); }
+}
+
 @media (forced-colors: active) {
   .ws-grid .ws-cell { border-color: ButtonBorder; }
   .ws-cell.ws-selected::after, .ws-cell.ws-reference::after { border-color: Highlight; }

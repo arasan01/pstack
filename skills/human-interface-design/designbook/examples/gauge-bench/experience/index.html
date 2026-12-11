@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="../../studio/app-appearance.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gauge Bench · PC-DMIS CAD++ Offline study</title>
 <link rel="stylesheet" href="../../../../library/spatial/inspection-view.css">
@@ -19,7 +20,7 @@
 </head>
 <body>
 <div class="application">
-<header class="titlebar" id="standalone-titlebar"><span class="app-icon" aria-hidden="true">PC</span><span>Gauge Bench · PC-DMIS CAD++ (Offline)</span><span class="title-file" id="title-file"></span></header>
+<header class="titlebar" id="standalone-titlebar"><span class="title-file" id="title-file"></span><span>Offline</span></header>
 <nav class="menubar" aria-label="Application menus">
   <details><summary>File</summary><div class="menu"><button data-do="new">New Routine… <kbd>Ctrl+N</kbd></button><button data-do="open">Open Routine… <kbd>Ctrl+O</kbd></button><button data-do="save">Save Routine <kbd>Ctrl+S</kbd></button><button data-do="cad">CAD Models…</button></div></details>
   <details><summary>Edit</summary><div class="menu"><button data-do="undo">Undo <kbd>Ctrl+Z</kbd></button><button data-do="redo">Redo <kbd>Ctrl+Y</kbd></button><button data-do="command">Command Mode</button><button data-do="summary">Summary Mode</button></div></details>
@@ -42,7 +43,7 @@
     <h2 class="pane-title" id="cad-heading">Graphic Display Window <small id="cad-name"></small></h2>
     <div class="scene">
       <canvas id="model" aria-label="Orbitable fixture CAD" aria-describedby="scene-hint">Choose a target in the feature editor.</canvas>
-      <span class="scene-hint" id="scene-hint">Drag or use arrows to orbit. Pick a bore, datum face or edge.</span>
+      <span class="scene-hint" id="scene-hint">Drag to orbit · Pick a feature or its label</span>
       <div class="orbit" id="orbit-controls"></div>
       <output class="pose" id="pose" aria-label="Camera pose"></output>
     </div>
@@ -58,7 +59,7 @@
       <label>Contact count <select id="draft-count"><option>3</option><option>4</option><option>6</option><option>8</option></select></label>
       <label id="depth-row">Depth (mm) <input id="draft-depth" type="text" inputmode="decimal" required></label>
       <label id="sites-row" hidden>Contact sites <input id="draft-sites" type="text" inputmode="text" aria-describedby="sites-hint"><small id="sites-hint" class="hint"></small></label>
-      <p class="hint">Create adds a command. Run Offline fits the prepared contacts; it does not move a machine.</p>
+      <p class="hint">Create adds a command. Run Offline fits the sample contacts.</p>
       <div class="actions"><button id="commit-feature" type="submit">Create</button><button id="cancel-feature" type="button" data-do="cancel-feature">Cancel draft</button></div>
     </form>
   </section>

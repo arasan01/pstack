@@ -68,6 +68,12 @@ components:
     typography: '{typography.decision-status}'
 ---
 
+## Transfer timing
+
+Show the walk and the boarding window together before a delay as well as after one. Use the same minute scale for the walk, departure and missed margin. Float the timetable lookup and nearby actions over the map on translucent material, not the times themselves.
+
+Open Plan in `full-app/index.html`. Keep the red rail identity, route, map gestures, six destinations and accessible delay controls at 320 × 667 and up. Only the departure changes when comparing alternatives.
+
 ## Overview
 
 The [Connection Board example](full-app/index.html) runs in Interface Studio and as a standalone local page. Plan, ticketing, and EasyRide use local fixtures. The example does not verify the live service or the exact native checked-in screen.
@@ -78,7 +84,9 @@ In the 13:38–14:56 fixture, Plan and **Your journey** both show a scheduled ar
 
 ## Colors
 
-The light phone uses a strong red header above a white summary and quiet gray ground. Red also distinguishes the express leg from the other train and walking legs. The active leg has a short dark mark under it. Do not use rail red as the missed-transfer signal. An amber decision band states the risk in words. A pale green band states the selected alternative and the remaining time to board. The keyboard outline is blue in ordinary controls and white in the leg rail. See `.topbar`, `:root[data-theme=dark]`, and `.trip-step-rail button:focus-visible` in [the shell](full-app/shell.css) and [journey styles](full-app/trips.css). The dark tokens apply to shell chrome, not to the externally unverified appearance of the sample commerce screens.
+The light phone uses a strong red header above a white summary and quiet gray ground. Dark mode keeps the red header and map artwork but puts light type on charcoal surfaces. The Profile switch changes the preview’s appearance without changing the trip or the contrast preference.
+
+Red distinguishes the express leg from the other train and walking legs. Mark the active leg with a short underline. Use amber for a tight or missed transfer and green for the selected alternative. State the risk or remaining time in words. The keyboard outline is blue on ordinary controls and white in the leg rail. See `.topbar`, `:root[data-appearance="dark"]`, and `.trip-step-rail button:focus-visible` in [the shell](full-app/shell.css) and [journey styles](full-app/trips.css).
 
 ## Typography
 
@@ -92,7 +100,7 @@ Above 340 px, set the transfer map height to `clamp(137px, 21vh, 186px)`. At 340
 
 ## Elevation & Depth
 
-Keep the arrival and departure inside one 14 px card. Use a separator and walking glyph at the join, not two floating cards. Lift map chrome and the temporary journey menu over the map. In the wider host, let the phone shadow separate the window from the review host. Remove that shadow in the edge-to-edge phone layout.
+Keep the arrival and departure inside one 14 px card. Use a walking glyph and a timing line at the join, not two floating cards. In short windows the delay decision text replaces the line to keep the alternative reachable. Lift map chrome and the temporary journey menu over the map. In the wider host, let the phone shadow separate the window from the review host. Remove that shadow in the edge-to-edge phone layout.
 
 ## Motion & Micro-interaction
 
@@ -108,7 +116,7 @@ Use times, platforms, and the train direction before explanatory text. State whe
 - **Transfer card.** `.trip-arrival` names the incoming train's time and platform. `.trip-departure` names the next service. The step-free control's pressed state is underlined and bold. A positive margin belongs to `.trip-alert.available`; a missed or tight connection remains in the adjacent amber band.
 - **Recovery.** In the reopened journey, switching to the 14:42 alternative kept the inbound leg. Compare original changes the departure in the comparison. The delay stays in effect until the separate restore action resets it.
 
-**Acceptance check.** Open the 13:38–14:56 connection in Plan. Expand its legs, then open **Your journey**. At 390 × 844 and 320 × 667, check that both views show the same scheduled legs, including the 14:14 arrival and 14:22 departure at Bern. Apply the +8-minute delay and select the 14:42 alternative. The delayed arrival must stay at 14:22 while the boarding margin becomes 16 minutes. Restore the original schedule and check that both the arrival and departure return to their original times.
+**Acceptance check.** Open the 13:38–14:56 connection in Plan. Expand its legs, then open **Your journey**. At 390 × 844 and 320 × 667, check that both views show the same scheduled legs, including the 14:14 arrival and 14:22 departure at Bern. Select the four-minute step-free route, apply the +8-minute delay and select the 14:42 alternative. The delayed arrival must stay at 14:22 while the boarding margin becomes 16 minutes. Restore the original schedule and check that both the arrival and departure return to their original times.
 
 ## Do's and Don'ts
 

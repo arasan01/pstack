@@ -6,7 +6,7 @@
   --finder-muted: #62646b;
   --finder-line: #e2e3e7;
   --finder-hover: #e9eaf0;
-  --finder-white: #fff;
+  --finder-surface: #fff;
   --finder-sidebar-width: clamp(172px, 19vw, 214px);
   --finder-preview-width: clamp(240px, 29vw, 355px);
   --finder-menubar-height: 29px;
@@ -83,7 +83,7 @@ button:disabled { cursor: default; }
   overflow: hidden;
   border: 1px solid #c8ccd3;
   border-radius: 20px;
-  background: var(--finder-white);
+  background: var(--finder-surface);
   box-shadow: 0 5px 16px #242c3917, 0 1px 2px #12182014;
 }
 .finder-sidebar-frame {
@@ -93,11 +93,11 @@ button:disabled { cursor: default; }
   min-width: 0;
   min-height: 0;
   margin: 6px 5px 6px 6px;
-  background: linear-gradient(155deg, #f3f5f8e8, #ebedf1ed 65%, #f1f3f7f5);
+  background: linear-gradient(145deg, #f6f9fdd9, #e6ebf4c9 54%, #f1f3f7e0);
   border: 1px solid #fff;
   border-radius: 17px;
-  box-shadow: 0 0 0 1px #30374609, 1px 2px 6px #252b3710;
-  backdrop-filter: blur(18px);
+  box-shadow: inset 0 1px 2px #fff, inset 0 -1px 4px #c7d5e341, 0 0 0 1px #3037460e, 1px 3px 9px #252b3714;
+  backdrop-filter: blur(22px) saturate(1.4);
 }
 .finder-window-controls {
   display: flex;
@@ -412,7 +412,7 @@ button:disabled { cursor: default; }
   .traffic .shell-icon { opacity: 1; }
 }
 
-html[data-studio-embedded] .finder-shell { background: var(--finder-white); }
+html[data-studio-embedded] .finder-shell { background: var(--finder-surface); }
 html[data-studio-embedded] .finder-window {
   margin: 0;
   border: 0;
@@ -430,4 +430,53 @@ html[data-studio-embedded] .finder-window.fb-sidebar-hidden .finder-sidebar-fram
 @media (max-width: 560px) {
   html[data-studio-embedded] .finder-sidebar-frame { grid-template-columns: minmax(0, 1fr); }
   html[data-studio-embedded] .finder-sidebar { border-left: 0; }
+}
+
+:root[data-appearance="dark"] {
+  color-scheme: dark;
+  --finder-focus: #81baff;
+  --finder-ink: #f2f3f6;
+  --finder-muted: #bdc2cc;
+  --finder-line: #454750;
+  --finder-hover: #414550;
+  --finder-surface: #202125;
+  --finder-bar: #2b2c31;
+  --finder-sheet: #32343a;
+  --finder-control: #44464e;
+  --finder-edge: #62656e;
+  --finder-error: #ff9193;
+
+  body { background: #222328; }
+  &:not([data-studio-embedded]) .finder-shell { background: linear-gradient(155deg, #252933, #30343e 43%, #232731); }
+  .finder-menubar { color: inherit; }
+  .finder-menubar button:is(:hover, [aria-expanded='true']) { background: var(--finder-hover); }
+  .finder-window, .finder-sidebar, .finder-workspace, .finder-status { border-color: var(--finder-line); }
+  .finder-sidebar-frame:not(.fb-sidebar-hidden *) {
+    background: linear-gradient(145deg, #383c45ed, #30343bf2 54%, #34363deb);
+    border-color: #ffffff1c;
+    box-shadow: inset 0 1px 2px #ffffff0d, 1px 3px 9px #0003;
+  }
+  .finder-toolbar { background: linear-gradient(#34363bf5, #2b2c31ed); }
+  .finder-tool-group {
+    background: #40424aee;
+    border-color: #ffffff15;
+    box-shadow: inset 0 1px #ffffff0e, 0 1px 1px #0003;
+  }
+  .finder-tool:is(:disabled, [aria-disabled='true']), #search-input::placeholder { color: var(--finder-muted); }
+  .finder-tool:hover:not(:disabled), .finder-tool:is([aria-expanded='true'], [aria-pressed='true']) { background: #595e69; }
+  .finder-history .finder-tool + .finder-tool::before { background: var(--finder-edge); }
+  .finder-search:focus-within { border-color: var(--finder-focus); }
+  .finder-tabs, .finder-search-options, .finder-pathbar, .finder-status { background: var(--finder-bar); }
+  .finder-workspace { background: var(--finder-surface); }
+  .finder-preview { background: linear-gradient(150deg, #282a30, #25262b 70%); }
+  .finder-status { color: var(--finder-muted); }
+  .finder-command-menu {
+    background: #34363bf7;
+    border-color: var(--finder-edge);
+    box-shadow: 0 8px 27px #0006, inset 0 1px 1px #ffffff12;
+  }
+  .finder-command-menu hr { background: var(--finder-edge); }
+  .finder-information { background: var(--finder-sheet); border-color: var(--finder-edge); }
+  .finder-information button { background: var(--finder-control); border-color: var(--finder-edge); }
+  .finder-information button:hover { background: #545762; }
 }

@@ -24,7 +24,7 @@
   }
 
   const harbourPages = () => [
-    page('city-front', 1, 'The Harbor Register', 'City edition', 'Friday, 18 September', 'Waterfront'),
+    { ...page('city-front', 1, 'The Harbor Register', 'City edition', 'Friday, 18 September', 'Waterfront'), artwork:'east-pier' },
     page('city-briefs', 2, 'The Harbor Register', 'City edition', 'Friday, 18 September', 'City briefs'),
   ];
   const dock = () => story('dock-repairs', 'Dock repairs', 'city-front', 302, 220, 226, 138,

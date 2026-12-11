@@ -1,4 +1,10 @@
 #tab-trips{--trip-accent:#c90010;--trip-walk:#0073a4;--trip-rail:#27266d;font-size:15px}
+:root[data-appearance="dark"] #tab-trips {
+  --trip-accent:#ff969c;
+  button.trip-notice,.trip-alert { background:var(--warning-bg);color:var(--warning-ink);border-color:var(--warning-line) }
+  .trip-alert.available { background:#19392c;color:#a9eac9;border-color:#427d5e }
+  .trip-commute-empty { background:var(--bg);color:var(--ink) }
+}
 #tab-trips button{border:0;color:inherit}
 #tab-trips button:where(:not(.hid-segment[aria-pressed=true])){background:none}
 #tab-trips button:focus-visible{outline-offset:-3px}
@@ -129,8 +135,15 @@
 #tab-trips .trip-pair span{display:block;color:var(--muted);font-size:11px;margin-bottom:3px}
 #tab-trips .trip-pair b{font-size:18px;letter-spacing:-.035em}
 #tab-trips .trip-departure b{font-size:22px}
-#tab-trips .trip-bridge{position:absolute;left:50%;translate:-50% 0;top:-12px;display:grid;place-items:center;border:1px solid var(--line);border-bottom:0;border-radius:14px 14px 0 0;background:var(--bg);width:44px;height:21px}
-#tab-trips .trip-bridge svg{width:16px;height:16px}
+#tab-trips .trip-crossing{padding:1px 13px 9px;color:var(--blue);font-size:12px;font-variant-numeric:tabular-nums}
+#tab-trips .trip-crossing>div:first-child{display:flex;align-items:center;gap:4px;margin-bottom:6px}
+#tab-trips .trip-crossing span:last-child{margin-left:auto;color:var(--ink);font-weight:590}
+#tab-trips .trip-crossing svg{width:16px;height:16px}
+#tab-trips .trip-window{height:5px;border-radius:4px;position:relative;background:var(--line)}
+#tab-trips .trip-window:before{content:"";display:block;width:var(--walk);height:100%;border-radius:inherit;background:currentColor}
+#tab-trips .trip-window:after{content:"";position:absolute;left:var(--departure);top:-3px;width:3px;height:11px;transform:translateX(-50%);border-radius:2px;background:var(--ink);box-shadow:0 0 0 1px var(--paper)}
+#tab-trips .missed .trip-window:before{background:linear-gradient(to right,currentColor var(--departure),#d9891a var(--departure))}
+@media(max-height:720px){#tab-trips .has-decision .trip-crossing{display:none}}
 #tab-trips .trip-service{display:flex;align-items:center;gap:5px;margin-top:5px;font-size:12px;line-height:1.15}
 #tab-trips .trip-service svg{width:15px;height:15px}
 #tab-trips .trip-assist{display:flex;justify-content:space-between;padding:0 6px;border-top:1px solid var(--line)}
@@ -166,7 +179,7 @@
 #tab-trips .trip-map-platform-arrival text{transform:translate(-49px,24px)}
 @media(max-width:340px){
   #tab-trips .trip-summary{padding:7px 9px 10px}
-  #tab-trips .trip-map{height:188px}
+  #tab-trips .trip-map{height:158px}
   #tab-trips .has-decision .trip-map{height:132px}
   #tab-trips .trip-map-platform-arrival text{transform:translate(-49px,25px)}
   #tab-trips .trip-step-rail button{min-height:30px}

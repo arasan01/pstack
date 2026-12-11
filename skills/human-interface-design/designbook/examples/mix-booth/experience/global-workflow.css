@@ -1,3 +1,32 @@
+:root[data-appearance="light"] {
+  .mbg-global { --mbg-edge: var(--booth-seam); color-scheme: dark; }
+  .mbg-left-well, .mbg-right-well { background: var(--booth-metal); color: var(--booth-ink); }
+  :is(.mbg-left-well, .mbg-right-well) :is(.mbg-knob, .mbg-caption, .mbg-source) { color: var(--booth-ink); }
+  .mbg-global .mbg-unit { color: #713d03; }
+  .mbg-fx[data-fx-renderer="pattern"] .mbg-unit { color: #004933; }
+  .mbg-global :is(.mbg-fx-slot, .mbg-tape-display, .mbg-master, .mbg-switch),
+  :is(.mbg-left-well, .mbg-right-well) :is(button, select):not([aria-pressed=true], :disabled) {
+    color: #e0e2e5;
+    --booth-focus: #fff0a4;
+  }
+  .mbg-preferences {
+    --mbg-text: var(--booth-ink);
+    --mbg-blue: #07536b;
+    background: #c4c7c9;
+    color-scheme: light;
+  }
+  .mbg-pref-title { background: var(--booth-metal); color: var(--booth-ink); }
+  .mbg-pref-body nav { background: #aeb3b6; }
+  .mbg-pref-body nav button:not([aria-current=true], :hover),
+  .mbg-pref-section h3, .mbg-pref-row output, .mbg-pref-note { color: var(--booth-ink); }
+  .mbg-preferences :is(button, select, input[type=text]):not(:disabled) {
+    color: #edf4f6;
+    --booth-focus: #fff0a4;
+    color-scheme: dark;
+  }
+  .mbg-preferences button[aria-current=true]:hover { color: #081619; }
+  .mbg-disconnected { color: #6b3704; }
+}
 .mbg-global,
 .mbg-preferences {
   --mbg-blue: #49c7e5;

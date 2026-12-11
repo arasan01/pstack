@@ -245,6 +245,42 @@
   .ht-frame-head { --hid-timeline-cursor-inset: 27px auto 0 50%; }
 }
 
+:root[data-appearance="light"] #h-timing {
+  --ht-bar: var(--chrome);
+
+  .ht-menu, .ht-menu button { color: var(--ink); }
+  .ht-menu button:not(:disabled):hover { background: var(--hover); }
+
+  &[data-mode=timeline] {
+    --ht-grid: #9ea4a7;
+    --ht-cell: #d6d9db;
+    --ht-ink: var(--ink);
+    --ht-soft: var(--soft);
+    --ht-select: #0a5263;
+    --ht-needle: #af332b;
+
+    .ht-toolbar, .ht-control-group + .ht-control-group, .ht-tools button { border-color: var(--edge); }
+    .ht-field :is(input, select) { background: var(--field); border-color: var(--edge); }
+    .ht-grid :is(.ht-layer-heading, .ht-layer, .ht-frame-head) { background: var(--rail); border-color: var(--edge); }
+    .ht-layer-icon[aria-pressed=false] { color: #585e62; }
+    .ht-layer-line.is-locked .ht-layer-name { color: #8b2829; }
+    .ht-layer-name.is-current-layer, .ht-layer-line.is-locked .ht-layer-name.is-current-layer {
+      background: var(--active); color: white;
+    }
+    .ht-source[data-source=previous], .ht-extent[data-side=before] { color: #912229; }
+    .ht-source[data-source=next], .ht-extent[data-side=after] { color: #195c21; }
+    .ht-extent { background: var(--raised); }
+    .ht-cell { border-block-end-color: var(--edge); }
+    .ht-cell[data-drawing]:not(.is-current, .is-range) { background: #ebedee; }
+    .ht-cell[data-drawing].is-start { border-inline-start-color: #747a7d; }
+    .ht-cell[data-drawing].is-end { border-inline-end-color: var(--edge); }
+    .ht-cell[data-drawing]:not(.is-current, .is-range):hover { background: var(--hover); }
+    .ht-cell.is-key::before { background: currentColor; }
+    .ht-cell.is-range:not(.is-current) { background: #abced5; box-shadow: inset 0 -2px var(--cyan); }
+    :is(.ht-cell.is-current, .ht-frame[aria-current], .ht-layer-name.is-current-layer) { --cyan: #9de7f6; }
+  }
+}
+
 @media (forced-colors: active) {
   #h-timing .ht-cell.is-current, #h-timing .ht-frame[aria-current], .ht-layer-name.is-current-layer { border-color: Highlight; }
   #h-timing .ht-cell.is-range:not(.is-current) { border-block-end-color: Highlight; }

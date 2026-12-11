@@ -326,11 +326,11 @@
     const mode = active ? row.mode || 'match' : 'match';
     const worksheet = active && mode === 'match' && row.sheet;
     const title = lineTitle(line);
-    return `<article class="bank-line" data-line="${esc(line.id)}" aria-labelledby="${esc(title)}"><div class="bank-pair"><div class="bank-source"><div class="bank-caption">Review your bank statement line</div><div class="bank-statement-slip"><h2 id="${esc(title)}" tabindex="-1">${esc(line.payee)}</h2><p class="bank-line-ref"><span>${date(line.date)}</span> <b>${esc(line.reference || 'No reference')}</b></p><p class="bank-line-description">${esc(line.description)}</p><dl class="bank-line-amount"><dt>${line.cents < 0 ? 'Spent' : 'Received'}</dt><dd>${amount(line.cents)}</dd></dl>${link('Statement details', bankHref(bank.id, 'statements', { statement: line.id }))}</div></div><div class="bank-destination"><div class="bank-caption">Match with your transactions</div><div class="bank-pair-content"><div class="bank-modes" role="group" aria-label="Reconciliation choices for ${esc(line.payee)}">${[['match', 'Match'], ['create', 'Create'], ...(data.bankAccounts.length > 1 ? [['transfer', 'Transfer']] : []), ['discuss', 'Discuss']].map(([key, title]) => `<button type="button" data-mode="${key}" aria-pressed="${mode === key}">${title}</button>`).join('')}</div>${mode === 'match' ? matchPane(data, line, worksheet, suggestion, rule) : lineForm(data, bank, line, row, mode)}</div></div></div>${worksheet ? worksheetMarkup(row) : ''}</article>`;
+    return `<article class="bank-line" data-line="${esc(line.id)}" aria-labelledby="${esc(title)}"><div class="bank-pair"><div class="bank-source"><div class="bank-caption">Bank statement</div><div class="bank-statement-slip"><h2 id="${esc(title)}" tabindex="-1">${esc(line.payee)}</h2><p class="bank-line-ref"><span>${date(line.date)}</span> <b>${esc(line.reference || 'No reference')}</b></p><p class="bank-line-description">${esc(line.description)}</p><dl class="bank-line-amount"><dt>${line.cents < 0 ? 'Spent' : 'Received'}</dt><dd>${amount(line.cents)}</dd></dl>${link('Statement details', bankHref(bank.id, 'statements', { statement: line.id }))}</div></div><div class="bank-destination"><div class="bank-caption">Account transactions</div><div class="bank-pair-content"><div class="bank-modes" role="group" aria-label="Reconciliation choices for ${esc(line.payee)}">${[['match', 'Match'], ['create', 'Create'], ...(data.bankAccounts.length > 1 ? [['transfer', 'Transfer']] : []), ['discuss', 'Discuss']].map(([key, title]) => `<button type="button" data-mode="${key}" aria-pressed="${mode === key}">${title}</button>`).join('')}</div>${mode === 'match' ? matchPane(data, line, worksheet, suggestion, rule) : lineForm(data, bank, line, row, mode)}</div></div></div>${worksheet ? worksheetMarkup(row) : ''}</article>`;
   }
 
   function matchPane(data, line, sheet, suggestion, rule) {
-    if (sheet) return '<p class="muted">Compare the bank line with the selected transactions below.</p><div class="bank-selected-at-line"></div>';
+    if (sheet) return '<div class="bank-selected-at-line"></div>';
     const account = rule && data.accounts.find(item => item.id === rule.accountId);
     const proposed = suggestion ? `<div class="bank-suggestion"><div><strong>${esc(suggestion.payee || line.payee)}</strong><small>${esc(suggestion.number || suggestion.reference || 'No reference')} · ${date(suggestion.date)}</small></div><strong class="hid-worklist-number">${amount(suggestion.cents)}</strong></div>` : rule ? `<div class="bank-suggestion"><div><strong>Bank rule: ${esc(rule.name)}</strong><small>Code to ${esc(account?.name)}</small></div><strong class="hid-worklist-number">${amount(line.cents)}</strong></div>` : `<p class="muted">${line.memo ? `Discussion: ${esc(line.memo)}` : 'No suggested match selected'}</p>`;
     const locked = CB.isLocked(line.date);
@@ -414,6 +414,20 @@
       pane.innerHTML = rows.length ? `<div class="bank-selected-total"><strong>${rows.length} selected</strong><b class="hid-worklist-number">${amount(total)}</b></div>
         <ul>${applied.map(choice => `<li><span><b>${esc(choice.reference || choice.number || 'No reference')}</b><small>${date(choice.date)}</small></span>
           <b class="hid-worklist-number">${choice.cents ? amount(choice.cents) : '—'}</b></li>`).join('')}</ul>` : '<p class="muted">No transactions selected.</p>';
+      if (rows.length && !invalid) {
+        const coverage = document.createElement('progress');
+        coverage.max = targetTotal;
+        coverage.value = Math.abs(total);
+        coverage.setAttribute('aria-label', 'Statement amount covered');
+        coverage.setAttribute('aria-valuetext', difference.textContent);
+        pane.append(coverage);
+      }
+      if (rows.length) {
+        const status = document.createElement('strong');
+        status.className = difference.className;
+        status.textContent = difference.textContent;
+        pane.append(status);
+      }
       commit.disabled = !applied.length || !balanced;
       return applied;
     }

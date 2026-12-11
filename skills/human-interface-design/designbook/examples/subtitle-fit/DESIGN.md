@@ -54,6 +54,8 @@ components:
 
 # Caption Relay
 
+Use a silver cue grid and light fields by default, or charcoal surfaces in dark mode. Keep the selected cue blue and the on-frame mark teal. The picture, caption and waveform retain their original contrast in both modes.
+
 ## Overview
 
 [Subtitle Fit](./index.html) gives a subtitle editor a cue grid, editable fields, picture, and waveform. [Subtitle Edit's audio visualizer](https://github.com/SubtitleEdit/subtitleedit/blob/v5.4.0/docs/features/audio-visualizer.md) informs the timing workspace. On the dark interface, blue identifies the edit target and mint identifies the cue on the current picture.
@@ -67,6 +69,8 @@ Fill the selected edit row with blue. Use mint for the row or waveform cue on th
 Use 13 px system text for controls, 12 px for cue rows, and 11 px for the frame clock. Use tabular numbers in time fields so changing digits do not shift the columns. Keep picture typography separate from the cue grid's text and preserve line breaks in the caption.
 
 ## Layout
+
+Keep document tabs, editable selection and independent picture stepping. Give cue text, the waveform and the time ruler separate vertical lanes so a loud transient cannot cover a word or duration. At 480 px keep the lanes aligned while stepping across F095–096 or dragging a boundary.
 
 Keep the edit fields with the cue grid. Keep the picture clock and frame controls with the picture. Use the waveform to show cue timing. Use the selected row to show which cue receives text input. At 650 px and below, stack the work regions and keep the picture transport next to the picture.
 Long cue lists scroll inside the grid so they do not push the picture or waveform down the page.

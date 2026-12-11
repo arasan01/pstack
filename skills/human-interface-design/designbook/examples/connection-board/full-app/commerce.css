@@ -245,9 +245,12 @@
 @media (max-width: 430px) {
   #tab-shop .cb-parking-picker { bottom: 0; width: 100%; }
 }
-:root[data-theme=dark] .cb-pane .cb-success { background: #19392c; color: #a9eac9; border-color: #427d5e; }
-:root[data-theme=dark] .cb-pane .cb-active-dot { background: #8adfbb; }
-:root[data-theme=dark] .cb-pane .cb-offer[aria-pressed=true] .cb-radio { border-color: #ff8c8c; }
+:root[data-appearance="dark"] .cb-pane {
+  .cb-issue { background: var(--warning-bg); color: var(--warning-ink); border-color: var(--warning-line); }
+  .cb-success { background: #19392c; color: #a9eac9; border-color: #427d5e; }
+  .cb-active-dot { background: #8adfbb; }
+  .cb-offer[aria-pressed=true] .cb-radio { border-color: #ff8c8c; }
+}
 @media (max-width: 340px) {
   .cb-pane { --cb-space: 9px; }
   .cb-pane .cb-pair { gap: 4px; }

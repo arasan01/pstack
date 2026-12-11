@@ -60,7 +60,7 @@ function buildProject({withLive=true}={}) {
   return project;
 }
 
-const entry = new URLSearchParams(location.search).get('workspace') === 'editor' || location.hash === '#editor';
+const entry = new URLSearchParams(location.search).get('workspace') !== 'tracks' || location.hash === '#editor';
 const app = {
   project:buildProject(),
   ui:{track:'kit',region:entry?'verse':null,lower:entry?'step':null,editorOpen:entry,main:'tracks',inspector:false,browser:false,patternBrowser:false,cycle:false,recording:false,tools:{},selections:{tracks:entry?'verse':null,live:null}},

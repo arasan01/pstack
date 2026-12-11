@@ -48,3 +48,13 @@
   .sc-tree, .sc-file { min-height: 35px; }
   .sc-commit-file button { min-height: 40px; }
 }
+
+:root[data-appearance="dark"] {
+  .sc-segments { background: var(--editor); }
+  .sc-tree:hover, .sc-file:hover, .sc-commit:hover, .sc-commit-file button:hover { background: var(--hover); }
+  .sc-file[aria-current=true], .sc-tree[aria-current=true] { background: var(--selected); }
+  .sc-commit[aria-current=true] { background: #266bd4; }
+  .sc-commit code, .sc-commit-details header code { background: var(--control); color: var(--ink); }
+  .sc-removed { background: var(--removed); color: var(--on-removed); }
+  .sc-added { background: var(--added); color: var(--on-added); }
+}

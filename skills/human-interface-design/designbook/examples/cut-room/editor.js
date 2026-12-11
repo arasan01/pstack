@@ -85,7 +85,7 @@
 
   function filmstrip(part, clip, start, end, width) {
     const frames = clamp(Math.ceil(width/105), 1, 8);
-    const key = `${start}/${end}/${frames}`;
+    const key = `${start}/${end}/${frames}/${Math.round(width)}`;
     if (part.key === key) return;
     part.key = key;
     const tile = part.strip.width/frames, c = part.strip.getContext('2d');
@@ -101,16 +101,38 @@
     item.style.width = `${Math.max(1, (end-start)*unit-1)}px`;
   }
 
+  const monitorSizes = new ResizeObserver(entries => {
+    for (const {target, contentRect} of entries) {
+      if (!contentRect.width) continue;
+      const width = clamp(Math.round(contentRect.width * devicePixelRatio / 16) * 16, 16, 640);
+      if (target.width === width) continue;
+      target.width = width;
+      target.height = width * 9 / 16;
+      if (target === $('sourcePicture')) {
+        sourcePictureKey = null;
+        renderSourceMonitor();
+      } else {
+        const take = source(Number(target.dataset.source));
+        paint(target, take.id, take.poster);
+      }
+    }
+  });
+
   function makeAsset(id) {
     const take = source(id);
     const button = document.createElement('button');
     button.className = 'asset'; button.title = `Load ${take.name} in Source Viewer`;
     button.dataset.editFocus = `source:${id}`;
-    const image = document.createElement('canvas'); image.width = 192; image.height = 108;
-    image.getContext('2d').drawImage(still(id, take.poster), 0, 0);
+    const image = document.createElement('canvas');
+    image.dataset.source = id;
+    monitorSizes.observe(image);
     image.setAttribute('aria-hidden', 'true');
     const name = document.createElement('span'); name.textContent = take.name;
-    button.append(image, name); $('assets').append(button);
+    const duration = document.createElement('time');
+    duration.textContent = clock(take.length);
+    duration.title = 'Source duration';
+    duration.setAttribute('aria-hidden', 'true');
+    button.append(image, name, duration); $('assets').append(button);
     button.addEventListener('click', () => {
       stopPlayback(); app.project.sourceId = id; app.notify();
     });
@@ -495,6 +517,8 @@
       const out = left.outFrame-1 + movePoint(index-1, 1);
       const incoming = right.inFrame + movePoint(index, 0);
       drawClip($('recordA'), left, out); drawClip($('recordB'), right, incoming);
+      $('recordA').parentElement.dataset.take = source(left.sourceId).name;
+      $('recordB').parentElement.dataset.take = source(right.sourceId).name;
       $('outTime').textContent = clock(out); $('inTime').textContent = clock(incoming);
     } else {
       const draft = context(timeline).drafts.get(view.clipId);
@@ -603,7 +627,7 @@
         part.item.classList.toggle('clip-trimmed', picked && clipMode(view.mode));
       }
       filmstrip(video, clip, inFrame, outFrame, (end-start)*unit);
-      const audioKey = `${inFrame}/${outFrame}`;
+      const audioKey = `${inFrame}/${outFrame}/${width}`;
       if (audio.key !== audioKey) {
         audio.key = audioKey; wave(audio.strip, clip.sourceId, inFrame, outFrame);
       }
@@ -640,8 +664,9 @@
     railBed.item.hidden = !timeline.bedFrames;
     if (timeline.bedFrames) {
       boxTime(railBed.item, 0, timeline.bedFrames);
-      if (railBed.key !== timeline.bedFrames) {
-        railBed.key = timeline.bedFrames; wave(railBed.strip, 5, 0, timeline.bedFrames, true);
+      const bedKey = `${timeline.bedFrames}/${width}`;
+      if (railBed.key !== bedKey) {
+        railBed.key = bedKey; wave(railBed.strip, 5, 0, timeline.bedFrames, true);
       }
     }
     const frame = previewHead(view);
@@ -721,7 +746,10 @@
     }
     const view = timeline.view;
     if (view.mode === 'select' && view.side !== 'roll') view.side = 'roll';
-    reconcile(assets, app.project.pool, id => id, makeAsset, button => button.remove());
+    reconcile(assets, app.project.pool, id => id, makeAsset, button => {
+      monitorSizes.unobserve(button.querySelector('canvas'));
+      button.remove();
+    });
     reconcile(tabs, app.project.timelines, item => item.id, makeTab, button => button.remove());
     for (const [id, button] of assets) button.setAttribute('aria-pressed', String(id === app.project.sourceId));
     for (const [id, button] of tabs) button.setAttribute('aria-pressed', String(id === timeline.id));
@@ -982,8 +1010,12 @@
       }
     });
     document.addEventListener('keydown', keyboard);
+    monitorSizes.observe($('sourcePicture'));
     new ResizeObserver(() => {
-      if (app.page === 'edit' && !root.hidden) renderTimeline(app.timeline);
+      if (app.page === 'edit' && !root.hidden) {
+        renderTimeline(app.timeline);
+        renderTimelineMonitor(app.timeline);
+      }
     }).observe($('tracks'));
   }
 

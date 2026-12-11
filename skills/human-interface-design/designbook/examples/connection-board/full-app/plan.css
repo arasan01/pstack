@@ -22,7 +22,14 @@
 .plan-home-markers{position:relative;flex:1;min-height:120px;isolation:isolate;pointer-events:none}
 .plan-home-markers button{pointer-events:auto}
 .plan-query,.plan-result-query,.plan-detail-summary{margin-inline:9px;border-radius:16px;background:var(--paper);box-shadow:0 3px 9px #2222}
-.plan-query{position:relative;z-index:1;padding-bottom:9px}
+.plan-query{position:relative;z-index:1;padding-bottom:9px;border-radius:22px}
+#tab-plan :is(.plan-query,.plan-shortcuts button,.plan-location-toggle){
+  background:color-mix(in srgb,var(--paper) 83%,transparent);
+  -webkit-backdrop-filter:blur(18px) saturate(1.35);backdrop-filter:blur(18px) saturate(1.35);
+  box-shadow:inset 0 1px 1px #fff9,inset 0 -1px 1px #fff4,0 1px 2px #15182926,0 5px 14px #1518291c;
+}
+#tab-plan .plan-query .plan-primary:active,#tab-plan .plan-shortcuts button:active{filter:brightness(.87)}
+@media(prefers-reduced-transparency:reduce){#tab-plan :is(.plan-query,.plan-shortcuts button,.plan-location-toggle){background:var(--paper)}}
 .plan-endpoints{min-width:0;position:relative;display:grid;padding:2px 55px 2px 10px;isolation:isolate}
 .plan-endpoints::before{content:'';position:absolute;z-index:-1;top:24px;bottom:24px;left:23px;border-left:1px solid var(--muted)}
 #tab-plan .plan-endpoint{display:grid;grid-template-columns:26px minmax(0,1fr);align-items:center;gap:8px;text-align:left;padding:5px 0;width:100%}
@@ -137,8 +144,8 @@
 .plan-near-location{position:absolute;bottom:7px;left:8px}
 #tab-plan .plan-marker{position:absolute;left:var(--x);top:var(--y);translate:-50% -50%;padding:0 3px;display:grid;justify-items:center;align-content:center;color:var(--plan-map-ink);font-size:11px;font-weight:750;line-height:1;white-space:nowrap}
 #tab-plan .plan-marker:focus-visible,#tab-plan .plan-marker[aria-pressed=true]{z-index:1}
-.plan-marker span{padding:2px;border-radius:2px;background:#fffd}
-#tab-plan .plan-marker b,#tab-plan .plan-marker svg{background:var(--plan-map-ink);color:white;border-radius:4px;display:grid;place-items:center;min-width:21px;min-height:21px;padding:2px}
+.plan-marker span{padding:3px 4px;border-radius:5px;background:#fffffff2;box-shadow:0 1px 3px #25294321}
+#tab-plan .plan-marker b,#tab-plan .plan-marker svg{background:var(--plan-map-ink);color:white;border-radius:4px;display:grid;place-items:center;min-width:23px;min-height:23px;padding:3px;box-shadow:0 0 0 1px white,0 2px 5px #17142f42}
 #tab-plan .plan-marker-parking b{background:#005f8e}
 #tab-plan .plan-marker-services b{background:#206340}
 #tab-plan .plan-marker[aria-pressed=true] b,#tab-plan .plan-marker[aria-pressed=true] svg{background:var(--plan-red);outline:2px solid white}
@@ -157,6 +164,6 @@
 .plan-util i{flex:1;height:var(--h);background:#8bbde5}
 .plan-util i.current{background:#006ba8}
 .plan-util-time{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin:3px 0}
-:root[data-theme=dark] #tab-plan{--plan-red:#e03139}
-:root[data-theme=dark] .plan-issue{color:#ffacaa}
+:root[data-appearance="dark"] #tab-plan{--plan-red:#ce1f2b}
+:root[data-appearance="dark"] .plan-issue{color:#ffacaa}
 @media(max-width:340px){.plan-tile-grid{grid-auto-rows:minmax(72px,auto)}.plan-result-service{gap:3px}.plan-leg-list li div{grid-template-columns:40px minmax(0,1fr)}.plan-leg-list small{grid-column:2}}

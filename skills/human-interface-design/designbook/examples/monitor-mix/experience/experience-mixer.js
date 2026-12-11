@@ -94,24 +94,24 @@
       const isSelected = id === source.id;
       const name = escape(insert.name);
       const pan = insert.pan;
-      const symbol = id === 1 ? '♫' : id === 2 ? '♩' : id === 3 ? '↳' : '';
+      const fxCount = insert.fx.filter(effect => effect.on).length;
       return `<div class="mx-strip${id === 0 ? ' mx-master' : ''}" data-insert="${id}" data-mx-selected="${isSelected}" style="--track-color:${escape(insert.color || '#72838c')}">
-        <button type="button" class="mx-track-head" data-mx="select" data-id="${id}" aria-label="Select ${name}" aria-pressed="${isSelected}" title="${name}"><span>${id || 'M'}</span>${symbol ? `<b aria-hidden="true">${symbol}</b>` : ''}</button>
-        <div class="mx-leaf">
-          <button type="button" class="mx-track-name" data-mx="select" data-id="${id}" aria-label="Select ${name}, insert ${id}" aria-pressed="${isSelected}" title="${name} · right-click to rename">${name}</button>
-          ${meterMarkup()}
-        </div>
-        <button type="button" class="mx-mute" data-mx="mute" data-id="${id}" aria-label="Mute ${name} track" aria-pressed="${insert.muted}" title="Mute ${name} track"><i class="mx-lamp"></i></button>
+        <button type="button" class="mx-track-head" data-mx="select" data-id="${id}" aria-label="Select ${name}" aria-pressed="${isSelected}" title="${name} · ${fxCount} active effects"><span>${id || 'M'}</span>${fxCount ? '<b aria-hidden="true">ƒx</b>' : ''}</button>
+        <button type="button" class="mx-track-name" data-mx="select" data-id="${id}" aria-label="Select ${name}, insert ${id}" aria-pressed="${isSelected}" title="${name} · right-click to rename">${name}</button>
         <label class="mx-pan" style="--angle:${pan * 130}deg">
           <input type="range" data-mx="pan" data-id="${id}" min="-1" max="1" step="0.01" value="${pan}"
             aria-label="${name} pan" aria-valuetext="${panText(pan)}" title="${name} pan · ${panText(pan)}">
         </label>
-        <label class="mx-fader hid-fader-layer hid-fader-slot" style="--hid-fader-position:${(Number(gainDb(insert.gain)) + 60) / 66 * 100}%">
-          <input class="hid-fader hid-fader-vertical hid-fader-hit hid-fader-hit-transparent" type="range" data-mx="gain" data-id="${id}" min="-60" max="6" step="0.1" value="${gainDb(insert.gain)}"
-            aria-label="${name} volume fader" aria-valuetext="${readDb(insert.gain)} dB">
-          <span class="hid-fader-cap" aria-hidden="true"></span><span class="mx-fader-value hid-fader-readout" aria-hidden="true">${readDb(insert.gain)} <small>dB</small></span>
-        </label>
-        <span class="mx-strip-mark" title="${insert.fx.filter(effect => effect.on).length} active effects" aria-hidden="true">${insert.fx.some(effect => effect.on) ? 'ƒx' : '·'}</span>
+        <div class="mx-leaf hid-fader-overlap">
+          ${meterMarkup()}
+          <label class="mx-fader hid-fader-layer" style="--hid-fader-position:${(Number(gainDb(insert.gain)) + 60) / 66 * 100}%">
+            <input class="hid-fader hid-fader-vertical hid-fader-hit hid-fader-hit-transparent" type="range" data-mx="gain" data-id="${id}" min="-60" max="6" step="0.1" value="${gainDb(insert.gain)}"
+              aria-label="${name} volume fader" aria-valuetext="${readDb(insert.gain)} dB">
+            <span class="hid-fader-cap" aria-hidden="true"></span><span class="mx-fader-value hid-fader-readout" aria-hidden="true">${readDb(insert.gain)} <small>dB</small></span>
+          </label>
+        </div>
+        <output class="mx-peak" aria-live="off" aria-label="${name} highest held peak in dBFS" title="Higher held peak · L/R · dBFS">—</output>
+        <button type="button" class="mx-mute" data-mx="mute" data-id="${id}" aria-label="Mute ${name} track" aria-pressed="${insert.muted}" title="Mute ${name} track"><span>M</span></button>
         <div class="mx-port-zone">${portMarkup(insert, source)}</div>
       </div>`;
     }
@@ -186,9 +186,9 @@
       root.innerHTML = `<div class="mx-panel${inspector ? '' : ' mx-no-inspector'}${meterTall ? ' mx-tall' : ''}">
         <div class="mx-toolbar" aria-label="Mixer controls">
           <button type="button" data-mx="menu" aria-label="Mixer menu" aria-haspopup="menu" title="Mixer menu">▸</button>
-          <button type="button" data-mx="meter-view" aria-label="Give peak meters more space" aria-pressed="${meterTall}" title="Meter / fader relative height"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4H6V13H3ZM10 2H13V13H10Z"/></svg></button>
+          <button type="button" data-mx="meter-view" aria-label="Give peak meters more space" aria-pressed="${meterTall}" title="Expand stereo meters"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4H6V13H3ZM10 2H13V13H10Z"/></svg></button>
           <button type="button" data-mx="inspector" aria-label="Show track inspector and effects" aria-pressed="${inspector}" title="Track inspector & effects"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.5h11v9h-11zM9.5 4v8"/></svg></button>
-          <span class="mx-layout">Compact</span>
+          <span class="mx-layout">${meterTall ? 'Wide meters' : 'Compact'}</span>
           <label class="mx-monitor" title="Local audition only; project sends are unchanged"><span>Monitor</span><select data-mx="monitor" aria-label="Local monitor output">
             <option value="0" ${monitor === 0 ? 'selected' : ''}>Master</option>
             <option value="3" ${monitor === 3 ? 'selected' : ''}>Broadcast</option>
@@ -199,10 +199,16 @@
           <div class="mx-stage" aria-label="Mixer track bank">
             <div class="mx-dock" aria-label="Left mixer dock">
               <section class="mx-current" aria-label="Current follows selected insert ${escape(source.name)}">
-                <div class="mx-track-head" title="Current · follows the selected track">C</div>
+                <div class="mx-track-head" title="Current · follows the selected track">Current</div>
+                <span class="mx-current-name">${escape(source.name)}</span>
+                <span class="mx-current-caption" title="Post-fader stereo peaks and holds · dBFS">L　R</span>
                 <div class="mx-current-meter" data-current-insert="${source.id}">${meterMarkup(true)}</div>
-                <span class="mx-current-caption" title="Post-fader stereo peaks and holds · dBFS">L / R</span>
-                <span class="mx-current-values"><output class="mx-level-numbers" aria-label="Current stereo peaks in dBFS" aria-live="off">— / —</output><output class="mx-held-numbers" aria-label="Current stereo held peaks in dBFS" aria-live="off">— / —</output></span>
+                <span class="mx-current-caption">Peak <small>dBFS</small></span>
+                <span class="mx-current-values">
+                  <output class="mx-level-numbers" aria-label="Current stereo peaks in dBFS" aria-live="off">— / —</output>
+                  <span class="mx-current-caption">Hold <small>dBFS</small></span>
+                  <output class="mx-held-numbers" aria-label="Current stereo held peaks in dBFS" aria-live="off">— / —</output>
+                </span>
               </section>
               ${stripMarkup(track(0), source)}
             </div>
@@ -223,6 +229,7 @@
       if (slots) slots.scrollTop = slotScroll;
       stripMeters = [...root.querySelectorAll('[data-insert] .mx-meter, .mx-current-meter .mx-meter')].map(node => ({
         id: Number(node.closest('[data-insert]')?.dataset.insert ?? source.id),
+        peakOutput: node.closest('[data-insert]')?.querySelector('.mx-peak'),
         channels: [...node.querySelectorAll('.hid-meter-lane')].map(channel => ({
           bar: channel.firstElementChild, hold: channel.lastElementChild, level: -1, peak: -1,
         })),
@@ -267,13 +274,8 @@
         if (!end) continue;
         const [endX, endY] = end;
         const gain = source.sends[dest];
-        if (dest === '0') {
-          add(`M${x} ${y} C${x} ${y + 12} ${x - 6} ${floor - 2} ${x - 10} ${floor}`, gain);
-          add(`M${endX} ${endY} C${endX} ${endY + 12} ${endX + 5} ${floor - 4} ${endX + 10} ${floor}`, gain);
-        } else {
-          const bend = Math.min(floor - 3, Math.max(y, endY) + 23);
-          add(`M${x} ${y} C${x} ${bend} ${endX} ${bend + 3} ${endX} ${endY}`, gain);
-        }
+        const bend = floor - (dest === '0' ? 4 : 10);
+        add(`M${x} ${y} C${x} ${bend} ${endX} ${bend} ${endX} ${endY}`, gain);
       }
     }
 
@@ -303,6 +305,13 @@
         values ? `${readDb(values[0])}${separator}${readDb(values[1])}` : '— / —';
       const update = (output, value) => { if (output.textContent !== value) output.textContent = value; };
       const reading = meters.inserts[app.ui.insert];
+      for (const {id, peakOutput} of stripMeters) {
+        if (!peakOutput) continue;
+        const held = meters.inserts[id]?.held;
+        const peak = held ? Math.max(held[0], held[1]) : 0;
+        update(peakOutput, held ? readDb(peak) : '—');
+        peakOutput.classList.toggle('mx-over', peak >= 1);
+      }
       if (selectedReadouts.length) {
         update(selectedReadouts[0], pair(reading?.levels, '/'));
         update(selectedReadouts[1], pair(reading?.held, '/'));
@@ -394,7 +403,7 @@
       switch (button.dataset.mx) {
         case 'menu': app.commandMenu(button, [
           {label: 'Rename selected track…', action: () => rename(source.id)},
-          {label: meterTall ? 'Give faders more space' : 'Give peak meters more space', action: toggleMeterView},
+          {label: meterTall ? 'Compact peak meters' : 'Give peak meters more space', action: toggleMeterView},
           {label: inspector ? 'Hide track inspector' : 'Show track inspector', action: toggleInspector},
         ]); break;
         case 'inspector': toggleInspector(); break;
@@ -508,7 +517,7 @@
       }
     });
     root.addEventListener('wheel', event => {
-      if (!event.target.closest('.mx-track-head, .mx-leaf') || !event.deltaY || event.deltaX || event.ctrlKey) return;
+      if (!event.target.closest('.mx-track-head, .mx-track-name') || !event.deltaY || event.deltaX || event.ctrlKey) return;
       const scroll = bank.scrollLeft;
       bank.scrollLeft += event.deltaY * (event.deltaMode === 1 ? 20 : 1);
       if (bank.scrollLeft !== scroll) event.preventDefault();

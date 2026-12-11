@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <script src="../studio/app-appearance.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Harbor — Project Workspace</title>
   <link rel="stylesheet" href="../../../library/workspace/panes.css">
@@ -74,7 +75,10 @@
         <button class="tool" id="forward" type="button" aria-label="Go Forward" title="Go Forward" disabled><svg class="icon"><use href="#i-next"/></svg></button>
       </div>
       <div id="operation-actions" class="toolbar-slot"></div>
-      <div class="title"><strong>Harbor</strong><span id="activity">Ready</span></div>
+      <button type="button" class="title" id="show-reports" title="Show reports"><strong>Harbor</strong><span id="activity">Ready</span></button>
+      <button type="button" id="show-issues" hidden>
+        <span id="error-count"></span><span id="warning-count"></span>
+      </button>
       <div id="operation-picker" class="toolbar-slot"></div>
       <button class="tool quick-toggle" id="quick-toggle" type="button" aria-label="Open Quickly" aria-expanded="false" title="Open Quickly (⌘⇧O)">
         <svg class="icon"><use href="#i-quick"/></svg><span>Open Quickly</span>

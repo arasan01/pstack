@@ -139,11 +139,38 @@
     const usage = app.data.operations;
     return `<section class="ds-overview-section"><h2>${admin() ? 'Get the most out of Dext' : 'Discover features'}</h2><div class="ds-discover-layout">${admin() ? card(app, 'Usage in this account', `<dl class="ds-usage"><div><dt>Bank statement extractions</dt><dd>${usage.bank.statements.filter(statement => statement.lane === 'processed').length}</dd></div><div><dt>Supplier statements received</dt><dd>${model.items('statement').length}</dd></div><div><dt>Vault files</dt><dd>${model.items('vault').filter(item => item.lane !== 'deleted').length}</dd></div></dl>${businessAdmin() ? routeLink(app, 'View subscription', 'settings', { section: 'subscription' }) : ''}`) : ''}${card(app, admin() ? 'Discover features' : 'Tools to try', `<div class="ds-feature-strip">${cards.map(([route, title, description, icon]) => `<button type="button" class="ds-feature" data-route="${route}"${attr(app, 'data-params', JSON.stringify(route === 'intake' ? { kind: 'cost', channel: 'camera' } : {}))}${attr(app, 'data-focus', `ds-discover-${icon}`)}><span class="ds-feature-art" data-art="${icon}" aria-hidden="true"><i></i><b></b><em></em></span><strong>${title}</strong><small>${description}</small></button>`).join('') || '<p>You’ve tried the available features.</p>'}</div>`)}</div></section>`;
   }
+  function pendingPapers(app, items) {
+    const groups = new Map();
+    for (const item of items) {
+      if (!item.duplicateOf || !model.can('duplicate', item)) continue;
+      if (!groups.has(item.duplicateOf)) groups.set(item.duplicateOf, [model.get(item.duplicateOf)]);
+      groups.get(item.duplicateOf).push(item);
+    }
+    if (!groups.size) return '';
+    const strips = Array.from(groups.values(), group => {
+      const [original, candidate] = group;
+      const papers = group.map((item, index) => {
+        const id = index ? item.id : candidate.id;
+        const lines = item.files[0]?.lines ?? item.paper;
+        const sample = lines?.length ? `<span class="ds-slip">${app.text(lines.slice(0,7).join('\n'))}</span>` : '';
+        return `<button type="button" data-route="duplicate"${attr(app, 'data-params', JSON.stringify({id}))}${attr(app,'data-focus',`review-${item.id}`)}>
+          <span>${index ? 'Possible duplicate' : 'Original'}</span>${sample}<span>${app.text(item.filename)}</span></button>`;
+      }).join('');
+      return `<section class="ds-incoming"><header><h3>${app.text(original.party)}</h3><span>${dateText(original.date)}</span>
+        ${routeLink(app,'Review items','duplicate',{id:candidate.id},'button outline',`compare-${original.id}`)}</header>
+        <div class="ds-papers"${attr(app,'data-scroll',`papers-${original.id}`)}>${papers}</div></section>`;
+    });
+    return `<section class="ds-overview-section"><h2>Possible duplicates</h2>${strips.join('')}</section>`;
+  }
   function renderOverview(app) {
     const items = model.items().filter(item => ['cost', 'sale'].includes(item.kind));
     const add = routeLink(app, 'Add documents', 'intake', {}, 'button primary');
     const create = `<details class="ds-menu ds-create"><summary class="button outline">Create documents <span aria-hidden="true">▾</span></summary><div class="ds-popup">${model.can('create-claim') ? routeLink(app, 'Expense claim', 'expense-claims', { create: true }, 'ds-menu-item') : ''}${routeLink(app, 'Mileage claim', 'mileage', { create: true }, 'ds-menu-item')}${routeLink(app, 'Sales document', 'intake', { kind: 'sale' }, 'ds-menu-item', 'create-sales')}</div></details>`;
-    return `<div class="ds-surface ds-overview">${heading(app, `Welcome, ${actor().name.split(/\s+/)[0]}`, `<div class="ds-actions">${create}${add}</div>`)}<div class="ds-start-note"><span aria-hidden="true">✓</span><div><strong>Your work at a glance</strong><p>Review documents, track approvals and see what has been submitted.</p></div>${routeLink(app, 'Get started', 'checklist', {}, 'button outline')}</div><section class="ds-overview-section"><h2>To do</h2>${approvalTasks(app, items)}</section>${admin() ? businessSummary(app, items) : recentSubmissions(app, items)}${discover(app, items)}</div>`;
+    return `<div class="ds-surface ds-overview">${heading(app, 'Documents', `<div class="ds-actions">${create}${add}</div>`)}
+      ${pendingPapers(app, items)}
+      <section class="ds-overview-section"><h2>To do</h2>${approvalTasks(app, items)}</section>
+      ${admin() ? businessSummary(app, items) : recentSubmissions(app, items)}${discover(app, items)}
+      ${routeLink(app, 'Get started', 'checklist', {}, 'button outline')}</div>`;
   }
 
   const usersView = app => app.view.dextUsers ??= { active: true, query: '', role: '' };

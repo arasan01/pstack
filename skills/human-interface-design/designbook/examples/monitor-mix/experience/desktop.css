@@ -1,5 +1,5 @@
+:root[data-appearance="dark"], :root:not([data-appearance]) { color-scheme: dark; }
 :root {
-  color-scheme: dark;
   font: 12px/1.25 Tahoma, 'Trebuchet MS', system-ui, sans-serif;
   color: #dce6e8;
   --ink: #dce6e8;
@@ -11,6 +11,63 @@
   --cap: #536269;
   --face: linear-gradient(#66767c, #455259);
   background: #243039;
+}
+:root[data-appearance="light"] {
+  color-scheme: light;
+  --ink: #192a31;
+  --muted: #364950;
+  --panel: #b9c5c9;
+  --cap: #a1b0b6;
+  --metal: linear-gradient(#dce4e6, #bcc8cd 48%, #aab8be);
+  --seam: #74868e;
+  --focus: #073e71;
+  color: var(--ink);
+  background: var(--cap);
+
+  #toolbar, .window-cap, .take-caption, .project-files-caption, .audio-setup-title {
+    background: var(--metal);
+    color: var(--ink);
+    border-color: var(--seam);
+  }
+  .app-mark { stroke: currentColor; }
+  #desktop { background: radial-gradient(ellipse at 55% 20%, #aebbc1, #819098 78%); }
+  .window-title svg, .cap-detail, .audio-setup-title > span { color: var(--muted); }
+  .menu-line button:is(:hover, [aria-expanded=true]), .window-buttons button:hover,
+  #project-files .project-files-close:hover { color: #edf6f8; }
+  .views button:not([aria-pressed=true]), #record, .pattern-select button {
+    background: var(--metal);
+    color: var(--ink);
+    border-color: #52666f;
+    box-shadow: inset 0 1px #ffffff80;
+  }
+  .readout, .command-menu, #project-dialog, .pattern-select, .take-timeline,
+  .project-files-rows, .audio-setup-status, .audio-setup-body h3 {
+    color: #edf5f7;
+    color-scheme: dark;
+  }
+  .command-menu { background: #34464f; }
+  .command-menu button:is(:hover, :focus-visible) { background: #506974; }
+  .command-menu kbd { color: #e0ebf0; }
+  #toolbar :focus-visible, .window-cap :focus-visible, .audio-setup-title :focus-visible,
+  .take-caption :focus-visible, .project-files-caption :focus-visible { outline-color: var(--focus); }
+  #toolbar :is(.mode, .menu-line, .transport, .views) button:focus-visible {
+    outline-color: #fff;
+    box-shadow: 0 0 0 2px var(--focus);
+  }
+
+  #project-files, .take-panel, .audio-setup, .audio-setup-body section {
+    color: var(--ink);
+    background: var(--panel);
+  }
+  .audio-setup-body { background: var(--cap); }
+  .audio-setup-rows p, #local-audio-status, .project-files-local > span,
+  .project-files-recent legend, #project-files-storage { color: var(--muted); }
+  :is(.take-panel, .audio-setup, #project-files) button:not(.take-close, .audio-setup-close, .project-files-close) {
+    color: #f1f6f8;
+  }
+  :is(.take-panel, .audio-setup) select { color-scheme: dark; }
+  .take-panel:not([data-take-state="recording"]) .take-primary:not(:disabled) { background: linear-gradient(#506971, #3a5057); }
+  #local-audio-toggle { color: #f1f6f8; }
 }
 *, *::before, *::after { box-sizing: border-box; }
 body { height: 100dvh; min-height: 420px; margin: 0; display: flex; flex-direction: column; overflow: hidden; }

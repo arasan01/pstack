@@ -1,5 +1,5 @@
 :root {
-  --doc-surface: #f6f7f7;
+  --doc-surface: #fcfdfc;
   --doc-rail: #eef0ef;
   --doc-rule: #d6dbd8;
   --doc-secondary: #4c5853;
@@ -92,7 +92,7 @@
 .doc-home-new { border-bottom: 1px solid var(--doc-rule); padding-bottom: 8px; }
 .doc-gallery {
   display: grid;
-  grid-template-columns: repeat(4, minmax(120px, 160px));
+  grid-template-columns: repeat(4, minmax(120px, 196px));
   gap: clamp(9px, 1.5vw, 22px);
   overflow: auto hidden;
   padding: 5px 2px 2px;
@@ -112,17 +112,23 @@
   justify-self: center;
   align-self: center;
   width: 100%;
-  max-width: 116px;
-  aspect-ratio: 4 / 3;
+  max-width: 164px;
+  aspect-ratio: 1.55;
   border: 1px solid #c9d0cc;
-  background: #fcfefd;
-  padding: 7px 5px;
+  background: white;
+  border-radius: 3px;
+  box-shadow: 0 2px 3px #19352c12, 0 5px 10px #19352c0b;
+  padding: 9px 7px;
   overflow: hidden;
 }
 .doc-template-preview table { width: 100%; border-collapse: collapse; table-layout: fixed; }
 .doc-template-preview :is(th,td) { border: 1px solid #dce1dd; text-align: start; text-overflow: clip; overflow: hidden; white-space: nowrap; line-height: 11px; padding: 0 2px; }
 .doc-template-preview th { color: #fff; background: #257448; font-weight: 600; font-size: 6px; }
 .doc-template-preview td { font-size: 6px; }
+.doc-gallery .doc-template-preview :is(td,th) { font-size: clamp(6px,.78vw,9px); line-height: 1.85; }
+.doc-gallery .doc-template-preview td:not(:first-child) { text-align: end; font-variant-numeric: tabular-nums; }
+.doc-template:is(:hover,:focus-visible) .doc-template-preview { border-color: var(--accent-dark); box-shadow: 0 4px 10px #19352c26; }
+.doc-template:active .doc-template-preview { box-shadow: none; }
 .doc-template-preview tr:nth-child(2n) td { background: #edf5ef; }
 .doc-template:first-child .doc-template-preview th { background: #f0f2f1; color: #414845; }
 .doc-template-detail { display: grid; gap: 13px; justify-items: start; }
@@ -156,10 +162,10 @@
 .doc-file-row { min-height: 43px; }
 .doc-file-row:hover { background: #ebeeeb; }
 .doc-file-open { min-width: 0; min-height: 42px; display: flex; align-items: center; gap: 9px; padding: 3px 7px; text-align: start; }
-.doc-xls { width: 22px; height: 25px; border: 1px solid #b9ccc0; border-radius: 2px; color: var(--accent-dark); background: #f8fcf9; font-weight: 700; display: grid; place-items: center; flex: none; }
+.doc-xls { width: 22px; height: 25px; border-radius: 2px; color: white; background: linear-gradient(90deg,#106536 55%,#168451 55%); font-weight: 700; display: grid; place-items: center; flex: none; }
 .doc-file-name { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .doc-file-text { min-width: 0; }
-.doc-file-text small { color: var(--doc-secondary); }
+.doc-file-text small { color: var(--doc-secondary); display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .doc-date { color: var(--doc-secondary); font-size: 12px; padding-block: 3px; }
 .doc-pin { min-height: 34px; width: 34px; display: grid; place-items: center; }
 .doc-pin[aria-pressed=true] { color: var(--accent-dark); background: transparent; border-color: transparent; }
@@ -276,7 +282,6 @@
   .doc-title { padding-inline: 4px; gap: 3px; }
   .doc-start .doc-title { display: flex; justify-content: end; }
   .doc-title-name { flex: 1; }
-  .doc-location-compact { display: block; flex: none; font-weight: 600; white-space: nowrap; }
   .doc-back, .doc-nav-toggle { display: grid; place-items: center; width: 44px; min-height: 44px; flex: none; }
   .doc-back-wide { display: none; }
   .doc-rail { display: none; }

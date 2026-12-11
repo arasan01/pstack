@@ -7,7 +7,8 @@
   --sp-pick: #275c69;
   --sp-picked: #e2edef;
   --sp-commit: #b7460c;
-  background: #f6f7f4;
+  flex: 1;
+  background: var(--shelf-canvas);
   color: var(--sp-ink);
   min-block-size: 100%;
   padding: 18px clamp(12px, 2.4vw, 30px) 24px;
@@ -136,7 +137,22 @@
 .sp-planning .sp-door { fill: none; stroke: #647972; stroke-width: .65; }
 .sp-planning .sp-service { fill: #d8e0db; stroke: #a5b2ac; stroke-width: .6; }
 .sp-planning .sp-divider { fill: none; stroke: #73867f; stroke-width: .75; }
-.sp-planning .sp-mini-fixture { fill: #99b4bb; stroke: #446a73; }
+.sp-planning .sp-mini-fixture { fill: #316576; stroke: #204656; }
+.sp-planning .sp-floor-drawing .sp-pin { fill: white; font-size: 15px; font-weight: 650; }
+.sp-store-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 334px), 1fr)); gap: 22px; max-width: 1320px; align-items: start; }
+.sp-store-map { background: white; box-shadow: 0 1px 3px #18344119; border-radius: 7px; overflow: hidden; }
+.sp-store-map button { display: grid; align-items: center; width: 100%; padding: 8px 16px; border: 0; border-radius: 0; }
+.sp-store-map button:focus-visible { outline-offset: -3px; }
+.sp-store-map [data-do="floor"] { grid-template-columns: 1fr auto; padding: 15px 16px 0; }
+.sp-store-map [data-do="floor"] strong { font-size: 16px; font-weight: 650; }
+.sp-store-map [data-do="floor"] small { grid-column: 1 / -1; margin-top: 2px; font-size: 12px; }
+.sp-store-map .sp-floor-drawing { grid-column: 1 / -1; max-height: 260px; }
+.sp-store-map .sp-floor-drawing text:not(.sp-pin) { font-size: 11px; font-weight: 500; }
+.sp-store-map [data-do="locate"] { grid-template-columns: 23px 1fr 62px; gap: 11px; border-top: 1px solid #e2e6e8; font-weight: 600; }
+.sp-store-map [data-do="locate"] b { display: grid; place-items: center; height: 23px; background: #316576; color: white; border-radius: 3px; }
+.sp-store-map [data-do="locate"] small { font-weight: 400; font-variant-numeric: tabular-nums; }
+.sp-store-map .sp-document-drawing { height: 45px; width: 100%; }
+.sp-store-map p { padding: 12px 16px; }
 .sp-planning .sp-hit-layer, .sp-planning .sp-move-surface { position: absolute; inset: 0; }
 .sp-planning .sp-move-surface { z-index: 2; cursor: crosshair; }
 .sp-planning button.sp-fixture {

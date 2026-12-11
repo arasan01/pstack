@@ -742,11 +742,13 @@
     return trend(rows, q.chart === 'Trends' ? current.bucketColumns : current.columns, ui, q.chart);
   }
 
-  function reportPreview(report, boardFilter) {
+  function reportPreview(report, boardFilter, {legend = false} = {}) {
     const result = evaluate(report, boardFilter);
     const total = result.current?.total;
     const meta = total ? '<strong>' + format(total) + ' ' + (total.unit === '%' ? '' : h(total.unit)) + '</strong><span>' + h(rangeLabel(result.dates)) + '</span>' : '';
-    return '<div class="cl-report-preview"><div class="cl-report-preview-meta">' + meta + '</div>' + chart(report, result, { hidden: new Set(), preview: true }) + '</div>';
+    const series = legend && result.valid && report.type !== 'flows' ? plotRows(report, result).filter(row => !row.prior) : [];
+    const key = series.length ? `<div class="cl-report-legend">${series.map(row => `<span>${dot(row.colorIndex)} ${h(row.label)}</span>`).join('')}</div>` : '';
+    return '<div class="cl-report-preview"><div class="cl-report-preview-meta">' + meta + '</div>' + key + chart(report, result, { hidden: new Set(), preview: true }) + '</div>';
   }
 
   function delta(m, baseline, relative) {
@@ -1142,7 +1144,7 @@
     root.innerHTML = '<div class="cl-report cl-report-' + type + '"><header class="cl-report-header"><div><div class="cl-report-breadcrumb">' + button('back', '‹', 'aria-label="Back"') +
       (board ? button('board', h(board.title), 'data-board="' + h(board.id) + '"') + '<span> / </span>' : '') + '<span>' + names[type] + '</span></div><div class="cl-report-heading"><span class="cl-report-glyph" aria-hidden="true">' + icons[type] + '</span><h1>' + h(report.title) + '</h1>' + (canSave ? button('rename', '✎', 'aria-label="Rename report"') : '') + '</div></div><div class="cl-report-header-actions">' +
       button('jump-query', 'Query', 'class="cl-report-jump"') +
-      (!canSave ? '<span class="cl-report-saved">View only</span>' : draft || !saved ? '<span class="cl-report-draft">Draft</span>' : '<span class="cl-report-saved">Saved</span>') +
+      (!canSave ? '<span class="cl-report-saved">View only</span>' : draft || !saved ? '<span class="cl-report-draft">Draft</span>' : '') +
       (canSave && (draft || !saved) ? button('discard', 'Discard') : '') + button('more', '⋯', 'aria-label="Report actions"') +
       (canCreate ? button('save', !canSave ? 'Save as New' : saved && !draft && !version ? 'Saved' : 'Save', 'class="cl-report-primary" ' + (!result.valid || (saved && !draft && !version && canSave) ? 'disabled' : '')) : '') +
       '</div></header>' + versionBanner + '<div class="cl-report-work"><section class="cl-report-results" aria-label="Report results">' + dateLine + inheritedScope + narrowed +
@@ -1329,6 +1331,15 @@
       }, 'Preview');
     }
     const surface = root.firstElementChild;
+    function linkMark(event) {
+      const mark = event.target.closest('[data-mark]');
+      if (!mark || mark.contains(event.relatedTarget)) return;
+      const linked = event.type === 'pointerover' || event.type === 'focusin';
+      for (const peer of surface.querySelectorAll(`[data-mark="${CSS.escape(mark.dataset.mark)}"]`)) {
+        if (peer !== mark) peer.classList.toggle('cl-linked-mark',linked);
+      }
+    }
+    for (const name of ['pointerover','pointerout','focusin','focusout']) surface.addEventListener(name,linkMark);
     const advanced = surface.querySelector('.cl-report-details');
     if (advanced) {
       advanced.open = Boolean(ui.advanced);

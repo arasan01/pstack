@@ -6,7 +6,7 @@
   --wb-line: #c5c7c9;
   --wb-panel: #eeedef;
   --wb-input: #fbfbfc;
-  --wb-panel-dark: #6c7076;
+  --wb-panel-dark: #424c56;
   --wb-accent: #16718b;
   --wb-cyan: #69c3da;
   --wb-focus: #224b62;
@@ -15,6 +15,48 @@
   font: 12px/1.35 'Segoe UI', Arial, sans-serif;
   color: var(--wb-text);
   background: #d0d0d3;
+}
+:root[data-appearance="dark"] {
+  color-scheme: dark;
+  --wb-text: #ebedf0;
+  --wb-muted: #b9c0c8;
+  --wb-edge: #626971;
+  --wb-line: #4c525b;
+  --wb-panel: #30343a;
+  --wb-input: #21252a;
+  --wb-panel-dark: #404851;
+  --wb-accent: #87d7ee;
+  --wb-focus: #9ae1ff;
+  --wb-selected: #264d5c;
+  --wb-selected-border: #69b5ce;
+  --wb-hover: #46545f;
+  background: #1c1f23;
+
+  .wb-menubar, .wb-list-body, .wb-dialog-caption, .wb-menu { background: var(--wb-panel); }
+  .wb-workflow, .wb-browser-switch, .wb-status { background: #272c31; }
+  .wb-browser-content, .wb-graphic-body { background: var(--wb-input); }
+  .wb-job-title, .wb-status, .wb-step[aria-current=step] { color: var(--wb-text); }
+  .wb-step[aria-current=step]::before { background: var(--wb-selected); }
+  .wb-panel, .wb-menubar, .wb-status, .wb-dialog-caption,
+  .wb-status span + span, .wb-menu, .wb-dialog, .wb-fieldset { border-color: var(--wb-line); }
+  .wb-browser-switch button[aria-pressed=true] { background: var(--wb-selected); color: var(--wb-accent); }
+  .wb-button, .wb-close {
+    color: var(--wb-text);
+    background: linear-gradient(#474e56, #383d44);
+    border-color: var(--wb-edge);
+  }
+  .wb-button.wb-primary, .fp-output-modes button[aria-pressed=true] {
+    background: var(--wb-selected);
+    border-color: var(--wb-selected-border);
+  }
+  #wb-menus button:is(:hover, [aria-expanded=true]), .wb-browser-switch button:hover,
+  .wb-tree-item:not([aria-current=true]):hover, .wb-tree .wb-tree-more:hover, .wb-tree summary:hover,
+  .wb-button:enabled:hover, .wb-close:hover { background: var(--wb-hover); border-color: var(--wb-edge); }
+  .wb-error { color: #ffafa4; }
+  .fp-output-dialog button:disabled, #output-inspector button:disabled {
+    background: var(--wb-panel);
+    color: var(--wb-muted);
+  }
 }
 * { box-sizing: border-box; }
 body { margin: 0; }
@@ -36,7 +78,7 @@ button:disabled { cursor: default; }
 .wb-top { position: relative; z-index: 1; min-width: 0; }
 .wb-menubar {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 8px; min-height: 35px; padding: 1px 10px;
-  background: linear-gradient(#e5e5e8, #c9c9cd 75%, #c0c1c4); border-bottom: 1px solid #999ca0;
+  background: #f3f4f5; border-bottom: 1px solid #b3b8bc;
 }
 .wb-job-title {
   min-width: 0; margin: 0; padding-block: 4px; overflow-wrap: anywhere;
@@ -53,9 +95,9 @@ button:disabled { cursor: default; }
 
 .wb-workflow {
   display: flex; align-items: stretch; gap: clamp(8px, 2vw, 28px); margin: 5px 6px 4px;
-  min-height: 58px; background: #e5e4e7; border: 1px solid var(--wb-edge);
+  min-height: 58px; background: #e8ebee; border-block: 1px solid var(--wb-edge);
 }
-.wb-file-tools { display: flex; flex: 0 0 auto; background: #84868c; padding: 0 2px; }
+.wb-file-tools { display: flex; flex: 0 0 auto; background: #515f69; padding: 0 2px; }
 .wb-file-tools button { display: grid; justify-items: center; align-content: center; gap: 3px; min-width: 51px; min-height: 55px; color: #fff; border-inline-end-color: #a9aab0; }
 .wb-file-tools button:last-child { border-inline-end-color: transparent; }
 .wb-file-tools button:hover { background: #656870; }
@@ -75,21 +117,21 @@ button:disabled { cursor: default; }
   border: none; border-radius: 0; background: none; color: #fff; font-size: 11px; cursor: pointer;
 }
 .wb-step::before {
-  position: absolute; z-index: -1; inset: 0; content: ''; background: #787b82;
+  position: absolute; z-index: -1; inset: 0; content: ''; background: #596470;
   clip-path: polygon(0 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,0 100%,10px 50%);
   border-top: 4px solid transparent;
 }
 #wb-steps li:first-child .wb-step::before { clip-path: polygon(0 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,0 100%); }
 .wb-step[data-visited]::before { border-color: #91a6b0; }
-.wb-step:hover::before { background: #63666e; }
+.wb-step:hover::before { background: #364551; }
 .wb-step[aria-current='step'] { color: #2a343b; }
 .wb-step[aria-current='step']::before { background: #fbfbfc; border-color: var(--wb-cyan); }
 .wb-step:focus-visible { outline-offset: -5px; z-index: 2; }
 .wb-step small { position: absolute; top: 10px; right: 15px; font-size: 9px; font-variant-numeric: tabular-nums; }
 
 .wb-workspace {
-  display: grid; grid-template-columns: clamp(152px, 16vw, 224px) clamp(230px, 28vw, 420px) minmax(0, 1fr);
-  grid-template-rows: minmax(0, 1fr) minmax(94px, 21%);
+  display: grid; grid-template-columns: clamp(152px, 17vw, 236px) clamp(230px, 25vw, 356px) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) clamp(94px, 16%, 174px);
   grid-template-areas: 'browser inspector graphic' 'list list list';
   gap: 4px; min-height: 0; min-width: 0; padding: 0 6px 5px;
 }
@@ -209,8 +251,8 @@ button:disabled { cursor: default; }
   .wb-app { height: auto; min-height: 100dvh; overflow: visible; }
   .wb-workspace {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    grid-template-rows: auto minmax(325px, auto) minmax(145px, auto);
-    grid-template-areas: 'browser inspector' 'graphic graphic' 'list list';
+    grid-template-rows: minmax(358px, auto) auto minmax(145px, auto);
+    grid-template-areas: 'graphic graphic' 'browser inspector' 'list list';
   }
   .wb-browser-content { max-height: 215px; }
   .wb-inspector-body { max-height: 295px; }
@@ -220,7 +262,7 @@ button:disabled { cursor: default; }
   .wb-status { position: sticky; z-index: 1; bottom: 0; }
 }
 @media (max-width: 520px) {
-  .wb-workspace { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto minmax(325px, auto) minmax(130px, auto); grid-template-areas: 'browser' 'inspector' 'graphic' 'list'; }
+  .wb-workspace { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(clamp(410px, 53dvh, 500px), auto) auto auto minmax(130px, auto); grid-template-areas: 'graphic' 'browser' 'inspector' 'list'; }
   .wb-browser-content { max-height: 156px; }
   #job-inspector, #product-inspector { max-height: none; }
   #job-inspector .wb-fieldset { margin-bottom: 8px; }

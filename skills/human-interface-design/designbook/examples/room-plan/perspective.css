@@ -30,9 +30,11 @@
   display: grid;
   grid-template: repeat(3, 19px) / repeat(3, 19px);
   place-items: center;
-  border: 1px solid #667064;
+  border: 1px solid #ffffffeb;
   border-radius: 50%;
-  background: #edf0e9ce;
+  background: #f7faf6b8;
+  backdrop-filter: blur(14px) saturate(1.25);
+  box-shadow: 0 2px 8px #1d302b30, inset 0 -2px 5px #52676319;
   pointer-events: none;
 }
 
@@ -43,11 +45,11 @@
 .rp-view-tools::before {
   content: "";
   grid-area: 2 / 2;
-  inline-size: 7px;
-  block-size: 7px;
-  border: 1px solid #54664b;
-  border-radius: 50%;
-  background: #b4cdaa;
+  inline-size: 12px;
+  block-size: 17px;
+  background: linear-gradient(#a33325 50%,#687776 50%);
+  clip-path: polygon(50% 0,90% 50%,50% 100%,10% 50%);
+  transform: rotate(var(--view-north));
 }
 .rp-view-tools button {
   display: grid;
@@ -72,28 +74,51 @@
   inset: 7px 7px auto auto;
   max-inline-size: calc(100% - 84px);
   padding: 3px 7px;
-  border: 1px solid #a5ada9;
-  border-radius: 3px;
+  border: 1px solid #ffffffb0;
+  border-radius: 6px;
   color: #26343a;
-  background: #f6f8f6eb;
+  background: #f6f8f6cb;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 1px 5px #283f501f;
   font-size: 11px;
   font-weight: 600;
   overflow-wrap: anywhere;
   pointer-events: none;
 }
 
-.rp-view-hint {
-  position: absolute;
-  right: 7px;
-  bottom: 7px;
-  max-inline-size: calc(100% - 48px);
-  padding: 2px 5px;
-  border-radius: 3px;
-  color: #333944;
-  background: #f5f6f4e8;
-  font-size: 11px;
-  pointer-events: none;
+.rp-view-mode {
+  position:absolute;
+  inset:auto 7px 7px auto;
+  display:flex;
+  align-items:center;
+  gap:6px;
+  max-inline-size:calc(100% - 14px);
+  pointer-events:none;
+  font-size:11px;
 }
+.rp-view-hint,.rp-view-mode button {
+  color:#29323b;
+  background:#fafbf9dc;
+  backdrop-filter:blur(12px);
+  border-radius:6px;
+  padding:5px 8px;
+}
+.rp-view-mode button {
+  pointer-events:auto;
+  cursor:pointer;
+  min-height:30px;
+  border:1px solid #72849260;
+  font:inherit;
+  font-weight:600;
+  white-space:nowrap;
+}
+.rp-view-mode button[aria-pressed=true] {
+  color:#10487c;
+  background:#e5f2ffef;
+  border-color:#6a99c4;
+}
+.rp-view-mode button[aria-pressed=true]::before { content:'✓ '; }
+.rp-view-mode button:hover { border-color:#1769b5; }
 
 .rp-view-unavailable {
   position: absolute;

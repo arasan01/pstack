@@ -200,6 +200,7 @@
 .ws-search-confirm-actions button { padding: 4px 9px; border-radius: 3px; background: var(--hover); }
 .ws-search-confirm-actions button[data-confirm] { background: #176d8d; color: white; }
 .ws-search-confirm-actions button:hover { background: var(--select); }
+:root[data-appearance="light"] .ws-search-confirm-actions button[data-confirm]:hover { background: #12536b; }
 
 @media (max-width: 640px) {
   .sidebar:has(> .ws-search:not([hidden]) #ws-replace-field:not([hidden])) {

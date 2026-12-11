@@ -156,6 +156,18 @@
 [data-area="entry"] .entry-widget header h3 { margin: 0; font-size: 16px; }
 [data-area="entry"] .entry-widget header a { text-decoration: none; }
 [data-area="entry"] .entry-widget header a:hover { text-decoration: underline; }
+.entry-trend { margin-top: 12px; font-variant-numeric: tabular-nums; }
+.entry-trend summary { display: block; color: var(--link); cursor: pointer; }
+.entry-trend summary::-webkit-details-marker { display: none; }
+.entry-trend svg { display: block; width: 100%; height: 60px; background: repeating-linear-gradient(to top, #e7edf1 0 1px, transparent 1px 20px); }
+.entry-trend summary > span, .entry-trend li { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.entry-trend summary > span { padding-top: 4px; font-size: 11px; color: var(--muted); }
+.entry-trend summary > span::after { content: ""; width: 6px; height: 6px; border: solid var(--link); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); order: 1; }
+.entry-trend summary > span > span:last-child { order: 2; }
+.entry-trend[open] summary > span::after { transform: rotate(225deg); }
+.entry-trend summary:hover { color: var(--blue-dark); background: var(--wash); }
+.entry-trend ol { list-style: none; margin: 4px 0; padding: 0; font-size: 12px; }
+.entry-trend li { padding-block: 4px; border-top: 1px solid var(--line); }
 [data-area="entry"] .entry-widget small { display: block; color: var(--muted); }
 [data-area="entry"] .entry-widget-controls { display: flex; gap: 4px; }
 [data-area="entry"] .entry-widget-controls .button { min-width: 31px; min-height: 30px; padding: 4px 7px; }

@@ -522,7 +522,7 @@ window.Sprite = (() => {
     } catch {
       storage = undefined;
       state.storage = 'unavailable';
-      notify();
+      openRecent(state.recent[0].id);
       return false;
     }
     if (raw !== null) {
@@ -542,7 +542,8 @@ window.Sprite = (() => {
       }
     }
     state.storage = 'ready';
-    notify();
+    if (raw === null) openRecent(state.recent[0].id);
+    else notify();
     return true;
   }
 

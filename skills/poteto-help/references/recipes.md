@@ -41,6 +41,25 @@
 
 ## 設計と計画
 
+### 作例をもとにモックアップを作る
+
+```text
+/skill:human-interface-design 音声を聞きながら講演の文字起こしを直せるモックアップを作って。Studioの字幕編集の作例から、波形と再生位置と本文が連動する部分を使って。素材ごと ./mockup にコピーし、デスクトップのウィンドウで開けるリンクを返して。本番には触れないで。
+```
+
+作例の名前が分からなくても、残したい操作を伝えれば選べます。手元で直接試す場合は、[human-interface-design のスキルディレクトリ](../../human-interface-design/library/README.md#adapt-a-working-area)から、英語で操作を検索して、候補のコピーコマンドを実行します。
+
+```sh
+node scripts/studio-find.mjs subtitle timing
+node scripts/studio-add.mjs subtitle-fit ./mockup
+```
+
+手元の shadcn CLI を使う場合は、2行目の末尾に `--shadcn` を付けます。どちらの方法でも、素材を別にコピーする必要はありません。共有のレジストリへの送信も不要です。
+
+Studio はライトで開きます。デスクトップでは時計の横、モバイルではホームの「Edit Home」の横にある月を押すと、開いている作例もダークに切り替わります。太陽を押すとライトに戻ります。コピーした作例をウィンドウで開いた場合はタイトルバーで切り替えます。作例の HTML を直接開くと端末の設定に従います。配色を固定して比較するには、単体の URL の末尾に `?appearance=light` または `?appearance=dark` を付けます。
+
+### 設計を相談する・実装を頼む
+
 - UI設計の相談: `/skill:poteto-help OBSドックの操作が本番の音に影響するか分かりづらい。どのスキルで、どうレビューを頼めばいい？`
 - UIレビューの依頼: `/skill:human-interface-design このOBSドックをレビューして。プレビューと本番が同じマイクを使うとき、ミュートの影響先を押す前に判断できるか見て、改善案を出して。`
 - UI設計の依頼: `/skill:human-interface-design 編集中の下書きを失わずに切り替えられるインスペクタを設計して。まず操作できるHTMLプレビューを見せて。本番のUIは合意するまで変更しないで。`

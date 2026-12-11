@@ -93,7 +93,13 @@ Worksheet Graphite describes the [Cell Book example](experience/index.html) in I
 
 Use a pale ribbon and axes around the white worksheet. Keep trace arrows on the grid so users can follow them back to the source cell. Keep the workbook title and sheet tab distinct from the Name Box and Formula Bar so users can tell where they are working and which cell they selected.
 
+## Formula tracing
+
+List the saved sheet names under each recent file so the estimate is distinguishable from the new template. Route audit arrows through the unprinted margins of numbers. Keep File → Home, the editable grid, the formula and green selection. Open `experience/index.html` and trace D10 by keyboard or pointer; at 320px retain a route to off-screen inputs.
+
 ## Colors
++
++Light mode uses a white grid. Dark mode uses a graphite grid with a brighter green selection edge. Keep workbook fills, chart colors, and print previews independent of the interface so switching modes never reformats a document.
 
 `@experience/base.css` defines the chrome, ribbon, and 2px keyboard focus outline with a −2px offset. In `@experience/sheet.css`, `.ws-grid .ws-coordinate-selected` combines green fill, a bold label, and an inset rule. A focused active cell has an additional 1px dashed outline with a −4px offset. A focused formula editor uses its own 1px outline. Keyboard focus, cell selection, and cell edit must not rely on the same cue.
 
@@ -107,7 +113,7 @@ Use the 13px Segoe UI stack for chrome and the 13px Aptos stack for default work
 
 At wide widths, keep the title bar, ribbon, Name Box, Formula Bar, grid, and sheet tabs in that order. The 34px minimum formula band starts with a 92px address column. The worksheet scroll container keeps its axis row and column sticky. Keep the Formula Auditing commands above the result they describe.
 
-At 650px or less, narrow the chrome and overlay the task pane on the worksheet so the pane does not reduce the grid width. At 960px or less, let the ribbon scroll horizontally and show a sticky command jump. At worksheet widths up to 599px, use a 70px address column and a formula band at least 40px high. At 300px or less, move the Formula Bar to a second row. Keep coordinates and formulas in the grid rather than moving them into summary cards.
+At 650px or less, narrow the chrome and overlay the task pane on the worksheet so the pane does not reduce the grid width. At 960px or less, let the ribbon scroll horizontally and show a sticky command jump. At worksheet widths up to 599px, use a 70px address column and a formula band at least 40px high. At 380px or less, give the formula the full second row. Trace Links lists each address with its formatted value, including off-screen inputs.
 
 When a resize would hide the selected cell, the grid scrolls that cell back into view if it was visible before the resize. The selection and formula do not change.
 

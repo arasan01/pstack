@@ -255,8 +255,13 @@
     };
     const bar = document.createElement('div');
     bar.className = 'cue';
-    bar.append(document.createElement('span'), document.createElement('small'));
-    return {row, button, bar};
+    const footer = document.createElement('small');
+    const number = document.createTextNode('');
+    const length = document.createElement('span');
+    length.className = 'cue-duration';
+    footer.append(number, length);
+    bar.append(document.createElement('span'), footer);
+    return {row, button, bar, number, length};
   }
   function reconcileRows() {
     if (displayedCues === doc.cues) return;
@@ -291,7 +296,9 @@
       v.bar.style.left = pct(timing.in);
       v.bar.style.width = `${100 * (timing.out - timing.in) / waveView().span}%`;
       v.bar.firstElementChild.textContent = displayText(q.text);
-      v.bar.lastElementChild.textContent = `#${i + 1}  ${duration(timing.out - timing.in)}`;
+      v.number.nodeValue = `#${i + 1}`;
+      v.length.textContent = `  ${values[3]}`;
+      v.bar.title = `#${i + 1} · ${values[3]} s · ${v.bar.firstElementChild.textContent}`;
     });
   }
   function renderFrame(index = cueAt(doc.frame)) {
@@ -357,7 +364,6 @@
     }));
   }
   function renderDocument() {
-    label('documentTitle', doc.name);
     document.title = `${doc.name} — Subtitle Fit`;
     documentButtons('documents', files.documents);
     documentButtons('recent', files.recent);
@@ -736,16 +742,23 @@
     canvas.height = Math.round(height * pixelRatio);
     const context = canvas.getContext('2d');
     context.scale(pixelRatio, pixelRatio);
-    const bottom = height - 16;
+    const labels = canvas === $('audioWave');
+    const top = labels ? 22 : 0;
+    const bottom = height - (labels ? 34 : 16);
+    context.fillStyle = '#24272b';
+    context.fillRect(0, height - 16, width, 16);
+    context.save();
+    context.translate(0, top);
     const data = spectrum(media);
     const {bins, duration} = data;
     const hasWave = mode !== 'spectrogram';
-    const specTop = mode === 'both' ? Math.floor(bottom / 2) : 0;
-    const waveHeight = mode === 'both' ? specTop : bottom;
+    const plotHeight = bottom - top;
+    const specTop = mode === 'both' ? Math.floor(plotHeight / 2) : 0;
+    const waveHeight = mode === 'both' ? specTop : plotHeight;
     const middle = waveHeight / 2;
     if (mode !== 'waveform' && data.channels) {
       data.heatmap ??= SubtitleSpectrum.analyze(data.channels, data.rate);
-      SubtitleSpectrum.paint(context, data.heatmap, seconds(view.start), seconds(view.span), width, specTop, bottom - specTop);
+      SubtitleSpectrum.paint(context, data.heatmap, seconds(view.start), seconds(view.span), width, specTop, plotHeight - specTop);
     }
     if (mode === 'both') {
       context.fillStyle = '#738496';
@@ -753,7 +766,7 @@
     }
     if (hasWave && bins) {
       const ramp = context.createLinearGradient(0, 0, 0, waveHeight);
-      for (const [p, k] of [[0, '#dfad35'], [.37, '#9d8b29'], [.50, '#397231'], [.64, '#8e7a29'], [1, '#d9a339']]) ramp.addColorStop(p, k);
+      for (const [p, k] of [[0, '#ffdc97'], [.5, '#b99760'], [1, '#ffdc97']]) ramp.addColorStop(p, k);
       context.fillStyle = ramp;
       for (let x = 0; x < width; x++) {
         const offset = seconds(view.start + x * view.span / width) / duration;
@@ -765,14 +778,16 @@
         context.fillRect(x, middle - h, 1, Math.max(1, h * 2));
       }
     } else if (hasWave && media?.silent) {
-      context.fillStyle = '#397231';
+      context.fillStyle = '#b99760';
       context.fillRect(0, middle, width, 1);
     }
+    context.restore();
     const step = Math.max(1, Math.ceil(seconds(view.span) / Math.max(1, width / 38)));
     for (let s = Math.ceil(seconds(view.start) / step) * step; s < seconds(view.start + view.span); s += step) {
       const x = (s * fps - view.start) / view.span * width;
       context.fillStyle = '#b7c2af32';
-      context.fillRect(x, 0, 1, bottom + 3);
+      context.fillRect(x, top, 1, plotHeight);
+      context.fillRect(x, height - 16, 1, 6);
       context.fillStyle = '#dadad2';
       context.font = '10px system-ui';
       context.fillText(s, x + 2, height - 3);

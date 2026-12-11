@@ -156,13 +156,16 @@
     const node = document.activeElement;
     if (!actionable(node)) return false;
     const press = {node, key, held: false};
+    node.setAttribute('data-selecting', '');
     press.timer = setTimeout(() => { press.held = hold(node); }, holdDelay);
     selected = press;
     return true;
   }
 
   function cancelSelect() {
-    if (selected) clearTimeout(selected.timer);
+    if (!selected) return;
+    clearTimeout(selected.timer);
+    selected.node.removeAttribute('data-selecting');
     selected = undefined;
   }
 

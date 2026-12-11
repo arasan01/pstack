@@ -1,9 +1,28 @@
+:root[data-appearance="dark"], :root:not([data-appearance]) { color-scheme: dark; }
 :root {
-  color-scheme: dark;
   font: 12px/1.25 Arial, Helvetica, sans-serif;
   color: #dedede;
   background: #111;
   --booth-focus: #8fcaff;
+}
+:root[data-appearance="light"] {
+  color-scheme: light;
+  --booth-metal: linear-gradient(#d5d6d6, #bfc1c2 48%, #a8abae);
+  --booth-ink: #1e2227;
+  --booth-dim: #383f45;
+  --booth-seam: #696e71;
+  --booth-focus: #003d68;
+  color: var(--booth-ink);
+  background: #a6aaad;
+
+  .booth-header, .booth-footer, #booth-about-dialog {
+    color: var(--booth-ink);
+    background: var(--booth-metal);
+    border-color: var(--booth-seam);
+  }
+  #booth-storage, #booth-local-audio { color: #6a3704; }
+  #booth-about-dialog button { color: #eee; }
+  .booth-tools, .booth-readouts, #booth-about-dialog button { --booth-focus: #fff0a4; color-scheme: dark; }
 }
 * { box-sizing: border-box; }
 body { margin: 0; }

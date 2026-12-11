@@ -52,6 +52,7 @@ function studioHomeLayout({ apps, icon, open, showEdit }) {
     tile.className = 'home-tile';
     tile.dataset.homeApp = id;
     tile.dataset.app = id;
+    tile.title = app.name;
     const label = document.createElement('span');
     label.className = 'home-tile-label';
     label.textContent = app.name;
@@ -115,7 +116,7 @@ function studioHomeLayout({ apps, icon, open, showEdit }) {
     editButton.hidden = true;
     for (const tile of tiles.values()) tile.setAttribute('aria-pressed', 'false');
     showEdit(true);
-    (tiles.get(id) ?? document.querySelector('#save-home')).focus({ preventScroll: true });
+    if (!focusTile(id)) document.querySelector('#save-home').focus({ preventScroll: true });
     status.textContent = 'Editing Home. Changes are saved only with Done.';
     return true;
   }
@@ -252,13 +253,14 @@ function studioHomeLayout({ apps, icon, open, showEdit }) {
   });
   home.addEventListener('keydown', (event) => {
     const tile = tileAt(event.target);
-    if (!draft || !tile || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (!tile || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     const direction = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[event.key];
     if (!direction) return;
     event.preventDefault();
     const [x, y] = direction;
     const inDock = tile.parentElement === dock;
-    const list = inDock ? draft.dock : draft.grid;
+    const layout = draft ?? saved;
+    const list = inDock ? layout.dock : layout.grid;
     const index = list.indexOf(tile.dataset.homeApp);
     const columns = inDock ? list.length : Number(getComputedStyle(grid).getPropertyValue('--home-columns'));
     const column = index % columns;
@@ -268,10 +270,10 @@ function studioHomeLayout({ apps, icon, open, showEdit }) {
       if (column + x >= 0 && column + x < columns) target = list[next];
     } else if (next < 0 && inDock) {
       const gridColumns = Number(getComputedStyle(grid).getPropertyValue('--home-columns'));
-      const lastRow = Math.floor((draft.grid.length - 1) / gridColumns) * gridColumns;
-      target = draft.grid[Math.min(lastRow + column, draft.grid.length - 1)];
+      const lastRow = Math.floor((layout.grid.length - 1) / gridColumns) * gridColumns;
+      target = layout.grid[Math.min(lastRow + column, layout.grid.length - 1)];
     } else if (next >= list.length && !inDock) {
-      target = draft.dock[Math.min(column, draft.dock.length - 1)];
+      target = layout.dock[Math.min(column, layout.dock.length - 1)];
     } else target = list[next];
     focusTile(target);
   });
@@ -365,7 +367,7 @@ function studioHomeLayout({ apps, icon, open, showEdit }) {
     if (target) placeAt(from, target);
     else if (dragging) {
       status.textContent = 'Move cancelled. App kept its spot.';
-      move.tile.focus({ preventScroll: true });
+      focusTile(from);
     }
   }
   window.addEventListener('pointerup', (event) => release(event));
