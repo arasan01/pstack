@@ -2,6 +2,11 @@
 
 This file is the release changelog, with one `## <version> - <title>` entry per release, newest first.
 
+## 0.11.7 - run statechart model checks with everystate
+
+- `statechart` uses everystate 0.4.8 for TLA+ model checking and diagram generation without a Java runtime. Set `EVERYSTATE` to use an existing executable, or let mise install the pinned release on supported macOS and Linux platforms.
+- All 33 existing model diagrams and reports match the recorded TLC results. CI runs everystate directly to cross-check verdicts.
+
 ## 0.11.6 - fix extension-free OMP packaging
 
 - Remove the stale extension entry point left by 0.11.5. OMP discovers the packaged skills without the retired extension.
