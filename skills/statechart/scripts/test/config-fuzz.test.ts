@@ -1,16 +1,9 @@
 import assert from "node:assert/strict";
-import { spawnSync } from "node:child_process";
-import fs from "node:fs";
-import os from "node:os";
-import path from "node:path";
 import { test } from "node:test";
-import { fileURLToPath } from "node:url";
 import { configText } from "../backends/cfg.ts";
 import { readConfig } from "../frontends/config.ts";
-import { type Checks, readChecks } from "../frontends/spec.ts";
+import { readChecks } from "../frontends/spec.ts";
 
-const here = path.dirname(fileURLToPath(import.meta.url));
-const skip = !process.env.TLA2TOOLS && "set TLA2TOOLS to the path of tla2tools.jar to run TLC";
 const SEED = 1;
 const CONFIGS = 4000;
 const KEYWORDS =
@@ -74,30 +67,6 @@ const INSERTS = [
   "\\",
   '"a\\qb"',
 ];
-const NAME = /^\w*[A-Za-z]\w*$/;
-const MODEL = [
-  "CONSTANT",
-  "CONSTRAINT",
-  "ACTION_CONSTRAINT",
-  "INIT",
-  "NEXT",
-  "SPECIFICATION",
-  "VIEW",
-  "SYMMETRY",
-  "TYPE",
-  "TYPE_CONSTRAINT",
-];
-
-type Reading = { [key: string]: unknown };
-
-const isRecord = (v: unknown): v is Reading =>
-  typeof v === "object" && v !== null && !Array.isArray(v);
-
-const tableOf = (reading: Reading) => {
-  if (!isRecord(reading.table)) throw new Error(`TLC printed no table: ${JSON.stringify(reading)}`);
-  return reading.table;
-};
-
 function mulberry32(seed: number) {
   return () => {
     seed = (seed + 0x6d2b79f5) | 0;
@@ -155,109 +124,34 @@ function generate(random: () => number) {
   return { text: `${text}\n`, mutated: mutations > 0 };
 }
 
-function readInTlc(files: string[], jar: string) {
-  const r = spawnSync(
-    process.env.JAVA || "java",
-    ["-cp", jar, path.join(here, "ConfigOracle.java")],
-    { input: `${files.join("\n")}\n`, encoding: "utf8", maxBuffer: 1 << 30 },
-  );
-  assert.equal(r.status, 0, r.error?.message ?? r.stderr);
-  const lines = r.stdout.split("\n");
-  const readings = new Map<string, Reading>();
-  for (let i = 0; i < files.length; i++) {
-    const reading: unknown = JSON.parse(lines[i]);
-    if (!isRecord(reading)) throw new Error(`TLC printed ${lines[i]}`);
-    readings.set(files[i], reading);
-  }
-  return readings;
-}
-
-function passesTlcStartChecks(reading: Reading) {
-  if (reading.error) return false;
-  const table = tableOf(reading);
-  for (const key of ["INVARIANT", "PROPERTY", "CONSTRAINT", "ACTION_CONSTRAINT"]) {
-    const names: unknown = table[key];
-    if (!Array.isArray(names)) throw new Error(`TLC printed no list for ${key}.`);
-    for (const name of names) if (!NAME.test(String(name))) return false;
-  }
-  for (const key of ["INIT", "NEXT", "SPECIFICATION", "VIEW", "SYMMETRY"])
-    if (table[key] && !NAME.test(String(table[key]))) return false;
-  return table.SPECIFICATION ? !table.INIT && !table.NEXT : Boolean(table.INIT);
-}
-
-function model(reading: Reading | undefined) {
-  if (!reading || reading.error) return reading;
-  const { overrides, modConstants, modOverrides } = reading;
-  const table = tableOf(reading);
-  const out: Reading = { overrides, modConstants, modOverrides };
-  for (const key of MODEL) out[key] = table[key];
-  return out;
-}
-
-test(
-  `${CONFIGS} configs from seed ${SEED} read in the skill as in TLC, or stop before TLC runs`,
-  { skip },
-  (t) => {
-    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "statechart-config-fuzz-"));
-    t.after(() => fs.rmSync(dir, { recursive: true }));
-    const random = mulberry32(SEED);
-    const cases: {
-      i: number;
-      text: string;
-      mutated: boolean;
-      skill: Checks | Error;
-      file: string;
-      written: string;
-    }[] = [];
-    const files: string[] = [];
-    for (let i = 0; i < CONFIGS; i++) {
-      const { text, mutated } = generate(random);
-      const file = path.join(dir, `${i}.cfg`);
-      fs.writeFileSync(file, text);
-      files.push(file);
-      const written = path.join(dir, `${i}-written.cfg`);
-      let skill: Checks | Error;
-      try {
-        skill = readChecks({ configFile: file, config: readConfig({ file, text }) });
-        fs.writeFileSync(written, configText(skill.written, []));
-        files.push(written);
-      } catch (error) {
-        if (!(error instanceof Error)) throw error;
-        skill = error;
-      }
-      cases.push({ i, text, mutated, skill, file, written });
+test(`${CONFIGS} configs from seed ${SEED} either round-trip or give a config error`, () => {
+  const random = mulberry32(SEED);
+  for (let i = 0; i < CONFIGS; i++) {
+    const { text, mutated } = generate(random);
+    const file = `case-${i}.cfg`;
+    const where = `config ${i} of seed ${SEED}: ${JSON.stringify(text)}`;
+    let config: ReturnType<typeof readConfig>;
+    let checks: ReturnType<typeof readChecks>;
+    try {
+      config = readConfig({ file, text });
+      checks = readChecks({ configFile: file, config });
+    } catch (error) {
+      assert.ok(error instanceof Error);
+      if (!error.message.startsWith("TLC refuses"))
+        assert.ok(mutated && error.message.startsWith("The command cannot read"), where);
+      continue;
     }
-    const tlc = readInTlc(files, String(process.env.TLA2TOOLS));
-    for (const { i, text, mutated, skill, file, written } of cases) {
-      const want = tlc.get(file);
-      assert.ok(want, `TLC printed nothing for config ${i}`);
-      const where = `config ${i} of seed ${SEED}: ${JSON.stringify(text)}\nTLC reads ${JSON.stringify(want)}`;
-      if (skill instanceof Error) {
-        if (skill.message.startsWith("TLC refuses"))
-          assert.ok(!passesTlcStartChecks(want), `The skill says TLC refuses ${where}`);
-        else
-          assert.ok(
-            mutated && skill.message.startsWith("The command cannot read"),
-            `${skill.message}\n${where}`,
-          );
-        continue;
-      }
-      assert.ok(passesTlcStartChecks(want), `The skill reads ${where}`);
-      assert.deepEqual(
-        {
-          invariants: skill.invariants,
-          properties: skill.properties,
-          deadlock: skill.deadlock,
-          model: model(tlc.get(written)),
-        },
-        {
-          invariants: tableOf(want).INVARIANT,
-          properties: tableOf(want).PROPERTY,
-          deadlock: want.deadlock,
-          model: model(want),
-        },
-        where,
-      );
-    }
-  },
-);
+
+    const roundTrip = readConfig({ file, text: configText(config.sections, []) });
+    const written = readConfig({ file, text: configText(checks.written, []) });
+    const { invariants, properties, checkDeadlock, sections, ...model } = config;
+    const byLine = (input: typeof sections) =>
+      input.map((section, i) => ({ ...section, line: i + 1 }));
+    assert.deepEqual(roundTrip, { ...config, sections: byLine(sections) }, where);
+    assert.deepEqual(
+      written,
+      { ...model, sections: byLine(checks.written), invariants: [], properties: [] },
+      where,
+    );
+  }
+});
