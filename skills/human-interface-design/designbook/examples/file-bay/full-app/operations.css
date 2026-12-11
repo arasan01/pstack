@@ -105,3 +105,19 @@
   .fb-operation-dialog button, .fb-operation-dialog :is(input:not([type='checkbox']), select) { min-height: 36px; }
   .fb-operation-tag { min-height: 38px; }
 }
+
+:root[data-appearance="dark"] {
+  .fb-operation-dialog, .fb-operation-notice {
+    background: var(--finder-sheet);
+    border-color: var(--finder-edge);
+    box-shadow: 0 14px 42px #0006;
+  }
+  .fb-operation-dialog :is(input:not([type='checkbox']), select) {
+    background: var(--finder-surface);
+    border-color: var(--finder-edge);
+  }
+  .fb-operation-dialog button:not(.primary) { background: var(--finder-control); border-color: var(--finder-edge); }
+  .fb-operation-dialog button:not(.primary):hover { background: #565964; }
+  .fb-operation-buttons .destructive, .fb-operation-dialog .fb-operation-error { color: var(--finder-error); }
+  .fb-operation-dialog .fb-operation-buttons button.destructive:hover { background: #572e37; }
+}

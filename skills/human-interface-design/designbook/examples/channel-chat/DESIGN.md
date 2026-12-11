@@ -1,7 +1,7 @@
 ---
 version: alpha
 name: Night Relay
-description: Layered dark conversation panes with separate cues for navigation, unread work, and live voice.
+description: Layered conversation panes with separate cues for navigation, unread work, and live voice.
 colors:
   primary: '#5865f2'
   on-primary: '#ffffff'
@@ -40,7 +40,7 @@ typography:
 rounded:
   navigation-row: 5px
   icon-control: 6px
-  composer: 8px
+  composer: 13px
   inbox: 9px
   server: 14px
 spacing:
@@ -91,13 +91,19 @@ components:
 
 ## Overview
 
-[Channel Chat](experience/index.html) models voice and screen sharing with local samples. In the Interface Studio Launcher, choose **Chat App**. This specification covers the default dark appearance.
+[Channel Chat](experience/index.html) models voice and screen sharing with local samples. In the Interface Studio Launcher, choose **Chat App**. The chat follows Pearl’s appearance by default. In **Appearance**, choose a fixed theme or sync with the computer to override Pearl. Choose **Pearl** to follow it again.
 
 Use the server rail to choose a community and the channel list to choose a room. The room and each thread have separate composers. The account panel continues to show an active voice connection after you switch to text. Open Inbox to review unread conversations and mentions without changing the active conversation. Inbox does not indicate a voice connection.
 
+## Room and thread drafts
+
+Keep the channel tree, unread boundary, and separate room and thread drafts in `experience/chat.js` and `experience/chat.css`. At 390 px, return from the thread to the channel with Back.
+
+Link the channel mention to the proof in **press-room**. Check access before showing the image. Compare each thread's latest reply before opening the discussion. Mark unsent drafts in navigation, separate from mentions. Use the composer edge to show which destination has keyboard focus.
+
 ## Colors
 
-In `@experience/chat.css`, the server rail is darkest, the channel list is lighter, and the reading pane is lighter still. Use the lighter `--raised` and `--composer` fills for controls. Reserve pale text for reading and for active or unread destinations. Use less contrast for timestamps than for message text, but keep both readable. `@experience/preferences.css` defines alternate light and dark settings, higher contrast, and density overrides. The default values above do not describe those modes.
+The tokens above describe Dark. In both appearances the server rail is darkest and the reading pane is lightest. In Light, gray controls and dark text stand out against white messages. Keep timestamps quieter than messages and unread channels stronger than their neighbors. The voice stage and shared images keep their own colors. `@experience/preferences.css` also defines Ash, Onyx, higher contrast, and density overrides.
 
 `.rail-button.selected::before` has a long marker. `.rail-button.unread::before` has a short one. The selected `.location` has a fill, while `.location.unread` uses a small left marker and stronger text. Red supports counts and the timeline's unread boundary, not selection. The text label and connection icon in `#voice-status` use green. An inset 2px `#aeb7ff` outline identifies keyboard focus in chat. Voice controls use `#aeb9ff` instead. Both outlines differ from the `#ffffff13` pane and composer borders.
 
@@ -117,7 +123,7 @@ Adjacent panes use fill and fine borders rather than stacked shadows. `.inbox`, 
 
 ## Shapes
 
-Server targets are 44px square with 14px corners. The channel row uses 5px corners, the icon target 6px, and the composer 8px. The message avatar is 40px wide and 34px in the compact timeline. Keep the short unread marker, long server-selection marker, and numeric badge distinguishable by shape and position.
+Server targets are 44px square with 14px corners. The channel row uses 5px corners, the icon target 6px, and the composer 13px. The message avatar is 40px wide and 34px in the compact timeline. Keep the short unread marker, long server-selection marker, and numeric badge distinguishable by shape and position.
 
 ## Motion & Micro-interaction
 

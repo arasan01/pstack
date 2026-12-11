@@ -14,6 +14,41 @@
   --focus: #176f9b;
 }
 
+:root[data-appearance="dark"] {
+  color-scheme: dark;
+  --ink: #ecf0f1;
+  --muted: #b1bec1;
+  --header: #172e32;
+  --toolbar: #262d30;
+  --line: #394347;
+  --surface: #1d2325;
+  --control: #2c3437;
+  --control-line: #576367;
+  --hover: #354043;
+  --selected: #424f52;
+  --changed: #1e4143;
+  --accent-ink: #83d9d9;
+  --focus: #79cfff;
+  --error: #ffa89c;
+  color: var(--ink);
+  background: var(--surface);
+
+  .cm-button:not(.cm-primary) { background: var(--control); border-color: var(--control-line); color: var(--ink); }
+  .cm-button:not(.cm-primary):not(:disabled):hover { background: var(--hover); }
+  :is(input, textarea)::placeholder { color: var(--muted); }
+  #cm-dialog, .cm-list-content th { background: var(--surface); color: var(--ink); }
+  #cm-dialog, .cm-collection-actions, .cm-list-content :is(th, td), .cm-list-footer, .cm-members label { border-color: var(--line); }
+  .cm-collection-nav button:hover, .cm-list-content tbody tr:hover { background: var(--hover); }
+  .cm-collection-nav button[aria-current], .cm-list-content tbody tr.is-selected { background: var(--selected); }
+  .cm-filter-fields, .cm-batch, .cm-exposure, .cm-report-thumb { background: var(--toolbar); border-color: var(--line); }
+  .cm-filter-fields select, .cm-dialog-fields :is(input:not([type="checkbox"]), textarea, select) {
+    background: var(--control);
+    border-color: var(--control-line);
+  }
+  .cm-report-thumb, .cm-draft-label { color: var(--muted); }
+  .cm-form-error { color: var(--error); }
+}
+
 *, *::before, *::after { box-sizing: border-box; }
 body { min-width: 0; margin: 0; height: 100vh; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
 button, input, textarea, select { color: inherit; font: inherit; }

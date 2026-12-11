@@ -1,3 +1,27 @@
+:root[data-appearance="light"] {
+  .lib-browser, .lib-rack, .lib-sample, .lib-sample-settings {
+    --lib-dim: var(--muted);
+    background: var(--panel);
+    color: var(--ink);
+  }
+  .lib-browser-cap, .lib-rack-tools, .lib-sample-info { background: var(--metal); }
+  .lib-browser-cap button, .lib-browser-tree .lib-tree-row, .lib-tree-arrow,
+  .lib-tree-row .lib-icon, .lib-level-label, .lib-level-value, .lib-sample-kind,
+  .lib-rack-empty, .lib-rack-footer { color: var(--ink); }
+  .lib-tree-row .lib-icon-audio, .lib-sample-info > .lib-icon, .lib-rack-pattern { color: #7c3e0b; }
+  .lib-browser-tree .lib-tree-row:is(:hover, [aria-current=true]) { color: #fff; }
+  .lib-tree-row:is(:hover, [aria-current=true]) :is(.lib-icon, .lib-tree-arrow) { color: inherit; }
+  .lib-browser-details, .lib-browser-search, .lib-rack-bank, .lib-rack-tools button,
+  .lib-sample button:not(.lib-key-white), .lib-rack-drop .lib-rack-footer {
+    color: #edf4f6;
+    --lib-dim: #bdcbd1;
+  }
+  .lib-rack-tools button[aria-pressed=true] { color: var(--lib-orange); }
+  .lib-rack-track-label { color: #10191d; }
+  .lib-rack-footer button { color: #edf4f6; }
+  .lib-browser-tree :focus-visible, .lib-browser-cap :focus-visible,
+  .lib-level:has(input:focus-visible) .lib-knob { outline-color: var(--focus); }
+}
 .lib-browser, .lib-rack, .lib-sample {
   --lib-panel: #49555d;
   --lib-cap: #48545c;

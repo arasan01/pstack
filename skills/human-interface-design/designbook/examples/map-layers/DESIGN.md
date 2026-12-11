@@ -28,7 +28,7 @@ typography:
     fontSize: 12px
 rounded:
   narrow-sheet: 6px
-  historic-grip: 2px
+  historic-grip: 8px
 spacing:
   edge: 16px
   narrow-edge: 10px
@@ -52,6 +52,12 @@ components:
     backgroundColor: '{colors.spreading}'
 ---
 
+## Source comparison
+
+Identify each source on its own side of the moving cut. Give the river crossings, piers and district names enough contrast to orient a reader before zooming. Let floating tools diffuse map detail without tinting the paper.
+
+In `full-app/index.html` preserve the shared camera, layer order, bookmarks and reversible keyboard or pointer reveal. Check both endpoints and the narrow 320 px reader. Source names must not intercept panning.
+
 ## Overview
 
 [Map Layers](full-app/index.html) lets readers inspect published maps without editing them. Readers can compare the same crossing in two sources or identify the access route for a named feature. The fictional Greywater map and data are local.
@@ -59,6 +65,8 @@ components:
 The historical publication compares a paper survey with a night map. The flood publication pairs a modern map with independently ordered blue inundation layers. The thematic publication opens with a legend and no swipe. Give each publication its own controls so readers can tell which publication and source they are inspecting.
 
 ## Colors
++
++Use pale glass in light mode and charcoal glass in dark mode for tools, panels, and credits. Keep each map, its legend swatches, and the paired historic and modern labels in their source colors.
 
 Align the warm paper survey and the dark modern map to the same geographic coordinates. In the modern flood publication, use olive for land and teal for water. In the thematic publication, use green for **Controlled** and amber for **Spreading**, with names and matching legend swatches. Reserve these colors for the map and its categories rather than the default window widgets. See `themes`, `categories`, and `layers` in [the atlas](full-app/atlas.js).
 
@@ -82,7 +90,7 @@ Place reader controls over a single map. An anchored popup has a small tail poin
 
 ## Shapes
 
-Show a 2 px divider and a 32 px grip within a 48 px pointer target. The dark historical grip has 2 px corners and parallel marks. The light grip is circular, with a direction glyph. Keyboard focus adds a 2 px `#191919` band and a 2 px white band inside the grip. The inner white band remains distinct on the night map, and the dark band remains distinct against the paper survey. In forced colors, use a 2 px inset `Highlight` outline. See the [reveal styles](../../../library/spatial/comparison-reveal.css).
+Show a 2 px divider and a 32 px grip within a 48 px pointer target. The dark historical grip has 8 px corners and parallel marks. The light grip is circular, with a direction glyph. Keyboard focus adds a 2 px `#191919` band and a 2 px white band inside the grip. The inner white band remains distinct on the night map, and the dark band remains distinct against the paper survey. In forced colors, use a 2 px inset `Highlight` outline. See the [reveal styles](../../../library/spatial/comparison-reveal.css).
 
 At either end of the divider's travel, keep the focus ring inside the 32 px grip. The ring must not change the divider position or the pointer target.
 

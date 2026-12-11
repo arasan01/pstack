@@ -11,9 +11,9 @@ colors:
   command-blue: '#164f84'
   focus: '#005dba'
   teal: '#007b7d'
-  view-center: '#15999b'
-  view-edge: '#006d71'
-  view-label: '#004d50'
+  view-center: '#188f93'
+  view-edge: '#095e68'
+  view-label: '#052e39b8'
   contact-light: '#e9fff9'
   contact-edge: '#185b6b'
   active-feature: '#fff450'
@@ -47,9 +47,11 @@ components:
 
 In [Gauge Bench](experience/index.html), a programmer works with prepared contact samples. The part, routine, and report show which feature each contact belongs to. The workspace does not connect to a coordinate measuring machine.
 
-Use pale panels with gray dividers and steel-blue commands. Keep the teal graphic display distinct from the controls so the part and its contact markers are easy to locate.
+Use pale steel panels in light mode and charcoal panels with lighter blue commands in dark mode. Keep the teal graphic display, contact markers, deviation scale and white report paper unchanged so measurements look the same in either mode.
 
 **Workflow reference.** [Hexagon PC-DMIS CAD++](https://docs.hexagonmi.com/pcdmis/2023.2/en/helpcenter/mergedProjects/core/01_intro_topics/Comparison_of_Offline_and_Online_Modes.htm) is the reference for offline programming.
+
+Fit the part to its projected extents. Let the operator pick a callout as well as a bore. Keep the leader clear of labels and other leaders. If there is no room for a callout, the target selector still reaches the same feature. Orbit changes the projection, not the feature selection. After a run, plot the signed deviation against the programmed limits. Keep the zero mark fixed even for asymmetric limits.
 
 ## Colors
 

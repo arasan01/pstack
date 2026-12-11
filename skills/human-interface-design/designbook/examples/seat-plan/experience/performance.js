@@ -121,18 +121,23 @@ window.createPerformanceWorkspace = function createPerformanceWorkspace(root, bo
     const film = /movie|film/i.test(genre);
     const orchestral = /orchestral|piano/i.test(genre) && !film;
     const prefix = `sp-p-art-${e(instance)}-${variant}`;
-    const title = orchestral ? (variant ? 'Piano and concert lights' : 'Concert poster with a conductor and sweeping gold lines') : film ? 'Film reel beneath a marquee' : 'An illuminated concert hall';
-    const ink = orchestral ? ['#14100e','#4b251c','#d8ae6b'] : film ? ['#121829','#344568','#f6cf89'] : ['#191818','#623730','#dda579'];
+    const title = orchestral ? (variant ? 'Piano and concert lights' : 'A gold moon above a rising piano keyboard') : film ? 'Film reel beneath a marquee' : 'A river of strings in the evening sun';
+    const ink = orchestral ? ['#091524','#2e4866','#f7cd86'] : film ? ['#121829','#344568','#f6cf89'] : ['#82342c','#e77a47','#ffdd9d'];
     let subject;
     if (orchestral && !variant) {
-      subject = `<g fill="none" stroke="${ink[2]}" opacity=".7">${Array.from({length:12},(_,i)=>`<path d="M ${30+i*20} 510 Q ${95+i*14} ${55+i*10}, 690 ${90+i*20}" stroke-width="${i % 4 === 0 ? 2 : 1}"/>`).join('')}</g>
-      <path d="M344 440c40-112 58-167 105-169l53 5c64 19 72 75 83 164z" fill="#1a1518" stroke="#a37753" stroke-width="2"/>
-      <path d="M427 200c-2-35 22-60 54-59 40 1 57 31 52 70l-31 62-43-3-27-41z" fill="#b17a56"/>
-      <path d="M427 211c-9-26-4-60 29-73 32-14 59-4 75 12l10 15-35-9-29 18-22-5-15 39z" fill="#262031"/>
-      <path d="M460 274l22 51 28-49 22 164h-92z" fill="#d2ac8a" opacity=".8"/><path d="M480 312l11 15-9 101-13 4 3-104z" fill="#64242b"/>
-      <path d="M409 339q-20-43-68-39l-43 38m221 10 51-52" fill="none" stroke="#392832" stroke-width="28" stroke-linecap="round"/>
-      <path d="M325 317l-8 15m237-23 17-14" stroke="#bb825b" stroke-width="14" stroke-linecap="round"/>
-      <path d="M311 332L153 281" stroke="#f4cea0" stroke-width="3"/>`;
+      const keys = Array.from({length:19},(_,i)=>{
+        const a=i*3.55-57;
+        return `<g transform="rotate(${a} 97 -35)">
+          <path d="M84 365h26l5 181H79z" fill="#ffead1" stroke="#0e1926" stroke-width="2"/>
+          ${[0,1,3,4,5].includes(i%7)?'<path d="M103 365h15l5 111h-18z" fill="#101c29"/>':''}</g>`;
+      }).join('');
+      subject = `<g fill="#ffe9bd">${Array.from({length:68},(_,i)=>`<circle cx="${(i*199)%705+8}" cy="${(i*i*71)%470+21}" r="${i%5===0?1.8:1}"/>`).join('')}</g>
+        <circle cx="498" cy="172" r="109" fill="#f7cd86"/>
+        <g stroke="#f7cd86" fill="none">${[115,124,145,181].map(r=>`<circle cx="498" cy="172" r="${r}" opacity=".45"/>`).join('')}</g>
+        <path d="M0 335Q167 168 336 289T720 199V540H0Z" fill="#26425a"/>
+        <path d="M0 289Q188 386 349 274T720 302V540H0Z" fill="#132739"/>
+        <g fill="none" stroke="#efac62">${Array.from({length:17},(_,i)=>`<path d="M-20 ${240+i*8}Q170 ${485+i*7} 423 ${306+i*5}T785 ${210+i*14}" opacity="${.35+i*.03}" stroke-width="${i%5?1:2}"/>`).join('')}</g>
+        <g transform="translate(20 0)">${keys}</g>`;
     } else if (orchestral) {
       subject = `<path d="M120 310h440v32H120z M155 342v72m362-72v72" stroke="#a67258" stroke-width="8" fill="#1e181e"/>
       <path d="M120 308Q188 91 500 129l62 180z" fill="#1a1416" stroke="#d8ae6b" stroke-width="3"/>
@@ -140,13 +145,16 @@ window.createPerformanceWorkspace = function createPerformanceWorkspace(root, bo
     } else if (film) {
       subject = `<g fill="#e5b86f" transform="translate(392 239)"><circle r="131" fill="#221d2a" stroke="#e5b86f" stroke-width="5"/>${Array.from({length:6},(_,i)=>`<ellipse rx="25" ry="35" cy="-78" transform="rotate(${i*60})"/>`).join('')}<circle r="16"/></g><path d="M396 370q66 59 214 26t178-20" fill="none" stroke="#e5b86f" stroke-width="12" stroke-dasharray="20 8"/>`;
     } else {
-      subject = `<g fill="none" stroke="#bd745a">${Array.from({length:13},(_,i)=>`<path d="M ${-200+i*37} 470 L 360 ${24+i*14} L ${920-i*37} 470" stroke-width="5" opacity="${.25+i*.035}"/>`).join('')}</g><path d="M270 470V270a90 105 0 01180 0v200z" fill="#201b21" stroke="#e3a763" stroke-width="5"/><path d="M341 470V310a19 29 0 0138 0v160z" fill="#e7aa68" opacity=".7"/>`;
+      subject = `<circle cx="240" cy="243" r="160" fill="#ffcc8c"/>
+        <path d="M0 296Q204 362 441 216T720 139V540H0Z" fill="#632f39"/>
+        <path d="M0 212Q202 275 351 346T720 266V540H0Z" fill="#282b39"/>
+        <g fill="none" stroke="#fed9ab">${Array.from({length:40},(_,i)=>`<path d="M-20 ${155+i*9} C161 ${500+i*2} 420 ${95+i*12} 758 ${242+i*9}" stroke-width="${i%5?1:3}" opacity="${.97-i*.015}"/>`).join('')}</g>`;
     }
     return `<svg class="sp-p-art" viewBox="0 0 720 540" role="img" aria-label="${title}"><defs>
       <radialGradient id="${prefix}"><stop stop-color="${ink[1]}"/><stop offset="1" stop-color="${ink[0]}"/></radialGradient>
       <pattern id="${prefix}-texture" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 1h4m-2 4h4" stroke="#e7bc99" opacity=".06"/></pattern></defs>
-      <path d="M0 0h720v540H0z" fill="url(#${prefix})"/><path d="M0 0h720v540H0z" fill="url(#${prefix}-texture)"/>
-      <path d="M27 26h666v488H27z" fill="none" stroke="${ink[2]}" opacity=".35"/>${subject}</svg>`;
+      <path d="M0 0h720v540H0z" fill="url(#${prefix})"/>${subject}
+      <path d="M0 0h720v540H0z" fill="url(#${prefix}-texture)"/></svg>`;
   }
 
   function listing(row, byDay) {
@@ -170,7 +178,7 @@ window.createPerformanceWorkspace = function createPerformanceWorkspace(root, bo
     const seen = new Set();
     const rows = byDay ? results : results.filter(({event}) => !seen.has(event.id) && seen.add(event.id));
     const filterCount = Object.values(filters).flat().length;
-    return `<div class="sp-p-calendar">${breadcrumb('')}
+    return `<div class="sp-p-calendar">${localBack.length || returnToWorkspace ? breadcrumb('') : ''}
       <header class="sp-p-calendar-header"><div>${heading('Calendar')}<p class="sp-p-rehearsal">Sample dates and availability. No live bookings.</p></div>
         <div class="sp-p-selects">
           <select aria-label="By program or date" data-focus-key="calendar-layout" data-perf-field="layout"><option value="program">View by program</option><option value="date" ${byDay ? 'selected' : ''}>View by date</option></select>

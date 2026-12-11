@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <script src="../../studio/app-appearance.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tile Course — ViSoft Premium 2026 workspace study</title>
   <link rel="stylesheet" href="workspace.css">
@@ -34,7 +35,9 @@
       <button id="undo" type="button" class="tool-icon" aria-label="Undo" title="Undo (Ctrl+Z)" disabled><svg aria-hidden="true"><use href="#undo-icon"/></svg></button>
       <button id="redo" type="button" class="tool-icon" aria-label="Redo" title="Redo (Ctrl+Y)" disabled><svg aria-hidden="true"><use href="#redo-icon"/></svg></button>
     </div>
-    <button id="study-info" type="button" class="study-info" aria-haspopup="dialog">About study</button>
+    <button id="study-info" type="button" class="study-info" aria-haspopup="dialog" title="About study" aria-label="About study">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v.5" stroke-width="2"/></svg>
+    </button>
   </header>
   <main class="main">
     <nav class="module-tabs" aria-label="Work areas">
@@ -119,6 +122,31 @@
           </form>
         </section>
         <div id="region-tools">
+          <div class="region-actions" id="region-actions" hidden>
+            <button type="button" id="modify" class="panel-action" aria-pressed="false"><svg aria-hidden="true"><use href="#point-icon"/></svg>Move starting point</button>
+            <button type="button" id="optimize-open" class="panel-action">Optimize Tiling…</button>
+          </div>
+          <form id="origin-editor" hidden>
+            <fieldset>
+              <legend id="origin-heading">Floor 1 · Starting point preview</legend>
+              <div class="coordinates">
+                <label>X <input id="x" type="text" inputmode="decimal" autocomplete="off" aria-describedby="input-error"><span>cm</span></label>
+                <label>Y <input id="y" type="text" inputmode="decimal" autocomplete="off" aria-describedby="input-error"><span>cm</span></label>
+              </div>
+              <p id="input-error" class="field-message" hidden>Enter X and Y within the L-shaped Floor 1.</p>
+              <div class="form-actions"><button type="button" id="cancel">Cancel</button><button type="submit" id="apply" disabled>Apply</button></div>
+            </fieldset>
+          </form>
+          <section id="measurements" aria-labelledby="measure-title" hidden>
+            <h2 id="measure-title">Tile cuts <span id="measurement-mode">Current</span></h2>
+            <div id="cut-strip" aria-hidden="true"><span class="full"></span><span class="cut"></span><span class="critical"></span></div>
+            <div id="piece-counts">
+              <span><b id="whole-count"></b> whole</span>
+              <span><b id="cut-count"></b> cut</span>
+              <span><b id="critical-count"></b> critical &lt; 15 cm</span>
+            </div>
+            <table><thead><tr><th id="cut-surface" scope="col">Floor edge</th><th scope="col">Min. cut</th></tr></thead><tbody id="cuts"></tbody></table>
+          </section>
           <div class="region-type"><svg aria-hidden="true"><use href="#shape-icon"/></svg><span id="region-kind">Floor region</span></div>
           <section class="properties region-properties" aria-labelledby="region-properties">
             <h1 id="region-properties">Region Properties</h1>
@@ -152,27 +180,6 @@
             <p id="shape-state" class="minor" role="status"></p>
             <div class="form-actions"><button id="cancel-region" type="button">Cancel</button><button id="apply-region" type="submit">Apply region</button></div>
           </form>
-          <div class="region-actions" id="region-actions" hidden>
-            <button type="button" id="modify" class="panel-action" aria-pressed="false"><svg aria-hidden="true"><use href="#point-icon"/></svg>Move starting point</button>
-            <button type="button" id="optimize-open" class="panel-action">Optimize Tiling…</button>
-          </div>
-          <form id="origin-editor" hidden>
-            <fieldset>
-              <legend id="origin-heading">Floor 1 · Starting point preview</legend>
-              <div class="coordinates">
-                <label>X <input id="x" type="text" inputmode="decimal" autocomplete="off" aria-describedby="input-error"><span>cm</span></label>
-                <label>Y <input id="y" type="text" inputmode="decimal" autocomplete="off" aria-describedby="input-error"><span>cm</span></label>
-              </div>
-              <p id="input-error" class="field-message" hidden>Enter X and Y within the L-shaped Floor 1.</p>
-              <div class="form-actions"><button type="button" id="cancel">Cancel</button><button type="submit" id="apply" disabled>OK</button></div>
-            </fieldset>
-          </form>
-          <section id="measurements" aria-labelledby="measure-title" hidden>
-            <h2 id="measure-title">Tile cuts <span id="measurement-mode">Current</span></h2>
-            <p class="cut-key"><span class="key-sample full"></span>Whole <span class="key-sample cut"></span>Cut <span class="key-sample critical"></span>Critical &lt; 15 cm</p>
-            <p id="piece-counts" class="cut-key"></p>
-            <table><thead><tr><th id="cut-surface" scope="col">Floor edge</th><th scope="col">Min. cut</th></tr></thead><tbody id="cuts"></tbody></table>
-          </section>
         </div>
         <section id="tile-fast" hidden aria-labelledby="tile-fast-tab"></section>
         <section id="tile-borders" hidden aria-labelledby="tile-borders-tab"></section>

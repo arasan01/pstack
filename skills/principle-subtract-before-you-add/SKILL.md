@@ -6,11 +6,8 @@ hide: true
 
 # Subtract Before You Add
 
-Remove unnecessary complexity before building on the existing design. Keep simplifying as you work. Leave the design simpler and more capable without expanding its interface.
+Remove complexity that the change makes obsolete. Start with independent removals. If a caller still needs the old path, migrate that caller and remove the path in the same change.
 
-- Finish removals before adding new code.
-- Cut down to what you need before polishing it.
-- Design for observed usage, not speculative edge cases.
-- Do not add validators, parsers, or guards beyond what the spec demands.
-- Remove redundant instructions and excessive templates from prompts.
-- Delete a reference that adds no new information rather than leaving a stub.
+- Before adding a guard, check what the boundary already guarantees. Delete duplicate checks, not the only validation of untrusted data.
+- Before expanding an interface, check whether the existing contract covers the required use.
+- In prompts, remove repeated instructions and templates that do not affect a decision. Delete empty references rather than leaving stubs.

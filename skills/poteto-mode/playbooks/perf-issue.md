@@ -17,8 +17,7 @@
 3. Plan the fix from the trace. If it crosses a function boundary, use **architect** first. Assign implementation under native delegation rules. Review the diff independently of its author and capture a post-fix trace.
    Apply the **sequence-verifiable-units** principle skill, verifying each attempt before trying the next.
 4. Parse and compare the artifacts with tools for their format, per `playbooks/trace-forensics.md`. Use JSON-to-sqlite conversion only when a structured export fits. "Inconclusive" or wrong-surface is not a pass. Flag it.
-5. Cite the measurement in the PR.
-6. Run **Opening a PR**.
+5. If a PR is authorized, follow [Opening a PR](opening-a-pr.md) and cite the measurement.
 
 For sustained improvement against a metric rather than a one-off fix, use the Hillclimb playbook (`playbooks/hillclimb.md`).
 

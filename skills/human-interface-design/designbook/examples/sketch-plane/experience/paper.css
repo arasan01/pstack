@@ -1,3 +1,14 @@
+:root[data-appearance="light"] {
+  .sp-layout-bar { background:var(--panel); border-color:var(--line); color:#304254; }
+  .sp-layout-readout > * + *,.sp-setting-groups fieldset { border-color:var(--line); }
+  .sp-layout-readout strong,.sp-setting-groups legend,.sp-settings-preview { color:#162839; }
+  .sp-setting-summary dt,.sp-scale-note,.sp-viewport-size,.sp-setting-caption,.sp-preview-info { color:#394f63; }
+  .sp-clip-warning { color:#8c470a; }
+  #workspace-dialog .sp-primary { background:var(--active); border-color:#6086a8; }
+  #workspace-dialog .sp-primary:hover { background:#a7c9e7; }
+  #workspace-dialog .sp-dialog-close:hover { background:#a42b38; color:white; }
+}
+
 #paper {
   display: flex;
   flex-direction: column;

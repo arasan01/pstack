@@ -317,15 +317,17 @@
       let books=model.library();
       if(!all) books=tab==='Pinned'?books.filter(book=>book.pinned):books.slice(0,prefs.recent);
       const q=lower(query);
-      if(q) books=books.filter(book=>lower(`${book.title} Cell Book workspace`).includes(q));
+      if(q) books=books.filter(book=>lower(`${book.title} ${book.sheetNames.join(' ')} Cell Book workspace`).includes(q));
       if(!books.length) return el('p','doc-muted',q?'No workbooks match your search.':tab==='Pinned'&&!all?'No pinned workbooks. Pin one from Recent.':'No recent workbooks.');
       const heading=el('div','doc-list-head',el('span','','Name'),el('span','',books.every(b=>b.modifiedAt)?'Date modified':'Last opened'));
       target.append(heading);
       for(const book of books) {
         const title=el('span','doc-file-name',book.title);title.title=book.title;
         const openButton=button('',()=>open(book.id),{className:'doc-file-open'});
-        openButton.append(el('span','doc-xls','X'),el('span','doc-file-text',title,el('small','','Cell Book workspace')));
+        const sheets=book.sheetNames.join(' · ');
+        openButton.append(el('span','doc-xls','X'),el('span','doc-file-text',title,el('small','',sheets)));
         openButton.setAttribute('aria-label',`Open ${book.title}, Cell Book workspace`);
+        openButton.setAttribute('aria-description',sheets);
         const pin=button('',()=>{
           if(model.pin(book.id)===false) {say('The pin could not be saved.');return;}
           const pinned=model.library().find(item=>item.id===book.id).pinned;
@@ -348,7 +350,7 @@
       const current=filters[section];
       const items=el('div','doc-list-items');
       const update=()=>items.replaceChildren(libraryList(section,{all}));
-      const filter=search('Search workbooks',current.query,value=>{current.query=value;update();});
+      const filter=search('Search workbooks and sheets',current.query,value=>{current.query=value;update();});
       const navigation=el('div','doc-subnav');navigation.setAttribute('role','group');navigation.setAttribute('aria-label','Workbook lists');
       if(!all) {
         for(const name of ['Recent','Pinned','Shared with Me']) {
@@ -751,7 +753,7 @@
       },{glyph:'Menu',className:'doc-nav-toggle',title:'File destinations'});
       menu.setAttribute('aria-controls',navigation.id);menu.setAttribute('aria-expanded','false');
       const backButton=button('',back,{glyph:'Back',className:'doc-back',title:'Back to workbook'});
-      title.append(el('span','doc-location-compact',page),menu);
+      title.append(menu);
       if(!started) title.prepend(backButton);
       const pages={Home:home,New:newPage,Open:openPage,Info:info,'Save As':savePage,Print:printPage,Share:sharePage,Export:exportPage};
       body.append(...pages[page]());

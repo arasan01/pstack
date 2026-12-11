@@ -1,58 +1,57 @@
 ---
 name: make-pr-easy-to-review
-description: Prepare PRs for review by cleaning noisy history, improving PR descriptions, and adding reviewer guidance without changing code behavior. Use for "make this easy to review", "tidy this PR", "clean up commits", or "annotate the diff".
+description: "Draft or revise a PR title and description from the diff, guide a reviewer through a change, or organize commits without changing behavior. Use for /skill:make-pr-easy-to-review, PR descriptions, review notes, or history cleanup."
 ---
 
-# Make PR Easy to Review
+# Make a PR easy to review
 
-Help the reviewer understand why the PR exists, where to start, and what could go wrong. By default, preserve code behavior.
+Write for the teammate deciding whether to merge. What problem can they recognize, what changes for them, and which assumption is worth checking?
 
-## Workflow
+## Establish the facts
 
-1. Identify the target PR from the URL the user supplied or from the current branch.
-2. Inspect the commits, diff size, changed paths, generated files, and PR description.
-3. Look for commits that obscure the change, a stale description, unrelated changes, mechanical edits mixed with logic changes, missing tests, or no clear place to start the review.
-4. Propose a plan before rewriting history or force-pushing.
-5. Make safe changes, then verify that the tree or diff still matches the intended code.
+- For an existing PR, resolve the supplied URL or current branch. Read its actual base and head, description, linked issue, and relevant discussion. For a draft without a PR, use the intended base and the changes the user wants included. Never require a push to draft text.
+- Read the diff against that base, not a list of commit subjects. For a stack, explain this branch's change relative to its parent. Separate generated output from its source. Check the affected caller and the evidence for the result.
+- Take intent from the request, issue, or author. Take behavior from the diff. Take verification from actual results for this revision. If they disagree, flag the discrepancy rather than inventing a rationale. Preserve author context that the diff cannot explain.
 
-## History Cleanup
+## Write the title and body
 
-Only rewrite history when the user asks for it or agrees to the plan. Before rewriting:
+Follow the repository's language, template, and title convention. Keep required fields, issue links, closing keywords, attribution, and checkboxes accurate. Otherwise, use a short title naming the outcome. Prefer "Keep unsaved filters when switching tabs" to "Improve filter state management".
 
-```bash
-gh pr view <PR> --json title,headRefName,baseRefName,state,commits
-git fetch origin <headRefName> <baseRefName>
-ORIGINAL_TREE=$(git rev-parse origin/<headRefName>^{tree})
-```
+Lead with the concrete situation that motivated the change. Explain the difference the reader will observe and the mechanism only where it explains that difference. For a refactor, identify what stays the same and what is now easier to change. For a documentation edit, name the decision or instruction that was wrong. Do not invent a user incident.
 
-Group commits by dependency order where it makes sense:
+A small fix can fit in a paragraph and a verification sentence. Add headings only where a reviewer needs to find a separate decision. Do not repeat the title as a summary, narrate the implementation, inventory files, or add empty risk and scope sections.
 
-1. Schema or storage changes, or generated API definitions.
-2. Core logic.
-3. Wiring and integration.
-4. UI or other user-visible behavior.
-5. Tests.
+For example, given a verified fix for a stale response:
 
-After rewriting, verify that the tree still contains the same content:
+> **Keep the selected invoice open when requests finish out of order**
+>
+> Opening B while A was still loading could leave B selected but show A's total. The details pane now ignores responses for an invoice that is no longer selected.
+>
+> I delayed A's response until after B loaded. B's number and total stayed visible.
 
-```bash
-echo "Original tree: $ORIGINAL_TREE"
-echo "Current tree:  $(git rev-parse HEAD^{tree})"
-git diff origin/<headRefName> --stat
-```
+For a larger change, show where the important decision lives and why to inspect it first. For example, "Start with `decodeRecord`: old writers omit `currency`. The reader must accept those records before the new writer rolls out." Include compatibility, deployment order, rollback limits, and rejected alternatives only when they affect the decision. If the PR mixes independent changes that notes cannot clarify, suggest a split.
 
-Do not push if the tree changed unintentionally.
+State what was exercised and the result. Give a reproducible command or short scenario. Distinguish local results from CI, and tests from an end-to-end run. Name missing or failed checks and what remains uncertain. For performance, give comparable before and after values with units. For UI changes, describe the action and visible result at the relevant size. Link supporting captures only if sharing is permitted and reviewers can access them. Never paste private paths, agent transcripts, or raw logs.
 
-## Reviewer Guidance
+Use `skill:technical-writing` and `skill:unslop`. Write directly in the project's language. Do not translate English section names into a checklist. Remove any sentence that could describe an unrelated PR unchanged.
 
-When code behavior must stay the same, prefer changes to the PR description and review notes:
+## Deliver only what was requested
 
-- Follow the shared [Opening a PR description policy](../poteto-mode/playbooks/opening-a-pr.md). Explain the intent, changed behavior, checks you ran, and any material risks or rollout instructions. Omit empty sections and the agent's step-by-step log.
-- Separate core changes from generated or mechanical changes only when that gives the reviewer a useful entry point.
-- Link issue trackers, dashboards, or design docs only when they explain a decision or provide relevant evidence the reviewer can access.
+- **Draft or critique:** Return the requested text or findings. If asked for only the body, omit the title and commentary. Do not publish, annotate the diff, change code, or rewrite history.
+- **Update an existing PR:** Follow [Update without losing another author's work](#update-without-losing-another-authors-work). Return the URL and any unresolved discrepancy.
+- **Review notes:** Point to the decision and the concrete failure a reviewer should look for. Post comments only when requested. Do not repeat the body on individual lines.
+- **Open a new PR:** Return the prepared title and body to the calling [Opening a PR](../poteto-mode/playbooks/opening-a-pr.md) workflow. The caller handles publication.
 
-## Guardrails
+## Update without losing another author's work
 
-- Never hide meaningful behavior changes in a cleanup.
-- Do not bypass hooks unless the user explicitly asks.
-- If notes cannot make a large PR practical to review, recommend splitting the PR.
+1. Compare the current base and head revisions and requested fields with the version you drafted against. If the diff changed, refresh the claims and verification. Merge intervening edits without dropping another author's context.
+2. Write only the requested fields. Use a conditional update against the version you read when supported. A head SHA alone cannot protect edits to the description. If someone is editing concurrently and the tool cannot guard the write, coordinate first or return the revised draft and conflict without publishing.
+3. On a rejected update, reconcile against the latest version rather than retrying the old payload. Read back the published fields and both revisions. If they changed again, report what is live and what still needs reconciliation.
+
+## History cleanup
+
+Only rewrite commits when the user requests it or approves a specific plan. Explain the grouping and any required push before rewriting. Confirm the intended repository, branch, base, and exact head, especially for forks. Preserve unrelated work and use an isolated checkout if needed.
+
+Record the original tip and its tree ID with `git rev-parse <original-tip>^{tree}`. Group by reviewable behavior and dependencies. Keep a change with its tests. Separate mechanical moves from logic when that makes the logic easier to inspect. Do not bypass hooks.
+
+Compare `git rev-parse HEAD^{tree}` with the recorded tree ID and check the complete diff against the unchanged base. Stop on any content difference or unexpected head movement. A matching tree proves content identity, not permission to push. A force-push requires separate authorization and a lease against the verified remote tip.

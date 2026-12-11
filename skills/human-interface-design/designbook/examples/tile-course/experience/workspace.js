@@ -29,8 +29,8 @@
   const bookmarks = new Map(), floorCache = new Map(), wallCache = new Map();
   const usedRegionIds = new Set();
   let project = ProjectWorkspace.fresh('Entry vestibule');
-  let workspace = 'project', tool = 'region', view = 'three', lastPlan = 'floor';
-  let pose = fittedPose(project), selection = null, selectionEnabled = true, addingRegion = false;
+  let workspace = 'tile', tool = 'region', view = 'three', lastPlan = 'floor';
+  let pose = fittedPose(project), selection = floor, selectionEnabled = true, addingRegion = false;
   let frame = 0, size, camera, cameraPose, sceneState, sceneModel;
   let cutModel, pickerKey;
   let needsStudioConnect = false, hostState;
@@ -38,9 +38,8 @@
   function fittedPose(doc, projection = firstPose.projection) {
     const { width, depth } = Floor.room(doc);
     const fitted = { ...firstPose, projection };
-    if (width === Floor.width && depth === Floor.depth) return fitted;
-    fitted.target = [201 + (width - Floor.width) / 2, 47, 151 + (depth - Floor.depth) / 2];
-    fitted.distance = 680 * Math.max(1, width / Floor.width, depth / Floor.depth);
+    fitted.target = [width / 2, Floor.roomHeight(doc) * 0.36, depth / 2];
+    fitted.distance = Math.max(840, width * 2, depth * 2.4, Floor.roomHeight(doc) * 3);
     return fitted;
   }
 
@@ -355,7 +354,7 @@
     $('view-hint').textContent = editing
       ? `Pick on ${labelFor(selection)} · Click to set · Shift-drag to orbit · Esc to cancel`
       : selectionEnabled ? `Drag to orbit · ${selection ? `${labelFor(selection)} selected` : 'Click a visible floor region or wall to select'}` : 'Drag to orbit · Surface picking off';
-    $('snap-status').textContent = editing ? `${Floor.snapStep} cm study snap · cm` : 'cm';
+    $('snap-status').textContent = editing ? `Snap ${Floor.snapStep} cm` : 'cm';
     $('selection').setAttribute('aria-pressed', selectionEnabled);
     $('tile-tab').toggleAttribute('data-draft', tileHasDraft());
   }
@@ -540,10 +539,13 @@
     if (hasTiling && layers.cuts) {
       $('cut-surface').textContent = wall && !region ? 'Wall edge' : 'Floor edge';
       $('measurement-mode').textContent = originDraft || shapeDraft ? (candidate || shape?.doc ? 'Preview · not saved' : 'Current · invalid preview') : 'Current';
-      const { whole, cut, critical } = model.counts;
-      $('piece-counts').textContent = `${whole} whole · ${cut} cut · ${critical} critical`;
       if (model !== cutModel) {
         cutModel = model;
+        const { whole, cut, critical } = model.counts;
+        $('whole-count').textContent = whole;
+        $('cut-count').textContent = cut;
+        $('critical-count').textContent = critical;
+        $('cut-strip').style.gridTemplateColumns = `${whole}fr ${cut}fr ${critical}fr`;
         const tbody = $('cuts');
         tbody.replaceChildren();
         for (const { name, width } of model.cuts) {

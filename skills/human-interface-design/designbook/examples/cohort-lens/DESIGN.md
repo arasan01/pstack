@@ -101,7 +101,13 @@ Violet Evidence describes the [Cohort Lens example](experience/index.html) in In
 
 A product analyst checks whether equal conversion rates represent comparable samples. Give chart and table one flat reading area. Use the Query pane for the conversion window, breakdown, and event order. Keep the counts close enough to the rates that a percentage is never the only evidence.
 
+## Report navigation
+
+Recent and pinned reports show live previews from the boards. Keep the chart and table on one plane and align a series across them on inspection. Keep project scope, saved queries, Board navigation and separate denominators. From `experience/index.html`, open First purchase by keyboard or pointer and compare Email with Organic, including at 320px.
+
 ## Colors
++
++Light mode uses white reports and pale navigation. Dark mode uses graphite surfaces and lighter violet text for active controls. Keep series colors, heat scales, and recorded storefronts unchanged so switching modes does not change the comparison.
 
 `@experience/base.css` assigns violet to primary actions, active controls, and the normal 2px keyboard outline. A rule, not a shadow, separates the white results area from the muted navigation. `@experience/reports.css` adds a violet inset rule and fill to the active mark in the table. SVG marks use a 2.5px stroke for hover or selection and a 3.5px stroke for keyboard focus. When a series is hidden, the legend strikes through its name and dims its dot.
 
@@ -123,7 +129,7 @@ Keep `.cl-report-plot`, `.cl-report-evidence`, and `.cl-report-query` flat and s
 
 ## Shapes
 
-Use 6px corners for controls, 7px corners for chart and table frames, and 3px corners on bar ends and ordered-event badges. Legend dots are 8px circles. Keep the result cells in one ruled table rather than splitting cohorts into cards.
+Use 6px corners for controls and 3px corners on bar ends and ordered-event badges. Legend dots are 8px circles. A single horizontal rule separates the chart from the result table. Hovering or focusing a mark outlines its counterpart without selecting it.
 
 ## Motion & Micro-interaction
 

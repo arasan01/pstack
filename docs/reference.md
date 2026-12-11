@@ -1,6 +1,6 @@
 # pstack reference
 
-Start with the [README](../README.md) for installation and your first task.
+Start with [poteto-help](../skills/poteto-help/SKILL.md) for [installation and updates](../skills/poteto-help/references/setup.md) and [your first request](../skills/poteto-help/references/recipes.md#最初の相談と作業依頼).
 
 ## Slash commands
 
@@ -18,16 +18,17 @@ Find each skill's instructions in the [skills tree](../skills/).
 | `/skill:ketchup-video` | explain this chat's changes in a short silent subtitled video with decisions in text |
 | `/skill:how` | explain the current system or draw a source-grounded pre-change sketch of the feature, state owners and target region |
 | `/skill:why` | explain the reasons for a change from commits, PR discussions, and other sources when the record is thin |
-| `/skill:architect` | reuse the current-system sketch, compare two structural designs, and use an arena for large or contested choices |
+| `/skill:architect` | design caller interfaces and state ownership, comparing alternatives where the choice is open |
 | `/skill:arena` | run independent candidates, synthesize the best parts, and use a cross-judge only when a different model family is confirmed |
 | `/skill:interrogate` | challenge a change with execution-backed findings and report blocked serious risks separately |
 | `/skill:better-days` | run without arguments to review recent work and propose local skill updates; explicitly request upstream to include a version bump and PR |
 | `/skill:correct` | find the mistakes agents keep repeating in a repo and make each one impossible, enforced at the highest level that works |
+| [`/skill:no-prose`](../skills/no-prose/SKILL.md) | audit agent instructions, replace enforceable rules with checks, and compare full, domain-only, and minimal instructions in a [blinded evaluation](../skills/poteto-mode/playbooks/eval.md) |
 | `/skill:tdd` | fix a bug by writing the failing test first, then the fix |
 | `/skill:benchmark-checklist` | vet a measured speedup or regression (limiter, tuning, errors, repeat runs, end-to-end relevance) before you report or act on it |
 | `/skill:typescript-best-practices` | ground type-system discipline in TypeScript syntax |
-| `/skill:teach` | explain a subsystem plainly by composing how + why |
-| `/skill:swarm` | fan out N parallel workers across slices or races, then return one aggregated report |
+| `/skill:teach` | explain a concrete case and what changes when one condition differs |
+| `/skill:swarm` | check independent targets or run a race, accounting for failed or missing results |
 | `/skill:technical-writing` | write docs, RFCs, readmes, PR descriptions, and commit messages to one layered standard |
 | `/skill:bro` | restate the last message in plain human language, no jargon |
 | `/skill:figure-it-out` | design a rigorous, auditable playbook for a task no bundled playbook fits |
@@ -46,7 +47,7 @@ Find each skill's instructions in the [skills tree](../skills/).
 | [`/skill:human-interface-design`](../skills/human-interface-design/SKILL.md) | design or review app UI across mobile, desktop, web, OBS, and DAW plugins |
 | `/skill:babysit` | monitor an open PR, fix CI/comments, keep it merge-ready |
 | `/skill:nuclear-code-quality-review` | extremely strict maintainability audit |
-| `/skill:make-pr-easy-to-review` | clean noisy history and improve PR description before review |
+| `/skill:make-pr-easy-to-review` | draft or revise a PR description from the diff, suggest where to start reviewing, or organize commits on request |
 | `/skill:fix-ci` | find failing PR checks, inspect logs, apply focused fixes |
 | `/skill:fix-merge-conflicts` | non-interactively resolve merge conflicts, validate, finalize |
 | `/skill:get-pr-comments` | fetch and summarize review comments from the active PR |
@@ -56,10 +57,9 @@ Find each skill's instructions in the [skills tree](../skills/).
 
 pstack installs as a canonical OMP package at the repository root:
 - **Skills (`skills/`)**: Discovered natively by OMP. Skills contain procedural guidance and playbooks.
-- **Specialist agents (`agents/`)**: `architect.md` delegates source-grounded design through the architecture skill with native `@slow` selection; `comment-sicko.md` supplies the comment-audit specialist. Project and user agent definitions take native precedence.
+- **Specialist agents (`agents/`)**: [architect](../agents/architect.md) uses the architecture skill and lists its native model preferences. [comment-sicko](../agents/comment-sicko.md) audits comments. Project and user agent definitions take native precedence.
 - **Rules (`rules/`)**: See [default session rules](#default-session-rules) and [additional review criteria](#additional-review-criteria).
 - **Model roles and execution**: Native `modelRoles`, `task.agentModelOverrides`, permissions, delegation, reasoning, fallback, and session lifecycle remain authoritative. pstack does not maintain a second runtime or parallel model sheet.
-- **Advisor example (`advisors/scope-completion/WATCHDOG.yml`)**: The opt-in Scope & Completion Guardian checks for unfinished, actionable work at the main agent's final yield. OMP discovers rosters from user and project locations, not installed packages. See [advisor setup](#scope-and-completion-advisor).
 - **Shared workflow guidance**: `skill:poteto-mode` owns scope, stopping and evidence instructions. Playbook delegates read its [worker brief](../skills/poteto-mode/worker.md). Native settings and the accepted brief determine agents, models and permissions.
 
 ## Default session rules
@@ -80,23 +80,9 @@ To disable this addition, add `nuclear-review` to `ttsr.disabledRules` in the de
 
 See [verification](verification.md#check-changed-skill-behavior) for the loading and isolation checks. Prompt inspection proves rule delivery, not that a model followed the rubric or found every issue.
 
-## Scope and completion advisor
-
-The [Scope & Completion Guardian roster](../advisors/scope-completion/WATCHDOG.yml) reviews each final yield of the main agent. It sends one `concern` only when the transcript shows an unmet requirement and the agent can take the next step without new input or permission. The advisor stays silent when the task is complete, the stop is intentional, or the agent must wait. Its name is `pstack-scope-completion` to avoid replacing an existing default advisor.
-
-OMP does not discover `WATCHDOG.yml` inside installed packages. Installing pstack does not register or enable this advisor. Follow the [Advisor setup guide](advisor-setup.md) to add it or update an existing entry in its original roster.
-
-Check all discovered user and project rosters before adding it. Advisors merge by slug, not by field; a more-specific entry replaces an entry with the same slug. A new roster replaces the implicit default advisor. Explicitly named advisors with other slugs remain and can increase review usage and cost.
-
-The entry sets `reviewMode: agent-end` and `reviewInterval: 1`. OMP captures intermediate tool rounds for the final review but does not review them separately. `syncBacklog: 1` waits up to 30 seconds at a scheduled boundary; a late note can still arrive. This cadence comes from the roster, not the global `advisor.reviewMode`.
-
-The entry grants only `advise` and omits primary reasoning from the input. The omitted model resolves through the native `advisor` role. `advisor.continueSeverity` defaults to `concern`, so an accepted note can resume the agent if OMP allows it. Deliberate interruption, plan mode, and cooldown can prevent automatic continuation. pstack does not change those settings.
-
-Advisor notes do not replace required independent review or grant permission to narrow acceptance criteria. See [OMP's Advisor guide](https://github.com/can1357/oh-my-pi/blob/v19.4.0/docs/advisor-watchdog.md) for discovery, model resolution, and delivery.
-
 ## Configuration and dependencies
 
-[The arasan01 OMP base configuration](../config.yml) sets `personality: none` so pstack supplies the working policy. Installing pstack does not apply the file. Use the [README setup prompt](../README.md#omp-自身にセットアップと更新を依頼する) to apply it to the target profile. Set up provider credentials and any `WATCHDOG.yml` rosters separately. Verify model availability with `omp models --json`. The base configuration enables automatic updates for OMP and installed marketplace plugins.
+[The arasan01 OMP base configuration](../config.yml) sets `personality: none` so pstack supplies the working policy. Installing pstack does not apply the file. The [full setup prompt](../skills/poteto-help/references/setup.md#omp-に環境全体のセットアップと更新を依頼する) covers replacing the target profile's configuration. Set up provider credentials separately. Verify model availability with `omp models --json`. The base configuration enables automatic updates for OMP and installed marketplace plugins.
 
 Install dependencies for the workflows you use:
 
@@ -117,7 +103,6 @@ VERSION                      Canonical version file
 skills/                      Shared skills, principles, playbooks, and scripts
 agents/                      Semantic specialist agent definitions
 rules/                       Always-on and agent-scoped prompt guidance
-advisors/                    Opt-in native WATCHDOG roster examples
 tools/                       Package validator and verification smoke runners
 tests/                       Unit, invariant, and validation test suites
 docs/                        Documentation and verification guidance

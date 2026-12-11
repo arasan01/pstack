@@ -102,7 +102,6 @@ a { color: inherit; }
 .task::before { content: ''; width: 7px; height: 7px; border-radius: 50%; border: 1px solid var(--quiet); background: var(--quiet); }
 .task[aria-pressed="true"]::before { background: var(--mark); border-color: var(--mark); }
 .task[data-minimized]::before { background: transparent; }
-.desk-name { flex: none; padding: 0 3px 0 10px; color: var(--quiet); font-size: 11px; font-weight: 650; letter-spacing: .04em; }
 
 #desktop {
   position: relative;

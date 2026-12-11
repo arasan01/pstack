@@ -3,6 +3,9 @@ const get = id => document.getElementById(id);
 const original = get('original');
 const adjusted = get('adjusted');
 const histogram = get('hist');
+const probe = get('pixel-probe');
+const sampleBefore = get('sample-before');
+const sampleAfter = get('sample-after');
 const viewport = get('viewport');
 const picture = get('picture');
 const divider = get('divider');
@@ -49,7 +52,7 @@ const toLinear = Array.from({ length: 256 }, (_, index) => {
   const value = index / 255;
   return value <= .04045 ? value / 12.92 : ((value + .055) / 1.055) ** 2.4;
 });
-const histColors = ['#be7c7d', '#89a477', '#7d9ab0'];
+const histColors = ['#ed8681', '#8bca9c', '#7eade8'];
 const bins = histColors.map(() => new Uint32Array(96));
 const tone = new Float32Array(256);
 
@@ -78,7 +81,7 @@ function drawHistogram() {
     ctx.stroke();
     ctx.lineTo(width, height);
     ctx.closePath();
-    ctx.fillStyle = `${histColors[index]}24`;
+    ctx.fillStyle = `${histColors[index]}38`;
     ctx.fill();
   }
 }
@@ -259,11 +262,47 @@ function recolorPixels(data, { source, target, width, softness }) {
   }
 }
 
-function colorAt(x, y, settings) {
-  const { data, width, height } = colorInput;
+function pixelOffset(x, y, {width, height}) {
   const column = clamp(Math.floor((x - offsetX) / scale), 0, width - 1);
   const row = clamp(Math.floor((y - offsetY) / scale), 0, height - 1);
-  const index = (row * width + column) * 4;
+  return (row * width + column) * 4;
+}
+
+function showSample(label, data, index) {
+  const rgb = `${data[index]} ${data[index + 1]} ${data[index + 2]}`;
+  if (label.textContent === rgb) return;
+  label.textContent = rgb;
+  label.style.setProperty('--sample', `rgb(${rgb})`);
+}
+
+function samplePair(x, y) {
+  if (!source || !scale || divider.hidden) {
+    probe.hidden = true;
+    return;
+  }
+  const index = pixelOffset(x, y, source);
+  probe.hidden = !source.data[index + 3] || !result.data[index + 3];
+  if (probe.hidden) return;
+  showSample(sampleBefore, source.data, index);
+  showSample(sampleAfter, result.data, index);
+}
+
+function sampleDivider() {
+  samplePair(Math.min(viewport.clientWidth, drawWidth) * view.split, Math.min(viewport.clientHeight, drawHeight) / 2);
+}
+
+picture.addEventListener('pointermove', event => {
+  if (divider.hidden || event.buttons || divider.contains(event.target)) return;
+  const bounds = picture.getBoundingClientRect();
+  samplePair(event.clientX - bounds.left, event.clientY - bounds.top);
+});
+picture.addEventListener('pointerleave', sampleDivider);
+divider.addEventListener('pointerenter', sampleDivider);
+divider.addEventListener('focus', sampleDivider);
+
+function colorAt(x, y, settings) {
+  const { data } = colorInput;
+  const index = pixelOffset(x, y, colorInput);
   if (!data[index + 3]) return null;
   adjustPixels(data.subarray(index, index + 4), pixelSample, settings);
   const [r, g, b] = pixelSample;
@@ -346,6 +385,7 @@ function updateClip() {
   picture.style.setProperty('--hid-compare-start', `${Math.max(0, boundary)}px`);
   picture.style.setProperty('--hid-compare-end', `${Math.max(0, drawWidth - boundary)}px`);
   picture.dataset.comparison = view.comparing ? view.mode : 'after';
+  sampleDivider();
   if (!geometry) return;
   const layout = { left: offsetX, top: offsetY, width: drawWidth, height: drawHeight };
   layersController.layout?.(layout);
@@ -1441,7 +1481,7 @@ async function select(next) {
     state = { past: [], future: [] };
     states.set(next, state);
   }
-  view = next ? next.view ??= { ...emptyView } : { ...emptyView };
+  view = next ? next.view ??= { ...emptyView, comparing: Boolean(next.initialExposure) } : { ...emptyView };
   zoomControl.value = view.zoom;
   if (next && image && imageSrc === next.shot.src) {
     get('image-plane').setAttribute('aria-label', next.shot.alt || next.shot.title);

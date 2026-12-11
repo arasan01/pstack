@@ -1,11 +1,11 @@
 ---
 name: create-verification-skill
-description: "Generate a project-local verification skill that drives your app the way a user does — any language, framework, or platform. Use for /create-verification-skill, \"make a control skill for this repo\", \"make a driver skill for this repo\", or when a project has no scripted way to prove UI/CLI/service behavior."
+description: "Create a project-local driver for real UI, CLI, service, or library behavior. Use for /skill:create-verification-skill, requests for a control or driver skill, or a project with no scripted way to exercise the product. Use /skill:maintain-verification-skill to audit an existing feature map."
 ---
 
 # Create a verification skill
 
-Generate a project-local `verify` skill that exercises the changed product through its real user or consumer entry points and captures evidence. Write the skill to `.omp/skills/verify/` or `.agents/skills/verify/`. In a monorepo, put it in the touched package directory. Write for the next agent, who may not know the project or how to run it.
+Write a `verify` skill that another agent can run without knowing the project. Follow the project's convention for `.omp/skills/verify/` or `.agents/skills/verify/`. In a monorepo, work in the affected package. Reuse an existing driver. If the target already has a skill with a feature map, use `/skill:maintain-verification-skill` instead of replacing it.
 
 ## 1. Interview the repo, not the user
 
@@ -17,7 +17,7 @@ Answer these questions from the codebase. Ask the user only for what you cannot 
 - **Observe.** What evidence can you capture? Look for screenshots, terminal transcripts, response bodies, logs, exit codes, or database state.
 - **Isolate.** Can two instances run side by side with separate ports, data directories, or profiles? If not, say so in the generated skill. Do not let two drivers use the same instance and risk corrupting the user's session.
 
-If the checkout does not build or start as it is, fix the problem or report it precisely before generating the skill. If an asset that verification does not need blocks startup, such as a static directory the API never serves or a sample config, the generated skill may create it. Label it as temporary verification setup and remove it in cleanup.
+If the checkout cannot build or start, fix setup within the brief or report the failing step before generating the skill. The skill may create a missing asset that the feature never uses, such as an empty static directory for an API. Label it as temporary and remove it during cleanup.
 
 ## 2. Generate the skill
 
@@ -27,12 +27,20 @@ Write `SKILL.md` at the project verification path you found. In its YAML frontma
 - **Doctor:** Provide a read-only check that confirms the target is usable. Check that the intended build or artifact, device, process, endpoint, or consumer dependencies are available. Check ownership and authentication when relevant. Do not require a port or server for a library. If something seems wrong, run this check first.
 - **Drive:** Give the steps to exercise the product. Use real selectors and commands from this repo. Prefer stable identifiers, such as ARIA labels, data attributes, prompt strings, and route paths, over coordinates and tab order.
 - **Evidence:** State what to capture and where to store it. Exercise the real user path rather than internal setters or test-only endpoints. Capture the action and resulting state, not just the final screen. Verify side effects such as files written, rows inserted, or messages sent alongside the visible result. Use mocks only where a production boundary already isolates the external system. When a dry-run or test mode is the safe option, check files, network activity, or git refs to confirm what the mode skips. Some dry-runs still touch the network or open a browser.
+- **Isolation:** Use disposable accounts and data. Check the destination before a write. If the only route sends a real message or changes shared data without authorization, stop that drive and name the unmet prerequisite. Keep secrets out of commands and evidence.
 - **Cleanup:** Give the steps to tear down instances the run created. Stop only what you started. Never kill by process name. Remove instances and scratch state, but keep the evidence in the location the skill names.
 - **Helpers:** Make every script the skill ships executable. Show how to run it in the skill body.
 
 ## 3. Seed the feature map
 
-Create `features/README.md` under the generated skill directory and one file per user-facing or consumer-facing feature you can identify. Start with the top 3-5 features from routes, commands, menus, public APIs, or docs. Follow [`references/feature-map-example/`](references/feature-map-example/) for the README index and feature files. Describe what each feature does, how a user or consumer reaches it, how to exercise it, and what observable result proves it works. Use these four second-level headings: `Sub-features`, `How to get to it (user POV)`, `Driving it with <harness>`, and `Gotchas`. For a library, the consumer's public API call is the user entry point. If seed data lacks a journey's precondition, report the failure in that feature's `Gotchas`. Never weaken the journey to fit the data.
+Create `features/README.md` under the skill directory. Index one file per user-facing or consumer-facing feature. Start with the top three to five features from routes, commands, menus, public APIs, or docs. Include the changed path. Follow the [feature map example](references/feature-map-example/README.md) for the baseline, evidence, and index.
+
+Give each file a title and a paragraph about the behavior. Use exactly these four second-level headings in order:
+
+1. `Sub-features` gives each behavior a stable ID.
+2. `How to get to it (user POV)` lists the entry points, including public API calls for a library.
+3. `Driving it with <harness>` names the actual driver. Start with `Preconditions:`. Pair each action with its command and observable result. For a save, reopen the record to distinguish persistence from an optimistic UI update.
+4. `Gotchas` records traps and missing seed data. Never weaken the journey to fit the data.
 
 ## 4. Prove the generated skill before handing it over
 
@@ -40,4 +48,4 @@ Follow the generated skill once from start to finish. Launch the product, run th
 
 ## 5. Offer the maintenance loop
 
-Point the user to `/maintain-verification-skill` for keeping the feature map up to date as the app changes. Suggest how often to run it only if the user asks.
+Give the skill path, the feature ID and entry point you exercised, the observed result, and the evidence location. Distinguish mapped paths from tested ones. Point to `/skill:maintain-verification-skill` for future audits. Suggest a schedule only on request.

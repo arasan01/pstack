@@ -745,6 +745,15 @@
     $('activity').textContent = typeof data === 'string' ? data : data.text;
     $('activity').title = data.detail || '';
     $('activity').classList.toggle('busy', Boolean(data.busy));
+    if (typeof data === 'string') return;
+    const { errors, warnings } = data;
+    $('show-issues').hidden = !errors && !warnings;
+    $('show-issues').title = `Show issues: ${errors} error${errors === 1 ? '' : 's'}, ${warnings} warning${warnings === 1 ? '' : 's'}`;
+    $('show-issues').setAttribute('aria-label', $('show-issues').title);
+    $('error-count').hidden = !errors;
+    $('warning-count').hidden = !warnings;
+    $('error-count').textContent = errors;
+    $('warning-count').textContent = warnings;
   };
   const onCompanionMode = next => {
     const pressed = $('editor-modes').querySelector('[aria-pressed=true]');
@@ -800,6 +809,8 @@
   };
   $('back').onclick = () => stepHistory(-1);
   $('forward').onclick = () => stepHistory(1);
+  $('show-reports').onclick = () => selectNavigator('reports', true);
+  $('show-issues').onclick = () => selectNavigator('issues', true);
   $('branch').onclick = () => selectNavigator('changes', true);
   $('quick-toggle').onclick = () => showCommand('quick', $('quick-toggle'));
   $('workspace-add').onclick = () => showCommand('add', $('workspace-add'));

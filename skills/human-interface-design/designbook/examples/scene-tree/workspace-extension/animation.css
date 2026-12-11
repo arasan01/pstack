@@ -1,3 +1,23 @@
+:root[data-appearance="light"] .scene-animation {
+  color:var(--ink);
+  .sa-clip-name,.sa-track-labels { background:var(--inset); color:var(--ink); }
+  .sa-target { background:var(--dock); }
+  .sa-property { background:var(--bar); }
+  .sa-time-area {
+    background:linear-gradient(to bottom,var(--inset) 28px,var(--edge) 28px 29px,
+      var(--dock) 29px 58px,var(--bar) 58px 86px,var(--edge) 86px 87px,transparent 87px);
+  }
+  .sa-time-axis {
+    border-color:var(--edge);
+    background:linear-gradient(to right,var(--edge) 1px,transparent 1px) 0 0/25% 100% repeat-x;
+  }
+  .sa-keys button::after { background:#465467; }
+  .sa-keys button:hover::after { background:#172331; }
+  .sa-keys button[aria-pressed="true"]::after { background:white; }
+  .sa-key-fields button:hover { background:var(--blue); }
+  .sa-key-error { color:var(--error); }
+}
+
 .scene-animation {
   container-type: inline-size;
   background: var(--inset, #202020);

@@ -12,6 +12,68 @@
   background: white;
 }
 
+:root[data-appearance="light"] { color-scheme: light; }
+:root[data-appearance="dark"] {
+  color-scheme: dark;
+  --ink: #e7eeeb;
+  --soft: #303837;
+  --line: #4a5553;
+  --accent: #53cd89;
+  --accent-dark: #93e3b4;
+  --focus: #86c5ff;
+  --select: #284c3b;
+  --panel: #242c2b;
+  --field: #18201f;
+  --muted: #b9c4c1;
+  --edge: #63736f;
+  --error: #ffa99f;
+  --doc-surface: var(--panel);
+  --doc-rail: #1c2322;
+  --doc-rule: var(--line);
+  --doc-secondary: var(--muted);
+  background: var(--field);
+
+  button:disabled, .studio-inactive #workbook-title { color: #9ba6a3; }
+  button:not(:disabled):hover, .doc-file-row:hover { background: #394542; }
+  button:not(:disabled):active { background: #44514e; }
+  button[aria-pressed=true], button[aria-expanded=true]:not(#ribbon-toggle),
+  #workbook-menu [aria-current=true], .doc-route[aria-current], .doc-location-button[aria-current] {
+    background: var(--select);
+    border-color: #507b65;
+  }
+  #workbook-chrome, .doc-title { background: #1c2322; border-color: var(--line); }
+  #autosave-state, .search-frame span, #commands p, .ribbon-group-name,
+  .doc-location-label { color: var(--muted); }
+  .ribbon-icon { color: #8ed5bf; }
+  #ribbon, #ribbon-toggle, #sidebar, .doc-dialog { background: var(--panel); border-color: var(--line); }
+  #commands, #workbook-menu, #collaboration button, .doc-browse button, .doc-recovery-link,
+  .doc-actions button:not(.doc-primary), .doc-info-block button, .doc-share-section button:not(.doc-primary),
+  .doc-export-formats button, .doc-print-button, .doc-dialog-actions button:not(.doc-primary) {
+    background: var(--soft);
+    border-color: var(--edge);
+  }
+  .search-frame, #workbook-menu input, .doc-search, .doc-input {
+    background: var(--field);
+    border-color: var(--edge);
+  }
+  .doc-input[aria-invalid=true] { border-color: var(--error); }
+  .doc-error { color: var(--error); }
+  #collaboration .share, .doc-primary, .analysis-dialog button.analysis-primary, #sidebar button.analysis-primary {
+    background: #146b40;
+    border-color: #419c6b;
+    color: white;
+    &:not(:disabled):hover { background: #197a4a; }
+  }
+  .doc-primary:disabled { color: var(--muted); background: var(--soft); border-color: var(--line); }
+  .doc-subnav button[aria-pressed=true], .doc-pin[aria-pressed=true] {
+    background: transparent;
+    border-color: transparent;
+  }
+  .doc-template-preview, .doc-paper { color: #242424; color-scheme: light; }
+  .doc-print-preview, .doc-print-paper { background: var(--doc-rail); }
+  dialog::backdrop { background: #060e0c85; }
+}
+
 * { box-sizing: border-box; }
 html, body { width: 100%; height: 100%; margin: 0; }
 body { display: flex; flex-direction: column; overflow: hidden; }

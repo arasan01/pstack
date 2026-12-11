@@ -54,7 +54,7 @@ const Operations = (() => {
     mobile.output.replayEnabled = true;
     Desk.state.profiles = { studio, remote: mobile };
     Desk.state.profileId = 'studio';
-    Object.assign(Desk.state.settings, { theme: 'dark', density: 'normal', fontScale: 100, accessibility: 'default', hotkeys: blankKeys() });
+    Object.assign(Desk.state.settings, { theme: 'pearl', density: 'normal', fontScale: 100, accessibility: 'default', hotkeys: blankKeys() });
     Desk.state.outputs = { stream: null, record: null, replay: null, camera: null, lastRecording: null, lastReplay: null };
     setInterval(() => {
       if (document.hidden) return;
@@ -280,7 +280,7 @@ const Operations = (() => {
         + group('Multiview', grid(select(Desk, 'Multiview Layout', 'layout', layouts, app.layout))
           + check('Click to switch scenes', 'click', app.click) + check('Double-click to transition', 'doubleClick', app.doubleClick)
           + check('Show scene names', 'labels', app.labels) + check('Draw safe areas', 'safe', app.safe)),
-      Appearance: group('Appearance', grid(select(Desk, 'Theme', 'theme', { dark: 'Dark', light: 'Light', system: 'System' }, app.theme)
+      Appearance: group('Appearance', grid(select(Desk, 'Theme', 'theme', { pearl: 'Follow Pearl', dark: 'Dark', light: 'Light', system: 'System' }, app.theme)
         + select(Desk, 'Density', 'density', { compact: 'Compact', normal: 'Normal', comfortable: 'Comfortable' }, app.density)
         + range('Font Scale', 'fontScale', app.fontScale, 85, 125, '%'))),
       Stream: group('Stream', grid(select(Desk, 'Service (rehearsal)', 'service', services, profile.stream.service))

@@ -284,11 +284,11 @@
       else {
         horizon = 0.5 - Math.tan(projection.pitch) * projection.focal / height;
         const sky = ctx.createLinearGradient(0, 0, 0, height);
-        sky.addColorStop(0, horizon < -0.16 ? '#342e24' : '#9199a3');
-        sky.addColorStop(clamp(horizon - 0.035, 0, 1), '#a2a6aa');
-        sky.addColorStop(clamp(horizon + 0.16, 0, 1), '#342e24');
-        sky.addColorStop(1, horizon > 1.04 ? '#9ca3ac' : '#2e291f');
-        ctx.fillStyle = horizon > 1.16 ? '#969ea8' : horizon < -0.18 ? '#302b22' : sky;
+        sky.addColorStop(0, horizon < -0.16 ? '#465262' : '#647f9f');
+        sky.addColorStop(clamp(horizon - 0.035, 0, 1), '#bac9d5');
+        sky.addColorStop(clamp(horizon + 0.19, 0, 1), '#495461');
+        sky.addColorStop(1, horizon > 1.04 ? '#adc1d2' : '#262c35');
+        ctx.fillStyle = horizon > 1.16 ? '#97b2cb' : horizon < -0.19 ? '#313b46' : sky;
       }
       ctx.fillRect(0, 0, width, height);
       if (!scene.grid) return;
@@ -324,6 +324,27 @@
       }
     }
 
+    function castShadows() {
+      if (projection.ortho || projection.eye[1] <= 0) return;
+      ctx.beginPath();
+      for (const { basis, half, center, inverse } of parts) {
+        const shadow = CORNERS.map(signs => {
+          const [x, y, z] = add(center, combined(basis, signs.map((sign, axis) => sign * half[axis])));
+          const height = Math.max(y, 0);
+          return projection.local([x + height * .53, 0, z - height * .48]);
+        });
+        for (const [axis, sign, indices] of FACES) {
+          if (sign * dot(inverse[axis], [-.43, .81, .39]) <= 0) continue;
+          const face = clipNear(indices.map(index => shadow[index]));
+          if (face.length < 3) continue;
+          ctx.moveTo(...projection.screen(face[0]));
+          for (let i = 1; i < face.length; i++) ctx.lineTo(...projection.screen(face[i]));
+          ctx.closePath();
+        }
+      }
+      ctx.fillStyle = '#0c14286b';
+      ctx.fill();
+    }
     function drawSolids() {
       const surfaces = [];
       for (const { node, basis, inverse, center, half } of parts) {
@@ -337,7 +358,7 @@
           const corners = indices.map((i) => vertices[i]);
           const face = projection.ortho ? corners : clipNear(corners);
           if (face.length < 3) continue;
-          const light = 0.76 + 0.31 * dot(times(unit(normal), sign), [-0.43, 0.81, 0.39]);
+          const light = 0.79 + 0.46 * dot(times(unit(normal), sign), [-0.43, 0.81, 0.39]);
           const depth = face.reduce((sum, p) => sum + p[2], 0) / face.length;
           surfaces.push({ node, depth, light, points: face.map(projection.screen) });
         }
@@ -513,6 +534,7 @@
         viewSummary.textContent = VIEWS[scene.camera.view];
         for (const [view] of views) viewButtons.get(`menu-${view}`).setAttribute('aria-pressed', String(scene.camera.view === view));
         drawGround();
+        castShadows();
         drawSolids();
         drawMarkers();
         drawHandles(3);
@@ -530,7 +552,7 @@
 
     function cameraChanged() {
       const before = version;
-      hooks.camera();
+      hooks.camera?.();
       if (before === version) draw();
     }
 
@@ -659,7 +681,7 @@
       const current = gesture;
       const [dx, dy] = minus(p, current.last);
       if (current.kind === 'tap' && Math.hypot(...minus(p, current.start)) > 5) {
-        current.kind = current.touch ? 'navigate' : 'ignore';
+        current.kind = current.touch || scene.mode === 'inspect' ? 'navigate' : 'ignore';
       }
       if (current.kind === 'navigate') {
         navigate(dx, dy, current.pan);
@@ -721,7 +743,7 @@
         if (gesture.id === event.pointerId) moveGesture(p);
         return;
       }
-      hooks.pointer({ x: p[0], y: p[1] });
+      hooks.pointer?.({ x: p[0], y: p[1] });
       const nextAxis = handleAt(...p, event.pointerType === 'touch')?.axis ?? -1;
       canvas.style.cursor = nextAxis >= 0 ? 'move' : pick(...p) !== null ? 'pointer' : '';
       if (nextAxis === hoveredAxis) return;

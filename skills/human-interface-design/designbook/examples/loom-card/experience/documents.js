@@ -434,7 +434,7 @@
 
     function remember(id, entry) {
       archives.set(id, entry);
-      recent = freeze([{ id, name: entry.name, kind: entry.kind, revision: entry.revision }, ...recent.filter(item => item.id !== id)]);
+      recent = freeze([{ id, name: entry.name, kind: entry.kind, revision: entry.revision, content: entry.content }, ...recent.filter(item => item.id !== id)]);
     }
 
     function checkpoint(drawing) {

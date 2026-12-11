@@ -1,3 +1,17 @@
+:root[data-appearance="light"] {
+  .shader-workbench { color:var(--ink); }
+  #shader-resource svg,.shader-output-token { color:var(--blue); }
+  #shader-resource small { color:var(--muted); }
+  #shader-resource[aria-pressed="true"] { background:var(--pressed); }
+  #shader-source { background:var(--inset); color:var(--ink); }
+  .shader-line-number { background:var(--bar); color:var(--muted); }
+  .shader-language-token { color:#9b2052; }
+  .shader-field { background:var(--dock); border-color:var(--edge); }
+  #shader-tint[aria-invalid="true"] { border-color:var(--error); }
+  .shader-parameters:has(#shader-tint[aria-invalid="true"]) #shader-state { color:var(--error); }
+  .shader-actions button:not(#shader-apply:enabled) { background:var(--key); }
+}
+
 #shader-dock {
   container-type: inline-size;
   min-width: 0;

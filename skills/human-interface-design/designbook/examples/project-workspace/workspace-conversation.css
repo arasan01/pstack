@@ -104,3 +104,23 @@
 @media (pointer: coarse) {
   :is(.wcon, .wcon-navigation) .wcon-action { min-block-size: 37px; }
 }
+
+:root[data-appearance="dark"] :is(.wcon, .wcon-navigation) {
+  --wcon-surface: var(--navigator);
+  --wcon-paper: var(--editor);
+  --wcon-line: var(--line);
+  --wcon-ink: var(--ink);
+  --wcon-muted: var(--muted);
+  --wcon-blue: var(--accent);
+
+  .wcon-action:hover { background: var(--hover); }
+  :is(.wcon-action,.wcon-transcript,.wcon-lane):focus-visible { outline-color: var(--focus); }
+  .wcon-action:is([aria-current=true],[aria-pressed=true],[aria-expanded=true]), .wcon-prompt {
+    color: #cee4ff;
+    border-color: #476994;
+    background: var(--selected);
+  }
+  :is(.wcon-thread-links,.wcon-artifact-tools) .wcon-action { background: var(--control); }
+  .wcon-patch { background: var(--chrome); }
+  .wcon-patch .wcon-added { background: var(--added); color: var(--on-added); }
+}

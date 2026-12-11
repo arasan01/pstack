@@ -519,6 +519,7 @@
 
     function syncSelection() {
       const selected = selectedRow();
+      events.dispatchEvent(new CustomEvent('browser-selection', {detail: selected?.track}));
       const fallback = selected?.key ?? rows[0]?.key;
       for (const tr of body.rows) {
         const active = tr.dataset.row === selected?.key;

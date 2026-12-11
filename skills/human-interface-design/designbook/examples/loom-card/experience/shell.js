@@ -290,15 +290,21 @@
           item.lastElementChild.setAttribute('aria-label', `Close ${record.name}`);
         }
       });
+      if (state.activeId) return;
       reconcile($('recent-drawings'), state.recent, toolElements, ({ id }) => {
-        const el = button(null, { action: 'recent', id }, 'file');
-        const title = create('strong');
-        const meta = create('small');
-        el.append(title, meta);
+        const el = button(null, { action: 'recent', id });
+        el.append(create('span'), create('strong'), create('small'));
         return el;
       }, (el, record) => {
+        const open = state.drawings[record.id];
+        const content = open?.content ?? record.content;
+        if (el.previewContent !== content) {
+          el.firstElementChild.replaceChildren(drafting.thumbnail(content));
+          el.previewContent = content;
+        }
         el.children[1].textContent = record.name;
-        el.children[2].textContent = state.drawings[record.id] ? 'Open drawing' : record.kind === 'sample' ? 'Sample drawing' : `Saved drawing · revision ${record.revision}`;
+        const status = open ? (open.dirty ? 'Unsaved changes' : 'Open drawing') : record.kind === 'sample' ? 'Sample drawing' : `Saved drawing · revision ${record.revision}`;
+        el.children[2].textContent = `${status} · ${content.layouts.length} ${content.layouts.length === 1 ? 'layout' : 'layouts'}`;
       });
     }
 

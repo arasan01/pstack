@@ -16,6 +16,24 @@
   box-shadow: 0 11px 42px #17212c66;
   overflow: auto;
 }
+:root[data-appearance="light"] .sim-window {
+  --sim-frame: #bec4cb;
+  --sim-rail: #cbd0d6;
+  --sim-control: #e5e8ec;
+  --sim-control-edge: #858d97;
+  --sim-ink: #222930;
+
+  :is(.sim-tools, .sim-transport) :is(button:enabled, select):hover { background: #f1f4f7; }
+  :is(.sim-tools, .sim-transport) :is(button, input, select):focus-visible { outline-color: var(--wb-focus); }
+  button:disabled { color: #626870; }
+  .sim-group input, .sim-range input { accent-color: var(--wb-accent); }
+  .sim-visible-folios { color: var(--sim-ink); }
+}
+:root[data-appearance="dark"] .sim-window {
+  .sim-caption { background: linear-gradient(#494e56, #353a41); color: var(--wb-text); }
+  .sim-caption span, .sim-close { color: var(--wb-text); }
+  .sim-close:focus-visible { outline-color: var(--wb-focus); }
+}
 .sim-window[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); }
 .sim-window::backdrop { background: #28333e60; }
 .sim-caption {
@@ -88,7 +106,7 @@
   display: grid;
   place-items: center;
   overflow: hidden;
-  background: #484950;
+  background: radial-gradient(ellipse at 45% 32%, #5a5c64, #363941);
   border: 1px solid #74777e;
   box-shadow: inset 0 0 0 1px #2f3138;
   touch-action: none;
@@ -172,6 +190,15 @@
 .sim-book-leaf { min-width: 0; display: grid; grid-template-rows: var(--sim-art-height) 24px; }
 .sim-book-leaf .sim-art { box-shadow: 0 3px 7px #263f5c55; }
 .sim-book-left:has(.sim-art) + .sim-book-right .sim-art { border-inline-start: 1px solid #857c67; }
+.sim-book:has(.sim-book-left .sim-art):has(.sim-book-right .sim-art) .sim-art {
+  background: #483d2c;
+}
+.sim-book:has(.sim-book-right .sim-art) .sim-book-left img {
+  mask-image: linear-gradient(to left, #0009, #000e 3%, black 10%);
+}
+.sim-book:has(.sim-book-left .sim-art) .sim-book-right img {
+  mask-image: linear-gradient(to right, #000a, #000e 3%, black 8%);
+}
 .sim-book-folio { align-self: end; justify-self: center; color: #334d63; font-size: 11px; font-weight: 650; }
 .sim-reader[data-folios='false'] .sim-book-folio { visibility: hidden; }
 .sim-turn {

@@ -100,7 +100,15 @@ The [Condition Map example](experience/index.html) runs in Interface Studio. A c
 
 Give the photograph the largest uninterrupted area in the image editor. Keep its tools on white and use fine rules to group them. Place the image name with its evidence and the date and version with the report. Keep search in the compact header. The editor keeps marks separate from the local source image.
 
+## Collection and evidence
+
+Open on a contact sheet. Pair each object with its accession and date. In the summary, place the version and other exposures beside the overview. Open a detail directly to inspect its marks.
+
+The table retains sorting and batch actions. Both views share the collection filters and selection in `collection.js`. At 390 px, keep two photographs across and stack the summary. Use the same buttons with touch, mouse, or keyboard. Follow [Articheck](https://www.articheck.com/risk-management/art-condition-reports) for the link between evidence and reports.
+
 ## Colors
++
++Use white lists and report surfaces in light mode and charcoal surfaces in dark mode. Keep teal on changed fields and ochre on drafts. Preserve photograph colors, annotation marks, and white print sheets in both modes.
 
 Use white and report ink for the work area. The dark header marks app navigation. Teal identifies available report and image actions. The calculated contrast for white text is 4.70:1 on the report primary fill and 4.85:1 on the image primary fill. Neither calculation covers text over photographs.
 

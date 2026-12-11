@@ -18,7 +18,7 @@ colors:
   error-background: "#F9E7E7"
 typography:
   base:
-    fontFamily: 'Arial, system-ui, sans-serif'
+    fontFamily: 'system-ui, sans-serif'
     lineHeight: 1.3
   device-title:
     fontSize: 1.2rem
@@ -80,6 +80,12 @@ components:
 
 # Pick Face · Scan Relay
 
+## Scan target
+
+Group the launcher by warehouse task so operators can find the scanner quickly. On a pick, put the expected bin or SKU in large type beside the scanner. Change that target only when the active line or scan phase changes.
+
+Start at Home in `experience/index.html`. Use the same worklist, menu, blue selection, dock and quantity controls by touch or keyboard at 320 × 667 and up. A rejected code must leave the target intact.
+
 ## Overview
 
 The [Pick Face example](experience/index.html) runs in Interface Studio. A warehouse operator checks a pick line against the shelf and SKU, places the quantity in the assigned tote, and checks what arrived at the shipping dock before posting. Give the next action, rejected scan, accepted transfer, and committed inventory change distinct labels and locations.
@@ -88,23 +94,25 @@ Use readable text and background colors for each state. Give the current barcode
 
 ## Colors
 
-Use a blue header and status strip for device context. Use darker blue for available outbound actions and neutral fill for secondary actions. White on the header and primary action fills has calculated contrast of 5.03:1 and 5.82:1, respectively. Give the active grid row blue fill, white text, and a dark 3 px inset at its leading edge. Keep context details in pale blue.
+Light mode uses white scan fields on a pale canvas. Dark mode separates the scanner, commands and grid with slate surfaces and a bright focus outline. Keep the blue header and selected row in both modes. Use pale red on deep red for a rejected scan in dark mode and blue-gray for a dock receipt.
+
+Use deep blue on the device header and status strip. Keep outbound actions blue and secondary actions neutral. Give the active grid row blue fill, white text, and a dark 3 px inset at its leading edge. Keep context details in pale blue.
 
 For a rejected scan, put dark red text on pale red with a `#9c2424` leading edge. The CSS text pair calculates to 8.88:1. The successful dock notice uses a different pale fill with a blue `#5687a7` leading rule. Its text names the tote, dock, item, quantity, and next step. Use a 2 px `#171717` focus outline on the scanner, separate from the validation cue. Header controls use an inset white outline. See [device styles](experience/handset.css) (`:focus-visible`, `.wh-header`, `.wh-status`), [outbound styles](experience/pick-ship.css) (`.out-error`, `.out-dock`), and [worklist styles](../../../library/records/worklists.css) (`.hid-worklist-selected`).
 
 ## Typography
 
-Use the Arial and system fallback stack at the browser's default size with line height 1.3. Set the mode name at `1.2rem`, weight 600. Item and location facts share a label column and a value column. Give labels weight 600. Do not uppercase free text or remove barcode punctuation. The scanner label uses `0.82rem`; the phase strip uses `0.85rem`. Align grid quantities to the right and use tabular numerals. Keep **Remaining** and the unit visible while the operator enters a quantity.
+Use the system font at the browser's default size with line height 1.3. Set the mode name at `1.2rem`, weight 600. Item and location facts share a label column and a value column. Give labels weight 600. Do not uppercase free text or remove barcode punctuation. The scanner label uses `0.82rem`; the phase strip uses `0.85rem`. Align grid quantities to the right and use tabular numerals. Keep **Remaining** and the unit visible while the operator enters a quantity.
 
 ## Layout
 
 Use a three-row device frame: header, scrollable work area, and status. The main card shows bin, item, open quantity, unit, and source number before the scan. In `.out-work`, place the actions after the task content. Keep the scan control next to its details. Center the quantity editor and limit its width to `38rem`.
 
-The outbound card gains a support column at a container width of `44rem` or more. At `30rem` or less, it drops the optional item illustration and its heading. At `21rem` or less, the fact grid and scanner footer switch to one column. In the compact wrong-bin state, keep the expected bin, rejected value, focused barcode field, and **Scan Bin** together. At enlarged text sizes, keep the work area scrollable so lower actions remain reachable.
+The outbound card gains a support column at a container width of `44rem` or more. At `30rem` or less, it drops the optional item illustration and its heading. At `21rem` or less, the directed card facts and scanner footer switch to one column. In the compact wrong-bin state, keep the expected bin, rejected value, focused barcode field, and **Scan Bin** together. At enlarged text sizes, keep the work area scrollable so lower actions remain reachable.
 
 ## Elevation & Depth
 
-Use flat scan and quantity panels. The scan field has a 1 px `#747f88` edge. The quantity editor panel and line detail use a 1 px `#5687a7` edge. Do not use a raised card on hover. A menu backdrop uses `#1116` to separate the command list from the current task.
+Use flat scan and quantity panels. The scan field has a 1 px `#747f88` edge. The quantity editor panel uses a 1 px `#5687a7` edge. The selected line details share one unbordered surface above the scanner. Do not use a raised card on hover. A menu backdrop uses `#1116` to separate the command list from the current task.
 
 ## Shapes
 
@@ -112,7 +120,7 @@ Use square scan inputs and outbound buttons. The scan input has a `2.625rem` min
 
 ## Motion & Micro-interaction
 
-When the operator scans or confirms, the [outbound workflow](experience/pick-ship.js) updates the phase, message, and focus. When an inquiry closes, the [device navigation](experience/warehouse-home.js) restores the input, selection, and scroll position in the view that opened it. No animation, motion duration, or reduced-motion override is defined for these cues. Do not rely on a physical beep or vibration. The example uses a browser input and does not establish how scanner hardware behaves.
+When the operator scans or confirms, the [outbound workflow](experience/pick-ship.js) updates the phase, message, and focus. When an inquiry closes, the [device navigation](experience/warehouse-home.js) restores the input, selection, and scroll position in the view that opened it. Only launcher icons compress briefly on press. Reduced motion removes the transition. Do not rely on a physical beep or vibration. The example uses a browser input and does not establish how scanner hardware behaves.
 
 ## Voice & Content Strategy
 

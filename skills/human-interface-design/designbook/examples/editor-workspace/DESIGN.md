@@ -1,7 +1,7 @@
 ---
 version: alpha
 name: Split Buffer
-description: A dark editing workbench with independent editor positions and a shared file buffer.
+description: An editing workbench with independent editor positions and a shared file buffer.
 colors:
   primary: "#84b3d8"
   focus: "#a9ceff"
@@ -63,17 +63,25 @@ components:
 
 ## Overview
 
-Split Buffer is the dark theme for Editor Workspace. The workbench lets developers switch between related files, search, and local changes without losing track of the editor they are using. When multiple groups show the same file, they edit one shared buffer. Each group keeps its own selection and scroll position.
+Split Buffer lets developers switch between related files, search, and local changes without losing track of the editor they are using. When multiple groups show the same file, they edit one shared buffer. Each group keeps its own selection and scroll position.
 
-Adjacent dark neutrals and thin dividers separate editor groups without competing with the source. Compact labels and a cool blue-gray active cue leave room for code and keep the current group identifiable.
+Adjacent neutrals and thin dividers separate editor groups without competing with the source. Compact labels and a cool blue-gray active cue leave room for code and keep the current group identifiable.
 
 The [Visual Studio Code workbench](https://code.visualstudio.com/docs/editing/getting-started/userinterface) is the reference for the Activity Bar, Explorer, tabs, editor groups, and other tools. Open the [standalone entry](index.html) or choose **Code Editor** in [Interface Studio](../index.html#app=editor-workspace). A detached group stays inside the workbench. It does not open an operating-system window. The local project does not connect to external services.
 
+## Buffer navigation
+
+Keep the Explorer, square tabs, preview italics, and independent group positions in `workspace.js` and `workspace.css`. At 390 px, switch groups above the editor.
+
+A map in the outer margin shows the current buffer when the editor is wide enough to scroll. Drag or use the arrow keys to inspect the end of `overlay.js` without moving the caret. Preserve editing width in splits and when wrapping lines. The map tracks the visible lines of its own group.
+
 ## Colors
 
-Use a near-black editor background, a slightly lighter sidebar, and muted text for paths and metadata. Give the Explorer's current file a blue-gray fill. Reserve the brighter blue edge for the active group and the light-blue outline for keyboard focus. Put the dirty dot in the tab control and the file-change mark in the sidebar. The round breakpoint and triangular execution pointer remain distinct without color.
+Light mode puts dark code on white beside a soft gray sidebar. Dark mode uses the tokens above for a near-black editor and a slightly lighter sidebar. Harbor Contrast strengthens dividers and uses an amber active edge in either mode.
 
-Opaque token pairs in Chromium: selected file text on its fill is 11.23:1. Muted text on the sidebar is 7.34:1. The focus color against the editor is 11.28:1. This sample does not cover every syntax token or state.
+Give the Explorer's current file a blue-gray fill. Keep the active group edge separate from the keyboard focus outline. Put the dirty dot in the tab control and the file-change mark in the sidebar. The round breakpoint and triangular execution pointer remain distinct without color.
+
+In dark mode, opaque token pairs in Chromium measure 11.23:1 for selected file text, 7.34:1 for muted sidebar text and 11.28:1 for focus against the editor. This sample does not cover every syntax token or state.
 
 ## Typography
 

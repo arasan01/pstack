@@ -446,9 +446,9 @@ const Drawing = (() => {
     ctx.setTransform(scale, 0, 0, scale, 0, 0);
     ctx.clearRect(0, 0, w, h);
     ctx.lineJoin = 'round';
-    const backdrop = ctx.createLinearGradient(0, 0, 0, h);
-    backdrop.addColorStop(0, '#eeedea');
-    backdrop.addColorStop(1, '#cccac1');
+    const backdrop = ctx.createRadialGradient(w * .52, h * .36, 0, w * .5, h * .45, Math.hypot(w, h) * .62);
+    backdrop.addColorStop(0, '#fcfcfb');
+    backdrop.addColorStop(1, '#c9cdd0');
     ctx.fillStyle = backdrop;
     ctx.fillRect(0, 0, w, h);
 
@@ -478,12 +478,43 @@ const Drawing = (() => {
       ctx.stroke();
     }
 
+    ctx.save();
+    ctx.shadowBlur = 24 * scale;
+    ctx.shadowOffsetY = 12 * scale;
+    ctx.shadowColor = '#22273255';
+    shape(outline, '#68645e', null, 0, p => point3(p, -8));
+    ctx.restore();
     for (const [i, p] of outline.entries()) shape(wallFace(p, outline[(i + 1) % outline.length], 0, -8), '#8c877b', '#65625c', 0.65);
     shape(outline, grout, null, 0, point3);
     for (const [id, tiling] of models) {
       const colors = floorColors(project, id, light);
       for (const tile of tiling.tiles) shape(tile.polygon, tileFill(tile, colors, id === target && showCuts), grid ? grout : null, 0.75, point3, tile.holes);
     }
+    ctx.save();
+    ctx.beginPath();
+    appendRing(outline, point3);
+    ctx.clip();
+    for (const { wall, faces } of visible) {
+      const inset = p => {
+        const q = p.slice();
+        q[wall.axis === 0 ? 0 : 2] += 22 * wall.inward;
+        return q;
+      };
+      for (const [a, b] of faces) {
+        if (a[1] !== 0) continue;
+        const farA = inset(a), farB = inset(b);
+        const [x, y] = camera.project(a), [u, v] = camera.project(b);
+        const [sx, sy] = camera.project(farA);
+        const dx = u - x, dy = v - y;
+        const along = ((sx - x) * dx + (sy - y) * dy) / (dx * dx + dy * dy);
+        const shade = ctx.createLinearGradient(x, y, sx - along * dx, sy - along * dy);
+        shade.addColorStop(0, '#261d1845');
+        shade.addColorStop(.32, '#261d1819');
+        shade.addColorStop(1, '#261d1800');
+        shape([a, b, farB, farA], shade);
+      }
+    }
+    ctx.restore();
     const outlineVisible = shown(layers, 'outline');
     if (target) {
       for (const edge of models.get(target).cuts) drawEdge(edge, point3, target === floorId && outlineVisible);
@@ -512,7 +543,15 @@ const Drawing = (() => {
       if (outlineVisible) line(at(edge.start, 1), at(edge.end, 1), '#c65b24', 1.5);
       if (!cutOutline(layers)) return;
       for (const p of edge.pieces) {
-        if (p.width < Floor.minimum) line(at(p.lo, Math.min(1.5, p.width / 2)), at(p.hi, Math.min(1.5, p.width / 2)), '#bf2822', 2);
+        if (p.width >= Floor.minimum) continue;
+        if (showCuts) {
+          for (let u = p.lo; u < p.hi + p.width; u += 9) {
+            const start = Math.max(0, u - p.hi), end = Math.min(p.width, u - p.lo);
+            line(at(u - start, start), at(u - end, end), '#872a26b3', 1);
+          }
+        }
+        const inset = Math.min(1.5, p.width / 2);
+        line(at(p.lo, inset), at(p.hi, inset), '#bf2822', 2);
       }
     }
 
@@ -538,7 +577,8 @@ const Drawing = (() => {
       const [a, b, q, p] = wallFace(wall.a, wall.b, height);
       const gradient = ctx.createLinearGradient(0, Math.min(camera.project(p)[1], camera.project(q)[1]), 0, Math.max(camera.project(a)[1], camera.project(b)[1]));
       gradient.addColorStop(0, lit(rgbBase, faceLight * 1.1));
-      gradient.addColorStop(1, lit(rgbBase, faceLight * 0.89));
+      gradient.addColorStop(.84, lit(rgbBase, faceLight * .97));
+      gradient.addColorStop(1, lit(rgbBase, faceLight * .81));
       const wallSelected = selected && surfaceId === wall.name;
       const colors = model && palette(finish, faceLight);
       const trim = wallTrim(wall, project, layers);
@@ -605,8 +645,18 @@ const Drawing = (() => {
         left[0] + (right[0] - left[0]) * u, left[1] + (top[1] - left[1]) * v,
         left[2] + (right[2] - left[2]) * u
       ];
-      shape([p(0.075, 0.073), p(0.92, 0.073), p(0.92, 0.937), p(0.075, 0.937)], lit([178, 150, 119], light), '#826751');
-      line(p(0.88, 0.495), p(0.67, 0.495), '#f1dfbb', 2.4);
+      const [x, y] = camera.project(left), [u, v] = camera.project(top);
+      const timber = ctx.createLinearGradient(x, y, u, v);
+      timber.addColorStop(0, lit([133, 102, 78], light));
+      timber.addColorStop(.68, lit([200, 165, 125], light));
+      timber.addColorStop(1, lit([176, 135, 98], light));
+      for (const [base, head] of [[.09, .42], [.5, .93]]) {
+        shape([p(.1, base), p(.9, base), p(.9, head), p(.1, head)], timber, '#684f3a');
+        line(p(.1, base), p(.9, base), '#efcfaa', 1);
+      }
+      line(p(.935, .44), p(.935, .51), '#50443b', 4);
+      line(p(.935, .49), p(.75, .49), '#382d25', 4);
+      line(p(.935, .495), p(.75, .495), '#f1dfbb', 2);
     }
 
     function drawObject({ kind, x, z, width: w, depth: d, height }, face, index) {

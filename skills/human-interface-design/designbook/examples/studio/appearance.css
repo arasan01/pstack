@@ -1,0 +1,75 @@
+.desk-status { display: flex; align-items: center; justify-content: end; gap: 6px; }
+button.appearance { display: grid; place-items: center; padding: 0; border: 0; background: transparent; color: inherit; border-radius: 50%; flex: none; width: 44px; height: 44px; }
+button.appearance:hover { background: var(--chrome-hover); }
+.home-header .appearance { margin-inline-start: auto; color: white; background: #0c153950; box-shadow: var(--glass-edge); }
+[data-editing] .appearance { display: none; }
+.titlebar button.appearance { width: 34px; height: 32px; border-radius: 10px; }
+.titlebar .appearance svg { width: 17px; }
+@media (pointer: coarse) {
+  .titlebar button.appearance { width: 44px; height: 44px; }
+}
+:root[data-appearance=light] { color-scheme: light; }
+:root[data-appearance=dark] { color-scheme: dark; }
+
+@media not (forced-colors: active) {
+:root[data-appearance=dark] {
+  --chrome-ink: #f6f8ff; --chrome-muted: #c6cfdf; --chrome-edge: #ffffff36;
+  --chrome-hover: #ffffff17; --chrome-selected: #ffffff29; --chrome-focus: #a6d6ff;
+  --ink: var(--chrome-ink); --paper: #1a2032; --quiet: var(--chrome-muted); --hover: #ffffff1a; --focus: var(--chrome-focus);
+  --line: #64708a; --press: #384460; --mark: #b1c9fd;
+  --mobile-band: #1d2336; --field: #151b2c; --field-line: #586886; --placeholder: #b8c7de; --warning: #ffb5ae;
+  --hid-window-ink: var(--ink);
+  --glass-rim: #ffffff52 #ffffff29 #ffffff17;
+  --glass-light: linear-gradient(125deg, #ffffff0e, transparent 42%);
+}
+html[data-appearance=dark][data-shell=desktop] body {
+  background: linear-gradient(145deg,#73699c,#505184 62%,#235586), url('dusk.webp') center / cover no-repeat;
+  background-blend-mode: multiply;
+}
+html[data-appearance=dark][data-shell=mobile] #desktop {
+  background: linear-gradient(155deg,#6975af,#604e7e,#29618c), var(--mobile-wallpaper);
+  background-blend-mode: multiply;
+}
+html[data-appearance=dark][data-shell=desktop] #launcher::before { background: #ffffff18; }
+html[data-appearance=dark][data-shell=desktop] #directory #clear,
+html[data-appearance=dark][data-shell=desktop] .window-status button {
+  color: var(--chrome-ink);
+  background: var(--paper);
+  border-color: var(--line);
+}
+html[data-appearance=dark][data-shell=desktop] #directory #clear:hover,
+html[data-appearance=dark][data-shell=desktop] .window-status button:hover { background: var(--press); }
+html[data-appearance=dark][data-shell=mobile] #mobile-filter summary { color: var(--chrome-focus); }
+html[data-appearance=dark][data-shell=mobile] :is(#mobile-home, #mobile-running, #mobile-nav, .titlebar, .window-status) { color-scheme: dark; }
+html[data-appearance=dark][data-shell=mobile] #desktop[data-running-preview] {
+  background: linear-gradient(#090e21a3, #0a1027b8), var(--mobile-wallpaper);
+  background-blend-mode: normal;
+}
+html[data-appearance=dark][data-shell=desktop] #desktop:only-child { background-color: #525484; background-blend-mode: multiply; }
+html[data-appearance=dark][data-shell=desktop] .window { background: transparent; }
+html[data-appearance=dark][data-shell=desktop] .window:not([data-full]) { border-color: #ffffff30; }
+html[data-appearance=dark][data-shell=desktop] .window[data-active]:not([data-full]) { border-color: var(--glass-rim); box-shadow: 0 14px 42px #04091c70; }
+html[data-appearance=dark][data-shell=desktop] .window .titlebar {
+  --rail-face: #161a2a;
+  background: var(--glass-light), var(--rail-face);
+  border-bottom-color: #ffffff24;
+}
+html[data-appearance=dark][data-shell=desktop] .window[data-active] .titlebar { --rail-face: #252d40; }
+html[data-appearance=dark] .hid-window-adjust { background: var(--field); border-color: var(--line); }
+html[data-appearance=dark] .hid-window-adjust:hover { background: var(--press); }
+html[data-appearance=dark][data-shell] #directory { color-scheme: dark; color: var(--ink); background: #171b2c; }
+html[data-appearance=dark][data-shell] .desk-bar { --shelf-face: #141827; }
+html[data-appearance=dark][data-shell] #shelf-menu { --menu-face: #1e2434; }
+html[data-appearance=dark][data-shell] #directory input { background: #070d1d75; color: var(--ink); box-shadow: 0 1px #ffffff26; border-color: #ffffff1c; }
+html[data-appearance=dark][data-shell] #directory input:focus-visible { background: #0f1427; }
+html[data-appearance=dark][data-shell] #home-dock { background: #161b30; }
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  @media (not (prefers-reduced-transparency: reduce)) and (not (prefers-contrast: more)) {
+    html[data-appearance=dark][data-shell] .desk-bar { --shelf-face: #10152596; }
+    html[data-appearance=dark][data-shell] #directory { background: linear-gradient(130deg,#21283aca,#0f1425bd); }
+    html[data-appearance=dark][data-shell] #home-dock { background: #11182e63; }
+    html[data-appearance=dark][data-shell=desktop] .window .titlebar { --rail-face: #111627da; }
+    html[data-appearance=dark][data-shell=desktop] .window[data-active] .titlebar { --rail-face: #232c42c9; }
+  }
+}
+}

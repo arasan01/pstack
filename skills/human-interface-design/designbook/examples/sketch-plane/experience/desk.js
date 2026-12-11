@@ -54,20 +54,30 @@
     const {camera, projection, visible, footprint} = window.SketchGeometry;
     const {solids, rings} = window.SketchModel;
     const basis = camera(-45, 35);
-    const project = projection(basis, 80, 60, .72, [0, 0, 10]);
+    const height = data.solid ? window.SketchModel.rise(data) : 0;
+    const project = projection(basis, 80, 51, Math.min(kind==='assembly' ? .68 : .82, 94 / (50 + height)), [0, 0, height / 2]);
     const svg = svgElement('svg', {viewBox: '0 0 160 107', 'aria-hidden': 'true', class: 'desk-preview'});
     function shape(tag, vertices, className) {
       const points = vertices.map(vertex => project(vertex).join(',')).join(' ');
       svg.append(svgElement(tag, {points, class: className}));
     }
+    const grid = svgElement('g', {class:'desk-preview-grid'});
+    for (let i = -180; i <= 180; i += 20) {
+      for (const [a,b] of [[[i,-180,0],[i,180,0]],[[-180,i,0],[180,i,0]]]) {
+        const [x1,y1] = project(a), [x2,y2] = project(b);
+        grid.append(svgElement('line', {x1,y1,x2,y2}));
+      }
+    }
+    svg.append(grid);
     const faces = visible(solids(data, kind), basis);
     faces.sort((a, b) => Number(b.layer === 'FIXTURE') - Number(a.layer === 'FIXTURE'));
     for (const face of faces) {
       shape('polygon', face.vertices, face.id === 'top' ? 'desk-preview-top' : 'desk-preview-face');
+      svg.lastChild.style.fillOpacity = window.SketchModeling.shade(face.normal, 'front');
     }
     if (data.layers.PROFILE.visible) shape('polygon', footprint(0), 'desk-preview-profile');
     if (data.layers.FIXTURE.visible) for (const ring of rings(data, kind)) shape('polygon', ring, 'desk-preview-bore');
-    if (!svg.childElementCount) {
+    if (svg.childElementCount === 1) {
       shape('polyline', [[0, 24, 0], [0, 0, 0], [24, 0, 0]], 'desk-preview-bore');
     }
     return svg;
@@ -80,7 +90,7 @@
     fileInput.hidden = true;
     const opened = new Map();
     let tabStamp, listStamp, dragged = null, dropTarget = null, dismissMenu = null;
-    let view = 'list', sort = 'opened', descending = true;
+    let view = 'grid', sort = 'opened', descending = true;
     const selectionDate = entry => opened.get(entry.id) ?? 0;
     const startNav = element('aside', 'desk-side');
     const recent = element('section', 'desk-recent');

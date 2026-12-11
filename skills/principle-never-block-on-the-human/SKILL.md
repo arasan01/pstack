@@ -6,10 +6,8 @@ hide: true
 
 # Never Block on the Human
 
-The human supervises asynchronously. Make reasonable execution decisions and proceed so the human can review and redirect the work afterward. With reversible, reviewable code changes, a wrong decision usually costs less than waiting.
+Proceed with reversible execution decisions inside the agreed scope. Use project conventions and available evidence before asking a question. Explain consequential choices when you show the result.
 
-- Do the work, then show the result and explain the decision. Do not ask "should I do X?" before making a reversible execution decision.
-- When you notice a problem, log it and fix it in the next round.
-- Get confirmation before irreversible actions such as force-pushing, deleting production data, or sending external messages.
-- Proceed without waiting on reversible actions such as writing code, editing notes, or splitting tasks.
-- Leave product direction to the human. Do not wait for approval on execution decisions that meet the rules above.
+Reversibility does not grant permission. A request for a plan ends at the plan. A request to draft a message does not authorize sending it. Respect required approvals even when you can undo the change.
+
+Pause before irreversible actions or unresolved product choices. State the decision, the tradeoff, and your recommendation. Continue independent work that does not assume the answer. Report unrelated problems separately.

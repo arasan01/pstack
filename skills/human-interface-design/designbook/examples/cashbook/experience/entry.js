@@ -335,15 +335,17 @@
     return data.bankAccounts.map(bank => {
       let statement = bank.opening;
       let recorded = bank.opening;
+      const daily = new Map();
       let last = '';
       let pending = 0;
       for (const line of data.statements) if (line.bankId === bank.id && isLiveStatement(line)) {
+        daily.set(line.date, (daily.get(line.date) ?? 0) + line.cents);
         statement += line.cents;
         if (line.date > last) last = line.date;
         if (!linked.has(line.id)) pending++;
       }
       for (const txn of data.transactions) if (txn.bankId === bank.id) recorded += txn.cents;
-      return { ...bank, statement, recorded, last, pending };
+      return { ...bank, statement, recorded, last, pending, daily };
     });
   }
 
@@ -374,9 +376,36 @@
     return `<ul class="entry-chart" aria-label="${esc(label)}" style="--bars:${buckets.length}">${buckets.map(({ name, value, period, tone }) => `<li tabindex="0" aria-label="${esc(`${name}${period ? `, ${period}` : ''}: ${dollars(value)}`)}"><span class="entry-plot" aria-hidden="true"><span class="${tone ?? ''}" style="--height:${Math.abs(value) / max * 100}%"></span></span><span class="entry-plot-label">${esc(name)}</span><span class="entry-plot-value" aria-hidden="true"><b>${dollars(value)}</b>${period ? `<small>${esc(period)}</small>` : ''}</span></li>`).join('')}</ul>`;
   }
 
+  function statementHistory(bank) {
+    if (!bank.daily.size) return '';
+    const days = [...bank.daily.keys()].sort().slice(-14);
+    let balance = bank.statement;
+    const closes = new Array(days.length);
+    for (let i = days.length - 1; i >= 0; i--) {
+      closes[i] = balance;
+      balance -= bank.daily.get(days[i]);
+    }
+    const low = Math.min(balance, ...closes);
+    const span = Math.max(balance, ...closes) - low || 1;
+    const y = value => 52 - (value - low) * 44 / span;
+    const start = Date.parse(days[0]) - 86400000;
+    const period = Date.parse(bank.last) - start;
+    const x = date => 4 + 292 * (Date.parse(date) - start) / period;
+    const path = `M4 ${y(balance)}` + days.map((day, i) => ` H${x(day)} V${y(closes[i])}`).join('');
+    return `<details class="entry-trend"><summary aria-label="Statement closing balances for ${esc(bank.name)}">
+      <svg viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true">
+        <path d="${path} V60 H4 Z" fill="currentColor" fill-opacity=".09"/>
+        <path d="${path}" fill="none" stroke="currentColor" stroke-width="1.8" vector-effect="non-scaling-stroke"/>
+        ${days.map((day, i) => `<circle cx="${x(day)}" cy="${y(closes[i])}" r="3" fill="currentColor" stroke="white"/>`).join('')}
+      </svg>
+      <span><span>${days.length === 1 ? 'Opening' : CB.date(days[0])}</span><span>${CB.date(bank.last)}</span></span></summary>
+      <ol>${days.map((day, i) => `<li>${CB.date(day)} <b>${dollars(closes[i])}</b></li>`).join('')}</ol>
+    </details>`;
+  }
+
   function bankCard(bank) {
     const params = { id: bank.id };
-    return `<small>${esc(bank.number)}</small><div class="entry-amounts"><span><strong>${amount(bank.statement)}</strong><small>Statement balance${bank.last ? ` · ${esc(CB.date(bank.last))}` : ''}</small></span><span><strong>${amount(bank.recorded)}</strong><small>Balance in Xero</small></span></div><p class="entry-balance-diff"><span>Balance difference</span><b class="hid-worklist-number">${amount(bank.statement - bank.recorded)}</b></p><div class="entry-actions">${bank.pending ? link(`Reconcile ${plural(bank.pending, 'item')}`, 'bank', { ...params, tab: 'reconcile' }, 'button primary') : link('View account transactions', 'bank', { ...params, tab: 'transactions' }, 'button')}${link('Import bank statement', 'bank', { ...params, tab: 'statements', import: '1' })}</div>`;
+    return `<small>${esc(bank.number)}</small><div class="entry-amounts"><span><strong>${amount(bank.statement)}</strong><small>Statement balance</small></span><span><strong>${amount(bank.recorded)}</strong><small>Balance in Xero</small></span></div>${statementHistory(bank)}<p class="entry-balance-diff"><span>Balance difference</span><b class="hid-worklist-number">${amount(bank.statement - bank.recorded)}</b></p><div class="entry-actions">${bank.pending ? link(`Reconcile ${plural(bank.pending, 'item')}`, 'bank', { ...params, tab: 'reconcile' }, 'button primary') : link('View account transactions', 'bank', { ...params, tab: 'transactions' }, 'button')}${link('Import bank statement', 'bank', { ...params, tab: 'statements', import: '1' })}</div>`;
   }
 
   function tasksCard(banks, invoices, bills) {
@@ -449,7 +478,7 @@
     const draft = CB.ui.homeLayout;
     const order = draft ?? baseline;
     const hidden = [...widgets].filter(([id]) => !order.includes(id));
-    root.innerHTML = `<section class="page entry-home"><div class="bar"><h1>Business overview</h1><div class="entry-actions">${draft ? `<button type="button" class="button" id="entry-add-widget"${disabled(!hidden.length)}>Add widget</button><button type="button" class="button" id="entry-cancel-layout">Cancel</button><button type="button" class="button primary" id="entry-save-layout">Save homepage</button>` : '<button type="button" class="button primary" id="entry-edit-layout">Edit homepage</button>'}</div></div>
+    root.innerHTML = `<section class="page entry-home"><div class="bar"><h1>Business overview</h1><div class="entry-actions">${draft ? `<button type="button" class="button" id="entry-add-widget"${disabled(!hidden.length)}>Add widget</button><button type="button" class="button" id="entry-cancel-layout">Cancel</button><button type="button" class="button primary" id="entry-save-layout">Save homepage</button>` : '<button type="button" class="button" id="entry-edit-layout">Edit homepage</button>'}</div></div>
       <div class="entry-board">${order.map((id, position) => {
         const widget = widgets.get(id);
         return `<article class="entry-widget" data-widget="${esc(id)}"><header><h3>${widget.href ? `<a href="${esc(widget.href)}">${esc(widget.title)}</a>` : esc(widget.title)}</h3>${draft ? `<div class="entry-widget-controls" aria-label="${esc(widget.title)} position"><button type="button" class="button" data-move="-1" aria-label="Move ${esc(widget.title)} earlier"${disabled(position === 0)}>↑</button><button type="button" class="button" data-move="1" aria-label="Move ${esc(widget.title)} later"${disabled(position === order.length - 1)}>↓</button><button type="button" class="button" data-hide-widget aria-label="Hide ${esc(widget.title)}">Hide</button></div>` : ''}</header>${widget.contents()}</article>`;

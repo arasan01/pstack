@@ -92,8 +92,9 @@
       assignment:{ id:doc.assignment.id, title:doc.assignment.title, name:doc.assignment.title,
         desk:doc.assignment.desk, kind:data.kind === 'assignment' ? 'assignment' : 'package',
         handoff:data.kind, packageVersion:data.packageVersion },
-      pages:doc.pages.map(({ id, number, width, height, publication, edition, date, section, folio }) =>
-        ({ id, number, width, height, publication, edition, date, section, folio })),
+      pages:doc.pages.map(({ id, number, width, height, publication, edition, date, section, folio, artwork }) =>
+        ({ id, number, width, height, publication, edition, date, section, folio,
+          artwork:artwork === 'east-pier' ? artwork : undefined })),
       stories:doc.stories.map(({ id, title, pageId, frame:{ x, y, width, height }, checkedIn }) =>
         ({ id, title, pageId, frame:{ x, y, width, height }, checkedIn:portableRevision(checkedIn) })),
     };
@@ -578,6 +579,8 @@
       const badge = element('span', `af-story-mark af-status-${status.key}`, status.mark);
       badge.setAttribute('aria-hidden', 'true');
       row.append(badge, element('strong', '', story.title), element('span', 'af-story-state', status.label));
+      const page = document.pages.find(page => page.id === story.pageId);
+      row.append(element('span', 'af-story-folio', `p. ${page.number}`));
       listItem.append(row);
       stories.append(listItem);
     }
@@ -635,4 +638,10 @@
   }
   app.registerPanel('assignments', { label:'Assignments', render:renderPanel });
   app.onRender(() => { if (doc()) remember(doc().id); });
+  const front = model.openDocument(cityAssignment()).pages[0];
+  model.setView('layout');
+  const rail = matchMedia('(max-width: 720px)').matches;
+  const widthScale = (innerWidth - (rail ? 90 : 366)) / (front.width + 22);
+  const heightScale = Math.max(.75, (innerHeight - 185) / (front.height + 22));
+  model.updateContext({ zoom:Math.max(25, Math.floor(100 * Math.min(1, widthScale, heightScale))) });
 })();

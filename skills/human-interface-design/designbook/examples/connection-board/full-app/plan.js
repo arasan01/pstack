@@ -213,9 +213,26 @@ const cancelConnectionPlanGesture = (() => {
     bike:{title:'Velostation Thun',kind:'services',mark:'V',label:'Velostation',distance:'120 m',x:47,y:63},
     help:{title:'SBB Travel Centre',kind:'services',mark:'i',label:'Travel Centre',distance:'35 m',x:52,y:21}
   };
-  const buildings=Array.from({length:52},(_,i)=>{const col=i%9,row=Math.floor(i/9);return `<rect x="${col*62-67+(row%2)*19}" y="${row*89-66}" width="${27+(i*13)%22}" height="${19+(i*7)%29}" rx="2"/>`;}).join('');
   function mapArt(layers) {
-    return `<svg viewBox="0 0 390 410" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="-100" y="-160" width="590" height="720" fill="#e8e8e4"/><path fill="#d5e1ca" d="M0 280 139 318 178 435H0ZM36 0h128l-11 78L52 115 0 90Zm267 188 91-38v79l-45 18Z"/><g fill="none" stroke="#fff" stroke-width="9"><path d="M-20 85 85 21 187 29 278 80 405 44m-426 91 121-60 103 32 76 18 133-31M-12 195 86 136l121 15 85 19 123-37M-20 318 95 275l123 38 83 15 120-45M-18 409l120-53 121 14 185-65M22 0l79 122 25 158 88 140M206-24l-11 115 25 130 30 218M330-12l-75 86 27 98 80 270"/></g><path d="M391 107c-105 58-113 56-99 119s64 104 102 170" fill="none" stroke="#a6c8d6" stroke-width="41"/><g transform="rotate(37 195 205)"><path d="M-78 130H489v69H-78z" fill="#d9d8d5"/><g stroke="#777c80" stroke-width="2"><path d="M-77 138H502m-579 12h579m-579 14h579m-579 12h579m-579 12h579"/></g><path d="M-50 157h518m-518 24h518" stroke="#fbfaf6" stroke-width="4"/></g>${layers?`<g fill="#bdc4c8" opacity=".78" transform="rotate(-21 195 205)">${buildings}</g><g fill="#666c70" font-size="11" font-family="system-ui"><text x="134" y="125" transform="rotate(32 134 125)">Bahnhofstrasse</text><text x="282" y="285" transform="rotate(55 282 285)">Seestrasse</text><text x="205" y="358">Seefeld</text></g>`:''}</svg>`;
+    return `<svg viewBox="0 0 390 410" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <rect width="390" height="410" fill="#ebeae5"/>
+      <path fill="#c9dfbe" d="M0 245 80 281 92 320 15 344H0ZM0 361 104 329 135 410H0ZM296 259l44 61-32 9-24-64Z"/>
+      <path d="M411 90Q264 141 303 214T421 375" fill="none" stroke="#9dcede" stroke-width="54"/>
+      <g fill="none" stroke="white" stroke-width="6" stroke-linejoin="round">
+        <path d="M0 112 135 44 258 98 399 39M0 158 130 99 257 140 412 79M-9 240 113 180 151 200 8 279M-12 353 171 298 264 341 362 313 405 279M27 412 248 348 395 384M6 182 88 286 137 419M-8 264 59 339 86 417M141 119 95 191 187 310 216 416M151 210 256 361 326 418M239 164 284 256 349 333"/>
+        <path stroke-width="10" d="M-18 185Q54 136 92 175L222 275Q261 305 309 270L412 207"/>
+      </g>
+      ${layers ? `<g fill="#d1d1cc" stroke="#c5c6c2" stroke-width=".7" transform="rotate(-18 100 310)">
+        <path d="M-4 215h22v10H-4zM22 214h11v27H22zM46 208h25v17H60v-7H46zM55 229h20v12H55zM81 201h15v38H81zM39 255h18v16H39zM64 256h22v11H64zM75 276h15v15H75zM98 263h23v19h-11v-9H98zM128 263h23v11h-23zM126 282h21v13h-21zM107 330h24v10h-24zM107 347h18v18h-18zM142 361h18v20h-18zM175 375h24v12h-24zM218 382h16v17h-16zM243 378h13v17h-13zM266 384h14v13h-14zM292 375h27v11h-27zM324 367h23v13h-23z"/>
+      </g>` : ''}
+      <g transform="rotate(37 195 205)">
+        <path fill="#dbdad6" d="M-78 130H489v69H-78z"/>
+        <path stroke="#959695" stroke-width="1.3" d="M-77 138H502m-579 6h579m-579 12h579m-579 6h579m-579 12h579m-579 6h579m-579 12h579"/>
+        <path d="M38 150h289m-277 18h268M58 186h301" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+        <path d="M86 150h174M113 168h159M141 186h105" stroke="#b4b9bd" stroke-width="4"/>
+      </g>
+      ${layers ? `<g fill="#60656b" stroke="#f6f6f3" stroke-width="2.5" paint-order="stroke" font-size="10" font-family="system-ui"><text x="91" y="161" transform="rotate(37 91 161)">Bahnhofstrasse</text><text x="261" y="238" transform="rotate(56 261 238)">Seestrasse</text><text x="139" y="365" transform="rotate(-16 139 365)">Seefeld</text></g>` : ''}
+    </svg>`;
   }
   function mapMarker(id,point,action='poi') {
     return btn(`${point.mark==='rail'?icons.train:`<b>${point.mark}</b>`}<span>${esc(point.label)}</span>`,action,`class="plan-marker plan-marker-${point.kind}" style="--x:${point.x}%;--y:${point.y}%" data-value="${id}" ${action==='poi'?`aria-pressed="${s.near.poi===id}"`:''} aria-label="${esc(point.title)}"`);

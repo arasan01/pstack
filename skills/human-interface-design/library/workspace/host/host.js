@@ -2,6 +2,17 @@
   'use strict';
 
   const desktop = document.querySelector('#desktop');
+  if (!desktop.dataset.appSrc) {
+    const params = new URLSearchParams(location.hash.slice(1));
+    const entry = params.get('entry') || '';
+    const match = /^studio\/designbook\/examples\/([a-z0-9-]+)\/(?:[a-z0-9-]+\/)*index\.html$/.exec(entry);
+    if (!match || match[1] !== params.get('app')) {
+      desktop.textContent = 'Open the full preview URL printed by studio-add.mjs, including the part after #.';
+      return;
+    }
+    desktop.dataset.appSrc = `../../../../${entry}`;
+    document.title = desktop.dataset.appName = params.get('title') || match[1];
+  }
   const { appName: name, appSrc: entryPath } = desktop.dataset;
   const {
     createWindowFrame, mountWindowFrame,
@@ -28,7 +39,7 @@
   const win = createWindowFrame({
     id: 'work',
     name,
-    trailing: contextLabel,
+    trailing: contextLabel ?? desktop.querySelector('.appearance'),
     controls: {
       move: (event) => adjust(event, 'move'),
       resize: (event) => adjust(event, 'resize'),

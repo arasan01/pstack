@@ -6,6 +6,8 @@ hide: true
 
 # Encode Lessons in Structure
 
-If the lesson needs judgment and cannot be encoded, make the instruction more prominent and add an example of the failure mode.
+Find the decision behind the repeated mistake. Prefer a design that rules it out. For example, derive a command list from the registry instead of checking that two lists match.
 
-If a structural fix can enforce the rule, use that fix alone. Do not repeat the rule in prose.
+If the design still permits the mistake, check the rule where it first becomes observable. Try a past failure and a valid alternative. A check that rejects both needs a narrower rule.
+
+Do not repeat an enforced rule in prose. If the distinction requires judgment, keep one instruction at the decision point and show an example where the choice changes.

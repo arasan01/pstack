@@ -2,7 +2,7 @@ const GaugeCAD = (() => {
   const radians = Math.PI / 180;
   const turn = 2 * Math.PI;
   const bevel = 3;
-  const labelHeight = 15;
+  const labelHeight = 18;
   const labelDirections = [[0, -1], [1, 0], [-1, 0], [0, 1], [1, -1], [-1, -1], [1, 1], [-1, 1]];
   const bolt = 45 / Math.sqrt(2);
 
@@ -27,6 +27,7 @@ const GaugeCAD = (() => {
       return [x - (ax + bx) * inset, y - (ay + by) * inset];
     });
     const face = rim.map(([x, y]) => [x, y, 0]);
+    const underside = outline.map(([x, y]) => [x, y, -thickness + bevel]);
     const sides = outline.map(([x, y], i) => {
       const j = (i + 1) % outline.length;
       const [nx, ny] = outline[j];
@@ -39,7 +40,6 @@ const GaugeCAD = (() => {
         upper: [face[i], face[j], [nx, ny, -bevel], [x, y, -bevel]],
       };
     });
-    const span = 2 * Math.max(...outline.map(([x, y]) => Math.hypot(x, y)));
     let surfaces, features;
 
     function contactSurfaces() {
@@ -87,7 +87,13 @@ const GaugeCAD = (() => {
       const a = azimuth * radians;
       const e = elevation * radians;
       const ca = Math.cos(a), sa = Math.sin(a), ce = Math.cos(e), se = Math.sin(e);
-      const scale = Math.max(.01, Math.min((width - 44) / span, (height - 46) / Math.hypot(span, thickness))) * zoom;
+      let radiusX = 0, radiusY = 0;
+      for (const [x, y] of outline) {
+        radiusX = Math.max(radiusX, Math.abs(ca * x - sa * y));
+        radiusY = Math.max(radiusY, Math.abs(sa * x + ca * y));
+      }
+      const scale = Math.max(.01, Math.min((width - 48) / (2 * radiusX),
+        (height - 84) / (2 * radiusY * se + thickness * ce))) * zoom;
       const ox = width / 2;
       const oy = height / 2 - thickness * ce * scale / 2;
       const view = {
@@ -104,6 +110,8 @@ const GaugeCAD = (() => {
     }
 
     function pick(view, x, y) {
+      const label = view.labels?.find(box => x >= box.left && x <= box.right && y >= box.top && y <= box.bottom);
+      if (label) return label.id;
       const point = view.plane(x, y);
       if (point) {
         const [wx, wy] = point;
@@ -147,6 +155,12 @@ const GaugeCAD = (() => {
       };
       const steel = (level) => `rgb(${level - 4}, ${level}, ${level + 2})`;
       const edge = '#333f42';
+      ctx.save();
+      ctx.shadowColor = '#05292f77';
+      ctx.shadowBlur = 16;
+      ctx.shadowOffsetY = 9;
+      fill(underside, '#263a40');
+      ctx.restore();
       for (const { normal: [nx, ny], wall, lower } of sides) {
         const toward = nx * vx + ny * vy;
         if (toward <= 0 || view.ce <= 1e-8) continue;
@@ -170,8 +184,10 @@ const GaugeCAD = (() => {
         ctx.closePath();
       };
       const surface = ctx.createLinearGradient(width * .27, height * .16, width * .68, height * .81);
-      surface.addColorStop(0, '#b4bcbf');
-      surface.addColorStop(1, '#969fa2');
+      surface.addColorStop(0, '#e0e9ed');
+      surface.addColorStop(.34, '#abb8c0');
+      surface.addColorStop(.64, '#ced7dc');
+      surface.addColorStop(1, '#929ea5');
       ctx.beginPath();
       polygon(face);
       for (const { x, y, rx, ry } of apertures) ellipse(x, y, rx, ry);
@@ -197,10 +213,10 @@ const GaugeCAD = (() => {
       for (const { hole, x, y, rx, ry } of apertures) {
         const offset = view.ce * view.scale;
         const wall = ctx.createLinearGradient(x - rx, y - ry, x + rx, y + ry);
-        wall.addColorStop(0, '#808a8d');
-        wall.addColorStop(.54, '#363f42');
-        wall.addColorStop(.83, '#667074');
-        wall.addColorStop(1, '#a6afb1');
+        wall.addColorStop(0, '#505e66');
+        wall.addColorStop(.36, '#253038');
+        wall.addColorStop(.72, '#849198');
+        wall.addColorStop(1, '#586972');
         ctx.save();
         ctx.beginPath();
         ellipse(x, y, rx, ry);
@@ -263,7 +279,7 @@ const GaugeCAD = (() => {
         }
       }
 
-      drawLabels(ctx, width, height, apertures.concat(view.targets), { selected, hover, actual, programmed }, segment);
+      view.labels = drawLabels(ctx, width, height, apertures.concat(view.targets), { selected, hover, actual, programmed }, segment);
       drawAxes(ctx, height, view, segment);
       ctx.restore();
     }
@@ -318,33 +334,74 @@ const GaugeCAD = (() => {
     return 0;
   }
 
+  function crossesBore(x, y, box, targets) {
+    const dx = Math.max(box.left, Math.min(box.right, x)) - x;
+    const dy = Math.max(box.top, Math.min(box.bottom, y)) - y;
+    for (const bore of targets) {
+      if (!bore.hole || (bore.x === x && bore.y === y)) continue;
+      const u = dx / bore.rx, v = dy / Math.max(bore.ry, .01);
+      const a = (bore.x - x) / bore.rx, b = (bore.y - y) / Math.max(bore.ry, .01);
+      const t = Math.max(0, Math.min(1, (u * a + v * b) / (u * u + v * v)));
+      if ((a - t * u) ** 2 + (b - t * v) ** 2 < 1) return true;
+    }
+    return false;
+  }
+
   function drawLabels(ctx, width, height, targets, { selected, hover, actual, programmed }, segment) {
-    ctx.font = '11px "Segoe UI", Tahoma, Arial, sans-serif';
+    ctx.font = '600 11px "Segoe UI", Tahoma, Arial, sans-serif';
     ctx.textBaseline = 'middle';
-    const placed = [{ left: 0, right: 69, top: height - 57, bottom: height }];
+    const placed = [
+      { left: 0, right: 69, top: height - 57, bottom: height },
+      { left: width - 138, right: width, top: height - 31, bottom: height },
+      { left: width - 64, right: width, top: 0, bottom: 64 },
+      { left: 0, right: width - 64, top: 0, bottom: 30 }
+    ];
     const overlaps = (a, b) => a.left < b.right + 3 && a.right > b.left - 3 && a.top < b.bottom + 3 && a.bottom > b.top - 3;
     const occupied = targets.map(({ x, y, rx, ry }) => ({ left: x - rx, right: x + rx, top: y - ry, bottom: y + ry }));
+    const leaders = [];
+    const priority = selected && targets.find(target => (target.hole ?? target.feature)?.id === selected);
 
-    for (const { hole, feature, x, y, rx, ry, points } of targets) {
+    for (let i = priority ? -1 : 0; i < targets.length; i++) {
+      if (i >= 0 && targets[i] === priority) continue;
+      const { hole, feature, x, y, rx, ry, points } = i < 0 ? priority : targets[i];
       const { id } = hole ?? feature;
       if (!id || x + rx < 0 || x - rx > width || y + ry < 0 || y - ry > height) continue;
       const tag = programmed.includes(id) ? `${id}*` : id;
       const tagWidth = Math.ceil(ctx.measureText(`${id}*`).width) + 8;
-      let box;
-      for (const gap of [5, 13, 24, 38]) {
+      let box, fallback;
+      const outward = y > height / 2 ? -1 : 1;
+      for (const gap of [5, 13, 24, 38, 52, 68, 84, 100]) {
         for (const [dx, dy] of labelDirections) {
           const left = Math.round(x - tagWidth / 2 + dx * (rx + tagWidth / 2 + gap));
-          const top = Math.round(y - labelHeight / 2 + dy * (ry + labelHeight / 2 + gap));
-          const candidate = { left, top, right: left + tagWidth, bottom: top + labelHeight };
+          const top = Math.round(y - labelHeight / 2 + dy * outward * (ry + labelHeight / 2 + gap));
+          const candidate = { id, left, top, right: left + tagWidth, bottom: top + labelHeight };
           if (left < 2 || top < 2 || candidate.right > width - 2 || candidate.bottom > height - 2) continue;
           if (occupied.some(aperture => overlaps(candidate, aperture)) || placed.some(label => overlaps(candidate, label))) continue;
+          const ax = Math.max(left, Math.min(candidate.right, x));
+          const ay = Math.max(top, Math.min(candidate.bottom, y));
+          const line = {
+            left: Math.min(x, ax), right: Math.max(x, ax),
+            top: Math.min(y, ay), bottom: Math.max(y, ay),
+            start: [x, y], end: [ax, ay],
+          };
+          if (placed.some(label => overlaps(line, label)) || leaders.some(previous =>
+            overlaps(previous, candidate) || (overlaps(previous, line) &&
+              cross(previous.start, previous.end, line.start) * cross(previous.start, previous.end, line.end) <= 0 &&
+              cross(line.start, line.end, previous.start) * cross(line.start, line.end, previous.end) <= 0))) continue;
+          candidate.line = line;
+          if (crossesBore(x, y, candidate, targets)) {
+            fallback ??= candidate;
+            continue;
+          }
           box = candidate;
           break;
         }
         if (box) break;
       }
+      box ??= fallback;
       if (!box) continue;
       placed.push(box);
+      leaders.push(box.line);
 
       const { left, top, right, bottom } = box;
       const anchorX = Math.max(left, Math.min(right, x));
@@ -353,14 +410,17 @@ const GaugeCAD = (() => {
       const rimFraction = points ? polygonRim(points, x, y, dx, dy) : 1 / Math.hypot(dx / rx, dy / Math.max(ry, .01));
       const active = id === selected || id === hover;
       segment(x + dx * rimFraction, y + dy * rimFraction, anchorX, anchorY, active ? '#fff3a0' : '#384a4e');
-      ctx.fillStyle = id === selected ? '#fff8c2' : '#fafbf9';
-      ctx.fillRect(left, top, tagWidth, labelHeight);
-      ctx.strokeStyle = active ? '#675614' : id === actual?.id ? '#246b75' : '#293638';
+      ctx.beginPath();
+      ctx.roundRect(left + .5, top + .5, tagWidth - 1, labelHeight - 1, 3);
+      ctx.fillStyle = active ? '#fff5a9' : '#16333eea';
+      ctx.fill();
+      ctx.strokeStyle = active ? '#675614' : id === actual?.id ? '#95fbed' : '#e5f8ff91';
       ctx.lineWidth = 1;
-      ctx.strokeRect(left + .5, top + .5, tagWidth - 1, labelHeight - 1);
-      ctx.fillStyle = '#182226';
+      ctx.stroke();
+      ctx.fillStyle = active ? '#182226' : '#f6fcff';
       ctx.fillText(tag, left + 4, top + labelHeight / 2);
     }
+    return placed.filter(box => box.id);
   }
 
   function drawAxes(ctx, height, view, segment) {

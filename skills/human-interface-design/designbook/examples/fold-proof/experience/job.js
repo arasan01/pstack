@@ -65,12 +65,12 @@
   let current = freeze(suppliedJob());
   let saved = current;
   let generation = 0;
-  let navigation = defaultContext();
+  let navigation = defaultContext('folding');
   rebuildSources();
 
-  function defaultContext() {
+  function defaultContext(view = 'press') {
     const partId = current.parts[0].id;
-    return freeze({partId, step: 'job', view: 'press', slot: 1, sheetId: `${partId}:sheet-1`, documentId: null, sourceId: null});
+    return freeze({partId, step: 'job', view, slot: 1, sheetId: `${partId}:sheet-1`, documentId: null, sourceId: null});
   }
 
   function rebuildSources() {

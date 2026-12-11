@@ -60,6 +60,8 @@ The Host clip uses an original synthesized radio announcement. It gives the Host
 Use cool gray for the instrument faces and reserve lime for signal and route marks. [FL Studio Mixer routing](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/mixer.htm#Mixer_Sidechain) informs the sequence: select the source insert, operate the named destination switch, and read the resulting connection.
 
 ## Colors
++
++Use satin aluminum for the light desk and graphite for the dark desk. Keep meter wells and the cable bed dark in both appearances. Print scale marks in dark ink on aluminum so the lime signal and held peaks remain distinct from the scale.
 
 Keep the work area cool gray. Use lime for both active signal and connected routes, and distinguish the two by shape and location. Use the pale line for the held peak and the moving fill for the current level. Show the selected insert's name and mark the selection in its strip. Keep the keyboard outline separate from the selection and the cable.
 
@@ -73,7 +75,9 @@ Keep the narrow strips adjacent on shared meter, fader, and destination rows. Ke
 
 ## Elevation & Depth
 
-Use a shallow lip on the fader slot and a light cut on the cap. The peg, path, and held-peak line should read as marks, not as raised controls. Leave the route line out of the meter well. The current candidate has separate meter and fader zones, so the cap does not cross the meter. Do not assume the overlapping fader and input-meter design of the older study is present here.
+The gain target spans the strip over the stereo meter. A fine index becomes a solid machined cap on hover, touch or keyboard adjustment. The meter can disappear behind it. Place the hold at the foot of the meter, before the mute key. A cut breaks the printed path to the sends, not the meter tap.
+
+Current and Master stay fixed as the insert bank scrolls. Open Music in front of the playlist. Follow each cable to its own socket, including Master.
 
 ## Shapes
 

@@ -153,3 +153,24 @@
   .wc .wc-button, .wc .wc-select { min-block-size: 36px; }
   .wc .wc-button { min-inline-size: 34px; }
 }
+
+:root[data-appearance="dark"] .document > .wc:not([hidden]) {
+  --wc-bar: var(--chrome);
+  --wc-border: var(--line);
+  --wc-ink: var(--ink);
+  --wc-muted: var(--muted);
+  --wc-blue: var(--accent);
+  --wc-focus: var(--focus);
+
+  :is(.wc-button,.wc-select):hover { background: var(--hover); }
+  .wc-button[aria-pressed=true], .wc-empty .wc-button {
+    color: #c4e1ff;
+    border-color: #476994;
+    background: var(--selected);
+  }
+  .wc-stage { background: #24252a; }
+  .wc-current { background: var(--selected); }
+  .wc-add { background: var(--added); color: var(--on-added); }
+  .wc-remove { background: var(--removed); color: var(--on-removed); }
+  .wc-blank { background: var(--chrome); }
+}

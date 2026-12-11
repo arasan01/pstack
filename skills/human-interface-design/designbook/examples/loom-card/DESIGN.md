@@ -50,9 +50,17 @@ components:
 
 In [Loom Card](experience/index.html), a drafter edits a rectangular motif array and checks the revised drawing in Model and on a paper layout. [Autodesk AutoCAD Drafting & Annotation](https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-DidYouKnow/files/GUID-11F6539E-DFA2-4DC9-8146-50C95799675C.htm) is the workflow reference. This study uses local drawing files. It does not read or write DWG.
 
+## Recent drawings
+
+Show each drawing’s geometry in Recent. Use the current drawing when open and the saved drawing after close. A drafter can distinguish the repeat from the notes before opening either file.
+
+`shell.js` retains the Start commands and file tabs. `drafting.js` draws the same layer colors and dimensions in Recent and Model. Keep the model grid quieter than the strokes and place the coordinate axes clear of the repeat. At 390 px, stack the drawings and keep each preview a single keyboard or pointer target.
+
 ## Colors
 
-Keep Model space darker than the ribbon. Use blue for the array and its selection accents. Mark keyboard focus with a separate 2 px gold outline. Keep neutral grid lines dimmer than the motif. Use gold for construction dimensions and violet for the source block.
+Light uses a satin silver ribbon and dark lettering. Dark uses graphite and pale lettering. Keep the drawing field and Recent thumbnails dark in both appearances so layer colors match. The paper layout stays white. Use dark ochre for focus on silver and gold on dark surfaces.
+
+Keep Model space darker than the ribbon. Use blue for the array and its selection accents. Mark keyboard focus with a separate 2 px outline. Keep neutral grid lines dimmer than the motif. Use gold for construction dimensions and violet for the source block.
 
 ## Typography
 

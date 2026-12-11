@@ -25,7 +25,8 @@
   let saved = project;
   let menuAnchor;
   let lastTransport;
-  let browserOpen = !matchMedia('(max-width: 535px)').matches;
+  const compactWorkspace = matchMedia('(max-width: 535px)');
+  let browserOpen = !compactWorkspace.matches;
   let exportPending = false;
   let recorder;
   let audioPreferences = { source: 1, recordStart: 'auto' };
@@ -173,7 +174,7 @@
     const win = windows.get(name);
     if (!win) return;
     win.hidden = false;
-    if (browserOpen && matchMedia('(max-width: 535px)').matches) toggleBrowser(false);
+    if (browserOpen && compactWorkspace.matches) toggleBrowser(false);
     raise(name);
     controllers.get(name)?.render();
     restoreFocus(name, focusSelector);
@@ -528,7 +529,7 @@
       for (const name of ['left', 'top', 'width', 'height']) win.style.removeProperty(name);
     }
     open('playlist');
-    if (!matchMedia('(max-width: 535px)').matches) toggleBrowser(true);
+    if (!compactWorkspace.matches) toggleBrowser(true);
   }
 
   function openTemplate(harbor) {
@@ -710,9 +711,14 @@
     const target = event.target.closest('.views [data-open]');
     if (target && ['playlist', 'rack'].includes(target.dataset.open)) open(target.dataset.open);
   });
+  compactWorkspace.addEventListener('change', ({matches}) => {
+    if (matches && browserOpen && !$('#browser-dock').contains(document.activeElement)) toggleBrowser(false);
+  });
   toggleBrowser(browserOpen);
   engine.setMode('song');
   raise('playlist');
+  windows.get('mixer').hidden = false;
+  raise('mixer');
   refresh();
   if (embeddedInPearl) {
     localAudioBar.hidden = false;

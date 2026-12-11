@@ -1,10 +1,21 @@
 * { box-sizing: border-box; }
 :root {
-  color-scheme: dark;
   background: #08090c;
-  color: #f8f5f5;
+  color: light-dark(#162235, #f8f5f5);
+  --drawer: light-dark(#f7f4fbf5, #211f2af5);
+  --drawer-text: light-dark(#292035, #eee8ef);
+  --drawer-muted: light-dark(#564c64, #c4bacd);
+  --drawer-accent: light-dark(#564073, #e2cef7);
+  --drawer-focus: light-dark(#d7c4f1, #e7d8fa);
+  --drawer-edge: light-dark(#806798, #eee1fc);
+  --home-base: light-dark(#dbe3e9, #263342);
   font: 16px/1.2 Roboto, Arial, sans-serif;
   font-synthesis: none;
+}
+:root[data-appearance="dark"] { color-scheme: dark; }
+:root[data-appearance="light"] {
+  color-scheme: light;
+  --hid-tv-focus-ring: #273853;
 }
 body { margin: 0; overflow: hidden; }
 [hidden] { display: none !important; }
@@ -19,17 +30,18 @@ button:focus-visible { outline: 2px solid #fff5df; outline-offset: 3px; }
   overflow: hidden;
   isolation: isolate;
   transform: translate(-50%, -50%) scale(var(--scale, 1));
-  background: #222c3a;
+  background: light-dark(#e5e4ea, #222c3a);
 }
 #home, #overlays { position: absolute; inset: 0; }
 #overlays { z-index: 10; pointer-events: none; }
 .orbit-layer { position: absolute; inset: 0; pointer-events: auto; }
 #home {
   --orbit-space: 16px;
-  --orbit-inactive: .48;
+  --orbit-inactive: .76;
   --wallpaper: url("media/estuary.svg");
-  background: linear-gradient(180deg, #1016243b, transparent 32%, #1419272b 51%, #0b151dbf),
-    var(--wallpaper) center / cover no-repeat, #263342;
+  background: linear-gradient(90deg, light-dark(#ecf1f7ef, #070d1dc9), light-dark(#e9eef6ae, #0b142658) 47%, transparent 73%),
+    linear-gradient(180deg, light-dark(#e5ecf7f0, #1016243b), transparent 32%, transparent 54%, light-dark(#dce4efac, #07101cac)),
+    var(--wallpaper) center / cover no-repeat, var(--home-base);
 }
 #home[data-wallpaper="ridge"] { --wallpaper: url("media/ridge.svg"); }
 #home[data-wallpaper="solid"] { --wallpaper: none; }
@@ -44,7 +56,7 @@ button:focus-visible { outline: 2px solid #fff5df; outline-offset: 3px; }
   align-items: center;
   gap: 12px;
   min-height: 54px;
-  color: #fff8f1;
+  color: light-dark(#162235, #fff8f1);
 }
 .orbit-status-tools {
   display: flex;
@@ -52,8 +64,9 @@ button:focus-visible { outline: 2px solid #fff5df; outline-offset: 3px; }
   gap: 3px;
   padding: 3px;
   border-radius: 30px;
-  background: rgb(231 223 231 / 17%);
-  backdrop-filter: blur(10px);
+  background: linear-gradient(155deg, #ffffff2e, #ccdfff12), light-dark(#f8fbff9c, #111a2e4d);
+  box-shadow: inset 0 1px 1px #fff6, inset 0 -1px 1px #ffffff2b, 0 5px 16px #05091b33;
+  backdrop-filter: blur(22px) saturate(150%);
 }
 .orbit-status-button {
   display: grid;
@@ -66,7 +79,7 @@ button:focus-visible { outline: 2px solid #fff5df; outline-offset: 3px; }
   background: transparent;
   font-size: 25px;
 }
-#home:not([data-covered][data-preview-appearance]) .orbit-status-button[data-current] { background: #fbede7; color: #312e38; outline: none; }
+#home:not([data-covered][data-preview-appearance]) .orbit-status-button[data-current] { background: light-dark(#273853, #fbede7); color: light-dark(#fff, #312e38); outline: none; }
 .orbit-unread { display: grid; width: 26px; height: 26px; border: 2px solid; border-radius: 50%; place-items: center; font-size: 16px; }
 .orbit-clock {
   min-width: 115px;
@@ -79,7 +92,7 @@ button:focus-visible { outline: 2px solid #fff5df; outline-offset: 3px; }
 #shelves {
   position: absolute;
   inset: 105px 0 0;
-  padding-top: 201px;
+  padding-top: 10px;
   overflow: hidden;
   scrollbar-width: none;
   overscroll-behavior: contain;
@@ -122,7 +135,12 @@ button:focus-visible { outline: 2px solid #fff5df; outline-offset: 3px; }
 }
 .orbit-category > span:last-child { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .orbit-category .orbit-mark { font-size: 27px; }
-.orbit-row[data-active] .orbit-category[data-current] { background: #f7ebdf; color: #252733; text-shadow: none; outline: none; }
+:root[data-appearance="light"] :is(.orbit-clock, .orbit-category, .hid-tv-caption) { text-shadow: 0 1px 5px #fffc; }
+:root[data-appearance="light"] .hid-tv-caption {
+  background: #edf2f9b8;
+  box-shadow: 0 0 12px 4px #edf2f9b8;
+}
+#home .orbit-row[data-active] .orbit-category[data-current] { background: light-dark(#273853, #f7ebdf); color: light-dark(#fff, #252733); text-shadow: none; outline: none; }
 .orbit-rail { overflow: hidden; scrollbar-width: none; }
 .orbit-track {
   position: relative;
@@ -145,12 +163,24 @@ button:focus-visible { outline: 2px solid #fff5df; outline-offset: 3px; }
   --hid-tv-card-width: var(--tile-width);
   --hid-tv-card-height: var(--tile-height);
 }
+.orbit-row .hid-tv-face { box-shadow: 0 5px 12px #0107134d; }
+.orbit-row .hid-tv-face::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  box-shadow: inset 0 1px 1px #ffffff36, inset 0 0 0 1px #ffffff17;
+  pointer-events: none;
+}
+.orbit-row .hid-tv-card[data-current]:is(:active, [data-selecting]) > .hid-tv-face { transform: scale(1.03); }
+.orbit-row[data-kind="mobile"] { --hid-tv-radius: 22px; }
 .hid-tv-face > .orbit-mark { font-size: 28px; }
 .orbit-row[data-kind="mobile"] .hid-tv-face > .orbit-mark { font-size: 40px; }
 .orbit-brand-name { max-width: 114px; font-size: 18px; font-weight: 650; text-wrap: balance; }
 .orbit-film-face::after { content: ""; position: absolute; inset: 46% 0 0; background: linear-gradient(transparent, #060a13cd); }
 .orbit-art-title { position: absolute; z-index: 1; inset: auto 13px 12px; font: 600 23px/1.1 Georgia, serif; text-shadow: 0 2px 9px #000b; }
-#home[data-glow="soft"] { --hid-tv-focus-shadow: 0 0 16px 3px #f7d7ae70, 0 12px 27px #0006; }
+#home[data-glow="soft"] { --hid-tv-focus-shadow: 0 0 16px 3px light-dark(#466da268, #f7d7ae70), 0 12px 27px #0006; }
 #home[data-glow="none"] { --hid-tv-focus-shadow: 0 0 0 0 transparent; }
 #orbit-move-hint {
   position: absolute;
@@ -160,7 +190,7 @@ button:focus-visible { outline: 2px solid #fff5df; outline-offset: 3px; }
   margin: 0;
   padding: 11px 15px;
   border-radius: 13px;
-  background: #282530;
+  background: light-dark(#f7f4fb, #282530);
   font-size: 18px;
 }
 #home:not([data-reordering]) #orbit-move-hint { display: none; }
@@ -170,7 +200,7 @@ button:focus-visible { outline: 2px solid #fff5df; outline-offset: 3px; }
   inset: 35% 30% auto;
   padding: 26px;
   border-radius: 24px;
-  background: #302933;
+  background: light-dark(#f7f4fb, #302933);
   font-size: 22px;
 }
 @media (prefers-reduced-motion: reduce) {

@@ -1,17 +1,17 @@
 ---
 version: alpha
 name: Dispatch Desk
-description: A light dispatch inbox that separates triage, customer reply, and internal comment.
+description: A dispatch inbox that separates triage, customer reply, and internal comment.
 colors:
   primary: '#5e47ec'
   on-primary: '#ffffff'
   canvas: '#f8f8fa'
   rail: '#f2f0f5'
-  sidebar: '#edebf1'
+  sidebar: '#f0eff4'
   paper: '#ffffff'
   ink: '#201d2a'
   muted: '#63606d'
-  selected: '#f2f1ff'
+  selected: '#ebe9ff'
   selected-marker: '#4e3a99'
   comment: 'color-mix(in srgb, #201d2a 6%, #f8f8fa)'
   result-match: '#fff197'
@@ -91,6 +91,14 @@ components:
 
 # Service Queue: Dispatch Desk
 
+The tokens above describe Pearl’s light appearance. In dark mode, use charcoal navigation and a slightly lighter thread canvas. Customer mail sits on raised sheets, while internal comments stay close to the canvas. Keep the violet selection marker distinct from keyboard focus and yellow search matches in both appearances.
+
+## Attachments and reply scope
+
+Show the supplied CSV as aligned rows with visible missing cells, not just a filename. Separate the sender and company from the subject, and distinguish the internal audience by a lock as well as text.
+
+In `experience/index.html` retain the inbox, scoped search, independent assignment and disposition, and separate comment and reply drafts. At 320 px use Back between panes. Opening the attachment by pointer or keyboard must not change the case.
+
 ## Overview
 
 Dispatch Desk describes the [Service Queue example](experience/index.html) in Interface Studio. Its assignments, comments, and replies change only local fixtures and do not send messages.
@@ -99,7 +107,7 @@ A dispatcher can open a case to see who needs which file before taking ownership
 
 ## Colors
 
-`@experience/shell.css` distinguishes the pale gray-violet navigation and thread canvas from white customer mail. The pane divider uses `#e3e0e7`. In the [worklist styles](../../../library/records/worklists.css), `.hid-worklist-list-row.hid-worklist-selected` uses a `#b7acef` border and a violet fill. Its `::before` adds a 3px dark-violet marker at the start of the row. The marker identifies the selected case even after keyboard focus moves. The row button marks that case with `aria-current`. Yellow marks query matches without selecting the result.
+`@experience/shell.css` distinguishes the pale gray-violet navigation and thread canvas from white customer mail. The pane divider uses `#e3e0e7`. In the [worklist styles](../../../library/records/worklists.css), `.hid-worklist-list-row.hid-worklist-selected` uses a violet fill with no visible border. Its `::before` adds a 3px dark-violet marker at the start of the row. The marker identifies the selected case even after keyboard focus moves. The row button marks that case with `aria-current`. Yellow marks query matches without selecting the result.
 
 A tinted `.sq-c-bubble` distinguishes an internal comment from customer mail. The author line also identifies it as internal. The idle comment composer uses the same tint. When expanded, it becomes white with an outline.
 

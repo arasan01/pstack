@@ -184,8 +184,8 @@
       let drawing='';
       if(top){
         drawing=r(0,0,f.width,f.depth,'class="ed-fixture"')+r(0,-20,f.width,20,'fill="#686a6c"');
-        drawing+=`<text class="ed-svg-caption" x="0" y="-30">BACK</text><text class="ed-svg-caption" x="0" y="${f.depth+24}">FRONT</text>`;
-        if(ui.dimensions)drawing+=`<path d="M0 ${f.depth+30}v8m0-4h${f.width}m0-4v8 M${f.width+9} 0h12m-6 0v${f.depth}m-6 0h12" class="ed-dimension"/><text class="ed-svg-caption" x="${f.width/2}" y="${f.depth+52}" text-anchor="middle">${f.width} mm</text><text class="ed-svg-caption" x="${f.width+26}" y="${f.depth/2}" writing-mode="vertical-rl">${f.depth} mm</text>`;
+        drawing+=`<text class="ed-svg-caption" x="0" y="-33">BACK</text><text class="ed-svg-caption" x="0" y="${f.depth+38}">FRONT</text>`;
+        if(ui.dimensions)drawing+=`<path d="M0 ${f.depth+48}v12m0-6h${f.width}m0-6v12 M${f.width+9} 0h12m-6 0v${f.depth}m-6 0h12" class="ed-dimension"/><text class="ed-svg-caption" x="${f.width/2}" y="${f.depth+38}" text-anchor="middle">${f.width} mm</text><text class="ed-svg-caption" x="${f.width+42}" y="${f.depth/2}" text-anchor="middle" writing-mode="vertical-rl">${f.depth} mm</text>`;
       }else{
         const h=stackedHeight+plinth;
         drawing=r(0,-h,f.width,h,'class="ed-fixture"')+r(0,-plinth,f.width,plinth,'fill="#67696b"');

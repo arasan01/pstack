@@ -59,13 +59,13 @@
   const docks = [[615,364,-35,8],[700,314,-34,7],[866,224,-26,5],[993,149,-26,7],[481,477,-26,6],[381,565,-22,5],[195,638,-19,5],[1009,384,145,9],[1118,293,151,5],[923,458,151,6],[852,494,151,4],[743,556,148,6],[639,624,148,6],[488,740,140,5]];
   const themes = {
     historic:{water:'#dac9a0',ground:'#e5d6b4',shore:'#786548',parcel:'#92805a',road:'#eee1bf',main:'#ddcb9d',label:'#50432b',park:'#cec9a4',dock:'#9b8763',channel:'#9b8864'},
-    night:{water:'#354160',ground:'#30312e',shore:'#4f5353',parcel:'#4d4a42',road:'#616156',main:'#88704b',label:'#dad8cc',park:'#2c3d2b',dock:'#4c4b3b',channel:'#65799d'},
+    night:{water:'#1a3859',ground:'#242a31',shore:'#63859b',parcel:'#3e464f',road:'#6a7379',main:'#ce995d',label:'#f3eee2',park:'#263e38',dock:'#89989b',channel:'#537995'},
     noon:{water:'#547b83',ground:'#82936c',shore:'#c5b598',parcel:'#4d6244',road:'#aaa99c',main:'#c2baa6',label:'#f4f1df',park:'#596e4d',dock:'#bcb097',channel:'#74999d'},
     thematic:{water:'#b9dbe8',ground:'#eeece3',shore:'#8db3bf',parcel:'#cbc8bd',road:'#f3f0e9',main:'#faf6ee',label:'#514b42',park:'#dddfcb',dock:'#bdc6bc',channel:'#89bbc9'}
   };
   const boundsRect = 'x="-1200" y="-1100" width="4400" height="3500"';
   const stroke = (d,color,width,extra='') => `<path d="${d}" fill="none" stroke="${color}" stroke-width="${width}" ${extra}/>`;
-  const label = (name,x,y,color,halo,size,angle=0,extra='') => `<text x="${x}" y="${y}" fill="${color}" stroke="${halo}" stroke-width="2.7" paint-order="stroke" font-size="${size}" transform="rotate(${angle} ${x} ${y})" ${extra}>${name}</text>`;
+  const label = (name,x,y,color,halo,size,angle=0,extra='') => `<text x="${x}" y="${y}" fill="${color}" stroke="${halo}" stroke-width="3.5" paint-order="stroke" font-size="${size}" transform="rotate(${angle} ${x} ${y})" ${extra}>${name}</text>`;
   const island = svg(places['ferry-island'].polygon);
   const inset = 'M1410 -40C1350 63 1263 93 1150 145S899 253 804 312 673 399 615 455 503 540 429 573 202 659 151 747 -10 806 -86 828';
   const crossing = {
@@ -88,24 +88,25 @@
     return `<pattern id="${prefix}-${mode}-plots-${i}" width="${4*w}" height="${4*h}" patternUnits="userSpaceOnUse" patternTransform="translate(${x} ${y}) rotate(${a})"><rect width="${4*w}" height="${4*h}" fill="${t.ground}"/>${lots.join('')}</pattern>`;
   }).join('');
   const majorParks = ['M309 298 370 273 398 298 370 346 339 376 312 350Z','M879 546 916 532 945 576 926 600 886 580Z','M1034 668 1069 625 1127 613 1162 638 1141 690 1122 722 1059 743 1027 710Z','M1287 363 1317 351 1343 374 1331 418 1295 426Z'];
-  const roadArt = (t, historic) => roads.map(([d,n,x,y,a], i) => historic && [4,6,7].includes(i) ? '' : `${stroke(d,t.parcel,historic?4.25:6)}${stroke(d,i%3===0?t.main:t.road,historic?2.6:4)}${label(n,x,y,t.label,t.ground,8,a)}`).join('');
+  const roadArt = (t, historic) => roads.map(([d,n,x,y,a], i) => historic && [4,6,7].includes(i) ? '' : `${stroke(d,t.parcel,historic?4.25:6)}${stroke(d,i%3===0?t.main:t.road,historic?2.6:4)}${label(n,x,y,t.label,t.ground,11,a)}`).join('');
   const routeArt = (t, historic) => historic ? `
     ${stroke('M691 307 Q763 352 794 429', '#746044',2.3,'stroke-dasharray="5 4"')}
     ${stroke('M690 307l20 14 M791 423l10 21', '#725939',3.2)}
-    ${label('Old Quay Ferry',754,353,t.label,t.water,10,38)}
+    ${label('Old Quay Ferry',738,366,t.label,t.water,13,38)}
     ${stroke('M293 614Q367 585 434 623T551 676','#746044',2,'stroke-dasharray="5 4"')}
     ${label('Ferry to Southfields',397,604,t.label,t.water,10,21)}
-    ${stroke(crossing.canal,t.label,2.2)}${label('Canal Crossing',961,255,t.label,t.water,9,24)}` : `
-    ${[crossing.sentinel,crossing.ferry,crossing.canal].map(d=>stroke(d,t.label,6,'opacity=".75"')+stroke(d,t.main,4)).join('')}
-    ${label('Sentinel Bridge',730,408,t.label,t.water,10,34)}
+    ${stroke(crossing.canal,t.label,2.2)}${label('Canal Crossing',961,255,t.label,t.water,11,24)}` : `
+    ${[crossing.sentinel,crossing.ferry,crossing.canal].map(d=>stroke(d,t.ground,11)+stroke(d,t.label,8)+stroke(d,t.main,5)).join('')}
+    ${label('Sentinel Bridge',721,391,t.label,t.water,13,34)}
     ${label('Ferry Reach Footbridge',409,690,t.label,t.water,9,41)}
-    ${label('Canal Crossing',959,252,t.label,t.water,9,24)}
+    ${label('Canal Crossing',959,252,t.label,t.water,11,24)}
     ${stroke('M1100 306l26 10m-19-15l17 5 M1126 316l15 4',t.label,4)}
     ${label('Canal Lock',1161,310,t.label,t.ground,10,30)}`;
   function themeArt(prefix, mode) {
     const t = themes[mode], historic = mode === 'historic', noon = mode === 'noon';
     return `<g stroke-linecap="round" stroke-linejoin="round" text-anchor="middle" font-family="${historic?'Georgia,serif':'system-ui,sans-serif'}">
       <rect ${boundsRect} fill="${t.water}"/>${historic?`<rect ${boundsRect} fill="url(#${prefix}-waves)"/>`:''}
+      ${historic ? [12,20,28].map(width=>stroke(west,t.shore,width,'opacity=".08"')+stroke(east,t.shore,width,'opacity=".08"')).join('') : ''}
       ${stroke(inset,t.channel,historic?.8:1.4,'stroke-dasharray="7 4"')}
       <path d="${west}" fill="${t.ground}"/><path d="${east}" fill="${t.ground}"/>
       <g clip-path="url(#${prefix}-banks)">
@@ -118,13 +119,13 @@
       <path d="${east}" fill="none" stroke="${t.shore}" stroke-width="2"/>
       <path d="${inlet}" fill="${t.water}" stroke="${t.shore}" stroke-width="1.8"/>
       <polygon points="${island}" fill="${t.park}" stroke="${t.shore}" stroke-width="1.7"/>
-      ${label('Ferry Island',398,713,t.label,t.park,9)}
+      ${mode==='thematic'?'':label('Ferry Island',398,713,t.label,t.park,9)}
       ${docks.map(([x,y,a,n],i)=>historic&&i%3===1?'':`<path transform="translate(${x} ${y}) rotate(${a})" stroke="${t.dock}" stroke-width="2" d="${Array.from({length:n},(_,j)=>`M${j*5} 0v${(i+j)%4*2+5}`).join(' ')}"/>`).join('')}
-      ${districts.map(([n,x,y])=>label(historic?n:n.toUpperCase(),x,y,t.label,t.ground,13,historic?-21:0,'letter-spacing="1.65" font-weight="650"')).join('')}
+      ${mode==='thematic'?'':districts.map(([n,x,y])=>label(historic?n:n.toUpperCase(),x,y,t.label,t.ground,16,historic?-21:0,'letter-spacing="1.65" font-weight="650"')).join('')}
       ${!historic?trails.map(([d,n,x,y,a])=>`${stroke(d,mode==='thematic'?'#789466':'#a8ba83',2,'stroke-dasharray="4 3"')}${label(n,x,y,t.label,t.ground,9,a)}`).join(''):''}
-      ${label('Greywater River',793,360,t.label,t.water,16,-27,'font-style="italic" letter-spacing="2"')}
-      ${label('Ferry Reach',482,634,t.label,t.water,12,-25,'font-style="italic"')}
-      ${routeArt(t,historic)}
+      ${label('Greywater River',870,323,t.label,t.water,19,-27,'font-style="italic" letter-spacing="2"')}
+      ${mode==='thematic'?'':label('Ferry Reach',482,634,t.label,t.water,12,-25,'font-style="italic"')}
+      ${mode==='thematic'?Object.values(crossing).map(d=>stroke(d,t.label,4)).join(''):routeArt(t,historic)}
       ${historic?`<g transform="translate(1010 790)" fill="none" stroke="#8e7b55"><rect x="-116" y="-59" width="232" height="118" fill="#e7d8b7" stroke-width="1.2"/><rect x="-109" y="-52" width="218" height="104" stroke-width=".7"/>${label('SURVEY OF THE',0,-21,'#685435','#e7d8b7',9,0,'letter-spacing="2"')}${label('Greywater River',0,5,'#4d3d26','#e7d8b7',20)}${label('DRAWN IN 1836',0,32,'#685435','#e7d8b7',9,0,'letter-spacing="2"')}</g>`:''}
     </g>`;
   }
@@ -142,7 +143,7 @@
       ${Object.entries(themes).map(([mode,t])=>`${parcels(prefix,mode,t)}<g id="${prefix}-${mode}">${themeArt(prefix,mode)}</g>`).join('')}
       ${Object.entries(layers).map(([id,layer])=>`<g id="${prefix}-${id}" clip-path="url(#${prefix}-banks)"><path d="${extent[id]}" fill="${layer.color}" stroke="${layer.color}" fill-opacity=".73" stroke-width="2.3"/></g>`).join('')}
       <g id="${prefix}-thematic-features" font-family="system-ui,sans-serif" text-anchor="middle">
-        ${Object.values(places).filter(p=>p.polygon).map(p=>{const c=categories[p.category];return `<polygon points="${svg(p.polygon)}" fill="${c.color}" stroke="${c.line}" stroke-width="1.85" fill-opacity=".77"/>${label(p.name,p.point[0],p.point[1]+20,'#332c26','#f1ead7',11)}`;}).join('')}
+        ${Object.values(places).filter(p=>p.polygon).map(p=>{const c=categories[p.category];return `<polygon points="${svg(p.polygon)}" fill="${c.color}" stroke="${c.line}" stroke-width="1.85" fill-opacity=".77"/>${label(p.name,p.point[0],p.point[1]-22,'#241e18','#fffaf0',16,0,'font-weight="620"')}`;}).join('')}
       </g>`;
   }
   function hitThematic(x, y) {

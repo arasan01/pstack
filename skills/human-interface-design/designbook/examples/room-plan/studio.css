@@ -8,6 +8,43 @@
   --studio-accent: #2374cb;
   --studio-selection: #dceaFC;
 }
+
+@media screen {
+  :root[data-appearance=dark] {
+    color-scheme: dark;
+    color: #edf0f4;
+    background: #191c21;
+    --studio-edge: #515760;
+    --studio-chrome: #292e35;
+    --studio-accent: #90c7ff;
+    --studio-selection: #294e71;
+    --pane: #20242a;
+    --subtle: #bcc5d0;
+
+    & :focus-visible { outline-color: var(--studio-accent); }
+    & :is(.studio-documents, .studio-workspace, .studio-divider, .rp-levels) { background: #15181c; border-color: var(--studio-edge); }
+    & :is(.studio-tool, .studio-home-actions button, .studio-help button, .rp-editor button, .rp-view-sheet button, .rp-catalog-controls button) {
+      background: linear-gradient(#404650, #30353c); color: inherit; border-color: var(--studio-edge);
+    }
+    & :is(.studio-chrome, .rp-catalog-controls, .rp-editor, .rp-view-sheet, .studio-popup, .rp-levels, .studio-help) button:hover:not(:disabled) { background: #435569; }
+    & :is(.studio-project[data-active], .studio-menu-row, .studio-statusbar, .studio-help h2, .rp-furniture-scope, .rp-furniture-table th, .rp-plan-readout, .rp-catalog-controls, .rp-editor header, .rp-editor footer, .rp-view-sheet h2, .rp-view-sheet footer) {
+      color: #edf0f4; background: var(--studio-chrome); border-color: var(--studio-edge);
+    }
+    & :is(.studio-pane, .studio-popup, .studio-home, .studio-help, .rp-furniture-table, .rp-editor, .rp-view-sheet, .rp-levels) {
+      background: var(--pane); color: #edf0f4; border-color: var(--studio-edge);
+    }
+    & :is(.studio-toolbar, .studio-project, .studio-tool-group, .rp-view-fields fieldset, .rp-furniture-count) { border-color: var(--studio-edge); }
+    & :is(.rp-furniture-table button, .rp-furniture-scope strong) { background: transparent; color: inherit; }
+    & :is(.rp-furniture-table tr:hover, .rp-furniture-table button:hover, .rp-catalog-tree button:hover) { background: #343e4b; }
+    & :is(.studio-tool[aria-pressed=true], .rp-catalog-tree button[aria-pressed=true], .rp-furniture-table tr[data-selected=true], .rp-furniture-table tr[data-selected=true] button, .rp-levels button[aria-selected=true], .rp-editor footer button[type=submit], .rp-view-sheet button[type=submit]) {
+      color: white; background: var(--studio-selection); border-color: #6387ae;
+    }
+    & :is(.rp-editor, .rp-catalog-controls, .rp-view-fields) :is(input, select, textarea) { background: #161a20; border-color: #5c6776; color: #edf0f4; }
+    & :is(.studio-popup kbd, .studio-popup .studio-popup-caption, .rp-empty, .rp-furniture-count, .rp-furniture-table tr[data-hidden=true] td, .rp-levels button[data-viewable=false], .rp-draft-target, .rp-view-fields p, .rp-view-photo-results small) { color: var(--subtle); }
+    & .rp-form-error { color: #ffaba0; }
+    & .studio-project-dirty { background: #ffc881; }
+  }
+}
 * { box-sizing: border-box; }
 html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; }
 [hidden] { display: none !important; }

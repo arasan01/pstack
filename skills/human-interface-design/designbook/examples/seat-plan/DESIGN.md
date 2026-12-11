@@ -1,7 +1,7 @@
 ---
 version: alpha
 name: Cedar Sightlines
-description: A light booking workspace built around a dark hall map and a separate seat viewpoint.
+description: A booking workspace built around a dark hall map and a separate seat viewpoint.
 colors:
   primary: "#161111"
   on-primary: "#ffffff"
@@ -116,7 +116,13 @@ components:
 
 A patron comparing two nearby seats at the same price needs to see the stage from each seat before choosing. Show where the seat is on the map and what the patron can see in the view. Use the cart for the patron's draft selection and the receipt for the confirmed rehearsal order.
 
+## Performance selection
+
+Use a single programme title, dates above performance names and distinct poster art. In the hall, use translucent section labels and camera controls above the timber and velvet. Keep the accessible seat marks, separate map and sightline cameras, full price, explicit selection and rehearsal receipt. At 390 px the date and booking action stay together.
+
 ## Colors
+
+Light mode uses warm paper. Dark mode uses charcoal for the programme, seat controls and cart, with pale coral for links and a light seat action. Keep the posters, hall lighting, seat marks and sightline views identical in both modes so patrons can compare the same evidence.
 
 Use the workspace's warm paper, dark ink, and thin rule around booking navigation. The active workspace has a red underline and a heavier label. See `.cedar-nav button[aria-current]` in [app.css](experience/app.css). In `.venue-map` in [venue-workspace.css](experience/venue-workspace.css), the nearly black field separates the timber stage and seat markers. Do not use the marker red for the primary seat action.
 

@@ -1,6 +1,6 @@
 .page-tool { flex: none; width: 48px; height: 36px; padding: 2px; flex-direction: column; gap: 1px; font-size: 9px; white-space: nowrap; }
 .insert-anchor > .page-tool { border: 0 !important; box-shadow: none !important; background: none !important; }
-.insert-anchor > .page-tool:hover { background: #26262b13 !important; }
+.insert-anchor > .page-tool:hover { background: light-dark(#26262b13, #ffffff1a) !important; }
 #edit-menu { min-width: 150px; }
 .page-context-menu { position: fixed; top: auto; left: auto; z-index: 10; min-width: 168px; }
 .thumb { --thumbnail-width: 76px; }

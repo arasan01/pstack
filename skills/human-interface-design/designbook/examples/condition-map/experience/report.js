@@ -71,10 +71,16 @@
       <div class="cm-r-hero">
         <div class="cm-r-overview">${image ? `<button type="button" data-command="overview" aria-label="Open ${html(image.label)}"><img src="${html(image.src)}" alt="${html(image.label)}"></button>` : '<span>No overview image</span>'}</div>
         <div class="cm-r-object"><span class="cm-r-status" data-status="${status}">${icon('tag')}${status}</span>
-          ${cells(rowsFor('details', snapshot).filter((_, index) => index >= 1 && index <= 3))}</div>
+          ${cells([...rowsFor('details', snapshot).slice(2, 4), ['Medium', snapshot.media.medium], ['Dimensions', snapshot.media.dimensions]])}
+          <h2>Report information</h2>
+          ${cells([['Author', snapshot.author], ['Saved at', formattedDate(snapshot.savedAt)], ['Version name', status === 'Draft' ? 'Draft' : versionName(snapshot)]])}
+          ${snapshot.images.length > 1 ? `<div class="cm-r-details">${snapshot.images.filter(item => item !== image).map(item => `
+            <button type="button" data-command="overview" data-id="${html(item.id)}">
+              <img src="${html(item.src)}" alt=""><span>${html(item.label)}<small>${item.marks.length} ${item.marks.length === 1 ? 'mark' : 'marks'}</small></span>
+            </button>`).join('')}</div>` : ''}
+        </div>
       </div>
       <div class="cm-r-summary-lower">
-        <section><h2>Report information</h2>${cells([['Author', snapshot.author], ['Saved at', formattedDate(snapshot.savedAt)], ['Template', snapshot.template], ['Version name', status === 'Draft' ? 'Draft' : versionName(snapshot)]])}</section>
         <section><h2>Groups</h2>${groups.length ? `<ul class="cm-r-chips">${groups.map(group => `<li>${html(group.name)}${canManage ? `<button type="button" data-command="remove-group" data-id="${html(group.id)}" aria-label="Remove from ${html(group.name)}">×</button>` : ''}</li>`).join('')}</ul>` : '<p class="cm-r-muted">No groups yet.</p>'}</section>
       </div>
     </section>`;
@@ -515,7 +521,7 @@
         }
         case 'compare': CM.openComparison(reportId, draftView ? latest.id : snapshot.id); break;
         case 'overview': {
-          const image = overview(snapshot);
+          const image = id ? snapshot.images.find(item => item.id === id) : overview(snapshot);
           go({screen: 'image', reportId, imageId: image.id, versionId: draftView ? null : snapshot.id, mode: draftView ? 'draft' : 'readonly', returnTo: 'report', returnSection: 'summary', reportMode: mode, accessGroup});
           break;
         }

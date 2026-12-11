@@ -6,23 +6,24 @@ The shadcn registry is local only. Never publish it, host it as a remote registr
 
 ## Adapt a working area
 
-1. [Find a Studio example by operation](../designbook/catalog.md#choose-a-studio-example-for-a-visual-reference). Start from a working view that already has the layout, controls, and interactions you need. If only the shell fits, choose another view. Find the item in [registry.json](../registry.json). `meta.entry` gives the installed app entry. For a block, `meta.reference` gives the installed entry and `meta.source` points to the files for that block.
-2. Install the item in the target project. Run the commands below from the skill directory in a POSIX shell. Set `item` to the chosen ID. Set `project` to the target project if it already exists.
-3. If the example needs [separate local assets](#copy-local-assets-for-an-example), copy them. Use the block's `meta.example` as the asset item if you installed a block. Open the installed entry with `file://` and perform the operation. Record the styles and regions to keep in `DESIGN.md`. [Check the styles](#check-that-the-work-area-keeps-its-styles) and [capture the installed view](#compare-the-rendered-work-area) before editing.
-4. Limit edits to the installed files that own the changes. Start with the relevant renderer or data file and edit the entry only if needed. Keep the inherited layout, styles, and matching markup. Remove unrelated controls. Add a control only when the installed view cannot support a required action.
+Set `HID` to the absolute path of the directory containing this skill's `SKILL.md`. Run the commands from the target project so `./mockup` stays in the project, outside the installed skill. Search by the operation you want to keep. Pick the item whose [working example](../designbook/catalog.md#choose-a-studio-example-for-a-visual-reference) lets you perform that operation. For example, to edit subtitles against a recording:
 
 ```sh
-skill=$(pwd -P)
-registry=$(mktemp -d)
-project=$(mktemp -d)
-item=subtitle-fit-cue-editor-synchronized-with-media
-npm exec --offline --yes --package=shadcn@4.24.1 -- shadcn build --cwd "$skill" --output "$registry"
-(cd "$registry" && npm exec --offline --yes --package=shadcn@4.24.1 -- shadcn add "$item.json" --cwd "$project")
+node "$HID/scripts/studio-find.mjs" subtitle timing
+node "$HID/scripts/studio-add.mjs" subtitle-fit-cue-editor-synchronized-with-media ./mockup
 ```
 
-Run `add` from the built registry directory so shadcn can resolve relative dependencies. Omit `--overwrite` to keep the CLI's conflict prompt. If a block depends on an app, adapt its installed view instead of creating a parallel view from utility classes. Open the result without a server; Node and shadcn are only for authoring.
+Open the printed `file://` URL. Use the window link for a desktop mockup or the standalone entry to inspect the app itself. The installer copies the original work area, dependencies, and local assets. It skips identical files and refuses conflicting files. Use a fresh destination to avoid overwriting edits.
 
-If the pinned CLI is not cached, [copy the source directly](#reuse-a-standalone-block-or-a-single-component) or copy the matching example and its local dependencies. Do not switch to an online registry.
+For the cached shadcn CLI, use the same item and destination with `--shadcn`:
+
+```sh
+node "$HID/scripts/studio-add.mjs" subtitle-fit-cue-editor-synchronized-with-media ./mockup --shadcn
+```
+
+This uses shadcn 4.24.1 offline. If it is not cached, omit `--shadcn`. Neither path needs a server. Use `interface-studio` instead of the example ID to install the full launcher.
+
+Try the action in the copy before editing. Record what to keep in `DESIGN.md`. [Check the styles](#check-that-the-work-area-keeps-its-styles) and [capture the installed view](#compare-the-rendered-work-area). Adapt the renderer or data file rather than rebuilding the workspace. In [registry.json](../registry.json), `meta.entry` identifies an app. For a block, `meta.reference` identifies its app and `meta.source` points to the block.
 
 The manifest uses [shadcn's universal item contract](https://github.com/shadcn-ui/ui/blob/e4734c7c1a09272e5fad0713cee2b35979eedad4/packages/registry/src/registry/utils.ts#L28-L59): `registry:item` with explicit `registry:file` targets. List only UTF-8 source files in shadcn. Keep recordings, raster images, video, and fonts out of the registry, including item metadata.
 
@@ -31,7 +32,7 @@ The manifest uses [shadcn's universal item contract](https://github.com/shadcn-u
 Choose the app-specific stylesheets that define the regions you plan to keep. Use their paths relative to the original entry, not shell or utility CSS. For the Subtitle Editor's cue editor and waveform:
 
 ```sh
-bun "$skill/scripts/check-work-area.mjs" subtitle-fit-cue-editor-synchronized-with-media "$project" subtitle.css
+bun "$HID/scripts/check-work-area.mjs" subtitle-fit-cue-editor-synchronized-with-media ./mockup subtitle.css
 ```
 
 Run the same command on the installed work area before and after editing. For a block with an outer shell entry, pass `--entry=<installed-html-path>` before the stylesheet paths to select the installed work-area HTML. The check requires the installed entry to still link those original files with matching contents. If it fails, restore the original links and styles instead of selecting a different stylesheet after the edit.
@@ -67,31 +68,11 @@ Use the same region list for both captures. Restore unexpected changes instead o
 
 For a request limited to a single control, use an item such as `scrollable-tab-rail` or `navigation-rail`. Follow `meta.source` for the markup and mounting call. For an app-specific part, find its item in the app's `meta.components`. The installation also brings its original work area so you can operate the part in context. `meta.sourceModules` lists supporting code, not additional controls.
 
-For an app-specific part with separate media, set `item` to its `meta.example` **after** `add` and use the asset copy step below. To install all of Studio instead of an individual app, use `interface-studio`.
+Pass the part ID directly to `studio-add.mjs`. App-specific parts include their example's assets. A standalone control without an entry supplies source files to embed in your own page.
 
 ### Copy local assets for an example
 
-Shadcn does not install media. [studio-assets.json](../studio-assets.json) lists the existing assets each example needs, separately from the shadcn registry. For example, set `item=file-bay` **before** running `add` above to install the File Bay source. Then run this command with the same `item`, `skill`, and `project` values:
-
-<!-- The local registry check exercises this copy procedure. -->
-```sh
-node --input-type=module - "$skill" "$project" "$item" <<'JS'
-import { constants, copyFileSync, existsSync, mkdirSync, readFileSync } from 'node:fs'
-import { dirname, join } from 'node:path'
-
-const [skill, project, item] = process.argv.slice(2)
-const assets = JSON.parse(readFileSync(join(skill, 'studio-assets.json'), 'utf8'))
-for (const { path, target } of assets[item] ?? []) {
-	const source = join(skill, path)
-	const destination = join(project, target)
-	if (existsSync(destination) && readFileSync(source).equals(readFileSync(destination))) continue
-	mkdirSync(dirname(destination), { recursive: true })
-	copyFileSync(source, destination, constants.COPYFILE_EXCL)
-}
-JS
-```
-
-The command copies the original bytes. It skips identical files and stops rather than overwriting different contents. For File Bay, open `studio/designbook/examples/file-bay/full-app/index.html` under the destination with `file://`. Select `Mix.wav` in Project and Delivery to hear the difference. The preview needs neither the CLI nor a server.
+`studio-add.mjs` reads [studio-assets.json](../studio-assets.json) separately from the shadcn registry. Do not add binary files to the registry. To check that the copy includes local media, install `file-bay` and play `Mix.wav` in Project and Delivery. The recordings should sound different.
 
 When registering an example, put its media paths under the same item name in `studio-assets.json`. Each `path` starts at the skill directory. Each `target` starts at the destination and preserves the relative layout under `studio/`. Omit the item from the asset list if it needs no separate assets.
 
@@ -99,7 +80,7 @@ To check local installation and asset copies, run `npm exec --offline --yes --pa
 
 ## Start a desktop preview in Studio Shell
 
-First adapt the work area above. Add the `paper-proof` item in a separate temporary folder to obtain the working [Studio Shell registration](workspace/index.html#studio-app). Copy the shell entry and its shell styles and scripts. Point `data-app-src` at the adapted entry relative to the shell. Register the app name in the shell, not in a second title bar. The paper proof is an example of how to attach a work area, not the default work area.
+Desktop examples and their parts include `studio-window`. Keep the entire printed preview URL, including its fragment. The shared host loads the installed work area in a movable, resizable window. Edit the app files rather than its wrapper. To make a permanent entry for an adapted app, set `data-app-src` and `data-app-name` on `#desktop` as in the [Studio Shell registration](workspace/index.html#studio-app). A fixed entry takes precedence over URL parameters.
 
 Open the shell entry with `file://`. Keep the shell styles and scripts unchanged. Keep existing mobile and TV work in its platform shell.
 

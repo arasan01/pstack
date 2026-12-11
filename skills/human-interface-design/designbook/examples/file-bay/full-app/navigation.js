@@ -160,6 +160,8 @@
       return win;
     }
     windowId = newWindow('project', 'list', true).id;
+    current().ids = ['project-mix'];
+    current().anchor = current().focus = 'project-mix';
     const isTag = id => id.startsWith('tag:');
     const isSmart = id => saved.has(id);
     const parentOf = id => model.get(id)?.parent;

@@ -36,6 +36,11 @@
       </section>`;
     const search = find(root, '#sr-project-filter');
     const row = find(root, '[data-project]');
+    const preview = document.createElement('section');
+    preview.className = 'sr-scene-preview';
+    preview.innerHTML = `<header><span></span><select aria-label="Inspect scene node"></select></header>
+      <div><canvas tabindex="0"></canvas></div>`;
+    row.after(preview);
     const tabs = all(root, '[data-manager-tab]');
     const actions = all(root, '[data-manager-action]');
     view = {hooks, list:row, refresh};
@@ -50,6 +55,7 @@
       find(row,'strong').textContent = view.hooks.title ?? 'Courtyard';
       const match = row.textContent.toLowerCase().includes(search.value.trim().toLowerCase());
       row.hidden = !match;
+      preview.hidden = !match;
       actions.forEach(button => {button.disabled = !match;});
       find(root, '[data-no-projects]').hidden = match;
     }

@@ -93,8 +93,6 @@ window.SpriteFiles = (() => {
 
   function homeWorkspace() {
     const header = el('div', 'sf-home-header');
-    const logo = el('span', 'sf-logo');
-    logo.setAttribute('aria-hidden', 'true');
     const actions = el('div', 'sf-home-actions');
     const recover = button('Recover Files', () => showHome('recovery'), 'sf-link');
     if (Sprite.state.recovery.length) {
@@ -102,22 +100,30 @@ window.SpriteFiles = (() => {
       recover.classList.add('sf-recovery-present');
     }
     actions.append(button('New File…', newDialog, 'sf-link'), button('Open File…', openDialog, 'sf-link'), recover);
-    const offline = el('div', 'sf-offline', 'Offline workspace');
-    header.append(logo, actions, offline);
+    header.append(actions);
     const grid = el('div', 'sf-home-grid');
-    const files = pane('Recent Files'), folders = pane('Recent Folders'), news = pane('News');
+    const files = pane('Recent Files'), folders = pane('Recent Folders');
     files.section.id = 'sf-recent-files';
     for (const entry of Sprite.state.recent) {
       const place = entry.browserFolder || 'Browser snapshots';
-      files.well.append(recentRow(entry.name, entry.id === 'lamp-courier' && !entry.savedFile ? 'Built-in sample' : place,
-        () => Sprite.openRecent(entry.id)));
+      const sprite = byId(entry.id) ?? Sprite.state.recovery.find(item => item.id === entry.id) ?? entry;
+      const source = sprite.dirty ? 'Unsaved' : entry.id === 'lamp-courier' && !entry.savedFile ? 'Built-in sample' : place;
+      const { width, height, frames } = sprite;
+      const row = recentRow(sprite.name, `${source} · ${width} × ${height} · ${frames.length} frame${frames.length === 1 ? '' : 's'}`,
+        () => Sprite.openRecent(entry.id));
+      const image = el('canvas', 'sf-thumb');
+      image.width = width;
+      image.height = height;
+      image.setAttribute('aria-hidden', 'true');
+      image.getContext('2d').putImageData(new ImageData(Sprite.composite(sprite, sprite.view.frame), width, height), 0, 0);
+      row.firstChild.replaceWith(image);
+      files.well.append(row);
     }
     if (!Sprite.state.recent.length) files.well.append(el('p', 'sf-empty', 'No recent files.'));
     const recentFolders = new Set(Sprite.state.recent.map(entry => entry.browserFolder).filter(Boolean));
     for (const folder of recentFolders) folders.well.append(recentRow(folder, 'Choose the folder again to browse it', () => openDialog(folder), 'folder'));
     if (!recentFolders.size) folders.well.append(el('p', 'sf-empty', 'No recent folders. Use Choose Folder in Open to add one.'));
-    news.well.append(el('p', 'sf-empty', 'News is not loaded offline. Update checks and crash reporting are unavailable.'));
-    grid.append(files.section, folders.section, news.section);
+    grid.append(files.section, folders.section);
     home.replaceChildren(header, grid);
   }
 
@@ -181,7 +187,10 @@ window.SpriteFiles = (() => {
       if (!byId(id)) { removeSheet(id); continue; }
       draft.panel.hidden = activeId !== id;
     }
-    if (activeId !== null) return;
+    if (activeId !== null) {
+      homeSignature = null;
+      return;
+    }
     const signature = JSON.stringify([homeMode, recent.map(({ id, name, browserFolder, savedFile }) => [id, name, browserFolder, savedFile]),
       recovery.map(({ id, name }) => [id, name]), recoveryId, storage]);
     if (signature === homeSignature) return;

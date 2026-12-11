@@ -115,6 +115,26 @@
     return `<button type="button" class="hid-nav-row location dm-row${selected ? ' selected' : ''}" data-action="room" data-room="${room.id}" ${selected ? 'aria-current="page"' : ''}><span class="dm-avatar">${dmAvatar(room)}${people[room.person]?.online ? '<i class="presence"></i>' : ''}</span><span>${esc(room.title)}</span>${isPinned(room.id) ? `<span class="dm-pin" aria-label="Pinned">${icon('pin')}</span>` : ''}</button>`;
   }
 
+  function updateDraftMark(id) {
+    const key = CSS.escape(id);
+    for (const row of all(`.location[data-room="${key}"], .location[data-thread="${key}"]`, $('locations'))) showDraft(row);
+  }
+
+  function showDraft(row) {
+    const id = row.dataset.thread || row.dataset.room;
+    const draft = currentDraft(id);
+    const pending = draft.text.trim() || composerExtras(id)?.has(id);
+    const mark = row.querySelector('.draft-mark');
+    if (!pending) {
+      mark?.remove();
+      return;
+    }
+    const label = mark || document.createElement('small');
+    label.className = 'draft-mark';
+    label.textContent = draft.edit ? 'Editing' : 'Draft';
+    if (!mark) row.append(label);
+  }
+
   function renderNav() {
     const selected = navServer();
     const route = current();
@@ -160,6 +180,7 @@
     } else {
       $('locations').innerHTML = '';
     }
+    for (const row of all('.location[data-room], .location[data-thread]', $('locations'))) showDraft(row);
     api.voice?.sync?.();
     api.forum?.sync?.();
     $('history-back').disabled = historyIndex(-1) < 0;
@@ -177,6 +198,26 @@
     return esc(body).replace(/(^|\s)@([\w]+)/g, (_, space, handle) => `${space}<span class="mention">@${handle}</span>`).replace(/(^|\s)#([\w-]+)/g, (text, space, id) => rooms[id]?.type === 'channel' ? `${space}<button type="button" class="text-link" data-action="room" data-room="${id}">#${id}</button>` : text);
   }
 
+  function threadLink(thread) {
+    const count = thread.ids.length;
+    const latest = messages.get(thread.ids.at(-1));
+    const summary = latest && (latest.text || latest.poll?.title || 'Attachment');
+    return `<button id="open-${thread.id}" type="button" class="thread-link" data-action="thread" data-thread="${thread.id}" data-mode="split">
+      <span class="thread-summary">
+        <span class="thread-subject">${icon('thread')}<strong>${esc(thread.title)}</strong><small>${count} ${count === 1 ? 'reply' : 'replies'}</small></span>
+        ${latest ? `<span class="thread-latest">${avatar(latest.user)}<b data-message-author="${latest.user}">${esc(people[latest.user].name)}</b><span>${esc(summary)}</span></span>` : ''}
+      </span>${icon('left', 'icon next')}</button>`;
+  }
+
+  function linkedMessage(id, origin) {
+    if (!visibleMessage(id)) return '';
+    const msg = messages.get(id);
+    return `<button type="button" id="link-${origin}" class="linked-message" data-action="jump" data-message="${msg.id}">
+      ${msg.attachment ? artwork[msg.attachment] : ''}
+      <span><strong>${esc(roomLabel(rooms[msg.room]))}</strong><time>${esc(msg.time)}</time>
+      <span>${esc(msg.text)}</span></span>${icon('left', 'icon next')}</button>`;
+  }
+
   function messageHTML(msg, compact = false, source = false) {
     const person = people[msg.user];
     const thread = permits(msg.thread, 'view') ? rooms[msg.thread] : undefined;
@@ -189,9 +230,10 @@
       ${!compact ? `<div class="message-avatar">${avatar(msg.user)}</div>` : ''}
       <div class="message-content">${compact ? `<span class="sr-only" data-message-author="${msg.user}">${esc(person.name)}</span>` : `<header><strong data-message-author="${msg.user}">${esc(person.name)}</strong><time>${esc(msg.time)}</time>${pins.has(msg.id) ? `<span class="meta-indicator" title="Pinned">${icon('pin')}</span>` : ''}</header>`}
       <p class="message-text">${richText(msg.text)}${msg.edited ? '<small class="edited"> (edited)</small>' : ''}</p>
+      ${msg.linkedMessage ? linkedMessage(msg.linkedMessage, key) : ''}
       ${msg.attachment ? `<button type="button" class="attachment" data-action="attachment" data-attachment="${esc(msg.attachment)}" aria-label="Open registration proof">${artwork[msg.attachment]}</button>` : ''}
       ${msg.attachments?.length || msg.poll ? `<div class="message-extra" data-message-extra="${msg.id}"></div>` : ''}
-      ${thread && !source ? `<button id="open-${thread.id}" type="button" class="thread-link" data-action="thread" data-thread="${thread.id}" data-mode="split">${icon('thread')}<span><strong>${esc(thread.title)}</strong><small>${thread.ids.length} ${thread.ids.length === 1 ? 'reply' : 'replies'}</small></span>${icon('left', 'icon next')}</button>` : ''}
+      ${thread && !source ? threadLink(thread) : ''}
       ${reacted ? `<button type="button" class="reaction" data-action="reaction" data-message="${msg.id}" aria-label="Remove your thumbs-up reaction" aria-pressed="true">👍 1</button>` : ''}</div>
       ${source ? '' : `<div class="message-actions">${clickable('More message actions', 'more', 'message-menu', `id="menu-${key}" data-message="${msg.id}" aria-haspopup="menu"`)}</div>`}
     </article>`;
@@ -277,7 +319,7 @@
     for (const form of all('[data-compose]', root)) {
       const input = form.querySelector('textarea');
       const trigger = form.querySelector('.compose-more');
-      if (trigger) extras.mount({ form, trigger, input, roomId: form.dataset.compose });
+      if (trigger) extras.mount({ form, trigger, input, roomId: form.dataset.compose, onFilesChange: updateDraftMark });
       sizeInput(input);
     }
   }
@@ -442,6 +484,7 @@
     const id = input.dataset.draft;
     const draft = currentDraft(id);
     drafts.set(draftKey(id), { ...draft, text: input.value, start: input.selectionStart, end: input.selectionEnd });
+    if (Boolean(input.value.trim()) !== Boolean(draft.text.trim())) updateDraftMark(id);
     input.form.querySelector('.send').disabled = !input.value.trim() && (draft.edit || !composerExtras(id)?.has(id));
     sizeInput(input);
   }

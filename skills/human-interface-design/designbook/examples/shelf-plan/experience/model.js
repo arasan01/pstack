@@ -6,7 +6,7 @@
   const levels = count => Array.from({length:count},(_,i)=>({id:String(i+1),name:`Shelf ${i+1}`,height:360}));
   const fixtures = [
     {id:'sparkling',storeId:'north',name:'Sparkling water',width:1000,depth:400,shelves:levels(5),zone:'Drinks',x:40,y:40},
-    {id:'pantry',storeId:'north',name:'Dry pantry',width:920,depth:380,shelves:levels(4),zone:'Pantry',x:236,y:146},
+    {id:'pantry',storeId:'north',name:'Dry pantry',width:920,depth:380,shelves:levels(4),zone:'Pantry',x:236,y:110},
     {id:'harbor',storeId:'harbor',name:'Harbor beverages',width:840,depth:360,shelves:levels(4),zone:'Drinks',x:92,y:86}
   ];
   const products = [

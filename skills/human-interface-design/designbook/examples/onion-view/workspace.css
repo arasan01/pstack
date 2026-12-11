@@ -1,5 +1,5 @@
+:root[data-appearance="dark"], :root:not([data-appearance]) { color-scheme: dark; }
 :root {
-  color-scheme: dark;
   background: #3b3b3b;
   color: #e3e3e3;
   font: 12px/1.35 system-ui, sans-serif;
@@ -122,11 +122,43 @@ a { color: var(--cyan); text-underline-offset: 3px; }
   [data-properties-active] .dock-panel { grid-row: 3; }
   [data-properties-active] .timing-pane { grid-row: 4; }
   #h-art-dock[data-view=onion] .h-art-panel { gap: 4px; padding-block: 4px; }
-  #h-art-dock .h-art-onion-sources { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  #h-art-dock .h-art-strip { grid-auto-flow: column; grid-auto-columns: minmax(0,1fr); }
+  #h-art-dock .h-art-strip svg { max-height:60px; }
   .timing-pane > #h-timing[data-mode=timeline] { --ht-frame: 34px; }
   .view-tab button { min-height: 34px; }
   #h-timing { max-height: 55dvh; }
 }
+:root[data-appearance="light"] {
+  color-scheme: light;
+  background: #bec1c3;
+  color: #202427;
+  --chrome: #d6d9db;
+  --rail: #c7cacc;
+  --edge: #919699;
+  --line: #a2a7aa;
+  --cyan: #00586c;
+  --ink: #202427;
+  --soft: #40484c;
+  --field: #f4f6f7;
+  --raised: #e5e8e9;
+  --hover: #afbfc5;
+  --active: #345962;
+
+  button:not(:disabled):where(:not([aria-pressed=true], [aria-selected=true])):hover, summary:hover { background: var(--hover); }
+  .blue { color: var(--cyan); }
+  .gold { color: #754a06; }
+  .menu-group[open] > summary { background: var(--raised); }
+  .menu, .help-dialog { background: var(--raised); color: var(--ink); border-color: var(--edge); }
+  .menu kbd, .workspace-picker, .scene-name { color: var(--soft); }
+  .workspace-picker select { background: var(--field); }
+  .view-tab, .timing-pane { background: #b4b9bc; }
+  .view-tab button, .view-tab h2 { background: var(--rail); border-color: var(--edge); color: var(--soft); }
+  .view-tab button:hover { background: var(--hover); }
+  .view-tab button[aria-selected=true], .view-tab h2 { background: var(--raised); color: var(--ink); }
+  .side-dock, .dock-panel { background: var(--chrome); }
+  .status-bar { background: var(--rail); color: var(--soft); }
+}
+
 @media (forced-colors: active) {
   .view-tab button[aria-selected=true], .menu-group[open] > summary { border-top: 2px solid Highlight; }
   [data-properties-active] .properties h2 { border-top: 2px solid Highlight; }

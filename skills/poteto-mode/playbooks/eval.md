@@ -1,25 +1,33 @@
 ### Eval
 
-**You own the experiment design. Plan, blind, run, synthesize.**
+Decide whether a change to a skill or prompt improves the work. Skip a full experiment for a mechanical fix. Use only controls that can change the decision.
 
-**Non-negotiables for blinding:**
+#### Decide what counts before running
 
-- None of the words eval, test, judge, experiment, rubric, score, compare, benchmark, candidate, or arena in any directory, file, or prompt the candidate sees.
-- The candidate prompt looks like an organic user request. State the goal, not the meta.
-- No chain-eliciting cues. Don't ask the candidate to list which skills, principles, or files they applied. Ask for design notes generally and grade chain-following from code shape, not self-report.
-- Sanitize directory and slug names. Use project-shaped names a user might pick.
-- Don't tell the candidate other candidates exist.
-- The judge can know it's judging but sees outputs by sanitized label only, never by model name.
-- Comparing two variants: one judge scores both sets in a single pass on one scale, blind to which set each came from.
+1. Record the variants, tasks, models, checks, exclusion rules, and threshold for adoption. Pair each variant with the unchanged baseline on the same task and model. Use the production reasoning settings, including effort, for both runs unless the setting itself is the variable under study.
+2. If the change could trigger on unrelated work, include a task where the skill should stay silent. For several edits, try the smallest useful subset or remove one clause at a time.
+3. Define deterministic checks for observable behavior. Reserve a rubric of three to six criteria for judgments the checks cannot make. Keep both out of the candidate brief.
 
-**Steps:**
+#### Keep each run independent
 
-1. **Frame.** State what variant is under test and what behavior counts as success. Write the rubric (3-6 concrete criteria) for judging only. Hold it back from candidates.
-2. **Set up sanitized environments.** Per-candidate working dir with the variant in place. Plant any context an organic task would have: a project skeleton, the skills the candidate would naturally read.
-3. **Author one organic prompt.** What a user would type. No leakage of what's being measured.
-4. **Dispatch independent candidates** per **arena** within native concurrency and delegation limits. Give each its own sanitized directory and the same prompt. Preserve independent candidate perspectives and disclose when native policy supplies no model diversity.
-5. **Choose a blinded independent judge** per arena Phase C. Use only a confirmed different-family judge allowed by native policy. The judge sees sanitized labels and the rubric, not candidate model names. If no eligible judge can run or either family cannot be confirmed, skip the judge and report why. Coordinator-only scoring is not blinded independent judging and does not satisfy another workflow's required correctness review.
-6. **Check actual transcript evidence.** Use native OMP session records for the authorized evaluation workspaces. Do not scan unrelated workspaces. Grade tool use and files actually read, together with the output, not candidate self-reports. Report a coverage gap when those records are unavailable.
-7. **Read every candidate output yourself** end to end and score it against the rubric. When a judge ran, compare verdicts and resolve disagreement before synthesizing. When the judge was skipped, synthesize from your scores and disclose the missing independent verdict.
+Give each candidate a fresh workspace with only its assigned version and the context a user would normally supply. Use ordinary project names. Remove clues about the experiment from paths, filenames, and prompts. Do not mention other candidates or ask which skills, files, or principles they used.
 
-**Reply:** variant under test, rubric, per-candidate notes, judge's verdict or why judging was skipped, your synthesis, and a recommendation for whether to promote the variant with any resulting verification limits.
+Write a natural user prompt per task. Pilot the baseline once. If every answer would pass or every answer would fail, revise the task and freeze the design again before collecting results.
+
+Use `skill:arena` Phase B within OMP's delegation limits. Give each paired run the same prompt. Record the actual model and disclose missing model diversity. If run-to-run variation could reverse the decision, run at least two independent trials per task, model, and version. Report the spread. Treat differences within that spread as inconclusive.
+
+#### Verify what each candidate saw
+
+Read only the authorized runs' OMP transcripts. Record the effective reasoning settings when available. If a pair differs unexpectedly or the settings cannot be verified, report the gap and do not attribute the difference to the prompt alone.
+
+Distinguish instructions injected at startup from files the candidate opened. Check the resolved skill path and version against the assignment. Look for conflicting instructions when a run stalls or changes scope. Use tool records and the artifact, not self-reports. Flag missing records and access to Git history, other variants, or other runs. Report totals for all assigned runs, including dropouts, before showing results for runs that followed the protocol.
+
+#### Grade the work
+
+Run the deterministic checks first. If they settle the question, skip subjective judging. Otherwise follow `skill:arena` Phase C. Use one authorized read-only judge from a confirmed different vendor and model family than the coordinator. Never send project material outside its permitted environment. If no eligible judge can run, explain why. Your own scores do not count as independent judging. Neither kind of scoring replaces required correctness review.
+
+Give the judge only the rubric and anonymized outputs. Strip model names, branch names, commit IDs, and agent notes. Use one scale for all outputs. For pairwise comparisons, present each pair in both orders without revealing the first verdict. Count reversals as ties. Check whether longer answers win regardless of quality.
+
+Read every output yourself. Compare your scores with the judge's and explain disagreements. For prose or judgment calls, show the user blinded baseline and variant pairs.
+
+**Reply:** State the change, checks, rubric, per-run results, and judge's verdict or reason for skipping it. Recommend adoption, a smaller change, or rejection. If the evidence cannot distinguish the variants, say what remains unresolved.

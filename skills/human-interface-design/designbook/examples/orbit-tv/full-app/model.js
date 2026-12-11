@@ -49,7 +49,7 @@
         'watch-next': {visible: true},
       },
       appearance: {rememberFocus: true, fixedRow: false, hideAbove: false, showNotifications: true,
-        spacing: 16, inactiveOpacity: .48, glow: 'soft', wallpaper: 'estuary'},
+        spacing: 16, inactiveOpacity: .76, glow: 'soft', wallpaper: 'estuary'},
       defaultCategory: 'tv', appLabels: {}, inputLabels: {},
       access: {pin: '1234', lockedTargets: []}, remote: {action: 'inputs'}, wakeTarget: {kind: 'home'},
       watchNextPerApp: {},

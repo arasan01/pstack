@@ -213,7 +213,11 @@ window.createVenueWorkspace = (root, booking, navigation) => {
         const b=document.createElement('button');b.type='button';b.className=`venue-marker ${level?'venue-seat-marker':'venue-level-marker'}`;
         if(level){
           const seat=identified.get(id);b.dataset.v='seat';b.dataset.seat=id;b.dataset.origin='map';b.dataset.focusKey=`map-${id}`;
-          b.title=seatName(seat);b.setAttribute('aria-label',b.title);b.innerHTML=mark(tone);
+          b.setAttribute('aria-label',seatName(seat));b.innerHTML=mark(tone);
+          const tip=document.createElement('span');
+          tip.className='venue-seat-tip';
+          tip.textContent=label(seat);
+          b.append(tip);
           activeMarkers.push({button:b,point:hall.marker(seat),seatId:id});
         }else{
           b.dataset.v='section';b.dataset.section=id;b.dataset.focusKey=`section-${id}`;

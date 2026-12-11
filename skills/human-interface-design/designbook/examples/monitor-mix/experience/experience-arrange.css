@@ -1,3 +1,15 @@
+:root[data-appearance="light"] .fl-arrange {
+  .fa-toolbar, .fa-picker-tabs, .fa-ruler-corner, .fa-dialog-title, .fa-piano-corner {
+    background: var(--metal);
+    color: var(--ink);
+  }
+  :is(.fa-toolbar, .fa-picker-tabs, .fa-ruler-corner, .fa-dialog-title) button:hover:not([aria-pressed=true]) { background: #99abb3; }
+  .fa-toolbar select { color: var(--fa-text); }
+  :is(.fa-toolbar, .fa-picker-tabs, .fa-ruler-corner, .fa-dialog-title) button:focus-visible { outline-color: var(--focus); }
+  .fa-dialog { color: var(--ink); background: var(--panel); }
+  .fa-dialog small { color: var(--muted); }
+  .fa-dialog input, .fa-dialog select, .fa-dialog-actions { color: #edf4f6; }
+}
 .fl-arrange {
   --fa-text: #dce7eb;
   --fa-dim: #9baeb7;

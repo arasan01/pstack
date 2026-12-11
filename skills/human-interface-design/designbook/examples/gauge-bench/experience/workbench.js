@@ -154,6 +154,28 @@
     return value;
   }
 
+  function deviationScale(row) {
+    const { minus, plus, delta } = row;
+    const extent = Math.max(minus, plus, Math.abs(delta), .001);
+    const position = n => `${50 + 46 * n / extent}%`;
+    const figure = node('figure', null, 'deviation');
+    const range = `−${fmt(minus)} to +${fmt(plus)} mm`;
+    figure.append(node('figcaption', `Tolerance · ${range}`));
+    const track = node('div', null, 'deviation-track');
+    track.setAttribute('aria-hidden', 'true');
+    const band = node('span');
+    band.style.left = position(-minus);
+    band.style.right = position(-plus);
+    const marker = node('i');
+    marker.style.left = position(delta);
+    marker.className = row.status === 'FAIL' ? 'outside' : '';
+    track.append(band, marker);
+    const labels = node('div', null, 'deviation-labels');
+    labels.append(node('span', `−${fmt(extent)}`), node('span', '0'), node('span', `+${fmt(extent)}`));
+    figure.append(track, labels);
+    return figure;
+  }
+
   function renderResults() {
     const id = choices('result-feature', view().result ?? view().selected);
     $('execution').textContent = doc.run ? `Run #${doc.run.number} · Prepared contact samples` : 'No offline run yet';
@@ -172,7 +194,10 @@
       ...(actual?.span != null ? [['Fitted span', `${fmt(actual.span)} mm`]] : []),
       ['Probe / Alignment', actual ? `${actual.probe} / ${frameName}${frame ? '' : ' unavailable'}` : '—'], ['Inspection', row.status]
     ] : [['Feature', 'Program a measured feature first.']];
-    $('fit-result').replaceChildren(...data.flatMap(([key, value]) => [node('dt', key), node('dd', value)]));
+    const fit = $('fit-result');
+    fit.replaceChildren(...data.flatMap(([key, value]) => [node('dt', key), node('dd', value)]));
+    fit.parentElement.querySelector('.deviation')?.remove();
+    if (actual) fit.after(deviationScale(row));
     $('hit-list').replaceChildren(...(frame ? actual?.hits ?? [] : []).map((xyz, i) => {
       const row = node('tr');
       const index = node('th', i + 1); index.scope = 'row';

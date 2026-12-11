@@ -2,6 +2,16 @@
 
 This file is the release changelog, with one `## <version> - <title>` entry per release, newest first.
 
+## 0.11.8 - audit agent instructions and compare skill changes
+
+- Port `/skill:no-prose` and the Eval playbook from Cursor pstack 0.15.51. Compare the same tasks with different instructions, check what each run actually read, and report inconclusive results.
+- Add Japanese examples for `/skill:reframe` and `/skill:no-prose`. Distinguish PR status checks from requests to fix a PR.
+- Clarify when investigation ends, when implementation can start, and when a design needs approval.
+- Use contrasting cases to decide which parts of a Studio example to reuse. Keep proposed visual changes separate from the approved product specification.
+- Draft PR descriptions from the actual diff and verification results. Writing a description no longer implies a fixed outline, publication, or history cleanup.
+- Distinguish parallel coverage from competing solutions. Report missing work separately from failed checks and verify the combined result before handing it back.
+- Start with `/skill:poteto-help` for installation, updates, and Japanese examples. Keep the README as an overview.
+
 ## 0.11.7 - run statechart model checks with everystate
 
 - `statechart` uses everystate 0.4.8 for TLA+ model checking and diagram generation without a Java runtime. Set `EVERYSTATE` to use an existing executable, or let mise install the pinned release on supported macOS and Linux platforms.

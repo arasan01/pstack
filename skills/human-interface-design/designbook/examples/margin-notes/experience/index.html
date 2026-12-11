@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="../../studio/app-appearance.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Window Weather — Margin Notes</title>
 <link rel="stylesheet" href="../../../../library/workspace/navigation.css">
@@ -76,7 +77,7 @@
       <button class="tool page-tool" type="button" data-pages-insert="media" title="Media"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="4" width="14" height="12" rx="2"/><path d="m3 13 4-4 4 4 2-2 4 3"/><circle cx="13" cy="7.5" r="1"/></svg><span>Media</span></button>
       <button class="tool page-tool" id="new-comment" aria-label="Add Comment" title="Add Comment — select text first" disabled><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 3.5H4a1.5 1.5 0 0 0-1.5 1.5v7A1.5 1.5 0 0 0 4 13.5h2V17l4-3.5h6a1.5 1.5 0 0 0 1.5-1.5V5A1.5 1.5 0 0 0 16 3.5ZM7 8.5h6m-3-3v6"/></svg><span>Comment</span></button>
     </div>
-  <div class="zoom"><select id="zoom" aria-label="Document zoom"><option value=".85">85%</option><option value="1" selected>100%</option><option value="1.15">115%</option><option value="1.5">150%</option><option value="1.75">175%</option></select></div>
+  <div class="zoom"><select id="zoom" aria-label="Document zoom"><option value="fit">Fit Width</option><option value=".85">85%</option><option value="1" selected>100%</option><option value="1.15">115%</option><option value="1.5">150%</option><option value="1.75">175%</option></select></div>
     <div id="share-placement" hidden></div>
   </div>
   <div class="tool-group inspectors">
@@ -211,6 +212,25 @@
   </form>
 </dialog>
 <div class="sr-only" id="status" role="status"></div>
-<template id="window-weather-picture"><svg class="woodcut" viewBox="0 0 488 96" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.1"><path d="M0 78h488M22 78V25l34-13 32 8v58M57 13v65M116 78V32l22-9 26 9v46M138 23v55M347 78V20l42-12 43 16v54M388 8v70M454 78V45l34-13M199 78l26-27 30-5 14-16 26 4 18 44M190 78h133M307 56l33 22M0 91h488M76 91l51-13m236 13-31-13M102 8l-8 12m25-16-7 10m133 7-7 10m19-14-5 8m113-21-8 12m23-16-7 10"/><path d="M31 36h14v13H31zm0 22h14v13H31zm37-20h12v12H68zm0 21h12v12H68zm49-19h10v11h-10zm32 0h9v11h-9zm212-5h13v13h-13zm0 21h13v13h-13zm43-21h13v13h-13zm0 21h13v13h-13z"/></g></svg></template>
+<template id="window-weather-picture">
+  <svg class="woodcut" viewBox="0 0 488 96" role="img" aria-label="A striped awning and a lone umbrella reflected in the wet street">
+    <path fill="#dce4e5" d="M0 0h488v96H0z"/>
+    <path fill="#9aafb5" d="M0 52l62-21 64 18 34-14 42 13 25-8 21 11 33-22 37 12 49-9 30 14 91-28v58H0z"/>
+    <path fill="#69848d" d="M120 76V41l36-20 35 16v39zm78 0V55l28-10 30 17v14zm89 0V43l24-17 25 14v36zm146 0V27l32-15 23 11v53z"/>
+    <path fill="#264754" d="M0 75V23l32-16 36 17v51zm64 0V29l33-18 37 17v47zm271 0V24l45-17 48 15v53zm88 0V42l32-20 33 19v34z"/>
+    <path fill="#fbf8ed" d="M32 10v65h33V26zm65 5v60h34V30zm60 9v51h32V39zm153 6v45h24V43zm70-20v65h44V25zm75 16v49h33V44z"/>
+    <path fill="#34535e" d="M40 30h7v11h-7zm13 0h6v11h-6zm51 3h6v10h-6zm13 0h6v10h-6zm46 12h6v9h-6zm12 0h6v9h-6zm-12 15h6v9h-6zm12 0h6v15h-6zm144-13h7v9h-7zm0 15h7v13h-7zm69-32h9v11h-9zm19 0h9v11h-9zm-19 21h9v24h-9zm19 0h9v14h-9zm56-4h6v9h-6zm11 0h6v9h-6zm-11 14h6v14h-6z"/>
+    <path fill="#ecede4" d="M7 29h6v11H7zm12 0h6v11h-6zm60 5h7v9h-7zm265-3h6v10h-6zm17 0h6v10h-6zm-17 20h6v12h-6zm17 0h6v12h-6zM41 54h88v20H41z"/>
+    <path fill="#264754" d="M49 59h21v16H49zm25 0h6v16h-6zm10 0h20v16H84zm24 0h16v16h-16z"/>
+    <path fill="#b65136" d="M42 46h86l8 10H32z"/>
+    <path stroke="#fff9ea" stroke-width="5" d="M50 46l-6 10m17-10-4 10m15-10-2 10m14-10v10m12-10 2 10m9-10 4 10m7-10 6 10"/>
+    <path fill="#f8f7f0" d="M0 75h488v3H0zm31 8h84l-24 2H31zm124 3h73l-7 1h-69zm240-4h68v2h-64z"/>
+    <path fill="#879fa8" d="M0 78h191l-27 2h-38l17 2H93l-10 4-53-2 37 4H0zm307 0h181v12l-35-3h-46l16-4h-51l10-2h-96zM45 92l110-4 84 4zm261-3 58-3 53 8z"/>
+    <path fill="#264754" d="M256 61l5-10 6 6-2 7 5 9-5 2-6-10-5 10h-3z"/>
+    <path fill="#b65136" d="M238 50q17-25 42 0-12-4-20 0-8-4-22 0zm17 30h14l-11 2 20 2h-41l20-2z"/>
+    <path stroke="#284753" fill="none" d="M259 37v4m0 6v14q-1 4-4 1M0 75h488M203 80h28m44 8h35M19 91h74m249-8h22"/>
+    <path stroke="#fff" stroke-width="1.2" opacity=".8" d="M18 0 5 23M46 3l-9 16M71 5l-9 16m21 8L72 48m46-45-9 16m39-17-22 38m38-31-7 12m28-14-10 17m33-24-19 33m36-20-18 31m35-38-12 21m36-23-10 18m30-11-11 20m29-28-13 22m41-24-10 18m33-18-17 30m31-23-12 21m40-27-15 26m37-19-11 20m37-26-17 31m44-28-8 14M29 44 11 74m144-25-11 20m66-22-14 25m42-23-10 18m65-19-10 18m69-21-15 26m113-26-11 20m43-30-11 20"/>
+  </svg>
+</template>
 </body>
 </html>

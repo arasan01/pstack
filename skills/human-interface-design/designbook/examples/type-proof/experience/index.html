@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <script src="../../studio/app-appearance.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <title>Type Proof</title>
@@ -74,6 +75,34 @@
       <div id="workspace-status" class="workspace-status" aria-label="View controls and copyfit"></div>
     </footer>
   </main>
+  <template id="east-pier">
+    <svg viewBox="0 0 226 221" role="img" aria-label="The evening ferry arriving at the east pier beneath the hills">
+      <defs>
+        <pattern id="tide" width="37" height="5" patternUnits="userSpaceOnUse">
+          <path stroke="#e4e6dc" stroke-width=".85" d="M0 1h18m3 0h10M7 3.5h5m2 0h23"/>
+        </pattern>
+        <pattern id="hill" width="4" height="4" patternUnits="userSpaceOnUse">
+          <path stroke="#244852" stroke-width="1.4" d="M-1 1l2-2M0 4l4-4M3 5l2-2"/>
+        </pattern>
+      </defs>
+      <path fill="#e9e6d6" d="M0 0h226v221H0z"/>
+      <circle cx="154" cy="53" r="32" fill="#c16947"/>
+      <path fill="#a1b5aa" d="M0 71l39-27 27 16 25-10 41 32 20-8 25 8 49-38v105H0z"/>
+      <path fill="url(#hill)" d="M0 39l21 8 17 21 38 7 17 18 18-8 20 21 40-8 55-36v77H0z"/>
+      <path fill="#31545a" d="M0 96l66 7 35 20 48-7 12-6 65-8v119H0z"/>
+      <path fill="url(#tide)" d="M0 126h226v95H0z"/>
+      <g fill="#1c3438">
+        <path d="M0 107h58v5H0zM6 110h3v37H6zM23 110h3v34h-3zM48 110h4v34h-4zM14 104V80h2v24zm24 0V71h2v33z"/>
+        <path d="M48 149l123-5 19-4-13 15-109 5zM120 134V90h2v44zm-14-18h7v24h-7z"/>
+        <path d="M31 31q7-1 9 4 4-7 12-7-7 2-12 10-3-5-9-7m30 3q4 0 6 2 2-4 8-4-5 2-8 7z"/>
+      </g>
+      <path fill="#faf6e8" d="M67 148l-2-15h51l4-12h31l4 10 13 1 1 12z"/>
+      <path fill="#b85737" d="M122 94l14 3-14 4zM66 142l102-4v3l-102 4z"/>
+      <path stroke="#233d40" stroke-width="4" stroke-dasharray="5 3" d="M71 138l92-3M123 126h26"/>
+      <path fill="#19373a" d="M226 145l-76 52-82 24h158zM200 204v-65h6v65zm-34-4v-38h5v38z"/>
+      <path stroke="#b0bdb1" fill="none" d="M111 217l115-48m-76 52 76-39m-38 39 38-24M85 220l68-20 73-49"/>
+    </svg>
+  </template>
   <script src="model.js"></script>
   <script src="app.js"></script>
   <script src="assignments.js"></script>

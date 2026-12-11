@@ -16,15 +16,15 @@ Before sketching a new visual direction, find the app's project directory. In a 
 
 1. If a `DESIGN.md` applies, read the parts for the target screen. Keep the file and trace its tokens to their rendered roles, states, and platform choices.
 2. If no specification applies and the task has a worked example, use the example's rendered color roles, type, and spacing to start the project file. Use a [visual baseline](../human-interface-design/designbook/baselines/index.md) only for a setup request or a visual decision the example does not cover.
-3. Put the file at the project root before writing interface code, including for a standalone HTML preview. To install a baseline, run `node <human-interface-design-directory>/scripts/init-design.mjs <baseline-id> <project-directory>`. The command leaves existing files untouched.
-4. For a setup-only request, report the path and stop. Otherwise, continue with the [main design workflow](../human-interface-design/SKILL.md#design-and-build-an-interface). Remove roles and components that do not apply.
+3. For a preview, work in its own directory. Base its `DESIGN.md` on the applicable project specification without overwriting approved decisions. For a project specification request, use the project's established location or its root. To install a baseline, run `node <human-interface-design-directory>/scripts/init-design.mjs <baseline-id> <target-directory>`. The command leaves existing files untouched.
+4. Remove unused roles from the proposal, not from shared specifications. Keep `Keep` and `Replace` notes under the relevant layout or component section. For setup only, report the path and stop. When called during design, return to the calling step. Do not restart the design workflow.
 
 ## Write and check tokens
 
 1. Identify the product, theme, and format version. Read YAML in front matter and section blocks. Declare each top-level key once. Trace references such as `{colors.primary}` to their values.
 2. Use the implementation or approved design for colors, type, spacing, corners, and components. Use the schema's types. When converting prose, retain documented values unless the approved design changes them.
 3. Use the applicable level-two sections in order: Overview, Colors, Typography, Layout, Elevation & Depth, Shapes, Motion & Micro-interaction, Voice & Content Strategy, Components, and Do's and Don'ts. Explain when to use each treatment.
-4. Run `npx @google/design.md lint path/to/DESIGN.md`. Read warnings and errors, including warnings about missing YAML. If the file declares tokens, run `npx @google/design.md export --format dtcg path/to/DESIGN.md` and inspect the values and aliases.
+4. Use the project's installed checker or `npx --offline @google/design.md lint path/to/DESIGN.md`. Read warnings and errors, including warnings about missing YAML. For declared tokens, use `npx --offline @google/design.md export --format dtcg path/to/DESIGN.md` and inspect values and aliases. If unavailable, report the missing check. Do not upload the specification.
 5. Compare the declared roles and values with normal and alternate states in the rendered UI. Inspect actual text size, foregrounds against their real backgrounds, and spacing. Report the tool version, checker findings, and rendered differences separately.
 
 See the [illustrated specification index](../human-interface-design/designbook/design-md.md) for examples and capture guidance. To verify the task, use [`skill:interface-design-workflow-evaluate`](../interface-design-workflow-evaluate/SKILL.md). A token check alone does not show how the interface renders or behaves.

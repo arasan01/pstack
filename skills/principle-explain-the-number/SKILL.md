@@ -6,9 +6,10 @@ hide: true
 
 # Explain the Number
 
-- **Write down the decision before the run.** Identify the result that would change the decision and state the threshold and noise floor. Stop if the run-to-run spread exceeds the effect.
-- **Ask "why not double?"** Use a profile or counters from a run to identify the resource or code path that limits the result. Reading the code can suggest a limit, but it does not establish one.
-- **List other things the number could be measuring.** Consider errors, skipped or cached work, code that never ran, an untuned side, noise, or a piece too small to matter. Rule out each with evidence.
-- **Keep the run count, the spread, and the limiter with the number.**
+Before the run, state the decision and the smallest difference that would change it. Estimate normal variation with repeated baseline runs if you do not know it. If the spread exceeds the effect, report the comparison as inconclusive.
 
-For a performance number, run the [benchmark-checklist](../benchmark-checklist/SKILL.md) skill. For an eval result, ask whether every run did the task, whether the gap holds across trials and models, and whether the scenario matters.
+Check what each run completed. A faster batch that skipped failed records does not establish a speedup. Compare errors, completed work, cache state, and settings before interpreting the gap.
+
+For performance, follow `/skill:benchmark-checklist`. Identify the limiting resource or code path with profiles or counters, not source inspection alone. For an evaluation, inspect failures and check whether the gap holds across trials and the models you intend to cover.
+
+Report the run count, spread, and limits of the evidence with the result. Distinguish an observed difference from its suspected cause.

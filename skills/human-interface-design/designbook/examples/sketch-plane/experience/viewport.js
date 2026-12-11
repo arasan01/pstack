@@ -41,7 +41,7 @@
       const data=getData();
       basis=geometry.camera(view.yaw,view.pitch);
       const width=kind==='assembly'?185:157;
-      currentScale=Math.min(w/width,h/124,5.0)*view.zoom;
+      currentScale=Math.min(w/width,h/(kind==='assembly'?164:128),5.0)*view.zoom;
       center=[w*.50+view.panX,h*.51+view.panY];
       project=modeling.project(basis,center,currentScale,origin,view.perspective);
       const wire=view.visualStyle==='wire';
@@ -78,7 +78,13 @@
         const top=face.id==='top', plate=face.layer==='FIXTURE';
         const selected=view.selection===face.id || command.target===face.id;
         const rgb=selected?[104,170,196]:face.layer==='SURFACE'?[105,165,167]:plate?[105,127,147]:amber?(top?[210,181,120]:[174,153,116]):view.visualStyle==='gray'?[196,202,209]:(top?[176,188,200]:[151,163,177]);
-        const fill=color(rgb,modeling.shade(face.normal,view.light));
+        const light=modeling.shade(face.normal,view.light);
+        let fill=color(rgb,light);
+        if (!wire && view.visualStyle==='realistic') {
+          const id=`finish-${face.id}`;
+          svg+=`<defs><linearGradient id="${id}" x2="25%" y2="100%"><stop stop-color="${color(rgb,light*1.13)}"/><stop offset="1" stop-color="${color(rgb,light*.86)}"/></linearGradient></defs>`;
+          fill=`url(#${id})`;
+        }
         let d=path(face.vertices.map(project));
         if (face.id==='plate' && facingUp) d+=model.rings(data,kind).map(ring=>path(ring.map(project))).join('');
         svg+=`<path data-face="${face.id}" data-layer="${face.layer}" data-z-max="${Math.max(...face.vertices.map(p=>p[2]))}" class="face${selected?' selected':''}${command.target===face.id?' target':''}"${face.id==='planar-surface'?' data-object="planar-surface"':''} d="${d}" fill="${wire?'transparent':fill}" fill-rule="evenodd"${hittable.has(face.id)?'':' pointer-events="none"'}><title>${face.label}</title></path>`;
@@ -123,7 +129,8 @@
       }
       if (data.layers.DIMENSIONS.visible) {
         for (const {type,placement} of data.dimensions) svg+=dim(data,type,placement);
-        if (!data.dimensions.some(d=>d.type==='height') && data.solid && (view.measure || command.name==='PRESSPULL' && command.phase==='amount')) svg+=dim(data,'height',15);
+        const inspectTop=view.selection==='top' && hittable.has('top') && !command.name;
+        if (!data.dimensions.some(d=>d.type==='height') && data.solid && (inspectTop || view.measure || command.name==='PRESSPULL' && command.phase==='amount')) svg+=dim(data,'height',15);
         if (command.phase==='placement' && command.dimension) svg+=dim(data,command.dimension,command.previewPlacement??15);
       }
       if (view.ucs) {

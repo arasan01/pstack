@@ -647,7 +647,10 @@
       const color = /^#[\da-f]{6}$/i.test(tag.color) ? tag.color : '#688b79';
       track.markup.push(`<button type="button" data-scope="tag" data-tag="${index}" data-focus-key="motion-tag-${index}" class="motion-tag" style="grid-column:${tag.from + 2} / ${tag.to + 3};--tag-ink:${color}" aria-pressed="${memory(d).focusTag === tag}" title="${escape(`${tag.name} · Frames ${tag.from + 1}–${tag.to + 1}`)}">${escape(tag.name)}</button>`);
     }
-    if (!lanes.length) return `<div class="hid-timeline-row motion-tag-lane"><div class="hid-timeline-sticky-head motion-sticky"></div></div>`;
+    if (!lanes.length) {
+      const holds = d.frames.map(({ duration }) => `<span>${duration}</span>`).join('');
+      return `<div class="hid-timeline-row motion-holds" aria-hidden="true"><div class="hid-timeline-sticky-head motion-sticky">Hold · ms</div>${holds}</div>`;
+    }
     return lanes.map(track => `<div class="hid-timeline-row motion-tag-lane"><div class="hid-timeline-sticky-head motion-sticky"></div>${track.markup.join('')}</div>`).join('');
   }
 

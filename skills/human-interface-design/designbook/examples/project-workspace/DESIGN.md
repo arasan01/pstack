@@ -1,7 +1,7 @@
 ---
 version: alpha
 name: Porcelain Index
-description: Light project chrome that keeps the current file, symbol, and unsaved edit identifiable.
+description: Project chrome that keeps the current file, symbol, and unsaved edit identifiable.
 colors:
   primary: "#2369d0"
   ink: "#25262b"
@@ -74,17 +74,25 @@ components:
 
 ## Overview
 
-Porcelain Index is the light theme for Project Workspace. A developer can trace a symbol, compare related files, or change a build setting without losing a draft or editing position. The Navigator identifies the indexed source, document tabs show which files are open, and the Jump Bar locates the current file and symbol.
+In Porcelain Index, a developer can trace a symbol, compare related files, or change a build setting without losing a draft or editing position. The Navigator identifies the indexed source, document tabs show which files are open, and the Jump Bar locates the current file and symbol.
 
-Cool inset grays frame a nearly white editor. Fine dividers and small control corners keep the dense rows legible, while blue draws attention to the active Navigator control.
+Cool inset grays frame the editor. Fine dividers and small control corners keep the dense rows legible, while blue draws attention to the active Navigator control.
 
 The [Xcode project window](https://developer.apple.com/documentation/xcode/configuring-the-xcode-project-window) is the reference for the separation of the Navigator, editor panes, inspectors, and tabs. Open the [standalone entry](index.html) or choose **App IDE** in [Interface Studio](../index.html#app=project-workspace). This browser study does not build Swift, sign an archive, or connect to a device or distribution service.
 
+## Test failures
+
+Keep the Navigator, pinned and replaceable tabs, Jump Bar, and source geometry in `workspace.css`. At 390 px, open the Navigator over the source. Keep keyboard focus separate from document selection.
+
+The run control links to the report and shows live issue counts. Start with the failed Harbor test. Select the error count by pointer or keyboard to find the failing test without replacing a draft. Use a raised surface for scheme and destination, not for the code.
+
 ## Colors
 
-Keep the source nearly white and the navigator slightly cooler and darker. Show the current row in slate gray while focus is elsewhere. When the navigator owns focus, fill that row blue and use white text. A separate 2px outline identifies the focused control. Use the faint blue-gray current-line fill only within the code view. Keep metadata readable without giving it the weight of the filename.
+Light mode uses the tokens above for a nearly white editor and a cooler gray Navigator. In dark mode, graphite controls sit above a deeper charcoal editor. Keep the simulated device and Canvas preview on their own appearance settings.
 
-In Chromium, these opaque token pairs measure 11.59:1 for navigator selection text on slate, 5.31:1 for white text on the focused row, and 5.57:1 for muted text on the editor background. These measurements cover only the listed pairs.
+Show the current row in slate gray while focus is elsewhere. When the Navigator owns focus, fill that row blue and use white text. A separate 2px outline identifies the focused control. Use the faint blue-gray current-line fill only within the code view. Keep metadata readable without giving it the weight of the filename.
+
+In Chromium, the light mode tokens measure 11.59:1 for Navigator selection text on slate, 5.31:1 for white text on the focused row, and 5.57:1 for muted text on the editor background. These measurements cover only the listed pairs.
 
 ## Typography
 

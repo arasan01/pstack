@@ -31,7 +31,7 @@ function bind(documentId) {
   if (!sessions.has(documentId)) {
     sessions.set(documentId, {
       view: {page: index.pages[0]?.id, nav: 'thumbnails', inspector: compact.matches ? '' : 'format', documentTab: 'document',
-        textTab: 'style', ruler: false, wordCount: true, invisibles: false, commentOpen: false, thread: null, zoom: '1'},
+        textTab: 'style', ruler: false, wordCount: true, invisibles: false, commentOpen: false, thread: null, zoom: compact.matches ? 'fit' : '1'},
       compactPane: 'inspector',
       search: {open: false, mode: 'find', query: '', replacement: '', whole: false, matchCase: false, matches: [], current: -1, target: null, changed: null, suspended: null, focus: {id: 'query'}},
       selection: null, newAnchor: null, threadReturn: null,
@@ -1625,8 +1625,7 @@ function repaint(focus = focusState(), scroll = readScroll()) {
     document.title = `${model.title} — Margin Notes`;
     $('query').value = search.query;
     $('replace-with').value = search.replacement;
-    $('zoom').value = view.zoom;
-    $('canvas').style.setProperty('--zoom',view.zoom);
+    applyZoom();
     updateFind({paint:false});
     renderTabs();
     renderPages();
@@ -1938,9 +1937,14 @@ $('new-comment').onpointerdown=e=>e.preventDefault();
 for (const [id,title,shortcut,flag] of [['undo','Undo','⌘Z','canUndo'],['redo','Redo','⇧⌘Z','canRedo']]) {
   registerEditCommand(id,{label:title,shortcut,enabled:(_source,history)=>history[flag],run:({focus})=>moveHistory(id,focus)});
 }
+function applyZoom() {
+  $('zoom').value = view.zoom;
+  $('canvas').classList.toggle('fit-width', view.zoom === 'fit');
+  $('canvas').style.setProperty('--zoom', view.zoom === 'fit' ? '1' : view.zoom);
+}
 $('zoom').onchange = () => {
   view.zoom = $('zoom').value;
-  $('canvas').style.setProperty('--zoom',view.zoom);
+  applyZoom();
   revealLayoutTarget();
 };
 $('inspector').addEventListener('focusout', e => {

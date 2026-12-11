@@ -19,9 +19,11 @@ Follow the accepted brief and native policy regardless of how the review started
 
 ## Fan out
 
-Use arena Phase A steps 3 and 4 and Phase B to choose native runners and isolated output locations. Copy the scoped uncommitted changes into each worktree so every reviewer sees the same state. Keep the source tree read-only. If worktrees are unavailable, use isolated temporary outputs without modifying the source tree.
+Use `/skill:arena` Phase A steps 3 and 4 and Phase B to choose native runners and isolated output locations. Give each reviewer the same revision and scoped working changes, including relevant untracked files. Use the project's isolated checkout mechanism. Otherwise, keep the source tree read-only and give each reviewer a separate temporary output location.
 
 Launch independent reviewers in one `task` call with entries in `tasks[]`. Use `agent: "reviewer"` or user-configured review agents. Preserve native `modelRoles`, agent settings, `task.agentModelOverrides`, precedence, permissions, and fallback policy. Use the configured selection by default. Override the model only for an explicit model comparison or a request for a named model, and only after checking which selectors are available and supported. Disclose when you cannot confirm that the reviewers used distinct model families.
+
+If fewer reviewers run than requested, report the shortfall. If no independent reviewer can run, report the review as blocked. A self-review cannot replace it.
 
 Give each reviewer the scope, intent, paths to relevant context, a path for isolated output, and this brief:
 
@@ -37,7 +39,9 @@ The root reviewer checks the evidence for each finding and explains how the fail
 
 When safe and permitted, reproduce the failure in isolation. Use the reported command or an equivalent check of the same behavior. Record the command you ran, observed output, and expected output. Treat operator-reported failures as ground truth. Inspect the evidence and code path without rerunning the failure just to confirm it.
 
-Keep only findings with execution evidence of a failure that conflicts with the intent. Merge findings with the same root cause. Keep their evidence and credit the reviewers who found them. Give a reason for dropping any incorrect, irrelevant, or unsupported claim. Put concrete, serious risks under Unverified, never Findings, when safety, permissions, or missing prerequisites prevent execution.
+For a regression claim, compare the same case on the base and the reviewed revision when permitted. If both fail, check whether the change expands the impact or was meant to fix that case. Otherwise, record the pre-existing failure separately. If the baseline is unavailable, distinguish the observed failure from its unknown origin.
+
+Keep only failures with execution evidence that contradict the intent. Merge findings with the same root cause and credit each reviewer. Explain why you dropped incorrect, irrelevant, or unsupported claims. Put serious risks under Unverified when safety, permissions, or missing prerequisites prevent execution.
 
 Skip arena Phases C, D, and E. Include every proven root cause, regardless of who found it. Stop after the report. Do not apply fixes.
 

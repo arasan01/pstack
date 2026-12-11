@@ -241,6 +241,7 @@
     if (profile.logLevel === 'activity') deviceLog.push(message);
   }
 
+  const homeTitle = () => `${profile.location} · ${profile.device}`;
   function homeStatus() {
     const line = el('div', '', 'wh-login-status');
     const right = profile.statusDisplay === 'location' ? profile.location : profile.statusDisplay === 'company' ? company : '';
@@ -252,14 +253,25 @@
     const main = el('main', '', 'wh-home');
     const grid = el('nav', '', 'wh-home-grid');
     grid.setAttribute('aria-label', 'Warehouse applications');
-    for (const [id, label, path] of tiles) {
-      const tile = button('', () => open(id, {returnFocus: tile}), 'wh-tile');
-      tile.dataset.route = id;
-      tile.append(svgIcon(path), el('span', label));
-      grid.append(tile);
+    const groups = [
+      ['Outbound', 'pick', 'ship', 'plates'],
+      ['Receiving', 'receive', 'putaway', 'move'],
+      ['Inventory', 'item', 'bin', 'adhoc'],
+      ['Counting', 'count', 'basic', 'scratch'],
+      ['Production', 'consumption', 'output', 'assembly'],
+    ];
+    for (const [heading, ...ids] of groups) {
+      grid.append(el('h2', heading));
+      for (const id of ids) {
+        const [, label, path] = tiles.find(([route]) => route === id);
+        const tile = button('', () => open(id, {returnFocus: tile}), 'wh-tile');
+        tile.dataset.route = id;
+        tile.append(svgIcon(path), el('span', label));
+        grid.append(tile);
+      }
     }
     main.append(grid);
-    show({title: 'Home', status: homeStatus(), menu: [
+    show({title: homeTitle(), status: homeStatus(), menu: [
       {label: 'Reload Config', action: () => open('reload')},
       {label: 'Configure', action: () => open('config')},
       {label: 'Sign Out', action: signOut},
@@ -462,7 +474,7 @@
     switchSection('System');
   }
 
-  app.register('home', {open: home, resume: () => status(homeStatus())});
+  app.register('home', {open: home, resume: () => show({title: homeTitle(), status: homeStatus(), menu: current.menu}, current.host.firstChild)});
   app.register('reload', {open: reloadConfig});
   app.register('login', {open: login});
   app.register('log', {open: logScreen});

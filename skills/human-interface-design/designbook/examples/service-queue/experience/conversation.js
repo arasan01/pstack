@@ -16,6 +16,7 @@
     reply:'<path d="m9 6-6 6 6 6m-6-6h10a7 7 0 0 1 7 7"/>',
     all:'<path d="m7 6-5 6 5 6m6-12-5 6 5 6m-5-6h6a7 7 0 0 1 7 7"/>',
     forward:'<path d="m15 6 6 6-6 6m6-6H11a7 7 0 0 0-7 7"/>',
+    lock:'<rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/>',
     clip:'<path d="m9 15 7-7a2.1 2.1 0 0 1 3 3l-9 9a4 4 0 0 1-6-6l9-9a2.8 2.8 0 0 1 4 0"/>',
     at:'<circle cx="12" cy="12" r="3"/><path d="M15 9v5c0 3 5 2 5-2a8 8 0 1 0-3 6"/>',
     link:'<path d="m10 7 2-2a4 4 0 1 1 6 6l-2 2m-2 4-2 2a4 4 0 1 1-6-6l2-2m1 4 6-6"/>',
@@ -63,8 +64,7 @@
   function avatar(name) {
     const words = String(name || '?').trim().split(/\s+/);
     const initials = words.slice(0, 2).map(w => w[0]).join('').toUpperCase();
-    const hue = 17 + [...initials].reduce((sum, c) => sum + c.charCodeAt(0) * 11, 0) % 320;
-    return `<span class="sq-c-avatar" aria-hidden="true" style="--sq-avatar:${hue}">${h(initials)}</span>`;
+    return `<span class="sq-c-avatar" aria-hidden="true">${h(initials)}</span>`;
   }
   function text(value) {
     const str = String(value ?? '');
@@ -204,11 +204,22 @@
   }
   SQ.insertArticle = id => articleInsert(working(), S.articles.find(a => a.id === id));
 
+  function sheetPreview(file) {
+    const prefix = 'data:text/csv;charset=utf-8,';
+    if (!file.data?.startsWith(prefix)) return '';
+    const csv = decodeURIComponent(file.data.slice(prefix.length));
+    if (csv.includes('"')) return '';
+    const [columns, ...rows] = csv.trimEnd().split(/\r?\n/);
+    const header = columns.split(',').map(value => `<th scope="col">${h(value)}</th>`).join('');
+    const cells = row => row.split(',').map(value => value ? `<td>${h(value)}</td>` : '<td class="sq-c-blank" aria-label="Empty">—</td>').join('');
+    return `<table aria-label="${h(file.name)}"><thead><tr>${header}</tr></thead><tbody>${rows.map(row => `<tr>${cells(row)}</tr>`).join('')}</tbody></table>`;
+  }
   function attachmentMarkup(files, remove, eventIndex) {
     if (!files?.length) return '';
     return `<ul class="sq-c-files">${files.map((file, i) => {
       const name = typeof file === 'string' ? file : file.name;
-      return `<li>${ico('clip')}${file.data ? `<a href="${h(file.data)}" download="${h(name)}">${h(name)}</a>` : remove ? h(name) : button('file-info', name, h(name), 'sq-c-text-link', `${eventIndex}:${i}`)}${remove ? iconButton(remove, `Remove ${name}`, 'close', i) : ''}</li>`;
+      const sheet = remove ? '' : sheetPreview(file);
+      return `<li${sheet ? ' class="sq-c-sheet"' : ''}>${sheet}${ico('clip')}${file.data ? `<a href="${h(file.data)}" download="${h(name)}">${h(name)}</a>` : remove ? h(name) : button('file-info', name, h(name), 'sq-c-text-link', `${eventIndex}:${i}`)}${remove ? iconButton(remove, `Remove ${name}`, 'close', i) : ''}</li>`;
     }).join('')}</ul>`;
   }
   function mailEvent(t, e, i, last) {
@@ -223,7 +234,7 @@
   }
   function commentEvent(e, i) {
     const name = teammate(e.author)?.name ?? e.author ?? 'Teammate';
-    return `<article class="sq-c-comment">${avatar(name)}<div class="sq-c-comment-content"><header><strong>${h(name)}</strong><span>Internal comment</span><time datetime="${h(e.date)}">${h(when(e.date))}</time></header><div class="sq-c-bubble">${renderBody(e.body, true)}${attachmentMarkup(e.attachments,null,i)}</div></div></article>`;
+    return `<article class="sq-c-comment">${avatar(name)}<div class="sq-c-comment-content"><header><strong>${h(name)}</strong><span>${ico('lock')}Internal comment</span><time datetime="${h(e.date)}">${h(when(e.date))}</time></header><div class="sq-c-bubble">${renderBody(e.body, true)}${attachmentMarkup(e.attachments,null,i)}</div></div></article>`;
   }
   function header(t) {
     const owner = teammate(t.owner);
@@ -246,7 +257,7 @@
   function noteEditor(t) {
     const d = S.notes[t.id] ?? newNote();
     const expanded = ui.openNotes.has(t.id) || ui.noteLarge || Boolean(d.body || d.attachments.length);
-    return `<section class="sq-c-note${expanded ? ' sq-c-note-open' : ''}${ui.noteLarge ? ' sq-c-note-large' : ''}" aria-label="Internal comment"><div class="sq-c-note-box"><textarea data-c="note-body" data-value="" aria-label="Add internal comment" placeholder="Add internal comment" rows="${expanded ? 2 : 1}">${h(d.body)}</textarea>${attachmentMarkup(d.attachments,'note-remove')}<div class="sq-c-note-tools">${iconButton('note-attach','Attach to internal comment','clip')}${iconButton('mention','Mention a teammate','at')}${picker('emoji','Add emoji',ico('smile'),'sq-c-icon')}${iconButton('note-expand',ui.noteLarge ? 'Reduce internal comment' : 'Expand internal comment','expand')}<span class="sq-c-grow"></span>${button('note-discard','Discard internal comment',ico('trash'),'sq-c-icon sq-c-note-submit')}${button('post','Post comment','Post comment','sq-c-primary sq-c-note-submit')}</div></div><div class="sq-c-note-hint">Comment will be visible to teammates in <strong>${h(inboxName(t.inbox))}</strong></div><div class="sq-c-mentions" hidden></div><input type="file" hidden multiple data-c="note-files" aria-label="Internal comment attachments"></section>`;
+    return `<section class="sq-c-note${expanded ? ' sq-c-note-open' : ''}${ui.noteLarge ? ' sq-c-note-large' : ''}" aria-label="Internal comment"><div class="sq-c-note-box"><textarea data-c="note-body" data-value="" aria-label="Add internal comment" placeholder="Add internal comment" rows="${expanded ? 2 : 1}">${h(d.body)}</textarea>${attachmentMarkup(d.attachments,'note-remove')}<div class="sq-c-note-tools">${iconButton('note-attach','Attach to internal comment','clip')}${iconButton('mention','Mention a teammate','at')}${picker('emoji','Add emoji',ico('smile'),'sq-c-icon')}${iconButton('note-expand',ui.noteLarge ? 'Reduce internal comment' : 'Expand internal comment','expand')}<span class="sq-c-grow"></span>${button('note-discard','Discard internal comment',ico('trash'),'sq-c-icon sq-c-note-submit')}${button('post','Post comment','Post comment','sq-c-primary sq-c-note-submit')}</div></div><div class="sq-c-note-hint">${ico('lock')}Comment will be visible to teammates in <strong>${h(inboxName(t.inbox))}</strong></div><div class="sq-c-mentions" hidden></div><input type="file" hidden multiple data-c="note-files" aria-label="Internal comment attachments"></section>`;
   }
   const field = (name, label, value, required = false) => `<label class="sq-c-field"><span>${label}</span><input type="text"${['to','cc','bcc'].includes(name) ? ' inputmode="email" autocomplete="off"' : ''} data-c="mail-${name}" data-value="" value="${h(value)}"${required ? ' aria-required="true"' : ''}></label>`;
   function mailEditor(t, d) {

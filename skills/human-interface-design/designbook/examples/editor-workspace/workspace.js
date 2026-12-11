@@ -680,13 +680,86 @@ function saveFile(path) {
   return true;
 }
 
+function documentMap(surface, editor, ink) {
+  const map = document.createElement('div');
+  const page = document.createElement('canvas');
+  const thumb = document.createElement('div');
+  map.className = 'document-map';
+  map.tabIndex = 0;
+  map.setAttribute('role', 'scrollbar');
+  map.setAttribute('aria-label', `Scroll ${editor.getAttribute('aria-label')}`);
+  map.setAttribute('aria-controls', editor.id);
+  map.setAttribute('aria-orientation', 'vertical');
+  map.setAttribute('aria-valuemin', '0');
+  map.append(page, thumb);
+  surface.append(map);
+  let grab;
+  map.onpointerdown = event => {
+    if (event.button !== 0) return;
+    map.setPointerCapture(event.pointerId);
+    const box = thumb.getBoundingClientRect();
+    grab = event.target === thumb ? event.clientY - box.top : box.height / 2;
+    map.onpointermove(event);
+  };
+  map.onpointermove = event => {
+    if (!map.hasPointerCapture(event.pointerId)) return;
+    const y = event.clientY - map.getBoundingClientRect().top - grab;
+    editor.scrollTop = y * editor.scrollHeight / map.clientHeight;
+  };
+  map.onkeydown = event => {
+    const step = parseFloat(getComputedStyle(editor).lineHeight);
+    const delta = { ArrowUp: -step, ArrowDown: step, PageUp: -editor.clientHeight,
+      PageDown: editor.clientHeight, Home: -editor.scrollHeight, End: editor.scrollHeight }[event.key];
+    if (delta === undefined) return;
+    event.preventDefault();
+    editor.scrollTop += delta;
+  };
+  function sync() {
+    if (map.hidden) return;
+    thumb.style.top = `${100 * editor.scrollTop / editor.scrollHeight}%`;
+    map.setAttribute('aria-valuenow', Math.round(editor.scrollTop));
+  }
+  function paint() {
+    map.hidden = editor.wrap === 'soft' || surface.clientWidth < 720 || editor.clientHeight === 0 || editor.scrollHeight <= editor.clientHeight;
+    if (map.hidden) return;
+    const rows = ink.children;
+    page.width = 192;
+    page.height = Math.min(1440, rows.length * 7);
+    map.style.height = `${page.height / 2}px`;
+    const ctx = page.getContext('2d');
+    const colors = new Map();
+    const pitch = page.height / rows.length;
+    for (let i = 0; i < rows.length; i++) {
+      let x = 8;
+      for (const part of rows[i].childNodes) {
+        if (x >= page.width) break;
+        const token = part.nodeType === Node.TEXT_NODE ? ink : part;
+        if (!colors.has(token.className)) colors.set(token.className, getComputedStyle(token).color);
+        ctx.fillStyle = colors.get(token.className);
+        const text = part.textContent;
+        for (let j = 0; j < text.length && x < page.width; j++) {
+          if (text[j] !== ' ' && text[j] !== '\t') ctx.fillRect(x, i * pitch, 1.8, Math.max(1, pitch * .62));
+          x += text[j] === '\t' ? 4 : 2;
+        }
+      }
+    }
+    thumb.style.height = `${100 * editor.clientHeight / editor.scrollHeight}%`;
+    map.setAttribute('aria-valuemax', editor.scrollHeight - editor.clientHeight);
+    sync();
+  }
+  return { paint, sync };
+}
+
 function codeEditor(group, tab, surface) {
   surface.innerHTML = '<div class="line-gutter"><div></div></div><div class="code-viewport"><div class="ink" aria-hidden="true"></div><textarea class="code-input" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea></div>';
   const editor = surface.querySelector('textarea');
   const ink = surface.querySelector('.ink');
   const gutter = surface.querySelector('.line-gutter div');
   editor.setAttribute('aria-label', `${tab.path}, Group ${group.number}`);
+  editor.id = `source-${group.number}-${group.owner ? 'side' : 'main'}`;
+  const map = documentMap(surface, editor, ink);
   editor.value = fileText(tab.path);
+  editor.setSelectionRange(0, 0);
   group.textarea = editor;
   group.paintGutter = () => {
     const lines = editor.value.split('\n');
@@ -702,13 +775,18 @@ function codeEditor(group, tab, surface) {
   };
   group.alignRows = () => {
     ink.style.width = editor.wrap === 'soft' ? `${editor.clientWidth}px` : '';
+    map.paint();
     for (let index = 0; index < gutter.children.length; index++) {
       const row = gutter.children[index];
       row.style.height = editor.wrap === 'soft' && ink.children[index]?.offsetHeight ? `${ink.children[index].getBoundingClientRect().height}px` : '';
     }
   };
   group.paintText = () => {
-    ink.innerHTML = editor.value.split('\n').map(line => `<div>${syntax(line, tab.path) || ' '}</div>`).join('');
+    ink.innerHTML = editor.value.split('\n').map(line => {
+      const indent = line.search(/\S/);
+      const guides = indent >= 2 ? ` style="--indent:${indent}ch"` : '';
+      return `<div${guides}>${syntax(line, tab.path) || ' '}</div>`;
+    }).join('');
     group.paintGutter();
   };
   group.applyWrap = enabled => {
@@ -718,7 +796,12 @@ function codeEditor(group, tab, surface) {
   group.applyWrap(surface.closest('.wrap-editor') !== null);
   const resize = new ResizeObserver(group.alignRows);
   resize.observe(editor);
-  group.releaseEditor = () => resize.disconnect();
+  const appearance = new MutationObserver(map.paint);
+  appearance.observe(document.documentElement, { attributeFilter: ['data-appearance'] });
+  group.releaseEditor = () => {
+    resize.disconnect();
+    appearance.disconnect();
+  };
   gutter.addEventListener('click', event => {
     const button = event.target.closest('[data-line]');
     if (button) gutterProvider?.toggle(tab.path, Number(button.dataset.line));
@@ -732,6 +815,7 @@ function codeEditor(group, tab, surface) {
     gutter.children[row]?.classList.add('current-line');
     ink.style.transform = `translate(${-editor.scrollLeft}px, ${-editor.scrollTop}px)`;
     gutter.style.transform = `translateY(${-editor.scrollTop}px)`;
+    map.sync();
   };
   function updatePosition() {
     group.sync();

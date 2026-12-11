@@ -489,6 +489,7 @@
     if (!origin || !returnFocus) return;
     if (origin.node !== document.body && origin.node?.isConnected && origin.node.getClientRects().length && !origin.node.disabled && !origin.node.closest('[inert]')) origin.node.focus({ preventScroll: true });
     else if (!focus(origin.focus, document) && !focus(current().focus)) focusHeading();
+    if (document.activeElement.closest('.ds-papers')) document.activeElement.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   }
 
   function close(returnFocus = true) {

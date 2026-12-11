@@ -8,9 +8,8 @@ hide: true
 
 Treat the new requirement as part of the original design instead of adding it as an exception to the current design.
 
-- Read all affected files and understand the current design.
-- Ask what you would build from scratch if the new requirement had always applied.
-- Update every affected reference, including types, docs, examples, and rationale sections.
-- Plan the whole redesign before delivering it in increments.
+Trace the affected files and identify the assumption the requirement changes. Sketch what you would build if the requirement had always applied. Compare that design with the current one before deciding what to replace.
 
-This keeps future design choices open when you change an existing system.
+For example, a new export format may need only another encoder. If every caller assumes exports are text, a binary format changes the shared contract. Update that contract rather than adding a special case in every caller.
+
+Keep parts that still fit. Plan the whole change before delivering it in increments. Update affected types, callers, documentation, examples, and rationale together.

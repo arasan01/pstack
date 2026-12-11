@@ -23,7 +23,13 @@
     .sim-moving { left: 50%; transform-origin: 0 center .5px; transform: rotateY(var(--sim-angle)); }
     .sim-hinge { left: 50%; z-index: 1; width: 1px; background: #504b41; transform: translateZ(.6px); }
     .sim-leaf .sim-art { position: absolute; inset: 0; backface-visibility: hidden; transform: translateZ(.16px); }
-    .sim-leaf .sim-reverse-face { transform: rotateY(180deg) translateZ(.16px); }`;
+    .sim-leaf .sim-reverse-face { transform: rotateY(180deg) translateZ(.16px); }
+    .sim-leaf { box-shadow: 0 6px 12px #15182052; }
+    .sim-moving img { filter: brightness(calc(1 + .19 * sin(var(--sim-angle)))); }
+    .sim-fixed .sim-art:not(.sim-reverse-face) img {
+      mask-image: linear-gradient(to left, #0009, black 8%);
+    }
+    .sim-fixed .sim-art:not(.sim-reverse-face) { background: #3e3931; }`;
 
   function facingSide(index, yaw, angle) {
     const radians = Math.PI / 180;

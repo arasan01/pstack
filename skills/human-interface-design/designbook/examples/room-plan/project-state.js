@@ -7,7 +7,7 @@ const RoomProjects = (() => {
   const defaults = Object.freeze({
     unit: 'cm', catalogMode: 'folders', grid: true, rulers: true, magnetism: true,
     wallThickness: 12, wallHeight: 250, floorThickness: 20,
-    navigationArrows: true, editIn3d: false, centerSelectionIn3d: false
+    navigationArrows: true, editIn3d: true, centerSelectionIn3d: false
   });
   const pageDefaults = Object.freeze({
     paper: 'a4', orientation: 'portrait', top: 18, right: 18, bottom: 18, left: 18,

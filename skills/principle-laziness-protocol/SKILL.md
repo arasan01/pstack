@@ -6,5 +6,8 @@ hide: true
 
 # Laziness Protocol
 
-- **Consolidate decisions.** Do not repeat the same choice in several places. Put it behind one source of truth and pass the result as a simple flag.
-- **Minimize the diff.** Make the smallest change that solves the problem. Fewer lines beat "elegant" boilerplate.
+Make the smallest change that solves the whole problem. Count how many places must agree after the change, not just how many lines changed.
+
+Put a decision with the code that owns the facts. Pass a flag only when callers need a yes or no. If they must distinguish a denied request from a pending one, preserve that distinction in the result.
+
+Prefer changing one shared decision to adding a workaround in each caller. Leave unrelated cleanup out.

@@ -28,6 +28,8 @@
     {"path": "designbook/examples/orbit-tv/full-app/media/switchyard.wav", "target": "studio/designbook/examples/orbit-tv/full-app/media/switchyard.wav"},
     {"path": "designbook/examples/orbit-tv/full-app/media/tidal.mp4", "target": "studio/designbook/examples/orbit-tv/full-app/media/tidal.mp4"},
     {"path": "designbook/examples/studio/earthrise.webp", "target": "studio/designbook/examples/studio/earthrise.webp"},
+    {"path": "designbook/examples/studio/dusk.webp", "target": "studio/designbook/examples/studio/dusk.webp"},
+    {"path": "designbook/examples/studio/tide.webp", "target": "studio/designbook/examples/studio/tide.webp"},
     {"path": "designbook/examples/studio/fonts/dm-sans.woff", "target": "studio/designbook/examples/studio/fonts/dm-sans.woff"},
     {"path": "designbook/examples/studio/fonts/instrument-serif.woff", "target": "studio/designbook/examples/studio/fonts/instrument-serif.woff"},
     {"path": "designbook/examples/studio/media/subtitle-fit-sequence.mp4", "target": "studio/designbook/examples/studio/media/subtitle-fit-sequence.mp4"},
@@ -74,6 +76,12 @@
     {"path": "designbook/examples/orbit-tv/full-app/media/ridge.mp4", "target": "studio/designbook/examples/orbit-tv/full-app/media/ridge.mp4"},
     {"path": "designbook/examples/orbit-tv/full-app/media/switchyard.wav", "target": "studio/designbook/examples/orbit-tv/full-app/media/switchyard.wav"},
     {"path": "designbook/examples/orbit-tv/full-app/media/tidal.mp4", "target": "studio/designbook/examples/orbit-tv/full-app/media/tidal.mp4"}
+  ],
+  "paper-proof": [
+    {"path": "designbook/examples/studio/dusk.webp", "target": "studio/designbook/examples/studio/dusk.webp"}
+  ],
+  "studio-window": [
+    {"path": "designbook/examples/studio/dusk.webp", "target": "studio/designbook/examples/studio/dusk.webp"}
   ],
   "subtitle-fit": [
     {"path": "designbook/examples/studio/media/subtitle-fit-sequence.mp4", "target": "studio/designbook/examples/studio/media/subtitle-fit-sequence.mp4"}

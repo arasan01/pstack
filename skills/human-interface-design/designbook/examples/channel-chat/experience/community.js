@@ -44,7 +44,7 @@
     ['bench-baren', 'ro', '9:58 AM', 'Yep, second drawer. Take the green felt mat too; it’ll keep the block from wandering.'],
     ['bench-rack', 'noor', '10:14 AM', 'Rack A is empty now. I moved the practice sheets into the flat file so we have space for the open-house edition.'],
     ['bench-press', 'inez', '10:31 AM', 'The morning crew is out of the press room. Bed’s wiped and there’s a fresh sheet of packing on the shelf.'],
-    ['bench-link', 'ro', '10:36 AM', 'I’ve put the two-color proof and the registration question in #press-room. Would love a second pair of eyes before the noon run.'],
+    ['bench-link', 'ro', '10:36 AM', 'Could someone check the two-color proof before the noon run?', { linkedMessage: 'press-proof' }],
     ['bench-meet', 'bea', '10:40 AM', 'I’m at the trim table until eleven. Bring me the proof if you want to check it against yesterday’s cut.']
   ]);
   channel('notices', 'lantern', 'Studio hours and dates', [

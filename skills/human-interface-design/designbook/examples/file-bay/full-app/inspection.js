@@ -40,7 +40,7 @@
 
   function mount(app) {
     const preview = app.$('#preview'), floating = app.$('#floating');
-    let showPreview = false, previewSignature, metadataExpanded = false, previewWidth;
+    let showPreview = matchMedia('(min-width: 900px)').matches, previewSignature, metadataExpanded = false, previewWidth;
     let quick = null, share = null, info = null, inspector = null;
     let playing = null;
     const columnPreviews = new WeakMap();
@@ -53,6 +53,21 @@
         if (playing === audio) playing = null;
       }
     }
+    // Each bin stores max(abs(16-bit PCM)) >> 8 for 1/96 of the recording.
+    const peaks = {
+      'assets/project.wav': [
+        63,47,32,22,20,17,67,45,32,26,21,15,65,41,28,20,15,12,65,43,30,19,15,13,
+        64,41,28,21,18,16,66,44,34,26,20,18,68,46,32,24,18,15,66,45,29,18,15,12,
+        66,42,30,21,17,15,69,49,33,23,20,18,71,46,34,25,20,16,64,38,31,21,16,12,
+        62,39,26,18,15,13,62,38,32,24,19,17,63,50,35,24,21,18,61,50,27,22,10,4
+      ],
+      'assets/delivery.wav': [
+        83,61,49,40,34,29,24,21,76,58,48,40,34,29,24,21,86,62,49,40,34,29,25,21,
+        78,59,48,40,34,29,24,21,90,58,48,40,34,29,25,21,78,57,47,40,34,29,25,21,
+        89,55,50,41,34,29,25,21,83,60,47,40,34,29,25,21,83,61,49,40,34,29,24,21,
+        77,59,47,40,34,29,25,21,90,58,48,40,34,29,25,21,79,57,48,41,33,23,13,5
+      ]
+    };
     function audioPlayer(record) {
       const player = node('div','fb-inspect-player');
       const audio = node('audio');
@@ -70,6 +85,15 @@
       seek.step = .01;
       seek.value = 0;
       seek.setAttribute('aria-label',`Playback position for ${record.name}`);
+      const waveform = node('div','fb-waveform');
+      const envelope = node('canvas');
+      const bins = peaks[record.src];
+      envelope.width = bins.length * 6;
+      envelope.height = 256;
+      const ctx = envelope.getContext('2d');
+      ctx.fillStyle = '#336699';
+      bins.forEach((peak, index) => ctx.fillRect(index * 6, 128 - peak, 4, peak * 2));
+      waveform.append(envelope,seek);
       const elapsed = node('span','fb-inspect-time','0:00');
       const duration = node('span','fb-inspect-time',formatTime(record.duration));
       const result = node('p','fb-inspect-audio-status');
@@ -78,6 +102,7 @@
       function updateTime() {
         const position = pendingSeek ?? audio.currentTime;
         seek.value = position;
+        waveform.style.setProperty('--position', `${100 * position / seek.max}%`);
         elapsed.textContent = formatTime(position);
         seek.setAttribute('aria-valuetext',`${position.toFixed(1)} seconds of ${seek.max}`);
       }
@@ -115,8 +140,8 @@
       };
       audio.addEventListener('pause',paused);
       audio.addEventListener('ended',paused);
-      controls.append(play,elapsed,seek,duration);
-      player.append(audio,fileGlyph('audio'),controls,result);
+      controls.append(elapsed,play,duration);
+      player.append(audio,waveform,controls,result);
       return player;
     }
     function specimen(record) {

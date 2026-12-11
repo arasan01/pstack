@@ -12,6 +12,142 @@
   --mono: ui-monospace, 'SF Mono', monospace;
 }
 
+:root[data-appearance="dark"] { color-scheme: dark; }
+:root[data-appearance="light"] {
+  color-scheme: light;
+  --line: #83868a;
+  --panel: #c6c8ca;
+  --bar: #b6b9bd;
+  --sub: #40444b;
+  --ink: #1c1e22;
+  --key: #dadcde;
+  --field: #e4e5e7;
+  --picked: #484c53;
+  --accent: #a12220;
+  --focus: #005393;
+  color: var(--ink);
+  background: var(--panel);
+
+  #app, .resolve-dialog, .settings-categories, .format-fields, .library-path { background: var(--panel); }
+  .top, .footer, .dialog-top, .dialog-actions, .library-tabs {
+    background: linear-gradient(#c6c8cb, #afb2b6);
+    border-color: var(--line);
+  }
+  .project, .tool, .page { color: var(--ink); }
+  .tool[aria-pressed=true], .page[aria-current], .settings-categories span { background: var(--picked); color: white; }
+  .page[aria-current] .ico { color: #ff9890; }
+  .page:hover:not([aria-current]), :where(.tool, .asset, .dialog-close, .project-tile):hover:not(:disabled,[aria-pressed=true]) { background-color: #10182418; }
+  .project-tile[aria-pressed=true], #work .asset[aria-pressed=true] {
+    background: #a8aaae;
+    border-color: var(--accent);
+  }
+  .format-fields > :nth-child(odd) { color: var(--sub); }
+  .format-fields select, .project-name-field input, .dialog-button:not(.primary) { background: var(--field); color: var(--ink); }
+  :focus-visible { outline-color: var(--focus); }
+  :is([aria-pressed=true], [aria-current], .primary, .edge, .cut-edge, .picture-node):focus-visible {
+    outline-color: #98cbff;
+    outline-offset: -3px;
+  }
+
+  #work {
+    .pool, .inspector, .timeline-tabs, .step button { background: var(--panel); }
+    .transport, .tl-status, .track-heads { background: var(--bar); }
+    .asset:is(:hover,:focus-visible) time, .marks time, .tl-status output, .track-head { color: var(--ink); }
+    .view-title small, .timeline-tabs button:not([aria-pressed=true]) { color: var(--sub); }
+    .transform .tab { color: var(--accent); }
+    #zoomField, #titleField { background: var(--field); color: var(--ink); }
+    .timeline-tools .mode[aria-pressed=true] { background: var(--picked); color: #ffa8a1; }
+    .axis-label, .tracks, .tip { color: #eeeef0; }
+    .track-head b { color: var(--ink); background: var(--key); }
+    .transport input::-webkit-slider-thumb { background: var(--picked); }
+    .transport input::-moz-range-thumb { background: var(--picked); }
+    .axis:focus-visible { outline-color: #98cbff; }
+  }
+
+  .resolve-media {
+    --mp-bg: var(--panel);
+    --mp-list: #ced0d2;
+    --mp-tree: #bfc2c6;
+    --mp-bar: var(--bar);
+    --mp-edge: var(--line);
+    --mp-rule: #999ca1;
+    --mp-muted: var(--sub);
+    --mp-active: var(--accent);
+    color: var(--ink);
+    .mp-path, .mp-transport, .mp-readouts { background: var(--panel); }
+    .mp-path span, .mp-readouts time, .mp-technical, .mp-tree button:not([aria-current=true]), .mp-asset:not([aria-pressed=true]) { color: var(--ink); }
+    .mp-storage-foot button { background: var(--key); }
+    .mp-storage-foot button:not(:disabled):hover { background: var(--field); }
+    .mp-asset[aria-pressed=true] small { color: #dddfe4; }
+  }
+  .resolve-photo {
+    --rp-edge: var(--line);
+    --rp-base: var(--panel);
+    --rp-bar: var(--bar);
+    --rp-raised: var(--key);
+    --rp-muted: var(--sub);
+    --rp-selected: var(--accent);
+    color: var(--ink);
+    .rp-browser, .rp-lightbox, .rp-empty-cover { background: var(--panel); }
+    .rp-inspector h3, .rp-viewer-head { background: var(--bar); }
+    .rp-stars button { color: #494d54; }
+    .rp-stars button[data-filled], .rp-card-meta { color: #553509; }
+    .rp-card[aria-pressed=true] { background: #a4a7ac; color: var(--ink); }
+    .rp-browser-actions select, .rp-fields output { background: var(--field); color: var(--ink); }
+  }
+  [data-workspace="cut"] {
+    color: var(--ink);
+    background: var(--panel);
+    .cut-media, .cut-viewer, .cut-scrub, .cut-track-head { background: var(--panel); }
+    .cut-bar, .cut-viewer-bar, .cut-transport, .cut-edits, .cut-status { background: var(--bar); }
+    .cut-media > .cut-bar > span:last-child, .cut-range, #cutViewerName, .cut-status, .cut-track-head small { color: var(--sub); }
+    .cut-edits button { background: var(--key); }
+    .cut-edits button:hover:not(:disabled) { background: var(--field); }
+    .cut-track-head > :not(time) { color: var(--ink); }
+    .cut-track-head > span:nth-child(3) { color: #14476b; }
+    .cut-track-head > span:nth-child(n+4) { color: #144730; }
+    button:active:not(:disabled) { color: white; }
+  }
+
+  :is(#fusion,#color) {
+    --picture-panel: var(--panel);
+    --picture-edge: var(--line);
+    .picture-parameter output { color: var(--ink); }
+    .picture-graph, .color-shot, .offset-control output, .color-scope { color: #e3e5ed; }
+    .color-scope .picture-panel-title { color: var(--ink); }
+    .picture-toolbar [data-action="bypass"][aria-pressed=true] { color: var(--accent); }
+    .offset-control:has(input:focus-visible) .offset-dial { outline-color: var(--focus); }
+  }
+  #fusion .fusion-effect-row, #fusion .fusion-transport, #color .color-shots { background: var(--bar); }
+
+  [data-workspace="fairlight"] {
+    --fl-base: #afb2b7;
+    --fl-panel: var(--panel);
+    --fl-rule: var(--line);
+    --fl-ink: var(--ink);
+    --fl-quiet: var(--sub);
+    --fl-focus: var(--focus);
+    .fl-top, .fl-mixer, .fl-ruler, .fl-strip[data-strip="Main"] { background: var(--bar); }
+    button:not(.fl-region,.fl-track-head,[aria-pressed=true]), input[type=number], select { background: var(--key); }
+    .fl-region, .fl-strip-select[aria-pressed=true], .fl-viewer { --fl-quiet: #c9ccd2; --fl-ink: #eaebee; color: var(--fl-ink); }
+    .fl-region:focus-visible { --fl-focus: #98cbff; }
+  }
+  #deliver {
+    --dl-line: var(--line);
+    --dl-bar: var(--bar);
+    --dl-muted: var(--sub);
+    --dl-ink: var(--ink);
+    background: var(--bar);
+    .dl-settings, .dl-queue, .dl-timeline, .dl-filmstrip, .dl-viewer { background: var(--panel); }
+    .dl-fields :is(input,select), .dl-jobs li:focus-within { background: var(--field); }
+    .dl-key, .dl-jobs li { background: var(--key); }
+    .dl-key:not(:disabled):hover { background: var(--field); }
+    .dl-key:not(:disabled):active, .dl-transport { background: var(--bar); }
+    .dl-empty { color: var(--sub); }
+    :is(.dl-error,.dl-preview-error) { color: var(--accent); }
+    .dl-matte, .dl-lane { color: #ededf0; }
+  }
+}
 * { box-sizing: border-box; }
 html, body { height: 100%; margin: 0; }
 button { font: inherit; color: inherit; background: transparent; border: 0; padding: 0; cursor: pointer; }

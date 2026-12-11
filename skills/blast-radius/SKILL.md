@@ -7,7 +7,7 @@ description: "Find what a change could break somewhere else before it ships, bey
 
 Before a change ships, find what it could break beyond the diff. Use this skill for requests such as "blast radius of X" or "what could this break", or when reviewing a small diff you do not trust. If the brief makes a claim about existing code, such as "make endpoint X public", test the claim before designing the change. Use what you learn about the consumers to decide on the design.
 
-Use `how` to explain what the code does and `why` to explain the decisions behind it. Use this skill to find what the change could break elsewhere.
+Use `/skill:how` for current behavior and `/skill:why` for past decisions. For an impact assessment, return evidence without editing the product. If the assessment informs an authorized change, give the caller the constraints the design must preserve.
 
 A list of callers is not enough. Investigate failures a symbol search cannot show.
 
@@ -29,12 +29,12 @@ For step 4, a short script is usually enough. Import the same library the app sh
 
 ## Steps
 
-1. Read the diff, PR, and commits. Name the changed symbols and explain behavior that is not obvious from the diff.
+1. Identify the baseline and the proposed or actual change. Read the available diff, PR, and commits. For a proposal, distinguish observed behavior today from predicted effects.
 2. Identify the key fact that would make the change safe. For example, a call may remove only cache entries that are already dead and change nothing else. Focus on the fact that would rule out most of the suspected failures.
 3. Read the library source and check the pinned version and any local patch. Check when the affected code runs, such as in a microtask or during unmount or teardown, and look for differences between Solid and React. Trace dependencies a symbol search misses, such as API response JSON, a database column, a wire format, a reader in another language, a feature flag, or a consumer three calls downstream.
-4. State how likely each risk is and what a failure would cost. Separate confirmed risks from risks the evidence rules out. Cite actual `file:line` references, even when a search finds no caller.
-5. Write and run a script or test that calls the real code to verify the key fact. Include the observed output.
-6. For a large change or one with widespread effects, use `arena`. Ask more than one model the same question and combine their findings.
+4. Estimate likelihood and impact from the affected paths. Cite `file:line` for each path you traced. If you found no caller, state where you looked. An empty search cannot rule out external consumers.
+5. Run an isolated script or test against real code when permitted. Include the observed output and a case that would expose a false claim. For example, after cache eviction, check that an active subscriber still receives updates. An empty cache alone tells you nothing about that subscriber. Avoid production data and external side effects.
+6. For large changes or widespread effects, use `/skill:arena` within native delegation rules. Give independent reviewers the same safety question and compare their evidence. Request distinct models only when authorized.
 
 ## What to hand back
 
@@ -44,6 +44,6 @@ For step 4, a short script is usually enough. Import the same library the app sh
 - **Risks ruled out.** Name the cases you checked and why they cannot fail as suspected.
 - **Before you merge.** Give the least costly test or reproduction that catches the actual bug, including the script you wrote.
 
-Apply `unslop` to the report. Cite the real code and remove private information before sharing the report publicly.
+Apply `/skill:unslop` to the report. Cite the real code. Remove private information before any authorized publication.
 
 Return the report with the key safety fact either proven or marked unproven.

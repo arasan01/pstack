@@ -1,55 +1,46 @@
 ---
 name: figure-it-out
-description: "Design an auditable playbook when no narrower one fits: a large migration, an ambitious multi-part change, or work a human reviews after stepping away. Scales rigor to the task, runs a hypothesis loop, and logs decisions. Use for /figure-it-out or 'figure it out'."
+description: "Design a checkable workflow for a migration or multi-part task that no existing playbook covers. Execute only the requested work. Use for /skill:figure-it-out or 'figure it out'."
 ---
 
 # Figure it out
 
-Use the shared guidance in `skill:poteto-mode` within the accepted brief. Reading it does not start another workflow or select an agent or model.
-
-When no playbook fits the task, design one before writing code. Define phases with checks suited to the risk. Test each hypothesis and record the decisions so a reviewer can audit the work later.
-
-## Start
-
-Read the Principles section of **poteto-mode**. The accepted brief and native policy determine which work you coordinate or perform. Record that work in the existing plan. If you have an assigned subtask, reuse the parent's plan and grounding. Design or execute only your assigned part without duplicating whole-task todos. The invocation type does not grant additional authority or permissions.
+Use the closest playbook in `skill:poteto-mode` for each part it already covers. Supply the missing decisions between them. A large change with a known procedure does not need a second plan.
 
 ## Phase A: Frame
 
-Investigate the current state before committing to the run. Do not start until you can state all of the following:
+Trace the current behavior. Name the result the user will observe, what must remain unchanged, and the strongest evidence against your preferred approach. Estimate the work from the actual targets and dependencies. Identify anything you cannot inspect or verify.
 
-- A testable condition that can show whether the work is done or not, per the **prove-it-works** principle skill.
-- An estimate of the units of work and effort, plus any blockers you found.
-- The required checks and artifacts. Default to more rigor. Use stricter checks for irreversible decisions and changes with wide effects. Use fewer checks for reversible, low-risk steps.
+For example, moving a queue to a new storage engine is not finished when both stores contain the same number of records. Can a worker resume an interrupted job without losing or duplicating it? Check identity, ordering, and retry behavior where the consumer depends on them.
 
-Present the framing and tradeoffs before committing to a long run. Proceed with reversible work per the **never-block-on-the-human** principle skill, but include one checkpoint for a run that takes several hours.
+For a long run, share the tradeoff and the first decision that could change the plan. Continue reversible work within scope. Reserve approval for decisions the user owns.
 
 ## Phase B: Design the workflow
 
-Split the work into self-contained units that can land independently. Investigate the riskiest unknown first. Set up the foundation and verification before adding features, per the **foundational-thinking** principle skill.
+Start with the uncertainty that could invalidate the most work. Identify the input, expected result, and failure condition for each unit. Use the project's existing checks where they distinguish the outcomes. Before a migration, preserve the baseline and define how to stop safely if a check fails.
 
-For work that spans several PRs, state the dependency order, the owner and acceptance evidence for each unit, and which actions the operator authorized for publication or landing. Inspect the current artifact, head, and base before accepting a unit. Keep those records in the existing plan and PRs.
+- For an unsettled structural choice, use `skill:architect`. Use `skill:arena` when competing implementations would settle it and implementation is authorized.
+- For independent work, use `skill:swarm` within native limits. Keep coupled changes with one owner.
+- For several PRs, record each base, dependency, owner, and required evidence. Distinguish permission to prepare, publish, and land.
 
-- Set up the verification tools and record the baseline before starting the work. Compare the old and new values.
-- For irreversible decisions, use `skill:architect`. Compare alternatives through `skill:arena` when the choice is large or contested. Skip the design round when the design is already settled.
-- Run only independent units in parallel. Give each worker its own worktree or branch, per the **separate-before-serializing-shared-state** principle skill. Use only as many workers as the work needs. Follow native agent policy for delegation.
-- Record the phases you designed so the human can review them.
-
-When execution is authorized, add the steps to the existing plan. Run the assigned units as described in Phase C and add a Phase D log row as each step lands. For a workflow-design-only request, return the playbook and stop.
+Put these decisions in the existing plan. For a plan-only request, return it with the checks and unresolved choices. Stop before execution.
 
 ## Phase C: Run the loop
 
-For each unit, state the hypothesis and make the smallest change. Check the completion condition against the real artifact. Keep the change if it moves the work toward that condition. Otherwise, revert it. Verify each unit before starting the next, per the **sequence-verifiable-units** principle skill.
+For each unit, state what observation would change your mind. Make the smallest change that tests the hypothesis. Check the result before dependent work starts. Inspect delegated artifacts against the same requirement. Follow the parent workflow's independent review rules.
 
-- Check the artifact itself rather than relying on a self-report. If a check passes unexpectedly easily, question the measurement before drawing conclusions about the system.
-- Assign a judge to delegated work. If a worker satisfies the check without meeting the requirement, reset the work and tighten the contract. If the check itself is wrong, fix it in a separate change. Do not bypass it.
-- Record one verdict: VERIFIED, NOT VERIFIED, or INCONCLUSIVE. An inconclusive result does not count as a pass. Report negative results.
+- **Verified:** the intended consumer produced the expected result and the required invariants held.
+- **Not verified:** the check exposed a failure. Isolate the cause. Remove only your unsuccessful changes without disturbing other work.
+- **Inconclusive:** the evidence cannot distinguish success from failure. Improve the observation or report the missing capability. Do not relax the requirement.
+
+If a check passes on a known bad input, repair the check within scope before relying on it. When several fixes fail for the same reason, test the shared assumption instead of repeating the change.
 
 ## Phase D: Keep the audit trail
 
-Log the run with the **show-me-your-work** skill. Work that uses this playbook usually warrants committing the log so the reviewer can read it in the PR. The log explains the decisions behind the diff.
+Use `skill:show-me-your-work` for long or unattended runs. Record decisions, evidence, reversals, and blockers in one local log. Do not publish it by default. At a checkpoint, explain what changed the plan and which decisions remain open.
 
 ## Phase E: Verify and hand back
 
-Check the Phase A completion condition on the whole product, not only on the verification tools. If the same correction recurs, enforce it with a gate, a lint rule, a check, or a script, per the **encode-lessons-in-structure** principle skill.
+Exercise the original outcome across unit boundaries. Check the actual revision and base before accepting evidence from another branch. Where a recurring failure can be prevented mechanically, prefer a focused check over another reminder.
 
-Return the playbook, the chosen level of rigor and why, and the path to the decision log. State which parts of the completion condition you verified and what remains open.
+Return the result, decisive evidence, and outstanding limits. Link the plan or decision log if used. Distinguish completed local work from anything published or deployed.

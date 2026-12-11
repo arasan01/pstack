@@ -6,11 +6,11 @@ colors:
   text: '#26212a'
   secondary: '#514b55'
   edge: '#3e3545'
-  menu: '#d4ccbe'
-  control: '#e1ddd4'
-  workspace: '#879ca7'
-  panel: '#a5b1bc'
-  preview-well: '#645865'
+  menu: '#e6e2db'
+  control: '#f0ede7'
+  workspace: '#bac6cf'
+  panel: '#c6cfd8'
+  preview-well: '#393841'
   field: '#f4f0e8'
   selection: '#626e81'
   primary: '#5c6b83'
@@ -52,7 +52,15 @@ components:
 
 [Sprite Proof](./index.html) lets a pixel artist edit one cel and judge the same sprite at actual size. [Aseprite's Preview window](https://aseprite.org/docs/preview-window/) informs the independent zoom and playback. Gray-blue and cream separate the work areas without competing with the sprite palette.
 
+## First frame and recovery
+
+A first-time artist starts on Lamp Courier, frame 2, and can paint one signal pixel with the pointer or arrow keys and Space. Check it at 100%, then undo. Saved sessions and recovery take precedence.
+
+Home pairs file thumbnails with recent names. The timeline shows frame holds in milliseconds. Separate the low-contrast transparency pattern from the darker desk and float the proof above it on a frosted rim. At 390 × 700, keep the timeline scrollable and the proof movable.
+
 ## Colors
+
+In Light, cream controls sit above a blue-gray desk. In Dark, use slate panels, a smoky preview rim and a lighter violet focus ring. Keep the sprite, swatches, transparency checks and actual-size proof identical in both appearances.
 
 Separate the checkerboard and sprite palette from the control colors. Keep cell selection a gray-blue fill and keyboard focus a violet outline. Use a pale focus outline on the pixel canvas where violet would be hard to see.
 
@@ -66,7 +74,7 @@ Center the editor and place the timeline in the bottom rail. Anchor the independ
 
 ## Elevation & Depth
 
-Use a solid panel and dark well to mark the Preview as a view placed above the editor. The sprite and pixel grid remain flat. Do not use the preview panel's backdrop to change the artwork's palette.
+Use a translucent frame around a solid dark well to mark the Preview as a view above the editor. Keep the sprite and pixel grid flat and fully opaque to the backdrop.
 
 ## Shapes
 

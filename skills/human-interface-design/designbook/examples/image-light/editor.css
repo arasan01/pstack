@@ -368,3 +368,29 @@
 }
 #people-target { width: 17px; height: 13px; border: 1px solid #bcb1a7; border-radius: 2px; }
 .people-note { padding-top: 4px; border-top: 1px solid #454545; }
+
+:root[data-appearance="light"] {
+  #exposure-value, #color-preset-name { background: var(--field); border-color: var(--rule); color: #242424; }
+  #exposure-value[aria-invalid="true"] { border-color: var(--accent); }
+  #exposure-entry-error, #preview-status, .color-editor-tabs span, .people-scope input:checked + span {
+    color: var(--accent); border-color: var(--accent);
+  }
+  .editor-transaction, #color-tool > summary { background: #cacaca; border-color: var(--rule); color: #242424; }
+  #editor-extra button, .editor-transaction button, #editor-extra select, #adjust-layers :is(button, select, summary) {
+    background: var(--control); color: #242424; border-color: var(--rule); box-shadow: inset 0 1px #fff;
+  }
+  #editor-extra button:not(:disabled):hover, .editor-transaction button:not(:disabled):hover,
+  #adjust-layers :is(button:not(:disabled), summary):hover, #editor-extra #color-preset-list button:not(:disabled):hover {
+    background: var(--hover);
+  }
+  #editor-extra button[aria-pressed="true"], .editor-transaction #apply-changes:not(:disabled),
+  #adjust-layers button[aria-pressed="true"], #color-preset-menu[open] > summary, #color-preset-menu > summary:hover {
+    background: var(--active); color: var(--accent); border-color: var(--accent);
+  }
+  .editor-note, #color-preset-menu > summary, #color-preset-list, .color-amount, .mask-hint, .people-scope span {
+    color: var(--muted); border-color: var(--rule);
+  }
+  .color-preset-popover { background: #e8e8e8; border-color: var(--rule); box-shadow: 0 7px 16px #0004; }
+  .color-editor-tabs, #color-save-form, .people-uniformity, .people-note { border-color: var(--rule); }
+  .people-scope input:focus-visible + span { outline-color: var(--focus); }
+}

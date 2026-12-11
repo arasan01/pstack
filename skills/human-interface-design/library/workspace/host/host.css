@@ -16,7 +16,7 @@ body { margin: 0; }
   isolation: isolate;
   overflow: hidden;
   height: 100dvh;
-  background: linear-gradient(143deg, var(--paper), var(--chrome-hover));
+  background: url("../../../designbook/examples/studio/dusk.webp") center / cover no-repeat, var(--paper);
 }
 
 .window-context {

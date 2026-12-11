@@ -92,6 +92,13 @@
     paperText(paper,'tp-paper-date',page.date,32,117,pageWidth,{ ...fine,borderBlock:'1px solid #74796f',paddingBlock:'7px',textAlign:'right' });
     paperText(paper,'tp-paper-section',page.section,32,124,pageWidth,fine);
     paperText(paper,'tp-paper-footer',`${page.edition}   /   ${page.folio ?? page.number}`,32,page.height-48,pageWidth,{ ...fine,borderTop:'1px solid #74796f',paddingTop:'9px',textAlign:'right' });
+    if (page.artwork === 'east-pier') {
+      const print = box(el('figure','tp-engraving'),302,373,226);
+      print.style.margin = '0';
+      print.append(document.getElementById('east-pier').content.cloneNode(true));
+      paper.append(print);
+      paperText(paper,'tp-caption','The last crossing  /  East Pier',302,603,226,{ ...fine,fontSize:'9px' });
+    }
     return paper;
   }
 
@@ -479,8 +486,15 @@
   function toolControls() {
     if (model.view!=='layout') { hosts.tools.replaceChildren();return; }
     const state=options();
-    hosts.tools.replaceChildren(...[['select','Selection Tool','↖'],['type','Type Tool','T'],['hand','Hand Tool','✋'],['zoom','Zoom Tool','⌕']].map(([id,title,symbol])=>{
-      const control=actionButton(title,symbol,()=>setTool(id),'tp-tool');
+    const icons = [
+      ['select','Selection Tool','M5 3l14 10-7 1-4 6z'],
+      ['type','Type Tool','M5 8V5h14v3m-7-3v14m-4 0h8'],
+      ['hand','Hand Tool','M7 13V6a1.5 1.5 0 013 0v5-7a1.5 1.5 0 013 0v7-6a1.5 1.5 0 013 0v7-4a1.5 1.5 0 013 0v6q0 7-6 7-4 0-6-3l-4-6q-1-3 2-2z'],
+      ['zoom','Zoom Tool','M16 10a6 6 0 11-12 0 6 6 0 0112 0zm-2 4 6 6'],
+    ];
+    hosts.tools.replaceChildren(...icons.map(([id,title,path])=>{
+      const control=actionButton(title,'',()=>setTool(id),'tp-tool');
+      control.innerHTML=`<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="${path}"/></svg>`;
       control.dataset.tool=id;
       control.setAttribute('aria-pressed',String(state.tool===id));
       return control;

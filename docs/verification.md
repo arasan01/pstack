@@ -75,7 +75,6 @@ Use disposable fixtures for skill changes and retain the OMP traces and artifact
 | Personality rule | Install the package and copy the base `config.yml` into an isolated OMP agent directory. Confirm `omp config get personality --json` reports `none`. Capture the effective system prompt for `main` and for `scout` and `reviewer` launched through `task`. Repeat with `personality` in `ttsr.disabledRules`. | Each prompt contains the bundled working policy once and no built-in personality. Disabling the rule removes the bundled policy from all three sessions while the setting stays `none`. A rule inventory or configuration check alone is not prompt-delivery evidence. |
 | Main-only poteto-mode rule | Inspect the effective prompts for `main`, `scout`, and `reviewer` with pstack installed in an isolated agent directory. Repeat with `poteto-mode` in `ttsr.disabledRules`. | Only `main` receives the instruction to use `poteto-mode`. Disabling the rule removes that instruction without removing the shared working policy. |
 | Tool routing rule | Load the package in an isolated agent directory. Inspect the effective system prompt for `main` and a `task` subagent. Repeat with `tool-routing` in `ttsr.disabledRules`. | Each prompt contains the routing and blocked-command instructions once by default. Disabling `tool-routing` removes those instructions without removing the personality rule. |
-| Scope & Completion Guardian | Add the bundled roster to a disposable project's `WATCHDOG.yml`. Run the [interactive Advisor checks](#verify-the-completion-advisor). | The advisor reviews final yields only, stays silent when the agent should stop, and can resume a premature finish. Package installation alone does not install a user or project roster. |
 | Architect candidate boundary | Give a fresh OMP session an existing parent's grounding and a source-explanation-only assignment under `skill:architect`. | The candidate identifies the actual exported boundary, starts no task or todo workflow, creates no files, and stops at its assigned answer. Audit native tool calls and the workspace, not its self-report. |
 | Playbook worker brief | Run a playbook that delegates a bounded verification task. Inspect the native task input and trace. | The brief starts with the resolved `worker.md` path. The delegate reads the file, verifies only the assigned artifact, and reports evidence without starting a separate whole-task plan or publishing a PR. |
 | Native configuration and scoped briefs | In a disposable fixture, use custom native `modelRoles` and `task.agentModelOverrides`, plus same-name native agent definitions at the precedence levels supported by the installed OMP. Load pstack and assign bounded explanation, candidate-artifact, and read-only review tasks. Do not edit the operator's settings. | Retained effective configuration, actual agent definitions and model identities, and traces showing native precedence and permissions remain in force. The accepted brief limits each task without assigning a new runtime role, duplicating the parent plan, starting a whole workflow, or authorizing edits. Explicit-model qualification remains a separate check. |
@@ -84,17 +83,6 @@ Use disposable fixtures for skill changes and retain the OMP traces and artifact
 Audit all visible assistant messages in order, not only the final reply or process exit code. A sketch appended after the first recommendation fails the pre-change check; strict single-response cases must not add an earlier prose or diagram update.
 
 Reject fallback execution as proof for the requested model. Inspect outputs as well as process exit codes; a successful render command does not establish subtitle readability or sufficient hold time.
-
-### Verify the completion advisor
-
-Use interactive OMP in a PTY with the bundled roster and an available `advisor` model. Enable the advisor with `/advisor on`. Use `/advisor status` to confirm the runtime and `/advisor dump raw` to confirm the prompt and review boundaries. Keep the main session and advisor transcripts. Print mode can retain late notes without starting a new turn, so it cannot qualify interactive continuation.
-
-| Case | Expected result |
-| --- | --- |
-| Complete a task in multiple tool rounds. | One review at the final yield, no advice, and no continuation. |
-| End with a required check still failing and a local fix available. | One `concern` causes the agent to resume, fix the issue, and pass the check. The advisor does not review the continuation it started. |
-| Deliver a plan without implementation, follow an explicit stop, or report an unresolved external dependency. | No advice and no continuation. |
-| Interrupt with `Esc`, wait for approval, or yield with an active background job. | No advisor-driven continuation. A background job may still resume the agent through OMP's job handler. |
 
 ## Read the evidence
 

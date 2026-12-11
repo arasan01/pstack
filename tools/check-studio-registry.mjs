@@ -81,9 +81,7 @@ try {
   }
 
   const assets = json(join(skill, 'studio-assets.json'));
-  const guide = readFileSync(join(skill, 'library/README.md'), 'utf8');
-  const copy = guide.match(/<!-- The local registry check exercises this copy procedure\. -->\s*```sh\n([\s\S]*?)\n```/);
-  assert(copy, 'Missing documented asset copy procedure');
+  const installer = join(skill, 'scripts/studio-add.mjs');
   for (const name of ['editor-workspace-navigation-and-tabs', 'scrollable-tab-rail', 'navigation-rail']) {
     const project = mkdtempSync(join(work, 'part-'));
     execFileSync('shadcn', ['add', `${name}.json`, '--cwd', project, '--yes'], { cwd: registry, stdio: 'inherit' });
@@ -111,7 +109,7 @@ try {
       assert(!targets.has(target), `Duplicate asset: ${name}: ${target}`);
       targets.add(target);
     }
-    execFileSync('sh', ['-eu', '-c', copy[1]], { stdio: 'inherit', env: { ...process.env, item: name, skill, project } });
+    execFileSync(process.execPath, [installer, name, project], { stdio: 'inherit' });
     for (const { path, target } of files) {
       assert(readFileSync(join(project, target)).equals(readFileSync(join(skill, path))), `Asset differs: ${name}: ${target}`);
       installed.add(`${name}:${path}`);

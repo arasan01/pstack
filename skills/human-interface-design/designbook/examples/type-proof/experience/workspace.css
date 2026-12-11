@@ -14,6 +14,86 @@
   --workspace-selection: #42597a;
 }
 
+:root[data-appearance="light"] {
+  color-scheme: light;
+  --workspace-chrome: #e4e5e7;
+  --workspace-raised: #f0f1f2;
+  --workspace-surface: #ecedef;
+  --workspace-pasteboard: #b9bcc0;
+  --workspace-line: #a4a7ac;
+  --workspace-rule: #c0c2c7;
+  --workspace-text: #232529;
+  --workspace-subtle: #464a52;
+  --workspace-muted: #595f68;
+  --workspace-accent: #185da5;
+  --workspace-selection: #c4dcf6;
+  --control: #fafafb;
+  --hover: #d2d6dc;
+  --edge: #979ba2;
+  --problem: #922f29;
+
+  .workspace-documents { background: #ced0d4; }
+  .workspace-document-tab.is-active, .workspace-modes { background: var(--workspace-raised); }
+  .workspace-menu-popup, .af-panel-menu-list {
+    border-color: var(--edge);
+    background: var(--control);
+    box-shadow: 0 5px 14px #191b202b;
+  }
+  .workspace-menu-trigger:is(:hover, [aria-expanded=true]),
+  .workspace-icon-button:is(:hover:not(:disabled), [aria-expanded=true]),
+  #workspace-modes button:hover, .af-panel-menu[open] summary, .af-panel-menu summary:hover,
+  .af-assignment:hover, .af-story-row:hover, .tp-tool:hover { background: var(--hover); }
+  #workspace-modes button[aria-selected=true], .tp-tool[aria-pressed=true],
+  .af-story-row[aria-current=true] { background: var(--workspace-selection); }
+  .workspace-panel-button[aria-expanded=true], .tp-tool { color: var(--workspace-text); }
+  .workspace-icon-button:disabled { color: #80848a; }
+
+  .tp-pasteboard, .tp-proof-preview { background: var(--workspace-pasteboard); }
+  .tp-empty-page, .tp-proof-empty { color: var(--workspace-text); }
+  .tp-select, .tp-number, .tp-control, .tp-review-field, .tp-review-button,
+  .af-button, .af-text-input, .af-file-input::file-selector-button,
+  .tp-proof-field :is(select, input), .tp-proof-actions button {
+    color: var(--workspace-text);
+    background: var(--control);
+    border-color: var(--edge);
+  }
+  .tp-control:hover:enabled, .tp-review-button:hover:enabled,
+  .af-button:hover:enabled, .tp-proof-actions button:hover:enabled { background: var(--hover); }
+  .af-button:disabled, .tp-proof-actions button:disabled {
+    background: var(--workspace-chrome);
+    border-color: var(--workspace-rule);
+    color: var(--workspace-muted);
+  }
+  .af-action-strip .af-button:enabled, .af-primary:enabled, .tp-proof-actions .tp-proof-primary:enabled,
+  .tp-review-button:is(.strong, [aria-pressed=true]) {
+    background: #315c98;
+    color: white;
+    border-color: #254b80;
+  }
+  .af-action-strip .af-button:enabled:hover, .af-primary:enabled:hover,
+  .tp-proof-actions .tp-proof-primary:enabled:hover, .tp-review-button:is(.strong, [aria-pressed=true]):enabled:hover {
+    background: #244977;
+  }
+  :is(.tp-select, .tp-number, .tp-control, .tp-tool, .tp-review-field, .tp-review-button):focus-visible,
+  .tp-paragraph [aria-pressed=true] { outline-color: var(--workspace-accent); }
+  .tp-paragraph [aria-pressed=true] { border-color: var(--workspace-accent); }
+  .tp-proof-check input { accent-color: var(--workspace-accent); }
+  .tp-proof-field :is(select, input)[aria-invalid=true] { border-color: var(--problem); }
+  .af-problem, .tp-proof-error { color: var(--problem); }
+  .af-status-locked, .af-status-stale, .af-design-cue { color: #78460b; }
+  .af-status-editing { color: #1a573c; }
+  .af-dialog, .tp-proof-dialog { border-color: var(--edge); box-shadow: 0 10px 34px #191b2040; }
+  .af-file-list { background: var(--control); }
+
+  .tp-find-panel { background: var(--workspace-raised); color: var(--workspace-text); }
+  .tp-find-title { background: var(--workspace-chrome); border-color: var(--workspace-rule); }
+  .tp-find-tab { border-color: var(--workspace-accent); }
+  .tp-review-meta, .tp-character-state, .tp-character-empty { color: var(--workspace-subtle); }
+  .tp-review-author, .tp-note-body, .tp-find-result { color: var(--workspace-text); }
+  .tp-change-before { background: #fae1e9; color: #7c2841; }
+  .tp-change-after { background: #d8effb; color: #12496d; }
+}
+
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html, body { margin: 0; width: 100%; height: 100%; }

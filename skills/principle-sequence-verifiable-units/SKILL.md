@@ -1,13 +1,13 @@
 ---
 name: principle-sequence-verifiable-units
-description: "Apply to multi-step work (sweeps, migrations, runs of similar edits) and to how you stack commits and PRs. Break work into small units that each end in a verifiable state, check each before the next, and order delivery so the sequence proves itself to a reviewer."
+description: "Group work into independently verifiable changes for sweeps, migrations, and stacked commits or PRs."
 hide: true
 ---
 
 # Sequence work into verifiable units
 
-Break the work into small units, each with a checkable result. Do not advance until the current unit passes its check.
+Choose the smallest unit with an observable result. Keep a signature change and its callers together. Define what would prove each result, including automated edits.
 
-For a sweep, migration, or series of similar edits, start each unit in a known-good state. Make one change and run the check before moving on. Run the check even when a tool makes the edits.
+Follow the active verification policy for timing. If checks must wait until editing ends, group dependent edits into one verification pass. Otherwise, check a completed unit before relying on its result. For a sweep, a representative check can catch a faulty transformation before it spreads. Isolate failures before expanding the change.
 
-Deliver the failing test before the fix, the removal before the redesign, and the baseline before the change you want to measure. Each commit must be able to land on its own.
+Distinguish work order from delivery order. Observe a regression test fail before the fix when applicable, but deliver them together if the test alone would break the build. Capture a measurement baseline before changing the measured code. Keep each commit independently landable on its base.

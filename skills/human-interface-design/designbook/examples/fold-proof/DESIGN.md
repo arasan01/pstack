@@ -51,13 +51,19 @@ components:
 
 # Fold Proof
 
+## Folding and reading
+
+Open on the printable folding sheet against a graphite bed. In simulation, angle-dependent light identifies the leaf that moves; a binding shadow identifies the facing edges in the reader.
+
+Keep the press view, job inspector, separate slot selection and camera controls. Check 390 × 844 as well as desktop: open the fold from the sheet, scrub or use arrows, then inspect the reader without changing imposition.
+
 ## Overview
 
 Press Slate describes the [admitted print workbench](experience/index.html), not the isolated four-page comparison. A print finisher uses three views of the same job to check where a correction lands on a press face, how the sheet folds, and which pages face each other after binding. Use compact square fields and flat specification panes so the physical sheet is the only object shown in depth.
 
 ## Colors
 
-The job tree and inspector use opaque near-white fields on gray panels. The yellow face band names the press side. Cyan identifies the selected slot. In the simulation, the dark fold stage makes the hinge visible. On the pale blue reader stage, keep both paper edges and the gutter visible. Neither stage uses artwork colors to mark selection. See `@experience/workbench.css`, `@experience/production.css`, and `@experience/simulation.css`.
+Light pairs near-white fields with gray panels. Dark pairs recessed fields with slate panels. Switch the job tree, inspector and output controls together, keeping the sheet, artwork and stage lighting fixed. The yellow face band names the press side. Cyan identifies the selected slot. In the simulation, the dark fold stage makes the hinge visible. On the pale blue reader stage, keep both paper edges and the gutter visible. Neither stage uses artwork colors to mark selection. See `@experience/workbench.css`, `@experience/production.css`, and `@experience/simulation.css`.
 
 ## Typography
 
@@ -65,7 +71,7 @@ Use the system workbench face for controls and dimensions. Use weight 650 for th
 
 ## Layout
 
-At wide widths, `.wb-workspace` puts the job tree, inspector, and graphics in one row above a shared list. At 760px or when the viewport is no taller than 460px, the graphics and the list move below the two upper panes. At 520px, the panes stack. Let the workflow strip scroll instead of shrinking the labels to fit.
+At wide widths, `.wb-workspace` puts the job tree, inspector, and graphics in one row above a shared list. At 760px or when the viewport is no taller than 460px, the sheet comes first, followed by the job tree and inspector, then the list. At 520px, the panes stack. Let the workflow strip scroll instead of shrinking the labels to fit.
 
 Place the angle or reader scrub control below the simulation stage. At 620px or a height no greater than 520px, `.sim-work` moves its tool rail above the stage. At that size, distinguish the fold angle, the visible folio readout, and the page on the reverse. Keep facing pages together in the reader rather than splitting them into separate panels.
 

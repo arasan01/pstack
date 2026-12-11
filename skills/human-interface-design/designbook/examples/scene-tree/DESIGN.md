@@ -66,9 +66,13 @@ components:
 
 In the [standalone Scene Tree workspace](workspace-extension/index.html), a level designer can find a node, check its world position, edit it, and run the scene to check the result. [Godot 4.7.2 Web Editor](https://editor.godotengine.org/releases/4.7.2.stable/) is the workflow reference. Dark, square docks frame the projected scene. A gray row identifies the selected node, gold outlines its mesh, and blue marks keyboard focus.
 
+## Scene inspection
+
+The Project Manager shows the main scene beside the project list. Orbit or pick a mesh before opening the editor. Cast shadows onto the grid to separate height from distance. Keep the project filter, Edit and Run, the editor's own camera, transforms, and history. Use the same projection and ray tests in both views, including at 390 px. The preview never edits transforms.
+
 ## Colors
 
-Keep the editor chrome dark. Use `dock` for side panels and `inset` for numeric wells and the central viewport frame. `.node-row[aria-pressed=true]` uses a neutral gray fill and white text (9.29:1). The renderer in `experience/viewport.js` uses gold for the selected mesh. Keep a separate 2 px blue focus outline on the active control and use `viewport-focus` on `.scene-view-canvas:focus-visible`. Distinguish the error border on `.axis-field input[aria-invalid=true]` from both keyboard focus and the mesh outline.
+Use silver docks and dark text in light mode, graphite docks and light text in dark mode. Keep numeric wells distinct from the dock and use a neutral gray fill for the selected node. Leave scene lighting, the gold mesh outline and audio meter colors unchanged. Keep a separate 2 px blue focus outline on the active control and use `viewport-focus` on `.scene-view-canvas:focus-visible`. Distinguish the error border on `.axis-field input[aria-invalid=true]` from both keyboard focus and the mesh outline.
 
 ## Typography
 

@@ -7,23 +7,47 @@ description: "Design, implement, or review app interfaces. Reuse working control
 
 Start with the user's task. Show the object they work on, the information they need, and the action they can take. When a scheduler moves a rehearsal, show whether the whole rehearsal fits between two bookings. A list of rooms marked **Available** cannot show that. Do not lead with the app name.
 
-Follow all four steps for new UI. When changing an existing screen, work on the affected task and keep the entry point, platform conventions, and approved appearance. If the request is only to study, specify, or review a design, [choose that workflow](#workflows-for-other-requests) and leave the UI unchanged. Write package documentation and examples in English unless they demonstrate localization or script behavior. Use the product's language in the interface.
+Read the [principles](#interface-design-principles) before choosing a layout. Apply them again as you implement and exercise the same task. Use the product's language in the interface. Write package documentation and examples in English unless they demonstrate localization or script behavior.
+
+## Choose the outcome
+
+| Request | Start with | Stop when |
+| --- | --- | --- |
+| Research, critique, or a specification | The [matching workflow](#workflows-for-other-requests) | Return the requested evidence or specification. Do not edit the UI. |
+| Fix an existing interaction within the approved design | The current screen, its state owner, and the affected input path | Verify the fix and nearby behavior in the actual host. No new Studio installation, design file, or approval round is needed. |
+| New interface or visual direction | The four steps below, in a local preview outside production | Share the working preview. Before production edits, require both approval of the direction and a request to implement it. |
+| Implement an approved preview | Match the requested platform, version, and interaction to the approval record. | If covered, implement and verify in the product. Otherwise preview the affected decisions and wait for approval before production edits. |
+| Build a teaching example | The [worked example workflow](../interface-design-workflow-build-example/SKILL.md) | Deliver the requested runnable journey and the decision it demonstrates. |
+
+The approval covers the intended product, not the tool used to preview it. An HTML preview approved for a native phone app needs no second approval for that app. A desktop-only approval does not settle how phone users return to the same seat after closing its details. Show that interaction before changing the phone app. Keep the original scope when handing work to another skill or worker.
 
 ## Design and build an interface
 
 ### 1. Choose a working example for the task
 
-In the same session as the request, trace one task from where the user starts to the result. Use the brief, existing records, the user's terms, and the current interface. Identify who does the task, how often, on which device, what they have on hand, and what they need to find, make, or change. If the brief is short, pick a plausible case and record the assumption in the design notes. Ask only if the answer would change the task or its consequences. Do not ask the user to write a design prompt.
+Trace the main task from entry to result. Reuse the user's terms, records, and any current-state trace from `skill:how`. Identify who does the work, how often, on which device, and what they already know. If the brief is short, start with a plausible case and label the assumption. Ask only when the answer changes the task or its consequences. One case guides the first layout. It does not replace the rest of the requested journey.
 
 Use realistic content and include a likely mistake. For example, show two files with similar names in different folders or a gap that looks long enough for a booking. Identify what would lead the user to take a different action. In a comparison, use evidence that could contradict the recommendation. For an editor, name what the user changes and what must stay fixed. For a launcher, name what opens or resumes and where focus returns. Add approval only when the task needs it.
 
 Choose a [working Studio example](designbook/catalog.md#choose-a-studio-example-for-a-visual-reference) that lets you perform the main operation on the relevant evidence. Match what the user inspects or edits before matching the surrounding list, toolbar, or buttons. A handheld picking list can supply tap targets, but it cannot show how to find a place in a recording. For that work, start with a working timeline and use a handheld reference for reach and navigation. In a Web app, use a browser workspace for the surrounding navigation instead of borrowing a desktop window from a work-area example.
 
-Open the example, perform the action, and read the markup, styles, and state code behind it. If adapting the example means inventing the whole work area, keep only the part it solves and look for a better primary example. When the brief names a product or you need to understand an unfamiliar workflow, [study a comparable product](../interface-design-workflow-study-reference/SKILL.md#research-a-named-product) using public, read-only material.
+If the example lacks the main operation, try another example, then a working block. If none covers the whole operation, keep the closest working region and distinguish what it demonstrates from what you must design. Record the gap in the preview's `DESIGN.md`. For example, a seat view can demonstrate sight lines but cannot establish adjacency. Implement the missing decision in the preview and test consecutive seats both with and without an aisle. Do not attribute the new behavior to the reference.
+
+[Study the reference](../interface-design-workflow-study-reference/SKILL.md) before sketching. Perform the supported part of the action and trace its markup, styles, and state change. If the installed example is already running, use it for the study and the baseline capture. For a named product, unfamiliar workflow, or themed example, also consult current public sources. Never send project content or captures to a service.
+
+### Learn what transfers
+
+Separate what you saw from why you think it works. Try a case where the same arrangement would lead to a different choice. If nothing on screen would change, check whether the layout hides a fact the person needs.
+
+For example, two rooms are free at 14:00. One has another booking at 14:30. A 45-minute rehearsal fits only in the other room. Change the duration to 20 minutes and both should fit. A shared time scale exposes that difference. For checking in someone with a known booking, a searchable list may work better. Borrow the alignment from a timeline, not the transport controls or the rule that every scheduler needs lanes.
+
+Carry this reasoning into the next step: what the user decides, which evidence can change that decision, what the action changes, and what must stay fixed. Use it to choose between layouts, brief a worker, and verify the result. Keep it in the existing task notes or review, not a new report.
 
 ### 2. Write down what to keep and what to change
 
-Create or update the project's `DESIGN.md` before editing the preview. Record the starting state, next action, evidence, entry point, input methods, and smallest supported size. Name the shadcn item, installed entry, and renderer. Under `Replace`, list the removed controls and their containers first. If a toolbar loses its commands, remove the toolbar from the comparison. Put any useful label or value in the work area that uses it. Under `Keep`, list the remaining regions with their arrangement, density, color roles, and input behavior. Do not measure a discarded container as a style to keep. Keep these notes out of the app.
+Read the project's `DESIGN.md` if present. For a new direction, [prepare a working specification](../interface-design-workflow-visual-specification/SKILL.md) in the preview directory before editing. Keep proposals separate from the approved product specification. In the review notes, identify the starting state, input methods, smallest supported size, shadcn item, entry, and renderer.
+
+Under `Replace` in the working specification, name the controls and containers that no longer fit. If a toolbar loses its commands, remove the toolbar and keep any useful value beside the work it affects. Under `Keep`, identify the retained regions, arrangement, density, color roles, and input cues. Compare only the regions you intend to retain. Keep these notes out of the app.
 
 Sketch the work object and how the user acts on it before adding panels. A sequence needs a time axis and an editable trim point. A placement plan needs a scale, the object's footprint, and a way to move the object. A queue sorted by deadline can use a list. Give each region a distinct job and remove regions that repeat the same information. Align comparisons on a common scale or baseline. At the smallest supported width, move infrequent setup controls before removing evidence the user needs. See [how moving a rehearsal determines the layout](foundations/principles.md#derive-a-workspace-from-a-rehearsal-move).
 
@@ -41,7 +65,7 @@ Name what an action changes. For a temporary change to one exposure, copy the ch
 
 ### 3. Adapt the working area in place
 
-For a new local HTML preview, [install the work area](library/README.md#adapt-a-working-area). Open the installed `meta.entry` or `meta.reference` in a browser. Perform the reference task before editing. Save a screenshot and [capture the regions under `Keep`](library/README.md#compare-the-rendered-work-area). Include the surrounding navigation and workspace, not only the central object. Record the original stylesheets in `DESIGN.md`. For an existing app, start with its current work area. To install one part, follow the [part installation steps](library/README.md#install-an-individual-part).
+For a new local HTML preview, set `HID` to this skill's absolute directory. From the target project, run `node "$HID/scripts/studio-find.mjs" <operation>`. Select by the evidence and action, not the top search rank. [Install the work area](library/README.md#adapt-a-working-area) with `node "$HID/scripts/studio-add.mjs" <item> <destination>`. Use `--shadcn` for the cached local CLI. Open the printed Studio window URL for desktop work or the standalone entry for other hosts. Perform the reference task before editing. Save a screenshot and [capture the regions under `Keep`](library/README.md#compare-the-rendered-work-area), including navigation. Record the original stylesheets in `DESIGN.md`. For an existing app, start with its current work area. For one control, follow the [part installation steps](library/README.md#install-an-individual-part).
 
 Keep the shadcn registry and previews local. Never upload or publish the registry, Studio files, project files, or assets to a registry service. Use local item files with a cached CLI, or copy the source directly without the CLI.
 
@@ -49,11 +73,11 @@ Edit the installed renderer. Replace the records, labels, and actions under `Rep
 
 Start the work area with the object, queue, or location the user works on. Show its name in the switcher or in a heading, not in both side by side. If the heading names the object, label the nearby switcher by its action. Do not put a generic app name, workflow label, or decorative icon above the work, even in an unfilled row. Remove the space that row used. Put preview notices and design rationale on the review page.
 
-On TV, copy the [Directional shelf layout](library/media/index.html#tv-shelf) for browsing. Let the first shelf's category or year be the first visible heading. If the screen needs a name for assistive navigation, label the region without adding a visible collection title. Put only evidence or actions missing from the cards beside the shelves. Reserve a prominent feature for a screen whose main task is to view that item. Put remote hints beside the affected item or in one shared guide. Show **Back** only where it takes the visitor somewhere.
+On TV, use the [Directional shelf layout](library/media/index.html#tv-shelf) when people browse or resume items by category. Keep focus visible as the shelf scrolls and restore it on return. Lead with the first category rather than repeating the collection title. For a program guide, align broadcasts by time instead. A viewer comparing what airs at 20:00 needs the time relationship more than a row of posters.
 
-Use Studio Shell for a new desktop preview. Put the adapted work area in the Studio window without changing the shell styles or scripts. The shell manages the window. The app manages selection, drafts, and history. A Web app opens as a browser page, without a simulated desktop window. Keep mobile, TV, and native apps in their own hosts. If no bundled work area fits, start with the closest working block and use existing controls to fill the gap. Name the missing operation in `DESIGN.md`. Importing the shell and utility CSS alone does not reuse a work area.
+Use Studio Shell for a new desktop preview. Put the adapted work area in the Studio window without changing the shell styles or scripts. The shell manages the window. The app manages selection, drafts, and history. A Web app opens as a browser page, without a simulated desktop window. Keep mobile, TV, and native apps in their own hosts. Importing the shell and utility CSS alone does not reuse a work area.
 
-If a record list needs its location or comparison clock, copy the scope and time line from [Work queue](library/records/index.html#worklists). Put it at the start of the list on the same background. On a handheld, bring the action within thumb reach without moving the list and its scope down to the middle of the screen. Leave spare space after the work, not before it. A bottom sheet opened by the user is a separate view.
+If a record list depends on location or time, use the scope line from [Work queue](library/records/index.html#worklists). Keep the scope beside the records and the frequent action within reach. Check that a long location name and the on-screen keyboard do not hide the target.
 
 Make the first task work before adding other destinations. Open a second case and perform the different action its evidence calls for. For continuous work, change the active object and check the result and a nearby object that should stay unchanged. Support the same task with each supported input method. Then connect the rest of the requested workflow, including navigation, drafts, committing changes, reopening, and recovery. If you delegate, give the implementer the opening state, the action to try in the reference, the target cases, the UI text decisions, and the host entry point.
 
@@ -65,7 +89,11 @@ At both sizes, inspect the first view and a busy or unusual state. Cover the app
 
 Compare the first view and the action state at both sizes. If the strongest color draws attention away from the work, remove it from the competing element. Check the full frame in color, then in grayscale. Keep the warning, selection, and focus readable when they coincide.
 
-For an adaptation, run the [source check](library/README.md#check-that-the-work-area-keeps-its-styles). [Compare the rendered regions](library/README.md#compare-the-rendered-work-area) at the same size and task state you captured before editing. Restore unintended changes to a region under `Keep`. Do not change the list to make the comparison pass. Compare the screenshots to see whether added text or controls help the task. Use the [HTML review workflow](../interface-design-workflow-review-preview/SKILL.md) to share the preview and reference outside the app. Stop at the preview unless the user approves production implementation.
+For an installed Studio adaptation, run the [source check](library/README.md#check-that-the-work-area-keeps-its-styles). [Compare the rendered regions](library/README.md#compare-the-rendered-work-area) at the same size and task state captured before editing. Restore unintended changes under `Keep`. Do not change the list to make the comparison pass.
+
+Repeat the contrasting case from the study. Change the underlying input, not the label announcing the result. Check the result independently of the control you pressed. A selected room does not prove that the booking moved. Reopen the schedule and check both rooms.
+
+For a preview, use the [HTML review workflow](../interface-design-workflow-review-preview/SKILL.md). For production work, [verify in the intended host](../interface-design-workflow-evaluate/SKILL.md). Report which task worked, what remained unchanged, and what you could not observe. Do not infer user preference, ease of learning, or parity from a successful scripted run.
 
 ## Interface design principles
 
@@ -112,7 +140,7 @@ Use depth to show which controls are raised, which layers sit above the work, an
 
 ### Tie motion to state
 
-Move the result with the user's gesture. Animate a change only if it helps the user follow what happened. Do not show completion before the action finishes. Let the next input interrupt the animation without losing selection. Keep the final state readable with reduced motion. See [motion and interruption](visual-design/motion.md).
+Move the result with the user's gesture. Animate a change only if it helps the user follow what happened. Decide what must stay aligned throughout the motion. For example, a marker anchored to a 3D part must follow the same point as the camera turns. Watch the rendered sequence between endpoints. Do not show completion before the action finishes. Let the next input interrupt the animation without losing selection. Keep the final state readable with reduced motion. See [motion and interruption](visual-design/motion.md).
 
 ### Make spatial work operable
 

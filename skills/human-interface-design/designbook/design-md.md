@@ -72,7 +72,7 @@ Open a study in the Studio. Find its `#app` ID in [the Launcher HTML](examples/i
 
 ![Earlier mixer study with a fader over the input rails and a broken Broadcast route](../assets/studies/mixer.webp)
 
-The earlier study put the fader cap over the rails and used a strip button to break the route. That arrangement illustrates how adjacent cues can show where the signal stops. The current [Monitor mix](examples/index.html#app=monitor-mix) uses separate meter and fader zones, a track mute, and a switch for each destination.
+In [Monitor Mix](examples/index.html#app=monitor-mix), the fader covers both rails during adjustment. The held peak sits next to the meter, above the track mute. Follow the cable below the mute to see which destination the switch controls.
 
 **Signal identity.** The **Current** meter shows the selected insert's post-fader peak, before the destination switch. The **Broadcast output** shows the combined output, not the selected channel's contribution. When comparing sources, check the selected insert's meter rather than reading the combined output as that insert's level.
 

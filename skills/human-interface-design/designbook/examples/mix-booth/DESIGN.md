@@ -58,9 +58,13 @@ A DJ prepares tracks in the Browser and auditions an incoming deck without chang
 
 Use dark playback wells and keep track metadata quieter than the track title and performance controls. [Traktor Pro's Internal Mixer](https://docs.native-instruments.com/online-guides/traktor-pro-manual/en/traktor-overview.html#mixer-channel) informs the channel Cue, separate headphone mix and volume, and the crossfader that blends assigned channels in Master.
 
+On an empty deck, the load key names the selected Browser track. Show both the selection and the destination before loading. Expose the Master and Cue feeds as separate live level traces beside their values.
+
+Keep the deck pair, mirrored channel controls, independent PFL keys and crossfader. A Cue selection alone must not move the Master meter.
+
 ## Colors
 
-Use graphite behind waveforms, track names, and shared controls. Use amber on the focused deck letter. Use cyan on active performance controls, including a latched headphone Cue. The pale keyboard outline does not imply an audible route. Keep the Cue label and pressed state visible in addition to its fill.
+Use satin metal for the light rack and graphite for the dark rack. Keep waveforms, track readouts, and level meters in dark wells in both appearances. Use amber on the focused deck letter and cyan on active performance controls, including a latched headphone Cue. Keep keyboard focus distinct from the audible route. Keep the Cue label and pressed state visible in addition to its fill.
 
 ## Typography
 

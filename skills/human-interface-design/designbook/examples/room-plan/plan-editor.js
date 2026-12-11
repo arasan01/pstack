@@ -99,7 +99,7 @@ const RoomPlanEditor = (() => {
 
   function modelDrawing(o) {
     const w=o.w, d=o.d, c=fill(o,'#baa885'), stroke='#655b50';
-    const rim = `fill="${c}" stroke="${stroke}" stroke-width="1.2" rx="${Math.min(w,d)*.07}"`;
+    const rim = `fill="${c}" stroke="${stroke}" stroke-width="1.6" rx="${Math.min(w,d)*.07}"`;
     const base = rect(-w/2,-d/2,w,d,rim);
     const seam = `fill="none" stroke="${stroke}" stroke-width="1" opacity=".64"`;
     if (o.id==='rocking-chair'||o.modelId==='rocking-chair') {
@@ -107,8 +107,12 @@ const RoomPlanEditor = (() => {
         [-.22,-.03,.16].map(f=>line([-w*.3,f*d],[w*.3,f*d],seam)).join('');
     }
     if (o.kind === 'sofa' || o.kind === 'chair' || o.kind === 'seat') {
-      return base + rect(-w*.37,-d*.31,w*.74,d*.73,seam) + line([-w/2,-d*.31],[w/2,-d*.31],seam) +
-        (o.kind==='sofa' ? line([0,-d*.31],[0,d*.42],seam) : '');
+      const cushion = `fill="#ffffff" fill-opacity=".19" rx="${Math.min(w,d)*.05}" stroke="${stroke}" stroke-width="1.6"`;
+      return base + line([-w/2,-d*.31],[w/2,-d*.31],seam) +
+        (o.kind==='sofa'
+          ? rect(-w*.38,-d*.29,w*.376,d*.76,cushion)+rect(w*.004,-d*.29,w*.376,d*.76,cushion)+
+            rect(-w*.34,-d*.32,w*.29,d*.19,'fill="#6c8165" rx="3"')+rect(w*.08,-d*.31,w*.25,d*.16,'fill="#d6c9ab" rx="3"')
+          : rect(-w*.37,-d*.29,w*.74,d*.73,cushion));
     }
     if (o.kind === 'plant') {
       return circle([0,0],Math.min(w,d)*.47,`fill="${c}" stroke="${stroke}"`) + [0,1,2,3,4].map(i => line([0,0],polar([0,0],Math.min(w,d)*.38,i*1.257),seam)).join('');
@@ -118,7 +122,20 @@ const RoomPlanEditor = (() => {
     }
     return base + rect(-w*.44,-d*.39,w*.88,d*.78,seam);
   }
-  const thumbnail = e => `<svg aria-hidden="true" viewBox="${-e.w/2-6} ${-e.d/2-6} ${+e.w+12} ${+e.d+12}">${modelDrawing(e)}</svg>`;
+  function thumbnail(e) {
+    const {w,d,h,kind}=e;
+    const parts=Object.hasOwn(RoomGeometry.parts,kind) && RoomGeometry.parts[kind];
+    if (!parts || !h) return `<svg aria-hidden="true" viewBox="${-w/2-6} ${-d/2-6} ${+w+12} ${+d+12}">${modelDrawing(e)}</svg>`;
+    const custom=!RoomHomes.catalog.some(model=>model.kind===kind && model.color===e.color);
+    const point=(x,y,z)=>`${cm(x*w+(1-z)*d*.53)},${cm((1-y)*h+x*w*.17+z*d*.34)}`;
+    const boxes=parts.map(([x,y,z,a,b,c,material])=>{
+      const top=point(x,y+b,z+c),right=point(x+a,y+b,z+c),bottom=point(x+a,y,z+c);
+      return `<g fill="${custom?fill(e,material):material}"><path d="M${top}L${right} ${point(x+a,y+b,z)} ${point(x,y+b,z)}Z"/>
+        <path d="M${right}L${point(x+a,y+b,z)} ${point(x+a,y,z)} ${bottom}Z" style="filter:brightness(.66)"/>
+        <path d="M${top}L${right} ${bottom} ${point(x,y,z+c)}Z" style="filter:brightness(.85)"/></g>`;
+    });
+    return `<svg aria-hidden="true" viewBox="0 0 ${w+d*.53} ${h+w*.17+d*.34}">${boxes.join('')}</svg>`;
+  }
 
   function enclosedRoom(walls, point) {
     const adjacency=new Map(), visited=new Set();
@@ -321,7 +338,7 @@ const RoomPlanEditor = (() => {
     const coordinates=coordinateViewport(svg);
     const drawer=q(plan,'.rp-editor'), imagePicker=q(plan,'[data-rp-image]'), modelPicker=q(plan,'[data-rp-model]');
     const cat=()=>{
-      if (!catalogState.has(active().id)) catalogState.set(active().id,{category:'',query:'',item:null,open:new Set(),sort:'name',descending:false});
+      if (!catalogState.has(active().id)) catalogState.set(active().id,{category:'',query:'',item:null,open:new Set(['Living room']),sort:'name',descending:false});
       return catalogState.get(active().id);
     };
     const item=()=>filteredCatalog().find(e=>e.id===cat().item);

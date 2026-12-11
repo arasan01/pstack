@@ -46,10 +46,10 @@
 .xr-picker {
   max-width: 100%;
   padding: 1px 2px;
-  border: 1px solid #7186a23b;
-  border-radius: 9px;
-  background: #ffffff43;
-  box-shadow: inset 0 1px #ffffff61;
+  border: 1px solid #52658530;
+  border-radius: 15px;
+  background: linear-gradient(#ffffffed, #ffffff70);
+  box-shadow: inset 0 1px #fff, inset 0 -1px #ffffff90, 0 1px 3px #28385718;
 }
 .xr-anchor { position: relative; min-width: 0; }
 .xr-destination-anchor { border-inline-start: 1px solid var(--xr-divider); }
@@ -187,6 +187,10 @@
 .xr-home-app { flex-direction: column; align-self: flex-start; margin: 12px 2px; padding: 7px; }
 .xr-home-app .xr-icon { width: 27px; height: 27px; border-radius: 6px; background: #6290d6; color: #132848; }
 
+@media (min-width: 691px) and (max-width: 930px) {
+  .xr-picker-button { padding-inline: 3px; gap: 2px; }
+  .xr-picker-button .xr-icon:first-child { display: none; }
+}
 @media (max-width: 650px) {
   .xr-actions .xr-button { width: 26px; }
   .xr-picker-button { padding-inline: 4px; min-height: 28px; }
@@ -199,4 +203,24 @@
   .xr-hub-devices :is(h3, .xr-footnote) { grid-column: 1 / -1; }
   .xr-hub-inspector { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; border-top: 1px solid var(--xr-divider); }
   .xr-hub-canvas { padding: 9px; }
+}
+
+:root[data-appearance="dark"] {
+  :where(.xr-actions, .xr-picker, .xr-navigator, .xr-report, .xr-hub) {
+    --xr-surface: var(--chrome);
+    --xr-hover: var(--hover);
+    --xr-selected: var(--selected);
+  }
+  .xr-picker {
+    background: linear-gradient(#51545c, #3f4149);
+    border-color: #191a1e;
+    box-shadow: inset 0 1px #ffffff29, inset 0 -1px #ffffff09, 0 1px 3px #0004;
+  }
+  .xr-menu { background: var(--chrome); border-color: var(--border); box-shadow: 0 9px 24px #0006; }
+  .xr-diagnostic-error > .xr-icon, .xr-static-issue.xr-diagnostic-error { color: var(--error); }
+  .xr-diagnostic-warning > .xr-icon { color: var(--warning); }
+  .xr-log, .xr-hub-canvas { background: var(--editor); }
+  .xr-device-idle .xr-button { background: var(--hover); }
+  .xr-device { color-scheme: light; --xr-blue: #2864c9; --xr-selected: #d4e3f8; }
+  .xr-device-dark { color-scheme: dark; --xr-blue: var(--accent); --xr-selected: var(--selected); }
 }
