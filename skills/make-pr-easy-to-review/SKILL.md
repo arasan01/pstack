@@ -1,6 +1,6 @@
 ---
 name: make-pr-easy-to-review
-description: "Draft or revise a PR title and description from the diff, guide a reviewer through a change, or organize commits without changing behavior. Use for /skill:make-pr-easy-to-review, PR descriptions, review notes, or history cleanup."
+description: "Draft or revise a PR title and description from the diff, guide a reviewer through a change, or organize commits without changing behavior. Use for skill:make-pr-easy-to-review, PR descriptions, review notes, or history cleanup."
 ---
 
 # Make a PR easy to review

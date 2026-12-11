@@ -11,4 +11,4 @@
 
 **Choosing between the autopilots.** Use Autopilot-full for independent PRs and Autopilot-stack for sequenced or coupled work that needs one reviewable chain. Neither grants merge authority or overrides the operator's merge gate.
 
-**Reply:** catch the operator up per the **ketchup** skill, with links to the stack root and tip, a one-line verdict per link, and anything parked or excluded with the reason.
+**Reply:** catch the operator up per `skill:ketchup`, with links to the stack root and tip, a one-line verdict per link, and anything parked or excluded with the reason.

@@ -1,6 +1,6 @@
 ---
 name: correct
-description: "Find repeated agent mistakes in this repo and prevent them through architecture, types, lint, or tests. Prove each check fails on a real past mistake. Use for /skill:correct or when the operator corrects you."
+description: "Find repeated agent mistakes in this repo and prevent them through architecture, types, lint, or tests. Prove each check fails on a real past mistake. Use for skill:correct or when the operator corrects you."
 ---
 
 # Correct

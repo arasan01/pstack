@@ -1,6 +1,6 @@
 ---
 name: unslop
-description: Remove filler and stock phrasing while preserving the author's meaning, voice, and level of certainty. Use for /skill:unslop or a prose style pass.
+description: Remove filler and stock phrasing while preserving the author's meaning, voice, and level of certainty. Use for skill:unslop or a prose style pass.
 ---
 
 # Unslop

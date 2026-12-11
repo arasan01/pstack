@@ -13,4 +13,4 @@ Make the compiler reject impossible states, mismatched primitives, and unhandled
 - Derive types from the authoritative schema instead of copying it by hand.
 - For a closed set of variants, make a missing case a compile error. If an external protocol can add variants, handle unknown values explicitly at the boundary.
 
-For TypeScript syntax, see `/skill:typescript-best-practices`.
+For TypeScript syntax, see `skill:typescript-best-practices`.

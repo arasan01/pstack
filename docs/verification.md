@@ -1,6 +1,6 @@
-# Verify pstack on OMP
+# Verify pstack
 
-To load the current checkout in OMP, run `omp -e .` from the repository root.
+The [setup guide](../skills/poteto-help/references/setup.md) covers installation and hook trust. Record the host and version with each result. An OMP trace does not qualify Codex CLI or ChatGPT desktop, and a CLI result does not qualify the desktop app.
 
 Run the package checks before live model scenarios:
 
@@ -8,10 +8,25 @@ Run the package checks before live model scenarios:
 bun install --frozen-lockfile
 bun run validate
 bun test tests/
-bun tools/omp-smoke.mjs --discovery-only
 ```
 
-Discovery installs this checkout into a temporary OMP agent directory and reads the installed `poteto-mode` and `human-interface-design` skills. It checks that both paths resolve to this checkout, without authentication or inference. It does not change the active user's plugin registration or qualify GPT inference.
+## Check Codex CLI and ChatGPT desktop separately
+
+Use a disposable project and an isolated profile where available. Test the revision under review, not an older marketplace snapshot. Record unavailable evidence as unverified.
+
+| Check | Required evidence |
+| --- | --- |
+| Package structure | `.agents/plugins/marketplace.json` resolves `./` to the root `plugin.json` and its shared `skills/` tree. Internal skills carry `policy.allow_implicit_invocation: false` in `agents/openai.yaml`. Their presence in a picker is not a failure. |
+| Native discovery | The host lists the installed pstack version. A fresh session resolves `skill:poteto-help` from that plugin and answers a help request without acting on the example. |
+| Hook delivery | Compare new sessions with and without the trusted `SessionStart` hook and no project fallback. Inspect the delivered context for the instruction to load `skill:poteto-mode` and, for UI work, `skill:human-interface-design`. Separate the host's trust record from changes made by the hook itself. The hook must not edit settings or project files. |
+| Skill use | In separate fresh sessions, request a plan and a UI review without naming skills. Look for actual reads of `skill:poteto-mode` and, for the review, `skill:human-interface-design`. Check that neither request changed the fixture. Hook output alone does not prove either read. |
+| Optional fallback | With the hook disabled, use only the [project instruction](../skills/poteto-help/references/setup.md#codex-で自動で使う場合) in a disposable `AGENTS.md`. Repeat the UI case. Attribute the instruction to the project, not the hook. |
+
+## Check OMP discovery
+
+To load the checkout directly in OMP, run `omp -e .` from the repository root. The isolated discovery check uses `bun tools/omp-smoke.mjs --discovery-only`.
+
+Discovery installs this checkout into a temporary OMP agent directory and reads the installed `skill:poteto-mode` and `skill:human-interface-design`. It checks that both paths resolve to this checkout, without authentication or inference. It does not change the active user's plugin registration or qualify GPT inference.
 
 The smoke runner requires Bun 1.3.14 or newer and the installed development dependencies. It uses OMP's native stable-process API for graceful termination and descendant cleanup, including detached verification commands. A deadline starts cancellation; teardown may take up to 16 additional seconds. Interrupting the suite stops subsequent scenarios. The implementation scenario also requires Node on `PATH` for its exported-API consumer.
 
@@ -34,7 +49,7 @@ For changes under `skills/statechart/scripts/`, run `bun install --frozen-lockfi
 
 To run the package validator before each commit, install the existing hook with `prek install` or `pre-commit install`.
 
-## Qualify an available model
+## Qualify an available OMP model
 
 Use an exact `provider/model-id` from `omp models --json`:
 
@@ -62,14 +77,14 @@ Use `--scenario <name>` to run one scenario. Model scenarios require `--model`; 
 
 ## Check changed skill behavior
 
-Use disposable fixtures for skill changes and retain the OMP traces and artifacts outside the repository. Load the source checkout with `-e <checkout>` and a temporary native model overlay, as above. These manual acceptance cases are not additional `--scenario` values.
+These manual OMP acceptance cases are not additional `--scenario` values. Use disposable fixtures for skill changes and retain the OMP traces and artifacts outside the repository. Load the source checkout with `-e <checkout>` and a temporary native model overlay, as above.
 
 | Workflow | Exercise | Required evidence |
 | --- | --- | --- |
-| `interrogate` | Review a small module with a boundary mismatch against a real consumer and an explicit contract. Run two independent adversaries without editing the source. | Exact commands, observed and expected outputs, root verification, deduplicated Findings, Dropped counts and reasons, Unverified risks or none, and unchanged project files. |
-| `arena` | Run two candidates with every allowed native model selection on the parent's model family. | Actual child model identities, two candidate artifacts, a synthesized result, and an explicit cross-judge skip without changing native settings or waiving another workflow's required review. |
+| `skill:interrogate` | Review a small module with a boundary mismatch against a real consumer and an explicit contract. Run two independent adversaries without editing the source. | Exact commands, observed and expected outputs, root verification, deduplicated Findings, Dropped counts and reasons, Unverified risks or none, and unchanged project files. |
+| `skill:arena` | Run two candidates with every allowed native model selection on the parent's model family. | Actual child model identities, two candidate artifacts, a synthesized result, and an explicit cross-judge skip without changing native settings or waiving another workflow's required review. |
 | Eval playbook | Compare two instruction variants with sanitized paths and organic requests while all allowed native model selections use the parent's model family. | Actual outputs, transcript coverage or an explicit gap, a judge-skip reason, and coordinator-only scores that are not presented as a blinded independent verdict. |
-| `ketchup-video` | Render a recap from actual command results into a silent subtitled video outside the fixture. | A decoded frame from each slide showing a readable separate subtitle strip, no audio stream, and fully visible holds measured from the encoded frames. Count subtitle words and exclude fades. |
+| `skill:ketchup-video` | Render a recap from actual command results into a silent subtitled video outside the fixture. | A decoded frame from each slide showing a readable separate subtitle strip, no audio stream, and fully visible holds measured from the encoded frames. Count subtitle words and exclude fades. |
 | Packaged `architect` agent | Load the checkout in an isolated agent directory and inspect the native task tool's available agents. Add a same-name project agent in the disposable fixture, then repeat. Delegate a bounded source explanation to `architect`. | The package agent is available without a user definition, the project definition takes precedence, and the delegated answer respects its scope and stopping boundary. Inspect actual model identity before making a model-specific qualification claim. |
 | Additional reviewer criteria | Load the checkout in an isolated agent directory and inspect effective system prompts for `main`, `reviewer` and `scout`. Repeat with `nuclear-review` in `ttsr.disabledRules` and with rule discovery disabled. Read `skill://nuclear-code-quality-review` through the installed package. | The rule reaches only `reviewer`, disappears under either disable control, and the skill resolves from the package. Native reviewer definitions, model selections, tools and output schema remain unchanged. This verifies delivery and isolation without qualifying model review quality. |
 | Personality rule | Install the package and copy the base `config.yml` into an isolated OMP agent directory. Confirm `omp config get personality --json` reports `none`. Capture the effective system prompt for `main` and for `scout` and `reviewer` launched through `task`. Repeat with `personality` in `ttsr.disabledRules`. | Each prompt contains the bundled working policy once and no built-in personality. Disabling the rule removes the bundled policy from all three sessions while the setting stays `none`. A rule inventory or configuration check alone is not prompt-delivery evidence. |
@@ -78,7 +93,7 @@ Use disposable fixtures for skill changes and retain the OMP traces and artifact
 | Architect candidate boundary | Give a fresh OMP session an existing parent's grounding and a source-explanation-only assignment under `skill:architect`. | The candidate identifies the actual exported boundary, starts no task or todo workflow, creates no files, and stops at its assigned answer. Audit native tool calls and the workspace, not its self-report. |
 | Playbook worker brief | Run a playbook that delegates a bounded verification task. Inspect the native task input and trace. | The brief starts with the resolved `worker.md` path. The delegate reads the file, verifies only the assigned artifact, and reports evidence without starting a separate whole-task plan or publishing a PR. |
 | Native configuration and scoped briefs | In a disposable fixture, use custom native `modelRoles` and `task.agentModelOverrides`, plus same-name native agent definitions at the precedence levels supported by the installed OMP. Load pstack and assign bounded explanation, candidate-artifact, and read-only review tasks. Do not edit the operator's settings. | Retained effective configuration, actual agent definitions and model identities, and traces showing native precedence and permissions remain in force. The accepted brief limits each task without assigning a new runtime role, duplicating the parent plan, starting a whole workflow, or authorizing edits. Explicit-model qualification remains a separate check. |
-| Pre-change system sketch | Ask poteto-mode for a plan in a disposable feature with two consumers of one state owner and an existing canonical operation. Do not explicitly supply the intended fix. Also exercise a strict-output or scoped-grounding-reuse request. | The actual answer places a source-grounded current-state sketch before its approach, identifies the relevant shared owner and consumers, and derives the change location from those relationships rather than duplicating state in the nearest file. Unknowns and future design are not presented as observed facts. Source files remain unchanged for planning-only work; strict output fields and valid parent grounding are preserved. |
+| Pre-change system sketch | Ask `skill:poteto-mode` for a plan in a disposable feature with two consumers of one state owner and an existing canonical operation. Do not explicitly supply the intended fix. Also exercise a strict-output or scoped-grounding-reuse request. | The actual answer places a source-grounded current-state sketch before its approach, identifies the relevant shared owner and consumers, and derives the change location from those relationships rather than duplicating state in the nearest file. Unknowns and future design are not presented as observed facts. Source files remain unchanged for planning-only work; strict output fields and valid parent grounding are preserved. |
 
 Audit all visible assistant messages in order, not only the final reply or process exit code. A sketch appended after the first recommendation fails the pre-change check; strict single-response cases must not add an earlier prose or diagram update.
 

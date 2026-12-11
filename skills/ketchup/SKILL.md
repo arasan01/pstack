@@ -1,13 +1,13 @@
 ---
 name: ketchup
-description: "Catch the user up on what changed in this chat since their last message, in plain words and small visuals. List every item waiting on them with what they need to decide it from the reply alone. Use for /skill:ketchup."
+description: "Catch the user up on what changed in this chat since their last message, in plain words and small visuals. List every item waiting on them with what they need to decide it from the reply alone. Use for skill:ketchup."
 ---
 
 # Ketchup
 
-Start after the last message the user wrote in this chat before `/skill:ketchup`. Ignore notifications and subagent results when finding that boundary. Explain each change and every decision still waiting on the user. Assume the user remembers their last message and nothing after it.
+Start after the last message the user wrote in this chat before `skill:ketchup`. Ignore notifications and subagent results when finding that boundary. Explain each change and every decision still waiting on the user. Assume the user remembers their last message and nothing after it.
 
-Use the plain language of [`/skill:bro`](../bro/SKILL.md), but write a recap rather than a restatement. Say what changed for the user, not how you did it. Say "the tests pass", not "CI is green". Leave out hashes, file paths, commands, build numbers, and test counts unless the user needs one to act. Use names the user recognizes for PRs, branches, and agents. If a fact needs context, give the context or leave the fact out.
+Use the plain language of [`skill:bro`](../bro/SKILL.md), but write a recap rather than a restatement. Say what changed for the user, not how you did it. Say "the tests pass", not "CI is green". Leave out hashes, file paths, commands, build numbers, and test counts unless the user needs one to act. Use names the user recognizes for PRs, branches, and agents. If a fact needs context, give the context or leave the fact out.
 
 ## Gather what changed
 

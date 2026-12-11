@@ -1,6 +1,6 @@
 ---
 name: swarm
-description: "Split independent work across agents, run a race, or check several targets and return one report. Use for /skill:swarm or 'swarm this'. Use arena to combine competing solutions into one artifact."
+description: "Split independent work across agents, run a race, or check several targets and return one report. Use for skill:swarm or 'swarm this'. Use arena to combine competing solutions into one artifact."
 ---
 
 # Swarm
@@ -19,7 +19,7 @@ Resolve shared prerequisites first. Give each writer disjoint files or an isolat
 
 ## Phase B: Fan out
 
-Dispatch independent assignments in one `task` call within native limits. Put shared constraints in `context`. Give each worker its target, relevant sources, permitted actions, stopping point, and required evidence. For commit comparisons, supply the exact revisions. For measurements, specify the unit, sample count, and run order.
+Dispatch independent assignments together within native limits. Include the shared constraints in each brief. Give each worker its target, relevant sources, permitted actions, stopping point, and required evidence. For commit comparisons, supply the exact revisions. For measurements, specify the unit, sample count, and run order.
 
 Ask for `PASS`, `ISSUES`, or `BLOCKED` per target with a source or observed result. Workers report the revisions and method used when specified. Continue independent work while results arrive.
 

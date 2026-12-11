@@ -1,8 +1,39 @@
 # pstack の導入と更新
 
-pstack だけを使う場合は、ほかのプラグインや設定を変更する必要はありません。OMP が起動し、モデルと会話できるプロファイルで作業してください。
+[Codex CLI](#codex-cli) と [ChatGPT デスクトップの Codex](#chatgpt-デスクトップの-codex) は同じプラグインを使います。[Oh My Pi（OMP）](#omp-に-pstack-だけを導入する) でも同じスキルを使えます。両方に導入する必要はありません。
 
-## pstack だけを導入する
+## Codex CLI
+
+1. `codex plugin marketplace list` で登録元を確認します。未登録なら、ターミナルで `codex plugin marketplace add arasan01/pstack` を実行します。同名の登録が別の配布元を指していたら、上書きせずに登録元を確認してください。
+2. Codex の `/plugins` で **pstack** マーケットプレイスの **pstack** をインストールします。`codex plugin add` が使える版なら、代わりにターミナルで `codex plugin add pstack@pstack` を実行できます。
+3. 新しいセッションを開きます。[自動で使う場合](#codex-で自動で使う場合)はフックの信頼設定も確認します。
+
+更新時は `codex plugin marketplace upgrade pstack` で Git からマーケットプレイスの情報を更新します。これだけでは導入済みの版を確認できません。`/plugins` で pstack の更新があれば適用し、新しいセッションを開いてください。
+
+## ChatGPT デスクトップの Codex
+
+1. [pstack](https://github.com/arasan01/pstack) を手元に用意します。Codex のプラグイン管理画面でローカルマーケットプレイスを追加し、`.agents/plugins/marketplace.json` が入っているリポジトリのルートを選びます。`skills/` 単体は選びません。
+2. そのマーケットプレイスから **pstack** をインストールし、新しい Codex セッションを開きます。
+
+更新時は登録元のローカルコピーを更新し、プラグイン管理画面で pstack の版と更新の有無を確認します。更新を適用したら新しいセッションを開きます。
+
+## Codex で自動で使う場合
+
+プラグインの導入とフックの信頼は別です。CLI では `/hooks`、デスクトップでは利用できるフックの管理画面で、pstack の `SessionStart` の実行内容を確認してください。信頼できる場合のみ許可し、新しいセッションを開きます。
+
+`hooks/hooks.json` で指定したフックは、セッション開始時に「`skill:poteto-mode` を読み、UI の作業では `skill:human-interface-design` も読む」という指示を渡します。フック自体は設定や `AGENTS.md` を書き換えません。モデル、ツール、承認の条件は Codex 側で決まります。
+
+フックを使わない場合は、依頼ごとに「pstack の skill:poteto-mode を使って」と指定できます。プロジェクトで毎回使いたい場合だけ、既存の `AGENTS.md` を残して次の文を追記し、新しいセッションを開いてください。
+
+```text
+作業前に pstack の skill:poteto-mode を読んでください。UI の設計、実装、レビューでは skill:human-interface-design も読んでください。
+```
+
+[最初の相談例](recipes.md#最初の相談と作業依頼)で、相談と作業依頼の違いを確認できます。内部スキルが一覧に見えても異常ではありません。`agents/openai.yaml` の `allow_implicit_invocation: false` は自動選択を止める指定で、非表示にする指定ではありません。
+
+## OMP に pstack だけを導入する
+
+OMP が起動し、モデルと会話できるプロファイルで作業してください。
 
 ```sh
 omp plugin marketplace add arasan01/pstack
@@ -13,7 +44,7 @@ omp plugin install --scope user pstack@pstack
 
 [最初の相談例](recipes.md#最初の相談と作業依頼)では、相談から作業依頼までの流れを紹介しています。
 
-## pstack だけを更新する
+## OMP で pstack だけを更新する
 
 ```sh
 omp plugin marketplace update pstack
@@ -21,6 +52,12 @@ omp plugin upgrade --scope user --dry-run pstack@pstack
 ```
 
 新しい版に更新できる場合は、2つ目のコマンドから `--dry-run` を外して実行します。`omp plugin list` で導入済みの版を確認します。
+
+## OMP のルールと依存ツール
+
+特定のルールだけを無効にするには、対象の設定の `ttsr.disabledRules` に `personality`、`tool-routing`、`poteto-mode`、`nuclear-review` のうち不要な名前だけを追加します。既存の項目は残してください。`personality` ルールと OMP の同名の設定は別です。`--no-rules` はほかのルールもすべて無効にします。
+
+プロバイダーの認証は別途行い、`omp models --json` で利用できるモデルを確認します。PR の監視や公開には GitHub CLI の認証（`gh auth login`）、同梱の `watch-pr` スクリプトには Bun が必要です。これらのツールは使う作業に合わせて用意します。
 
 ## OMP に環境全体のセットアップと更新を依頼する
 

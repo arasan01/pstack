@@ -1,6 +1,6 @@
 ---
 name: in-your-own-words
-description: "Restate the user's goal, the problem behind it, and the scope they authorized. Use for /skill:in-your-own-words."
+description: "Restate the user's goal, the problem behind it, and the scope they authorized. Use for skill:in-your-own-words."
 ---
 
 Describe the outcome the user wants and what gets in the way. Use their latest corrections. Keep explicit constraints separate from your interpretation. If they gave a method but no reason, do not invent a motive.

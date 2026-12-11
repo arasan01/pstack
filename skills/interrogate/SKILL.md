@@ -19,9 +19,9 @@ Follow the accepted brief and native policy regardless of how the review started
 
 ## Fan out
 
-Use `/skill:arena` Phase A steps 3 and 4 and Phase B to choose native runners and isolated output locations. Give each reviewer the same revision and scoped working changes, including relevant untracked files. Use the project's isolated checkout mechanism. Otherwise, keep the source tree read-only and give each reviewer a separate temporary output location.
+Use `skill:arena` Phase A steps 3 and 4 and Phase B to choose native runners and isolated output locations. Give each reviewer the same revision and scoped working changes, including relevant untracked files. Use the project's isolated checkout mechanism. Otherwise, keep the source tree read-only and give each reviewer a separate temporary output location.
 
-Launch independent reviewers in one `task` call with entries in `tasks[]`. Use `agent: "reviewer"` or user-configured review agents. Preserve native `modelRoles`, agent settings, `task.agentModelOverrides`, precedence, permissions, and fallback policy. Use the configured selection by default. Override the model only for an explicit model comparison or a request for a named model, and only after checking which selectors are available and supported. Disclose when you cannot confirm that the reviewers used distinct model families.
+Launch independent reviewers together using the native delegation policy in `skill:poteto-mode`. Preserve configured review roles, model selection, permissions and fallback policy. Override the model only for an explicit model comparison or named-model request, after checking supported selectors. Disclose when distinct model families cannot be confirmed.
 
 If fewer reviewers run than requested, report the shortfall. If no independent reviewer can run, report the review as blocked. A self-review cannot replace it.
 

@@ -7,7 +7,7 @@ description: "Find what a change could break somewhere else before it ships, bey
 
 Before a change ships, find what it could break beyond the diff. Use this skill for requests such as "blast radius of X" or "what could this break", or when reviewing a small diff you do not trust. If the brief makes a claim about existing code, such as "make endpoint X public", test the claim before designing the change. Use what you learn about the consumers to decide on the design.
 
-Use `/skill:how` for current behavior and `/skill:why` for past decisions. For an impact assessment, return evidence without editing the product. If the assessment informs an authorized change, give the caller the constraints the design must preserve.
+Use `skill:how` for current behavior and `skill:why` for past decisions. For an impact assessment, return evidence without editing the product. If the assessment informs an authorized change, give the caller the constraints the design must preserve.
 
 A list of callers is not enough. Investigate failures a symbol search cannot show.
 
@@ -34,7 +34,7 @@ For step 4, a short script is usually enough. Import the same library the app sh
 3. Read the library source and check the pinned version and any local patch. Check when the affected code runs, such as in a microtask or during unmount or teardown, and look for differences between Solid and React. Trace dependencies a symbol search misses, such as API response JSON, a database column, a wire format, a reader in another language, a feature flag, or a consumer three calls downstream.
 4. Estimate likelihood and impact from the affected paths. Cite `file:line` for each path you traced. If you found no caller, state where you looked. An empty search cannot rule out external consumers.
 5. Run an isolated script or test against real code when permitted. Include the observed output and a case that would expose a false claim. For example, after cache eviction, check that an active subscriber still receives updates. An empty cache alone tells you nothing about that subscriber. Avoid production data and external side effects.
-6. For large changes or widespread effects, use `/skill:arena` within native delegation rules. Give independent reviewers the same safety question and compare their evidence. Request distinct models only when authorized.
+6. For large changes or widespread effects, use `skill:arena` within native delegation rules. Give independent reviewers the same safety question and compare their evidence. Request distinct models only when authorized.
 
 ## What to hand back
 
@@ -44,6 +44,6 @@ For step 4, a short script is usually enough. Import the same library the app sh
 - **Risks ruled out.** Name the cases you checked and why they cannot fail as suspected.
 - **Before you merge.** Give the least costly test or reproduction that catches the actual bug, including the script you wrote.
 
-Apply `/skill:unslop` to the report. Cite the real code. Remove private information before any authorized publication.
+Apply `skill:unslop` to the report. Cite the real code. Remove private information before any authorized publication.
 
 Return the report with the key safety fact either proven or marked unproven.

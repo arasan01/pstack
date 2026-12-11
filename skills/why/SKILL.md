@@ -1,13 +1,13 @@
 ---
 name: why
-description: "Use for 'why does X work this way', 'why we picked Y', design rationale, regressions, postmortems, and data-backed thresholds. Cite the decision history and tradeoffs. Use /skill:how for runtime behavior."
+description: "Use for 'why does X work this way', 'why we picked Y', design rationale, regressions, postmortems, and data-backed thresholds. Cite the decision history and tradeoffs. Use skill:how for runtime behavior."
 ---
 
 # Why
 
-Use the shared guidance in `/skill:poteto-mode` within the accepted brief. Reading it does not start another workflow or select an agent or model.
+Use the shared guidance in `skill:poteto-mode` within the accepted brief. Reading it does not start another workflow or select an agent or model.
 
-Distinguish "Why did this request fail?" from "Why did we choose this behavior?" For a failure, use `/skill:how` to trace the request and locate the first departure from expected behavior. For a decision, find the constraint the authors faced and the tradeoff they accepted. A change that preceded a failure is a lead, not proof of its cause.
+Distinguish "Why did this request fail?" from "Why did we choose this behavior?" For a failure, use `skill:how` to trace the request and locate the first departure from expected behavior. For a decision, find the constraint the authors faced and the tradeoff they accepted. A change that preceded a failure is a lead, not proof of its cause.
 
 Use the code to locate the decision. Do not treat behavior alone as evidence of intent. Read the commits and PR discussions that introduced or materially changed the behavior. Follow renames and linked decisions as needed. For an assigned slice, reuse the parent's valid evidence and investigate only the missing rationale. Keep the work read-only.
 

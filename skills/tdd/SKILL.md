@@ -1,6 +1,6 @@
 ---
 name: tdd
-description: "Use for /skill:tdd, explicit requests for TDD, a failing test, or a regression test, or a bug with an obvious inexpensive local test. Otherwise skip this workflow, especially when reproduction requires costly integration setup."
+description: "Use for skill:tdd, explicit requests for TDD, a failing test, or a regression test, or a bug with an obvious inexpensive local test. Otherwise skip this workflow, especially when reproduction requires costly integration setup."
 ---
 
 # TDD Bug Fix

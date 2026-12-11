@@ -23,7 +23,7 @@ Remove these patterns from the scoped diff:
 
 ## Prose
 
-Apply `/skill:unslop` to the requested prose. For Japanese, also read and apply the [Japanese prose rules](references/japanese-prose.md), adapted from `stop-ai-slop-jp`. Clarify who did what before editing structure, word choice, or punctuation. Apply the rules as you draft replies and PR text, not just when you revise them.
+Apply `skill:unslop` to the requested prose. For Japanese, also read and apply the [Japanese prose rules](references/japanese-prose.md), adapted from `stop-ai-slop-jp`. Clarify who did what before editing structure, word choice, or punctuation. Apply the rules as you draft replies and PR text, not just when you revise them.
 
 Do not invent an actor, opinion, experience, emotion, test result, or benefit. Keep existing uncertainty. Don't add hearsay to verified facts. Keep code, identifiers, commands, paths, logs, URLs, and direct quotations unchanged.
 

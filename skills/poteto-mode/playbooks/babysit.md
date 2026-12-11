@@ -1,6 +1,6 @@
 ### Babysit
 
-Inside poteto-mode, use this playbook for PR-status requests. Outside it, `/babysit` remains the standalone skill. Start only on request or when the accepted execution brief assigns babysitting. Opening a PR alone does not start it. Follow the [native operations reference](../references/omp-tools.md).
+Inside poteto-mode, use this playbook for PR-status requests. Outside it, `skill:babysit` remains the standalone skill. Start only on request or when the accepted execution brief assigns babysitting. Opening a PR alone does not start it. Follow the [host guidance](../SKILL.md#native-operations).
 
 1. **Declare the mode in your first line, before polling.** Use `drive` for "babysit this," "get it green," or "merge-ready." Use `background` for nonblocking triage while an authorized plan is still executing. Use `threads-only` for requests to address review comments. It does not retrigger CI or act on unrelated blockers. Use `check` for status requests. Read once, report, and stop without writes. A small or docs-only PR gets `check`. An otherwise unqualified babysit request defaults to `drive`.
 2. **Resolve one forge and confirm the target.** Use `gh` unless the installed Origin CLI resolves the repository. Record any fallback and never require `gt`. Check that the first status read matches the requested PR or stack. Name the lowest unmerged PR and make sure no other babysitter is working the stack. Work that PR only. Read and batch higher threads without restarting the frontier's checks.

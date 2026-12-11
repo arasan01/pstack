@@ -1,8 +1,8 @@
 {
   "name": "pstack",
   "private": true,
-  "version": "0.11.8",
-  "description": "Rigorous agent workflows, skills, and principles for Oh My Pi (OMP).",
+  "version": "1.0.0",
+  "description": "Engineering workflows, skills and principles for Oh My Pi and Codex.",
   "author": {
     "name": "arasan01",
     "url": "https://github.com/arasan01"
@@ -27,7 +27,8 @@
     "validate": "node tools/validate-package.mjs",
     "test": "bun test tests/",
     "test:unit": "bun test tests/",
-    "test:smoke": "bun tools/omp-smoke.mjs"
+    "test:smoke": "bun tools/omp-smoke.mjs",
+    "test:smoke:codex": "bun tools/codex-smoke.mjs"
   },
   "devDependencies": {
     "@oh-my-pi/pi-natives": "18.13.2",

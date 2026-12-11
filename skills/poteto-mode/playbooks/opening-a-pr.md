@@ -1,12 +1,12 @@
 ### Opening a PR
 
-Use this playbook only when the user or an accepted delivery plan authorizes opening a PR. For a draft description or an edit to an existing PR, use `/skill:make-pr-easy-to-review` and stop at the requested output.
+Use this playbook only when the user or an accepted delivery plan authorizes opening a PR. For a draft description or an edit to an existing PR, use `skill:make-pr-easy-to-review` and stop at the requested output.
 
 **Prepare the change.** Confirm the target repository, base, head, and intended changes. Keep unrelated tracked and untracked work intact. Use isolated checkouts or disjoint paths for concurrent writers. Reconcile their work before integrating. Do not rewrite existing history just to open a PR.
 
 Run `skill:deslop` before committing and `skill:no-comments` before review. Satisfy the selected workflow's independent correctness-review gate. Opening a PR alone does not require an extra `skill:interrogate` run.
 
-**Write the title and body.** Use `/skill:make-pr-easy-to-review` for the [shared writing guidance](../../make-pr-easy-to-review/SKILL.md#write-the-title-and-body). Supply the actual base-to-head diff, author intent, and verification results. Reuse a prepared draft if it still matches the revision. Keep publication in this playbook.
+**Write the title and body.** Use `skill:make-pr-easy-to-review` to write the title and body. Supply the actual base-to-head diff, author intent, and verification results. Reuse a prepared draft if it still matches the revision. Keep publication in this playbook.
 
 **Publish and read back.** Resolve the forge once. Use `gh` unless the installed Origin CLI resolves the repository. Record any fallback and never require `gt`. Prefer the native PR tool for supported operations, using only its documented schema. Use the resolved forge for authorized operations the native tool cannot perform.
 

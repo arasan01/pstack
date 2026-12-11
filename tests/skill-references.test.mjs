@@ -21,6 +21,7 @@ const BUILT_IN_SLASH = new Set([
   "compact",
   "clear",
   "hooks",
+  "plugins",
   "fleet",
   "add-dir",
   "resume",
@@ -46,6 +47,12 @@ function references(text) {
 }
 
 describe("prose skill references", () => {
+  test("skill entry points stay below the observed Codex output cutoff with room for tool metadata", () => {
+    const oversized = agentSkills(skillsDir)
+      .filter(skill => readFileSync(skill.filePath).byteLength > 9000)
+      .map(skill => skill.name);
+    expect(oversized).toEqual([]);
+  });
   test("every named skill, principle, and slash command is a skill directory", () => {
     const dangling = [];
     for (const file of [...markdownFiles(skillsDir), join(skillsDir, "../docs/reference.md"), join(skillsDir, "../README.md")]) {

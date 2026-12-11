@@ -17,9 +17,9 @@ Avoid specifying a sequence of helpers unless the order itself matters. For exam
 
 ## Load the context first
 
-For a confusing report, use `/skill:in-your-own-words` to check the interpretation. Use `/skill:recall` when relevant prior work is missing from the conversation. If the user supplies the exact issue or file, start there.
+For a confusing report, use `skill:in-your-own-words` to check the interpretation. Use `skill:recall` when relevant prior work is missing from the conversation. If the user supplies the exact issue or file, start there.
 
-Use `/skill:how` for behavior and `/skill:why` for a recorded decision. Use `/skill:teach` when the user wants to understand the reasoning through an example, not to defend a predetermined conclusion.
+Use `skill:how` for behavior and `skill:why` for a recorded decision. Use `skill:teach` when the user wants to understand the reasoning through an example, not to defend a predetermined conclusion.
 
 ## Design before the plan
 

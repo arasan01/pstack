@@ -1,6 +1,6 @@
 ---
 name: bro
-description: Restate the last assistant reply in fewer, plainer words. Use for /skill:bro or when asked to say it plainly.
+description: Restate the last assistant reply in fewer, plainer words. Use for skill:bro or when asked to say it plainly.
 ---
 
 Rewrite your last reply, or the passage the user points to. Lead with what it means for them. Use everyday words. Keep exact names and commands they need to recognize or use.
