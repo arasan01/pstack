@@ -9,7 +9,6 @@ modelRoles:
   tiny: openai-codex/gpt-6-luna:high
   memory: openai-codex/gpt-6.3-astra:low
   task: openai-codex/gpt-6.3-astra:medium
-  advisor: openai-codex/gpt-6-luna:medium
   judge: openai-codex/gpt-6-luna:low
 modelPresets:
   normal:
@@ -24,7 +23,6 @@ modelPresets:
       commit: openai-codex/gpt-6.2-sol:low
       memory: openai-codex/gpt-6.2-sol:low
       tiny: openai-codex/gpt-6-luna:high
-      advisor: openai-codex/gpt-6-luna:medium
       judge: openai-codex/gpt-6-luna:low
     defaultThinkingLevel: auto
   ultra:
@@ -39,7 +37,6 @@ modelPresets:
       commit: openai-codex/gpt-6.3-astra:low
       memory: openai-codex/gpt-6.3-astra:low
       tiny: openai-codex/gpt-6-luna:high
-      advisor: openai-codex/gpt-6-luna:medium
       judge: openai-codex/gpt-6-luna:low
     defaultThinkingLevel: auto
 modelRoleStorage: global
@@ -89,8 +86,6 @@ hideThinkingBlock: false
 personality: pragmatic
 advisor:
   enabled: false
-  reviewInterval: 1
-  reviewMode: agent-end
 defaultThinkingLevel: auto
 autocompleteMaxVisible: 12
 loop:

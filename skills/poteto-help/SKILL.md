@@ -20,7 +20,6 @@ Read [導入と更新](references/setup.md) before answering setup questions. De
 For questions about optional features, use the relevant source:
 
 - [External plugins](https://github.com/arasan01/pstack/blob/main/docs/awesome-other-plugins.md) lists the plugins included in the full setup.
-- [Scope & Completion Guardian](https://github.com/arasan01/pstack/blob/main/docs/advisor-setup.md) covers the optional advisor. Installation alone does not enable it.
 - [Development and verification](https://github.com/arasan01/pstack/blob/main/docs/verification.md) covers testing a checkout rather than updating a user profile.
 
 Use `/skill:name` at the start of a prompt. If skill commands are disabled, name `skill:name` in the request. Check the [native operations reference](../poteto-mode/references/omp-tools.md) for runtime questions. OMP controls model selection through `modelRoles`, agent settings, and `task.agentModelOverrides`. For cost questions, explain which workers and reviews the task needs. There is no separate pstack budget.

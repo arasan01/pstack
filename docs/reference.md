@@ -60,7 +60,6 @@ pstack installs as a canonical OMP package at the repository root:
 - **Specialist agents (`agents/`)**: [architect](../agents/architect.md) uses the architecture skill and lists its native model preferences. [comment-sicko](../agents/comment-sicko.md) audits comments. Project and user agent definitions take native precedence.
 - **Rules (`rules/`)**: See [default session rules](#default-session-rules) and [additional review criteria](#additional-review-criteria).
 - **Model roles and execution**: Native `modelRoles`, `task.agentModelOverrides`, permissions, delegation, reasoning, fallback, and session lifecycle remain authoritative. pstack does not maintain a second runtime or parallel model sheet.
-- **Advisor example (`advisors/scope-completion/WATCHDOG.yml`)**: The opt-in Scope & Completion Guardian checks for unfinished, actionable work at the main agent's final yield. OMP discovers rosters from user and project locations, not installed packages. See [advisor setup](#scope-and-completion-advisor).
 - **Shared workflow guidance**: `skill:poteto-mode` owns scope, stopping and evidence instructions. Playbook delegates read its [worker brief](../skills/poteto-mode/worker.md). Native settings and the accepted brief determine agents, models and permissions.
 
 ## Default session rules
@@ -81,23 +80,9 @@ To disable this addition, add `nuclear-review` to `ttsr.disabledRules` in the de
 
 See [verification](verification.md#check-changed-skill-behavior) for the loading and isolation checks. Prompt inspection proves rule delivery, not that a model followed the rubric or found every issue.
 
-## Scope and completion advisor
-
-The [Scope & Completion Guardian roster](../advisors/scope-completion/WATCHDOG.yml) reviews each final yield of the main agent. It sends one `concern` only when the transcript shows an unmet requirement and the agent can take the next step without new input or permission. The advisor stays silent when the task is complete, the stop is intentional, or the agent must wait. Its name is `pstack-scope-completion` to avoid replacing an existing default advisor.
-
-OMP does not discover `WATCHDOG.yml` inside installed packages. Installing pstack does not register or enable this advisor. Follow the [Advisor setup guide](advisor-setup.md) to add it or update an existing entry in its original roster.
-
-Check all discovered user and project rosters before adding it. Advisors merge by slug, not by field; a more-specific entry replaces an entry with the same slug. A new roster replaces the implicit default advisor. Explicitly named advisors with other slugs remain and can increase review usage and cost.
-
-The entry sets `reviewMode: agent-end` and `reviewInterval: 1`. OMP captures intermediate tool rounds for the final review but does not review them separately. `syncBacklog: 1` waits up to 30 seconds at a scheduled boundary; a late note can still arrive. This cadence comes from the roster, not the global `advisor.reviewMode`.
-
-The entry grants only `advise` and omits primary reasoning from the input. The omitted model resolves through the native `advisor` role. `advisor.continueSeverity` defaults to `concern`, so an accepted note can resume the agent if OMP allows it. Deliberate interruption, plan mode, and cooldown can prevent automatic continuation. pstack does not change those settings.
-
-Advisor notes do not replace required independent review or grant permission to narrow acceptance criteria. See [OMP's Advisor guide](https://github.com/can1357/oh-my-pi/blob/v19.4.0/docs/advisor-watchdog.md) for discovery, model resolution, and delivery.
-
 ## Configuration and dependencies
 
-[The arasan01 OMP base configuration](../config.yml) sets `personality: none` so pstack supplies the working policy. Installing pstack does not apply the file. The [full setup prompt](../skills/poteto-help/references/setup.md#omp-に環境全体のセットアップと更新を依頼する) covers replacing the target profile's configuration. Set up provider credentials and any `WATCHDOG.yml` rosters separately. Verify model availability with `omp models --json`. The base configuration enables automatic updates for OMP and installed marketplace plugins.
+[The arasan01 OMP base configuration](../config.yml) sets `personality: none` so pstack supplies the working policy. Installing pstack does not apply the file. The [full setup prompt](../skills/poteto-help/references/setup.md#omp-に環境全体のセットアップと更新を依頼する) covers replacing the target profile's configuration. Set up provider credentials separately. Verify model availability with `omp models --json`. The base configuration enables automatic updates for OMP and installed marketplace plugins.
 
 Install dependencies for the workflows you use:
 
@@ -118,7 +103,6 @@ VERSION                      Canonical version file
 skills/                      Shared skills, principles, playbooks, and scripts
 agents/                      Semantic specialist agent definitions
 rules/                       Always-on and agent-scoped prompt guidance
-advisors/                    Opt-in native WATCHDOG roster examples
 tools/                       Package validator and verification smoke runners
 tests/                       Unit, invariant, and validation test suites
 docs/                        Documentation and verification guidance
