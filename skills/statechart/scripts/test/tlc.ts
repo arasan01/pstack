@@ -7,8 +7,8 @@ import { fileURLToPath } from "node:url";
 import { PINNED_FLAGS } from "../run.ts";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const jar = process.env.TLA2TOOLS;
-export const skip = !jar || !process.env.EVERYSTATE;
+const everystate = process.env.EVERYSTATE;
+export const skip = !everystate;
 
 const RULES = /^(INVARIANTS?|PROPERTY|PROPERTIES|CHECK_DEADLOCK)$/;
 
@@ -34,14 +34,10 @@ function tlc(dir: string, module: string, cfg: string) {
   const run = `alone-${fs.readdirSync(dir).length}`;
   const file = path.join(dir, `${run}.cfg`);
   fs.writeFileSync(file, cfg);
-  const tmp = path.join(dir, `${run}-tmp`);
-  fs.mkdirSync(tmp);
   const r = spawnSync(
-    process.env.JAVA ?? "java",
+    everystate!,
     [
-      `-Djava.io.tmpdir=${tmp}`,
-      "-cp",
-      jar ?? "",
+      "java",
       "tlc2.TLC",
       ...PINNED_FLAGS,
       "-config",
@@ -105,7 +101,7 @@ export function agrees(module: string, files: { [name: string]: string[] }, cfg:
     assert.equal(
       cli.status,
       exitClass(plain.status),
-      `TLC says:\n${plain.out}\nThe command says:\n${shown}`,
+      `everystate says:\n${plain.out}\nThe command says:\n${shown}`,
     );
     assert.doesNotMatch(shown, /Chart\w*Mark/);
     if (cli.status !== 2) assert.equal(cli.stderr, "");
@@ -114,7 +110,7 @@ export function agrees(module: string, files: { [name: string]: string[] }, cfg:
       const error = plain.out.match(/^Error: .*$/m)?.[0];
       assert.ok(
         error && shown.includes(error),
-        `TLC says:\n${plain.out}\nThe command says:\n${shown}`,
+        `everystate says:\n${plain.out}\nThe command says:\n${shown}`,
       );
     }
 
@@ -144,11 +140,11 @@ export function agrees(module: string, files: { [name: string]: string[] }, cfg:
     if (plain.broke) assert.equal(breaks.get(plain.broke), plain.steps, shown);
     for (const rule of holds) {
       const r = tlc(dir, module, alone(cfg, rule));
-      assert.equal(r.status, 0, `${rule} holds in the report, but TLC says:\n${r.out}`);
+      assert.equal(r.status, 0, `${rule} holds in the report, but everystate says:\n${r.out}`);
     }
     for (const [rule, steps] of breaks) {
       const r = tlc(dir, module, alone(cfg, rule));
-      assert.equal(r.broke, rule, `${rule} breaks in the report, but TLC says:\n${r.out}`);
+      assert.equal(r.broke, rule, `${rule} breaks in the report, but everystate says:\n${r.out}`);
       if (!bounded.has(rule)) assert.equal(steps, r.steps, rule);
     }
     return { status: cli.status, breaks, holds, unchecked, chart, report };

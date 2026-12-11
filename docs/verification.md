@@ -15,7 +15,7 @@ Discovery installs this checkout into a temporary OMP agent directory and reads 
 
 The smoke runner requires Bun 1.3.14 or newer and the installed development dependencies. It uses OMP's native stable-process API for graceful termination and descendant cleanup, including detached verification commands. A deadline starts cancellation; teardown may take up to 16 additional seconds. Interrupting the suite stops subsequent scenarios. The implementation scenario also requires Node on `PATH` for its exported-API consumer.
 
-On a pull request that changes only Markdown or files under `skills/human-interface-design/`, CI keeps package validation, root tests, and lint checks. It skips the Windows and macOS workspace checks, the vendored CLI checks, and the Statechart compiler with everystate and TLC parity checks. Pushes to `main` still run those checks.
+On a pull request that changes only Markdown or files under `skills/human-interface-design/`, CI keeps package validation, root tests, and lint checks. It skips the Windows and macOS workspace checks, the vendored CLI checks, and the Statechart compiler with everystate. Pushes to `main` still run those checks.
 
 The weekly security run scans dependency lockfiles. Workflow static analysis runs on pull requests and pushes to `main`, not on the weekly schedule.
 
@@ -30,7 +30,7 @@ bun run test
 bunx prettier@3.6.2 --check .
 ```
 
-For changes under `skills/statechart/scripts/`, run `bun install --frozen-lockfile` and `bun run test` from that directory. Set `EVERYSTATE` to the everystate 0.4.8 executable path to run live model checks against the recorded TLC charts and reports. Also set `TLA2TOOLS` to a local TLC 1.7.4 `tla2tools.jar` and put Java on `PATH` to run the differential tests against Java TLC and the config parser oracle. Set `LEAN_SYSROOT` to a Lean v4.34.1 toolchain with `bin/lean` and `bin/lake` to include live Lean checks. Without the Lean toolchain, the compiler tests use recorded extraction facts.
+For changes under `skills/statechart/scripts/`, run `bun install --frozen-lockfile` and `bun run test` from that directory. Set `EVERYSTATE` to the everystate 0.4.8 executable path to compare the charts and reports with the recorded TLC results and cross-check the compiler against direct everystate runs. Set `LEAN_SYSROOT` to a Lean v4.34.1 toolchain with `bin/lean` and `bin/lake` to include live Lean checks. Without the Lean toolchain, the compiler tests use recorded extraction facts.
 
 To run the package validator before each commit, install the existing hook with `prek install` or `pre-commit install`.
 

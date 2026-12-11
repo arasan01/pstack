@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 import fc from "fast-check";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const skip = !process.env.TLA2TOOLS || !process.env.EVERYSTATE;
+const skip = !process.env.EVERYSTATE;
 
 const PROTOTYPE_KEYS = ["constructor", "__proto__", "toString", "valueOf", "hasOwnProperty"];
 const NAMES = [
@@ -279,15 +279,12 @@ const run = (command: string, args: string[], cwd: string) =>
     );
   });
 
-const plainTlc = (dir: string, c: Case, name: string, lines: string[]) => {
+const plainEverystate = (dir: string, c: Case, name: string, lines: string[]) => {
   fs.writeFileSync(path.join(dir, `${name}.cfg`), `${[...c.base, ...lines].join("\n")}\n`);
-  fs.mkdirSync(path.join(dir, `tmp-${name}`));
   return run(
-    process.env.JAVA || "java",
+    process.env.EVERYSTATE!,
     [
-      `-Djava.io.tmpdir=${path.join(dir, `tmp-${name}`)}`,
-      "-cp",
-      String(process.env.TLA2TOOLS),
+      "java",
       "tlc2.TLC",
       "-tool",
       "-workers",
@@ -307,7 +304,7 @@ type Claim = { breaks: boolean; steps?: number };
 const claimOf = (r: Run, breaks: number[], traced: boolean): Claim => {
   if (r.status === 0) return { breaks: false };
   if (r.status === null || !breaks.includes(r.status))
-    throw new Error(`plain TLC exited ${r.status}:\n${r.stdout}${r.stderr}`);
+    throw new Error(`everystate exited ${r.status}:\n${r.stdout}${r.stderr}`);
   if (!traced) return { breaks: true };
   const states = r.stdout.split("@!@!@STARTMSG 2217:").length - 1;
   return { breaks: true, steps: Math.max(states, 1) - 1 };
@@ -318,26 +315,26 @@ async function plainAnswers(dir: string, c: Case) {
   for (const name of c.invariants)
     rules.set(
       name,
-      plainTlc(dir, c, `inv-${name}`, [`INVARIANT ${name}`, "CHECK_DEADLOCK FALSE"]).then((r) =>
+      plainEverystate(dir, c, `inv-${name}`, [`INVARIANT ${name}`, "CHECK_DEADLOCK FALSE"]).then((r) =>
         claimOf(r, [12], true),
       ),
     );
   if (c.deadlock)
     rules.set(
       "NoDeadlock",
-      plainTlc(dir, c, "deadlock", []).then((r) => claimOf(r, [11], true)),
+      plainEverystate(dir, c, "deadlock", []).then((r) => claimOf(r, [11], true)),
     );
   if (c.property)
     rules.set(
       c.property,
-      plainTlc(dir, c, "property", [`PROPERTY ${c.property}`, "CHECK_DEADLOCK FALSE"]).then((r) =>
+      plainEverystate(dir, c, "property", [`PROPERTY ${c.property}`, "CHECK_DEADLOCK FALSE"]).then((r) =>
         claimOf(r, [12, 13], false),
       ),
     );
-  const states = plainTlc(dir, c, "states", ["CHECK_DEADLOCK FALSE"]).then((r) => {
+  const states = plainEverystate(dir, c, "states", ["CHECK_DEADLOCK FALSE"]).then((r) => {
     const found = /([\d,]+) distinct states found/.exec(r.stdout);
     if (r.status !== 0 || !found)
-      throw new Error(`plain TLC exited ${r.status}:\n${r.stdout}${r.stderr}`);
+      throw new Error(`everystate exited ${r.status}:\n${r.stdout}${r.stderr}`);
     return Number(found[1].replaceAll(",", ""));
   });
   const answers = new Map<string, Claim>();
@@ -396,7 +393,7 @@ async function answer(c: Case) {
 }
 
 test(
-  "the compiler answers each rule as plain TLC does for generated models",
+  "the compiler answers each rule as everystate does for generated models",
   { skip },
   async () => {
     await fc.assert(
@@ -559,7 +556,7 @@ for (const [what, c, says] of [
     ["## Rules that hold\nOk\n"],
   ],
 ] satisfies [string, Case, string[]][])
-  test(`${what}, as plain TLC answers`, { skip }, async () => {
+  test(`${what}, as everystate answers`, { skip }, async () => {
     const report = await answer(c);
     for (const said of says) assert.ok(report.includes(said), `${said}\nis not in\n${report}`);
   });

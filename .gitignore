@@ -12,7 +12,6 @@
 /node_modules/
 skills/poteto-mode/scripts/node_modules/
 skills/statechart/scripts/node_modules/
-.tla2tools.jar
 
 # Local OMP state
 .omp/

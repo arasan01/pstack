@@ -116,13 +116,12 @@ const broken = () =>
     "INIT Init\nNEXT Next\n",
   );
 
-const plainTlc = (base: string) => {
+const plainEverystate = (base: string) => {
   const name = path.basename(base);
   const r = spawnSync(
-    process.env.JAVA ?? "java",
+    process.env.EVERYSTATE!,
     [
-      "-cp",
-      String(process.env.TLA2TOOLS),
+      "java",
       "tlc2.TLC",
       ...PINNED_FLAGS,
       "-config",
@@ -196,9 +195,9 @@ for (const [input, name, tla] of [
     counter("Pre", ["Notes before the header: VARIABLES fake"], ["VARIABLE x"]),
   ],
 ] as const) {
-  test(`a spec with ${input} gives plain TLC's exit and path`, { skip: skip || !process.env.TLA2TOOLS }, () => {
+  test(`a spec with ${input} gives everystate's exit and path`, { skip }, () => {
     const base = writeSpec(name, [...tla], "SPECIFICATION Spec\nINVARIANT Low\n");
-    const tlc = plainTlc(base);
+    const tlc = plainEverystate(base);
     assert.equal(tlc.rule, "Low");
     const out = path.join(path.dirname(base), "out");
     const r = spawnSync(
