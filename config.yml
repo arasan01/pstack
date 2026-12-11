@@ -2,9 +2,9 @@ modelRoles:
   default: openai-codex/gpt-6.2-sol:high
   smol: openai-codex/gpt-6.1-terra:medium
   slow: openai-codex/gpt-6.2-sol:max
-  ultra: openai-codex/gpt-6.2-astra:high
+  ultra: openai-codex/gpt-6.3-astra:high
   vision: openai-codex/gpt-6.2-sol:low
-  plan: openai-codex/gpt-6.2-astra:high
+  plan: openai-codex/gpt-6.3-astra:high
   commit: openai-codex/gpt-6.2-sol:low
   tiny: openai-codex/gpt-6-luna:high
   memory: openai-codex/gpt-6.2-sol:low
@@ -20,6 +20,7 @@ task:
   maxRecursionDepth: 3
   showResolvedModelBadge: true
   structured: true
+  enableLsp: true
 symbolPreset: nerd
 theme:
   dark: light
@@ -53,7 +54,7 @@ github:
   enabled: true
 security:
   enabled: true
-hideThinkingBlock: true
+hideThinkingBlock: false
 personality: pragmatic
 advisor:
   enabled: true
@@ -153,3 +154,12 @@ update:
   auto: true
 marketplace:
   autoUpdate: auto
+enabledModels:
+  - openai-codex/*
+  - github-copilot/mai-*
+  - github-copilot/gemini-4-*
+disabledProviders:
+  - amazon-bedrock
+  - ollama-cloud
+  - bedrock-mantle
+  - apple
