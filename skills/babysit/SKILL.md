@@ -11,8 +11,8 @@ Inside poteto-mode, use the [Babysit playbook](../poteto-mode/playbooks/babysit.
 
 ## When to use
 
-- Start on `/skill:babysit` or an explicit request to maintain one open PR.
-- For "Is CI green?", read the current status once and stop. For "What did reviewers say?", use `/skill:get-pr-comments`. Neither request authorizes edits or retries.
+- Start on `skill:babysit` or an explicit request to maintain one open PR.
+- For "Is CI green?", read the current status once and stop. For "What did reviewers say?", use `skill:get-pr-comments`. Neither request authorizes edits or retries.
 - If you are a subagent that opens a PR, return to the parent without starting this workflow. The parent decides whether to start it.
 
 ## Steps
@@ -26,9 +26,9 @@ Inside poteto-mode, use the [Babysit playbook](../poteto-mode/playbooks/babysit.
    Confirm the repository, PR, and head before editing. Stop if the PR closes or merges. If the head changes, refresh the diff, threads, and checks before acting on earlier evidence.
 
 2. **Triage in priority order.**
-   - For `mergeStateStatus == DIRTY`, use `/skill:fix-merge-conflicts` only if branch integration is in scope. Otherwise, report the conflict to the branch owner.
-   - For failing checks, use `/skill:fix-ci` to identify failures the PR caused. Count each fix, push, and recheck against the three-round limit below.
-   - Use `/skill:get-pr-comments` to find outstanding requests. Check each against the current head. Make mechanical changes you agree with and quote the relevant comment in the commit message. A local rename may be mechanical. Renaming a public field requires a compatibility decision.
+   - For `mergeStateStatus == DIRTY`, use `skill:fix-merge-conflicts` only if branch integration is in scope. Otherwise, report the conflict to the branch owner.
+   - For failing checks, use `skill:fix-ci` to identify failures the PR caused. Count each fix, push, and recheck against the three-round limit below.
+   - Use `skill:get-pr-comments` to find outstanding requests. Check each against the current head. Make mechanical changes you agree with and quote the relevant comment in the commit message. A local rename may be mechanical. Renaming a public field requires a compatibility decision.
    - For automated reviews, follow [Bugbot triage](../poteto-mode/references/bugbot-triage.md). Ask by default on security, data, and high-severity findings. Leave ambiguous requests unresolved and explain the proposed response.
 
    Verify the fixes before committing. Push only to the authorized head branch. Reply and resolve threads only when authorized. Cite the pushed SHA or the evidence that disproves the claim. If publication is outside scope, return the local changes and proposed replies.
@@ -50,5 +50,5 @@ Inside poteto-mode, use the [Babysit playbook](../poteto-mode/playbooks/babysit.
 ## Cross-refs
 
 - Opening a PR does not start this workflow. Inside poteto-mode, start the Babysit playbook only when asked.
-- If the diff is contested, use `/skill:interrogate` before opening the PR.
-- Use `/skill:unslop` on PR comments, commit messages, and status reports.
+- If the diff is contested, use `skill:interrogate` before opening the PR.
+- Use `skill:unslop` on PR comments, commit messages, and status reports.

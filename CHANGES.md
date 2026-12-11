@@ -2,6 +2,13 @@
 
 This file is the release changelog, with one `## <version> - <title>` entry per release, newest first.
 
+## 1.0.0 - use the same pstack skills in OMP and Codex
+
+- Install pstack as an OMP plugin or an Agent Plugin for Codex CLI and Codex in ChatGPT desktop. Both hosts use the same 72 skills. See [poteto-help](skills/poteto-help/SKILL.md) for setup and updates.
+- The optional Codex `SessionStart` hook asks Codex to read `poteto-mode` and, for interface work, `human-interface-design`. Codex skips the hook until you review and trust it.
+- Read long workflows in separate files so the mode and interface principles fit in individual tool results. Internal skills stay hidden in OMP and do not trigger implicitly in Codex.
+- Use `recall` and `better-days` across authorized OMP and Codex history, with the source and any gaps identified.
+
 ## 0.11.8 - audit agent instructions and compare skill changes
 
 - Port `/skill:no-prose` and the Eval playbook from Cursor pstack 0.15.51. Compare the same tasks with different instructions, check what each run actually read, and report inconclusive results.

@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, test } from "bun:test";
+import { execFileSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
@@ -8,6 +9,7 @@ import {
   agentSkills,
   parseFrontmatter,
   publicSkills,
+  syncVersion,
   validateAgentDefinitions,
   validateAll,
   validateOmpPackage,
@@ -51,6 +53,17 @@ function createPackageFixture(mutate = () => {}) {
     plugins: [{ name: "pstack", source: "./", version: "0.10.0" }],
   }));
 
+  writeFileSync(join(root, "plugin.json"), JSON.stringify({
+    $schema: "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json", name: "pstack", version: "0.10.0",
+  }));
+  mkdirSync(join(root, ".agents/plugins"), { recursive: true });
+  writeFileSync(join(root, ".agents/plugins/marketplace.json"), JSON.stringify({
+    name: "pstack",
+    plugins: [{
+      name: "pstack", source: { source: "local", path: "./" },
+      policy: { installation: "AVAILABLE", authentication: "ON_INSTALL" }, category: "Productivity",
+    }],
+  }));
   mkdirSync(join(root, "omp"), { recursive: true });
   writeFileSync(join(root, "omp", "index.ts"), "export default function() {}\n");
 
@@ -66,6 +79,8 @@ function createPackageFixture(mutate = () => {}) {
     "---\nname: principle-good\ndescription: A valid principle for testing.\nhide: true\n---\n\n# Principle\n",
   );
 
+  mkdirSync(join(root, "skills/principle-good/agents"));
+  writeFileSync(join(root, "skills/principle-good/agents/openai.yaml"), "policy:\n  allow_implicit_invocation: false\n");
   mkdirSync(join(root, "agents"), { recursive: true });
   writeFileSync(
     join(root, "agents", "comment-sicko.md"),
@@ -84,12 +99,37 @@ describe("OMP package validation and boundary checks", () => {
     expect(result.agentsCount).toBeGreaterThanOrEqual(1);
   });
 
+  test("SessionStart points to the installed mode and UI skills from another project", () => {
+    const root = "/tmp/Codex home/pstack";
+    const { hooks } = JSON.parse(readFileSync(join(repoRoot, "hooks/hooks.json"), "utf8"));
+    const [{ command }] = hooks.SessionStart[0].hooks;
+    const context = execFileSync("sh", ["-c", command], {
+      cwd: tmpdir(), env: { PLUGIN_ROOT: root }, encoding: "utf8", input: "{}",
+    });
+    for (const name of ["poteto-mode", "human-interface-design"]) {
+      expect(context).toContain(`${root}/skills/${name}/SKILL.md`);
+    }
+  });
+
   test("a valid fixture passes validation", () => {
     const root = createPackageFixture();
     const result = validateAll(root);
     expect(result.skillsCount).toBe(2);
     expect(result.publicSkillsCount).toBe(1);
     expect(result.agentsCount).toBe(1);
+  });
+
+  test("a release updates both plugin versions and the OMP catalog together", () => {
+    const root = createPackageFixture();
+    syncVersion(root, "1.2.3");
+    expect(JSON.parse(readFileSync(join(root, "plugin.json"), "utf8")).version).toBe("1.2.3");
+    expect(validateAll(root).publicSkillsCount).toBe(1);
+  });
+
+  test("a quoted false cannot disable implicit invocation of an internal skill", () => {
+    const root = createPackageFixture();
+    writeFileSync(join(root, "skills/principle-good/agents/openai.yaml"), 'policy:\n  allow_implicit_invocation: "false"\n');
+    expect(() => validateAll(root)).toThrow(/allow_implicit_invocation/);
   });
 
   test("deleting the marketplace catalog blocks release validation", () => {

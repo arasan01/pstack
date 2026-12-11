@@ -1,11 +1,11 @@
 ---
 name: create-verification-skill
-description: "Create a project-local driver for real UI, CLI, service, or library behavior. Use for /skill:create-verification-skill, requests for a control or driver skill, or a project with no scripted way to exercise the product. Use /skill:maintain-verification-skill to audit an existing feature map."
+description: "Create a project-local driver for real UI, CLI, service, or library behavior. Use for skill:create-verification-skill, requests for a control or driver skill, or a project with no scripted way to exercise the product. Use skill:maintain-verification-skill to audit an existing feature map."
 ---
 
 # Create a verification skill
 
-Write a `verify` skill that another agent can run without knowing the project. Follow the project's convention for `.omp/skills/verify/` or `.agents/skills/verify/`. In a monorepo, work in the affected package. Reuse an existing driver. If the target already has a skill with a feature map, use `/skill:maintain-verification-skill` instead of replacing it.
+Write a `verify` skill that another agent can run without knowing the project. Follow the project's convention for `.omp/skills/verify/` or `.agents/skills/verify/`. In a monorepo, work in the affected package. Reuse an existing driver. If the target already has a skill with a feature map, use `skill:maintain-verification-skill` instead of replacing it.
 
 ## 1. Interview the repo, not the user
 
@@ -48,4 +48,4 @@ Follow the generated skill once from start to finish. Launch the product, run th
 
 ## 5. Offer the maintenance loop
 
-Give the skill path, the feature ID and entry point you exercised, the observed result, and the evidence location. Distinguish mapped paths from tested ones. Point to `/skill:maintain-verification-skill` for future audits. Suggest a schedule only on request.
+Give the skill path, the feature ID and entry point you exercised, the observed result, and the evidence location. Distinguish mapped paths from tested ones. Point to `skill:maintain-verification-skill` for future audits. Suggest a schedule only on request.

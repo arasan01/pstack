@@ -1,6 +1,6 @@
 ---
 name: reframe
-description: "Teach the expert words for what the operator is building, borrow words from neighboring fields that solved the same problem, then rewrite their description with them. Use for /skill:reframe."
+description: "Teach the expert words for what the operator is building, borrow words from neighboring fields that solved the same problem, then rewrite their description with them. Use for skill:reframe."
 ---
 
 Teach the operator the terms experts use for what the operator is building. Start with the operator's files, code, and description, not a summary.

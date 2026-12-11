@@ -1,6 +1,6 @@
 ### Multi-phase or multi-PR plan
 
-The plan is the deliverable. Do not implement. Follow the [native operations reference](../references/omp-tools.md) and resolve the project driver through [poteto-mode's Non-negotiables](../SKILL.md#non-negotiables).
+The plan is the deliverable. Do not implement. Follow the [host guidance](../SKILL.md#native-operations) and resolve the project driver through [poteto-mode's Non-negotiables](../SKILL.md#non-negotiables).
 
 1. If the change is one or two files with an obvious approach, say why it does not need a multi-phase plan and stop.
 2. Trace the affected code using [pre-change grounding](../SKILL.md#before-choosing-a-change). Settle empirical questions with [Prototype](prototype.md) within the accepted brief. Save the branch, SHA, and evidence. Ask the operator only about product or preference calls an experiment cannot settle.

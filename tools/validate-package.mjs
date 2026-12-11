@@ -295,7 +295,7 @@ export function validateOmpPackage(repoRoot) {
     throw new Error(`skills directory does not exist at ${skillsDir}`);
   }
 
-  const forbiddenDirs = ["plugins", ".claude-plugin", ".agents", "skills/poteto-mode/scripts/orch"];
+  const forbiddenDirs = ["plugins", ".claude-plugin", ".agents/skills", "skills/poteto-mode/scripts/orch"];
   for (const forbidden of forbiddenDirs) {
     if (existsSync(join(root, forbidden))) {
       throw new Error(`legacy directory ${forbidden} must not exist in canonical OMP package`);
@@ -305,18 +305,41 @@ export function validateOmpPackage(repoRoot) {
   return pkg;
 }
 
+function validateAgentPlugin(root, version, skills) {
+  const manifest = JSON.parse(readFileSync(join(root, "plugin.json"), "utf8"));
+  if (manifest.$schema !== "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json" ||
+      manifest.name !== "pstack" || manifest.version !== version) {
+    throw new Error("plugin.json: expected Agent Plugins 1.0.0, pstack and the VERSION release number");
+  }
+  const path = join(root, ".agents/plugins/marketplace.json");
+  const catalog = JSON.parse(readFileSync(path, "utf8"));
+  const entry = catalog.plugins?.find(plugin => plugin.name === "pstack");
+  if (catalog.name !== "pstack" || entry?.source?.source !== "local" || entry.source.path !== "./" ||
+      entry.policy?.installation !== "AVAILABLE" || !entry.policy.authentication || !entry.category) {
+    throw new Error(`${path}: expected an installable pstack@pstack from ./`);
+  }
+  for (const skill of skills) {
+    if (!skill.hidden) continue;
+    const metadata = join(dirname(skill.filePath), "agents/openai.yaml");
+    if (parseYaml(readFileSync(metadata, "utf8"))?.policy?.allow_implicit_invocation !== false) {
+      throw new Error(`${metadata}: internal skills require allow_implicit_invocation: false`);
+    }
+  }
+}
+
 export function validateAll(repoRoot) {
   const root = resolve(repoRoot);
-  validateOmpPackage(root);
+  const { version } = validateOmpPackage(root);
   const catalogPath = join(root, ".omp-plugin", "marketplace.json");
   if (!existsSync(catalogPath)) throw new Error(`missing ${catalogPath}: restore the OMP marketplace catalog`);
   const catalog = JSON.parse(readFileSync(catalogPath, "utf8"));
   const plugin = catalog.plugins?.find(entry => entry.name === "pstack");
-  if (catalog.name !== "pstack" || plugin?.source !== "./" || plugin.version !== readFileSync(join(root, "VERSION"), "utf8").trim()) {
+  if (catalog.name !== "pstack" || plugin?.source !== "./" || plugin.version !== version) {
     throw new Error(`${catalogPath}: preserve pstack@pstack, source ./, and the VERSION release number`);
   }
   const skillsDir = join(root, "skills");
   const skills = agentSkills(skillsDir);
+  validateAgentPlugin(root, version, skills);
   validateSkillsTree(skillsDir, root);
   validateProsePaths(skillsDir, root);
   validateRuntimeInstructions(skillsDir);
@@ -333,7 +356,6 @@ export function validateAll(repoRoot) {
 
 export function syncVersion(repoRoot, targetVersion) {
   const root = resolve(repoRoot);
-  const pkgPath = join(root, "package.json");
   const versionPath = join(root, "VERSION");
 
   const v = targetVersion ? targetVersion.trim() : readFileSync(versionPath, "utf8").trim();
@@ -341,10 +363,15 @@ export function syncVersion(repoRoot, targetVersion) {
     throw new Error(`invalid semver version: ${v}`);
   }
 
+  const files = ["package.json", "plugin.json", ".omp-plugin/marketplace.json"].map(file => {
+    const path = join(root, file);
+    const data = JSON.parse(readFileSync(path, "utf8"));
+    const target = file === ".omp-plugin/marketplace.json" ? data.plugins.find(p => p.name === "pstack") : data;
+    target.version = v;
+    return { path, data };
+  });
   writeFileSync(versionPath, `${v}\n`, "utf8");
-  const pkg = JSON.parse(readFileSync(pkgPath, "utf8"));
-  pkg.version = v;
-  writeFileSync(pkgPath, `${JSON.stringify(pkg, null, 2)}\n`, "utf8");
+  for (const { path, data } of files) writeFileSync(path, `${JSON.stringify(data, null, 2)}\n`, "utf8");
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
@@ -366,7 +393,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   try {
     const result = validateAll(targetDir);
     console.log(
-      `ok: OMP package valid (${result.skillsCount} skills, ${result.publicSkillsCount} public, ${result.agentsCount} agents)`,
+      `ok: OMP and Agent Plugins valid (${result.skillsCount} skills, ${result.publicSkillsCount} public, ${result.agentsCount} OMP agents)`,
     );
   } catch (error) {
     console.error(`FAIL: ${error.message}`);

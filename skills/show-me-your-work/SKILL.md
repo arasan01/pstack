@@ -1,6 +1,6 @@
 ---
 name: show-me-your-work
-description: "Keep a local TSV log of decisions, reasons, evidence, and results. Use for /skill:show-me-your-work, long-running, autonomous, or multi-phase work, or work a human reviews after stepping away."
+description: "Keep a local TSV log of decisions, reasons, evidence, and results. Use for skill:show-me-your-work, long-running, autonomous, or multi-phase work, or work a human reviews after stepping away."
 ---
 
 # Show me your work
@@ -24,20 +24,22 @@ For example:
 
 ```
 ts	phase	decision	why	evidence	result
-2026-05-24T09:40:00Z	widget	saved the original widget at both widths	the compact view uses a different layout	baseline/wide.png, baseline/compact.png	saved both captures
+2026-05-24T09:40:00Z	widget	saved the original widget at both widths	the compact view uses a different layout	OMP run 1, baseline/wide.png, baseline/compact.png	saved both captures
 2026-05-24T11:15:00Z	widget	held the style change for review	the wide view matched but the compact capture was blank	diff/wide.json, candidate/compact.png	INCONCLUSIVE
 2026-05-24T12:30:00Z	widget	repeated the compact comparison after the widget loaded	the first capture preceded the data response	trace/load.json, diff/compact.json	found a clipped label
 ```
 
 ## Logging a row
 
-Write each entry as you would explain the decision to a teammate. Name the action and use plain words. Apply the **unslop** skill to log text too.
+Write each entry as you would explain the decision to a teammate. Name the action and use plain words. Apply `skill:unslop` to log text too.
 
 Use `scripts/log.sh <logfile> <phase> <decision> <why> <evidence> <result>` to add a row. The script fills in `ts`, writes the header on first use, replaces tabs and line breaks with spaces, and prefixes cells starting with `=`, `+`, `-`, `@`, or `"` with a single quote. Pass each value as a separate quoted argument. If you append with `printf` where permitted, apply the same protections.
 
 Log decisions and checkpoints, not every action. Record which approach you chose, completed units and their verification results, changes of approach or reverts and their causes, blockers you found, and checks you fixed. For a run with a repeated loop, log one row per iteration. Skip minor or self-evident actions.
 
-A run is one agent conversation, including later turns and any summary of the conversation. A pickup, a replacement agent, or a new chat starts a new run. If a run adds to a log with existing rows, use phase `start` for the first row you add. Also use `start` for the first row you add after another run's `start` row. If you return to the log in a later turn, read the last rows before you append anything to see whether another run has written to it. In the `start` row, give the `ts` range of the preceding rows you did not write in this run. In its evidence cell, identify the current run, for example by its agent ID. Do not use phase `start` for any other purpose.
+A run is one agent conversation, including later turns and any summary of the conversation. A pickup, a replacement agent, a new chat, or a switch between OMP and Codex starts a new run. In the first evidence cell for a new log, include the host and a nonprivate run label alongside the evidence.
+
+If a run adds to a log with existing rows, use phase `start` for the first row you add. Also use `start` for the first row you add after another run's `start` row. If you return to the log in a later turn, read the last rows before you append anything to see whether another run has written to it. In the `start` row, give the `ts` range of the preceding rows you did not write in this run. Identify the current host and run in its evidence cell. Do not use phase `start` for any other purpose.
 
 ## Where it lives
 
@@ -48,11 +50,16 @@ Check that the path belongs to this task before appending. If a file belongs to 
 ## Rules
 
 - Only append rows. If a decision was wrong, add a row that supersedes it. Never edit or delete an existing row.
-- Prefer evidence from committed scripts over evidence from one-off scripts, per the **encode-lessons-in-structure** principle skill.
+- Prefer evidence from committed scripts over evidence from one-off scripts, per `skill:principle-encode-lessons-in-structure`.
 
 ## Audit the log against the transcript
 
-Before handoff, compare this run's rows with its OMP transcript. Use `history://<id>` or `archive.transcript` in `eval` with the current session ID. Request the relevant turns and full call results if the summary omits a check. Never scan other workspaces or parse session JSONL.
+Before handoff, compare this run's rows with its conversation and tool results. If a summary omits a check, request the relevant turns and full results through authorized tools.
+
+- For OMP, use `history://<id>` or `archive.transcript` in `eval` with the current session ID when available.
+- For Codex desktop or CLI, use the visible conversation and any thread or tool results the host exposes for this run.
+
+When a task spans both hosts, use authorized records from either host to check a handoff. Distinguish prior evidence from checks performed in this run. Do not expand the audit to other runs or workspaces. Never guess history paths, scan private stores, parse session JSONL, or copy raw conversations between hosts.
 
 Start at each of this run's `start` rows, or the first row if this run created the log. Stop each range before another run's `start` row or at the end of the log. Check the following:
 
@@ -66,7 +73,7 @@ Do not edit or remove rows during the audit, even if the recorded event did not 
 
 ## Cross-model review of the trail
 
-Before handing back the work, use a read-only subagent from a different model family when native policy permits. Prefer a different vendor if the configured selection offers one. Have the reviewer read the log and transcript without redoing the work. Report the gap if no eligible reviewer can run. Self-review does not count. Ask the reviewer to flag the following:
+Before handing back the work, use a read-only subagent from a different model family when native policy and data permissions permit. Prefer a different vendor only if authorized. Have the reviewer inspect the log and permitted transcript evidence in place without redoing the work. Do not send private data to another service. Report the gap if no eligible reviewer can run. Self-review does not count. Ask the reviewer to flag the following:
 
 - Decisions with weak or missing evidence.
 - Verification steps the transcript shows were skipped, or that the agent claimed without proof.
@@ -77,7 +84,7 @@ Give the log path and end with an "Attention" section. Identify the actual revie
 
 ## Reviewing the trail
 
-Read the log in order and follow the evidence references to spot-check entries. GitHub displays a committed TSV file as a table. To display the table in a terminal, run `column -s$'\t' -t decisions.tsv`.
+Read the log in order and follow the evidence references to spot-check entries. For a requested review across runs, use both OMP and Codex records where supported and authorized. Attribute each finding to its run and report missing coverage by host. GitHub displays a committed TSV file as a table. To display the table in a terminal, run `column -s$'\t' -t decisions.tsv`.
 
 ## Composing this skill
 

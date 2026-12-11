@@ -12,4 +12,4 @@ Keep optional controls out of the main workflow unless they help with that task.
 
 Prototype uncertain interactions before production work. Check spacing, alignment, transitions, feedback, and failure states in use. For a library, try the equivalent task as a caller. Include the cost to maintainers when comparing alternatives.
 
-Use `/skill:principle-foundational-thinking` to decide what to build first.
+Use `skill:principle-foundational-thinking` to decide what to build first.

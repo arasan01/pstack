@@ -1,6 +1,6 @@
 ---
 name: maintain-formal-verification-skill
-description: "Check whether a project's formal verification still describes the code after merges, refactors, or other changes that bypassed it. Use for /skill:maintain-formal-verification-skill or questions about a stale model. Distinguish verification drift from product bugs."
+description: "Check whether a project's formal verification still describes the code after merges, refactors, or other changes that bypassed it. Use for skill:maintain-formal-verification-skill or questions about a stale model. Distinguish verification drift from product bugs."
 ---
 
 # Maintain a formal verification skill
@@ -22,9 +22,9 @@ Edit only the verification skill, models, harnesses, and property files. For a r
 
 ## Pass
 
-1. **Find the checks.** Find the named skill or all project skills that verify properties of named code. If none exists, stop and point to `/skill:create-formal-verification-skill`. Collect each property, covered files and functions, bounds, assumptions, tool version, command, and sync commit. If the sync commit is missing, use the last change to the verification files as a search starting point. Disclose the substitution and check the whole mapping. That commit does not establish a prior pass.
+1. **Find the checks.** Find the named skill or all project skills that verify properties of named code. If none exists, stop and point to `skill:create-formal-verification-skill`. Collect each property, covered files and functions, bounds, assumptions, tool version, command, and sync commit. If the sync commit is missing, use the last change to the verification files as a search starting point. Disclose the substitution and check the whole mapping. That commit does not establish a prior pass.
 
-2. **Run the existing check.** Record its result before editing. For TLA+, read every result with `/skill:statechart`. Keep the original configuration for comparison. If the baseline cannot run, record the error separately from any property failure.
+2. **Run the existing check.** Record its result before editing. For TLA+, read every result with `skill:statechart`. Keep the original configuration for comparison. If the baseline cannot run, record the error separately from any property failure.
 
 3. **Read every change to covered code.** Compare the sync revision with the target. Read the intervening changes and commit messages. Include local changes separately. Follow renamed, split, or moved functions and look for new writers to guarded state. If history is unavailable, compare the full current implementation with the verification and report the missing history. Classify each change:
    - **No effect.** The change leaves the modeled behavior intact. Confirm that against the verification, not the commit message alone.

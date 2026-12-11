@@ -1,6 +1,6 @@
 ---
 name: sharpen
-description: "Rewrite a prompt to demand better evidence and a clearer success criterion without adding scope. Use for /skill:sharpen."
+description: "Rewrite a prompt to demand better evidence and a clearer success criterion without adding scope. Use for skill:sharpen."
 ---
 
 Preserve the original goal, audience, constraints, output format, and stopping point. Improve the prompt, not the underlying artifact. A request to investigate stays read-only. A request to draft does not authorize publication.

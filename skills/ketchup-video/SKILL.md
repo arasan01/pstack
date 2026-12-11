@@ -1,11 +1,11 @@
 ---
 name: ketchup-video
-description: "Recap this chat in a short, silent video with subtitles. List decisions and steps waiting on the user below the video. Use for /skill:ketchup-video."
+description: "Recap this chat in a short, silent video with subtitles. List decisions and steps waiting on the user below the video. Use for skill:ketchup-video."
 ---
 
 # Ketchup video
 
-Follow [`/skill:ketchup`](../ketchup/SKILL.md). Start after the last message the user wrote before `/skill:ketchup-video`, even if that message was `/skill:ketchup`. Replace the summary and visuals with a short, silent video with subtitles. If there's no change to show, skip the video and report only what still waits on the user or why there's nothing to recap.
+Follow [`skill:ketchup`](../ketchup/SKILL.md). Start after the last message the user wrote before `skill:ketchup-video`, even if that message was `skill:ketchup`. Replace the summary and visuals with a short, silent video with subtitles. If there's no change to show, skip the video and report only what still waits on the user or why there's nothing to recap.
 
 Give the opening sentence, the embedded video, one line naming any remaining work you can do yourself, then the action items. Use the same option names in the video and reply. If rendering or verification fails, explain the failure in one line and give only the decisions and steps waiting on the user.
 

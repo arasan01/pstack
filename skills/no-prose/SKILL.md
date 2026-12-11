@@ -1,6 +1,6 @@
 ---
 name: no-prose
-description: "Use for /skill:no-prose. Audit agent instructions, replace enforceable rules with checks, and compare runs with and without the remaining text before pruning it."
+description: "Use for skill:no-prose. Audit agent instructions, replace enforceable rules with checks, and compare runs with and without the remaining text before pruning it."
 ---
 
 # No prose

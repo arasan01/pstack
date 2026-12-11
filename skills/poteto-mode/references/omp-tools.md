@@ -4,7 +4,7 @@ This reference outlines native tool usage, subagent delegation, model policy, an
 
 Before changing an OMP integration, read its native specification through `omp://skills.md`, `omp://tools/task.md`, `omp://task-agent-discovery.md`, `omp://models.md` or `omp://extensions.md` as applicable. The current tool schema and effective settings are authoritative. Do not infer a native feature from a pstack instruction or introduce a second role, skill or configuration registry. Inspect `cfg://` only when the operator asks about settings, and do not write settings without authorization.
 
-Use native `skill:<name>` IDs for skill references, `/skill:<name>` for enabled interactive commands, and `skill://<name>` for reads. OMP owns discovery, namespaced collisions, filters and overrides. Relative paths remain appropriate for documents and scripts inside the selected skill, not for selecting another skill.
+Resolve each logical `skill:name` by reading `skill://<name>`. For example, read `skill://architect` for `skill:architect`. Use `/skill:<name>` for enabled interactive commands. OMP owns discovery, namespaced collisions, filters and overrides. Relative paths remain appropriate for documents and scripts inside the selected skill, not for selecting another skill.
 
 ## Native tools
 
@@ -48,6 +48,10 @@ Model selection, reasoning effort, fallback chains, and service tiers are govern
 ## Installed paths
 
 Read `skill://poteto-mode` to obtain the installed `SKILL.md` location. Resolve bundled references and `scripts/` from that skill directory. Examples beginning `skills/poteto-mode/` are package-relative paths, not paths in the target project's working directory. Execute the resolved absolute helper path while keeping the working directory on the target project. Project-local `.omp/skills/` and other explicitly named target-project paths remain project-relative.
+
+## Session pickup
+
+Use the current workspace's authorized `session://` records or the archive when available. For a known OMP transcript directory, `node <scripts>/find-transcript.mjs <transcripts-dir> <opening-prompt-fragment> <workspace>` locates a matching OMP session by its active branch. It does not parse Codex rollouts. For either host's history, follow `skill:recall` and respect workspace and access limits.
 
 ## Drivers and verification
 

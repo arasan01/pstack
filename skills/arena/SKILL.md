@@ -1,6 +1,6 @@
 ---
 name: arena
-description: "Compare independent solutions to the same task and deliver one verified result. Use for /skill:arena, 'arena this', or a design choice where competing approaches would change the outcome. Use swarm for separate assignments."
+description: "Compare independent solutions to the same task and deliver one verified result. Use for skill:arena, 'arena this', or a design choice where competing approaches would change the outcome. Use swarm for separate assignments."
 ---
 
 # Arena

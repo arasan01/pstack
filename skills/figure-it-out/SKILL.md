@@ -1,6 +1,6 @@
 ---
 name: figure-it-out
-description: "Design a checkable workflow for a migration or multi-part task that no existing playbook covers. Execute only the requested work. Use for /skill:figure-it-out or 'figure it out'."
+description: "Design a checkable workflow for a migration or multi-part task that no existing playbook covers. Execute only the requested work. Use for skill:figure-it-out or 'figure it out'."
 ---
 
 # Figure it out

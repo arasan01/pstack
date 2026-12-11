@@ -1,6 +1,6 @@
 ---
 name: technical-writing
-description: "Write or review docs, RFCs, readmes, PR descriptions, and commit messages. Turn internal notes into audience-specific updates, such as customer notices. Use for /skill:technical-writing."
+description: "Write or review docs, RFCs, readmes, PR descriptions, and commit messages. Turn internal notes into audience-specific updates, such as customer notices. Use for skill:technical-writing."
 ---
 
 # Technical writing
@@ -69,8 +69,8 @@ Apply English grammar and punctuation rules to English prose. For other language
 
 ## Voice and repo specifics
 
-- Apply `/skill:unslop` to remove filler and distracting formatting. Keep uncertainty that the evidence warrants.
-- Use `/skill:make-pr-easy-to-review` for PR descriptions. Follow the repository's template and language. Keep the change and verification readable in under a minute. Link only to supporting evidence reviewers can access and you may share. Never paste private logs.
+- Apply `skill:unslop` to remove filler and distracting formatting. Keep uncertainty that the evidence warrants.
+- Use `skill:make-pr-easy-to-review` for PR descriptions. Follow the repository's template and language. Keep the change and verification readable in under a minute. Link only to supporting evidence reviewers can access and you may share. Never paste private logs.
 - Apply the sentence rules to commit messages. Keep required prefixes and trailers. Drafting text does not authorize publishing a PR or changing history.
 - Follow the product's copy guidelines for UI strings.
 - Preserve literal examples and valid syntax. Use tabs for indentation unless the language or project requires spaces. Write real paths. For counts and directory trees, include the command that reproduces them at the documented revision. Refresh them before landing.

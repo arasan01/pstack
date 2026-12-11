@@ -1,11 +1,11 @@
 ---
 name: create-formal-verification-skill
-description: "Create a project-local check for an invariant that tests rarely exercise. Use for /skill:create-formal-verification-skill, requests to model-check a race or prove a property, or high-risk concurrency, retries, state machines, parsers, or unsafe code. Use /skill:maintain-formal-verification-skill for existing checks that may have drifted."
+description: "Create a project-local check for an invariant that tests rarely exercise. Use for skill:create-formal-verification-skill, requests to model-check a race or prove a property, or high-risk concurrency, retries, state machines, parsers, or unsafe code. Use skill:maintain-formal-verification-skill for existing checks that may have drifted."
 ---
 
 # Create a formal verification skill
 
-Verify one property and give the next agent a project-local skill to repeat the check. If the request is only to explain an existing TLA+ model or Lean proof, use `/skill:statechart` without creating a skill.
+Verify one property and give the next agent a project-local skill to repeat the check. If the request is only to explain an existing TLA+ model or Lean proof, use `skill:statechart` without creating a skill.
 
 ## Choose the target from the code
 
@@ -36,7 +36,7 @@ For each check, record the property, covered files and functions, assumptions, b
 
 Give one short rerun command with its working directory, tool version, and prerequisites. Explain how to distinguish an intended change in the promise, a stale model, and a product defect. Advance the sync commit only after confirming the mapping and rerunning the check at that revision.
 
-For TLA+, name the project spec and config. Direct the next agent to `/skill:statechart` for every result. Do not copy its commands, options, or installation paths into the generated skill or scripts. A successful check can produce a report without a full chart.
+For TLA+, name the project spec and config. Direct the next agent to `skill:statechart` for every result. Do not copy its commands, options, or installation paths into the generated skill or scripts. A successful check can produce a report without a full chart.
 
 ## Prove it before you hand off
 
@@ -47,4 +47,4 @@ For TLA+, name the project spec and config. Direct the next agent to `/skill:sta
 
 ## Hand off
 
-Give the property, tool choice, rerun instructions, result, and limits. Describe any counterexample as steps a developer can follow. Distinguish what the checker detected from what you reproduced in the product. Suggest a second target only if you found a close one. Use `/skill:maintain-formal-verification-skill` after changes that bypassed the check.
+Give the property, tool choice, rerun instructions, result, and limits. Describe any counterexample as steps a developer can follow. Distinguish what the checker detected from what you reproduced in the product. Suggest a second target only if you found a close one. Use `skill:maintain-formal-verification-skill` after changes that bypassed the check.

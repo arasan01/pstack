@@ -15,7 +15,7 @@ Finish the study before sketching or starting implementation. A reference study 
 3. Read the implementation. Follow the input through the state change to the visible result. Locate the markup or render function that emits the selected work area, and read the styles that are active in that state and at that width.
 4. Change one fact that affects the decision. Check whether the cue, available action, or result changes as expected. Describe where the pattern would fail. Use the [worked rehearsal example](../human-interface-design/foundations/principles.md#derive-a-workspace-from-a-rehearsal-move) as a model for this reasoning.
 
-If the central operation is missing, follow the [reference selection steps](../human-interface-design/SKILL.md#1-choose-a-working-example-for-the-task). Use a screenshot only for visible details. In a study-only request, report the missing evidence without building the missing operation.
+If the central operation is missing, follow the [reference selection steps](../human-interface-design/design.md#1-choose-a-working-example-for-the-task). Use a screenshot only for visible details. In a study-only request, report the missing evidence without building the missing operation.
 
 ## Research a named product
 
@@ -29,4 +29,4 @@ For a themed example, compare current leading products on the same operation. Pr
 
 For research only, return the findings, sources, and available local captures. Stop without creating a preview, review page, or specification.
 
-For a build, return to [Learn what transfers](../human-interface-design/SKILL.md#learn-what-transfers). Pass the entry point, action, source location, deciding evidence, and limits to the implementer. Put the study in the [HTML review](../interface-design-workflow-review-preview/references/review-entry.md) when the task includes one. Reuse a verified study unless the target, version, or behavior changed.
+For a build, return to [Learn what transfers](../human-interface-design/design.md#learn-what-transfers). Pass the entry point, action, source location, deciding evidence, and limits to the implementer. Put the study in the [HTML review](../interface-design-workflow-review-preview/references/review-entry.md) when the task includes one. Reuse a verified study unless the target, version, or behavior changed.

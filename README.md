@@ -1,6 +1,6 @@
 # arasan01/pstack
 
-Oh My Pi（OMP）で使える、調査・設計・実装・レビューのためのスキル集です。
+Oh My Pi（OMP）、ChatGPT デスクトップアプリの Codex、Codex CLI で使える、調査・設計・実装・レビューのためのスキル集です。
 
 **[poteto-help](skills/poteto-help/SKILL.md)** が、目的に合うスキルや作業の進め方を案内する窓口です。
 

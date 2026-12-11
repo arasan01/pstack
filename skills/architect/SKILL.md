@@ -1,6 +1,6 @@
 ---
 name: architect
-description: "Design the caller interface, state ownership, types, and module boundaries for a proposed change. Use for /skill:architect or an unsettled structural decision. Use how for the current system."
+description: "Design the caller interface, state ownership, types, and module boundaries for a proposed change. Use for skill:architect or an unsettled structural decision. Use how for the current system."
 ---
 
 # Architect
@@ -21,12 +21,12 @@ Reject any design that splits state ownership, makes callers coordinate internal
 
 Keep the sketch as small as the change allows. Show caller usage, the chosen types and boundaries, and the behavior the design guarantees. Briefly explain why you chose the design and rejected the alternatives. Use a module map if the design crosses module boundaries. Use an existing design artifact if one is already authorized.
 
-When delegating, use native `task` policy. Give each candidate the accepted brief and valid grounding. If the assignment calls for files, give each candidate its own artifact destination. Candidates stop at their assigned artifact. If asked only for an explanation, return it without creating a design file. Do not start another architect workflow, arena, or todo list inside an assigned slice.
+When delegating, use the host’s native delegation policy. Give each candidate the accepted brief and valid grounding. If the assignment calls for files, give each candidate its own artifact destination. Candidates stop at their assigned artifact. If asked only for an explanation, return it without creating a design file. Do not start another architect workflow, arena, or todo list inside an assigned slice.
 
 ## Follow the stopping boundary
 
 - **Design or plan only.** Return the requested artifact. Do not implement it or open a PR.
-- **Approval required by the brief or workflow.** Present the decision and wait. For a new UI direction, use the working preview from `/skill:human-interface-design`. A code sketch cannot substitute for visual approval.
+- **Approval required by the brief or workflow.** Present the decision and wait. For a new UI direction, use the working preview from `skill:human-interface-design`. A code sketch cannot substitute for visual approval.
 - **Implementation authorized without a checkpoint.** Proceed with the chosen design.
 
 A design comparison does not replace a required independent correctness review.

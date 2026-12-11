@@ -10,4 +10,4 @@ First rule out options that violate a requirement. If a single viable choice rem
 
 Try two or three alternatives on the same task. For example, compare how two editors recover a draft after a conflict. A screenshot cannot show whether either editor loses an edit.
 
-Stop once the comparison settles the technical question. If the remaining choice depends on user preference, show the working alternatives and the tradeoff. For interface previews and approval, follow `/skill:human-interface-design`.
+Stop once the comparison settles the technical question. If the remaining choice depends on user preference, show the working alternatives and the tradeoff. For interface previews and approval, follow `skill:human-interface-design`.

@@ -14,11 +14,11 @@ Give each candidate a fresh workspace with only its assigned version and the con
 
 Write a natural user prompt per task. Pilot the baseline once. If every answer would pass or every answer would fail, revise the task and freeze the design again before collecting results.
 
-Use `skill:arena` Phase B within OMP's delegation limits. Give each paired run the same prompt. Record the actual model and disclose missing model diversity. If run-to-run variation could reverse the decision, run at least two independent trials per task, model, and version. Report the spread. Treat differences within that spread as inconclusive.
+Use `skill:arena` Phase B within the host's delegation limits. Give each paired run the same prompt. Record the actual model and disclose missing model diversity. If run-to-run variation could reverse the decision, run at least two independent trials per task, model, and version. Report the spread. Treat differences within that spread as inconclusive.
 
 #### Verify what each candidate saw
 
-Read only the authorized runs' OMP transcripts. Record the effective reasoning settings when available. If a pair differs unexpectedly or the settings cannot be verified, report the gap and do not attribute the difference to the prompt alone.
+Read only the authorized runs' available transcripts. Record the effective reasoning settings when available. If a pair differs unexpectedly or the settings cannot be verified, report the gap and do not attribute the difference to the prompt alone.
 
 Distinguish instructions injected at startup from files the candidate opened. Check the resolved skill path and version against the assignment. Look for conflicting instructions when a run stalls or changes scope. Use tool records and the artifact, not self-reports. Flag missing records and access to Git history, other variants, or other runs. Report totals for all assigned runs, including dropouts, before showing results for runs that followed the protocol.
 
