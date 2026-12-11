@@ -21,8 +21,8 @@ Other skills cite these rule numbers. If you remove a rule, leave its number unu
 - **10.** Don't force ideas into threes.
 - **11.** One name per thing. Repeat it.
 - **12.** Use "from X to Y" for an actual range, route, or transition, not an arbitrary pair of examples.
-- **13.** No em dashes, en dashes, or hyphens used as dashes, and no parentheses in their place. Use a period or a comma.
-- **14.** A colon goes before a list or an example, never mid-sentence as a connector.
+- **13.** If an aside interrupts the main point, move it to a separate sentence or cut it.
+- **14.** Replace a colon with a verb when it hides the relationship between two ideas.
 - **15.** Don't bold every proper noun or acronym.
 - **16.** No bold label and colon that restates its line ("**Performance:** Performance improved..."). A bold lead-in that ends in a period and adds new detail is fine.
 - **17.** Sentence case headings.
@@ -39,5 +39,5 @@ Other skills cite these rule numbers. If you remove a rule, leave its number unu
 - **29.** Active voice. Name the actor unless it is unknown or doesn't matter.
 - **30.** Cut empty intensifiers. Give a number only when the evidence supports it. Keep qualifiers that change the claim, such as "approximately" or "locally".
 - **31.** Use the plain word: "use", not "utilize" or "leverage".
-- **32.** No metaphor, aphorism, personified code, or figurative verb where a literal phrase exists.
+- **32.** If a figure of speech obscures who did what, name the actor and the action.
 - **33.** Write complete sentences in prose. Explain unfamiliar abbreviations. Keep concise labels and notation in diagrams, tables, and interfaces.

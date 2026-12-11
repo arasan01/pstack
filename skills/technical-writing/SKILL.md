@@ -1,11 +1,13 @@
 ---
 name: technical-writing
-description: "Write or review docs, RFCs, readmes, PR descriptions, and commit messages. Use for /skill:technical-writing. Apply Diátaxis, Google developer style, STE, and Global English to the reader's task."
+description: "Write or review docs, RFCs, readmes, PR descriptions, and commit messages. Turn internal notes into audience-specific updates, such as customer notices. Use for /skill:technical-writing."
 ---
 
 # Technical writing
 
 Identify what the reader needs to do or decide. For a review, point to the passage that could lead to a wrong action and explain why. For a draft, return the requested text. Writing a procedure does not authorize running it.
+
+When turning internal notes into a message, identify the audience and purpose. Include only what the recipient needs and the sender may share. For an outage notice, explain the affected features, any workaround, and the next update if known. Leave out internal debate and unconfirmed causes.
 
 Check claims against the relevant version of the code, interface, or specification. Distinguish proposed behavior from current behavior and expected results from observed results. Keep conditions, units, negation, and the strength of requirements intact. "Clients may retry reads" does not mean "Retry every request."
 
@@ -31,6 +33,8 @@ Choose one mode per reader task. Split and link unrelated tasks. For a README or
 - **Explanation: understanding and why.** Keep to one topic. Explain decisions, constraints, alternatives, and history. This is the place for a point of view.
 
 ## Write sentences to the reader (Google developer style)
+
+Apply English grammar and punctuation rules to English prose. For other languages, follow the reader's conventions and the publication's style.
 
 - Talk to the reader as "you", in the present tense.
 - Say who does what. Passive is fine only when the actor is unknown or beside the point.

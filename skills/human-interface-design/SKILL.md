@@ -140,7 +140,7 @@ Use depth to show which controls are raised, which layers sit above the work, an
 
 ### Tie motion to state
 
-Move the result with the user's gesture. Animate a change only if it helps the user follow what happened. Do not show completion before the action finishes. Let the next input interrupt the animation without losing selection. Keep the final state readable with reduced motion. See [motion and interruption](visual-design/motion.md).
+Move the result with the user's gesture. Animate a change only if it helps the user follow what happened. Decide what must stay aligned throughout the motion. For example, a marker anchored to a 3D part must follow the same point as the camera turns. Watch the rendered sequence between endpoints. Do not show completion before the action finishes. Let the next input interrupt the animation without losing selection. Keep the final state readable with reduced motion. See [motion and interruption](visual-design/motion.md).
 
 ### Make spatial work operable
 

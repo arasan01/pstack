@@ -4,7 +4,7 @@ Decide whether a change to a skill or prompt improves the work. Skip a full expe
 
 #### Decide what counts before running
 
-1. Record the variants, tasks, models, checks, exclusion rules, and threshold for adoption. Pair each variant with the unchanged baseline on the same task and model.
+1. Record the variants, tasks, models, checks, exclusion rules, and threshold for adoption. Pair each variant with the unchanged baseline on the same task and model. Use the production reasoning settings, including effort, for both runs unless the setting itself is the variable under study.
 2. If the change could trigger on unrelated work, include a task where the skill should stay silent. For several edits, try the smallest useful subset or remove one clause at a time.
 3. Define deterministic checks for observable behavior. Reserve a rubric of three to six criteria for judgments the checks cannot make. Keep both out of the candidate brief.
 
@@ -18,7 +18,9 @@ Use `skill:arena` Phase B within OMP's delegation limits. Give each paired run t
 
 #### Verify what each candidate saw
 
-Read only the authorized runs' OMP transcripts. Distinguish instructions injected at startup from files the candidate opened. Check whether the candidate used the assigned version or read another version, Git history, or another run. Use tool records and the artifact, not self-reports. Flag missing records and leaks. Report totals for all assigned runs, including dropouts, before showing results for runs that followed the protocol.
+Read only the authorized runs' OMP transcripts. Record the effective reasoning settings when available. If a pair differs unexpectedly or the settings cannot be verified, report the gap and do not attribute the difference to the prompt alone.
+
+Distinguish instructions injected at startup from files the candidate opened. Check the resolved skill path and version against the assignment. Look for conflicting instructions when a run stalls or changes scope. Use tool records and the artifact, not self-reports. Flag missing records and access to Git history, other variants, or other runs. Report totals for all assigned runs, including dropouts, before showing results for runs that followed the protocol.
 
 #### Grade the work
 

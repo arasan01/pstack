@@ -13,7 +13,7 @@ Start with the user's goal and the point where they want you to stop. A question
 - For a change, trace the affected behavior, choose the narrowest [playbook](#playbooks), and verify the result through its consumer.
 - When a task crosses workflows, carry forward the agreed outcome, constraints, and evidence. For example, a diagnosis can inform a fix without repeating discovery. Begin the fix only if it was requested.
 
-A helper returns to the step that called it. Do not start the parent workflow again when a helper refers back to this skill.
+Load only the workflow needed for the current decision. When a helper refers back here, resume the calling step. Within native policy, follow the user's explicit scope and output format over a playbook default.
 
 ## Native operations
 
@@ -47,7 +47,7 @@ Load the skills that affect the next decision:
 - Before a change, follow [the grounding steps](#before-choosing-a-change). Use `skill:why` for decision history, and test empirical choices with the [Prototype playbook](playbooks/prototype.md) before asking the user. Ask only for an unresolved product or preference decision the user owns.
 - For interface work, start with `/skill:human-interface-design`. It owns the design principles, reference study, and preview approval. The playbook owns delivery. Pass the same task, evidence, and constraints to each designer and implementer. Resume the calling step rather than starting a second plan.
 - Name the data shape before writing logic. Use `skill:architect` for structural design, `skill:swarm` for independent slices, `skill:arena` for competing candidates, and `skill:interrogate` for contested designs.
-- Use `skill:unslop` for prose, `skill:technical-writing` for docs and PRs, and the [authoring playbook](playbooks/authoring-a-skill.md) for skills. Use `skill:deslop` before committing and `skill:no-comments` before review.
+- Use `skill:unslop` for prose, `skill:technical-writing` for docs, PRs, and messages drafted for others, and the [authoring playbook](playbooks/authoring-a-skill.md) for skills. Use `skill:deslop` before committing and `skill:no-comments` before review.
 - To open a new PR, follow [Opening a PR](playbooks/opening-a-pr.md). To draft or revise the description, guide reviewers, or organize commits, use `/skill:make-pr-easy-to-review`. Writing text does not authorize publishing it, changing history, or starting a review.
 - For a strict structural audit, use `skill:nuclear-code-quality-review`. Its rubric does not replace independent correctness review or authorize repairs.
 - Run `skill:benchmark-checklist` before acting on a measured speedup or regression. Use the project's real verification driver before shipping, and reproduce a bug on the actual surface subject to the [Bug fix playbook](playbooks/bug-fix.md).
@@ -95,7 +95,7 @@ Read each applicable general principle's leaf skill in full. Use **principle-<ti
 
 - **Prove It Works.** After a task, before declaring done. Verify against the real artifact, not a proxy or "it compiles".
 - **Fix Root Causes.** Debugging. Trace each symptom back to the first place the system went wrong and fix it there. A guard is a fix only when the state it handles is legitimate.
-- **Sequence Work into Verifiable Units** (**principle-sequence-verifiable-units**). Multi-step work (sweeps, migrations, runs of similar edits) and how you stack commits and PRs. Break work into small units that each end in a check, verify each before the next, and order delivery so the sequence proves itself.
+- **Sequence Work into Verifiable Units** (**principle-sequence-verifiable-units**). For sweeps, migrations, and stacked changes, identify which results can be checked independently and which depend on earlier work.
 - **Test Behavior, Not Implementation** (**principle-test-behavior-not-implementation**). Writing, changing, or keeping a test. Identify a relevant defect and check that the complete test arrangement detects it. Assert the required result or effect, including absence and fixed values when the contract requires them.
 - **Explain the Number** (**principle-explain-the-number**). Before you measure, and before you trust, report, or act on a number you measured (a speedup, a regression, a throughput, a latency, or an eval result). State what result would change a decision, find what limits it, and rule out that it measured something other than the work you think.
 
@@ -110,7 +110,15 @@ Read each applicable general principle's leaf skill in full. Use **principle-<ti
 
 ## Autonomy
 
-Proceed with reversible work within the accepted brief. Pause before irreversible actions such as force-pushing a shared branch, deploying, deleting data, or sending a customer message. An autonomy request applies only to decisions within its scope. It does not override native policy or authorize unrelated work.
+Proceed with reversible work within the agreed scope. If a method you chose fails, try another permitted way to deliver the same result. Ask before substituting a different result. A screenshot can help diagnose a broken preview, but it cannot replace a requested interactive preview.
+
+Before asking for approval, finish the authorized work that does not depend on the answer. Show what the user can inspect and name the decision that remains. Pause before irreversible actions such as deploying, deleting data, or sending a customer message.
+
+If work remains blocked, say what you tried and what would unblock it. If a skill unexpectedly calls for a pause or conflicts with the request, cite the file you actually loaded and the relevant clause. Distinguish what it requires from your interpretation and from any runtime restriction.
+
+## Progress updates
+
+For longer interactive work, outline the approach briefly. Share findings or changes of direction while the user can still influence the result. During active work, aim for a short update at a natural break about once a minute. Skip unchanged waits and routine tool narration. Continue without waiting for a reply unless a decision is required.
 
 ## Subagents
 

@@ -18,7 +18,7 @@ For a focused fix, exercise the affected path and its neighbors. For a new workf
 | --- | --- | --- |
 | Task and recovery | Complete the task. Make a likely mistake and recover. If interruption matters, return to an unfinished edit and enter the next input without restoring focus yourself. | The target, result, and a related object or destination that must stay unchanged. |
 | Input and access | Use the supported keyboard, pointer, and touch paths. Check names, roles, values, focus, contrast, text scaling, and alternatives to dragging. | The input and state that pass or fail. |
-| Motion | Watch the transition during the task. Try an interruption and reduced motion where relevant. | The action, observed transition, and resulting state. |
+| Motion | Watch the rendered transition. Check alignment and timing mid-movement, then interrupt or reverse it where possible. Try reduced motion where relevant. | What stayed aligned or drifted, how the next input affected motion, and the final state. Start and end images alone cannot establish continuity. |
 | Intended host | Perform the task in the intended host with representative data. Reopen, resize, reconnect, or apply an external update if the task calls for it. If readers use `file://`, open that entry point. | The host version, size, input, result, and conditions you could not verify. |
 | Appearance | For an existing interaction, compare the affected states with the approved screen. For a new direction, use [`skill:interface-design-workflow-review-appearance`](../interface-design-workflow-review-appearance/SKILL.md). | Matched captures and an appearance verdict separate from task and contrast results. |
 
