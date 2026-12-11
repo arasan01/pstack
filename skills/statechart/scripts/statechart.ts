@@ -12,7 +12,7 @@ import { messageOf } from "./run.ts";
 const USAGE = `Usage: statechart SPEC.tla [--config FILE] [--view FILE] [--out DIR]
        statechart FILE.lean THEOREM [--view FILE] [--tactics] [--out DIR]
 
-Checks SPEC.tla with TLC and draws its state graph as Mermaid, or elaborates FILE.lean and
+Checks SPEC.tla with everystate and draws its state graph as Mermaid, or elaborates FILE.lean and
 compiles THEOREM's lemma dependency graph and proof tree to Mermaid flowcharts.
   --config FILE  TLC config (TLA+ only). Default: SPEC.cfg beside the spec.
   --view FILE    A module supplying plain-English labels, titles, and grouping.

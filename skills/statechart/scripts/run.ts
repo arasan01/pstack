@@ -64,11 +64,14 @@ export function* fileLines(file: string) {
   }
 }
 
-const TLC_TOOL =
-  "http:tla2tools[url=https://github.com/tlaplus/tlaplus/releases/download/v1.7.4/tla2tools.jar,checksum=sha256:936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88]@1.7.4";
-const JAVA_TOOL = "java@temurin-25";
+const EVERYSTATE_VERSION = "0.4.8";
+const EVERYSTATE_ASSETS: Record<string, string> = {
+  "darwin-arm64": "795b1bbfd61773ea2bad1a3a33981d2b50dd4dc5059d99b77b96e2794a72f405",
+  "darwin-x64": "10a46d9b3184844bda9c575afe18610411636bc8301f457d1dd468e8dcef7cb5",
+  "linux-arm64": "97b51131db057a8a34858e96e6bf8dbf17af3be4e11142df4f0cfa9efbc61f2a",
+  "linux-x64": "2aaa46766b46a3e37eb42434472c6d3e88c43f4955090db40a4e18dcc968767d",
+};
 export const PINNED_FLAGS = ["-workers", "1", "-fp", "0", "-lncheck", "final"];
-const SANY_ERRORS = /^\*\*\* ?(?:Errors|Abort messages|Parse Error)/m;
 
 type ChildResult = {
   status: number | null;
@@ -183,26 +186,33 @@ const runToFiles = (
     });
   });
 
-async function findTlc(cwd: string) {
-  const { TLA2TOOLS, JAVA } = process.env;
-  if (TLA2TOOLS) return { jar: TLA2TOOLS, java: JAVA || "java" };
+async function findEverystate(cwd: string) {
+  if (process.env.EVERYSTATE) return path.resolve(process.env.EVERYSTATE);
+  const options = { cwd, env: process.env };
+  const installed = await runChild("everystate", ["--version"], options);
+  if (installed.status === 0) return "everystate";
+
+  const platform = `${process.platform}-${process.arch}`;
+  const sha256 = EVERYSTATE_ASSETS[platform];
+  const hint = "Install everystate on PATH or set EVERYSTATE to the executable path.";
+  if (!sha256) throw new Error(`Cannot find everystate. ${hint}`);
+
+  const url = `https://github.com/mattzcarey/everystate/releases/download/v${EVERYSTATE_VERSION}/everystate-${platform}.tar.gz`;
+  const tool = `http:everystate[url=${url},checksum=sha256:${sha256}]@${EVERYSTATE_VERSION}`;
   const mise = (...args: string[]) =>
     runChild("mise", args, { cwd, env: { ...process.env, MISE_CEILING_PATHS: cwd } });
-  const where = () =>
-    Promise.all([mise("where", TLC_TOOL), mise("which", "java", "--tool", JAVA_TOOL)]);
-  let found = await where();
-  if (found.some((r) => r.status !== 0)) {
-    const r = await mise("install", JAVA_TOOL, TLC_TOOL);
-    if (r.status !== 0)
+  let found = await mise("where", tool);
+  if (found.status !== 0 && !found.error) {
+    const result = await mise("install", tool);
+    if (result.status !== 0)
       throw new Error(
-        `Cannot find TLC: mise install failed: ${r.error?.message ?? r.stderr.trim()}\nOr set TLA2TOOLS to the path of tla2tools.jar, and JAVA to a java binary (Java 11 or later).`,
+        `Cannot install everystate: ${result.error?.message ?? result.stderr.trim()}\n${hint}`,
       );
-    found = await where();
+    found = await mise("where", tool);
   }
-  return {
-    jar: path.join(found[0].stdout.trim(), "tla2tools.jar"),
-    java: JAVA || found[1].stdout.trim(),
-  };
+  if (found.status !== 0)
+    throw new Error(`Cannot find everystate: ${found.error?.message ?? found.stderr.trim()}\n${hint}`);
+  return path.join(found.stdout.trim(), "everystate");
 }
 
 const exitClass = (status: number | null) =>
@@ -240,13 +250,6 @@ const stopOf = (r: FileResult): Stop => {
   return { status: r.status, message: firstLines([...plainText(errors)].join("")) };
 };
 
-const sanyErrors = (r: FileResult) => {
-  if (r.error) return undefined;
-  const text = [...plainText(messagesOf(r.output))].join("");
-  const at = text.search(SANY_ERRORS);
-  return at === -1 ? undefined : firstLines(text.slice(at));
-};
-
 const names = (rules: Rule[], kind: Rule["kind"]) => {
   const found: string[] = [];
   for (const rule of rules) if (rule.kind === kind) found.push(rule.name);
@@ -277,58 +280,30 @@ export async function check(specFile: string, configFile: string): Promise<Check
   const folder = path.dirname(path.resolve(specFile));
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "statechart-"));
   try {
-    const tlc = await findTlc(dir);
+    const everystate = await findEverystate(dir);
     const config = (name: string, sections: ConfigSection[], extra: string[]) => {
       fs.writeFileSync(path.join(dir, `${name}.cfg`), configText(sections, extra));
       return [`-metadir`, path.join(dir, `meta-${name}`), "-config", path.join(dir, `${name}.cfg`)];
     };
-    const runJava = (name: string, main: string, args: string[], jvm: string[] = []) => {
-      const tmp = path.join(dir, `tmp-${name}`);
-      fs.mkdirSync(tmp);
-      return runToFiles(
-        tlc.java,
-        [
-          `-Djava.io.tmpdir=${tmp}`,
-          `-DTLA-Library=${folder}`,
-          "-Dfile.encoding=UTF-8",
-          // JDK 17 reads the sun.* properties for its standard streams.
-          "-Dsun.stdout.encoding=UTF-8",
-          "-Dsun.stderr.encoding=UTF-8",
-          "-Dstdout.encoding=UTF-8",
-          "-Dstderr.encoding=UTF-8",
-          ...jvm,
-          "-cp",
-          tlc.jar,
-          main,
-          ...args,
-        ],
-        {
-          cwd: dir,
-          out: path.join(dir, name),
-          env: process.platform === "darwin" ? process.env : { ...process.env, LC_ALL: "C.UTF-8" },
-        },
-      );
-    };
-    const xml = await runJava(
-      "sany",
-      "tla2sany.xml.XMLExporter",
-      ["-o", "-I", folder, path.resolve(specFile)],
-      ["-XX:TieredStopAtLevel=1"],
-    );
+    // The compatibility command splits library paths on both ':' and ';', including drive letters.
+    const library = /[:;]/.test(folder) ? "library" : folder;
+    if (library !== folder) fs.symlinkSync(folder, path.join(dir, library), "junction");
+    const runChecker = (name: string, tool: string, args: string[]) =>
+      runToFiles(everystate, ["java", `-DTLA-Library=${library}`, tool, ...args], {
+        cwd: dir,
+        out: path.join(dir, name),
+        env: process.env,
+      });
+    const xml = await runChecker("sany", "tla2sany.xml.XMLExporter", [
+      "-o",
+      "-I",
+      folder,
+      path.resolve(specFile),
+    ]);
     if (xml.status !== 0) {
-      const errors = xml.error || xml.status === null
-        ? undefined
-        : sanyErrors(
-            await runJava(
-              "sany-errors",
-              "tla2sany.SANY",
-              [path.resolve(specFile)],
-              ["-XX:TieredStopAtLevel=1"],
-            ),
-          );
-      throw new Error(
-        `SANY could not read ${specFile} (exit ${xml.status}):\n${errors ?? tail(xml)}`,
-      );
+      const diagnostic =
+        xml.error?.message ?? firstLines([...plainText(messagesOf(xml.output))].join(""));
+      throw new Error(`SANY could not read ${specFile} (exit ${xml.status}):\n${diagnostic}`);
     }
     const sany = readSany(fs.readFileSync(xml.stdout, "utf8"));
     const module = path.basename(specFile, ".tla");
@@ -359,7 +334,7 @@ export async function check(specFile: string, configFile: string): Promise<Check
         if (properties.length) extra.push(`PROPERTY ${properties.join(" ")}`);
         const bounded = first !== undefined && !states.complete;
         if (bounded) extra.push("CONSTRAINT ChartBound");
-        const r = await runJava(name, "tlc2.TLC", [
+        const r = await runChecker(name, "tlc2.TLC", [
           "-tool",
           ...PINNED_FLAGS,
           ...(names(group, "deadlock").length ? [] : ["-deadlock"]),
@@ -435,7 +410,7 @@ export async function check(specFile: string, configFile: string): Promise<Check
     if (judged.states.distinct <= CHART_STATES) {
       const tag = `chart-${randomBytes(16).toString("hex")}`;
       fs.writeFileSync(path.join(dir, "ChartRun.tla"), chartRun(spec, tag));
-      const drawn = await runJava("ChartRun", "tlc2.TLC", [
+      const drawn = await runChecker("ChartRun", "tlc2.TLC", [
         "-tool",
         ...PINNED_FLAGS,
         "-deadlock",

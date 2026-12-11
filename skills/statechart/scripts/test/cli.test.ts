@@ -20,13 +20,13 @@ function run(
   {
     args = [],
     view = path.join(dir, "view.mjs"),
-    java = path.join(here, "java.ts"),
+    checker = path.join(here, "checker.ts"),
     command = [process.execPath, path.join(here, "../statechart.ts")],
     env = {},
   }: {
     args?: string[];
     view?: string;
-    java?: string;
+    checker?: string;
     command?: string[];
     env?: NodeJS.ProcessEnv;
   } = {},
@@ -50,8 +50,7 @@ function run(
       encoding: "utf8",
       env: {
         ...process.env,
-        JAVA: java,
-        TLA2TOOLS: "tla2tools.jar",
+        EVERYSTATE: checker,
         STATECHART_REPLAY: dir,
         STATECHART_LOG: log,
         ...env,
@@ -253,9 +252,9 @@ function startCommand(
   dir: string,
   parent: string,
   {
-    java = path.join(here, "java.ts"),
+    checker = path.join(here, "checker.ts"),
     tmpdir = fs.mkdtempSync(path.join(os.tmpdir(), "statechart-tmpdir-")),
-  }: { java?: string; tmpdir?: string } = {},
+  }: { checker?: string; tmpdir?: string } = {},
 ) {
   const name = path.basename(dir);
   const view = path.join(dir, "view.mjs");
@@ -271,8 +270,7 @@ function startCommand(
     {
       env: {
         ...process.env,
-        JAVA: java,
-        TLA2TOOLS: "tla2tools.jar",
+        EVERYSTATE: checker,
         STATECHART_REPLAY: dir,
         TMPDIR: tmpdir,
       },
@@ -283,13 +281,13 @@ function startCommand(
 
 async function signalWhile<T extends { dir: string; reached: (parent: string) => boolean }>(
   signal: NodeJS.Signals,
-  setup: (fakes: string) => T & { java?: string },
+  setup: (fakes: string) => T & { checker?: string },
 ) {
   const fakes = fs.mkdtempSync(path.join(os.tmpdir(), "statechart-fakes-"));
   const parent = fs.mkdtempSync(path.join(os.tmpdir(), "statechart-parent-"));
   const tmpdir = fs.mkdtempSync(path.join(os.tmpdir(), "statechart-tmpdir-"));
   const phase = setup(fakes);
-  const child = startCommand(phase.dir, parent, { java: phase.java, tmpdir });
+  const child = startCommand(phase.dir, parent, { checker: phase.checker, tmpdir });
   let stderr = "";
   child.stderr.on("data", (chunk: Buffer) => (stderr += chunk));
   const closed = once(child, "close");
@@ -351,18 +349,18 @@ function gridCase(n: number) {
   return dir;
 }
 
-function sleepyJava(fakes: string) {
-  const java = path.join(fakes, "java.mjs");
-  const pidFile = path.join(fakes, "java.pid");
+function sleepyChecker(fakes: string) {
+  const checker = path.join(fakes, "checker.mjs");
+  const pidFile = path.join(fakes, "checker.pid");
   fs.writeFileSync(
-    java,
+    checker,
     `#!/usr/bin/env node\nimport fs from "node:fs";\n` +
       `process.on("SIGTERM", () => {});\n` +
       `fs.writeFileSync(${JSON.stringify(pidFile)}, String(process.pid));\n` +
       `setTimeout(() => {}, 60_000);\n`,
     { mode: 0o755 },
   );
-  return { java, pidFile };
+  return { checker, pidFile };
 }
 
 test(
@@ -372,8 +370,8 @@ test(
     const fakes = fs.mkdtempSync(path.join(os.tmpdir(), "statechart-fakes-"));
     const parent = fs.mkdtempSync(path.join(os.tmpdir(), "statechart-parent-"));
     const tmpdir = fs.mkdtempSync(path.join(os.tmpdir(), "statechart-tmpdir-"));
-    const { java, pidFile } = sleepyJava(fakes);
-    const child = startCommand(path.join(corpus, "DieHard"), parent, { java, tmpdir });
+    const { checker, pidFile } = sleepyChecker(fakes);
+    const child = startCommand(path.join(corpus, "DieHard"), parent, { checker, tmpdir });
     const exited = once(child, "exit");
     while (!fs.existsSync(pidFile)) await sleep(20);
     child.kill("SIGKILL");
@@ -424,8 +422,8 @@ test(
   async () => {
     const fakes = fs.mkdtempSync(path.join(os.tmpdir(), "statechart-fakes-"));
     const parent = fs.mkdtempSync(path.join(os.tmpdir(), "statechart-parent-"));
-    const { java, pidFile } = sleepyJava(fakes);
-    const child = startCommand(path.join(corpus, "DieHard"), parent, { java });
+    const { checker, pidFile } = sleepyChecker(fakes);
+    const child = startCommand(path.join(corpus, "DieHard"), parent, { checker });
     let stderr = "";
     child.stderr.on("data", (chunk: Buffer) => (stderr += chunk));
     const closed = once(child, "close");
@@ -445,7 +443,7 @@ for (const signal of ["SIGINT", "SIGTERM"] satisfies NodeJS.Signals[]) {
     { timeout: 30_000 },
     async () => {
       const { pidFile } = await signalWhile(signal, (fakes) => {
-        const fake = sleepyJava(fakes);
+        const fake = sleepyChecker(fakes);
         return {
           dir: path.join(corpus, "DieHard"),
           ...fake,
@@ -501,7 +499,7 @@ for (const signal of ["SIGINT", "SIGTERM"] satisfies NodeJS.Signals[]) {
 for (const signal of ["SIGINT", "SIGTERM"] satisfies NodeJS.Signals[]) {
   test(`${signal} while the command reads TLC's last output stops the check and writes nothing`, () => {
     const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "statechart-late-"));
-    const java = path.join(tmp, "java.mjs");
+    const checker = path.join(tmp, "checker.mjs");
     const tmpdir = path.join(tmp, "tmpdir");
     fs.mkdirSync(tmpdir);
     const sendWhileRead = `const fs = require("node:fs");
@@ -513,7 +511,7 @@ fs.open(dot, "w", (error, fd) => {
   fs.closeSync(fd);
 });`;
     fs.writeFileSync(
-      java,
+      checker,
       `#!/usr/bin/env node
 import { spawn, spawnSync } from "node:child_process";
 const args = process.argv.slice(2);
@@ -524,7 +522,7 @@ spawn(process.execPath, ["-e", ${JSON.stringify(sendWhileRead)}, dot, command, $
 `,
       { mode: 0o755 },
     );
-    const r = run(path.join(corpus, "Login"), { java, env: { TMPDIR: tmpdir } });
+    const r = run(path.join(corpus, "Login"), { checker, env: { TMPDIR: tmpdir } });
     assert.equal(r.stderr, `${signal} stopped the check, so the command wrote nothing.\n`);
     assert.equal(r.status, 128 + os.constants.signals[signal]);
     assert.deepEqual(fs.readdirSync(tmpdir), []);
@@ -677,12 +675,12 @@ test("a spec that SANY cannot read stops the command with exit 2", () => {
   assert.deepEqual(r.files, []);
 });
 
-test("a signaled SANY stops without another Java launch", { skip: process.platform === "win32" }, (t) => {
+test("a signaled SANY stops without another checker launch", { skip: process.platform === "win32" }, (t) => {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "statechart-sany-signal-"));
   t.after(() => fs.rmSync(tmp, { recursive: true, force: true }));
-  const java = path.join(tmp, "java");
+  const checker = path.join(tmp, "checker");
   const launches = path.join(tmp, "launches");
-  fs.writeFileSync(java, `#!/bin/sh
+  fs.writeFileSync(checker, `#!/bin/sh
 for arg do
   case "$arg" in
     tla2sany.xml.XMLExporter|tla2sany.SANY)
@@ -693,15 +691,15 @@ for arg do
 done
 exit 2
 `, { mode: 0o755 });
-  const r = run(path.join(corpus, "Login"), { java, env: { LAUNCHES: launches } });
+  const r = run(path.join(corpus, "Login"), { checker, env: { LAUNCHES: launches } });
   t.after(() => fs.rmSync(path.dirname(r.out), { recursive: true, force: true }));
   assert.equal(r.status, 2);
   assert.deepEqual(r.files, []);
   assert.equal(read(launches), "tla2sany.xml.XMLExporter\n");
 });
 
-test("TLC output preserves Unicode with a legacy Java console encoding", { skip: !process.env.TLA2TOOLS }, (t) => {
-  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "statechart-java-encoding-"));
+test("everystate output preserves Unicode under the POSIX locale", { skip: !process.env.EVERYSTATE }, (t) => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "statechart-checker-encoding-"));
   t.after(() => fs.rmSync(tmp, { recursive: true, force: true }));
   const dir = path.join(tmp, "Accent");
   fs.mkdirSync(dir);
@@ -715,11 +713,8 @@ Spec == Init /\\ [][Next]_x
 `);
   fs.writeFileSync(path.join(dir, "Accent.cfg"), "SPECIFICATION Spec\n");
   const r = run(dir, {
-    java: process.env.JAVA || "java",
-    env: {
-      TLA2TOOLS: process.env.TLA2TOOLS,
-      JAVA_TOOL_OPTIONS: "-Dfile.encoding=UTF-8 -Dsun.stdout.encoding=windows-1252 -Dsun.stderr.encoding=windows-1252",
-    },
+    checker: process.env.EVERYSTATE,
+    env: { LC_ALL: "POSIX", LC_CTYPE: "C", LANG: "C" },
   });
   t.after(() => fs.rmSync(path.dirname(r.out), { recursive: true, force: true }));
   assert.equal(r.status, 0, r.stderr);
@@ -757,8 +752,8 @@ test("a drawing run that TLC cannot finish stops the command with exit 2", () =>
   assert.match(r.stderr, /TLC could not check .*Login\.tla \(exit 150\)/);
 });
 
-test("a java that cannot start stops the command with exit 2 on a runtime that emits no close for it", () => {
-  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "statechart-no-java-"));
+test("a checker that cannot start stops the command with exit 2 on a runtime that emits no close for it", () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "statechart-no-checker-"));
   const noClose = path.join(tmp, "no-close.mjs");
   fs.writeFileSync(
     noClose,
@@ -775,17 +770,17 @@ childProcess.spawn = (...args) => {
 syncBuiltinESMExports();
 `,
   );
-  const java = path.join(tmp, "java");
+  const checker = path.join(tmp, "checker");
   const spec = path.join(corpus, "Login", "Login.tla");
   const r = run(path.dirname(spec), {
-    java,
+    checker,
     command: [
       process.execPath,
       `--import=${pathToFileURL(noClose).href}`,
       path.join(here, "../statechart.ts"),
     ],
   });
-  assert.equal(r.stderr, `SANY could not read ${spec} (exit null):\nspawn ${java} ENOENT\n`);
+  assert.equal(r.stderr, `SANY could not read ${spec} (exit null):\nspawn ${checker} ENOENT\n`);
   assert.equal(r.status, 2);
   assert.equal(fs.existsSync(r.out), false);
 });
@@ -918,9 +913,9 @@ test("a view module that throws a plain object with a message prints the message
 });
 
 test("a view that ends the check while TLC runs stops TLC, and the command exits 2 and writes nothing", async () => {
-  const { java, pidFile } = sleepyJava(fs.mkdtempSync(path.join(os.tmpdir(), "statechart-fakes-")));
+  const { checker, pidFile } = sleepyChecker(fs.mkdtempSync(path.join(os.tmpdir(), "statechart-fakes-")));
   const r = run(path.join(corpus, "Login"), {
-    java,
+    checker,
     view: writeView(
       'import fs from "node:fs";\n' +
         `setInterval(() => fs.existsSync(${JSON.stringify(pidFile)}) && process.exit(1), 20);\n` +
@@ -1236,15 +1231,15 @@ for (const [what, make, words] of [
 test("a file that appears in --out while TLC runs is kept, and the command stops with exit 2", () => {
   const out = newPath();
   const mine = path.join(out, "report.md");
-  const java = path.join(path.dirname(out), "java.sh");
+  const checker = path.join(path.dirname(out), "checker.sh");
   fs.writeFileSync(
-    java,
+    checker,
     `#!/bin/sh\nmkdir -p ${JSON.stringify(out)}\n` +
       `[ -e ${JSON.stringify(mine)} ] || echo mine > ${JSON.stringify(mine)}\n` +
-      `exec ${JSON.stringify(path.join(here, "java.ts"))} "$@"\n`,
+      `exec ${JSON.stringify(path.join(here, "checker.ts"))} "$@"\n`,
     { mode: 0o755 },
   );
-  const r = run(path.join(corpus, "Login"), { args: ["--out", out], java });
+  const r = run(path.join(corpus, "Login"), { args: ["--out", out], checker });
   assert.equal(r.status, 2);
   assert.ok(r.stderr.includes(mine), r.stderr);
   assert.equal(read(mine), "mine\n");

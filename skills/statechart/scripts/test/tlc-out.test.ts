@@ -11,7 +11,7 @@ import { readMessages } from "../frontends/messages.ts";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const corpus = path.join(here, "corpus");
-const skip = !process.env.TLA2TOOLS && "set TLA2TOOLS to the path of tla2tools.jar to run TLC";
+const skip = !process.env.EVERYSTATE && "set EVERYSTATE to the path of the everystate executable";
 const read = (file: string) => fs.readFileSync(file, "utf8");
 const maybe = (file: string) => (fs.existsSync(file) ? read(file) : "");
 const plain = (text: string) => [...plainText(readMessages(text))].join("");
@@ -25,8 +25,12 @@ const steady = (text: string) =>
     .replace(/ \([\d,]+ d?s\/min\)/g, "")
     .replace(/ in (?:\d+d \d\dh|\d\dh \d\dmin|\d\dmin \d\ds|\d\ds) at /g, " in _ at ");
 
+// Everystate emits some progress and outdegree lines in only one output mode.
+const comparable = (text: string) =>
+  steady(text).replace(/^(?:Progress\(\d+\) at .*|The average outdegree of the complete state graph is .*)\n/gm, "");
+
 test(
-  "each corpus spec's TLC output reads as plain TLC prints it at -workers 1",
+  "each corpus spec's framed output reads as plain everystate prints it at -workers 1",
   { skip, concurrency: 4 },
   async (t) => {
     await Promise.all(
@@ -50,8 +54,8 @@ test(
             {
               env: {
                 ...process.env,
-                JAVA: path.join(here, "java.ts"),
-                STATECHART_JAVA: process.env.JAVA ?? "java",
+                EVERYSTATE: path.join(here, "checker.ts"),
+                STATECHART_EVERYSTATE: process.env.EVERYSTATE,
                 STATECHART_RECORD: tool,
                 STATECHART_PLAIN: twin,
               },
@@ -68,18 +72,18 @@ test(
             const exit = run.replace(/\.out$/, ".exit");
             assert.equal(maybe(path.join(tool, exit)), maybe(path.join(twin, exit)), exit);
             assert.equal(
-              steady(plain(read(path.join(tool, run)))),
-              steady(read(path.join(twin, run))),
+              comparable(plain(read(path.join(tool, run)))),
+              comparable(read(path.join(twin, run))),
               run,
             );
           }
           assert.equal(
             steady(read(path.join(out, "tlc.out"))),
-            steady(`${read(path.join(twin, "verdict-1.out"))}\n`),
+            steady(`${plain(read(path.join(tool, "verdict-1.out")))}\n`),
           );
           const verdicts = new Set<string>();
           for (const run of runs)
-            if (run.startsWith("verdict-")) verdicts.add(steady(`${read(path.join(twin, run))}\n`));
+            if (run.startsWith("verdict-")) verdicts.add(steady(`${plain(read(path.join(tool, run)))}\n`));
           for (const f of fs.readdirSync(out))
             if (/^tlc-\w+\.out$/.test(f))
               assert.ok(verdicts.has(steady(read(path.join(out, f)))), f);

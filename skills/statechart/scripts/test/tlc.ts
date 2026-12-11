@@ -8,7 +8,7 @@ import { PINNED_FLAGS } from "../run.ts";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const jar = process.env.TLA2TOOLS;
-export const skip = !jar && "set TLA2TOOLS to the path of tla2tools.jar to run TLC";
+export const skip = !jar || !process.env.EVERYSTATE;
 
 const RULES = /^(INVARIANTS?|PROPERTY|PROPERTIES|CHECK_DEADLOCK)$/;
 
