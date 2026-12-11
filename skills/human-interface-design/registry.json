@@ -1063,7 +1063,7 @@
       "type": "registry:item",
       "title": "Registered comparison divider",
       "description": "Reveal either of two aligned drawings by dragging, stepping with arrow keys (0.5%), or jumping to an edge with Home/End. Copy the #registered-reveal-source snippet: mountReveal takes a positioned, sized host and the leading layer's SVG clip rect. Store changes in the host and call render({value}) initially, on change and on resize. For typed values, connect your own numeric field (0–100, step 0.5) to the same state and render path; the divider itself is not a text field. In Map Layers, see mountMapViewport and paintCamera.",
-      "meta": {"source": ["library/spatial/index.html:302-339", "library/spatial/catalog.js:60-68", "designbook/examples/map-layers/full-app/index.html:20-31", "designbook/examples/map-layers/full-app/map-viewport.js:10-48", "designbook/examples/map-layers/full-app/map-viewport.js:97-115"]},
+      "meta": {"source": ["library/spatial/index.html:302-339", "library/spatial/catalog.js:60-68", "designbook/examples/map-layers/full-app/index.html:21-32", "designbook/examples/map-layers/full-app/map-viewport.js:10-48", "designbook/examples/map-layers/full-app/map-viewport.js:101-119"]},
       "files": [
         {"path": "library/spatial/comparison-reveal.css", "type": "registry:file", "target": "studio/library/spatial/comparison-reveal.css"},
         {"path": "library/spatial/comparison-reveal.js", "type": "registry:file", "target": "studio/library/spatial/comparison-reveal.js"}
@@ -1074,7 +1074,7 @@
       "type": "registry:item",
       "title": "Resizable panes",
       "description": "Resize two panes by dragging their separator or focusing it and using arrows, Home and End. Copy the focusable separator and two .hid-pane elements from #panes. Give the host a grid with a track for the separator (see .pane-stage), and use paneSpecimen to bind the pointer, constrain widths and keep the separator's ARIA values in sync. Editor Workspace's makeGroupDivider shows the row and column variants.",
-      "meta": {"source": ["library/workspace/index.html:68-83", "library/workspace/gallery.css:30-33", "library/workspace/gallery.js:30-60", "designbook/examples/editor-workspace/index.html:90", "designbook/examples/editor-workspace/workspace.js:410-451"]},
+      "meta": {"source": ["library/workspace/index.html:68-83", "library/workspace/gallery.css:30-33", "library/workspace/gallery.js:30-60", "designbook/examples/editor-workspace/index.html:91", "designbook/examples/editor-workspace/workspace.js:410-451"]},
       "files": [
         {"path": "library/workspace/panes.css", "type": "registry:file", "target": "studio/library/workspace/panes.css"},
         {"path": "library/workspace/panes.js", "type": "registry:file", "target": "studio/library/workspace/panes.js"}
@@ -1085,7 +1085,7 @@
       "type": "registry:item",
       "title": "Keyboard and button inspection controls",
       "description": "Orbit and change the view without dragging. Pass a labeled canvas and your own view commands and key map to createInspectionView, then use mountControls to put buttons in an adjacent container. Copy the binding under #inspection-controls; Gauge Bench connects #model, #orbit-controls and #display-controls to its camera commands.",
-      "meta": {"source": ["library/spatial/index.html:264-297", "designbook/examples/gauge-bench/experience/index.html:41-49", "designbook/examples/gauge-bench/experience/workbench.js:517-547"]},
+      "meta": {"source": ["library/spatial/index.html:264-297", "designbook/examples/gauge-bench/experience/index.html:42-50", "designbook/examples/gauge-bench/experience/workbench.js:542-572"]},
       "files": [
         {"path": "library/spatial/inspection-view.css", "type": "registry:file", "target": "studio/library/spatial/inspection-view.css"},
         {"path": "library/spatial/inspection-view.js", "type": "registry:file", "target": "studio/library/spatial/inspection-view.js"}
@@ -1371,7 +1371,7 @@
       "type": "registry:item",
       "title": "Photo Editor · Aligned before/after viewer",
       "description": "Clip two aligned versions of the same image at a movable divider without changing their shared pan or zoom.",
-      "meta": {"kind": "component", "example": "image-light", "source": ["designbook/examples/image-light/index.html", "designbook/examples/image-light/studio.js:342", "designbook/examples/image-light/editor.css"], "host": "desktop", "reference": "studio/designbook/examples/image-light/index.html"},
+      "meta": {"kind": "component", "example": "image-light", "source": ["designbook/examples/image-light/index.html", "designbook/examples/image-light/studio.js:381", "designbook/examples/image-light/editor.css"], "host": "desktop", "reference": "studio/designbook/examples/image-light/index.html"},
       "registryDependencies": ["./image-light.json"],
       "files": [
         {"path": "designbook/examples/image-light/editor.css", "type": "registry:file", "target": "studio/designbook/examples/image-light/editor.css"},
@@ -1414,7 +1414,7 @@
       "type": "registry:item",
       "title": "Photo Editor · Workspace navigation",
       "description": "Reuse the existing destination links, workspace switchers, or tabs listed in meta.source. The owning example supplies their data and state.",
-      "meta": {"kind": "component", "example": "image-light", "source": ["designbook/examples/image-light/index.html:115-199", "designbook/examples/image-light/studio.css", "designbook/examples/image-light/studio.js", "designbook/examples/image-light/workspace.js"], "host": "desktop", "reference": "studio/designbook/examples/image-light/index.html"},
+      "meta": {"kind": "component", "example": "image-light", "source": ["designbook/examples/image-light/index.html:116-203", "designbook/examples/image-light/studio.css", "designbook/examples/image-light/studio.js", "designbook/examples/image-light/workspace.js"], "host": "desktop", "reference": "studio/designbook/examples/image-light/index.html"},
       "registryDependencies": ["./image-light.json"],
       "files": [
         {"path": "designbook/examples/image-light/index.html", "type": "registry:file", "target": "studio/designbook/examples/image-light/index.html"},
@@ -1456,7 +1456,7 @@
       "type": "registry:item",
       "title": "Video Editor · Frame-accurate roll trim",
       "description": "Show the last outgoing frame beside the first incoming frame while a roll changes both clip boundaries and preserves timeline duration.",
-      "meta": {"kind": "component", "example": "cut-room", "source": ["designbook/examples/cut-room/index.html", "designbook/examples/cut-room/editor.js:262", "designbook/examples/cut-room/editor.js:663", "designbook/examples/cut-room/edit.css"], "host": "desktop", "reference": "studio/designbook/examples/cut-room/index.html"},
+      "meta": {"kind": "component", "example": "cut-room", "source": ["designbook/examples/cut-room/index.html", "designbook/examples/cut-room/editor.js:284", "designbook/examples/cut-room/editor.js:688", "designbook/examples/cut-room/edit.css"], "host": "desktop", "reference": "studio/designbook/examples/cut-room/index.html"},
       "registryDependencies": ["./cut-room.json"],
       "files": [
         {"path": "designbook/examples/cut-room/edit.css", "type": "registry:file", "target": "studio/designbook/examples/cut-room/edit.css"},
@@ -1500,7 +1500,7 @@
       "type": "registry:item",
       "title": "Video Editor · Workspace navigation",
       "description": "Reuse the existing destination links, workspace switchers, or tabs listed in meta.source. The owning example supplies their data and state.",
-      "meta": {"kind": "component", "example": "cut-room", "source": ["designbook/examples/cut-room/index.html:61-154", "designbook/examples/cut-room/picture-pages.css", "designbook/examples/cut-room/picture-pages.js", "designbook/examples/cut-room/shell.css", "designbook/examples/cut-room/shell.js"], "host": "desktop", "reference": "studio/designbook/examples/cut-room/index.html"},
+      "meta": {"kind": "component", "example": "cut-room", "source": ["designbook/examples/cut-room/index.html:62-155", "designbook/examples/cut-room/picture-pages.css", "designbook/examples/cut-room/picture-pages.js", "designbook/examples/cut-room/shell.css", "designbook/examples/cut-room/shell.js"], "host": "desktop", "reference": "studio/designbook/examples/cut-room/index.html"},
       "registryDependencies": ["./cut-room.json"],
       "files": [
         {"path": "designbook/examples/cut-room/index.html", "type": "registry:file", "target": "studio/designbook/examples/cut-room/index.html"},
@@ -1730,7 +1730,7 @@
       "type": "registry:item",
       "title": "Music Studio · Workspace navigation",
       "description": "Reuse the existing destination links, workspace switchers, or tabs listed in meta.source. The owning example supplies their data and state.",
-      "meta": {"kind": "component", "example": "beat-grid", "source": ["designbook/examples/beat-grid/experience/index.html:73-93"], "host": "desktop", "reference": "studio/designbook/examples/beat-grid/experience/index.html"},
+      "meta": {"kind": "component", "example": "beat-grid", "source": ["designbook/examples/beat-grid/experience/index.html:74-94"], "host": "desktop", "reference": "studio/designbook/examples/beat-grid/experience/index.html"},
       "registryDependencies": ["./beat-grid.json"],
       "files": [
         {"path": "designbook/examples/beat-grid/experience/index.html", "type": "registry:file", "target": "studio/designbook/examples/beat-grid/experience/index.html"}
@@ -1918,7 +1918,7 @@
       "type": "registry:item",
       "title": "CAD Editor · Workspace navigation",
       "description": "Reuse the existing destination links, workspace switchers, or tabs listed in meta.source. The owning example supplies their data and state.",
-      "meta": {"kind": "component", "example": "sketch-plane", "source": ["designbook/examples/sketch-plane/experience/index.html:66-124", "designbook/examples/sketch-plane/experience/workspace.css", "designbook/examples/sketch-plane/experience/workspace.js"], "host": "desktop", "reference": "studio/designbook/examples/sketch-plane/experience/index.html"},
+      "meta": {"kind": "component", "example": "sketch-plane", "source": ["designbook/examples/sketch-plane/experience/index.html:67-125", "designbook/examples/sketch-plane/experience/workspace.css", "designbook/examples/sketch-plane/experience/workspace.js"], "host": "desktop", "reference": "studio/designbook/examples/sketch-plane/experience/index.html"},
       "registryDependencies": ["./sketch-plane.json"],
       "files": [
         {"path": "designbook/examples/sketch-plane/experience/index.html", "type": "registry:file", "target": "studio/designbook/examples/sketch-plane/experience/index.html"},
@@ -1958,7 +1958,7 @@
       "type": "registry:item",
       "title": "Floor Planner · Plan and perspective selection",
       "description": "Reuse 3D ray picking and camera navigation that keep the selected plan object identifiable when viewed from another angle.",
-      "meta": {"kind": "component", "example": "room-plan", "source": ["designbook/examples/room-plan/perspective.js:376", "designbook/examples/room-plan/perspective.css", "designbook/examples/room-plan/project-state.js"], "host": "desktop", "reference": "studio/designbook/examples/room-plan/experience/index.html"},
+      "meta": {"kind": "component", "example": "room-plan", "source": ["designbook/examples/room-plan/perspective.js:391", "designbook/examples/room-plan/perspective.css", "designbook/examples/room-plan/project-state.js"], "host": "desktop", "reference": "studio/designbook/examples/room-plan/experience/index.html"},
       "registryDependencies": ["./room-plan.json"],
       "files": [
         {"path": "designbook/examples/room-plan/experience/index.html", "type": "registry:file", "target": "studio/designbook/examples/room-plan/experience/index.html"},
@@ -1987,7 +1987,7 @@
       "type": "registry:item",
       "title": "Floor Planner · Saved viewpoints and output",
       "description": "Save presentation images or render several stored camera viewpoints without changing the plan geometry.",
-      "meta": {"kind": "component", "example": "room-plan", "source": ["designbook/examples/room-plan/perspective.js:758", "designbook/examples/room-plan/project-actions.js", "designbook/examples/room-plan/experience/index.html"], "host": "desktop", "reference": "studio/designbook/examples/room-plan/experience/index.html"},
+      "meta": {"kind": "component", "example": "room-plan", "source": ["designbook/examples/room-plan/perspective.js:781", "designbook/examples/room-plan/project-actions.js", "designbook/examples/room-plan/experience/index.html"], "host": "desktop", "reference": "studio/designbook/examples/room-plan/experience/index.html"},
       "registryDependencies": ["./room-plan.json"],
       "files": [
         {"path": "designbook/examples/room-plan/experience/index.html", "type": "registry:file", "target": "studio/designbook/examples/room-plan/experience/index.html"},
@@ -2001,7 +2001,7 @@
       "type": "registry:item",
       "title": "Floor Planner · Room Plan menus",
       "description": "Reuse the existing destination links, workspace switchers, or tabs listed in meta.source. The owning example supplies their data and state.",
-      "meta": {"kind": "component", "example": "room-plan", "source": ["designbook/examples/room-plan/experience/index.html:20-20", "designbook/examples/room-plan/studio.css", "designbook/examples/room-plan/studio.js"], "host": "desktop", "reference": "studio/designbook/examples/room-plan/experience/index.html"},
+      "meta": {"kind": "component", "example": "room-plan", "source": ["designbook/examples/room-plan/experience/index.html:21-21", "designbook/examples/room-plan/studio.css", "designbook/examples/room-plan/studio.js"], "host": "desktop", "reference": "studio/designbook/examples/room-plan/experience/index.html"},
       "registryDependencies": ["./room-plan.json"],
       "files": [
         {"path": "designbook/examples/room-plan/experience/index.html", "type": "registry:file", "target": "studio/designbook/examples/room-plan/experience/index.html"},
@@ -2039,7 +2039,7 @@
       "type": "registry:item",
       "title": "3D Game Editor · 3D viewport and ray picking",
       "description": "Pick against rendered geometry and distinguish the selected object from keyboard focus and camera motion.",
-      "meta": {"kind": "component", "example": "scene-tree", "source": ["designbook/examples/scene-tree/experience/viewport.js:587", "designbook/examples/scene-tree/experience/editor.css"], "host": "desktop", "reference": "studio/designbook/examples/scene-tree/workspace-extension/index.html"},
+      "meta": {"kind": "component", "example": "scene-tree", "source": ["designbook/examples/scene-tree/experience/viewport.js:609", "designbook/examples/scene-tree/experience/editor.css"], "host": "desktop", "reference": "studio/designbook/examples/scene-tree/workspace-extension/index.html"},
       "registryDependencies": ["./scene-tree.json"],
       "files": [
         {"path": "designbook/examples/scene-tree/experience/editor.css", "type": "registry:file", "target": "studio/designbook/examples/scene-tree/experience/editor.css"},
@@ -2085,7 +2085,7 @@
       "type": "registry:item",
       "title": "3D Game Editor · Workspace navigation",
       "description": "Reuse the existing destination links, workspace switchers, or tabs listed in meta.source. The owning example supplies their data and state.",
-      "meta": {"kind": "component", "example": "scene-tree", "source": ["designbook/examples/scene-tree/workspace-extension/index.html:30-101"], "host": "desktop", "reference": "studio/designbook/examples/scene-tree/workspace-extension/index.html"},
+      "meta": {"kind": "component", "example": "scene-tree", "source": ["designbook/examples/scene-tree/workspace-extension/index.html:31-102"], "host": "desktop", "reference": "studio/designbook/examples/scene-tree/workspace-extension/index.html"},
       "registryDependencies": ["./scene-tree.json"],
       "files": [
         {"path": "designbook/examples/scene-tree/workspace-extension/index.html", "type": "registry:file", "target": "studio/designbook/examples/scene-tree/workspace-extension/index.html"}
@@ -2237,7 +2237,7 @@
       "type": "registry:item",
       "title": "Document Editor · Workspace navigation",
       "description": "Reuse the existing destination links, workspace switchers, or tabs listed in meta.source. The owning example supplies their data and state.",
-      "meta": {"kind": "component", "example": "margin-notes", "source": ["designbook/examples/margin-notes/experience/index.html:28-154", "designbook/examples/margin-notes/experience/workspace.css", "designbook/examples/margin-notes/experience/workspace.js"], "host": "desktop", "reference": "studio/designbook/examples/margin-notes/experience/index.html"},
+      "meta": {"kind": "component", "example": "margin-notes", "source": ["designbook/examples/margin-notes/experience/index.html:29-155", "designbook/examples/margin-notes/experience/workspace.css", "designbook/examples/margin-notes/experience/workspace.js"], "host": "desktop", "reference": "studio/designbook/examples/margin-notes/experience/index.html"},
       "registryDependencies": ["./margin-notes.json"],
       "files": [
         {"path": "designbook/examples/margin-notes/experience/index.html", "type": "registry:file", "target": "studio/designbook/examples/margin-notes/experience/index.html"},
@@ -2302,7 +2302,7 @@
       "type": "registry:item",
       "title": "Textile Designer · Rectangular array and Properties",
       "description": "Edit row or column counts and pitch independently, then see the same repeat count and span in the drawing and the Properties panel.",
-      "meta": {"kind": "component", "example": "loom-card", "source": ["designbook/examples/loom-card/experience/drafting.js:849", "designbook/examples/loom-card/experience/shell.js:238", "designbook/examples/loom-card/experience/style.css"], "host": "desktop", "reference": "studio/designbook/examples/loom-card/experience/index.html"},
+      "meta": {"kind": "component", "example": "loom-card", "source": ["designbook/examples/loom-card/experience/drafting.js:865", "designbook/examples/loom-card/experience/shell.js:238", "designbook/examples/loom-card/experience/style.css"], "host": "desktop", "reference": "studio/designbook/examples/loom-card/experience/index.html"},
       "registryDependencies": ["./loom-card.json"],
       "files": [
         {"path": "designbook/examples/loom-card/experience/drafting.js", "type": "registry:file", "target": "studio/designbook/examples/loom-card/experience/drafting.js"},
@@ -2316,7 +2316,7 @@
       "type": "registry:item",
       "title": "Textile Designer · Model-space edits",
       "description": "Reuse the drafting interactions for selecting geometry, placing objects, entering dimensions, and recording reversible edits.",
-      "meta": {"kind": "component", "example": "loom-card", "source": ["designbook/examples/loom-card/experience/drafting.js:174", "designbook/examples/loom-card/experience/drafting.js:1357", "designbook/examples/loom-card/experience/documents.js:551"], "host": "desktop", "reference": "studio/designbook/examples/loom-card/experience/index.html"},
+      "meta": {"kind": "component", "example": "loom-card", "source": ["designbook/examples/loom-card/experience/drafting.js:174", "designbook/examples/loom-card/experience/drafting.js:1373", "designbook/examples/loom-card/experience/documents.js:551"], "host": "desktop", "reference": "studio/designbook/examples/loom-card/experience/index.html"},
       "registryDependencies": ["./loom-card.json"],
       "files": [
         {"path": "designbook/examples/loom-card/experience/documents.js", "type": "registry:file", "target": "studio/designbook/examples/loom-card/experience/documents.js"},
@@ -2329,7 +2329,7 @@
       "type": "registry:item",
       "title": "Textile Designer · Drawing library and document state",
       "description": "Switch between local drawings and templates without moving selection, edits, or history to the wrong file.",
-      "meta": {"kind": "component", "example": "loom-card", "source": ["designbook/examples/loom-card/experience/documents.js:471", "designbook/examples/loom-card/experience/library.js", "designbook/examples/loom-card/experience/shell.js:592"], "host": "desktop", "reference": "studio/designbook/examples/loom-card/experience/index.html"},
+      "meta": {"kind": "component", "example": "loom-card", "source": ["designbook/examples/loom-card/experience/documents.js:471", "designbook/examples/loom-card/experience/library.js", "designbook/examples/loom-card/experience/shell.js:598"], "host": "desktop", "reference": "studio/designbook/examples/loom-card/experience/index.html"},
       "registryDependencies": ["./loom-card.json"],
       "files": [
         {"path": "designbook/examples/loom-card/experience/documents.js", "type": "registry:file", "target": "studio/designbook/examples/loom-card/experience/documents.js"},
@@ -2356,7 +2356,7 @@
       "type": "registry:item",
       "title": "Textile Designer · Workspace navigation",
       "description": "Reuse the existing destination links, workspace switchers, or tabs listed in meta.source. The owning example supplies their data and state.",
-      "meta": {"kind": "component", "example": "loom-card", "source": ["designbook/examples/loom-card/experience/index.html:32-101", "designbook/examples/loom-card/experience/shell.js"], "host": "desktop", "reference": "studio/designbook/examples/loom-card/experience/index.html"},
+      "meta": {"kind": "component", "example": "loom-card", "source": ["designbook/examples/loom-card/experience/index.html:33-102", "designbook/examples/loom-card/experience/shell.js"], "host": "desktop", "reference": "studio/designbook/examples/loom-card/experience/index.html"},
       "registryDependencies": ["./loom-card.json"],
       "files": [
         {"path": "designbook/examples/loom-card/experience/index.html", "type": "registry:file", "target": "studio/designbook/examples/loom-card/experience/index.html"},
@@ -2368,7 +2368,7 @@
       "type": "registry:item",
       "title": "Copyfit Editor · Story checkout and check-in",
       "description": "Separate the editable checkout and saved draft from the checked-in revision used for proofs.",
-      "meta": {"kind": "component", "example": "type-proof", "source": ["designbook/examples/type-proof/experience/assignments.js:369", "designbook/examples/type-proof/experience/model.js:93", "designbook/examples/type-proof/experience/assignments.css"], "host": "desktop", "reference": "studio/designbook/examples/type-proof/experience/index.html"},
+      "meta": {"kind": "component", "example": "type-proof", "source": ["designbook/examples/type-proof/experience/assignments.js:370", "designbook/examples/type-proof/experience/model.js:93", "designbook/examples/type-proof/experience/assignments.css"], "host": "desktop", "reference": "studio/designbook/examples/type-proof/experience/index.html"},
       "registryDependencies": ["./type-proof.json"],
       "files": [
         {"path": "designbook/examples/type-proof/experience/assignments.css", "type": "registry:file", "target": "studio/designbook/examples/type-proof/experience/assignments.css"},
@@ -2421,7 +2421,7 @@
       "type": "registry:item",
       "title": "Copyfit Editor · Workspace navigation",
       "description": "Reuse the existing destination links, workspace switchers, or tabs listed in meta.source. The owning example supplies their data and state.",
-      "meta": {"kind": "component", "example": "type-proof", "source": ["designbook/examples/type-proof/experience/app.js", "designbook/examples/type-proof/experience/index.html:32-61", "designbook/examples/type-proof/experience/workspace.css"], "host": "desktop", "reference": "studio/designbook/examples/type-proof/experience/index.html"},
+      "meta": {"kind": "component", "example": "type-proof", "source": ["designbook/examples/type-proof/experience/app.js", "designbook/examples/type-proof/experience/index.html:33-62", "designbook/examples/type-proof/experience/workspace.css"], "host": "desktop", "reference": "studio/designbook/examples/type-proof/experience/index.html"},
       "registryDependencies": ["./type-proof.json"],
       "files": [
         {"path": "designbook/examples/studio/app-appearance.js", "type": "registry:file", "target": "studio/designbook/examples/studio/app-appearance.js"},
@@ -2450,7 +2450,7 @@
       "type": "registry:item",
       "title": "Print Imposition · Fold animation with data",
       "description": "Scrub fold angle and inspect each leaf side while orbit and camera reset change only the view.",
-      "meta": {"kind": "component", "example": "fold-proof", "source": ["designbook/examples/fold-proof/experience/simulation.js:314", "designbook/examples/fold-proof/experience/simulation.css"], "host": "desktop", "reference": "studio/designbook/examples/fold-proof/experience/index.html"},
+      "meta": {"kind": "component", "example": "fold-proof", "source": ["designbook/examples/fold-proof/experience/simulation.js:320", "designbook/examples/fold-proof/experience/simulation.css"], "host": "desktop", "reference": "studio/designbook/examples/fold-proof/experience/index.html"},
       "registryDependencies": ["./fold-proof.json"],
       "files": [
         {"path": "designbook/examples/fold-proof/experience/index.html", "type": "registry:file", "target": "studio/designbook/examples/fold-proof/experience/index.html"},
@@ -2463,7 +2463,7 @@
       "type": "registry:item",
       "title": "Print Imposition · Reader spread comparison",
       "description": "Check which folios face across the binding gutter rather than assuming adjacent press positions are reader spreads.",
-      "meta": {"kind": "component", "example": "fold-proof", "source": ["designbook/examples/fold-proof/experience/simulation.js:359", "designbook/examples/fold-proof/experience/simulation.css"], "host": "desktop", "reference": "studio/designbook/examples/fold-proof/experience/index.html"},
+      "meta": {"kind": "component", "example": "fold-proof", "source": ["designbook/examples/fold-proof/experience/simulation.js:365", "designbook/examples/fold-proof/experience/simulation.css"], "host": "desktop", "reference": "studio/designbook/examples/fold-proof/experience/index.html"},
       "registryDependencies": ["./fold-proof.json"],
       "files": [
         {"path": "designbook/examples/fold-proof/experience/index.html", "type": "registry:file", "target": "studio/designbook/examples/fold-proof/experience/index.html"},
@@ -2489,7 +2489,7 @@
       "type": "registry:item",
       "title": "Print Imposition · Workspace navigation",
       "description": "Reuse the existing destination links, workspace switchers, or tabs listed in meta.source. The owning example supplies their data and state.",
-      "meta": {"kind": "component", "example": "fold-proof", "source": ["designbook/examples/fold-proof/experience/index.html:23-42"], "host": "desktop", "reference": "studio/designbook/examples/fold-proof/experience/index.html"},
+      "meta": {"kind": "component", "example": "fold-proof", "source": ["designbook/examples/fold-proof/experience/index.html:24-43"], "host": "desktop", "reference": "studio/designbook/examples/fold-proof/experience/index.html"},
       "registryDependencies": ["./fold-proof.json"],
       "files": [
         {"path": "designbook/examples/fold-proof/experience/index.html", "type": "registry:file", "target": "studio/designbook/examples/fold-proof/experience/index.html"}
@@ -2541,7 +2541,7 @@
       "type": "registry:item",
       "title": "Pixel Art Editor · Animation timeline and actual-size preview",
       "description": "Edit frames, layers, linked cels, and tags on the timeline while a separate preview can loop at its own zoom.",
-      "meta": {"kind": "component", "example": "sprite-proof", "source": ["designbook/examples/sprite-proof/motion.js:654", "designbook/examples/sprite-proof/motion.js:696", "designbook/examples/sprite-proof/motion.css"], "host": "desktop", "reference": "studio/designbook/examples/sprite-proof/index.html"},
+      "meta": {"kind": "component", "example": "sprite-proof", "source": ["designbook/examples/sprite-proof/motion.js:657", "designbook/examples/sprite-proof/motion.js:699", "designbook/examples/sprite-proof/motion.css"], "host": "desktop", "reference": "studio/designbook/examples/sprite-proof/index.html"},
       "registryDependencies": ["./sprite-proof.json"],
       "files": [
         {"path": "designbook/examples/sprite-proof/index.html", "type": "registry:file", "target": "studio/designbook/examples/sprite-proof/index.html"},
@@ -2569,7 +2569,7 @@
       "type": "registry:item",
       "title": "Pixel Art Editor · Project files and sprite sheets",
       "description": "Open sprite files and export images or a sprite sheet with explicit frame scope and packing options.",
-      "meta": {"kind": "component", "example": "sprite-proof", "source": ["designbook/examples/sprite-proof/files.js:322", "designbook/examples/sprite-proof/files.js:607", "designbook/examples/sprite-proof/formats.js", "designbook/examples/sprite-proof/files.css"], "host": "desktop", "reference": "studio/designbook/examples/sprite-proof/index.html"},
+      "meta": {"kind": "component", "example": "sprite-proof", "source": ["designbook/examples/sprite-proof/files.js:331", "designbook/examples/sprite-proof/files.js:616", "designbook/examples/sprite-proof/formats.js", "designbook/examples/sprite-proof/files.css"], "host": "desktop", "reference": "studio/designbook/examples/sprite-proof/index.html"},
       "registryDependencies": ["./sprite-proof.json"],
       "files": [
         {"path": "designbook/examples/sprite-proof/files.css", "type": "registry:file", "target": "studio/designbook/examples/sprite-proof/files.css"},
@@ -2583,7 +2583,7 @@
       "type": "registry:item",
       "title": "Pixel Art Editor · Workspace navigation",
       "description": "Reuse the existing destination links, workspace switchers, or tabs listed in meta.source. The owning example supplies their data and state.",
-      "meta": {"kind": "component", "example": "sprite-proof", "source": ["designbook/examples/sprite-proof/index.html:23-42", "designbook/examples/sprite-proof/shell.js"], "host": "desktop", "reference": "studio/designbook/examples/sprite-proof/index.html"},
+      "meta": {"kind": "component", "example": "sprite-proof", "source": ["designbook/examples/sprite-proof/index.html:24-43", "designbook/examples/sprite-proof/shell.js"], "host": "desktop", "reference": "studio/designbook/examples/sprite-proof/index.html"},
       "registryDependencies": ["./sprite-proof.json"],
       "files": [
         {"path": "designbook/examples/sprite-proof/index.html", "type": "registry:file", "target": "studio/designbook/examples/sprite-proof/index.html"},
@@ -2660,7 +2660,7 @@
       "type": "registry:item",
       "title": "Animation Editor · Workspace navigation",
       "description": "Reuse the existing destination links, workspace switchers, or tabs listed in meta.source. The owning example supplies their data and state.",
-      "meta": {"kind": "component", "example": "onion-view", "source": ["designbook/examples/onion-view/index.html:21-71", "designbook/examples/onion-view/shell.js", "designbook/examples/onion-view/workspace.css"], "host": "desktop", "reference": "studio/designbook/examples/onion-view/index.html"},
+      "meta": {"kind": "component", "example": "onion-view", "source": ["designbook/examples/onion-view/index.html:22-72", "designbook/examples/onion-view/shell.js", "designbook/examples/onion-view/workspace.css"], "host": "desktop", "reference": "studio/designbook/examples/onion-view/index.html"},
       "registryDependencies": ["./onion-view.json"],
       "files": [
         {"path": "designbook/examples/onion-view/index.html", "type": "registry:file", "target": "studio/designbook/examples/onion-view/index.html"},
@@ -2700,7 +2700,7 @@
       "type": "registry:item",
       "title": "Tile Layout · Start-point adjustment and cut comparison",
       "description": "Compare saved and proposed origins by whole, cut, and critical pieces, with short pieces labeled in context before applying a change.",
-      "meta": {"kind": "component", "example": "tile-course", "source": ["designbook/examples/tile-course/experience/workspace.js:566", "designbook/examples/tile-course/experience/optimize.js:36", "designbook/examples/tile-course/experience/optimize.js:233", "designbook/examples/tile-course/experience/regions.js"], "host": "desktop", "reference": "studio/designbook/examples/tile-course/experience/index.html"},
+      "meta": {"kind": "component", "example": "tile-course", "source": ["designbook/examples/tile-course/experience/workspace.js:568", "designbook/examples/tile-course/experience/optimize.js:36", "designbook/examples/tile-course/experience/optimize.js:233", "designbook/examples/tile-course/experience/regions.js"], "host": "desktop", "reference": "studio/designbook/examples/tile-course/experience/index.html"},
       "registryDependencies": ["./tile-course.json"],
       "files": [
         {"path": "designbook/examples/tile-course/experience/index.html", "type": "registry:file", "target": "studio/designbook/examples/tile-course/experience/index.html"},
@@ -2715,7 +2715,7 @@
       "type": "registry:item",
       "title": "Tile Layout · Finish and detail tools",
       "description": "Change tile finish and local details while keeping the selected floor or wall region in view.",
-      "meta": {"kind": "component", "example": "tile-course", "source": ["designbook/examples/tile-course/experience/finish-tools.js:288", "designbook/examples/tile-course/experience/workspace.js:641", "designbook/examples/tile-course/experience/viewport.js"], "host": "desktop", "reference": "studio/designbook/examples/tile-course/experience/index.html"},
+      "meta": {"kind": "component", "example": "tile-course", "source": ["designbook/examples/tile-course/experience/finish-tools.js:288", "designbook/examples/tile-course/experience/workspace.js:643", "designbook/examples/tile-course/experience/viewport.js"], "host": "desktop", "reference": "studio/designbook/examples/tile-course/experience/index.html"},
       "registryDependencies": ["./tile-course.json"],
       "files": [
         {"path": "designbook/examples/tile-course/experience/finish-tools.js", "type": "registry:file", "target": "studio/designbook/examples/tile-course/experience/finish-tools.js"},
@@ -2744,7 +2744,7 @@
       "type": "registry:item",
       "title": "Tile Layout · Workspace navigation",
       "description": "Reuse the existing destination links, workspace switchers, or tabs listed in meta.source. The owning example supplies their data and state.",
-      "meta": {"kind": "component", "example": "tile-course", "source": ["designbook/examples/tile-course/experience/index.html:40-96", "designbook/examples/tile-course/experience/workspace.css", "designbook/examples/tile-course/experience/workspace.js"], "host": "desktop", "reference": "studio/designbook/examples/tile-course/experience/index.html"},
+      "meta": {"kind": "component", "example": "tile-course", "source": ["designbook/examples/tile-course/experience/index.html:43-99", "designbook/examples/tile-course/experience/workspace.css", "designbook/examples/tile-course/experience/workspace.js"], "host": "desktop", "reference": "studio/designbook/examples/tile-course/experience/index.html"},
       "registryDependencies": ["./tile-course.json"],
       "files": [
         {"path": "designbook/examples/tile-course/experience/index.html", "type": "registry:file", "target": "studio/designbook/examples/tile-course/experience/index.html"},
@@ -2814,7 +2814,7 @@
       "type": "registry:item",
       "title": "App IDE · Workspace navigation",
       "description": "Reuse the existing destination links, workspace switchers, or tabs listed in meta.source. The owning example supplies their data and state.",
-      "meta": {"kind": "component", "example": "project-workspace", "source": ["designbook/examples/project-workspace/index.html:88-120", "designbook/examples/project-workspace/workspace-companions.css", "designbook/examples/project-workspace/workspace-companions.js", "designbook/examples/project-workspace/workspace-conversation.css", "designbook/examples/project-workspace/workspace-conversation.js", "designbook/examples/project-workspace/workspace-delivery.css", "designbook/examples/project-workspace/workspace-delivery.js", "designbook/examples/project-workspace/workspace-entry.css", "designbook/examples/project-workspace/workspace-entry.js", "designbook/examples/project-workspace/workspace-run.css", "designbook/examples/project-workspace/workspace-run.js", "designbook/examples/project-workspace/workspace-source-control.css", "designbook/examples/project-workspace/workspace-source-control.js", "designbook/examples/project-workspace/workspace.css", "designbook/examples/project-workspace/workspace.js"], "host": "desktop", "reference": "studio/designbook/examples/project-workspace/index.html"},
+      "meta": {"kind": "component", "example": "project-workspace", "source": ["designbook/examples/project-workspace/index.html:92-124", "designbook/examples/project-workspace/workspace-companions.css", "designbook/examples/project-workspace/workspace-companions.js", "designbook/examples/project-workspace/workspace-conversation.css", "designbook/examples/project-workspace/workspace-conversation.js", "designbook/examples/project-workspace/workspace-delivery.css", "designbook/examples/project-workspace/workspace-delivery.js", "designbook/examples/project-workspace/workspace-entry.css", "designbook/examples/project-workspace/workspace-entry.js", "designbook/examples/project-workspace/workspace-run.css", "designbook/examples/project-workspace/workspace-run.js", "designbook/examples/project-workspace/workspace-source-control.css", "designbook/examples/project-workspace/workspace-source-control.js", "designbook/examples/project-workspace/workspace.css", "designbook/examples/project-workspace/workspace.js"], "host": "desktop", "reference": "studio/designbook/examples/project-workspace/index.html"},
       "registryDependencies": ["./project-workspace.json"],
       "files": [
         {"path": "designbook/examples/project-workspace/index.html", "type": "registry:file", "target": "studio/designbook/examples/project-workspace/index.html"},
@@ -2864,7 +2864,7 @@
       "type": "registry:item",
       "title": "Streaming Studio · Preview, Program, and transitions",
       "description": "Keep a prepared shot separate from the committed picture until the operator runs a cut, timed transition, or manual transition.",
-      "meta": {"kind": "component", "example": "cue-desk", "source": ["designbook/examples/cue-desk/experience/index.html:25", "designbook/examples/cue-desk/experience/experience.js:138", "designbook/examples/cue-desk/experience/experience.js:303", "designbook/examples/cue-desk/experience/experience.css"], "host": "desktop", "reference": "studio/designbook/examples/cue-desk/experience/index.html"},
+      "meta": {"kind": "component", "example": "cue-desk", "source": ["designbook/examples/cue-desk/experience/index.html:26", "designbook/examples/cue-desk/experience/experience.js:138", "designbook/examples/cue-desk/experience/experience.js:303", "designbook/examples/cue-desk/experience/experience.css"], "host": "desktop", "reference": "studio/designbook/examples/cue-desk/experience/index.html"},
       "registryDependencies": ["./cue-desk.json"],
       "files": [
         {"path": "designbook/examples/cue-desk/experience/experience.css", "type": "registry:file", "target": "studio/designbook/examples/cue-desk/experience/experience.css"},
@@ -2891,7 +2891,7 @@
       "type": "registry:item",
       "title": "Streaming Studio · Program audio mix",
       "description": "Show separate source meters and gain controls, and give the operator explicit control over which audio is heard locally.",
-      "meta": {"kind": "component", "example": "cue-desk", "source": ["designbook/examples/cue-desk/experience/program-audio.js:55", "designbook/examples/cue-desk/experience/experience.js:573", "designbook/examples/cue-desk/experience/experience.css"], "host": "desktop", "reference": "studio/designbook/examples/cue-desk/experience/index.html"},
+      "meta": {"kind": "component", "example": "cue-desk", "source": ["designbook/examples/cue-desk/experience/program-audio.js:55", "designbook/examples/cue-desk/experience/experience.js:583", "designbook/examples/cue-desk/experience/experience.css"], "host": "desktop", "reference": "studio/designbook/examples/cue-desk/experience/index.html"},
       "registryDependencies": ["./cue-desk.json"],
       "files": [
         {"path": "designbook/examples/cue-desk/experience/experience.css", "type": "registry:file", "target": "studio/designbook/examples/cue-desk/experience/experience.css"},
@@ -2918,7 +2918,7 @@
       "type": "registry:item",
       "title": "Streaming Studio · Application menus",
       "description": "Reuse the existing destination links, workspace switchers, or tabs listed in meta.source. The owning example supplies their data and state.",
-      "meta": {"kind": "component", "example": "cue-desk", "source": ["designbook/examples/cue-desk/experience/index.html:21-21"], "host": "desktop", "reference": "studio/designbook/examples/cue-desk/experience/index.html"},
+      "meta": {"kind": "component", "example": "cue-desk", "source": ["designbook/examples/cue-desk/experience/index.html:22-22"], "host": "desktop", "reference": "studio/designbook/examples/cue-desk/experience/index.html"},
       "registryDependencies": ["./cue-desk.json"],
       "files": [
         {"path": "designbook/examples/cue-desk/experience/index.html", "type": "registry:file", "target": "studio/designbook/examples/cue-desk/experience/index.html"}
@@ -2941,7 +2941,7 @@
       "type": "registry:item",
       "title": "Audio Mixer · Mixer strips and destination routing",
       "description": "Place meter, held peak, fader, and mute together, and show what routes change when the selected insert is connected to a destination.",
-      "meta": {"kind": "component", "example": "monitor-mix", "source": ["designbook/examples/monitor-mix/experience/experience-mixer.js:57", "designbook/examples/monitor-mix/experience/experience-mixer.js:238", "designbook/examples/monitor-mix/experience/experience-mixer.css", "designbook/examples/monitor-mix/experience/experience-audio.js:241"], "host": "desktop", "reference": "studio/designbook/examples/monitor-mix/experience/index.html"},
+      "meta": {"kind": "component", "example": "monitor-mix", "source": ["designbook/examples/monitor-mix/experience/experience-mixer.js:57", "designbook/examples/monitor-mix/experience/experience-mixer.js:245", "designbook/examples/monitor-mix/experience/experience-mixer.css", "designbook/examples/monitor-mix/experience/experience-audio.js:241"], "host": "desktop", "reference": "studio/designbook/examples/monitor-mix/experience/index.html"},
       "registryDependencies": ["./monitor-mix.json"],
       "files": [
         {"path": "designbook/examples/monitor-mix/experience/experience-audio.js", "type": "registry:file", "target": "studio/designbook/examples/monitor-mix/experience/experience-audio.js"},
@@ -2981,7 +2981,7 @@
       "type": "registry:item",
       "title": "Audio Mixer · Capture and WAV export",
       "description": "Record input as an arrangement take and render a chosen mix bus to a downloadable WAV without advancing the live transport.",
-      "meta": {"kind": "component", "example": "monitor-mix", "source": ["designbook/examples/monitor-mix/experience/experience-record.js:195", "designbook/examples/monitor-mix/experience/desktop.js:280", "designbook/examples/monitor-mix/experience/desktop.js:491", "designbook/examples/monitor-mix/experience/experience-audio.js:947"], "host": "desktop", "reference": "studio/designbook/examples/monitor-mix/experience/index.html"},
+      "meta": {"kind": "component", "example": "monitor-mix", "source": ["designbook/examples/monitor-mix/experience/experience-record.js:195", "designbook/examples/monitor-mix/experience/desktop.js:281", "designbook/examples/monitor-mix/experience/desktop.js:492", "designbook/examples/monitor-mix/experience/experience-audio.js:947"], "host": "desktop", "reference": "studio/designbook/examples/monitor-mix/experience/index.html"},
       "registryDependencies": ["./monitor-mix.json"],
       "files": [
         {"path": "designbook/examples/monitor-mix/experience/desktop.css", "type": "registry:file", "target": "studio/designbook/examples/monitor-mix/experience/desktop.css"},
@@ -2997,7 +2997,7 @@
       "type": "registry:item",
       "title": "Audio Mixer · Workspace navigation",
       "description": "Reuse the existing destination links, workspace switchers, or tabs listed in meta.source. The owning example supplies their data and state.",
-      "meta": {"kind": "component", "example": "monitor-mix", "source": ["designbook/examples/monitor-mix/experience/index.html:40-77"], "host": "desktop", "reference": "studio/designbook/examples/monitor-mix/experience/index.html"},
+      "meta": {"kind": "component", "example": "monitor-mix", "source": ["designbook/examples/monitor-mix/experience/index.html:41-78"], "host": "desktop", "reference": "studio/designbook/examples/monitor-mix/experience/index.html"},
       "registryDependencies": ["./monitor-mix.json"],
       "files": [
         {"path": "designbook/examples/monitor-mix/experience/index.html", "type": "registry:file", "target": "studio/designbook/examples/monitor-mix/experience/index.html"}
@@ -3406,7 +3406,7 @@
       "type": "registry:item",
       "title": "File Manager · Folder navigation and view continuity",
       "description": "Restore each tab's route and selection when a reader switches among folders, search results, and list, grid, column, or gallery views.",
-      "meta": {"kind": "component", "example": "file-bay", "source": ["designbook/examples/file-bay/full-app/navigation.js:123", "designbook/examples/file-bay/full-app/navigation.js:243", "designbook/examples/file-bay/full-app/navigation.js:301", "designbook/examples/file-bay/full-app/nav.css"], "host": "desktop", "reference": "studio/designbook/examples/file-bay/full-app/index.html"},
+      "meta": {"kind": "component", "example": "file-bay", "source": ["designbook/examples/file-bay/full-app/navigation.js:123", "designbook/examples/file-bay/full-app/navigation.js:245", "designbook/examples/file-bay/full-app/navigation.js:303", "designbook/examples/file-bay/full-app/nav.css"], "host": "desktop", "reference": "studio/designbook/examples/file-bay/full-app/index.html"},
       "registryDependencies": ["./file-bay.json"],
       "files": [
         {"path": "designbook/examples/file-bay/full-app/index.html", "type": "registry:file", "target": "studio/designbook/examples/file-bay/full-app/index.html"},
@@ -3419,7 +3419,7 @@
       "type": "registry:item",
       "title": "File Manager · Preview pane and Quick Look",
       "description": "Let a reader check the selected file's contents and metadata, including audio playback, without leaving the file list.",
-      "meta": {"kind": "component", "example": "file-bay", "source": ["designbook/examples/file-bay/full-app/inspection.js:56", "designbook/examples/file-bay/full-app/inspection.js:225", "designbook/examples/file-bay/full-app/inspection.js:376", "designbook/examples/file-bay/full-app/inspect.css"], "host": "desktop", "reference": "studio/designbook/examples/file-bay/full-app/index.html"},
+      "meta": {"kind": "component", "example": "file-bay", "source": ["designbook/examples/file-bay/full-app/inspection.js:71", "designbook/examples/file-bay/full-app/inspection.js:250", "designbook/examples/file-bay/full-app/inspection.js:401", "designbook/examples/file-bay/full-app/inspect.css"], "host": "desktop", "reference": "studio/designbook/examples/file-bay/full-app/index.html"},
       "registryDependencies": ["./file-bay.json"],
       "files": [
         {"path": "designbook/examples/file-bay/full-app/index.html", "type": "registry:file", "target": "studio/designbook/examples/file-bay/full-app/index.html"},
@@ -3461,7 +3461,7 @@
       "type": "registry:item",
       "title": "File Manager · Workspace navigation",
       "description": "Reuse the existing destination links, workspace switchers, or tabs listed in meta.source. The owning example supplies their data and state.",
-      "meta": {"kind": "component", "example": "file-bay", "source": ["designbook/examples/file-bay/full-app/app.js", "designbook/examples/file-bay/full-app/finder.css", "designbook/examples/file-bay/full-app/index.html:32-77", "designbook/examples/file-bay/full-app/nav.css", "designbook/examples/file-bay/full-app/navigation.js"], "host": "desktop", "reference": "studio/designbook/examples/file-bay/full-app/index.html"},
+      "meta": {"kind": "component", "example": "file-bay", "source": ["designbook/examples/file-bay/full-app/app.js", "designbook/examples/file-bay/full-app/finder.css", "designbook/examples/file-bay/full-app/index.html:33-78", "designbook/examples/file-bay/full-app/nav.css", "designbook/examples/file-bay/full-app/navigation.js"], "host": "desktop", "reference": "studio/designbook/examples/file-bay/full-app/index.html"},
       "registryDependencies": ["./file-bay.json"],
       "files": [
         {"path": "designbook/examples/file-bay/full-app/app.js", "type": "registry:file", "target": "studio/designbook/examples/file-bay/full-app/app.js"},
@@ -3478,7 +3478,7 @@
       "type": "registry:item",
       "title": "Support Inbox · Inbox scope and search",
       "description": "Build a queue that keeps the selected thread aligned with inbox scope, search filters, sort order, and list position.",
-      "meta": {"kind": "component", "example": "service-queue", "source": ["designbook/examples/service-queue/experience/navigation.js:136", "designbook/examples/service-queue/experience/navigation.js:233", "designbook/examples/service-queue/experience/navigation.js:480", "designbook/examples/service-queue/experience/navigation.css"], "host": "desktop", "reference": "studio/designbook/examples/service-queue/experience/index.html"},
+      "meta": {"kind": "component", "example": "service-queue", "source": ["designbook/examples/service-queue/experience/navigation.js:136", "designbook/examples/service-queue/experience/navigation.js:233", "designbook/examples/service-queue/experience/navigation.js:481", "designbook/examples/service-queue/experience/navigation.css"], "host": "desktop", "reference": "studio/designbook/examples/service-queue/experience/index.html"},
       "registryDependencies": ["./service-queue.json"],
       "files": [
         {"path": "designbook/examples/service-queue/experience/index.html", "type": "registry:file", "target": "studio/designbook/examples/service-queue/experience/index.html"},
@@ -3491,7 +3491,7 @@
       "type": "registry:item",
       "title": "Support Inbox · Case owner and disposition",
       "description": "Give assignment and disposition separate controls so transferring responsibility does not implicitly resolve or snooze a case.",
-      "meta": {"kind": "component", "example": "service-queue", "source": ["designbook/examples/service-queue/experience/conversation.js:130", "designbook/examples/service-queue/experience/conversation.js:228", "designbook/examples/service-queue/experience/conversation.js:481", "designbook/examples/service-queue/experience/conversation.css"], "host": "desktop", "reference": "studio/designbook/examples/service-queue/experience/index.html"},
+      "meta": {"kind": "component", "example": "service-queue", "source": ["designbook/examples/service-queue/experience/conversation.js:130", "designbook/examples/service-queue/experience/conversation.js:239", "designbook/examples/service-queue/experience/conversation.js:492", "designbook/examples/service-queue/experience/conversation.css"], "host": "desktop", "reference": "studio/designbook/examples/service-queue/experience/index.html"},
       "registryDependencies": ["./service-queue.json"],
       "files": [
         {"path": "designbook/examples/service-queue/experience/conversation.css", "type": "registry:file", "target": "studio/designbook/examples/service-queue/experience/conversation.css"},
@@ -3504,7 +3504,7 @@
       "type": "registry:item",
       "title": "Support Inbox · Replies, internal comments, and send queue",
       "description": "Separate private notes from customer drafts and keep queued or scheduled sends distinct from outgoing entries already recorded in the thread.",
-      "meta": {"kind": "component", "example": "service-queue", "source": ["designbook/examples/service-queue/experience/conversation.js:146", "designbook/examples/service-queue/experience/conversation.js:246", "designbook/examples/service-queue/experience/conversation.js:541", "designbook/examples/service-queue/experience/conversation.js:585"], "host": "desktop", "reference": "studio/designbook/examples/service-queue/experience/index.html"},
+      "meta": {"kind": "component", "example": "service-queue", "source": ["designbook/examples/service-queue/experience/conversation.js:146", "designbook/examples/service-queue/experience/conversation.js:257", "designbook/examples/service-queue/experience/conversation.js:552", "designbook/examples/service-queue/experience/conversation.js:596"], "host": "desktop", "reference": "studio/designbook/examples/service-queue/experience/index.html"},
       "registryDependencies": ["./service-queue.json"],
       "files": [
         {"path": "designbook/examples/service-queue/experience/conversation.css", "type": "registry:file", "target": "studio/designbook/examples/service-queue/experience/conversation.css"},
@@ -3530,7 +3530,7 @@
       "type": "registry:item",
       "title": "Support Inbox · Workspace navigation",
       "description": "Reuse the existing destination links, workspace switchers, or tabs listed in meta.source. The owning example supplies their data and state.",
-      "meta": {"kind": "component", "example": "service-queue", "source": ["designbook/examples/service-queue/experience/app.js", "designbook/examples/service-queue/experience/index.html:28-35", "designbook/examples/service-queue/experience/navigation.css", "designbook/examples/service-queue/experience/navigation.js", "designbook/examples/service-queue/experience/shell.css"], "host": "desktop", "reference": "studio/designbook/examples/service-queue/experience/index.html"},
+      "meta": {"kind": "component", "example": "service-queue", "source": ["designbook/examples/service-queue/experience/app.js", "designbook/examples/service-queue/experience/index.html:29-36", "designbook/examples/service-queue/experience/navigation.css", "designbook/examples/service-queue/experience/navigation.js", "designbook/examples/service-queue/experience/shell.css"], "host": "desktop", "reference": "studio/designbook/examples/service-queue/experience/index.html"},
       "registryDependencies": ["./service-queue.json"],
       "files": [
         {"path": "designbook/examples/service-queue/experience/app.js", "type": "registry:file", "target": "studio/designbook/examples/service-queue/experience/app.js"},
@@ -3559,7 +3559,7 @@
       "type": "registry:item",
       "title": "Seat Booking · Performance browsing",
       "description": "Carry the selected show and performance into a seat finder after browsing a calendar or opening a show detail.",
-      "meta": {"kind": "component", "example": "seat-plan", "source": ["designbook/examples/seat-plan/experience/performance.js:89", "designbook/examples/seat-plan/experience/performance.js:167", "designbook/examples/seat-plan/experience/performance.js:201", "designbook/examples/seat-plan/experience/performance.css"], "host": "desktop", "reference": "studio/designbook/examples/seat-plan/experience/index.html"},
+      "meta": {"kind": "component", "example": "seat-plan", "source": ["designbook/examples/seat-plan/experience/performance.js:89", "designbook/examples/seat-plan/experience/performance.js:175", "designbook/examples/seat-plan/experience/performance.js:209", "designbook/examples/seat-plan/experience/performance.css"], "host": "desktop", "reference": "studio/designbook/examples/seat-plan/experience/index.html"},
       "registryDependencies": ["./seat-plan.json"],
       "files": [
         {"path": "designbook/examples/seat-plan/experience/index.html", "type": "registry:file", "target": "studio/designbook/examples/seat-plan/experience/index.html"},
@@ -3572,7 +3572,7 @@
       "type": "registry:item",
       "title": "Seat Booking · Seat map, filters, and adjacent groups",
       "description": "Offer plan and list selection for the same seats, filter what can be chosen, and add a proposed adjacent block as a group.",
-      "meta": {"kind": "component", "example": "seat-plan", "source": ["designbook/examples/seat-plan/experience/venue-workspace.js:199", "designbook/examples/seat-plan/experience/venue-workspace.js:276", "designbook/examples/seat-plan/experience/venue-workspace.js:459", "designbook/examples/seat-plan/experience/venue-workspace.css"], "host": "desktop", "reference": "studio/designbook/examples/seat-plan/experience/index.html"},
+      "meta": {"kind": "component", "example": "seat-plan", "source": ["designbook/examples/seat-plan/experience/venue-workspace.js:199", "designbook/examples/seat-plan/experience/venue-workspace.js:280", "designbook/examples/seat-plan/experience/venue-workspace.js:463", "designbook/examples/seat-plan/experience/venue-workspace.css"], "host": "desktop", "reference": "studio/designbook/examples/seat-plan/experience/index.html"},
       "registryDependencies": ["./seat-plan.json"],
       "files": [
         {"path": "designbook/examples/seat-plan/experience/index.html", "type": "registry:file", "target": "studio/designbook/examples/seat-plan/experience/index.html"},
@@ -3585,7 +3585,7 @@
       "type": "registry:item",
       "title": "Seat Booking · Seat-specific stage view",
       "description": "Inspect sightlines from a chosen seat in a shared 3D venue without adding the seat to the order.",
-      "meta": {"kind": "component", "example": "seat-plan", "source": ["designbook/examples/seat-plan/experience/venue-hall.js:187", "designbook/examples/seat-plan/experience/venue-hall.js:199", "designbook/examples/seat-plan/experience/venue-workspace.js:359", "designbook/examples/seat-plan/experience/venue-workspace.js:421"], "host": "desktop", "reference": "studio/designbook/examples/seat-plan/experience/index.html"},
+      "meta": {"kind": "component", "example": "seat-plan", "source": ["designbook/examples/seat-plan/experience/venue-hall.js:196", "designbook/examples/seat-plan/experience/venue-hall.js:208", "designbook/examples/seat-plan/experience/venue-workspace.js:363", "designbook/examples/seat-plan/experience/venue-workspace.js:425"], "host": "desktop", "reference": "studio/designbook/examples/seat-plan/experience/index.html"},
       "registryDependencies": ["./seat-plan.json"],
       "files": [
         {"path": "designbook/examples/seat-plan/experience/index.html", "type": "registry:file", "target": "studio/designbook/examples/seat-plan/experience/index.html"},
@@ -3613,7 +3613,7 @@
       "type": "registry:item",
       "title": "Seat Booking · Workspace navigation",
       "description": "Reuse the existing destination links, workspace switchers, or tabs listed in meta.source. The owning example supplies their data and state.",
-      "meta": {"kind": "component", "example": "seat-plan", "source": ["designbook/examples/seat-plan/experience/app.css", "designbook/examples/seat-plan/experience/app.js", "designbook/examples/seat-plan/experience/index.html:28-28", "designbook/examples/seat-plan/experience/venue-workspace.css", "designbook/examples/seat-plan/experience/venue-workspace.js"], "host": "desktop", "reference": "studio/designbook/examples/seat-plan/experience/index.html"},
+      "meta": {"kind": "component", "example": "seat-plan", "source": ["designbook/examples/seat-plan/experience/app.css", "designbook/examples/seat-plan/experience/app.js", "designbook/examples/seat-plan/experience/index.html:29-29", "designbook/examples/seat-plan/experience/venue-workspace.css", "designbook/examples/seat-plan/experience/venue-workspace.js"], "host": "desktop", "reference": "studio/designbook/examples/seat-plan/experience/index.html"},
       "registryDependencies": ["./seat-plan.json"],
       "files": [
         {"path": "designbook/examples/seat-plan/experience/app.css", "type": "registry:file", "target": "studio/designbook/examples/seat-plan/experience/app.css"},
@@ -3628,7 +3628,7 @@
       "type": "registry:item",
       "title": "Warehouse Picking · Pick, tote handoff, and ship review",
       "description": "Validate bin and SKU scans before accepting quantity, confirm the destination tote, and explain why an incomplete shipment cannot post.",
-      "meta": {"kind": "component", "example": "pick-face", "source": ["designbook/examples/pick-face/experience/pick-ship.js:363", "designbook/examples/pick-face/experience/pick-ship.js:506", "designbook/examples/pick-face/experience/pick-ship.js:640", "designbook/examples/pick-face/experience/pick-ship.css"], "host": "handheld", "reference": "studio/designbook/examples/pick-face/experience/index.html"},
+      "meta": {"kind": "component", "example": "pick-face", "source": ["designbook/examples/pick-face/experience/pick-ship.js:374", "designbook/examples/pick-face/experience/pick-ship.js:517", "designbook/examples/pick-face/experience/pick-ship.js:655", "designbook/examples/pick-face/experience/pick-ship.css"], "host": "handheld", "reference": "studio/designbook/examples/pick-face/experience/index.html"},
       "registryDependencies": ["./pick-face.json"],
       "files": [
         {"path": "designbook/examples/pick-face/experience/index.html", "type": "registry:file", "target": "studio/designbook/examples/pick-face/experience/index.html"},
@@ -3705,7 +3705,7 @@
       "type": "registry:item",
       "title": "Map Viewer · Shared camera and comparison divider",
       "description": "Pan and zoom both map sources in the same coordinate system and reveal one without moving the other out of alignment.",
-      "meta": {"kind": "component", "example": "map-layers", "source": ["designbook/examples/map-layers/full-app/map-viewport.js:69", "designbook/examples/map-layers/full-app/map-viewport.js:116", "designbook/examples/map-layers/full-app/reader.js:138", "designbook/examples/map-layers/full-app/reader.css"], "host": "desktop", "reference": "studio/designbook/examples/map-layers/full-app/index.html"},
+      "meta": {"kind": "component", "example": "map-layers", "source": ["designbook/examples/map-layers/full-app/map-viewport.js:73", "designbook/examples/map-layers/full-app/map-viewport.js:120", "designbook/examples/map-layers/full-app/reader.js:138", "designbook/examples/map-layers/full-app/reader.css"], "host": "desktop", "reference": "studio/designbook/examples/map-layers/full-app/index.html"},
       "registryDependencies": ["./map-layers.json"],
       "files": [
         {"path": "designbook/examples/map-layers/full-app/index.html", "type": "registry:file", "target": "studio/designbook/examples/map-layers/full-app/index.html"},
@@ -3719,7 +3719,7 @@
       "type": "registry:item",
       "title": "Map Viewer · Layer sequence and publication controls",
       "description": "Give the flood map independent visibility and layer order controls and the thematic map a legend rather than a comparison slider.",
-      "meta": {"kind": "component", "example": "map-layers", "source": ["designbook/examples/map-layers/full-app/atlas.js:136", "designbook/examples/map-layers/full-app/reader-controls.js:200", "designbook/examples/map-layers/full-app/reader-controls.js:280", "designbook/examples/map-layers/full-app/reader.js:117"], "host": "desktop", "reference": "studio/designbook/examples/map-layers/full-app/index.html"},
+      "meta": {"kind": "component", "example": "map-layers", "source": ["designbook/examples/map-layers/full-app/atlas.js:137", "designbook/examples/map-layers/full-app/reader-controls.js:200", "designbook/examples/map-layers/full-app/reader-controls.js:280", "designbook/examples/map-layers/full-app/reader.js:117"], "host": "desktop", "reference": "studio/designbook/examples/map-layers/full-app/index.html"},
       "registryDependencies": ["./map-layers.json"],
       "files": [
         {"path": "designbook/examples/map-layers/full-app/atlas.js", "type": "registry:file", "target": "studio/designbook/examples/map-layers/full-app/atlas.js"},
@@ -3748,7 +3748,7 @@
       "type": "registry:item",
       "title": "Map Viewer · Published map reader links",
       "description": "Reuse the existing destination links, workspace switchers, or tabs listed in meta.source. The owning example supplies their data and state.",
-      "meta": {"kind": "component", "example": "map-layers", "source": ["designbook/examples/map-layers/full-app/index.html:22-29", "designbook/examples/map-layers/full-app/index.html:32-42"], "host": "desktop", "reference": "studio/designbook/examples/map-layers/full-app/index.html"},
+      "meta": {"kind": "component", "example": "map-layers", "source": ["designbook/examples/map-layers/full-app/index.html:23-30", "designbook/examples/map-layers/full-app/index.html:33-43"], "host": "desktop", "reference": "studio/designbook/examples/map-layers/full-app/index.html"},
       "registryDependencies": ["./map-layers.json"],
       "files": [
         {"path": "designbook/examples/map-layers/full-app/index.html", "type": "registry:file", "target": "studio/designbook/examples/map-layers/full-app/index.html"}
@@ -3759,7 +3759,7 @@
       "type": "registry:item",
       "title": "Art Inspection · Find and open a condition report",
       "description": "Manage reports in searchable groups, distinguish drafts and archived reports, and validate imports before adding records.",
-      "meta": {"kind": "component", "example": "condition-map", "source": ["designbook/examples/condition-map/experience/collection.js:117", "designbook/examples/condition-map/experience/collection.js:155", "designbook/examples/condition-map/experience/collection.js:400", "designbook/examples/condition-map/experience/collection.css"], "host": "desktop", "reference": "studio/designbook/examples/condition-map/experience/index.html"},
+      "meta": {"kind": "component", "example": "condition-map", "source": ["designbook/examples/condition-map/experience/collection.js:118", "designbook/examples/condition-map/experience/collection.js:156", "designbook/examples/condition-map/experience/collection.js:412", "designbook/examples/condition-map/experience/collection.css"], "host": "desktop", "reference": "studio/designbook/examples/condition-map/experience/index.html"},
       "registryDependencies": ["./condition-map.json"],
       "files": [
         {"path": "designbook/examples/condition-map/experience/collection.css", "type": "registry:file", "target": "studio/designbook/examples/condition-map/experience/collection.css"},
@@ -3772,7 +3772,7 @@
       "type": "registry:item",
       "title": "Art Inspection · Photo annotation and detail evidence",
       "description": "Draw and edit image-relative condition marks without modifying the source image, and attach close-ups to the mark they support.",
-      "meta": {"kind": "component", "example": "condition-map", "source": ["designbook/examples/condition-map/experience/report-images.js:313", "designbook/examples/condition-map/experience/report-images.js:550", "designbook/examples/condition-map/experience/report-images.js:791", "designbook/examples/condition-map/experience/report-images.css"], "host": "desktop", "reference": "studio/designbook/examples/condition-map/experience/index.html"},
+      "meta": {"kind": "component", "example": "condition-map", "source": ["designbook/examples/condition-map/experience/report-images.js:313", "designbook/examples/condition-map/experience/report-images.js:554", "designbook/examples/condition-map/experience/report-images.js:795", "designbook/examples/condition-map/experience/report-images.css"], "host": "desktop", "reference": "studio/designbook/examples/condition-map/experience/index.html"},
       "registryDependencies": ["./condition-map.json"],
       "files": [
         {"path": "designbook/examples/condition-map/experience/index.html", "type": "registry:file", "target": "studio/designbook/examples/condition-map/experience/index.html"},
@@ -3785,7 +3785,7 @@
       "type": "registry:item",
       "title": "Art Inspection · Draft checks and submitted versions",
       "description": "Collect evidence and checks in a draft, then freeze a submitted snapshot so later edits do not change the reviewed version.",
-      "meta": {"kind": "component", "example": "condition-map", "source": ["designbook/examples/condition-map/experience/report.js:141", "designbook/examples/condition-map/experience/report.js:258", "designbook/examples/condition-map/experience/reports-state.js:136", "designbook/examples/condition-map/experience/reports-state.js:164", "designbook/examples/condition-map/experience/report.css"], "host": "desktop", "reference": "studio/designbook/examples/condition-map/experience/index.html"},
+      "meta": {"kind": "component", "example": "condition-map", "source": ["designbook/examples/condition-map/experience/report.js:147", "designbook/examples/condition-map/experience/report.js:264", "designbook/examples/condition-map/experience/reports-state.js:136", "designbook/examples/condition-map/experience/reports-state.js:164", "designbook/examples/condition-map/experience/report.css"], "host": "desktop", "reference": "studio/designbook/examples/condition-map/experience/index.html"},
       "registryDependencies": ["./condition-map.json"],
       "files": [
         {"path": "designbook/examples/condition-map/experience/index.html", "type": "registry:file", "target": "studio/designbook/examples/condition-map/experience/index.html"},
@@ -3968,7 +3968,7 @@
       "type": "registry:item",
       "title": "Accounting · Bank reconciliation worksheet",
       "description": "Import statement rows, review suggested or manual matches, and reconcile against existing records or post cash and transfers.",
-      "meta": {"kind": "component", "example": "cashbook", "source": ["designbook/examples/cashbook/experience/bank.js:224", "designbook/examples/cashbook/experience/bank.js:344", "designbook/examples/cashbook/experience/bank.js:829"], "host": "desktop", "reference": "studio/designbook/examples/cashbook/experience/index.html"},
+      "meta": {"kind": "component", "example": "cashbook", "source": ["designbook/examples/cashbook/experience/bank.js:224", "designbook/examples/cashbook/experience/bank.js:344", "designbook/examples/cashbook/experience/bank.js:843"], "host": "desktop", "reference": "studio/designbook/examples/cashbook/experience/index.html"},
       "registryDependencies": ["./cashbook.json"],
       "files": [
         {"path": "designbook/examples/cashbook/experience/bank.css", "type": "registry:file", "target": "studio/designbook/examples/cashbook/experience/bank.css"},
@@ -4007,7 +4007,7 @@
       "type": "registry:item",
       "title": "Accounting · Bookkeeping dashboard and worklists",
       "description": "Build a dashboard where review counts, overdue balances, and contact records open the corresponding worklists.",
-      "meta": {"kind": "component", "example": "cashbook", "source": ["designbook/examples/cashbook/experience/entry.js:433", "designbook/examples/cashbook/experience/entry.js:539"], "host": "desktop", "reference": "studio/designbook/examples/cashbook/experience/index.html"},
+      "meta": {"kind": "component", "example": "cashbook", "source": ["designbook/examples/cashbook/experience/entry.js:462", "designbook/examples/cashbook/experience/entry.js:568"], "host": "desktop", "reference": "studio/designbook/examples/cashbook/experience/index.html"},
       "registryDependencies": ["./cashbook.json"],
       "files": [
         {"path": "designbook/examples/cashbook/experience/entry.css", "type": "registry:file", "target": "studio/designbook/examples/cashbook/experience/entry.css"},
@@ -4110,7 +4110,7 @@
       "type": "registry:item",
       "title": "Product Analytics · Event report evaluation and visualization",
       "description": "Build filterable insight, funnel, flow, and retention reports whose chart marks link to supporting records.",
-      "meta": {"kind": "component", "example": "cohort-lens", "source": ["designbook/examples/cohort-lens/experience/reports.js:171", "designbook/examples/cohort-lens/experience/reports.js:477", "designbook/examples/cohort-lens/experience/reports.js:731", "designbook/examples/cohort-lens/experience/reports.js:830"], "host": "desktop", "reference": "studio/designbook/examples/cohort-lens/experience/index.html"},
+      "meta": {"kind": "component", "example": "cohort-lens", "source": ["designbook/examples/cohort-lens/experience/reports.js:171", "designbook/examples/cohort-lens/experience/reports.js:477", "designbook/examples/cohort-lens/experience/reports.js:731", "designbook/examples/cohort-lens/experience/reports.js:832"], "host": "desktop", "reference": "studio/designbook/examples/cohort-lens/experience/index.html"},
       "registryDependencies": ["./cohort-lens.json"],
       "files": [
         {"path": "designbook/examples/cohort-lens/experience/index.html", "type": "registry:file", "target": "studio/designbook/examples/cohort-lens/experience/index.html"},
@@ -4162,7 +4162,7 @@
       "type": "registry:item",
       "title": "Product Analytics · Workspace navigation",
       "description": "Reuse the existing destination links, workspace switchers, or tabs listed in meta.source. The owning example supplies their data and state.",
-      "meta": {"kind": "component", "example": "cohort-lens", "source": ["designbook/examples/cohort-lens/experience/app.js", "designbook/examples/cohort-lens/experience/index.html:32-32"], "host": "desktop", "reference": "studio/designbook/examples/cohort-lens/experience/index.html"},
+      "meta": {"kind": "component", "example": "cohort-lens", "source": ["designbook/examples/cohort-lens/experience/app.js", "designbook/examples/cohort-lens/experience/index.html:33-33"], "host": "desktop", "reference": "studio/designbook/examples/cohort-lens/experience/index.html"},
       "registryDependencies": ["./cohort-lens.json"],
       "files": [
         {"path": "designbook/examples/cohort-lens/experience/app.js", "type": "registry:file", "target": "studio/designbook/examples/cohort-lens/experience/app.js"},
@@ -4316,7 +4316,7 @@
       "type": "registry:item",
       "title": "Sheets · Grid selection and cell editing",
       "description": "Support keyboard and pointer selection, in-cell edits, and fill operations that extend a source range.",
-      "meta": {"kind": "component", "example": "cell-book", "source": ["designbook/examples/cell-book/experience/sheet.js:258", "designbook/examples/cell-book/experience/sheet.js:768", "designbook/examples/cell-book/experience/sheet.js:1161"], "host": "desktop", "reference": "studio/designbook/examples/cell-book/experience/index.html"},
+      "meta": {"kind": "component", "example": "cell-book", "source": ["designbook/examples/cell-book/experience/sheet.js:258", "designbook/examples/cell-book/experience/sheet.js:772", "designbook/examples/cell-book/experience/sheet.js:1165"], "host": "desktop", "reference": "studio/designbook/examples/cell-book/experience/index.html"},
       "registryDependencies": ["./cell-book.json"],
       "files": [
         {"path": "designbook/examples/cell-book/experience/index.html", "type": "registry:file", "target": "studio/designbook/examples/cell-book/experience/index.html"},
@@ -4354,7 +4354,7 @@
       "type": "registry:item",
       "title": "Sheets · Workbook intake, save, and export",
       "description": "Open local workbook or CSV inputs, save named workbooks, and export selected workbook content.",
-      "meta": {"kind": "component", "example": "cell-book", "source": ["designbook/examples/cell-book/experience/files.js:379", "designbook/examples/cell-book/experience/files.js:460", "designbook/examples/cell-book/experience/files.js:712"], "host": "desktop", "reference": "studio/designbook/examples/cell-book/experience/index.html"},
+      "meta": {"kind": "component", "example": "cell-book", "source": ["designbook/examples/cell-book/experience/files.js:381", "designbook/examples/cell-book/experience/files.js:462", "designbook/examples/cell-book/experience/files.js:714"], "host": "desktop", "reference": "studio/designbook/examples/cell-book/experience/index.html"},
       "registryDependencies": ["./cell-book.json"],
       "files": [
         {"path": "designbook/examples/cell-book/experience/files.css", "type": "registry:file", "target": "studio/designbook/examples/cell-book/experience/files.css"},
@@ -4367,7 +4367,7 @@
       "type": "registry:item",
       "title": "Sheets · Workspace navigation",
       "description": "Reuse the existing destination links, workspace switchers, or tabs listed in meta.source. The owning example supplies their data and state.",
-      "meta": {"kind": "component", "example": "cell-book", "source": ["designbook/examples/cell-book/experience/index.html:33-43", "designbook/examples/cell-book/experience/studio.js"], "host": "desktop", "reference": "studio/designbook/examples/cell-book/experience/index.html"},
+      "meta": {"kind": "component", "example": "cell-book", "source": ["designbook/examples/cell-book/experience/index.html:34-44", "designbook/examples/cell-book/experience/studio.js"], "host": "desktop", "reference": "studio/designbook/examples/cell-book/experience/index.html"},
       "registryDependencies": ["./cell-book.json"],
       "files": [
         {"path": "designbook/examples/cell-book/experience/index.html", "type": "registry:file", "target": "studio/designbook/examples/cell-book/experience/index.html"},
@@ -4486,7 +4486,7 @@
       "type": "registry:item",
       "title": "Receipt Manager · Business and workspace navigation",
       "description": "Reuse the existing destination links, workspace switchers, or tabs listed in meta.source. The owning example supplies their data and state.",
-      "meta": {"kind": "component", "example": "receipt-library", "source": ["designbook/examples/receipt-library/experience/app.js", "designbook/examples/receipt-library/experience/index.html:27-28", "designbook/examples/receipt-library/experience/shell.css"], "host": "desktop", "reference": "studio/designbook/examples/receipt-library/experience/index.html"},
+      "meta": {"kind": "component", "example": "receipt-library", "source": ["designbook/examples/receipt-library/experience/app.js", "designbook/examples/receipt-library/experience/index.html:28-29", "designbook/examples/receipt-library/experience/shell.css"], "host": "desktop", "reference": "studio/designbook/examples/receipt-library/experience/index.html"},
       "registryDependencies": ["./receipt-library.json"],
       "files": [
         {"path": "designbook/examples/receipt-library/experience/app.js", "type": "registry:file", "target": "studio/designbook/examples/receipt-library/experience/app.js"},
@@ -4578,7 +4578,7 @@
       "type": "registry:item",
       "title": "Rail Planner · Timetable and nearby departures",
       "description": "Choose endpoints and departure options, compare available services, and find departures from nearby stops.",
-      "meta": {"kind": "component", "example": "connection-board", "source": ["designbook/examples/connection-board/full-app/plan.js:94", "designbook/examples/connection-board/full-app/plan.js:170", "designbook/examples/connection-board/full-app/plan.js:223"], "host": "desktop", "reference": "studio/designbook/examples/connection-board/full-app/index.html"},
+      "meta": {"kind": "component", "example": "connection-board", "source": ["designbook/examples/connection-board/full-app/plan.js:94", "designbook/examples/connection-board/full-app/plan.js:170", "designbook/examples/connection-board/full-app/plan.js:240"], "host": "desktop", "reference": "studio/designbook/examples/connection-board/full-app/index.html"},
       "registryDependencies": ["./connection-board.json"],
       "files": [
         {"path": "designbook/examples/connection-board/full-app/index.html", "type": "registry:file", "target": "studio/designbook/examples/connection-board/full-app/index.html"},
@@ -4630,7 +4630,7 @@
       "type": "registry:item",
       "title": "Rail Planner · Main destination navigation",
       "description": "Reuse the existing destination links, workspace switchers, or tabs listed in meta.source. The owning example supplies their data and state.",
-      "meta": {"kind": "component", "example": "connection-board", "source": ["designbook/examples/connection-board/full-app/index.html:22-22", "designbook/examples/connection-board/full-app/shell.css", "designbook/examples/connection-board/full-app/shell.js"], "host": "desktop", "reference": "studio/designbook/examples/connection-board/full-app/index.html"},
+      "meta": {"kind": "component", "example": "connection-board", "source": ["designbook/examples/connection-board/full-app/index.html:23-23", "designbook/examples/connection-board/full-app/shell.css", "designbook/examples/connection-board/full-app/shell.js"], "host": "desktop", "reference": "studio/designbook/examples/connection-board/full-app/index.html"},
       "registryDependencies": ["./connection-board.json"],
       "files": [
         {"path": "designbook/examples/connection-board/full-app/index.html", "type": "registry:file", "target": "studio/designbook/examples/connection-board/full-app/index.html"},
@@ -4695,7 +4695,7 @@
       "type": "registry:item",
       "title": "3D Inspection · CAD view and contact picking",
       "description": "Pick contact sites on an orbitable fixture and use the selected surfaces when defining a measurement.",
-      "meta": {"kind": "component", "example": "gauge-bench", "source": ["designbook/examples/gauge-bench/experience/cad.js:45", "designbook/examples/gauge-bench/experience/cad.js:106", "designbook/examples/gauge-bench/experience/workbench.js:485"], "host": "desktop", "reference": "studio/designbook/examples/gauge-bench/experience/index.html"},
+      "meta": {"kind": "component", "example": "gauge-bench", "source": ["designbook/examples/gauge-bench/experience/cad.js:45", "designbook/examples/gauge-bench/experience/cad.js:112", "designbook/examples/gauge-bench/experience/workbench.js:510"], "host": "desktop", "reference": "studio/designbook/examples/gauge-bench/experience/index.html"},
       "registryDependencies": ["./gauge-bench.json"],
       "files": [
         {"path": "designbook/examples/gauge-bench/experience/cad.js", "type": "registry:file", "target": "studio/designbook/examples/gauge-bench/experience/cad.js"},
@@ -4709,7 +4709,7 @@
       "type": "registry:item",
       "title": "3D Inspection · Feature fitting and routine execution",
       "description": "Run a sequence of probe commands and fit circles, planes, or lines from sampled contacts.",
-      "meta": {"kind": "component", "example": "gauge-bench", "source": ["designbook/examples/gauge-bench/experience/routine.js:45", "designbook/examples/gauge-bench/experience/metrology.js:81", "designbook/examples/gauge-bench/experience/tactile.js:60", "designbook/examples/gauge-bench/experience/workbench.js:457"], "host": "desktop", "reference": "studio/designbook/examples/gauge-bench/experience/index.html"},
+      "meta": {"kind": "component", "example": "gauge-bench", "source": ["designbook/examples/gauge-bench/experience/routine.js:45", "designbook/examples/gauge-bench/experience/metrology.js:81", "designbook/examples/gauge-bench/experience/tactile.js:60", "designbook/examples/gauge-bench/experience/workbench.js:482"], "host": "desktop", "reference": "studio/designbook/examples/gauge-bench/experience/index.html"},
       "registryDependencies": ["./gauge-bench.json"],
       "files": [
         {"path": "designbook/examples/gauge-bench/experience/index.html", "type": "registry:file", "target": "studio/designbook/examples/gauge-bench/experience/index.html"},
@@ -4739,7 +4739,7 @@
       "type": "registry:item",
       "title": "3D Inspection · Inspection delivery",
       "description": "Save an inspection routine and export traceable report rows and raw contact data.",
-      "meta": {"kind": "component", "example": "gauge-bench", "source": ["designbook/examples/gauge-bench/experience/delivery.js:44", "designbook/examples/gauge-bench/experience/delivery.js:54", "designbook/examples/gauge-bench/experience/workbench.js:436"], "host": "desktop", "reference": "studio/designbook/examples/gauge-bench/experience/index.html"},
+      "meta": {"kind": "component", "example": "gauge-bench", "source": ["designbook/examples/gauge-bench/experience/delivery.js:44", "designbook/examples/gauge-bench/experience/delivery.js:54", "designbook/examples/gauge-bench/experience/workbench.js:461"], "host": "desktop", "reference": "studio/designbook/examples/gauge-bench/experience/index.html"},
       "registryDependencies": ["./gauge-bench.json"],
       "files": [
         {"path": "designbook/examples/gauge-bench/experience/delivery.js", "type": "registry:file", "target": "studio/designbook/examples/gauge-bench/experience/delivery.js"},
@@ -4753,7 +4753,7 @@
       "type": "registry:item",
       "title": "3D Inspection · Work-area tabs and menus",
       "description": "Reuse the existing destination links, workspace switchers, or tabs listed in meta.source. The owning example supplies their data and state.",
-      "meta": {"kind": "component", "example": "gauge-bench", "source": ["designbook/examples/gauge-bench/experience/index.html:23-38"], "host": "desktop", "reference": "studio/designbook/examples/gauge-bench/experience/index.html"},
+      "meta": {"kind": "component", "example": "gauge-bench", "source": ["designbook/examples/gauge-bench/experience/index.html:24-39"], "host": "desktop", "reference": "studio/designbook/examples/gauge-bench/experience/index.html"},
       "registryDependencies": ["./gauge-bench.json"],
       "files": [
         {"path": "designbook/examples/gauge-bench/experience/index.html", "type": "registry:file", "target": "studio/designbook/examples/gauge-bench/experience/index.html"}
@@ -4789,7 +4789,7 @@
       "type": "registry:item",
       "title": "Subtitle Editor · Cue editor synchronized with media",
       "description": "Edit cue bounds and text while checking the displayed video frame, waveform, or spectrogram.",
-      "meta": {"kind": "component", "example": "subtitle-fit", "source": ["designbook/examples/subtitle-fit/subtitle.js:177", "designbook/examples/subtitle-fit/subtitle.js:480", "designbook/examples/subtitle-fit/subtitle.js:733", "designbook/examples/subtitle-fit/spectrogram.js:33"], "host": "desktop", "reference": "studio/designbook/examples/subtitle-fit/index.html"},
+      "meta": {"kind": "component", "example": "subtitle-fit", "source": ["designbook/examples/subtitle-fit/subtitle.js:177", "designbook/examples/subtitle-fit/subtitle.js:486", "designbook/examples/subtitle-fit/subtitle.js:739", "designbook/examples/subtitle-fit/spectrogram.js:33"], "host": "desktop", "reference": "studio/designbook/examples/subtitle-fit/index.html"},
       "registryDependencies": ["./subtitle-fit.json"],
       "files": [
         {"path": "designbook/examples/subtitle-fit/index.html", "type": "registry:file", "target": "studio/designbook/examples/subtitle-fit/index.html"},
@@ -4840,7 +4840,7 @@
       "type": "registry:item",
       "title": "Subtitle Editor · Application menu and workspace tabs",
       "description": "Reuse the existing destination links, workspace switchers, or tabs listed in meta.source. The owning example supplies their data and state.",
-      "meta": {"kind": "component", "example": "subtitle-fit", "source": ["designbook/examples/subtitle-fit/index.html:36-36"], "host": "desktop", "reference": "studio/designbook/examples/subtitle-fit/index.html"},
+      "meta": {"kind": "component", "example": "subtitle-fit", "source": ["designbook/examples/subtitle-fit/index.html:37-119"], "host": "desktop", "reference": "studio/designbook/examples/subtitle-fit/index.html"},
       "registryDependencies": ["./subtitle-fit.json"],
       "files": [
         {"path": "designbook/examples/subtitle-fit/index.html", "type": "registry:file", "target": "studio/designbook/examples/subtitle-fit/index.html"}
@@ -4892,7 +4892,7 @@
       "type": "registry:item",
       "title": "Shelf Layout · Store floor and fixture layouts",
       "description": "Arrange fixtures on a sales floor and edit the equipment geometry used by planograms.",
-      "meta": {"kind": "component", "example": "shelf-plan", "source": ["designbook/examples/shelf-plan/experience/stores.js:152", "designbook/examples/shelf-plan/experience/stores.js:278", "designbook/examples/shelf-plan/experience/stores.js:402"], "host": "desktop", "reference": "studio/designbook/examples/shelf-plan/experience/index.html"},
+      "meta": {"kind": "component", "example": "shelf-plan", "source": ["designbook/examples/shelf-plan/experience/stores.js:177", "designbook/examples/shelf-plan/experience/stores.js:303", "designbook/examples/shelf-plan/experience/stores.js:427"], "host": "desktop", "reference": "studio/designbook/examples/shelf-plan/experience/index.html"},
       "registryDependencies": ["./shelf-plan.json"],
       "files": [
         {"path": "designbook/examples/shelf-plan/experience/index.html", "type": "registry:file", "target": "studio/designbook/examples/shelf-plan/experience/index.html"},
@@ -4931,7 +4931,7 @@
       "type": "registry:item",
       "title": "Shelf Layout · Workspace navigation",
       "description": "Reuse the existing destination links, workspace switchers, or tabs listed in meta.source. The owning example supplies their data and state.",
-      "meta": {"kind": "component", "example": "shelf-plan", "source": ["designbook/examples/shelf-plan/experience/app.css", "designbook/examples/shelf-plan/experience/app.js", "designbook/examples/shelf-plan/experience/index.html:30-67"], "host": "desktop", "reference": "studio/designbook/examples/shelf-plan/experience/index.html"},
+      "meta": {"kind": "component", "example": "shelf-plan", "source": ["designbook/examples/shelf-plan/experience/app.css", "designbook/examples/shelf-plan/experience/app.js", "designbook/examples/shelf-plan/experience/index.html:31-68"], "host": "desktop", "reference": "studio/designbook/examples/shelf-plan/experience/index.html"},
       "registryDependencies": ["./shelf-plan.json"],
       "files": [
         {"path": "designbook/examples/shelf-plan/experience/app.css", "type": "registry:file", "target": "studio/designbook/examples/shelf-plan/experience/app.css"},
@@ -5022,7 +5022,7 @@
       "type": "registry:item",
       "title": "Chat App · Conversation timeline and composer",
       "description": "Keep the main conversation and its thread in context while posting messages, attachments, or polls.",
-      "meta": {"kind": "component", "example": "channel-chat", "source": ["designbook/examples/channel-chat/experience/chat.js:200", "designbook/examples/channel-chat/experience/chat.js:245", "designbook/examples/channel-chat/experience/chat.js:481", "designbook/examples/channel-chat/experience/composer-extras.js:115"], "host": "desktop", "reference": "studio/designbook/examples/channel-chat/experience/index.html"},
+      "meta": {"kind": "component", "example": "channel-chat", "source": ["designbook/examples/channel-chat/experience/chat.js:242", "designbook/examples/channel-chat/experience/chat.js:287", "designbook/examples/channel-chat/experience/chat.js:524", "designbook/examples/channel-chat/experience/composer-extras.js:115"], "host": "desktop", "reference": "studio/designbook/examples/channel-chat/experience/index.html"},
       "registryDependencies": ["./channel-chat.json"],
       "files": [
         {"path": "designbook/examples/channel-chat/experience/chat.css", "type": "registry:file", "target": "studio/designbook/examples/channel-chat/experience/chat.css"},
@@ -5037,7 +5037,7 @@
       "type": "registry:item",
       "title": "Chat App · Room switching and message search",
       "description": "Navigate across channels and direct messages, search by room or author, and jump to a result in its original conversation.",
-      "meta": {"kind": "component", "example": "channel-chat", "source": ["designbook/examples/channel-chat/experience/people-search.js:180", "designbook/examples/channel-chat/experience/people-search.js:344", "designbook/examples/channel-chat/experience/chat.js:412"], "host": "desktop", "reference": "studio/designbook/examples/channel-chat/experience/index.html"},
+      "meta": {"kind": "component", "example": "channel-chat", "source": ["designbook/examples/channel-chat/experience/people-search.js:180", "designbook/examples/channel-chat/experience/people-search.js:344", "designbook/examples/channel-chat/experience/chat.js:454"], "host": "desktop", "reference": "studio/designbook/examples/channel-chat/experience/index.html"},
       "registryDependencies": ["./channel-chat.json"],
       "files": [
         {"path": "designbook/examples/channel-chat/experience/chat.css", "type": "registry:file", "target": "studio/designbook/examples/channel-chat/experience/chat.css"},
@@ -5081,7 +5081,7 @@
       "type": "registry:item",
       "title": "Chat App · Workspace navigation",
       "description": "Reuse the existing destination links, workspace switchers, or tabs listed in meta.source. The owning example supplies their data and state.",
-      "meta": {"kind": "component", "example": "channel-chat", "source": ["designbook/examples/channel-chat/experience/index.html:46-67", "designbook/examples/channel-chat/experience/navigation-controls.js", "designbook/examples/channel-chat/experience/studio.js"], "host": "desktop", "reference": "studio/designbook/examples/channel-chat/experience/index.html"},
+      "meta": {"kind": "component", "example": "channel-chat", "source": ["designbook/examples/channel-chat/experience/index.html:47-68", "designbook/examples/channel-chat/experience/navigation-controls.js", "designbook/examples/channel-chat/experience/studio.js"], "host": "desktop", "reference": "studio/designbook/examples/channel-chat/experience/index.html"},
       "registryDependencies": ["./channel-chat.json"],
       "files": [
         {"path": "designbook/examples/channel-chat/experience/index.html", "type": "registry:file", "target": "studio/designbook/examples/channel-chat/experience/index.html"},
@@ -5346,7 +5346,7 @@
       "type": "registry:item",
       "title": "Code Editor · Activity rail, file navigator, and editor tabs",
       "description": "Reuse the existing destination links, workspace switchers, or tabs listed in meta.source. The owning example supplies their data and state.",
-      "meta": {"kind": "component", "example": "editor-workspace", "source": ["designbook/examples/editor-workspace/index.html:64-105", "designbook/examples/editor-workspace/navigation.css", "designbook/examples/editor-workspace/navigation.js", "designbook/examples/editor-workspace/studio.js", "designbook/examples/editor-workspace/workspace.css", "designbook/examples/editor-workspace/workspace.js"], "host": "desktop", "reference": "studio/designbook/examples/editor-workspace/index.html"},
+      "meta": {"kind": "component", "example": "editor-workspace", "source": ["designbook/examples/editor-workspace/index.html:65-106", "designbook/examples/editor-workspace/navigation.css", "designbook/examples/editor-workspace/navigation.js", "designbook/examples/editor-workspace/studio.js", "designbook/examples/editor-workspace/workspace.css", "designbook/examples/editor-workspace/workspace.js"], "host": "desktop", "reference": "studio/designbook/examples/editor-workspace/index.html"},
       "registryDependencies": ["./editor-workspace.json"],
       "files": [
         {"path": "designbook/examples/editor-workspace/index.html", "type": "registry:file", "target": "studio/designbook/examples/editor-workspace/index.html"},

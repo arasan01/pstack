@@ -6,11 +6,11 @@ The shadcn registry is local only. Never publish it, host it as a remote registr
 
 ## Adapt a working area
 
-From the skill directory, search by the operation you want to keep. Pick the item whose [working example](../designbook/catalog.md#choose-a-studio-example-for-a-visual-reference) lets you perform that operation. For example, to edit subtitles against a recording:
+Set `HID` to the absolute path of the directory containing this skill's `SKILL.md`. Run the commands from the target project so `./mockup` stays in the project, outside the installed skill. Search by the operation you want to keep. Pick the item whose [working example](../designbook/catalog.md#choose-a-studio-example-for-a-visual-reference) lets you perform that operation. For example, to edit subtitles against a recording:
 
 ```sh
-node scripts/studio-find.mjs subtitle timing
-node scripts/studio-add.mjs subtitle-fit-cue-editor-synchronized-with-media ./mockup
+node "$HID/scripts/studio-find.mjs" subtitle timing
+node "$HID/scripts/studio-add.mjs" subtitle-fit-cue-editor-synchronized-with-media ./mockup
 ```
 
 Open the printed `file://` URL. Use the window link for a desktop mockup or the standalone entry to inspect the app itself. The installer copies the original work area, dependencies, and local assets. It skips identical files and refuses conflicting files. Use a fresh destination to avoid overwriting edits.
@@ -18,7 +18,7 @@ Open the printed `file://` URL. Use the window link for a desktop mockup or the 
 For the cached shadcn CLI, use the same item and destination with `--shadcn`:
 
 ```sh
-node scripts/studio-add.mjs subtitle-fit-cue-editor-synchronized-with-media ./mockup --shadcn
+node "$HID/scripts/studio-add.mjs" subtitle-fit-cue-editor-synchronized-with-media ./mockup --shadcn
 ```
 
 This uses shadcn 4.24.1 offline. If it is not cached, omit `--shadcn`. Neither path needs a server. Use `interface-studio` instead of the example ID to install the full launcher.
@@ -32,7 +32,7 @@ The manifest uses [shadcn's universal item contract](https://github.com/shadcn-u
 Choose the app-specific stylesheets that define the regions you plan to keep. Use their paths relative to the original entry, not shell or utility CSS. For the Subtitle Editor's cue editor and waveform:
 
 ```sh
-bun scripts/check-work-area.mjs subtitle-fit-cue-editor-synchronized-with-media ./mockup subtitle.css
+bun "$HID/scripts/check-work-area.mjs" subtitle-fit-cue-editor-synchronized-with-media ./mockup subtitle.css
 ```
 
 Run the same command on the installed work area before and after editing. For a block with an outer shell entry, pass `--entry=<installed-html-path>` before the stylesheet paths to select the installed work-area HTML. The check requires the installed entry to still link those original files with matching contents. If it fails, restore the original links and styles instead of selecting a different stylesheet after the edit.

@@ -47,11 +47,11 @@
 /skill:human-interface-design 音声を聞きながら講演の文字起こしを直せるモックアップを作って。Studioの字幕編集の作例から、波形と再生位置と本文が連動する部分を使って。素材ごと ./mockup にコピーし、デスクトップのウィンドウで開けるリンクを返して。本番には触れないで。
 ```
 
-作例の名前が分からなくても、残したい操作を伝えれば選べます。手元で直接試す場合は、[human-interface-design のスキルディレクトリ](../../human-interface-design/library/README.md#adapt-a-working-area)から、英語で操作を検索して、候補のコピーコマンドを実行します。
+作例の名前が分からなくても、残したい操作を伝えれば選べます。手元で直接試す場合は、`HID` に [human-interface-design のスキルディレクトリ](../../human-interface-design/library/README.md#adapt-a-working-area)の絶対パスを設定します。コピー先のプロジェクトに移動してから、英語で操作を検索し、候補のコピーコマンドを実行します。`./mockup` は現在のディレクトリに作られます。
 
 ```sh
-node scripts/studio-find.mjs subtitle timing
-node scripts/studio-add.mjs subtitle-fit ./mockup
+node "$HID/scripts/studio-find.mjs" subtitle timing
+node "$HID/scripts/studio-add.mjs" subtitle-fit ./mockup
 ```
 
 手元の shadcn CLI を使う場合は、2行目の末尾に `--shadcn` を付けます。どちらの方法でも、素材を別にコピーする必要はありません。共有のレジストリへの送信も不要です。

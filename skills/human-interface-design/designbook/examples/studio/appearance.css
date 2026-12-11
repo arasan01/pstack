@@ -31,6 +31,14 @@ html[data-appearance=dark][data-shell=mobile] #desktop {
   background-blend-mode: multiply;
 }
 html[data-appearance=dark][data-shell=desktop] #launcher::before { background: #ffffff18; }
+html[data-appearance=dark][data-shell=desktop] #directory #clear,
+html[data-appearance=dark][data-shell=desktop] .window-status button {
+  color: var(--chrome-ink);
+  background: var(--paper);
+  border-color: var(--line);
+}
+html[data-appearance=dark][data-shell=desktop] #directory #clear:hover,
+html[data-appearance=dark][data-shell=desktop] .window-status button:hover { background: var(--press); }
 html[data-appearance=dark][data-shell=mobile] #mobile-filter summary { color: var(--chrome-focus); }
 html[data-appearance=dark][data-shell=mobile] :is(#mobile-home, #mobile-running, #mobile-nav, .titlebar, .window-status) { color-scheme: dark; }
 html[data-appearance=dark][data-shell=mobile] #desktop[data-running-preview] {
@@ -56,7 +64,7 @@ html[data-appearance=dark][data-shell] #directory input { background: #070d1d75;
 html[data-appearance=dark][data-shell] #directory input:focus-visible { background: #0f1427; }
 html[data-appearance=dark][data-shell] #home-dock { background: #161b30; }
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  @media not (prefers-reduced-transparency: reduce) {
+  @media (not (prefers-reduced-transparency: reduce)) and (not (prefers-contrast: more)) {
     html[data-appearance=dark][data-shell] .desk-bar { --shelf-face: #10152596; }
     html[data-appearance=dark][data-shell] #directory { background: linear-gradient(130deg,#21283aca,#0f1425bd); }
     html[data-appearance=dark][data-shell] #home-dock { background: #11182e63; }
