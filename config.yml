@@ -1,16 +1,47 @@
 modelRoles:
-  default: openai-codex/gpt-6.2-sol:high
-  smol: openai-codex/gpt-6.1-terra:medium
-  slow: openai-codex/gpt-6.2-sol:max
-  ultra: openai-codex/gpt-6.3-astra:high
-  vision: openai-codex/gpt-6.2-sol:low
+  default: openai-codex/gpt-6.3-astra:medium
+  smol: openai-codex/gpt-6.3-astra:low
+  slow: openai-codex/gpt-6.3-astra:high
+  ultra: openai-codex/gpt-6.3-astra:xhigh
+  vision: openai-codex/gpt-6.3-astra:medium
   plan: openai-codex/gpt-6.3-astra:high
-  commit: openai-codex/gpt-6.2-sol:low
+  commit: openai-codex/gpt-6.3-astra:low
   tiny: openai-codex/gpt-6-luna:high
-  memory: openai-codex/gpt-6.2-sol:low
-  task: openai-codex/gpt-6.2-sol:medium
+  memory: openai-codex/gpt-6.3-astra:low
+  task: openai-codex/gpt-6.3-astra:medium
   advisor: openai-codex/gpt-6-luna:medium
   judge: openai-codex/gpt-6-luna:low
+modelPresets:
+  normal:
+    modelRoles:
+      default: openai-codex/gpt-6.2-sol:high
+      smol: openai-codex/gpt-6.1-terra:medium
+      slow: openai-codex/gpt-6.2-sol:max
+      task: openai-codex/gpt-6.2-sol:medium
+      ultra: openai-codex/gpt-6.3-astra:high
+      plan: openai-codex/gpt-6.3-astra:high
+      vision: openai-codex/gpt-6.2-sol:medium
+      commit: openai-codex/gpt-6.2-sol:low
+      memory: openai-codex/gpt-6.2-sol:low
+      tiny: openai-codex/gpt-6-luna:high
+      advisor: openai-codex/gpt-6-luna:medium
+      judge: openai-codex/gpt-6-luna:low
+    defaultThinkingLevel: auto
+  ultra:
+    modelRoles:
+      default: openai-codex/gpt-6.3-astra:medium
+      smol: openai-codex/gpt-6.3-astra:low
+      slow: openai-codex/gpt-6.3-astra:high
+      task: openai-codex/gpt-6.3-astra:medium
+      ultra: openai-codex/gpt-6.3-astra:xhigh
+      plan: openai-codex/gpt-6.3-astra:high
+      vision: openai-codex/gpt-6.3-astra:medium
+      commit: openai-codex/gpt-6.3-astra:low
+      memory: openai-codex/gpt-6.3-astra:low
+      tiny: openai-codex/gpt-6-luna:high
+      advisor: openai-codex/gpt-6-luna:medium
+      judge: openai-codex/gpt-6-luna:low
+    defaultThinkingLevel: auto
 modelRoleStorage: global
 task:
   eager: default
@@ -57,7 +88,7 @@ security:
 hideThinkingBlock: false
 personality: pragmatic
 advisor:
-  enabled: true
+  enabled: false
   reviewInterval: 1
   reviewMode: agent-end
 defaultThinkingLevel: auto
@@ -135,8 +166,6 @@ find:
   enabled: "off"
 mcp:
   notifications: true
-secrets:
-  enabled: "on"
 magicKeywords:
   jevify: true
 ttsr:
