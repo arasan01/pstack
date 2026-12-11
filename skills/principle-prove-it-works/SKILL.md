@@ -6,8 +6,8 @@ hide: true
 
 # Prove It Works
 
-Verify every output directly. Run the feature, read the actual value, or inspect the diff. File modification times, self-reports, cached output, and "it compiles" do not count. If a check fails, question how you observed the result before blaming the system.
+Match the check to the claim. A diff can show that a setting changed. To show that the service uses it, observe the running service. A successful build establishes compilation, not runtime behavior.
 
-Script the check when you can. Prefer a deterministic comparison you can rerun to a one-time inspection. Keep the output where the human can see it. Commit the output only if someone must be able to audit the evidence later.
+Prefer a repeatable comparison to a one-time inspection. Use fresh results for the artifact under review. Share the relevant evidence without exposing sensitive data. If a check needs permission or a tool you lack, report exactly which claim remains unverified.
 
 Verify the process against the authoritative record, not a copy or an agent summary. Check that a failing probe failed for the reason you predicted. A convergence check must observe behavior the old artifact cannot produce.

@@ -6,9 +6,8 @@ hide: true
 
 # Migrate Callers Then Delete Legacy APIs
 
-- Update tests to assert the new contract. Delete tests that only protect pre-refactor implementation details.
+Use a single cutover when you can update every consumer together. Check consumers beyond direct calls, including re-exports, configuration, and generated clients. An internal API used by independently deployed versions may still have a compatibility contract.
 
-**When this applies:**
-- No external users depend on backward compatibility.
-- The project can absorb coordinated breaking changes.
-- The new API is part of a simplification or refactor.
+Migrate the callers and delete the old API, aliases, and forwarding wrappers in the same change. Update tests for the new contract. Delete tests that protect only the old implementation. Verify that consumers work without the old entry point.
+
+If an older consumer must still work, identify the compatibility requirement and agree on a migration plan before removing the API.

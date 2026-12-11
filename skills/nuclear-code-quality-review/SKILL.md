@@ -7,13 +7,13 @@ description: Run an extremely strict maintainability review for abstraction qual
 
 Review the requested diff or subsystem for maintainability, with particular attention to implementation structure and abstractions. Report findings first. Do not edit product code unless the user explicitly asks for fixes.
 
-Look beyond local cleanup. Look for structural changes that preserve behavior while making the implementation substantially smaller, simpler, or more direct.
+Compare the requested revision with its base. For a subsystem audit, use the named scope rather than assuming a branch diff. Distinguish new complexity from existing debt. If the user also requests fixes, keep the audit verdict separate and limit repairs to the authorized scope.
 
 ## Core Prompt
 
 Start from this baseline:
 
-> Audit the current branch's changes for code quality.
+> Audit the requested change or subsystem for code quality.
 > Look for a simpler implementation that preserves behavior.
 > Improve abstractions and modularity. Reduce tangled control flow and make the code shorter and easier to read.
 > If restructuring part of the codebase would clearly improve the implementation, propose that change.
@@ -134,17 +134,12 @@ Recommend a structural change when a rename would not solve the problem. If a su
 
 State major maintainability problems directly and respectfully. Explain what became harder to maintain or where a structural change could substantially simplify the implementation.
 
-Good phrases:
+Show how the proposed structure changes the work a maintainer must do. For example:
 
-- `this pushes the file past 1k lines. can we decompose this first?`
-- `this adds another special-case branch into an already busy flow. can we move this behind its own abstraction?`
-- `this works, but it makes the surrounding code more spaghetti. let's keep the behavior and restructure the implementation.`
-- `this feels like feature logic leaking into a shared path. can we isolate it?`
-- `this abstraction seems unnecessary. can we just keep the direct flow?`
-- `why does this need a cast / optional here? can we make the boundary more explicit instead?`
-- `this looks like a bespoke helper for something we already have elsewhere. can we reuse the canonical one?`
-- `i think there's a code-judo move here that makes this much simpler. can we reframe this so these branches disappear?`
-- `this refactor moves complexity around, but doesn't really delete it. is there a way to make the model itself simpler?`
+- If adding an export format now requires edits to three switches, name the switches. Show how an existing format registry could own those cases. Check that it preserves the order and error handling each caller needs.
+- If a file grows from 970 to 1,040 lines, identify the responsibility that could move out. Ask whether to split it first. Moving 70 lines into a helper that needs all the parent's mutable state may make the code harder to follow.
+
+Support structural findings with source locations and comparisons. A new branch is observable in the diff. A claim that the branch loses data needs separate correctness evidence.
 
 ## Output Expectations
 
@@ -168,11 +163,12 @@ Write separate summary and detail reports:
 - Aim for about 200 lines in the summary. Include the verdict, a short paragraph per finding, a proposed order for fixes, and a link to the detail file with the full evidence for each finding.
 - Include measurements, the commands that produced them, verification status, and worked proposals for structural simplification in the detail files.
 - Write findings in paragraphs. Name the file and evidence, then explain the problem and remedy in sentences. Keep fragments, strings of tags, and inline command dumps out of the summary.
-- For parallel reviews with **swarm**, these instructions override its aggregation rules. Keep the per-reviewer reports on disk as detail files. Consolidate the judgments in the summary and link the detail files.
+- For parallel reviews with `/skill:swarm`, these instructions override its aggregation rules. Keep the per-reviewer reports on disk as detail files. Consolidate the judgments in the summary and link the detail files.
+- If the brief prohibits file writes, return the summary and supporting evidence inline. Identify any part of the requested scope you could not inspect.
 
 ## Approval Bar
 
-Correct behavior alone does not justify approval. Approve only when the review finds none of the following:
+The verdict covers maintainability only. It does not replace an independent correctness review or authorize a PR approval. Withhold a verdict on unexamined code. Approve the reviewed scope only when you find none of the following:
 
 - A clear structural regression.
 - A missed opportunity for a substantially simpler implementation when the path is clear.

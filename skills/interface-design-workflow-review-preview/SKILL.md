@@ -21,6 +21,6 @@ Use the [review entry reference](references/review-entry.md) to write a local HT
 
 ## Share the review and record approval
 
-Share the review and `DESIGN.md` paths. Name the layout decision, the task you performed, and what you simulated. If an [appearance blocker](../interface-design-workflow-review-appearance/SKILL.md) remains or you could not render the screen, mark the review as a draft, not ready for approval.
+Share the local review and preview `DESIGN.md` paths. Give the user one action to try and a case where the result should differ. State what you simulated. If an [appearance blocker](../interface-design-workflow-review-appearance/SKILL.md) remains or you could not render the screen, mark the review as a draft, not ready for approval.
 
-When production changes are in scope, ask the user which direction to use. Record the approved appearance, interaction, platforms, and constraints. Share another preview if the user requests changes. Ask before changing the approved direction or using it on another platform. Align `DESIGN.md` with the approved preview before editing production UI.
+For requested implementation, check [what the approval covers](../human-interface-design/SKILL.md#choose-the-outcome). Present only decisions outside that scope, including a changed interaction on the same platform. Record the approved version, interaction, platforms, and constraints in the existing review. Carry the agreed visual decisions into the product specification within scope. Do not copy rejected variants or study notes.

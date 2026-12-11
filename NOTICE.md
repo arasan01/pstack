@@ -26,6 +26,7 @@ The [arasan01/pstack](https://github.com/arasan01/pstack) hard fork packages pst
 | `skills/{arena,interrogate,ketchup-video,poteto-help,poteto-mode,principle-explain-the-number}/` (v0.15.35 and v0.15.36 adaptations for OMP) | [cursor/plugins/pstack @ c742dd6](https://github.com/cursor/plugins/tree/c742dd61706fbacc1b95f1a20b7b988cf096ce6c/pstack) | (c) 2026 Lauren Tan | MIT | [LICENSE](LICENSE) |
 | `skills/` and `agents/comment-sicko.md` (skill and playbook simplification, worker guidance, and statechart fixes through v0.15.46) | [cursor/plugins/pstack @ 0b46ec3](https://github.com/cursor/plugins/tree/0b46ec399d55/pstack) | (c) 2026 Lauren Tan | MIT | [LICENSE](LICENSE) |
 | `skills/reframe/` and `skills/statechart/` (Lean 4 compiler, tests, and documentation through v0.15.50) | [cursor/plugins/pstack @ eb55343](https://github.com/cursor/plugins/tree/eb55343ae3a4756eb49fee9367d1e870992414b4/pstack) | (c) 2026 Lauren Tan | MIT | [LICENSE](LICENSE) |
+| `skills/no-prose/`, the Eval playbook, and help examples adapted for OMP from v0.15.51 | [cursor/plugins/pstack @ aa9d1df](https://github.com/cursor/plugins/tree/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb/pstack) | (c) 2026 Lauren Tan | MIT | [LICENSE](LICENSE) |
 | `skills/deslop/references/japanese-prose.md` | [iKora128/stop-ai-slop-jp](https://github.com/iKora128/stop-ai-slop-jp), imported from the local skill and adapted for technical prose | (c) 2026 Daichi Nagashima | MIT | [LICENSE-stop-ai-slop-jp](LICENSE-stop-ai-slop-jp) |
 
 ## What changed in the port

@@ -11,6 +11,8 @@ Identify what the request covers before editing. For code cleanup, review the di
 
 ## Code
 
+Read the surrounding code and callers before removing a check. For example, a parser may already reject a missing field. Keep the check if older records can reach this path without passing through that parser.
+
 Remove these patterns from the scoped diff:
 
 - Comments that add no information or don't match the local style.
@@ -21,13 +23,14 @@ Remove these patterns from the scoped diff:
 
 ## Prose
 
-Apply [unslop](../unslop/SKILL.md) to the requested prose. For Japanese, also read and apply the [Japanese prose rules](references/japanese-prose.md), adapted from `stop-ai-slop-jp`. Clarify who did what before editing structure, word choice, or punctuation. Apply the rules as you draft replies and PR text, not just when you revise them.
+Apply `/skill:unslop` to the requested prose. For Japanese, also read and apply the [Japanese prose rules](references/japanese-prose.md), adapted from `stop-ai-slop-jp`. Clarify who did what before editing structure, word choice, or punctuation. Apply the rules as you draft replies and PR text, not just when you revise them.
 
 Do not invent an actor, opinion, experience, emotion, test result, or benefit. Keep existing uncertainty. Don't add hearsay to verified facts. Keep code, identifiers, commands, paths, logs, URLs, and direct quotations unchanged.
 
 ## Guardrails
 
-- Keep code behavior unchanged unless fixing a clear bug within the requested scope.
+- Preserve behavior unless the request includes fixing a clear bug. Report unrelated defects separately. Cleanup before a commit does not authorize committing.
+- For review only, cite the passage or line and explain the risk or ambiguity. Do not speculate about who wrote it.
 - Keep prose facts, conditions, guarantees, warnings, and intended meaning unchanged.
 - Prefer minimal, focused edits over broad rewrites.
 - Return the revised prose alone for a prose-edit request unless an explanation was requested. For code cleanup, keep the final summary to one to three sentences.

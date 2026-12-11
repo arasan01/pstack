@@ -1,51 +1,44 @@
 # Word the prompt
 
-A prompt states the intent and the check for done. The playbook supplies the steps, so a few plain sentences beat a spec.
+Use the user's own terms. Give them one prompt they could send, not a list of skills to operate. If the outcome and stopping point are clear, keep the request short.
 
 ## Put in
 
-- The goal. Say what is wrong or what the user wants.
-- The done check. It can pass or fail. "Make it better" and a duration are not checks.
-- The proof to show. Ask for the real command output, a video of the flow, the stored value, or a before and after number.
-- What the user already knows. A symptom, a repro step, a log, or a link saves the agent a search.
-- The real constraints. "repro first", "don't change any code yet", "zero behavior change", and "let me review before proceeding" each change what the agent does.
+- What the user was doing and what they expected. Preserve the symptom, relevant input, and any evidence they already supplied.
+- What should change and what must not. Include a required implementation method when it is a real constraint.
+- How to recognize success. Ask for an observable result, such as reopening a saved draft, rather than a generic request to test thoroughly.
+- Where to stop. Distinguish an explanation, a plan, a working preview, a local change, and a published PR.
 
 ## Leave out
 
-- The how. Say what to achieve, and leave the agent room to find a better way.
-- A list of skills or steps. A hand-written order drops or reorders steps the playbook keeps. Name a skill only to override one choice.
-- The user's theory of the cause, until the agent restates the problem. A stated guess narrows the search.
+Do not turn a suspicion into a diagnosis. If the user suspects a cache, keep it as a hypothesis and ask what would distinguish a stale response from a rendering error. Never discard a reported symptom because it conflicts with that hypothesis.
+
+Avoid specifying a sequence of helpers unless the order itself matters. For example, "Explain why the selection disappears on Back. Do not change the app" already sets the task and its limit.
 
 ## Load the context first
 
-- For a noisy report, ask the agent to restate the underlying issue in its own words and in plain English before it does anything else. A misreading shows up before any code exists.
-- In a fresh chat, `/recall` earlier work on the topic. Old chats hold context that the new agent lacks.
-- Before a change to unfamiliar code, ask `/how` for the mechanics and `/why` for the reasons. An agent with no traced model fixes the symptom at the first plausible spot.
-- Ask `/teach` to make the case for a choice, as in "convince me it fixes the cause and not the symptom". A case is easier to check than a summary.
+For a confusing report, use `/skill:in-your-own-words` to check the interpretation. Use `/skill:recall` when relevant prior work is missing from the conversation. If the user supplies the exact issue or file, start there.
+
+Use `/skill:how` for behavior and `/skill:why` for a recorded decision. Use `/skill:teach` when the user wants to understand the reasoning through an example, not to defend a predetermined conclusion.
 
 ## Design before the plan
 
-- Never take the first design. Ask for prototypes of a few options, with screenshots or videos for UI, and pick from the evidence.
-- Let prototypes answer the open questions. Don't review an abstract plan adversarially, because reviewers invent risks that never happen.
-- For a shared package or API, ask for the README or a tutorial first, then work back to the code. The doc becomes the target the agent checks itself against.
-- Ask for the plan only after the design is settled. Each step of the plan ends in a check.
+Ask for competing prototypes only when a trial can settle a real choice. Name the task that exposes the difference. For example, "Show how I would compare two takes on a phone and return to the same playback position. Let me try it before changing the app."
+
+For an approved design, identify the version and target platform instead of requesting another design round. For a plan-only request, ask for dependencies and a way to verify each step without authorizing implementation.
 
 ## Follow up short
 
-- "do it", "continue", and "keep going until done" are whole prompts once the chat holds the task.
-- Start with "new task" when the subject changes. Otherwise the mode treats the message as the next step.
+"Continue" resumes the agreed task. If the previous reply offered several actions, identify the one you want. For a different task, state the new outcome. Do not rely on a magic reset phrase.
 
 ## Before stepping away
 
-- Say "im going to bed" or "im stepping away" so the agent stops asking.
-- Write done as checks every iteration can run, and give the session's background watcher that predicate.
-- Ask for a fresh worktree off a named base.
-- Pre-answer what the agent would stop for, such as "don't ask me before committing".
-- Ask for a decision log to audit later.
-- Give an exit: "if you're truly stuck after a few hours, stop and write up why".
+Specify the stopping condition, permitted changes, and what must wait. For example, "Fix the import locally. Check both encodings and leave a decision log. Do not push. If the sample is missing, tell me which input you need."
+
+Absence does not grant permission or enable a scheduler. Check the available tools before promising monitoring or a future update.
 
 ## Steer in one line
 
-- Restate the goal: "i said the goal is to repro. i did not ask for a fix yet."
-- Name the principle: "apply prove it works. show me the real output, not the build log."
-- A principle name works because the agent already read the rule. Its reply names the decision the rule changed.
+- "Stop at the reproduction. I haven't asked for a fix."
+- "Show the stored value after reopening, not just the build result."
+- "Keep the existing navigation. Compare only the two ways of editing the range."

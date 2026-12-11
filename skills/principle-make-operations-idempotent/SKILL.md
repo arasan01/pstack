@@ -6,10 +6,10 @@ hide: true
 
 # Make Operations Idempotent
 
-Design every state-changing operation to reach the same correct state, no matter how many times it runs or where the previous run stopped.
+Make retries of the same request converge on one result. Distinguish a retry from a new request with identical input.
 
 Derive each step from the state that exists, not from what the previous run meant to do. Read the current state, compare it to the goal, and apply only the difference.
 
-The next run must be able to recognize any leftover lock, temporary file, half-written record, or claimed job as stale, regardless of where the previous run stopped. For an atomic file replacement, write to a temporary path and rename it into place.
+Recover abandoned work only when ownership or lease state shows it is safe. A leftover lock can belong to a live worker. For atomic file replacement, write a temporary file in the destination directory and rename it into place.
 
-Ask what happens if the operation runs twice. Consider every point where the previous run could have crashed. If the outcome depends on what the previous run left behind, add a reconciliation step.
+Check each interruption point, especially after an external effect but before recording success. If a payment times out, reuse the provider's idempotency key or reconcile against its records. If neither is possible, report the unknown outcome instead of charging again.

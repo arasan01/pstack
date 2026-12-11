@@ -10,9 +10,9 @@ hide: true
 
 Open the actual screens before reading the author's rationale. Use the normal and smallest sizes. Put the reference and the chosen layout side by side. If a layout was revised or rejected, compare the versions with the same data, size, and state. Include long labels or a busy state when they affect the work. Read the project `DESIGN.md` for the agreed direction and exceptions.
 
-Use the primary worked example as the minimum standard. Check that the new design keeps the layout, styling, and behavior that fit the task. For each change that affects the work, name what the change improves. Send the design back if a change makes the task harder or lowers the quality of type, spacing, or state changes. Beating the rejected layout is not enough.
+Use the approved screen for an existing design. For a new direction, compare the regions the worked example actually informed. Check the agreed layout, type, spacing, and state cues. If the reference itself obscures a warning or loses focus, report the defect rather than requiring the new screen to reproduce it. A difference alone is not a defect.
 
-Look at each screen at working size before reading labels or notes. Point to what draws your eye first. If an accent, border, or empty area competes with the work object or a cue the user needs now, capture the same state with less emphasis. Keep the quieter version if users can still find the action and distinguish its state. Judge the full screen, including colored content. Check text contrast separately.
+At working size, note what draws your eye first. Judge the full screen, including colored content. Check text contrast separately. If an accent competes with a warning, name the competing elements and the consequence. Only when edits are authorized, try a quieter treatment and repeat the task with the same data.
 
 If no comparable reference is available, report visible defects and leave the reference comparison unverified.
 
@@ -26,7 +26,7 @@ If no comparable reference is available, report visible defects and leave the re
 
 ## Record the decision
 
-For a new app or substantial redesign, ask an available read-only reviewer to inspect the captures. Send the task, state, reference, and specification. Keep the author's verdict out of the brief. If you work alone, make a separate review pass and report that it was not independent. The designer owns revisions.
+When a separate review is required and permitted, give the reviewer the task, state, reference, and specification without the author's verdict. Keep captures local. Report any missing independent review. An author's inspection cannot substitute for it or for user approval.
 
 For each finding, name the screen and state, quote or point to the visible evidence, and say what would pass at the same size. Mark violations of the brief and defects that impede the task as blockers. Label viable alternatives within the brief as preferences. Measure contrast, target size, or control distance where useful. Do not assign a beauty score or apply a landing-page element budget to a workbench.
 

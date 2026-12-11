@@ -6,8 +6,8 @@ hide: true
 
 # Sequence work into verifiable units
 
-Break the work into small units, each with a checkable result. Do not advance until the current unit passes its check.
+Choose the smallest unit with an observable result. A signature change and its callers can form one unit. For a sweep, check a representative change before applying the same operation across the remaining batches.
 
-For a sweep, migration, or series of similar edits, start each unit in a known-good state. Make one change and run the check before moving on. Run the check even when a tool makes the edits.
+Start with a known baseline. Define the check for each unit and require it to pass before dependent work proceeds. Check automated edits too. If a check fails, isolate the failing unit before expanding the change.
 
-Deliver the failing test before the fix, the removal before the redesign, and the baseline before the change you want to measure. Each commit must be able to land on its own.
+Distinguish work order from delivery order. Observe a regression test fail before the fix when applicable, but deliver them together if the test alone would break the build. Capture a measurement baseline before changing the measured code. Keep each commit independently landable on its base.

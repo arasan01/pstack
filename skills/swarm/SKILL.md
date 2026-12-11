@@ -1,42 +1,36 @@
 ---
 name: swarm
-description: "Fan out N parallel workers, drain them, and return one report. Use for /swarm, 'swarm this', or parallel coverage, races, gauntlets, and exploration."
+description: "Split independent work across agents, run a race, or check several targets and return one report. Use for /skill:swarm or 'swarm this'. Use arena to combine competing solutions into one artifact."
 ---
 
 # Swarm
 
-Use the shared guidance in `skill:poteto-mode` within the accepted brief. Reading it does not start another workflow or select an agent or model.
-
-## Start
-
-Follow these phases within the accepted brief and native policy. Use the existing plan for work you coordinate. If you have an assigned subtask, reuse the parent's plan and grounding without duplicating whole-task todos. If you are a worker assigned one artifact, return that artifact and stop. Do not start a new swarm. The invocation type does not grant additional authority or permissions.
-
-1. Frame
-2. Fan out
-3. Aggregate
-4. Report
+The coordinator tracks coverage and returns one result. Workers finish their assigned slice without starting another swarm. Follow `skill:poteto-mode` for native delegation and permissions.
 
 ## Phase A: Frame
 
-1. State how to tell when the work is done and which artifact or report the swarm must return.
-2. Split the work into slices, race N workers on identical briefs, or mix both. If any workers race, declare `first pass`, `rank all`, or `best-of` before spawning them.
-3. Select each worker's agent under native subagent policy. Options include the default task agent, `scout` for read-only discovery, and `sonic` for mechanical work when justified. Use the configured native model roles by default. For an explicit model comparison, follow the current schema and operator policy. If the race compares distinct perspectives, name each perspective before spawning the workers.
-4. Give each writer a separate worktree or a disjoint output path, per the **separate-before-serializing-shared-state** principle skill. If a worker verifies or measures commits, name the exact SHAs in its brief. For measurements, also specify the sample count, what counts as one sample, and the order. The worker records the SHAs and the method in its result.
+Define the outcome and what evidence would establish it. Pick the assignment pattern before dispatch:
+
+- **Coverage:** Give each required target an owner. Checking four packages means four results, even if three packages share one worker.
+- **Race:** Give workers the same goal. Choose `first pass` for the first independently verified success, `rank all` for an ordered comparison, or `best-of` for one winner against stated criteria. A quick reply is not a pass.
+- **Mixed:** Track each race inside its coverage target. One successful target cannot stand in for another.
+
+Resolve shared prerequisites first. Give each writer disjoint files or an isolated checkout. Two branches in one working directory do not isolate writes. Leave shared integration to one owner.
 
 ## Phase B: Fan out
 
-Isolate writers before dispatch. Spawn all N workers in one `task` call with N independent entries in `tasks[]`. Stay within native concurrency limits and never exceed 32 concurrent subagents.
+Dispatch independent assignments in one `task` call within native limits. Put shared constraints in `context`. Give each worker its target, relevant sources, permitted actions, stopping point, and required evidence. For commit comparisons, supply the exact revisions. For measurements, specify the unit, sample count, and run order.
 
-When a worker must start from a non-default branch, check that branch out in the worker's own worktree and name the worktree path in its brief.
-
-Make every brief self-contained. Include the goal, scope, exact slice or race entry, verification method, and required report. Each worker reports `PASS`, `ISSUES`, or `BLOCKED` with evidence. If a worker can prove a defect, it reports `ISSUES` and lists every issue it can prove.
-
-If a worker drops out, proceed with N-1 and note it.
+Ask for `PASS`, `ISSUES`, or `BLOCKED` per target with a source or observed result. Workers report the revisions and method used when specified. Continue independent work while results arrive.
 
 ## Phase C: Aggregate
 
-Read the completed worker reports. Discard any report that omits the SHAs and method its brief names, and respawn that worker once. After a second miss, record a gap. A gap does not count as a pass. For coverage, require a result for every required slice. For a race, apply the selection rule you declared before spawning workers. Do not paste raw worker reports.
+Match each result to its assigned target and revision. Inspect the evidence. If a revision or method is missing, request one corrected result. If a worker drops out, reassign the uncovered work or finish it inline when permitted. Never count a missing result as a pass.
+
+Resolve conflicting findings against the same input and revision. If they differ, identify which result applies to the requested target. If the conflict remains, report it rather than counting votes.
+
+For `first pass`, stop unnecessary work after verifying the winner. For other races, account for every entrant before ranking. Confirm all writers have stopped or keep their outputs isolated before integration. Check the combined result where slices interact.
 
 ## Phase D: Report
 
-Return one report in chat. Include a results table, a one-line summary of each issue, any gaps or dropouts, and the selection rule if you ran a race.
+Lead with the overall outcome and any coverage gaps. Use a table when comparing targets. Name each proven issue once, cite its evidence, and distinguish blocked checks from failures. For a race, include the selection rule and any dropouts that affected the decision.

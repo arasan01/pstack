@@ -10,6 +10,8 @@ hide: true
 
 A review does not authorize production edits. Name the user, task, expected result, and a likely mistake. Read [`skill:human-interface-design`](../human-interface-design/SKILL.md) and the [platform and host guides](../human-interface-design/designbook/guide-index.md#platform-and-host-guides) for the target. For a redesign, compare the same content, state, size, and input in both versions.
 
+For a focused fix, exercise the affected path and its neighbors. For a new workflow, use the cases chosen during design. Before acting, predict the result from the underlying records. Change one relevant fact and repeat. A badge and a button driven by the same flag cannot confirm each other. For example, after moving a booking, reopen the source and destination schedules. Check the next booking as well as the one that moved.
+
 ## Perform the checks
 
 | Check | What to do | What to record |
@@ -18,7 +20,7 @@ A review does not authorize production edits. Name the user, task, expected resu
 | Input and access | Use the supported keyboard, pointer, and touch paths. Check names, roles, values, focus, contrast, text scaling, and alternatives to dragging. | The input and state that pass or fail. |
 | Motion | Watch the transition during the task. Try an interruption and reduced motion where relevant. | The action, observed transition, and resulting state. |
 | Intended host | Perform the task in the intended host with representative data. Reopen, resize, reconnect, or apply an external update if the task calls for it. If readers use `file://`, open that entry point. | The host version, size, input, result, and conditions you could not verify. |
-| Appearance | Use [`skill:interface-design-workflow-review-appearance`](../interface-design-workflow-review-appearance/SKILL.md) to judge the screen against the reference. | Matched captures and an appearance verdict separate from task and contrast results. |
+| Appearance | For an existing interaction, compare the affected states with the approved screen. For a new direction, use [`skill:interface-design-workflow-review-appearance`](../interface-design-workflow-review-appearance/SKILL.md). | Matched captures and an appearance verdict separate from task and contrast results. |
 
 Use the [failure cases](../human-interface-design/evaluation/checks.md) to diagnose an observed problem. For a session with participants, use the [task review guide](../human-interface-design/evaluation/task-review.md). To review a schema or tokens, use [`skill:interface-design-workflow-visual-specification`](../interface-design-workflow-visual-specification/SKILL.md).
 

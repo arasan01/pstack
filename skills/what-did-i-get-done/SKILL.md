@@ -11,11 +11,11 @@ Use when the user asks for a short summary of work completed in a specific time 
 
 ## Workflow
 
-1. Determine the dates covered by the request.
-2. Read commits within that range whose author email matches the current Git user's email.
-3. Exclude merge commits and uncommitted changes.
-4. Summarize the most important shipped changes in a short status update.
-5. State the date range you used.
+1. Resolve relative dates in the user's time zone, or state the local zone you used. For a calendar day, include local midnight and exclude the next midnight. Distinguish "last week" from "the last seven days."
+2. Use the requested repositories and refs. Otherwise, use the current repository and history reachable from `HEAD`. Match the configured Git email exactly unless the user specifies other author identities.
+3. Read non-merge commits with `git log --no-merges --format='%H%x09%ae%x09%aI%x09%s'`. Filter by author email and author timestamp. Compare instants with their offsets. Git's `--since` and `--until` filter by committer date and can miss rebased work.
+4. Inspect the relevant diffs. Group related commits by outcome and account for reverts. Exclude uncommitted changes. If nothing matches, state the range and scope searched rather than concluding the user did no work.
+5. Describe what the author changed. Call a change merged or deployed only if separate evidence establishes that status. A commit on a feature branch proves neither.
 
 ## Guardrails
 
@@ -27,5 +27,5 @@ Use when the user asks for a short summary of work completed in a specific time 
 ## Output
 
 - One short summary suitable for a status update
-- Real date range
+- Exact date range and time zone
 - Optional 2-5 bullets for major changes only

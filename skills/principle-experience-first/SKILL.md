@@ -1,19 +1,15 @@
 ---
 name: principle-experience-first
-description: "Apply when product, UX, or feature-scope tradeoffs come up. Choose user delight over implementation convenience; ship fewer polished features over more rough ones."
+description: "Apply to product, UX, and feature-scope tradeoffs. Judge options by what users can accomplish, not by implementation convenience."
 hide: true
 ---
 
 # Experience First
 
-When implementation convenience conflicts with user delight, choose delight.
+Name the task and what would interrupt it. Prefer the option that helps users finish and recover from errors. For example, after a failed save, preserve the draft and let the user retry without retyping.
 
-- Justify every feature, control, and option.
-- Prefer a polished experience with three features to a rough one with ten.
-- Prototype before committing. Design decisions cost less to try in throwaway HTML than in production code.
-- Check the details: transitions, alignment, spacing, feedback, and error states.
-- Make every feature support the central workflow or keep it out of that workflow.
+Keep optional controls out of the main workflow unless they help with that task. If meeting a quality goal requires dropping an agreed feature, present the tradeoff for approval.
 
-Consider everyone who uses your work: the person who uses the UI, the colleague who imports the library or calls the internal API, and the engineer who maintains the code next. Give each the same consideration. Explain the impact from their perspective.
+Prototype uncertain interactions before production work. Check spacing, alignment, transitions, feedback, and failure states in use. For a library, try the equivalent task as a caller. Include the cost to maintainers when comparing alternatives.
 
-Use Foundational Thinking to decide what work comes first. Use Experience First to decide what experience to build toward.
+Use `/skill:principle-foundational-thinking` to decide what to build first.

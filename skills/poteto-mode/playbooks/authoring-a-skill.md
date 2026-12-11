@@ -1,12 +1,9 @@
 ### Authoring or modifying a skill
 
-**You own the skill's voice.**
+1. **Choose the source.** Identify the editable checkout or project skill directory, such as `skills/` or `.omp/skills/`. Never edit an installed plugin or cache. Get explicit permission for user-wide changes.
+2. **Define the decision.** State when the skill applies, what it produces, and where it stops. If two skills sound alike, give an example that distinguishes them.
+3. **Write only what changes the work.** Point to the type, command, or configuration that owns a rule. Use `skill:principle-encode-lessons-in-structure` for rules a check can enforce. Refer to other skills by `skill:name` and resolve supporting files relative to the selected skill.
+4. **Check discovery.** Validate `name`, `description`, supporting files, and cross-skill links. Test structural changes. Use [Eval](eval.md) when the decision depends on whether the new instructions change behavior.
+5. **Publish only on request.** If authorized, follow [Opening a PR](opening-a-pr.md).
 
-1. Use native skill-authoring discipline and project discovery paths (e.g. skills under `skills/` or project `.omp/skills/`). Never edit an installed plugin or cache; show the intended source-checkout or project-local destination and obtain the approval the request requires before changing a skill's future behavior. User-wide paths and global settings need explicit authority.
-2. Validate the skill: frontmatter has `name` and `description`, referenced files exist, cross-skill links resolve.
-3. Test cases if structural. Skip if subjective.
-4. Run **Opening a PR**.
-
-When in doubt, delete. Keep only prose that changes a decision. Tell it to do the thing and skip the reason. Explain only when the rule is confusing without one. Match tone to scope. Point at structural sources (types, READMEs, config) per the **encode-lessons-in-structure** principle skill. Refer to other skills by native `skill:name` IDs; resolve supporting documents from the selected skill's location. Don't restate. A workflow you keep hitting but isn't captured → propose a new skill.
-
-**Reply:** summary of the skill, key design decisions, validation notes.
+**Reply:** Explain which decisions changed, what you verified, and what remains untested.

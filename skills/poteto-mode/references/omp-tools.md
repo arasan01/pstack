@@ -11,7 +11,7 @@ Use native `skill:<name>` IDs for skill references, `/skill:<name>` for enabled 
 | Capability | Tool & usage |
 | --- | --- |
 | File operations | `read`, `write`, `edit` (surgical replacement). |
-| Code search | `grep` (regex search), `glob` (file patterns). Use structural search (`xd://ast_grep`) or LSP where available. |
+| Code search | Use `grep` for text, `glob` for paths, and the available language server for symbol lookups and refactors. |
 | Shell execution | `bash` for commands, builds, git, CLIs, and test runners. |
 | Web access | `read` for URLs, `web_search` for search queries. |
 | Code evaluation | `eval` for Python (`py`) or JavaScript (`js`) kernels. |
@@ -33,8 +33,8 @@ Use native `skill:<name>` IDs for skill references, `/skill:<name>` for enabled 
    - Use project- or user-configured specialist agents when appropriate. Respect their native precedence over bundled agents.
    - Never require or invent `poteto-agent` or effort-wrapper agents (`pstack:effort-*`, `pstack:poteto-agent-*`).
 3. **Dispatch parameters:** Ordinary entries use `task`, `solutionSpace`, and an optional `agent`. Native optional fields such as `model` remain available when the current schema and operator policy permit them; use them for an explicit named-model request or model comparison, not as a replacement role table. Foreign fields such as `run_in_background`, `subagent_type`, and `readonly` are not native dispatch parameters.
-4. **Batching:** When parallel work is permitted, dispatch up to 32 independent workers in a single `task` call containing multiple entries in `tasks[]`.
-5. **Filesystem isolation:** Concurrent writers require disjoint output paths or separate git worktrees created via `bash`. Never pass unsupported isolation flags to tools.
+4. **Batching:** Dispatch independent assignments together in `tasks[]` within the current session's limits. Do not create extra workers to fill a quota.
+5. **Filesystem isolation:** Give writers disjoint paths or isolated checkouts using the project's supported mechanism. A branch name alone does not isolate a working directory.
 6. **Parent ownership:** The parent session owns the playbook, high-level plan, and synthesis. Subagents receive scoped, verifiable briefs with file pointers and explicit criteria.
 
 ## Model and reasoning policy
@@ -42,7 +42,7 @@ Use native `skill:<name>` IDs for skill references, `/skill:<name>` for enabled 
 Model selection, reasoning effort, fallback chains, and service tiers are governed by native `modelRoles` and agent configuration.
 - Do not read, write, or require override model sheets.
 - Default to configured roles. An explicit named-model request or model comparison may use the current native schema's supported override fields; resolve selectors first and do not maintain a second routing table.
-- The bundled `architect` agent defaults to `@slow`. Native `task.agentModelOverrides` and supported per-dispatch model overrides remain authoritative.
+- Check the active `architect` agent definition and native overrides rather than assuming a specific model. Confirm the model that ran from result metadata when the distinction matters.
 - For multi-candidate panels (`arena`, `architect`, `interrogate`), preserve independent candidates, reviews, and synthesis through available native or configured agents within delegation limits. Disclose when distinct model families cannot be confirmed.
 
 ## Installed paths

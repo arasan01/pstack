@@ -1,19 +1,23 @@
 ---
 name: ketchup
-description: "Catch the user up on what changed in this chat since their last message, in plain words and small visuals. List every item waiting on them with what they need to decide it from the reply alone. Use for /ketchup."
+description: "Catch the user up on what changed in this chat since their last message, in plain words and small visuals. List every item waiting on them with what they need to decide it from the reply alone. Use for /skill:ketchup."
 ---
 
 # Ketchup
 
-Explain what changed in this chat since the last message the user wrote before `/ketchup`. Explain each change, not just its status. List every decision or step waiting on the user and give enough detail to act from the reply alone. Don't count notifications or subagent results as user messages. Assume the user remembers their last message and nothing after it.
+Start after the last message the user wrote in this chat before `/skill:ketchup`. Ignore notifications and subagent results when finding that boundary. Explain each change and every decision still waiting on the user. Assume the user remembers their last message and nothing after it.
 
-Use the plain words, short sentences, and lack of jargon from [`/bro`](../bro/SKILL.md), but write a recap rather than a restatement. Say what changed for the user, not how you did it. Say "the tests pass", not "CI is green". Leave out hashes, file paths, commands, build numbers, and test counts unless the user needs one to act. Use names the user recognizes for PRs, branches, and agents. If a fact needs context, give the context or leave the fact out.
+Use the plain language of [`/skill:bro`](../bro/SKILL.md), but write a recap rather than a restatement. Say what changed for the user, not how you did it. Say "the tests pass", not "CI is green". Leave out hashes, file paths, commands, build numbers, and test counts unless the user needs one to act. Use names the user recognizes for PRs, branches, and agents. If a fact needs context, give the context or leave the fact out.
 
 ## Gather what changed
 
 Keep this turn read-only. Use existing material for visuals. Don't change code, start an app or a job, or post anything. Collect work you've done since the user's last message, subagent reports, and messages from anyone else in the chat. Check the current state of every PR, CI run, or agent involved. Verify each number against its source and mention any correction.
 
-An action item is a decision or step only the user can take, such as a product choice, an approval, an irreversible action, or granting access you lack. Include anything still waiting on the user, even if it came up before their last message. Leave out work you can do yourself. Don't invent action items. Leave out any step the user didn't ask for and the work doesn't need. If such a step is irreversible and still waiting on the user, give it one line and no visual.
+If the chat was shortened, recover the missing turns from this session only. If the boundary is unavailable, say which part you can cover. Don't report "nothing happened" for a missing record. If this is the first message in an empty chat, say there's nothing to recap and stop.
+
+Check later replies and results before carrying a request forward. If the user approved a preview and rendering failed, report the failure. Don't ask them to approve the same preview again or assume they approved publication. If a job stopped reporting, give its last confirmed result and mark its current state unknown.
+
+An action item is a decision or step only the user can take, such as a product choice, an approval, or granting access you lack. Include unresolved items even if they predate the recap. Give a pending irreversible step one line and no visual. Omit work you can do yourself and steps the user didn't request and the work doesn't need.
 
 One decision can cover several items, such as a set of PRs awaiting merge. For each item, collect its link, what it changes for users, your recommendation, the evidence for it, and the risk. Write "unknown" for any fact the user needs to decide but you can't establish. Omit links you don't have.
 

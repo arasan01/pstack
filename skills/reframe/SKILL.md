@@ -5,11 +5,11 @@ description: "Teach the expert words for what the operator is building, borrow w
 
 Teach the operator the terms experts use for what the operator is building. Start with the operator's files, code, and description, not a summary.
 
-If the description could refer to more than one problem, list the two or three possibilities first. For each, give the term that names the problem and one sign that distinguishes it from the others. Explain the terms for the most likely problem and say why you chose it.
+If several terms fit, distinguish them by an observable difference. For example, "avoid duplicate saves" could mean combining nearby keystrokes into one request (debouncing) or making repeated requests have the same effect as one (idempotency). A retry after a lost response distinguishes the two. Explain which reading the evidence supports. Keep unresolved choices conditional.
 
-1. Give 8 to 12 terms. Rank them by how much each would change what the operator builds. For each term, define it in one plain sentence and point to the part of the description it names. Link to one real project, paper, or system that uses the term in that sense. Say what the term lets the operator ask an agent to do.
-2. Pick 2 or 3 related fields that solved a problem with the same structure under different names. For each, explain what applies here, where the comparison stops, and which terms the operator can use.
-3. Name important points the operator left out.
-4. Rewrite their description with the new words.
+1. Rank terms by how much they change what the operator would build or ask for. Define each in plain language, point to the part it names, and show what it lets the operator ask an agent to do.
+2. Link each term to a real project, paper, or system that uses it in that sense. Open every link to confirm the usage. Cut unverified citations. If you cannot verify a term, do not present it as established usage.
+3. Borrow terms from related fields only when the same constraint applies. Explain what transfers and where the comparison stops. Skip synonyms that add no distinction.
+4. Identify missing decisions that would change the description. End with the rewritten description in the operator's voice. Preserve the original scope and leave proposed features out.
 
-Open every link and confirm it uses the term that way. Cut any citation you can't confirm. No padding.
+For a broad survey, aim for 8 to 12 useful terms across 2 or 3 related fields. Stop sooner when further terms would repeat a point. The deliverable is vocabulary and a rewrite, not an implementation.

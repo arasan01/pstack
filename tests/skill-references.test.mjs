@@ -1,7 +1,3 @@
-// Skills name each other in prose, not links: "the **how** skill", "the
-// **laziness-protocol** principle skill", "(**principle-x**)" in poteto-mode's
-// index, and "`/name`" slash forms. Nothing resolved them until now, so a
-// renamed directory left dangling references no tool could see.
 import { describe, expect, test } from "bun:test";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join, relative } from "node:path";
@@ -11,6 +7,8 @@ import { agentSkills, markdownFiles, markdownTargets } from "../tools/validate-p
 
 const skillsDir = fileURLToPath(new URL("../skills", import.meta.url));
 const names = new Set(agentSkills(skillsDir).map((s) => s.name));
+
+const EXTERNAL_SKILLS = new Set(["imozuru", "yomiyasu"]);
 
 // Runtime built-ins and explanatory mentions of Cursor commands.
 const BUILT_IN_SLASH = new Set([
@@ -26,6 +24,7 @@ const BUILT_IN_SLASH = new Set([
   "fleet",
   "add-dir",
   "resume",
+  "review",
   "help",
   "pstack",
 ]);
@@ -37,8 +36,8 @@ function references(text) {
     found.push({ kind: "principle", name: m[1].startsWith("principle-") ? m[1] : `principle-${m[1]}` });
   }
   for (const m of text.matchAll(/\(\*\*(principle-[a-z0-9-]+)\*\*\)/g)) found.push({ kind: "principle", name: m[1] });
-  for (const m of text.matchAll(/\[`skill:([a-z][a-z0-9-]*)`\]\((?:\.\.?\/)+[^)\s]+\/SKILL\.md\)/g)) {
-    found.push({ kind: "native skill", name: m[1] });
+  for (const [, name] of text.matchAll(/`\/?skill:([a-z][a-z0-9-]*)(?=[\s`])/g)) {
+    if (name !== "name" && !EXTERNAL_SKILLS.has(name)) found.push({ kind: "native skill", name });
   }
   for (const m of text.matchAll(/`\/([a-z][a-z0-9-]*)`/g)) {
     if (!BUILT_IN_SLASH.has(m[1])) found.push({ kind: "slash", name: m[1] });
@@ -49,7 +48,7 @@ function references(text) {
 describe("prose skill references", () => {
   test("every named skill, principle, and slash command is a skill directory", () => {
     const dangling = [];
-    for (const file of markdownFiles(skillsDir)) {
+    for (const file of [...markdownFiles(skillsDir), join(skillsDir, "../docs/reference.md"), join(skillsDir, "../README.md")]) {
       for (const ref of references(readFileSync(file, "utf8"))) {
         if (!names.has(ref.name)) dangling.push(`${relative(skillsDir, file)}: ${ref.kind} ${ref.name}`);
       }

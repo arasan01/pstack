@@ -1,11 +1,13 @@
 ---
 name: technical-writing
-description: "Layered technical-writing standard: Diátaxis structure, Google developer style sentences, STE instruction rules, Global English syntax. Use for /technical-writing or when writing or reviewing docs, RFCs, readmes, PR descriptions, or commit messages."
+description: "Write or review docs, RFCs, readmes, PR descriptions, and commit messages. Use for /skill:technical-writing. Apply Diátaxis, Google developer style, STE, and Global English to the reader's task."
 ---
 
 # Technical writing
 
-Write so the reader can act without reading twice.
+Identify what the reader needs to do or decide. For a review, point to the passage that could lead to a wrong action and explain why. For a draft, return the requested text. Writing a procedure does not authorize running it.
+
+Check claims against the relevant version of the code, interface, or specification. Distinguish proposed behavior from current behavior and expected results from observed results. Keep conditions, units, negation, and the strength of requirements intact. "Clients may retry reads" does not mean "Retry every request."
 
 - Cut every word that does no work.
 - Use the short, everyday word: "use", not "utilize".
@@ -21,7 +23,7 @@ Write so the reader can act without reading twice.
 
 ## Pick the mode first (Diátaxis)
 
-One document, one mode. Don't mix modes. Split and link instead.
+Choose one mode per reader task. Split and link unrelated tasks. For a README or RFC with a required structure, apply the modes by section. Keep a warning with the step it guards.
 
 - **Tutorial: learning by doing.** Say what the learner will build. Give each step a visible result and say what to look for. Keep explanations to a clause and a link.
 - **How-to: steps to a goal.** Give the actions a competent reader needs. Include branches where the steps differ. Name the guide after the task.
@@ -34,7 +36,7 @@ One document, one mode. Don't mix modes. Split and link instead.
 - Say who does what. Passive is fine only when the actor is unknown or beside the point.
 - Write instructions as commands. Put the condition before the instruction and the common case first.
 - No buzzwords, no figurative language, no "please", and never "simply", "easy", or "quickly" in a procedure.
-- Don't pre-announce, and don't start consecutive sentences with the same phrase.
+- Skip preambles. Use parallel wording for comparable choices so the difference is easy to spot.
 - Link with words that say where the link goes.
 - Headings carry the point, in sentence case. One h1 per page, no skipped levels.
 - Numbered lists for sequences, bullets for everything else. Introduce a list with a complete sentence. Keep items parallel.
@@ -43,12 +45,12 @@ One document, one mode. Don't mix modes. Split and link instead.
 ## Make statements load one at a time (STE rules)
 
 - One instruction per sentence. One thought per sentence everywhere else.
-- Split instructions longer than about 20 words and other sentences longer than about 25.
+- Review instructions over 20 words and other sentences over 25. Split only if the condition still clearly governs the action.
 - Put the warning or condition before the step it guards.
 - Keep "the" and "a".
 - Give each word one meaning, and pick one word per action.
 - Write procedures as direct commands, never as narration and never in the passive.
-- Avoid "-ing" words where you can.
+- Replace an ambiguous "-ing" clause with the actor and verb. Keep established terms such as "connection pooling".
 
 ## Leave no sentence open to two readings (Global English)
 
@@ -63,7 +65,8 @@ One document, one mode. Don't mix modes. Split and link instead.
 
 ## Voice and repo specifics
 
-- Apply the **unslop** skill to each document. Use it to catch filler, hedging, stock phrases, and distracting formatting.
-- Apply these rules to PR descriptions and commit messages too, except for Diátaxis. Write a PR body that a reviewer can read in under a minute. Link to swarm logs, SHA lists, or metric tables rather than pasting them.
+- Apply `/skill:unslop` to remove filler and distracting formatting. Keep uncertainty that the evidence warrants.
+- Use `/skill:make-pr-easy-to-review` for PR descriptions. Follow the repository's template and language. Keep the change and verification readable in under a minute. Link only to supporting evidence reviewers can access and you may share. Never paste private logs.
+- Apply the sentence rules to commit messages. Keep required prefixes and trailers. Drafting text does not authorize publishing a PR or changing history.
 - Follow the product's copy guidelines for UI strings.
-- Indent code snippets with tabs. Write real paths. Make every count or tree claim true at the commit that lands it, and include the command that regenerates it.
+- Preserve literal examples and valid syntax. Use tabs for indentation unless the language or project requires spaces. Write real paths. For counts and directory trees, include the command that reproduces them at the documented revision. Refresh them before landing.

@@ -4,8 +4,8 @@ Keep the working preview, reference capture, and two layout captures in one port
 
 Show the working preview first. Put the study notes and comparison outside the app:
 
-- **Reference.** Show the capture. Name the example, the action you performed, what changed, what stayed fixed, and the code that explains it. Identify the parts of the design you kept and why.
+- **Reference.** Show the capture. Name the example, action, result, unchanged object, and code that explains it. Distinguish what you observed from what you expect to transfer. Give a case where the pattern would be a poor choice.
 - **Layout comparison.** Show both layouts with the same data, task state, and viewport. Point to what each arrangement makes easier or harder. Explain why you chose one.
-- **Findings.** State where the screen falls short of the reference. Mark the review as a draft if a finding from the [appearance checks](../../interface-design-workflow-review-appearance/SKILL.md) remains or the preview could not be verified.
+- **Findings.** State where the screen falls short and what changed in the contrasting case. Mark the review as a draft for unresolved [appearance blockers](../../interface-design-workflow-review-appearance/SKILL.md) or an unverified preview. Distinguish preferences from blockers.
 
-Keep the working preview mounted when switching views so the user's selections and edits survive. Share the review and project `DESIGN.md` together. A browser preview can show a design for a native app, but it cannot verify native behavior.
+Keep the working preview mounted when switching views so the user's selections and edits survive. Share the review and preview `DESIGN.md` together. A browser preview can show a design for a native app, but it cannot verify native behavior.

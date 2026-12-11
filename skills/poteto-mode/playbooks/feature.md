@@ -1,25 +1,13 @@
 ### Feature
 
-**You own the design. Plan, review, verify.** Delegate implementation. Stay in the lead.
+Start with the result the user can observe. Preserve the entry point, constraints, and stopping point from the brief.
 
-**Route before planning.** If the deliverable is a standalone UI preview for feedback, use [Prototype](prototype.md) and stop at the runnable preview. Do not treat the preview as a production feature.
+1. **Trace the affected behavior.** Use [the current system sketch](../SKILL.md#before-choosing-a-change). For interface work, read `/skill:human-interface-design` before planning or delegating. Carry the task, decisive evidence, expected result, and unaffected state through implementation and verification.
+2. **Resolve the design.** Use `skill:architect` for structural decisions. For UI, check [what the approval covers](../../human-interface-design/SKILL.md#choose-the-outcome). Reuse decisions approved for the target platform and interaction. For a new direction or an uncovered platform, follow [Prototype](prototype.md) for the affected decisions. Stop at the preview unless the user requested implementation and approved the direction.
+3. **Choose ownership.** Identify prerequisites and shared state before splitting work. Keep coupled changes with one owner. For independent slices, follow [Subagents](../SKILL.md#subagents). Give each writer a distinct destination, the data model, the relevant decisions, and an observable check. Do not run checks against files another worker is still editing.
+4. **Implement the complete path.** Use `skill:principle-model-the-domain` to choose the representation before adding branches. Update all affected consumers of shared behavior. For UI work, connect the remaining destinations and recovery paths after the first interaction works.
+5. **Verify the result.** Use the project's driver and the intended host. Exercise the case that changes the outcome and the case that must remain unchanged. Report missing evidence rather than substituting a build, preview, or screenshot for behavior.
+6. **Review.** Obtain an independent correctness review from someone who did not author the change. Use `skill:interrogate` for a contested design. If review is unavailable, report the unmet requirement and do not ship.
+7. **Deliver within scope.** If commits are requested, order them by dependency with `skill:principle-sequence-verifiable-units`. For an authorized PR, follow [Opening a PR](opening-a-pr.md).
 
-For production interface work, use [`skill:human-interface-design`](../../human-interface-design/SKILL.md) before planning or delegating. Track its design passes in the existing `todo` list. For a new look and feel, use [`skill:interface-design-workflow-review-preview`](../../interface-design-workflow-review-preview/SKILL.md) to get approval before editing production UI.
-
-1. Trace the affected subsystem using [pre-change grounding](../SKILL.md#before-choosing-a-change).
-2. Use `skill:architect` for the proposed design. Carry forward the current-state sketch and its constraints.
-3. Write the throughput checkpoint as four todo items. A dimension that genuinely does not apply (single file, no fan-out) keeps its item with `n/a: <reason>` rather than being dropped:
-   - **Blocking first steps.** Gates run before fan-out.
-   - **Independent workstreams.** Disjoint files, services, or layers parallelize. Shared writes serialize.
-   - **Shared mutable state.** Default to splitting the target (the **separate-before-serializing-shared-state** principle skill). Serialize only for real invariants.
-   - **Smallest safe decomposition.** If one worker is best, name why.
-4. Delegate a scoped implementation when native delegation rules permit. Name file paths, the data shape and organizing structure per **principle-model-the-domain**, and success criteria before logic. Use a state machine instead of scattered flags, a table instead of repeated branching, or a typed model instead of repeated shape assumptions when those fit the domain. Delegate via native `task` without wrapper agents or unsupported dispatch fields. Compare genuinely different designs through **arena** when appropriate. Give writers separate worktrees or disjoint output paths before dispatch. Never edit or run a suite against a worktree another writer still holds. If nesting is unavailable, the assigned owner implements and the parent arranges independent review. Comments follow **Comments**. Use surgical edits and re-ground upstream-derived code against its source. Port shared-primitive changes to all consumers.
-5. Verify on the matching surface. "Inconclusive" or wrong-surface is not a pass. Flag it.
-6. Rebase into small, ordered commits. Stack follow-ups.
-   Use the **sequence-verifiable-units** principle skill, building, verifying, and committing each small unit before the next.
-7. Obtain independent correctness review from an agent that did not author the implementation. Use **interrogate** when the design is contested. If no independent reviewer can run, report the unmet gate instead of shipping.
-8. Run **Opening a PR**.
-
-Code-coupled work (one feature, one migration) goes to a single owner with the checkpoint inline. That owner fans out internally after the blocking phase. Parent-level fan-out is for slices that produce independent artifacts (audits, cross-subsystem investigations, competing experiments). Rewrite the checkpoint at phase boundaries. Spawn a fresh owner rather than chaining interrupts.
-
-**Reply:** what you built, what you chose and why, the throughput checkpoint, open decisions. Tables for design alternatives.
+**Reply:** Describe the observable change, the decisive tradeoff, verification results, and any unresolved decision. Keep internal task assignments out of the handoff.

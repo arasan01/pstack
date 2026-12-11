@@ -75,17 +75,19 @@ Even length, as pairs:
 type Pairs<T> = [T, T][];
 ```
 
-A time range, as start plus duration:
+A start and a duration avoid storing a second timestamp that can drift. The shape alone does not exclude a negative duration or an invalid date. Validate those values when constructing a range:
 
 ```ts
-// Don't: a comment holds the invariant
-type TimeRange = { start: Date; end: Date }; // start <= end
-
-// Do: a negative range can't be written; derive end when needed
-type TimeRange = { start: Date; durationMs: number };
+function timeRange(start: Date, durationMs: number) {
+  const startMs = start.getTime();
+  if (!Number.isFinite(startMs) || !Number.isFinite(durationMs) || durationMs < 0) {
+    throw new RangeError("Expected a valid start and a finite, nonnegative duration");
+  }
+  return { startMs, durationMs } as const;
+}
 ```
 
-Keep `durationMs` a plain number. Brand it (per Branded types) only if a raw number could be passed where a duration is expected, not by reflex. Pick the representation that makes the bad state unconstructable, then expose the reading you need on top (`pairs.flat()`, a `rangeEnd()` helper).
+Storing the timestamp keeps later changes to the caller's `Date` out of the range. If consumers need a valid end date, also check that the sum fits the supported date range. A structural type alone cannot force callers to use this function.
 
 ## Simplest total type
 

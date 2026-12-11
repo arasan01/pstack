@@ -11,13 +11,13 @@ Draw how a TLA+ system moves between states or how a Lean 4 proof works. Use wor
 
 Replace `<skill dir>` with the installed skill's directory. On macOS or Linux, the launcher picks Node 22.18 to 22.x, Node 23.6 or later, Bun 1.1.5 or later, or Deno 2.0 or later from `PATH`. Pass a `.lean` file as the first positional argument for Lean 4 mode. Otherwise, pass a `.tla` file.
 
-Use a new or empty output folder. On native Windows, choose a folder that does not exist and run `statechart.ts` directly with Bun or Node.
+The commands below show syntax. Replace file names and omit the brackets around optional arguments. Use a new or empty output folder outside the repository for each run. On native Windows, choose a folder that does not exist and run `statechart.ts` directly with Bun or Node.
 
 Run only trusted inputs and dependencies when the request authorizes execution. Lean elaboration, Lake setup, and `--view` modules can run code. A scratch directory keeps output out of the repository. It does not isolate execution. For a read-only explanation of untrusted input, inspect the source without running the compiler or view.
 
 ### TLA+ models
 
-Work in a scratch folder outside the repo. Write a TLA+ spec and its config. On macOS or Linux, run:
+For an existing model, use its spec, dependencies, and config unchanged for the first run. Pass `--out` to keep output outside the repository. For a new model, write the spec and config in a scratch folder. On macOS or Linux, run:
 
 ```sh
 "<skill dir>/scripts/statechart" SPEC.tla [--config FILE] [--view FILE] [--out DIR]
@@ -60,7 +60,8 @@ node --disable-warning=ExperimentalWarning "<skill dir>/scripts/statechart.ts" F
 
 ### Write the spec
 
-- Write each rule that the reader agrees to as an `INVARIANT`. A rule can check a screen, a result, a stored value, or a message. Add any variable a rule needs. Never weaken a rule to make it hold.
+- Use `INVARIANT` for a condition on each reachable state, such as "at most one worker owns this job." Use `PROPERTY` for a temporal promise, such as "every submitted job eventually finishes." State any fairness assumptions. Do not assume the progress you need to check.
+- Include the variables and actions the rule depends on. Check that the triggering state is reachable. Never weaken a rule to make it hold.
 - Write `Next` as a disjunction of the actions, such as `YouPressPlay \/ YouPressStop`. If you do not, the checker names every step `Next`.
 - A state with no step out breaks `NoDeadlock`, even if it is a valid end state. If an `INVARIANT` or `PROPERTY` already uses that name, the deadlock rule is `CHECK_DEADLOCK`. Add an action to `Next` that changes nothing and applies only to end states, such as `Done == phase \in {"paid", "failed"} /\ UNCHANGED vars`. Label it in `step()`.
 
@@ -97,11 +98,15 @@ Aim for 20 arrows or fewer. First use coarser `state()` labels. Merge values tha
 
 ### Read the TLA+ report
 
+Read `report.md` before interpreting the chart. Exit `0` means the configured checks passed for this model. Exit `1` means a rule broke. Report unchecked rules separately. Exit `2` means a command or check error. Exits `130` and `143` indicate interruption. Only exits `0` and `1` produce output files.
+
+For an invariant violation, give the shortest path the report identifies. For a temporal violation, describe any repeating cycle or stuttering step. A finite wait alone does not show that a job never finishes.
+
 - A state gets `breaks` when every model state behind it breaks a rule, and `mayBreak` when only some do. The Legend can list several rules under one mark. In the hand-off, say which state breaks which rule. In a regions chart, a state gets a mark when every combination of region states that includes it can break a rule. When a combination can break a rule and none of its states has a mark, every state in that combination gets a mark.
 - The checker explores beyond states that break rules, so the chart can show what happens after a bug. The checker might never finish exploring an unbounded model. Keep constants small or add a `CONSTRAINT`.
 - With `VIEW` or `SYMMETRY`, the checker counts equivalent states as one representative. An arrow may point to that representative rather than the state the step reaches. `report.md` notes when it does.
 - The checker checks rules on states beyond a `CONSTRAINT` or `ACTION_CONSTRAINT`, but does not explore those states or check them for deadlock. The chart shows an out-of-bound state only when a shortest bug path ends there, and `report.md` gives that path. It also checks rules after a step that `ACTION_CONSTRAINT` excludes, even when another path reaches the next state. The chart shows an excluded step only when a shortest bug path ends with it.
-- The command runs everystate with one worker on the config as written. When a rule breaks, it drops that rule and runs it again until no rule breaks. Each rerun stops at 100,000 distinct states. If a rerun reaches that limit or stops on an error, `report.md` lists unchecked rules under "Rules not checked" and the chart leaves them unmarked. Those rules may hold or break. Remove broken rules from the config or shrink the model to check them. The module that enforces the limit changes the module's variable order, so a `PROPERTY` rerun can find a different counterexample.
+- The command runs everystate with one worker on the original config. After a violation it drops that rule and reruns until no rule breaks. Each rerun stops at 100,000 distinct states. If a rerun hits the limit or errors, `report.md` lists "Rules not checked". The chart leaves those rules unmarked. To investigate, omit known broken rules in a scratch config or shrink the model. Report the new scope separately. The limit module changes variable order, so a `PROPERTY` rerun can find a different counterexample.
 - `tlc.out` holds the checker output on the config as written. When the chart omits the bug path for a broken rule, `tlc-RULE.out` holds the output of the run that found it.
 
 ## Lean 4 workflow
@@ -150,7 +155,7 @@ When the reader asks for an image or the chart is too large to read as text, [re
 
 Give the reader each chart you show, its Mermaid text, and the command to regenerate the files into a new `--out` folder.
 
-- For TLA+, add one line per bug with the rule, the reader's words for it, and the numbered path from `report.md`. State what the model leaves out and which steps `--view` hides.
-- For Lean 4, lead with `lemmas.mmd` and offer `proof.mmd` when available. Give the verdict and each unproven path from `report.md`. Note any supporting lemmas that `--view` hides.
+- For TLA+, name the config, bounds, exclusions, unchecked rules, and steps hidden by `--view`. Explain each broken rule in the reader's words. Give its numbered path from `report.md` or point to the corresponding checker log if the report omits the path. If there is no `chart.mmd`, give the result and state count instead.
+- For Lean 4, lead with `lemmas.mmd` and offer `proof.mmd` when available. Give the target statement, verdict, and each unproven path from `report.md`. Distinguish a missing proof from reliance on a custom axiom or native computation. None of these findings alone refutes the theorem. Note any supporting lemmas that `--view` hides.
 
 When a TLA+ model describes code, replay each bug path against the real code as a test or live reproduction, one step per action. If you cannot reproduce the bug, check where the model and code diverge before treating the path as a real bug.

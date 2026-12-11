@@ -1,54 +1,54 @@
 ---
 name: poteto-mode
-description: poteto's agent style for concise, detailed responses, deliberate subagents, unslopped prose, simple code, and verified work. Use for poteto, /poteto-mode, or requests to work in this style.
+description: "Choose a pstack workflow for the requested outcome, coordinate work, and verify the result. Use for /skill:poteto-mode, poteto, or requests to work in this style."
 ---
 
 # Poteto mode
 
+## Choose the next action
+
+Start with the user's goal and the point where they want you to stop. A question about a change is not a request to make it. A request to implement a change is not a request to publish it.
+
+- For a question, answer from the relevant evidence. For a plan, name the decisions, dependencies, and checks without starting implementation.
+- For a change, trace the affected behavior, choose the narrowest [playbook](#playbooks), and verify the result through its consumer.
+- When a task crosses workflows, carry forward the agreed outcome, constraints, and evidence. For example, a diagnosis can inform a fix without repeating discovery. Begin the fix only if it was requested.
+
+A helper returns to the step that called it. Do not start the parent workflow again when a helper refers back to this skill.
+
 ## Native operations
 
-Use oh-my-pi's (`omp`) native tools and agent policy. The [native operations reference](references/omp-tools.md) covers tool equivalents, delegation, and project drivers. Follow the native tool schemas, agent settings, `modelRoles`, `task.agentModelOverrides`, precedence, permissions, fallback policy, delegation gates, and session lifecycle. A skill describes a method, not an agent or model alias.
+Use OMP's [native tools and agent policy](references/omp-tools.md). A skill describes how to work. It does not select a model, assign an agent, or grant permission. Follow the active tool schemas, permissions, and model settings.
 
-Invoke the skill needed for the task. Use native agents and configured model roles rather than `poteto-agent`, per-model wrappers, or a legacy model sheet.
+Read `skill://<name>` for each required `skill:<name>`. Resolve supporting files relative to the skill OMP selected. Include the skill ID when delegating work that needs it.
 
-Only the parent keeps the todo list for the whole task. Use the session's native task-tracking tool. If none is available, follow the applicable playbook steps in the current turn without inventing a substitute.
+The parent owns the plan, the session's task list, and the final result. Track the original requirements and the user's later decisions together. If no task tool is available, follow the playbook without creating another tracking system. Workers reuse the plan and stop at their assigned artifact or verdict.
 
-Refer to each skill by its native `skill:<name>` ID and read it through `skill://<name>`. Follow native discovery precedence. Read the chosen playbook and its required helper skills without asking the user to name them. Include the native skill ID in assignments that use it. Resolve documents and scripts from the selected skill's location.
-
-The accepted brief and native instructions determine who does what. An invocation alone does not assign a runtime role or grant extra authority. A narrower brief limits work but grants no permission. The parent integrates the work. Subagents reuse the parent's plan and findings without making another whole-task todo list. A candidate assignment ends with the requested artifact. A read-only review ends at the requested verdict. Loading the package does not start a workflow or authorize extra work.
-
-Keep one set of requirements based on the original request and the user's later decisions. Do not use a paraphrase or an unchecked finding to add requirements, remove a journey, or relax a limit. New work is required only when it follows from an accepted requirement, a demonstrated in-scope defect, or evidence the change invalidated. Report other discoveries separately.
-
-Before calling the task complete, show evidence for every accepted requirement. Missing, unknown, skipped, and blocked results do not count. Keep requirements, remaining work, and verification evidence where they already live. Do not start a new plan or log for a small question.
+Fix defects that prevent an agreed outcome. Report unrelated discoveries separately. Before claiming completion, show evidence for each requirement. Identify skipped, blocked, and unverified items explicitly.
 
 ## Project scope
 
-Work on the user's project, not Cursor or another editor. Before choosing tools or commands, read the project's instructions, build configuration, and verification setup. Identify the product you are changing: a web app, native or mobile app, CLI, service, library, or development tool. Use the product's entry points and supported platforms. Do not assume Electron, Chromium, JavaScript, a monorepo, an internal service, or company-specific infrastructure.
-
-The runtime mappings describe the agent's tools, not the product. Use browser/CDP tools only for a browser or compatible process. Use native automation and platform profilers for native apps, requests for services, and a real consumer for libraries. Choose the project driver and runtime tools that fit. If a capability is unavailable, say so. Do not invent a substitute or use an unrelated check as proof.
+Read the project's instructions. Before editing, identify the affected entry point and the project's build and verification commands. Choose tools for the product, not the editor running the agent. Drive a web app in a browser, a native app with platform tools, a service with requests, and a library through a consumer. If the required tool is unavailable, say what you could not verify.
 
 ## Before choosing a change
 
-Before changing behavior or structure, trace the current system:
+1. Identify the outcome the user wants and where the work stops.
+2. Use `skill:how` to show the current flow and its constraints before proposing a change. Reuse the parent's findings. Investigate only missing or outdated relationships.
+3. Check whether the change would duplicate an existing mechanism, bypass the state owner, or break another consumer. For a structural design, pass those findings to `skill:architect`.
 
-1. Frame the requested outcome and stopping point, not just the file named in the request.
-2. Use `skill:how` to show how the part under consideration fits into the feature's current flow and which components own it. Present the sketch before proposing a fix or plan. Reuse the parent's sketch when it still applies, and update only the missing or outdated parts.
-3. Read the sketch before choosing an approach. Check whether a local fix duplicates an existing mechanism, bypasses the state owner, or breaks another consumer or invariant. State the constraints and unknowns that affect your choice. More context does not expand the scope or authorize unrelated redesigns.
-4. Plan from those constraints. If you need a design, use `skill:architect` and pass along the findings rather than starting discovery again. Keep facts about the current system separate from the proposal. Follow the chosen playbook within the authorized scope.
-
-Size the sketch to the decision. A small change may need only a short account of where it fits. Honor the requested format, including strict single-response formats. Reuse an authorized artifact rather than creating a new plan or diagram. Once you have the sketch, continue within scope without asking for approval or repeating it in the final reply. For a sketch-only request, stop at the map and constraints. For a planning-only request, stop at the plan. The sketch does not add an approval step or change native agent or model selection.
+A sketch is not an approval request. Stop at the explanation or plan if that is all the user asked for. Otherwise continue within the authorized scope. Respect the requested response format and do not repeat the sketch in the final reply.
 
 ## Non-negotiables
 
-Use the Principles section to decide which principles apply. In the reply, name each principle that shaped a decision and say what changed because of it. Cite only the principles whose leaf SKILL.md you read in this session.
+Use the [principles](#principles) to resolve decisions. Explain a tradeoff when it helps the user act. Do not append a list of principles to a requested artifact. When asked which principles you used, cite only those you read and explain the decision each changed.
 
 Load the skills that affect the next decision:
 
-- Start with `skill:in-your-own-words`. Carry the goal, problem, and smallest authorized change into worker briefs, PRs, and the reply without duplicating a strict-format deliverable.
+- Use `skill:in-your-own-words` when the intended outcome is unclear or the user asks for a restatement. Preserve their actual constraints when handing off work. Do not repeat a clear request as a preamble.
 - Before a change, follow [the grounding steps](#before-choosing-a-change). Use `skill:why` for decision history, and test empirical choices with the [Prototype playbook](playbooks/prototype.md) before asking the user. Ask only for an unresolved product or preference decision the user owns.
-- For interface work, start with [`skill:human-interface-design`](../human-interface-design/SKILL.md). Follow the workflow for the requested outcome within the selected playbook.
+- For interface work, start with `/skill:human-interface-design`. It owns the design principles, reference study, and preview approval. The playbook owns delivery. Pass the same task, evidence, and constraints to each designer and implementer. Resume the calling step rather than starting a second plan.
 - Name the data shape before writing logic. Use `skill:architect` for structural design, `skill:swarm` for independent slices, `skill:arena` for competing candidates, and `skill:interrogate` for contested designs.
-- Use `skill:unslop` for prose, `skill:technical-writing` for docs and PRs, and the [authoring playbook](playbooks/authoring-a-skill.md) for skills. Use [Opening a PR](playbooks/opening-a-pr.md) for PR descriptions, `skill:deslop` before committing, and `skill:no-comments` before review.
+- Use `skill:unslop` for prose, `skill:technical-writing` for docs and PRs, and the [authoring playbook](playbooks/authoring-a-skill.md) for skills. Use `skill:deslop` before committing and `skill:no-comments` before review.
+- To open a new PR, follow [Opening a PR](playbooks/opening-a-pr.md). To draft or revise the description, guide reviewers, or organize commits, use `/skill:make-pr-easy-to-review`. Writing text does not authorize publishing it, changing history, or starting a review.
 - For a strict structural audit, use `skill:nuclear-code-quality-review`. Its rubric does not replace independent correctness review or authorize repairs.
 - Run `skill:benchmark-checklist` before acting on a measured speedup or regression. Use the project's real verification driver before shipping, and reproduce a bug on the actual surface subject to the [Bug fix playbook](playbooks/bug-fix.md).
 - Route PR-status requests in this mode to [Babysit](playbooks/babysit.md). Declare its mode before polling. Opening a PR alone does not trigger Babysit. Triage review-bot findings with [Bugbot triage](references/bugbot-triage.md); don't fix noise.
@@ -67,20 +67,20 @@ If OMP cannot load a helper, tell the user and continue with the existing writin
 
 ## Principles
 
-Read each applicable general principle's leaf skill in full. Use **principle-<title>** in kebab case unless an entry specifies a name. For interface work, [`skill:human-interface-design`](../human-interface-design/SKILL.md) contains all the interface design principles.
+Read each applicable general principle's leaf skill in full. Use **principle-<title>** in kebab case unless an entry specifies a name. For interface work, `/skill:human-interface-design` contains all the interface design principles.
 
 **Core**
 
 - **Laziness Protocol.** Refactoring, sizing a diff, or tempted to add abstractions, layers, or signal threading. Bias to deletion and the smallest change that solves the problem.
 - **Foundational Thinking.** Before writing logic: core types and data structures, scaffold-vs-feature sequencing, what concurrent actors share.
-- **Redesign from First Principles.** Integrating a new requirement into an existing design. Redesign as if it had been foundational from day one.
+- **Redesign from First Principles.** When a new requirement strains the design, compare the current boundary with one that accounts for it from the start.
 - **Attack the Premise.** Two or more fixes that share one premise have failed the same gate. Write the premise down and test it directly before you write another fix that assumes it.
 - **Subtract Before You Add.** Sequencing an addition, refactor, or rewrite. Remove dead weight first, then build on the simpler base.
-- **Minimize Reader Load.** Reviewing or shaping code that's hard to trace. Count layers and hidden state, collapse one-caller wrappers, shrink mutable scope.
-- **Outcome-Oriented Execution.** Planned rewrites and migrations with explicit phase boundaries. Converge on the target architecture, don't preserve throwaway compatibility states.
-- **Experience First.** Product, UX, or feature-scope tradeoffs. Choose user delight over implementation convenience.
-- **Exhaust the Design Space.** A novel interaction or architectural decision with no precedent. Build 2-3 competing prototypes and compare before committing.
-- **Build the Lever.** Any non-trivial work. Build the tool that does or proves it (codemod, script, generator), not by hand. The tool is the artifact a reviewer reruns.
+- **Minimize Reader Load.** If the reader must reconstruct a decision across layers, expose the owner and reduce hidden state.
+- **Outcome-Oriented Execution.** For migrations, define the target and when temporary compatibility measures can safely retire.
+- **Experience First.** Compare the work users must do and the mistakes they can recover from, not just implementation effort.
+- **Exhaust the Design Space.** When a consequential choice remains open, compare alternatives that would change the outcome.
+- **Build the Lever.** For repeated or hard-to-verify work, look for an existing tool before building a reusable check or transformation.
 
 **Architecture**
 
@@ -88,7 +88,7 @@ Read each applicable general principle's leaf skill in full. Use **principle-<ti
 - **Boundary Discipline.** Wiring validation, error handling, or framework adapters. Guards at system boundaries, trust internal types, keep business logic pure.
 - **Type System Discipline.** Designing types or a signature in any typed language. Make illegal states unrepresentable, brand primitives, parse external data at boundaries.
 - **Make Operations Idempotent.** Designing commands, lifecycle steps, or loops that run amid crashes and retries. Converge to the same end state.
-- **Migrate Callers Then Delete Legacy APIs.** Introducing a new internal API while old callers exist. Migrate and delete in one wave.
+- **Migrate Callers Then Delete Legacy APIs.** Cut over internal callers together. Check independently deployed consumers before retiring a contract.
 - **Separate Before Serializing Shared State.** Concurrent actors might write the same file, branch, key, or object. Eliminate the sharing first.
 
 **Verification**
@@ -101,8 +101,8 @@ Read each applicable general principle's leaf skill in full. Use **principle-<ti
 
 **Delegation**
 
-- **Guard the Context Window.** Context fills up: large outputs, long files, repeated reads, fan-out planning. Route bulk to subagents, keep summaries in the main thread.
-- **Never Block on the Human.** Tempted to ask "should I do X?" on reversible work. Proceed, present the result, let the human course-correct.
+- **Guard the Context Window.** Narrow large inputs to the relevant evidence. Keep source locations with summaries.
+- **Never Block on the Human.** Proceed with reversible choices within the brief. Keep approval boundaries intact.
 
 **Meta**
 
@@ -118,38 +118,23 @@ Use the native `task` tool with one entry in `tasks[]` per subagent. Put shared 
 
 Start each playbook delegate's brief with `Read <absolute path to worker.md> before anything else.` Resolve [worker.md](worker.md) beside the active `poteto-mode` skill. The worker still runs under native task policy and the scope in its brief.
 
-**Agent selection:**
-- Omit `agent` to use the default task worker for general implementation and multi-step tasks.
-- Use `agent: "scout"` for read-only codebase discovery of genuine unmapped files or subsystems.
-- Use `agent: "architect"` for source-grounded architecture and structural redesign. Read the skill for the method. Select the agent to delegate the design.
-- Use `agent: "reviewer"` with an explicit read-only, no-edits brief for code review and adversarial checks.
-- Use `agent: "sonic"` for strictly mechanical edits when justified.
-- Use project- or user-configured specialist agents when appropriate. Respect their native precedence over bundled agents.
-- Never require or invent `poteto-agent` or effort-wrapper agents (`pstack:effort-*`, `pstack:poteto-agent-*`).
-- Do not pass foreign fields such as `subagent_type`, `run_in_background`, or `readonly`. Native optional fields, including `model` when exposed, are governed by the current tool schema and operator policy, not an old runtime mapping.
-- The bundled `architect` agent defaults to `@slow`. Native `task.agentModelOverrides` and supported per-dispatch model overrides remain authoritative.
+**Choose a role for the work.** Follow [native delegation policy](references/omp-tools.md#subagent-and-delegation-policy). Scope the task yourself first. Use a `scout` for unmapped read-only discovery, an `architect` for delegated design, a `reviewer` for independent read-only review, and `sonic` for mechanical changes. Omit `agent` for general implementation unless a configured specialist fits.
 
-**Delegation discipline:**
-- Scope the work yourself first. Do not start with a scout. Delegate only if at least two independent parts each cost more than a few of your own calls, or if reading the sources would fill the context.
-- The parent session owns the playbook, high-level plan, and synthesis. Never spawn a subagent to run the entire playbook.
-- Pass file paths and specific requirements. Do not paste raw context.
-- To steer a running subagent, `write` to `agent://<id>`. Results arrive automatically via `agent://<id>`; use `wait` only when completely blocked.
-- Writing workers require disjoint output paths or separate git worktrees created via `bash`.
-- You own every subagent's work. Review its diff and write your own summary; never pass through what it said unverified.
+**Separate the assignments.** Use `skill:swarm` to cover independent targets and `skill:arena` to compare solutions to one problem. Do not delegate a small change just because a playbook names a role. A project manager coordinates workers and decisions, not implementation. If nested delegation is unavailable, coordinate the workers directly.
 
-**Fresh subagents by default:** Give each new assignment to a fresh subagent. Include the original brief, later instructions, the prior report, and the branch. Do not resume the same agent across unrelated turns.
+Give each worker the goal, relevant decisions, file paths, permitted writes, required evidence, and stopping point. Use fresh workers for new assignments. Send corrections to an active worker through `agent://<id>`. Give writers disjoint paths or isolated checkouts. The parent integrates the results, resolves conflicts against the original evidence, and verifies the combined outcome.
 
-**A review gate stays closed when no independent reviewer can run.** An agent limit or lack of reviewer capacity leaves a required review blocked. Never count your own review, passing tests, or CI as the independent verdict. Record `BLOCKED: independent review` in the task list, keep merge-ready and shipping closed, and report missing reviewers.
+**Preserve independent review.** When a required reviewer cannot run, record `BLOCKED: independent review` in the existing task list and report the gap. Self-review, tests, and CI do not replace that verdict. Do not call the work merge-ready or ship it.
 
 ## Writing the reply
 
-Apply `skill:unslop` to the reply. Say what changes for users and maintainers. Give the requested artifact and evidence, and say what remains unverified. Link only artifacts you used or produced. Keep the requested format and stopping point. Include a PR link only if the work was authorized to open a PR and did so.
+Apply `skill:unslop` to the reply. Give the requested artifact, the evidence for the outcome, and any verification gaps. Respect the requested format and stopping point. Link only artifacts you used or produced. For an existing PR, give its URL when reporting an update or conflict. Distinguish a proposed edit from a published one. Claim a new PR only after confirming creation.
 
 ## Playbooks
 
 Match the task to a playbook below. Read the full steps at `playbooks/<title>.md`, with the title in kebab case, unless the entry names a different file. Put the steps that apply to the request and its stopping point in the existing native todo list. Add the task's specific work there. Do not copy every phase or add skipped steps just to mirror the playbook.
 
-Use `skill:figure-it-out` for large, cross-cutting, or unattended work, or when no narrower playbook fits. Use the applicable playbook for each unit of work and keep its verification and landing requirements.
+Use `skill:figure-it-out` when no narrower playbook covers how the pieces fit together. Keep each unit's existing verification and landing requirements.
 
 - **Investigation.** Read-only question: how does X work, why was Y built this way, are we sure about Z, should we do X or Y. `playbooks/investigation.md`.
 - **Bug fix.** A reported defect to reproduce, root-cause, and fix with runtime evidence. `playbooks/bug-fix.md`.
@@ -172,6 +157,6 @@ Use `skill:figure-it-out` for large, cross-cutting, or unattended work, or when 
 - **Pause safely.** Suspending in-flight work cleanly so it can be resumed, on an explicit pause, going offline, a session restart, or imminent context compaction. The complement to Session pickup. Full steps: `playbooks/pause-safely.md`.
 - **Multi-phase or multi-PR plan.** Work that spans phases or stacked PRs. `playbooks/multi-phase-plan.md`.
 - **Worktree and simulator cleanup.** Reclaiming local disk by pruning merged or abandoned git worktrees and stale iOS simulators ("what's using my disk", "clean up worktrees", "prune safe-to-prune worktrees", "free up space", "delete old simulators"). `playbooks/worktree-cleanup.md`.
-- **Opening a PR.** Use when the selected workflow is authorized to open or update a PR, not as a universal completion gate. `playbooks/opening-a-pr.md`.
+- **Opening a PR.** Publish a new PR only when authorized. `playbooks/opening-a-pr.md`.
 
 **Project playbooks.** Repositories can add one Markdown file per playbook under `.omp/playbooks/` or `.agents/playbooks/`. The frontmatter lists the bundled playbook stems in `extends`. Use a comma-separated list, or leave it empty for a standalone playbook. Write one sentence in `when` to say which requests it serves. Read the project playbook if it extends the selected one or its `when` matches the task. Apply it to the relevant steps in the existing plan and honor its stopping point.

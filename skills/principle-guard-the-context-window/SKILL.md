@@ -1,11 +1,11 @@
 ---
 name: principle-guard-the-context-window
-description: "Apply when context is filling up: large outputs, long files, repeated reads, fan-out planning. Route bulk to subagents; keep summaries in the main thread, not raw payloads."
+description: "Apply when large outputs, long files, repeated reads, or parallel work threaten to crowd out the facts needed for the next decision."
 hide: true
 ---
 
 # Guard the Context Window
 
-When context overflows, reasoning quality drops, compression can distort information, and work can stop.
+Start with the question the output must answer. Narrow the read or aggregate the data before delegating. For a long failure log, keep the first failing operation, its inputs, and a reference to the full trace. Check for distinct failures before discarding repetitions.
 
-Limit the number of files and turns per phase. Account for the context each mechanism consumes.
+If policy permits delegation and the material still will not fit, request findings with source locations and unresolved questions. Keep the original constraints and any conflicting evidence. Reopen the relevant source when a summary cannot settle a decision.

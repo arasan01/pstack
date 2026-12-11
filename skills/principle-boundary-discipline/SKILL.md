@@ -6,6 +6,6 @@ hide: true
 
 # Boundary Discipline
 
-Validate data, narrow types, and handle errors where data crosses a system boundary, such as CLI args, config files, external APIs, or the network. Parse raw data into domain types there. Keep transport and framework types out of public interfaces. Inside the boundary, trust the types. Do not revalidate or add redundant nil checks. Put business logic in pure functions with no framework dependencies. Keep the code that calls those functions thin.
+Parse raw input into domain types at the boundary. Map domain errors to exit codes or HTTP responses there. Keep framework types out of the domain API and business rules in pure functions.
 
-Is the data crossing a boundary now? If not, the validation is redundant. Can the calling code delegate the logic to a pure function? If so, extract the function.
+Trust the guarantees the parser established. Do not repeat a nil check for a required field. Enforce rules that depend on current state where that state can change. For example, parse a positive withdrawal amount once, but check the available balance in the transaction that debits the account.
