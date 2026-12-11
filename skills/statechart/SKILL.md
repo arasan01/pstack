@@ -1,6 +1,6 @@
 ---
 name: statechart
-description: "Check a TLA+ model with TLC or explain a Lean 4 proof, and draw the result as Mermaid. Show shortest bug paths for TLA+, and lemma dependencies, proof steps, gaps, failing steps, unchecked native code, and custom axioms for Lean 4. Use for /skill:statechart or to show a bug as a path through states."
+description: "Check a TLA+ model with everystate or explain a Lean 4 proof, and draw the result as Mermaid. Show shortest bug paths for TLA+, and lemma dependencies, proof steps, gaps, failing steps, unchecked native code, and custom axioms for Lean 4. Use for /skill:statechart or to show a bug as a path through states."
 ---
 
 # Statechart
@@ -32,7 +32,7 @@ node --disable-warning=ExperimentalWarning "<skill dir>/scripts/statechart.ts" S
 
 Without `--config`, the command uses `SPEC.cfg` beside the spec. Without `--out`, it writes to `SPEC-chart` beside the spec. Use `--tactics` only with Lean 4. The command exits `2` if you pass it with a TLA+ input.
 
-If TLC or Java is missing, the command installs both with mise and needs network access. To use an existing installation, set `TLA2TOOLS` to the path of `tla2tools.jar` and, if Java is not on `PATH`, set `JAVA` to the Java executable.
+The command uses everystate for TLA+ model checking and emits TLC-compatible logs. Set `EVERYSTATE` to an executable path or put `everystate` on `PATH`. On macOS and Linux with x64 or ARM64, the command can download the pinned everystate 0.4.8 release with mise when no executable is available.
 
 ### Lean 4 proofs
 
@@ -61,7 +61,7 @@ node --disable-warning=ExperimentalWarning "<skill dir>/scripts/statechart.ts" F
 ### Write the spec
 
 - Write each rule that the reader agrees to as an `INVARIANT`. A rule can check a screen, a result, a stored value, or a message. Add any variable a rule needs. Never weaken a rule to make it hold.
-- Write `Next` as a disjunction of the actions, such as `YouPressPlay \/ YouPressStop`. If you do not, TLC names every step `Next`.
+- Write `Next` as a disjunction of the actions, such as `YouPressPlay \/ YouPressStop`. If you do not, the checker names every step `Next`.
 - A state with no step out breaks `NoDeadlock`, even if it is a valid end state. If an `INVARIANT` or `PROPERTY` already uses that name, the deadlock rule is `CHECK_DEADLOCK`. Add an action to `Next` that changes nothing and applies only to end states, such as `Done == phase \in {"paid", "failed"} /\ UNCHANGED vars`. Label it in `step()`.
 
 ### Pick the TLA+ chart
@@ -98,11 +98,11 @@ Aim for 20 arrows or fewer. First use coarser `state()` labels. Merge values tha
 ### Read the TLA+ report
 
 - A state gets `breaks` when every model state behind it breaks a rule, and `mayBreak` when only some do. The Legend can list several rules under one mark. In the hand-off, say which state breaks which rule. In a regions chart, a state gets a mark when every combination of region states that includes it can break a rule. When a combination can break a rule and none of its states has a mark, every state in that combination gets a mark.
-- TLC explores beyond states that break rules, so the chart can show what happens after a bug. TLC might never finish exploring an unbounded model. Keep constants small or add a `CONSTRAINT`.
-- With `VIEW` or `SYMMETRY`, TLC counts equivalent states as one representative. An arrow may point to that representative rather than the state the step reaches. `report.md` notes when it does.
-- TLC checks rules on states beyond a `CONSTRAINT` or `ACTION_CONSTRAINT`, but does not explore those states or check them for deadlock. The chart shows an out-of-bound state only when a shortest bug path ends there, and `report.md` gives that path. TLC also checks rules after a step that `ACTION_CONSTRAINT` excludes, even when another path reaches the next state. The chart shows an excluded step only when a shortest bug path ends with it.
-- The command runs TLC with one worker on the config as written. When a rule breaks, it drops that rule and runs TLC again until no rule breaks. Each rerun stops at 100,000 distinct states. If a rerun reaches that limit or stops on an error, `report.md` lists unchecked rules under "Rules not checked" and the chart leaves them unmarked. Those rules may hold or break. Remove broken rules from the config or shrink the model to check them. The module that enforces the limit changes TLC's variable order, so a `PROPERTY` rerun can find a different counterexample.
-- `tlc.out` holds TLC's output on the config as written. When the chart omits the bug path for a broken rule, `tlc-RULE.out` holds the output of the run that found it. When Java runs with `-XX:+UseParallelGC` and TLC repeats its first warning, `tlc.out` records that warning once because TLC omits the duplicate from `-tool` output.
+- The checker explores beyond states that break rules, so the chart can show what happens after a bug. The checker might never finish exploring an unbounded model. Keep constants small or add a `CONSTRAINT`.
+- With `VIEW` or `SYMMETRY`, the checker counts equivalent states as one representative. An arrow may point to that representative rather than the state the step reaches. `report.md` notes when it does.
+- The checker checks rules on states beyond a `CONSTRAINT` or `ACTION_CONSTRAINT`, but does not explore those states or check them for deadlock. The chart shows an out-of-bound state only when a shortest bug path ends there, and `report.md` gives that path. It also checks rules after a step that `ACTION_CONSTRAINT` excludes, even when another path reaches the next state. The chart shows an excluded step only when a shortest bug path ends with it.
+- The command runs everystate with one worker on the config as written. When a rule breaks, it drops that rule and runs it again until no rule breaks. Each rerun stops at 100,000 distinct states. If a rerun reaches that limit or stops on an error, `report.md` lists unchecked rules under "Rules not checked" and the chart leaves them unmarked. Those rules may hold or break. Remove broken rules from the config or shrink the model to check them. The module that enforces the limit changes the module's variable order, so a `PROPERTY` rerun can find a different counterexample.
+- `tlc.out` holds the checker output on the config as written. When the chart omits the bug path for a broken rule, `tlc-RULE.out` holds the output of the run that found it.
 
 ## Lean 4 workflow
 
@@ -142,7 +142,7 @@ Only exits `0` and `1` write output files. Tactic extraction elaborates package 
 
 Show `chart.mmd` for TLA+, or `lemmas.mmd` first and `proof.mmd` when the reader needs the tactic breakdown for Lean 4. Show Mermaid text in `mermaid` code blocks.
 
-The full TLA+ chart is limited to 500 states, as counted by TLC on the config as written. Above 500 states, the command draws only bug paths. If no rule breaks above that limit, it writes no `chart.mmd`. The command still checks the rules, and `report.md` gives the state count and any bug paths. Shrink the model to draw the whole graph.
+The full TLA+ chart is limited to 500 states, as counted by the checker on the config as written. Above 500 states, the command draws only bug paths. If no rule breaks above that limit, it writes no `chart.mmd`. The command still checks the rules, and `report.md` gives the state count and any bug paths. Shrink the model to draw the whole graph.
 
 When the reader asks for an image or the chart is too large to read as text, [render it with Pele](references/render.md). Use another renderer only if the reader asks for it.
 

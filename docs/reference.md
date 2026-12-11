@@ -104,7 +104,7 @@ Install dependencies for the workflows you use:
 | --- | --- |
 | GitHub CLI, `gh` | PR monitoring and shipping. Authenticate with `gh auth login`. |
 | Bun | Bundled `watch-pr` scripts under `skills/poteto-mode/scripts`. |
-| Java and TLC | `statechart` TLA+ model checking. Use TLC 1.7.4. |
+| everystate | `statechart` TLA+ model checking. CI and the mise fallback use everystate 0.4.8. |
 | Lean 4 and Lake | `statechart` proof charts. Use Lean v4.34.1. See the [statechart skill](../skills/statechart/SKILL.md) for toolchain selection. |
 
 ## Maintenance

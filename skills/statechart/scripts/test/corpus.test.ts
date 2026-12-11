@@ -9,11 +9,11 @@ import { check, PINNED_FLAGS } from "../run.ts";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const corpus = path.join(here, "corpus");
-const skip = !process.env.TLA2TOOLS && "set TLA2TOOLS to the path of tla2tools.jar to run TLC";
+const skip = !process.env.EVERYSTATE && "set EVERYSTATE to the path of the everystate executable";
 const read = (file: string) => fs.readFileSync(file, "utf8");
 
 for (const name of fs.readdirSync(corpus)) {
-  test(`${name} gives the committed chart and report when TLC runs`, { skip }, () => {
+  test(`${name} gives the committed TLC chart and report when everystate runs`, { skip }, () => {
     const dir = path.join(corpus, name);
     const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "statechart-corpus-"));
     const tlc = path.join(tmp, "tlc");
@@ -33,8 +33,8 @@ for (const name of fs.readdirSync(corpus)) {
         encoding: "utf8",
         env: {
           ...process.env,
-          JAVA: path.join(here, "java.ts"),
-          STATECHART_JAVA: process.env.JAVA ?? "java",
+          EVERYSTATE: path.join(here, "checker.ts"),
+          STATECHART_EVERYSTATE: process.env.EVERYSTATE,
           STATECHART_RECORD: tlc,
         },
       },
@@ -56,8 +56,8 @@ for (const name of fs.readdirSync(corpus)) {
   });
 }
 
-test("a spec in a folder whose name is not ASCII checks under the POSIX locale", { skip }, () => {
-  const dir = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "statechart-corpus-")), "spec-é");
+test("a spec in a folder with non-ASCII and library separator characters checks under the POSIX locale", { skip }, () => {
+  const dir = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "statechart-corpus-")), "spec-é;");
   fs.cpSync(path.join(corpus, "Login"), dir, { recursive: true });
   const out = path.join(dir, "out");
   const r = spawnSync(
@@ -196,7 +196,7 @@ for (const [input, name, tla] of [
     counter("Pre", ["Notes before the header: VARIABLES fake"], ["VARIABLE x"]),
   ],
 ] as const) {
-  test(`a spec with ${input} gives plain TLC's exit and path`, { skip }, () => {
+  test(`a spec with ${input} gives plain TLC's exit and path`, { skip: skip || !process.env.TLA2TOOLS }, () => {
     const base = writeSpec(name, [...tla], "SPECIFICATION Spec\nINVARIANT Low\n");
     const tlc = plainTlc(base);
     assert.equal(tlc.rule, "Low");
@@ -253,18 +253,17 @@ test("a property that breaks on a loop draws the loop and reports it", { skip },
 });
 
 test(
-  "a property's loop comes from the whole state graph when TLC explores for over 3 seconds",
+  "a property's loop is drawn from the complete state graph",
   { skip },
   () => {
     const base = writeSpec(
-      "SlowLoop",
+      "DeepLoop",
       [
-        "---- MODULE SlowLoop ----",
-        "EXTENDS Integers, TLC",
+        "---- MODULE DeepLoop ----",
+        "EXTENDS Integers",
         "VARIABLE x",
-        'Late(v) == IF \\E i \\in 1..2000000000 : TLCGet("duration") >= 6 THEN v ELSE v',
         "Init == x = 0",
-        "Deep == x \\in 0..14 /\\ x' = IF x = 5 THEN Late(x + 1) ELSE x + 1",
+        "Deep == x \\in 0..14 /\\ x' = x + 1",
         "Turn == x = 15 /\\ x' = 16",
         "Back == x = 16 /\\ x' = 15",
         "Leave == x = 0 /\\ x' = -1",
@@ -369,8 +368,8 @@ for (const [width, height, config, status, drawn, chart, header] of [
           encoding: "utf8",
           env: {
             ...process.env,
-            JAVA: path.join(here, "java.ts"),
-            STATECHART_JAVA: process.env.JAVA ?? "java",
+            EVERYSTATE: path.join(here, "checker.ts"),
+            STATECHART_EVERYSTATE: process.env.EVERYSTATE,
             STATECHART_RECORD: tlc,
           },
         },
@@ -387,12 +386,12 @@ for (const [what, tla, where] of [
   [
     "an unknown name",
     ["---- MODULE Broken ----", "VARIABLE x", "Init == x = 0", "Next == x' = y", "===="],
-    /^line 4, col 14 to line 4, col 14 of module Broken\n+Unknown operator: `y'\.$/m,
+    /^Unknown operator: `y'\.$/m,
   ],
   [
     "a parse error",
     ["---- MODULE Broken ----", "VARIABLE x", "Init == x = = 0", "Next == x' = x", "===="],
-    /^Encountered "0" at line 3, column 15/m,
+    /^Expected expression but found '=' at line 3, col 13 of module Broken$/m,
   ],
   [
     "twelve unknown names",
@@ -404,18 +403,17 @@ for (const [what, tla, where] of [
       "Next == x' = x",
       "====",
     ],
-    /^\*\*\* Errors: 12\n+line 4, col 7 to line 4, col 8 of module Broken\n+Unknown operator: `u0'\.$/m,
+    /^Unknown operator: `u0'\.$/m,
   ],
 ] as const)
   test(
-    `a spec with ${what} gets SANY's line and column, not a Java stack trace`,
+    `a spec with ${what} includes everystate's diagnostic`,
     { skip },
     async () => {
       const base = writeSpec("Broken", [...tla], "INIT Init\nNEXT Next\n");
       await assert.rejects(check(`${base}.tla`, `${base}.cfg`), (error: Error) => {
         assert.match(error.message, /^SANY could not read .*Broken\.tla \(exit 1\):\n/);
         assert.match(error.message, where);
-        assert.doesNotMatch(error.message, /^\s+at tla2sany\./m);
         return true;
       });
     },

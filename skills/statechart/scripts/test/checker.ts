@@ -19,8 +19,8 @@ if (log && config) fs.appendFileSync(log, `## ${name}\n${fs.readFileSync(config,
 
 const TAG = /"chart-[0-9a-f]{32}"/g;
 
-const java = (folder: string, args: string[]) => {
-  const r = spawnSync(process.env.STATECHART_JAVA ?? "java", args, {
+const check = (folder: string, args: string[]) => {
+  const r = spawnSync(process.env.STATECHART_EVERYSTATE ?? "everystate", args, {
     encoding: "utf8",
     maxBuffer: 1 << 30,
   });
@@ -33,10 +33,10 @@ if (record) {
   let tool = plain ? args.map((a, i) => (args[i - 1] === "-workers" ? "1" : a)) : args;
   const wantsPlainText = tool.includes("tlc2.TLC") && !tool.includes("-tool");
   if (wantsPlainText) tool = tool.flatMap((a) => (a === "tlc2.TLC" ? [a, "-tool"] : [a]));
-  const r = java(record, tool);
+  const r = check(record, tool);
   if (dump && fs.existsSync(dump)) fs.copyFileSync(dump, path.join(record, "graph.dot"));
   if (plain && tool.includes("-tool"))
-    java(
+    check(
       plain,
       tool
         .filter((a) => a !== "-tool")
