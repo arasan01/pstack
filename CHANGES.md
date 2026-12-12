@@ -2,6 +2,10 @@
 
 This file is the release changelog, with one `## <version> - <title>` entry per release, newest first.
 
+## 1.3.0 - remove Dexter mouse assistance
+
+- Stack now leaves mouse gestures to the host’s Computer Use tools. This release removes the optional Dexter skill and the Windows and Linux bridge. If you configured the bridge manually, remove its MCP entry before updating.
+
 ## 1.2.0 - make product launch videos
 
 - [`launch-video`](skills/launch-video/SKILL.md) turns a product brief or release notes into a script, timed storyboard or finished film. [Watch the Photo Editor showcase](skills/launch-video/assets/amber.mp4) or [try the release demo](skills/launch-video/references/board.md).
