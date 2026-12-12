@@ -15,9 +15,9 @@ modelPresets:
     modelRoles:
       default: openai-codex/gpt-6.2-sol:high
       smol: openai-codex/gpt-6.1-terra:medium
-      slow: openai-codex/gpt-6.2-sol:max
+      slow: openai-codex/gpt-6.3-astra:medium
       task: openai-codex/gpt-6.2-sol:medium
-      ultra: openai-codex/gpt-6.3-astra:high
+      ultra: openai-codex/gpt-6.3-astra:xhigh
       plan: openai-codex/gpt-6.3-astra:high
       vision: openai-codex/gpt-6.2-sol:medium
       commit: openai-codex/gpt-6.2-sol:low
