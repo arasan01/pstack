@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "stack",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Engineering workflows, interface design skills and development principles for coding agents.",
   "extensions": {
     "com.openai": {

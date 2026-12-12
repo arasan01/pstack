@@ -2,6 +2,11 @@
 
 This file is the release changelog, with one `## <version> - <title>` entry per release, newest first.
 
+## 1.0.4 - make video recaps stand on their own
+
+- `ketchup-video` checks the subtitled storyboard before encoding so viewers can identify the subject, comparison and limits without reopening the chat.
+- The default thin glass theme uses a frosted background and a separate dark subtitle strip. [Preview the two-scene example](skills/ketchup-video/storyboard.svg).
+
 ## 1.0.3 - install stack in ChatGPT Work from a release ZIP
 
 - Download `stack-1.0.3.zip` from GitHub Releases and follow the [ChatGPT Work setup instructions](skills/arasan01-help/references/setup.md#chatgpt-work). Upload each new ZIP to the existing plugin to update it.
