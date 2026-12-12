@@ -6,24 +6,24 @@ modelRoles:
   vision: openai-codex/gpt-6.3-astra:medium
   plan: openai-codex/gpt-6.3-astra:high
   commit: openai-codex/gpt-6.3-astra:low
-  tiny: openai-codex/gpt-6.3-astra:high
+  tiny: openai-codex/gpt-6-luna:high
   memory: openai-codex/gpt-6.3-astra:low
   task: openai-codex/gpt-6.3-astra:medium
-  judge: openai-codex/gpt-6.3-astra:low
+  judge: openai-codex/gpt-6-luna:low
 modelPresets:
   normal:
     modelRoles:
-      default: openai-codex/gpt-6.3-astra:high
-      smol: openai-codex/gpt-6.3-astra:medium
-      slow: openai-codex/gpt-6.3-astra:max
-      task: openai-codex/gpt-6.3-astra:medium
-      ultra: openai-codex/gpt-6.3-astra:high
+      default: openai-codex/gpt-6.2-sol:high
+      smol: openai-codex/gpt-6.1-terra:medium
+      slow: openai-codex/gpt-6.3-astra:medium
+      task: openai-codex/gpt-6.2-sol:medium
+      ultra: openai-codex/gpt-6.3-astra:xhigh
       plan: openai-codex/gpt-6.3-astra:high
-      vision: openai-codex/gpt-6.3-astra:medium
-      commit: openai-codex/gpt-6.3-astra:low
-      memory: openai-codex/gpt-6.3-astra:low
-      tiny: openai-codex/gpt-6.3-astra:high
-      judge: openai-codex/gpt-6.3-astra:low
+      vision: openai-codex/gpt-6.2-sol:medium
+      commit: openai-codex/gpt-6.2-sol:low
+      memory: openai-codex/gpt-6.2-sol:low
+      tiny: openai-codex/gpt-6-luna:high
+      judge: openai-codex/gpt-6-luna:low
     defaultThinkingLevel: auto
   ultra:
     modelRoles:
@@ -36,8 +36,8 @@ modelPresets:
       vision: openai-codex/gpt-6.3-astra:medium
       commit: openai-codex/gpt-6.3-astra:low
       memory: openai-codex/gpt-6.3-astra:low
-      tiny: openai-codex/gpt-6.3-astra:high
-      judge: openai-codex/gpt-6.3-astra:low
+      tiny: openai-codex/gpt-6-luna:high
+      judge: openai-codex/gpt-6-luna:low
     defaultThinkingLevel: auto
 modelRoleStorage: global
 task:
@@ -152,7 +152,7 @@ retry:
     web:
       - web/parallel
       - web/duckduckgo
-      - openai-codex/gpt-6.3-astra
+      - openai-codex/gpt-6-luna
       - web/public
       - web/tavily
       - web/ecosia
