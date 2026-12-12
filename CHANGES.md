@@ -2,6 +2,11 @@
 
 This file is the release changelog, with one `## <version> - <title>` entry per release, newest first.
 
+## 1.2.0 - make product launch videos
+
+- [`launch-video`](skills/launch-video/SKILL.md) turns a product brief or release notes into a script, timed storyboard or finished film. [Watch the Photo Editor showcase](skills/launch-video/assets/amber.mp4) or [try the release demo](skills/launch-video/references/board.md).
+- Plan a [presenter shoot](skills/launch-video/references/presenter.md), cut to the product on the speaker’s cue and [compare room reduction](skills/launch-video/references/dialogue.md) on phone recordings at matched loudness.
+
 ## 1.1.0 - make video recaps stand on their own
 
 - `ketchup-video` checks the subtitled storyboard before encoding so viewers can identify the subject, comparison and limits without reopening the chat.
