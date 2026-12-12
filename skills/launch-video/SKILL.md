@@ -37,7 +37,9 @@ Define the look in shootable terms. Pick a focal object, scale, lighting directi
 
 ## Include an on-camera speaker
 
-For even a brief appearance, follow [the live-action guide](references/presenter.md). Cut from face to hands to demonstration on the speaker’s cues. Use real footage and recorded speech. Before filming, supply a script, shot list and available inserts. Leave the speaker unpictured.
+For even a brief appearance, follow [the live-action guide](references/presenter.md). Cut to the product on the speaker’s cue. Use real footage and recorded speech. Before filming, supply a script, shot list and available inserts. Leave the speaker unpictured.
+
+For phone recordings or unclear speech, [compare dialogue treatments](references/dialogue.md) before adding music. Match loudness, keep the natural voice and verify sync after encoding.
 
 ## Direct a showcase
 

@@ -19,7 +19,7 @@ Write a thought per breath in the speaker’s own vocabulary. Mark the word that
 
 ## An 18-second pickup plan for Textile Designer
 
-This is an alternate shoot for the [Meridian example](showcase.md#textile-designer-at-a-fixed-scale). The presenter and tabletop takes are still to be filmed. The times are rehearsal targets. Adjust them to the recorded delivery, including pauses.
+This is an alternate shoot for the [Meridian example](showcase.md#textile-designer-at-a-fixed-scale). The times are rehearsal targets for a shoot with printed samples. Adjust them to the recorded delivery, including pauses.
 
 | Edit time | Picture and cue | Dialogue and recording |
 | --- | --- | --- |
@@ -31,6 +31,14 @@ This is an alternate shoot for the [Meridian example](showcase.md#textile-design
 | 15.75–18 s | C2 · Match the printed motif to the title on warm paper. | Finish A2 over the mark. Let music enter in the last pause. |
 
 **Shoot order.** Prepare two prints at the same scale and mark the chair and paper positions. Record the whole performance in setup A, including both print states. A1 and A2 identify sections of that performance. Move overhead for B1 and reset to five columns. For C1, capture both states and the dimension. Build C2 from the same motif. Save the best take and an alternate for the return to camera.
+
+## Adapt the board to the recorded words
+
+The 17-second phone edit had a speaker and no tabletop insert. The speaker referred to a column, so the opening paired the face with the pattern and highlighted the rightmost column. The presenter returned beside the same grid with four columns. The fabric was an illustration outside the captured UI.
+
+At 8.5 s, the word for “four” landed on the change from five columns to four. Enlarge the quantity the person names. Showing the total motif count here would make the viewer translate 20 and 16 back into columns. Hold the 52 mm dimension for the next line. Caption the recorded take, including any changes from rehearsal.
+
+Check phone rotation and color metadata before cropping. For HDR footage in an SDR edit, inspect skin and highlights after tone mapping. [Clean the recorded speech](dialogue.md) on a separate track.
 
 ## Cut from the voice outward
 

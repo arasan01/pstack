@@ -1,6 +1,6 @@
 # Score the edit
 
-Mark cue times on the storyboard before choosing music. Note the sound that must win at each point. If the request says silent, skip music generation and export without audio. For an audio demo, audition the product alone first. Never use an unrelated track as evidence of what the product produces.
+For a filmed speaker, [check the dialogue alone](dialogue.md) first. Mark cue times on the storyboard before choosing music. Note the sound that must win at each point. If the request says silent, skip music generation and export without audio. For an audio demo, audition the product alone first. Never use an unrelated track as evidence of what the product produces.
 
 ## A 30-second example
 
