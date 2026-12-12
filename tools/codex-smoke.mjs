@@ -1,7 +1,8 @@
 #!/usr/bin/env bun
 import assert from "node:assert/strict";
 import { mkdirSync, realpathSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { join } from "node:path";
+import { codexDiscovery } from "./smoke/codex.mjs";
 import { fileURLToPath } from "node:url";
 import { isolatedEnvironment, makeWorkspace, requireSuccess, run } from "./smoke/runner.mjs";
 import { agentSkills } from "./validate-package.mjs";
@@ -44,12 +45,8 @@ try {
   const hooks = replies.get(3).data[0];
   assert.deepEqual(skills.errors, []);
   assert.deepEqual(hooks.errors, []);
-  const home = realpathSync(env.CODEX_HOME);
-  const installed = skills.skills.filter(skill => skill.enabled && skill.path.startsWith(`${home}/`) && skill.path.includes("/pstack/"));
-  const names = installed.map(skill => dirname(skill.path).split("/").pop()).sort();
+  const { names, start } = codexDiscovery(realpathSync(env.CODEX_HOME), skills.skills, hooks.hooks);
   assert.deepEqual(names, agentSkills(join(repo, "skills")).map(skill => skill.name));
-  const root = dirname(dirname(dirname(installed[0].path)));
-  const start = hooks.hooks.find(hook => hook.eventName === "sessionStart" && hook.sourcePath.startsWith(`${root}/`));
   assert.ok(start, `SessionStart not discovered: ${JSON.stringify(hooks)}`);
   console.log(`Codex: ${names.length} installed skills, SessionStart (${start.trustStatus})`);
 } finally {

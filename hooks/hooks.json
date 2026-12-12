@@ -5,7 +5,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "printf 'Read pstack skills and guides one file per tool call. If output is truncated, read the missing ranges before proceeding. Before starting work, read and follow skill:poteto-mode at %s/skills/poteto-mode/SKILL.md. For UI design, implementation or review, also read skill:human-interface-design at %s/skills/human-interface-design/SKILL.md in a separate call before acting.\\n' \"$PLUGIN_ROOT\" \"$PLUGIN_ROOT\""
+            "command": "printf 'Read pstack skills and guides one file per tool call. If output is truncated, read the missing ranges before proceeding. Before starting work, read and follow skill:poteto-mode at %s/skills/poteto-mode/SKILL.md. For UI design, implementation or review, also read skill:human-interface-design at %s/skills/human-interface-design/SKILL.md in a separate call before acting.\\n' \"$PLUGIN_ROOT\" \"$PLUGIN_ROOT\"",
+            "commandWindows": "powershell.exe -NoProfile -NonInteractive -Command \"[Console]::OutputEncoding = [Text.UTF8Encoding]::new(); 'Read pstack skills and guides one file per tool call. If output is truncated, read the missing ranges before proceeding. Before starting work, read and follow skill:poteto-mode at {0}\\skills\\poteto-mode\\SKILL.md. For UI design, implementation or review, also read skill:human-interface-design at {0}\\skills\\human-interface-design\\SKILL.md in a separate call before acting.' -f [Environment]::GetEnvironmentVariable('PLUGIN_ROOT')\""
           }
         ]
       }
