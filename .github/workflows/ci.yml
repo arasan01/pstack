@@ -42,6 +42,10 @@ jobs:
         run: bun run validate
       - name: Run root unit and invariant tests
         run: bun test tests/
+      - name: Verify plugin installation with Codex CLI on Linux
+        run: |
+          bun install --cwd tools/smoke --frozen-lockfile --ignore-scripts
+          CODEX_BIN="$PWD/tools/smoke/node_modules/.bin/codex" bun run test:smoke:codex
 
   worktree-audit:
     name: ${{ matrix.name }}

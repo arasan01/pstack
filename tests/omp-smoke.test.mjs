@@ -1,11 +1,42 @@
 import { afterEach, expect, test } from "bun:test";
-import { existsSync, unlinkSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { execFileSync } from "node:child_process";
+import { existsSync, readFileSync, unlinkSync, writeFileSync } from "node:fs";
+import { join, win32 } from "node:path";
+import { codexDiscovery } from "../tools/smoke/codex.mjs";
 import { parseArgs } from "../tools/omp-smoke.mjs";
 import { inspectTrace, isolatedEnvironment, makeWorkspace, parseEvents, parseModelCatalog, requireSuccess, run, snapshot } from "../tools/smoke/runner.mjs";
 
 const cleanups = [];
 afterEach(() => { for (const cleanup of cleanups.splice(0)) cleanup(); });
+
+test("SessionStart resolves both installed skills outside the project without interpreting the path", () => {
+  const fixture = makeWorkspace();
+  cleanups.push(fixture.dispose);
+  const { hooks } = JSON.parse(readFileSync(new URL("../hooks/hooks.json", import.meta.url), "utf8"));
+  const [{ command, commandWindows }] = hooks.SessionStart[0].hooks;
+  const windows = process.platform === "win32";
+  const root = (windows ? "C:\\Users\\" : "/tmp/") + "開発 & O'Brien $home";
+  const context = execFileSync(windows ? "powershell.exe" : "sh",
+    windows ? ["-NoProfile", "-NonInteractive", "-Command", commandWindows] : ["-c", command],
+    { cwd: fixture.workspace, env: { ...process.env, PLUGIN_ROOT: root }, encoding: "utf8", input: "{}" });
+  for (const name of ["poteto-mode", "human-interface-design"]) {
+    expect(context).toContain(join(root, "skills", name, "SKILL.md"));
+  }
+});
+
+test("Codex matches Windows skills and the hook only inside the same installed version", () => {
+  const home = "C:\\Users\\開発\\Codex home";
+  const root = `${home}\\plugins\\cache\\pstack\\pstack\\1.0.1`;
+  const skills = [root, `${home}-other\\pstack`].map(dir => ({
+    enabled: true, path: `${dir}\\skills\\poteto-mode\\SKILL.md`,
+  }));
+  const hooks = [`${root}0`, root].map(dir => ({
+    eventName: "sessionStart", sourcePath: `${dir}\\hooks\\hooks.json`,
+  }));
+  const { names, start } = codexDiscovery(home, skills, hooks, win32);
+  expect(names).toEqual(["poteto-mode"]);
+  expect(start).toBe(hooks[1]);
+});
 
 function assistant(model = "wanted", stopReason = "stop") {
   return { type: "message_end", message: { role: "assistant", provider: "provider", model, stopReason, content: [{ type: "text", text: "finished" }] } };

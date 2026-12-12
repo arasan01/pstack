@@ -2,6 +2,11 @@
 
 This file is the release changelog, with one `## <version> - <title>` entry per release, newest first.
 
+## 1.0.1 - start Codex sessions on Windows without Bash
+
+- Use Windows PowerShell for the optional `SessionStart` hook. The hook passes the installed skill paths to Codex even when the plugin directory contains spaces or non-ASCII characters.
+- Recognize Windows paths when checking installed Codex skills and their startup hook.
+
 ## 1.0.0 - use the same pstack skills in OMP and Codex
 
 - Install pstack as an OMP plugin or an Agent Plugin for Codex CLI and Codex in ChatGPT desktop. Both hosts use the same 72 skills. See [poteto-help](skills/poteto-help/SKILL.md) for setup and updates.

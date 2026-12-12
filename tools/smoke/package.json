@@ -1,0 +1,7 @@
+{
+  "name": "pstack-smoke",
+  "private": true,
+  "devDependencies": {
+    "@openai/codex": "0.177.1"
+  }
+}

@@ -1,5 +1,4 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { execFileSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
@@ -97,18 +96,6 @@ describe("OMP package validation and boundary checks", () => {
     expect(result.skillsCount).toBeGreaterThan(50);
     expect(result.publicSkillsCount).toBeGreaterThan(30);
     expect(result.agentsCount).toBeGreaterThanOrEqual(1);
-  });
-
-  test("SessionStart points to the installed mode and UI skills from another project", () => {
-    const root = "/tmp/Codex home/pstack";
-    const { hooks } = JSON.parse(readFileSync(join(repoRoot, "hooks/hooks.json"), "utf8"));
-    const [{ command }] = hooks.SessionStart[0].hooks;
-    const context = execFileSync("sh", ["-c", command], {
-      cwd: tmpdir(), env: { PLUGIN_ROOT: root }, encoding: "utf8", input: "{}",
-    });
-    for (const name of ["poteto-mode", "human-interface-design"]) {
-      expect(context).toContain(`${root}/skills/${name}/SKILL.md`);
-    }
   });
 
   test("a valid fixture passes validation", () => {
