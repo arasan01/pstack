@@ -4,8 +4,6 @@
 
 [ChatGPT Work](#chatgpt-work) では GitHub Releases の ZIP を使います。[Codex CLI](#codex-cli) と [ChatGPT デスクトップの Codex](#chatgpt-デスクトップの-codex) では GitHub から同じプラグインを導入できます。[Oh My Pi（OMP）](#omp-に-stack-だけを導入する) でも同じスキルを使えます。使う環境の手順だけを選んでください。
 
-[Dexter によるマウス操作の補助](../../dexter-assist/setup.md)は任意です。通常の導入・更新では設定しません。
-
 ## ChatGPT Work
 
 初回も更新時も [GitHub Releases](https://github.com/arasan01/stack/releases) の **Assets** から `stack-<バージョン>.zip` をダウンロードします。たとえばタグが `v1.1.0` なら `stack-1.1.0.zip` を選びます。**Source code (zip)** はリポジトリ全体のアーカイブです。アップロードには使いません。

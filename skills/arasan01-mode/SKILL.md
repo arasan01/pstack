@@ -43,7 +43,6 @@ Explain tradeoffs that help the user act. Do not append a principles list. If as
 
 Load the skills that affect the next decision:
 
-- For Computer Use gestures without reliable host actions, follow `skill:dexter-assist` automatically.
 - Use `skill:in-your-own-words` when the intended outcome is unclear or the user asks for a restatement. Preserve their actual constraints when handing off work. Do not repeat a clear request as a preamble.
 - Before a change, follow [the grounding steps](#before-choosing-a-change). Use `skill:why` for decision history, and test empirical choices with the [Prototype playbook](playbooks/prototype.md) before asking the user. Ask only for an unresolved product or preference decision the user owns.
 - For interface work, start with `skill:human-interface-design`. It owns the design principles, reference study, and preview approval. The playbook owns delivery. Pass the same task, evidence, and constraints to each designer and implementer. Resume the calling step rather than starting a second plan.
