@@ -9,7 +9,6 @@ Start with [arasan01-help](../skills/arasan01-help/SKILL.md) for [installation a
 | Skill ID | Use it when |
 | --- | --- |
 | `skill:arasan01-mode` | default entry point; map the current system and check the change boundary before choosing an approach |
-| [`skill:dexter-assist`](../skills/dexter-assist/SKILL.md) | assist a visible mouse gesture with an explicitly configured Dexter client |
 | `skill:in-your-own-words` | restate the user's goal and the problem before starting |
 | `skill:sharpen` | deepen a prompt without expanding its scope; ask for small prototypes when an experiment can settle a choice |
 | `skill:reframe` | find the expert terms for what you are building, check the sources, and rewrite your description |

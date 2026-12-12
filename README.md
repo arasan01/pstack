@@ -24,8 +24,6 @@ https://github.com/arasan01/stack/blob/main/skills/arasan01-help/references/setu
 https://github.com/arasan01/stack/blob/main/skills/arasan01-help/references/setup.md に従い、今の OMP プロファイルに stack、yomiyasu、imozuru を導入・更新してください。AWS を含む導入済みの全ユーザープラグインも更新し、結果を確認してください。既存の設定を保ち、任意のツールは指定したものだけ追加してください。AWS や定期更新の希望を聞く必要はありません。
 ```
 
-[Dexter でマウス操作を補助する](skills/dexter-assist/setup.md)場合だけ、操作する端末に合わせて MCP を追加します。
-
 ## 使い方
 
 **[arasan01-help](skills/arasan01-help/SKILL.md)** が、目的に合うスキルや作業の進め方を案内する窓口です。

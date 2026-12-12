@@ -4,7 +4,6 @@ Recommend the narrowest skill that fits. For a broader task, use `skill:arasan01
 
 | Goal | Start here |
 | --- | --- |
-| Use Dexter for a drag, slider, or canvas gesture | [`skill:dexter-assist`](../dexter-assist/SKILL.md) |
 | Check what the agent understood | `skill:in-your-own-words` |
 | Improve a prompt without doing the work | `skill:sharpen` |
 | Learn the field's terms and rewrite a description | `skill:reframe` |
