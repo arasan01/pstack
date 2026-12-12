@@ -39,6 +39,14 @@ Keep shared objects in place. Plan what moves or changes and why. For a comparis
 
 Give each scene one short line of subtitles in the user's language. Explain the implication in plain words. Leave the labels to identify the evidence. Use a consistent strip below the picture, reserved for the subtitle. Check the smallest labels and the whole line at chat width. If they compete for space, cut words or zoom in.
 
+## Use the thin glass theme
+
+Use [these two frames](storyboard.svg) as the default visual reference unless the user requests another style. Keep the same light source, background and margins across the sequence. At 640 × 360, use the SVG’s `glass` group as a reusable base or reproduce it at the output scale.
+
+- Let one pale pane float over broad blue and cyan curves. Blur only the background beneath it (13 px radius at reference size). Add a cool white tint around 65% opacity, a fine white edge and rounded corners. Leave a narrow clear margin so the change in focus is visible.
+- Draw text and data on top at full opacity. Use a bold sans serif, navy ink (#112950) and blue emphasis (#0052b4). Preserve original colors and sharp edges in captures. Keep the glass off the evidence itself.
+- Set white subtitles on a separate dark navy strip (#081a3d at about 82% opacity). Leave breathing room at both ends. At chat width, inspect the lightest and darkest areas behind text. Strengthen the tint or simplify the backdrop wherever a label loses contrast. If blur is unavailable, use a pre-softened background.
+
 ## Review before encoding
 
 View the stills in order at chat width, including the subtitles. Check each still separately if a contact sheet makes text too small. For transitions that carry meaning, include a key frame. Keep explanations outside the frame out of the review.
