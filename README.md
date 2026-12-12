@@ -10,18 +10,18 @@ ChatGPT Work、ChatGPT デスクトップアプリの Codex、Codex CLI、Oh My 
 
 **Codex と OMP**
 
-使う環境に合わせて、次の1行を送ってください。日本語の推敲と資料調査のスキルも入ります。AWS のツールは必要なものだけ選べます。
+初回も定期更新も、使う環境の依頼文をそのまま送れます。stack と [yomiyasu、imozuru](docs/awesome-other-plugins.md) は毎回導入状況を確認し、不足分を補います。AWS のプラグインが `aws-core` だけなら、更新するのも `aws-core` だけです。新しく入れたいときは「aws-core も追加して」と書き添えてください。
 
 **ChatGPT デスクトップの Codex / Codex CLI**
 
 ```text
-https://github.com/arasan01/stack/blob/main/skills/arasan01-help/references/setup.md に従い、この Codex に stack を個人用のプライベートプラグインとして、yomiyasu・imozuru・imogui も一緒に導入・更新してください。GitHub の定期更新と AWS の希望を聞き、選んだ内容だけ設定して動作を確認してください。
+https://github.com/arasan01/stack/blob/main/skills/arasan01-help/references/setup.md に従い、この Codex の個人用に stack、yomiyasu、imozuru を導入・更新してください。AWS を含む導入済みの全ユーザープラグインも更新し、結果を確認してください。既存の設定を保ち、任意のツールは指定したものだけ追加してください。AWS や定期更新の希望を聞く必要はありません。
 ```
 
 **Oh My Pi（OMP）**
 
 ```text
-https://github.com/arasan01/stack/blob/main/skills/arasan01-help/references/setup.md を読み、今の OMP プロファイルに stack、yomiyasu、imozuru、imogui を導入・更新して動作を確認してください。AWS は用途を聞いてから、私が選んだものだけ追加し、既存の設定は残してください。
+https://github.com/arasan01/stack/blob/main/skills/arasan01-help/references/setup.md に従い、今の OMP プロファイルに stack、yomiyasu、imozuru を導入・更新してください。AWS を含む導入済みの全ユーザープラグインも更新し、結果を確認してください。既存の設定を保ち、任意のツールは指定したものだけ追加してください。AWS や定期更新の希望を聞く必要はありません。
 ```
 
 ## 使い方
