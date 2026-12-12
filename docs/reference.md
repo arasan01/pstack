@@ -13,7 +13,7 @@ Start with [arasan01-help](../skills/arasan01-help/SKILL.md) for [installation a
 | `skill:sharpen` | deepen a prompt without expanding its scope; ask for small prototypes when an experiment can settle a choice |
 | `skill:reframe` | find the expert terms for what you are building, check the sources, and rewrite your description |
 | `skill:ketchup` | catch up on this chat's changes and every decision waiting on the user |
-| `skill:ketchup-video` | explain this chat's changes in a short silent subtitled video with decisions in text |
+| `skill:ketchup-video` | recap this chat in a subtitled video, narrate Japanese recaps and list decisions in text |
 | `skill:how` | explain the current system or draw a source-grounded pre-change sketch of the feature, state owners and target region |
 | `skill:why` | explain the reasons for a change from commits, PR discussions, and other sources when the record is thin |
 | `skill:architect` | design caller interfaces and state ownership, comparing alternatives where the choice is open |
