@@ -2,6 +2,11 @@
 
 This file is the release changelog, with one `## <version> - <title>` entry per release, newest first.
 
+## 1.0.3 - install stack in ChatGPT Work from a release ZIP
+
+- Download `stack-1.0.3.zip` from GitHub Releases and follow the [ChatGPT Work setup instructions](skills/arasan01-help/references/setup.md#chatgpt-work). Upload each new ZIP to the existing plugin to update it.
+- Codex users can keep their GitHub marketplace installation. Both distribution methods use the same skills.
+
 ## 1.0.2 - install the fork as stack@arasan01
 
 - Disable `pstack@pstack` before installing `stack@arasan01`. Replace `poteto-mode` and `poteto-help` in personal instructions with `arasan01-mode` and `arasan01-help`. Review the new Codex startup hook before trusting it.

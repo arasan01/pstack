@@ -6,7 +6,7 @@
       "name": "stack",
       "source": "./",
       "description": "Oh My Pi 用のスキルとワークフロー",
-      "version": "1.0.2"
+      "version": "1.0.3"
     }
   ]
 }
