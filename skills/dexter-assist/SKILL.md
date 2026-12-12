@@ -1,11 +1,13 @@
 ---
 name: dexter-assist
-description: "Use for explicit Dexter setup or to assist authorized computer use with an already enabled Dexter MCP on a visible canvas, drag target, slider or custom mouse control."
+description: "Assist Computer Use automatically when a visible local drag, canvas gesture, slider or custom mouse control lacks a reliable host action. Also use for explicit Dexter setup requests."
 ---
 
 # Dexter mouse assistance
 
-Keep planning, text entry and verification in the host. Prefer a native API, DOM or accessibility action when it reliably exposes the control. For setup requests, follow [setup](setup.md). Never install a client as a side effect of an ordinary task.
+Keep planning, text entry and verification in the host. Prefer a native API, DOM or accessibility action when it reliably exposes the control. Otherwise, use an enabled Dexter MCP for the gesture once the checks below pass, even if the user only described the desired result.
+
+A Computer Use request alone does not authorize screen sharing. If the MCP or prior consent is missing, stay with the host. For explicit setup requests, follow [setup](setup.md). Never install a client as a side effect of an ordinary task.
 
 ## Before a gesture
 
