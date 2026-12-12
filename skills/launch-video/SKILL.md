@@ -1,17 +1,17 @@
 ---
 name: launch-video
-description: "Plan, storyboard, direct, and render a product introduction, launch film, product showcase, feature demo, or release announcement. Use for skill:launch-video, 製品紹介動画, ショーケース動画, リリース動画, or their scripts and 絵コンテ."
+description: "Plan, storyboard, direct, and render a product introduction, launch film, product showcase, on-camera founder demo, feature demo, or release announcement. Use for skill:launch-video, 製品紹介動画, ショーケース動画, 出演者が話す製品デモ, リリース動画, or their scripts and 絵コンテ."
 ---
 
 # Launch video
 
 Decide what someone should be able to point to, hear or try after watching. Build the film around that moment. Use the audience's language for copy, voice and captions.
 
-Match the requested deliverable. For a concept or script, stop there. For a storyboard, include actual ordered frames with timing and sound notes. For a video, produce and check a playable export. A request to summarize the current conversation belongs to [`skill:ketchup-video`](../ketchup-video/SKILL.md).
+Stop at the requested stage. Board ordered frames with timings and sound cues. Mark unfilmed shots in writing. For video, deliver a checked, playable export. For a chat recap use [`skill:ketchup-video`](../ketchup-video/SKILL.md).
 
 ## Find the shot that earns the claim
 
-Read the brief, release notes, current build, brand files and available footage as applicable. Establish viewer, prior knowledge, placement, length, aspect, sound policy, product name, availability and one next action. Use project conventions first. If unspecified, start with a 30 s, 16:9 draft and state the assumption. Ask only for missing facts or assets that change the outcome. Work on independent scenes in the meantime.
+Check the brief, current build, release notes and assets. Establish viewer, placement, length, aspect, sound, name, availability and next action. Follow project conventions or state a 30 s, 16:9 default. Ask only about gaps that change the outcome. Continue independent scenes.
 
 - **New product.** Show a recognizable situation or desired result. Reveal the product in use, name the category before confusion sets in and show the same person or object benefiting. End with a way to try it.
 - **Release.** Start at a step returning users know. Show the changed action and its consequence on the same input. Keep the version, eligible platform and rollout status where they affect the invitation. If the old flow is unknown, show the new path on its own. Group related changes into one task. Give unrelated features separate cuts.
@@ -35,16 +35,20 @@ For new references, inspect actual frames and sound where available. Log time, v
 
 Define the look in shootable terms. Pick a focal object, scale, lighting direction, palette, type hierarchy, movement rule and sound perspective. State what stays still. Prove the look on the hardest frame at delivery size. A busy backdrop behind a small result usually needs lower contrast or less motion.
 
+## Include an on-camera speaker
+
+For even a brief appearance, follow [the live-action guide](references/presenter.md). Cut from face to hands to demonstration on the speaker’s cues. Use real footage and recorded speech. Before filming, supply a script, shot list and available inserts. Leave the speaker unpictured.
+
 ## Direct a showcase
 
-Start with a frame that could only belong to this product. Follow one detail from the finished work into the tool and back to the result. Choose the camera move by what the viewer needs to judge.
+Open on a detail unique to the product. Follow it into the tool and back to the result.
 
 - **Appearance.** Follow a highlight, edge or texture across changes of scale. See how [Photo Editor](references/showcase.md#photo-editor-in-afternoon-light) carries a reflection from a lens to a print.
 - **Quantity or position.** Lock the camera through the edit. Keep one unchanged point and a reference distance in view. Hide the callouts and check that the change still reads. See [Textile Designer](references/showcase.md#textile-designer-at-a-fixed-scale).
 
 Fill the frame with the work or its surroundings. Avoid black backdrops, empty margins, fades through black and isolated logos on black by default. Keep real shadows and dark controls. Use a dark field only when the brief or the subject calls for it. Carry a surface, light source or moving shape through the last frame.
 
-Before rendering the full cut, compare the opening, the hardest action and the sign-off side by side at viewing size. Then render a short stretch across the trickiest join. Check where the eye lands, which edges stay sharp and how the light moves. Fix a misplaced reflection, clipped label or drifting contact shadow before adding effects.
+Compare opening, action and sign-off side by side at viewing size. Render the hardest join. Check gaze, sharpness, reflections, labels and contact shadows before adding effects.
 
 ## Write and board the beats
 
@@ -52,7 +56,7 @@ Read [the worked scripts and timed board](references/board.md) when turning a br
 
 1. Write the ending first. Work back to the minimum setup that makes it convincing. Budget real reading and listening time for the reveal and the last action.
 2. Write the exact on-screen text, spoken line or silence, and visible action separately. Give the voice a reason to speak when the picture already explains the step. Read a scratch take aloud, trim formal phrasing and time the pauses.
-3. Draw or capture each key state. Pair the frame with in/out times, viewer question, framing, start and end positions, source, sound and the cue for the next shot. Show both sides of a decisive change. Tie each cut to gaze, motion, shape, sound or a deliberate break.
+3. Capture or sketch each available state. Pair the frame with in/out times, viewer question, framing, start and end positions, source, sound and the cue for the next shot. Show both sides of a decisive change. Tie each cut to gaze, motion, shape, sound or a deliberate break.
 4. Play the frames at their planned durations with temporary sound. Remove a beat and check what becomes unclear. Cut redundant beats. If the proof is rushed, drop a secondary claim before speeding up the action.
 
 ## Produce the cut
