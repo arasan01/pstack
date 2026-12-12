@@ -42,6 +42,10 @@ jobs:
         run: bun run validate
       - name: Run root unit and invariant tests
         run: bun test tests/
+      - name: Verify plugin installation with Codex CLI on Linux
+        run: |
+          npm install --prefix "$RUNNER_TEMP/codex" --ignore-scripts --no-audit --no-fund @openai/codex@0.177.1
+          CODEX_BIN="$RUNNER_TEMP/codex/node_modules/.bin/codex" bun run test:smoke:codex
 
   worktree-audit:
     name: ${{ matrix.name }}
