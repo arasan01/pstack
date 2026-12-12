@@ -5,7 +5,7 @@ description: "Design the caller interface, state ownership, types, and module bo
 
 # Architect
 
-Use the shared guidance in `skill:poteto-mode` within the accepted brief. Reading it does not start another workflow or select an agent or model.
+Use the shared guidance in `skill:arasan01-mode` within the accepted brief. Reading it does not start another workflow or select an agent or model.
 
 ## Ground and sketch
 

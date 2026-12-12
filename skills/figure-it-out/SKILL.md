@@ -5,7 +5,7 @@ description: "Design a checkable workflow for a migration or multi-part task tha
 
 # Figure it out
 
-Use the closest playbook in `skill:poteto-mode` for each part it already covers. Supply the missing decisions between them. A large change with a known procedure does not need a second plan.
+Use the closest playbook in `skill:arasan01-mode` for each part it already covers. Supply the missing decisions between them. A large change with a known procedure does not need a second plan.
 
 ## Phase A: Frame
 

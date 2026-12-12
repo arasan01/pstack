@@ -13,7 +13,7 @@ Review the files or diff the caller supplied. Otherwise, review the current diff
 
 ## Steps
 
-1. Use the native `comment-sicko` specialist when available. Otherwise give an independent reviewer the [specialist instructions](../poteto-mode/references/agents/comment-sicko.md) from the installed package. Give the reviewer the scope and explicitly ask for a report without edits. Do not restate the reviewer’s rules.
+1. Use the native `comment-sicko` specialist when available. Otherwise give an independent reviewer the [specialist instructions](../arasan01-mode/references/agents/comment-sicko.md) from the installed package. Give the reviewer the scope and explicitly ask for a report without edits. Do not restate the reviewer’s rules.
    If neither reviewer can run, report the blocked review. Do not substitute your own verdict.
 2. Check the report against the live code. Reject out-of-scope or unsupported deletions. Preserve the specialist's proven exceptions, including licenses, public API contracts, and current external constraints. Trace each named symbol or call. Use `skill:why` when the decision history matters. If needed, rerun one rejected review with a narrower brief.
 

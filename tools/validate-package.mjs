@@ -158,7 +158,7 @@ const OBSOLETE_PATH_PATTERNS = [
   /pstack-models\.md/,
   /copilot-hooks/,
   /codex-hooks/,
-  /poteto-mode\/scripts\/orch(?:\/|$)/,
+  /arasan01-mode\/scripts\/orch(?:\/|$)/,
 ];
 
 export function validateProsePaths(skillsDir, repoRoot) {
@@ -248,8 +248,8 @@ export function validateOmpPackage(repoRoot) {
     throw new Error(`invalid package.json at ${pkgPath}: ${err.message}`);
   }
 
-  if (pkg.name !== "pstack") {
-    throw new Error(`package.json name must be "pstack", got "${pkg.name}"`);
+  if (pkg.name !== "stack") {
+    throw new Error(`package.json name must be "stack", got "${pkg.name}"`);
   }
 
   if (!pkg.version || !/^\d+\.\d+\.\d+/.test(pkg.version)) {
@@ -295,7 +295,7 @@ export function validateOmpPackage(repoRoot) {
     throw new Error(`skills directory does not exist at ${skillsDir}`);
   }
 
-  const forbiddenDirs = ["plugins", ".claude-plugin", ".agents/skills", "skills/poteto-mode/scripts/orch"];
+  const forbiddenDirs = ["plugins", ".claude-plugin", ".agents/skills", "skills/arasan01-mode/scripts/orch"];
   for (const forbidden of forbiddenDirs) {
     if (existsSync(join(root, forbidden))) {
       throw new Error(`legacy directory ${forbidden} must not exist in canonical OMP package`);
@@ -308,15 +308,15 @@ export function validateOmpPackage(repoRoot) {
 function validateAgentPlugin(root, version, skills) {
   const manifest = JSON.parse(readFileSync(join(root, "plugin.json"), "utf8"));
   if (manifest.$schema !== "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json" ||
-      manifest.name !== "pstack" || manifest.version !== version) {
-    throw new Error("plugin.json: expected Agent Plugins 1.0.0, pstack and the VERSION release number");
+      manifest.name !== "stack" || manifest.version !== version) {
+    throw new Error("plugin.json: expected Agent Plugins 1.0.0, stack and the VERSION release number");
   }
   const path = join(root, ".agents/plugins/marketplace.json");
   const catalog = JSON.parse(readFileSync(path, "utf8"));
-  const entry = catalog.plugins?.find(plugin => plugin.name === "pstack");
-  if (catalog.name !== "pstack" || entry?.source?.source !== "local" || entry.source.path !== "./" ||
+  const entry = catalog.plugins?.find(plugin => plugin.name === "stack");
+  if (catalog.name !== "arasan01" || entry?.source?.source !== "local" || entry.source.path !== "./" ||
       entry.policy?.installation !== "AVAILABLE" || !entry.policy.authentication || !entry.category) {
-    throw new Error(`${path}: expected an installable pstack@pstack from ./`);
+    throw new Error(`${path}: expected an installable stack@arasan01 from ./`);
   }
   for (const skill of skills) {
     if (!skill.hidden) continue;
@@ -333,9 +333,9 @@ export function validateAll(repoRoot) {
   const catalogPath = join(root, ".omp-plugin", "marketplace.json");
   if (!existsSync(catalogPath)) throw new Error(`missing ${catalogPath}: restore the OMP marketplace catalog`);
   const catalog = JSON.parse(readFileSync(catalogPath, "utf8"));
-  const plugin = catalog.plugins?.find(entry => entry.name === "pstack");
-  if (catalog.name !== "pstack" || plugin?.source !== "./" || plugin.version !== version) {
-    throw new Error(`${catalogPath}: preserve pstack@pstack, source ./, and the VERSION release number`);
+  const plugin = catalog.plugins?.find(entry => entry.name === "stack");
+  if (catalog.name !== "arasan01" || plugin?.source !== "./" || plugin.version !== version) {
+    throw new Error(`${catalogPath}: preserve stack@arasan01, source ./, and the VERSION release number`);
   }
   const skillsDir = join(root, "skills");
   const skills = agentSkills(skillsDir);
@@ -366,7 +366,7 @@ export function syncVersion(repoRoot, targetVersion) {
   const files = ["package.json", "plugin.json", ".omp-plugin/marketplace.json"].map(file => {
     const path = join(root, file);
     const data = JSON.parse(readFileSync(path, "utf8"));
-    const target = file === ".omp-plugin/marketplace.json" ? data.plugins.find(p => p.name === "pstack") : data;
+    const target = file === ".omp-plugin/marketplace.json" ? data.plugins.find(p => p.name === "stack") : data;
     target.version = v;
     return { path, data };
   });

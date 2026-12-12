@@ -1,40 +1,60 @@
-# Awesome other plugins
+# stack と一緒に使う外部ツール
 
-pstack と併用できる OMP プラグインです。pstack には同梱していません。マーケットプレイスを登録済みなら、`omp plugin marketplace add` を省略できます。
+[セットアップ](../skills/arasan01-help/references/setup.md)では、日本語の推敲に [yomiyasu](https://github.com/nanaism/yomiyasu)、資料調査に [imozuru と imogui](https://github.com/MaryCache/imozuru) を導入します。stack 自体には同梱していません。AWS は希望した場合だけ追加します。
 
-## yomiyasu
+## ChatGPT デスクトップの Codex / Codex CLI
 
-[yomiyasu（よみやす）](https://github.com/nanaism/yomiyasu)は、AI が生成した日本語を、意味や条件を保ったまま読みやすく推敲するスキルです。
+3つともユーザー単位のスキルとして導入します。`npx skills list -g -a codex` と `~/.agents/skills/` で既存のスキルと配布元を確認し、未導入のものだけを指定してください。別の配布元や管理方法で導入済みのものは上書きしません。
+
+```sh
+npx skills add nanaism/yomiyasu -g -a codex --skill yomiyasu
+npx skills add MaryCache/imozuru -g -a codex --skill imozuru imogui
+```
+
+更新する場合は `npx skills update -g yomiyasu imozuru imogui` に、同じ配布元からこの方法で導入済みのスキルだけを指定します。対象がなければ実行しません。`npx` が使えない場合は、各配布元の `skills/` 内にある同名のフォルダを、付属ファイルごと `~/.agents/skills/` にコピーできます。既存のフォルダは置き換えません。
+
+## Oh My Pi（OMP）
+
+現在のプロファイルで `omp plugin marketplace list` と `omp plugin list` を確認します。以下の `add` は未登録の配布元だけ、`install` は未導入のプラグインだけに実行します。`imozuru` プラグインには `imogui` も含まれます。
 
 ```sh
 omp plugin marketplace add nanaism/yomiyasu
-omp plugin install yomiyasu@yomiyasu
+omp plugin install --scope user yomiyasu@yomiyasu
+omp plugin marketplace add MaryCache/imozuru
+omp plugin install --scope user imozuru@imozuru
 ```
 
-インストール後は、日本語の文書や PR 本文の作成・推敲を `skill:poteto-mode` に頼むと `yomiyasu` を使います。`skill:yomiyasu` を直接指定することもできます。
+同じ配布元を登録済みなら `omp plugin marketplace update <マーケットプレイス名>` で一度だけ更新します。導入済みなら `omp plugin upgrade --scope user --dry-run <プラグイン名@マーケットプレイス名>` で確認し、新しい版がある場合だけ `--dry-run` を外します。AWS を選んだ場合も同じ手順です。
 
-## imozuru
+## Agent Toolkit for AWS（任意）
 
-[imozuru](https://github.com/MaryCache/imozuru) は、文献の引用や記事のリンクをたどって一次資料を集め、原文と出典を残す調査スキルです。
+AWS を使うかまだ聞いていなければ、ここで確認します。不要・未回答・取り消しなら、この節の操作はすべて省きます。既存の AWS プラグインも変更しません。
+
+[Agent Toolkit for AWS](https://github.com/aws/agent-toolkit-for-aws) のうち、設計・構築・運用には `aws-core`、スタートアップ向けの構成や費用の相談もする場合はさらに `aws-startup-advisor` を使います。以下は両方を選んだ例です。依頼を受けた環境で、未登録なら配布元を一度だけ追加し、選んだプラグインの行だけを実行します。ほかのプラグインは導入しません。
+
+**Codex**：`codex plugin marketplace list` と `codex plugin list` で登録元と導入状況を確認します。
 
 ```sh
-omp plugin marketplace add MaryCache/imozuru
-omp plugin install imozuru@imozuru
+codex plugin marketplace add aws/agent-toolkit-for-aws
+codex plugin add aws-core@agent-toolkit-for-aws
+codex plugin add aws-startup-advisor@agent-toolkit-for-aws
 ```
 
-インストール後は、原典や先行研究の調査を `skill:poteto-mode` に頼むと `imozuru` を使います。`skill:imozuru` を直接指定することもできます。同梱のスクリプトには Python 3.10 以上が必要です。PDF や動画を扱う場合の追加コマンドは、[上流の要件](https://github.com/MaryCache/imozuru#必要なもの)を参照してください。
+Git から登録済みなら `codex plugin marketplace upgrade agent-toolkit-for-aws` の後、`/plugins` で選んだものだけ更新します。CLI がなければ、デスクトップのプラグイン管理画面で公式リポジトリのルートをローカルマーケットプレイスとして追加し、選んだものだけを導入するよう案内します。
 
-## Agent Toolkit for AWS
-
-[Agent Toolkit for AWS](https://github.com/aws/agent-toolkit-for-aws/) は、AWS が提供するスキルと MCP のプラグイン集です。マーケットプレイスを一度登録し、`aws-core` と `aws-startup-advisor` をインストールします。
+**OMP**：
 
 ```sh
 omp plugin marketplace add aws/agent-toolkit-for-aws
-omp plugin install aws-core@agent-toolkit-for-aws
-omp plugin install aws-startup-advisor@agent-toolkit-for-aws
+omp plugin install --scope user aws-core@agent-toolkit-for-aws
+omp plugin install --scope user aws-startup-advisor@agent-toolkit-for-aws
 ```
 
-- `aws-core` は AWS のサービス選定、構成、デプロイ向けです。サーバーレス構成の相談なら `skill:aws-serverless` を指定します。
-- `aws-startup-advisor` はスタートアップ向けの構成、コスト、AWS Activate の相談に使えます。構成の相談なら `skill:architect-for-startups` を指定します。
+AWS の MCP サーバーの起動には [uvx](https://docs.astral.sh/uv/getting-started/installation/) が必要です。導入確認のために AWS へサインインしたり、アカウントのリソースを操作したりする必要はありません。[AWS の利用ガイド](https://docs.aws.amazon.com/agent-toolkit/latest/userguide/)
 
-同梱の AWS MCP サーバーを起動するには、[uv](https://docs.astral.sh/uv/getting-started/installation/) の `uvx` が必要です。スキルの読み込みに AWS 認証は不要です。AWS アカウントのリソースを操作する場合は、[AWS の利用ガイド](https://docs.aws.amazon.com/agent-toolkit/latest/userguide/)に沿って認証と権限を設定してください。
+## 導入後の確認
+
+- Codex はプラグイン管理画面か `codex plugin list --marketplace arasan01` で `stack@arasan01` が有効か確認します。新しいセッションのスキル一覧では `stack:arasan01-help`、`stack:arasan01-mode`、`yomiyasu`、`imozuru`、`imogui` を探します。画面によっては `stack:` が省略されます。
+- OMP は `omp plugin list` で導入状況を確認し、`omp read skill://arasan01-help` のように `stack:` を付けずに5つのスキルを読み込みます。
+- AWS を選んだ場合だけ、`aws-core` は `aws-serverless`、`aws-startup-advisor` は `architect-for-startups` を目印に確認します。
+- `imozuru` と `imogui` のスクリプトには Python 3.10 以上が必要です。スキルの検出と、[PDF や動画向けの追加コマンド](https://github.com/MaryCache/imozuru#必要なもの)の有無は分けて報告します。

@@ -1,5 +1,5 @@
 {
-  "name": "pstack",
+  "name": "stack",
   "private": true,
   "version": "1.0.1",
   "description": "Engineering workflows, skills and principles for Oh My Pi and Codex.",
@@ -7,13 +7,13 @@
     "name": "arasan01",
     "url": "https://github.com/arasan01"
   },
-  "homepage": "https://github.com/arasan01/pstack",
-  "repository": "https://github.com/arasan01/pstack",
+  "homepage": "https://github.com/arasan01/stack",
+  "repository": "https://github.com/arasan01/stack",
   "license": "MIT",
   "type": "module",
   "keywords": [
     "omp-package",
-    "pstack",
+    "stack",
     "oh-my-pi",
     "skills",
     "workflows",

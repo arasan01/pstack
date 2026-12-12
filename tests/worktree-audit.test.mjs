@@ -5,10 +5,10 @@ import { homedir, tmpdir } from "node:os";
 import { dirname, join, sep } from "node:path";
 import { pathToFileURL } from "node:url";
 
-import { audit, classify, defaultTranscriptRoots, duSize, lastChats, pathSpellings, symlinkTargets } from "../skills/poteto-mode/scripts/worktree-audit.mjs";
+import { audit, classify, defaultTranscriptRoots, duSize, lastChats, pathSpellings, symlinkTargets } from "../skills/arasan01-mode/scripts/worktree-audit.mjs";
 import { removeDuring } from "./remove-during.mjs";
 
-const script = join(import.meta.dir, "../skills/poteto-mode/scripts/worktree-audit.mjs");
+const script = join(import.meta.dir, "../skills/arasan01-mode/scripts/worktree-audit.mjs");
 // node's ESM loader takes a file URL, not a drive-lettered path.
 const scriptUrl = pathToFileURL(script).href;
 const noNode = spawnSync("node", ["--version"]).status !== 0;
@@ -558,7 +558,7 @@ describe("default transcripts roots", () => {
     defaultTranscriptRoots({ ...options, home, exists: (path) => exists(gitPath(path)) }).map(gitPath);
 
   test("OMP's default root is included without leaking it through an explicit agent override", () => {
-    const override = join(tmpdir(), "pstack-agent-override");
+    const override = join(tmpdir(), "stack-agent-override");
     const present = new Set(["/home/u/.omp/agent/sessions"]);
     const exists = (path) => present.has(path);
     expect(roots({ env: {}, exists })).toEqual(["/home/u/.omp/agent/sessions"]);

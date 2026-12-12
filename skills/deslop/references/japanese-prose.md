@@ -76,4 +76,4 @@
 
 ## 出典
 
-Daichi Nagashimaの[stop-ai-slop-jp](https://github.com/iKora128/stop-ai-slop-jp)のコアルール、構造・語彙・修正例を、開発時の日本語文章向けに統合した。[MITライセンス](../../poteto-mode/references/licenses/LICENSE-stop-ai-slop-jp)を同梱する。元スキルはhardikpandya/stop-slopを参考にしている。
+Daichi Nagashimaの[stop-ai-slop-jp](https://github.com/iKora128/stop-ai-slop-jp)のコアルール、構造・語彙・修正例を、開発時の日本語文章向けに統合した。[MITライセンス](../../arasan01-mode/references/licenses/LICENSE-stop-ai-slop-jp)を同梱する。元スキルはhardikpandya/stop-slopを参考にしている。

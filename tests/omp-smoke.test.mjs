@@ -19,22 +19,22 @@ test("SessionStart resolves both installed skills outside the project without in
   const context = execFileSync(windows ? "powershell.exe" : "sh",
     windows ? ["-NoProfile", "-NonInteractive", "-Command", commandWindows] : ["-c", command],
     { cwd: fixture.workspace, env: { ...process.env, PLUGIN_ROOT: root }, encoding: "utf8", input: "{}" });
-  for (const name of ["poteto-mode", "human-interface-design"]) {
+  for (const name of ["arasan01-mode", "human-interface-design"]) {
     expect(context).toContain(join(root, "skills", name, "SKILL.md"));
   }
 });
 
 test("Codex matches Windows skills and the hook only inside the same installed version", () => {
   const home = "C:\\Users\\開発\\Codex home";
-  const root = `${home}\\plugins\\cache\\pstack\\pstack\\1.0.1`;
-  const skills = [root, `${home}-other\\pstack`].map(dir => ({
-    enabled: true, path: `${dir}\\skills\\poteto-mode\\SKILL.md`,
+  const root = `${home}\\plugins\\cache\\arasan01\\stack\\1.0.1`;
+  const skills = [root, `${home}-other\\stack`].map(dir => ({
+    enabled: true, path: `${dir}\\skills\\arasan01-mode\\SKILL.md`,
   }));
   const hooks = [`${root}0`, root].map(dir => ({
     eventName: "sessionStart", sourcePath: `${dir}\\hooks\\hooks.json`,
   }));
   const { names, start } = codexDiscovery(home, skills, hooks, win32);
-  expect(names).toEqual(["poteto-mode"]);
+  expect(names).toEqual(["arasan01-mode"]);
   expect(start).toBe(hooks[1]);
 });
 

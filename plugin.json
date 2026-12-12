@@ -1,6 +1,6 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "pstack",
+  "name": "stack",
   "version": "1.0.1",
   "description": "Engineering workflows, interface design skills and development principles for coding agents.",
   "extensions": {

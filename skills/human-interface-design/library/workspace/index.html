@@ -32,9 +32,9 @@
     <details>
       <summary>Copy Studio Shell and register your app</summary>
       <ol>
-        <li>Before writing the work HTML, copy the five files inside <code>library/workspace/host/</code> into your project root. Copy the files together in your file manager, or run this command from your project root in a POSIX shell. Replace <code>/path/to/pstack</code> with your checkout path.
+        <li>Before writing the work HTML, copy the five files inside <code>library/workspace/host/</code> into your project root. Copy the files together in your file manager, or run this command from your project root in a POSIX shell. Replace <code>/path/to/stack</code> with your checkout path.
           <pre><code>cp -R \
-  "/path/to/pstack/skills/human-interface-design/library/workspace/host/." .</code></pre>
+  "/path/to/stack/skills/human-interface-design/library/workspace/host/." .</code></pre>
         </li>
         <li>In the copied <code>index.html</code>, set <code>data-app-name</code> and <code>&lt;title&gt;</code> to the app's display name. Set <code>data-app-src</code> on <code>&lt;main id="desktop"&gt;</code> to <code>work/index.html</code>. To start maximized, add <code>data-app-maximized</code> to that <code>&lt;main&gt;</code>. For Japanese window controls and keyboard instructions, set <code>lang="ja"</code> on <code>&lt;html&gt;</code>.</li>
         <li>If one shift or location scopes the entire window, set <code>data-app-context</code> on the same <code>&lt;main&gt;</code>. Use a short value such as <code>Dock 4 · Night shift</code>. Leave it out if the object or list already identifies the scope.</li>

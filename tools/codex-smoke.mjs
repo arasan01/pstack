@@ -20,10 +20,10 @@ try {
     cwd, env, timeoutMs: 20000, ...options,
   }), `codex ${args[0]}`);
   await codex(["plugin", "marketplace", "add", repo]);
-  await codex(["plugin", "add", "pstack@pstack"]);
+  await codex(["plugin", "add", "stack@arasan01"]);
 
   const requests = [
-    { id: 1, method: "initialize", params: { clientInfo: { name: "pstack-smoke", version: "1" }, capabilities: { experimentalApi: true } } },
+    { id: 1, method: "initialize", params: { clientInfo: { name: "stack-smoke", version: "1" }, capabilities: { experimentalApi: true } } },
     { method: "initialized" },
     { id: 2, method: "skills/list", params: { cwds: [cwd] } },
     { id: 3, method: "hooks/list", params: { cwds: [cwd] } },

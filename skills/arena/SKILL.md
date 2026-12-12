@@ -7,14 +7,14 @@ description: "Compare independent solutions to the same task and deliver one ver
 
 Use this when several people could satisfy the same request in different ways. For example, two implementations of a cache can differ in eviction strategy but must agree on when a stale value is allowed. If the assignments cover different parts of one system, use `skill:swarm` instead.
 
-A candidate returns the assigned artifact and stops. The coordinator owns the comparison and integration. Follow `skill:poteto-mode` for delegation and the user's stopping point.
+A candidate returns the assigned artifact and stops. The coordinator owns the comparison and integration. Follow `skill:arasan01-mode` for delegation and the user's stopping point.
 
 ## Phase A: Frame
 
 1. Give all candidates the same task, starting revision, constraints, and observable outcome. State what must not change. Keep the grading rubric private, not the requirements.
 2. Separate requirements that disqualify a result from criteria that rank valid results. Pick three to six concrete criteria. Decide how to break ties before reading the outputs.
 3. Use native agent selection. For a requested model comparison, check that each requested model actually ran. Do not substitute silently or claim model diversity from agent names.
-4. Give each writer an isolated checkout or separate destination. Keep the starting inputs identical. For a blinded evaluation, follow the [Eval playbook](../poteto-mode/playbooks/eval.md) instead of exposing the comparison in names, prompts, or paths.
+4. Give each writer an isolated checkout or separate destination. Keep the starting inputs identical. For a blinded evaluation, follow the [Eval playbook](../arasan01-mode/playbooks/eval.md) instead of exposing the comparison in names, prompts, or paths.
 
 ## Phase B: Fan out
 

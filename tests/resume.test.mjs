@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 
-const cli = fileURLToPath(new URL('../skills/poteto-mode/scripts/resume.mjs', import.meta.url));
+const cli = fileURLToPath(new URL('../skills/arasan01-mode/scripts/resume.mjs', import.meta.url));
 function fixture(body) {
   // resume.mjs reports resolved paths; macOS tmpdir() sits behind the /var symlink.
   const project = realpathSync(mkdtempSync(join(tmpdir(), 'resume-project-')));

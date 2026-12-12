@@ -1,9 +1,9 @@
 {
-  "name": "pstack",
+  "name": "arasan01",
   "owner": { "name": "arasan01", "url": "https://github.com/arasan01" },
   "plugins": [
     {
-      "name": "pstack",
+      "name": "stack",
       "source": "./",
       "description": "Oh My Pi 用のスキルとワークフロー",
       "version": "1.0.1"

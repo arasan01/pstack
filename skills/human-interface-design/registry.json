@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
-  "name": "pstack-studio",
-  "homepage": "https://github.com/arasan01/pstack",
+  "name": "stack-studio",
+  "homepage": "https://github.com/arasan01/stack",
   "items": [
     {
       "name": "interface-studio",

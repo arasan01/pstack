@@ -23,7 +23,7 @@ If nothing remains to compare, or a short file contains only indispensable safeg
 
 ## Measure what the remaining text changes
 
-Follow the [Eval playbook](../poteto-mode/playbooks/eval.md). Choose one or two real repository tasks with objective criteria and automated probes. Decide what to remove before seeing results. For example, keep the longer version only if its median improves by at least two points without a probe regression.
+Follow the [Eval playbook](../arasan01-mode/playbooks/eval.md). Choose one or two real repository tasks with objective criteria and automated probes. Decide what to remove before seeing results. For example, keep the longer version only if its median improves by at least two points without a probe regression.
 
 For each task, run three fresh, isolated trials per condition. Start from the same clean revision and vary only the instructions under study. Keep required safeguards in every condition.
 

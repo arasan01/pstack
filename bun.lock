@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "pstack",
+      "name": "stack",
       "devDependencies": {
         "@oh-my-pi/pi-natives": "18.13.2",
         "yaml": "^2.7.0",
