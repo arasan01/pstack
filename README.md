@@ -1,8 +1,14 @@
 # arasan01/stack
 
-Oh My Pi（OMP）、ChatGPT デスクトップアプリの Codex、Codex CLI で使える、調査・設計・実装・レビューのためのスキル集です。
+ChatGPT Work、ChatGPT デスクトップアプリの Codex、Codex CLI、Oh My Pi（OMP）向けの調査・設計・実装・レビュー用スキル集です。
 
 ## セットアップ
+
+**ChatGPT Work**
+
+[GitHub Releases](https://github.com/arasan01/stack/releases) から `stack-<バージョン>.zip` をダウンロードし、[ZIP の導入・更新手順](skills/arasan01-help/references/setup.md#chatgpt-work)に従ってください。ZIP に含まれるのは stack だけです。
+
+**Codex と OMP**
 
 使う環境に合わせて、次の1行を送ってください。日本語の推敲と資料調査のスキルも入ります。AWS のツールは必要なものだけ選べます。
 

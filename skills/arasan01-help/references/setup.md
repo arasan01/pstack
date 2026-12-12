@@ -2,14 +2,30 @@
 
 旧版の `pstack@pstack` を使っている場合は、旧版を無効にしてから `stack@arasan01` を新しく導入してください。同じスキルが重複するため、両方を同時に有効にしないでください。`AGENTS.md` などに書いた `poteto-mode` と `poteto-help` は、それぞれ `arasan01-mode` と `arasan01-help` に置き換えます。OMP の `ttsr.disabledRules` で旧ルールを無効にしていた場合も、項目名を `arasan01-mode` に変更してください。Codex では新しいプラグインのフックを改めて確認します。
 
-[Codex CLI](#codex-cli) と [ChatGPT デスクトップの Codex](#chatgpt-デスクトップの-codex) は同じプラグインを使います。[Oh My Pi（OMP）](#omp-に-stack-だけを導入する) でも同じスキルを使えます。両方に導入する必要はありません。
+[ChatGPT Work](#chatgpt-work) では GitHub Releases の ZIP を使います。[Codex CLI](#codex-cli) と [ChatGPT デスクトップの Codex](#chatgpt-デスクトップの-codex) では GitHub から同じプラグインを導入できます。[Oh My Pi（OMP）](#omp-に-stack-だけを導入する) でも同じスキルを使えます。使う環境の手順だけを選んでください。
+
+## ChatGPT Work
+
+初回も更新時も [GitHub Releases](https://github.com/arasan01/stack/releases) の **Assets** から `stack-<バージョン>.zip` をダウンロードします。たとえばタグが `v1.0.3` なら `stack-1.0.3.zip` を選びます。**Source code (zip)** はリポジトリ全体のアーカイブです。アップロードには使いません。
+
+ZIP は展開せずに使います。導入先に合わせて操作を選んでください。
+
+- 個人で使う場合はブラウザで ChatGPT の **Plugins** を開き、**Add ZIP file** から ZIP を選びます。
+- 管理者がワークスペースに配布する場合は [Admin console](https://admin.openai.com/) で対象のワークスペースを選び、**Plugins** → **Add** → **Upload plugin** から ZIP をアップロードします。
+- 更新時は導入済みの **stack** の詳細を開き、**Upload new version** から新しい ZIP を選びます。
+
+導入や更新が終わったら、Work の新しい会話で **stack** を選び、「arasan01-help で使えるスキルを教えて」と依頼して確認します。
+
+ZIP で導入したプラグインは GitHub Releases に新版が出ても自動では更新されません。アップロードの項目が見つからないときは、[必要な権限](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt)を確認してください。管理者が GitHub から同期している場合は、ZIP を重ねて導入せずに[同期機能](https://help.openai.com/en/articles/20001504-importing-and-syncing-plugin-marketplaces-from-github)で更新します。
+
+Work では Codex の `SessionStart` フックは動きません。必要なスキルは依頼文で指定してください。ローカルコマンドに依存する手順は、そのコマンドを実行できる環境で使います。
 
 ## README の依頼を受けたら
 
 この手順は ChatGPT デスクトップの Codex、Codex CLI、OMP で共通です。依頼を受けた環境だけを対象に、説明で終わらず導入と確認まで進めます。stack だけを頼まれた場合は、下の環境別の手順だけを使います。
 
 1. 最初に「AWS のツールも使いますか？　①今回は不要　②AWS の設計・構築・運用に使う　③それに加えてスタートアップ向けの構成や費用も相談したい」と聞き、回答を待ちます。②は `aws-core`、③は `aws-core` と `aws-startup-advisor` です。個別に指定された場合は指定を優先します。①、未回答、取り消しの場合は AWS の登録・導入・更新・削除をせず、既存の AWS 設定も変更しません。
-2. ChatGPT と Codex CLI では、AWS の質問と合わせて[定期更新の希望](#github-からの定期更新)も聞きます。下の環境別の手順で `stack@arasan01` を導入・更新し、同じリポジトリの [外部ツール一覧](https://github.com/arasan01/stack/blob/main/docs/awesome-other-plugins.md) に従って `yomiyasu`、`imozuru`、`imogui` と選ばれた AWS プラグインだけを導入・更新します。登録元が違う同名のツールや、手元で変更されたファイルは上書きしません。
+2. ChatGPT デスクトップの Codex と Codex CLI では、AWS の質問と合わせて[定期更新の希望](#github-からの定期更新)も聞きます。下の環境別の手順で `stack@arasan01` を導入・更新し、同じリポジトリの [外部ツール一覧](https://github.com/arasan01/stack/blob/main/docs/awesome-other-plugins.md) に従って `yomiyasu`、`imozuru`、`imogui` と選ばれた AWS プラグインだけを導入・更新します。登録元が違う同名のツールや、手元で変更されたファイルは上書きしません。
 3. OMP は現在のプロファイルのユーザースコープを使い、`config.yml` は置き換えません。Codex では OMP の設定やコマンドを使いません。認証、フックの信頼、システムツールの追加、再起動は本人に任せます。
 4. `arasan01-help`、`arasan01-mode` と外部スキルが利用できるか、下の手順と外部ツール一覧に沿って確認します。新規導入、更新、変更なし、見送り、失敗を分けて報告します。新しいセッションや手動操作が必要なら、未確認の項目と次に行う操作を伝えます。
 
