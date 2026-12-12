@@ -1,6 +1,6 @@
 ---
 name: launch-video
-description: "Plan, storyboard, direct, and render a product introduction, launch film, feature demo, or release announcement. Use for skill:launch-video, 製品紹介動画, リリース動画, or their scripts and 絵コンテ."
+description: "Plan, storyboard, direct, and render a product introduction, launch film, product showcase, feature demo, or release announcement. Use for skill:launch-video, 製品紹介動画, ショーケース動画, リリース動画, or their scripts and 絵コンテ."
 ---
 
 # Launch video
@@ -35,6 +35,14 @@ For new references, inspect actual frames and sound where available. Log time, v
 
 Define the look in shootable terms. Pick a focal object, scale, lighting direction, palette, type hierarchy, movement rule and sound perspective. State what stays still. Prove the look on the hardest frame at delivery size. A busy backdrop behind a small result usually needs lower contrast or less motion.
 
+## Direct a showcase
+
+For a launch film or showcase, read [the Photo Editor shot study](references/showcase.md). Start with a frame that could only belong to this product. Follow one detail from the finished work into the tool and back to the result. Let the viewer discover the action before adding explanatory text.
+
+Fill the frame with the work or its surroundings. Avoid black backdrops, empty margins, fades through black and isolated logos on black by default. Keep real shadows and dark controls. Use a dark field only when the brief or the subject calls for it. Carry a surface, light source or moving shape through the last frame.
+
+Before rendering the full cut, compare the opening, the hardest action and the sign-off side by side at viewing size. Then render a short stretch across the trickiest join. Check where the eye lands, which edges stay sharp and how the light moves. Fix a misplaced reflection, clipped label or drifting contact shadow before adding effects.
+
 ## Write and board the beats
 
 Read [the worked scripts and timed board](references/board.md) when turning a brief into shots. Use a beat whenever the viewer learns something. Several beats can share one take.
@@ -56,5 +64,7 @@ Use the project's editor or renderer. Keep captures, editable timeline, stems an
 ## Watch the export
 
 Decode the file. Check dimensions, duration, frame rate, audio streams and the first and last frames. Play through every transition at normal speed. Check for clipped text, missing glyphs, black flashes, drift, clicks and buried speech. Watch muted for comprehension and listen without the picture for pacing. For sound-led products, ensure the muted view signals what to listen for. Check reduced motion when requested.
+
+If the destination has a size cap, keep the master and [check the smaller copy](references/showcase.md#check-the-copy-people-will-watch) at its actual dimensions.
 
 Can a cold viewer identify the product, what changed or became possible, the evidence and what to do next? Fix the first unclear beat and check the new export. Deliver the requested artifact with any assumptions, placeholders, rights questions or checks still open. When real material is missing, label a playable mock-up as an animatic and identify the shots to replace. A publish request is separate.

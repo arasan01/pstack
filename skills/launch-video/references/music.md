@@ -40,6 +40,15 @@ ffprobe -v error -show_entries format=duration:stream=sample_rate,channels -of j
 
 Record the prompt, backend, model revision and seed. Keep the audio itself because reruns can differ. If the CLI or weights are unavailable, retain the cue sheet and prompt. Continue with cleared material or a labeled temporary track. Never attribute a placeholder to the model.
 
+## Audition two scores against one edit
+
+For [Photo Editor](showcase.md), the Mac run used ACE Music V1 Flash CLI 0.1.1 with MLX on an M4 Max. Two 30-second stereo FLAC takes at 48 kHz covered a 20-second cut. Both prompts asked for instrumental music at 120 BPM.
+
+- Seed 8423. Glass plucks, a low pulse and a rising synth figure. The first strong bass hit landed near 4.08 s. Trimming 1.48 s put it under the shutter at 2.60 s. This is the take in the example.
+- Seed 2158. A repeated piano figure, muted wood percussion and a late string entrance. The sparser arrangement left more room for the voice. It changed the mood without changing the edit.
+
+Listen to the same passage with speech, then with the voice muted. Choose the take whose accents land on the action. If the product makes sound, play that sound alone first. A drum editor needs an audible change in the beat. A photo editor can leave that space to the score.
+
 ## Fit and verify
 
 1. Listen for vocals, timing drift, unplanned fills and accidental resemblance to an existing melody. Mark the actual downbeat and phrase ends. The duration and tempo requests are targets. If the take ends early, use a longer take or edit on matching phrases with short crossfades. Keep the planned picture length.
