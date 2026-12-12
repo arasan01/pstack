@@ -11,7 +11,9 @@ npx skills add nanaism/yomiyasu -g -a codex --skill yomiyasu
 npx skills add MaryCache/imozuru -g -a codex --skill imozuru imogui
 ```
 
-更新する場合は `npx skills update -g yomiyasu imozuru imogui` に、同じ配布元からこの方法で導入済みのスキルだけを指定します。対象がなければ実行しません。`npx` が使えない場合は、各配布元の `skills/` 内にある同名のフォルダを、付属ファイルごと `~/.agents/skills/` にコピーできます。既存のフォルダは置き換えません。
+更新時も上の `add` コマンドで `-g -a codex` を指定します。同じ配布元からこの方法で導入し、手元で変更していないスキルだけを `--skill` に指定してください。対象がなければ実行しません。`~/.agents/skills/` を共有するほかのツールにも更新内容は反映されます。
+
+`npx` が使えない場合は、各配布元の `skills/` 内にある同名のフォルダを、付属ファイルごと `~/.agents/skills/` にコピーできます。既存のフォルダは置き換えません。
 
 ## Oh My Pi（OMP）
 

@@ -124,13 +124,13 @@ describe("OMP package validation and boundary checks", () => {
     expect(() => validateAll(root)).toThrow(/restore the OMP marketplace catalog/);
   });
 
-  test("retired upstream orchestration scripts cannot be packaged again", () => {
+  test.each(["arasan01-mode", "poteto-mode"])("rejects retired orchestration scripts under %s", mode => {
     const root = createPackageFixture(r => {
-      const retired = join(r, "skills", "arasan01-mode", "scripts", "orch");
+      const retired = join(r, "skills", mode, "scripts", "orch");
       mkdirSync(retired, { recursive: true });
       writeFileSync(join(retired, "orch.ts"), "export {};\n");
     });
-    expect(() => validateOmpPackage(root)).toThrow(/legacy directory skills\/arasan01-mode\/scripts\/orch/);
+    expect(() => validateOmpPackage(root)).toThrow(`legacy directory skills/${mode}/scripts/orch`);
   });
 
   test("missing package.json fails with clear error", () => {
