@@ -37,7 +37,10 @@ Define the look in shootable terms. Pick a focal object, scale, lighting directi
 
 ## Direct a showcase
 
-For a launch film or showcase, read [the Photo Editor shot study](references/showcase.md). Start with a frame that could only belong to this product. Follow one detail from the finished work into the tool and back to the result. Let the viewer discover the action before adding explanatory text.
+Start with a frame that could only belong to this product. Follow one detail from the finished work into the tool and back to the result. Choose the camera move by what the viewer needs to judge.
+
+- **Appearance.** Follow a highlight, edge or texture across changes of scale. See how [Photo Editor](references/showcase.md#photo-editor-in-afternoon-light) carries a reflection from a lens to a print.
+- **Quantity or position.** Lock the camera through the edit. Keep one unchanged point and a reference distance in view. Hide the callouts and check that the change still reads. See [Textile Designer](references/showcase.md#textile-designer-at-a-fixed-scale).
 
 Fill the frame with the work or its surroundings. Avoid black backdrops, empty margins, fades through black and isolated logos on black by default. Keep real shadows and dark controls. Use a dark field only when the brief or the subject calls for it. Carry a surface, light source or moving shape through the last frame.
 

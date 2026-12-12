@@ -1,16 +1,18 @@
-# Photo Editor in afternoon light
+# Direct a product showcase
+
+## Photo Editor in afternoon light
 
 [Watch the 20-second showcase](../assets/amber.mp4). Follow the light under the glass. The opening reflection, the editor and the print all show the same photograph.
 
 ![Six frames show the lens reflection, editor, temperature control, split comparison, prints and title on sunlit paper.](../assets/amber.jpg)
 
-## Choose a detail that can carry a cut
+### Choose a detail that can carry a cut
 
 The first experiment opened with a count of drum steps and a sequence of instructions. That gave a musician a way to follow the edit, but the opening depended on reading the labels. For this cut, the question was whether the picture could recover the warmth of one afternoon. The orange peel, the shadow behind it and the light through the glass give the viewer places to check.
 
 Find that detail in the product material before choosing a camera move. A type designer might follow the inside curve of a letter from a printed poster to a control point. Keep that curve in the same part of the frame across the cut. If the shot still works unchanged with another product's screen pasted in, look for a more specific detail.
 
-## Cut from the reflection to the print
+### Cut from the reflection to the print
 
 This is a concept film for the [Designbook Photo Editor example](../../human-interface-design/designbook/examples/image-light/index.html). The Japanese voice opens with “あの午後の光、覚えてる？” It leaves the comparison quiet enough to judge the change.
 
@@ -24,7 +26,7 @@ This is a concept film for the [Designbook Photo Editor example](../../human-int
 | 13–16.8 | Spread the prints across the lit surface. Keep the edited glass on top. Shrink that print toward the aperture mark. | “そう、この色。” Let the music rise. |
 | 16.8–20 | Keep the paper in view as the mark takes the print's place. Hold the name in dark type. | Say the name once. Give the last note room to decay. |
 
-## Build the illusion around real evidence
+### Build the illusion around real evidence
 
 Capture the interface and the result together. Here, Playwright collected 86 states of the example in Chromium, including the adjustment values and divider positions. The comparison includes saturation at −10 as well as the contrast and temperature edits. Use a fresh capture if a control, reading or image changes.
 
@@ -38,11 +40,30 @@ On the Mac, Swift supplied the frame time and captures to a Metal shader. Try th
 
 Use the product's materials to choose the setting. This cut uses sunlit paper because the result is a print. A full-frame map could carry a route all the way into the title. A dark editing panel can stay dark inside either scene.
 
+## Textile Designer at a fixed scale
+
+In this 18-second film for [Designbook’s Textile Designer](../../human-interface-design/designbook/examples/loom-card/experience/index.html), one column disappears. Can you see which one? Compare the middle pair with the numbers covered.
+
+![Six frames show interlaced yarn, a repeated motif, five columns then four at the same spacing, blue cloth and a title built from the motif.](../assets/meridian.jpg)
+
+- **0–5 s.** Start close enough to see individual fibers crossing. Pull back to reveal the repeat. Trace the eight vertices of the [Meridian motif](../../human-interface-design/designbook/examples/loom-card/experience/documents.js) so its two small shoulders survive the cut to the drawing. Let plucked strings set the rhythm.
+- **5–10.8 s.** Show the workspace, then crop the grid and the Columns field from the two real states. Hold the first motif still. At 7.8 s change 5 to 4. Leave the empty space on the right. Fitting each grid to the frame would make the spacing appear to grow. Wait until the change lands to say “間隔は、そのまま。”
+- **10.8–18 s.** Show the layout on paper. Crop out the separate source block below the array or it looks like a seventeenth repeat. Let the cloth move again. Carry the motif onto the title and let the final note ring out.
+
+Check the count against the captured rows and columns. Four rows give 20 motifs before the edit and 16 after it. The horizontal pitch stays at 52 mm. The large counts, pitch callout and gold measuring line are editorial graphics. The moving fabric imagines the finished piece. Keep that illustration outside the captured workspace so viewers can tell what the tool actually displays.
+
 ## Check the copy people will watch
 
-Keep the full-resolution master. For a size limit in bytes, estimate the total bit rate as `8 × bytes ÷ seconds`. Subtract the audio rate and leave space for the container. For 5,000,000 bytes over 20 seconds, the total budget is 2,000 kb/s. This copy uses two-pass H.264 at 1,810 kb/s and stereo AAC at 144 kb/s. It keeps 48 fps at 1280 × 720. Check the resulting bytes before delivery.
+Keep the full-resolution master. For a size limit in bytes, estimate the total bit rate as `8 × bytes ÷ seconds`. Subtract the audio rate and leave space for the container. Check the resulting bytes before delivery.
 
-Run these checks from the skill directory. Use a fresh output name for the frame sheet.
+Both films target 5,000,000 bytes at 1280 × 720 and 48 fps with two-pass H.264 and 144 kb/s stereo AAC. The shorter film can spend more bits on fine threads.
+
+| Film | Duration | Video rate | Export size |
+| --- | --- | --- | --- |
+| Photo Editor | 20 s | 1,810 kb/s | 4,890,570 bytes |
+| Textile Designer | 18 s | 2,020 kb/s | 4,888,450 bytes |
+
+Run these checks on the bundled Photo Editor film from the skill directory. Use a fresh output name for the frame sheet.
 
 ```sh
 ffprobe -v error -show_entries format=duration,size:stream=codec_name,width,height,r_frame_rate,channels assets/amber.mp4
