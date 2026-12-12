@@ -22,3 +22,6 @@ skills/statechart/scripts/node_modules/
 .playwright-cli/
 .playwright-mcp/
 montage:
+
+# Python skill scripts
+__pycache__/
