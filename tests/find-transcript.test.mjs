@@ -4,10 +4,10 @@ import { mkdirSync, mkdtempSync, rmSync, symlinkSync, utimesSync, writeFileSync 
 import { tmpdir } from "node:os";
 import { basename, dirname, join } from "node:path";
 
-import { candidates, findTranscript, openingPrompt } from "../skills/poteto-mode/scripts/find-transcript.mjs";
+import { candidates, findTranscript, openingPrompt } from "../skills/arasan01-mode/scripts/find-transcript.mjs";
 import { removeDuring } from "./remove-during.mjs";
 
-const script = join(import.meta.dir, "../skills/poteto-mode/scripts/find-transcript.mjs");
+const script = join(import.meta.dir, "../skills/arasan01-mode/scripts/find-transcript.mjs");
 const noNode = spawnSync("node", ["--version"]).status !== 0;
 
 const ompHeader = (cwd = process.cwd(), id = "s-1") =>
@@ -185,7 +185,7 @@ describe("find-transcript", () => {
         ompMessage("u1", null, "user", "first branch opening"),
         ompMessage("a1", "u1", "assistant", "ok"),
         ompMessage("u2", null, "user", "second root opening"),
-        ompEntry("c1", "a1", "custom", { customType: "pstack-agents", data: {} }),
+        ompEntry("c1", "a1", "custom", { customType: "stack-agents", data: {} }),
       ],
       100,
     );

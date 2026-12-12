@@ -2,6 +2,11 @@
 
 This file is the release changelog, with one `## <version> - <title>` entry per release, newest first.
 
+## 1.0.2 - install the fork as stack@arasan01
+
+- Disable `pstack@pstack` before installing `stack@arasan01`. Replace `poteto-mode` and `poteto-help` in personal instructions with `arasan01-mode` and `arasan01-help`. Review the new Codex startup hook before trusting it.
+- Use the [README setup prompts](README.md#セットアップ) to install the writing and research skills alongside stack. Choose whether to add AWS tools and whether to schedule GitHub update checks for a personal Codex installation.
+
 ## 1.0.1 - start Codex sessions on Windows without Bash
 
 - Use Windows PowerShell for the optional `SessionStart` hook. The hook passes the installed skill paths to Codex even when the plugin directory contains spaces or non-ASCII characters.
@@ -9,7 +14,7 @@ This file is the release changelog, with one `## <version> - <title>` entry per 
 
 ## 1.0.0 - use the same pstack skills in OMP and Codex
 
-- Install pstack as an OMP plugin or an Agent Plugin for Codex CLI and Codex in ChatGPT desktop. Both hosts use the same 72 skills. See [poteto-help](skills/poteto-help/SKILL.md) for setup and updates.
+- Install pstack as an OMP plugin or an Agent Plugin for Codex CLI and Codex in ChatGPT desktop. Both hosts use the same 72 skills. See [poteto-help](skills/arasan01-help/SKILL.md) for setup and updates.
 - The optional Codex `SessionStart` hook asks Codex to read `poteto-mode` and, for interface work, `human-interface-design`. Codex skips the hook until you review and trust it.
 - Read long workflows in separate files so the mode and interface principles fit in individual tool results. Internal skills stay hidden in OMP and do not trigger implicitly in Codex.
 - Use `recall` and `better-days` across authorized OMP and Codex history, with the source and any gaps identified.

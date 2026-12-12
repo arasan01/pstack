@@ -5,7 +5,7 @@ export function codexDiscovery(home, skills, hooks, paths = path) {
   const installed = skills.filter(skill => {
     if (!skill.enabled) return false;
     const local = relative(home, skill.path);
-    return !isAbsolute(local) && !local.startsWith(`..${sep}`) && local.split(sep).includes("pstack");
+    return !isAbsolute(local) && !local.startsWith(`..${sep}`) && local.split(sep).includes("stack");
   });
   const names = installed.map(skill => basename(dirname(skill.path))).sort();
   const start = installed.length ? hooks.find(hook => {

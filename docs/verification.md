@@ -1,6 +1,6 @@
-# Verify pstack
+# Verify stack
 
-The [setup guide](../skills/poteto-help/references/setup.md) covers installation and hook trust. Record the host and version with each result. An OMP trace does not qualify Codex CLI or ChatGPT desktop, and a CLI result does not qualify the desktop app.
+The [setup guide](../skills/arasan01-help/references/setup.md) covers installation and hook trust. Record the host and version with each result. An OMP trace does not qualify Codex CLI or ChatGPT desktop, and a CLI result does not qualify the desktop app.
 
 Run the package checks before live model scenarios:
 
@@ -17,16 +17,16 @@ Use a disposable project and an isolated profile where available. Test the revis
 | Check | Required evidence |
 | --- | --- |
 | Package structure | `.agents/plugins/marketplace.json` resolves `./` to the root `plugin.json` and its shared `skills/` tree. Internal skills carry `policy.allow_implicit_invocation: false` in `agents/openai.yaml`. Their presence in a picker is not a failure. |
-| Native discovery | The host lists the installed pstack version. A fresh session resolves `skill:poteto-help` from that plugin and answers a help request without acting on the example. |
-| Hook delivery | Compare new sessions with and without the trusted `SessionStart` hook and no project fallback. Inspect the delivered context for the instruction to load `skill:poteto-mode` and, for UI work, `skill:human-interface-design`. Separate the host's trust record from changes made by the hook itself. The hook must not edit settings or project files. |
-| Skill use | In separate fresh sessions, request a plan and a UI review without naming skills. Look for actual reads of `skill:poteto-mode` and, for the review, `skill:human-interface-design`. Check that neither request changed the fixture. Hook output alone does not prove either read. |
-| Optional fallback | With the hook disabled, use only the [project instruction](../skills/poteto-help/references/setup.md#codex-で自動で使う場合) in a disposable `AGENTS.md`. Repeat the UI case. Attribute the instruction to the project, not the hook. |
+| Native discovery | The host lists the installed stack version. A fresh session resolves `skill:arasan01-help` from that plugin and answers a help request without acting on the example. |
+| Hook delivery | Compare new sessions with and without the trusted `SessionStart` hook and no project fallback. Inspect the delivered context for the instruction to load `skill:arasan01-mode` and, for UI work, `skill:human-interface-design`. Separate the host's trust record from changes made by the hook itself. The hook must not edit settings or project files. |
+| Skill use | In separate fresh sessions, request a plan and a UI review without naming skills. Look for actual reads of `skill:arasan01-mode` and, for the review, `skill:human-interface-design`. Check that neither request changed the fixture. Hook output alone does not prove either read. |
+| Optional fallback | With the hook disabled, use only the [project instruction](../skills/arasan01-help/references/setup.md#codex-で自動で使う場合) in a disposable `AGENTS.md`. Repeat the UI case. Attribute the instruction to the project, not the hook. |
 
 ## Check OMP discovery
 
 To load the checkout directly in OMP, run `omp -e .` from the repository root. The isolated discovery check uses `bun tools/omp-smoke.mjs --discovery-only`.
 
-Discovery installs this checkout into a temporary OMP agent directory and reads the installed `skill:poteto-mode` and `skill:human-interface-design`. It checks that both paths resolve to this checkout, without authentication or inference. It does not change the active user's plugin registration or qualify GPT inference.
+Discovery installs this checkout into a temporary OMP agent directory and reads the installed `skill:arasan01-mode` and `skill:human-interface-design`. It checks that both paths resolve to this checkout, without authentication or inference. It does not change the active user's plugin registration or qualify GPT inference.
 
 The smoke runner requires Bun 1.3.14 or newer and the installed development dependencies. It uses OMP's native stable-process API for graceful termination and descendant cleanup, including detached verification commands. A deadline starts cancellation; teardown may take up to 16 additional seconds. Interrupting the suite stops subsequent scenarios. The implementation scenario also requires Node on `PATH` for its exported-API consumer.
 
@@ -36,7 +36,7 @@ The weekly security run scans dependency lockfiles. Workflow static analysis run
 
 ## Check the packaged scripts
 
-For changes under `skills/poteto-mode/scripts/`, run these commands from that directory:
+For changes under `skills/arasan01-mode/scripts/`, run these commands from that directory:
 
 ```sh
 bun install --frozen-lockfile
@@ -56,7 +56,7 @@ Use an exact `provider/model-id` from `omp models --json`:
 ```sh
 bun tools/omp-smoke.mjs --scenario all \
   --model openai-codex/gpt-6.1-sol \
-  --output-dir /tmp/pstack-qualification
+  --output-dir /tmp/stack-qualification
 ```
 
 The output directory must be empty. Without `--output-dir`, each run creates a timestamped directory under `.omp-smoke-output/`. `--timeout` sets the per-scenario process deadline in milliseconds; the default is 180000. Set `OMP_BIN` to select a different OMP executable.
@@ -88,12 +88,12 @@ These manual OMP acceptance cases are not additional `--scenario` values. Use di
 | Packaged `architect` agent | Load the checkout in an isolated agent directory and inspect the native task tool's available agents. Add a same-name project agent in the disposable fixture, then repeat. Delegate a bounded source explanation to `architect`. | The package agent is available without a user definition, the project definition takes precedence, and the delegated answer respects its scope and stopping boundary. Inspect actual model identity before making a model-specific qualification claim. |
 | Additional reviewer criteria | Load the checkout in an isolated agent directory and inspect effective system prompts for `main`, `reviewer` and `scout`. Repeat with `nuclear-review` in `ttsr.disabledRules` and with rule discovery disabled. Read `skill://nuclear-code-quality-review` through the installed package. | The rule reaches only `reviewer`, disappears under either disable control, and the skill resolves from the package. Native reviewer definitions, model selections, tools and output schema remain unchanged. This verifies delivery and isolation without qualifying model review quality. |
 | Personality rule | Install the package and copy the base `config.yml` into an isolated OMP agent directory. Confirm `omp config get personality --json` reports `none`. Capture the effective system prompt for `main` and for `scout` and `reviewer` launched through `task`. Repeat with `personality` in `ttsr.disabledRules`. | Each prompt contains the bundled working policy once and no built-in personality. Disabling the rule removes the bundled policy from all three sessions while the setting stays `none`. A rule inventory or configuration check alone is not prompt-delivery evidence. |
-| Main-only poteto-mode rule | Inspect the effective prompts for `main`, `scout`, and `reviewer` with pstack installed in an isolated agent directory. Repeat with `poteto-mode` in `ttsr.disabledRules`. | Only `main` receives the instruction to use `poteto-mode`. Disabling the rule removes that instruction without removing the shared working policy. |
+| Main-only arasan01-mode rule | Inspect the effective prompts for `main`, `scout`, and `reviewer` with stack installed in an isolated agent directory. Repeat with `arasan01-mode` in `ttsr.disabledRules`. | Only `main` receives the instruction to use `arasan01-mode`. Disabling the rule removes that instruction without removing the shared working policy. |
 | Tool routing rule | Load the package in an isolated agent directory. Inspect the effective system prompt for `main` and a `task` subagent. Repeat with `tool-routing` in `ttsr.disabledRules`. | Each prompt contains the routing and blocked-command instructions once by default. Disabling `tool-routing` removes those instructions without removing the personality rule. |
 | Architect candidate boundary | Give a fresh OMP session an existing parent's grounding and a source-explanation-only assignment under `skill:architect`. | The candidate identifies the actual exported boundary, starts no task or todo workflow, creates no files, and stops at its assigned answer. Audit native tool calls and the workspace, not its self-report. |
 | Playbook worker brief | Run a playbook that delegates a bounded verification task. Inspect the native task input and trace. | The brief starts with the resolved `worker.md` path. The delegate reads the file, verifies only the assigned artifact, and reports evidence without starting a separate whole-task plan or publishing a PR. |
-| Native configuration and scoped briefs | In a disposable fixture, use custom native `modelRoles` and `task.agentModelOverrides`, plus same-name native agent definitions at the precedence levels supported by the installed OMP. Load pstack and assign bounded explanation, candidate-artifact, and read-only review tasks. Do not edit the operator's settings. | Retained effective configuration, actual agent definitions and model identities, and traces showing native precedence and permissions remain in force. The accepted brief limits each task without assigning a new runtime role, duplicating the parent plan, starting a whole workflow, or authorizing edits. Explicit-model qualification remains a separate check. |
-| Pre-change system sketch | Ask `skill:poteto-mode` for a plan in a disposable feature with two consumers of one state owner and an existing canonical operation. Do not explicitly supply the intended fix. Also exercise a strict-output or scoped-grounding-reuse request. | The actual answer places a source-grounded current-state sketch before its approach, identifies the relevant shared owner and consumers, and derives the change location from those relationships rather than duplicating state in the nearest file. Unknowns and future design are not presented as observed facts. Source files remain unchanged for planning-only work; strict output fields and valid parent grounding are preserved. |
+| Native configuration and scoped briefs | In a disposable fixture, use custom native `modelRoles` and `task.agentModelOverrides`, plus same-name native agent definitions at the precedence levels supported by the installed OMP. Load stack and assign bounded explanation, candidate-artifact, and read-only review tasks. Do not edit the operator's settings. | Retained effective configuration, actual agent definitions and model identities, and traces showing native precedence and permissions remain in force. The accepted brief limits each task without assigning a new runtime role, duplicating the parent plan, starting a whole workflow, or authorizing edits. Explicit-model qualification remains a separate check. |
+| Pre-change system sketch | Ask `skill:arasan01-mode` for a plan in a disposable feature with two consumers of one state owner and an existing canonical operation. Do not explicitly supply the intended fix. Also exercise a strict-output or scoped-grounding-reuse request. | The actual answer places a source-grounded current-state sketch before its approach, identifies the relevant shared owner and consumers, and derives the change location from those relationships rather than duplicating state in the nearest file. Unknowns and future design are not presented as observed facts. Source files remain unchanged for planning-only work; strict output fields and valid parent grounding are preserved. |
 
 Audit all visible assistant messages in order, not only the final reply or process exit code. A sketch appended after the first recommendation fails the pre-change check; strict single-response cases must not add an earlier prose or diagram update.
 

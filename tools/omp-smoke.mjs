@@ -43,7 +43,7 @@ export async function main(args = process.argv.slice(2)) {
   if (readdirSync(outputDir).length) throw new Error(`Evidence directory must be empty: ${outputDir}`);
   const ompBin = process.env.OMP_BIN ?? "omp";
   const ompVersion = requireSuccess(await run(ompBin, ["--version"], { timeoutMs: options.timeoutMs }), "OMP version").trim();
-  const report = { timestamp: new Date().toISOString(), ompVersion, pstackVersion: JSON.parse(readFileSync(join(repoRoot, "package.json"))).version, scenarios: [] };
+  const report = { timestamp: new Date().toISOString(), ompVersion, stackVersion: JSON.parse(readFileSync(join(repoRoot, "package.json"))).version, scenarios: [] };
   const execute = async (name, operation) => {
     const start = Date.now();
     try {

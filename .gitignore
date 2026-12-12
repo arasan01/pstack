@@ -10,7 +10,7 @@
 
 # Local dependencies and build artifacts
 /node_modules/
-skills/poteto-mode/scripts/node_modules/
+skills/arasan01-mode/scripts/node_modules/
 skills/statechart/scripts/node_modules/
 
 # Local OMP state

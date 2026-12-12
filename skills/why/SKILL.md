@@ -5,7 +5,7 @@ description: "Use for 'why does X work this way', 'why we picked Y', design rati
 
 # Why
 
-Use the shared guidance in `skill:poteto-mode` within the accepted brief. Reading it does not start another workflow or select an agent or model.
+Use the shared guidance in `skill:arasan01-mode` within the accepted brief. Reading it does not start another workflow or select an agent or model.
 
 Distinguish "Why did this request fail?" from "Why did we choose this behavior?" For a failure, use `skill:how` to trace the request and locate the first departure from expected behavior. For a decision, find the constraint the authors faced and the tradeoff they accepted. A change that preceded a failure is a lead, not proof of its cause.
 

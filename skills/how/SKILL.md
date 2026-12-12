@@ -13,7 +13,7 @@ Explain the current system to an engineer who knows the field but not this code.
 2. Find who owns each decision or state change. If several callers share that state, check what each expects. Cite calls, reads, writes, or configuration rather than inferring ownership from filenames.
 3. Explain the constraint that matters to the question. For example, if two views edit the same draft, show where the draft survives a view switch and which operation discards it.
 
-Use the parent's trace when available. If an independent branch needs investigation, follow `skill:poteto-mode` delegation rules. Give the explorer a specific question and combine the evidence into one explanation.
+Use the parent's trace when available. If an independent branch needs investigation, follow `skill:arasan01-mode` delegation rules. Give the explorer a specific question and combine the evidence into one explanation.
 
 ## Pre-change system sketch
 

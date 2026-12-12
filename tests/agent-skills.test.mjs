@@ -24,10 +24,10 @@ const repoRoot = fileURLToPath(new URL("..", import.meta.url));
 const skillsDir = join(repoRoot, "skills");
 
 describe("shared Agent Skills tree", () => {
-  test("public skills include poteto-mode and human-interface-design but exclude internal principles and workflows", () => {
+  test("public skills include arasan01-mode and human-interface-design but exclude internal principles and workflows", () => {
     const skills = agentSkills(skillsDir);
     const pub = publicSkills(skillsDir);
-    expect(pub).toContain("poteto-mode");
+    expect(pub).toContain("arasan01-mode");
     expect(pub).toContain("human-interface-design");
     const internal = skills.filter(({ name }) => /^(?:principle-|interface-design-(?:principle|workflow)-)/.test(name));
     expect(internal.length).toBeGreaterThan(0);
@@ -38,7 +38,7 @@ describe("shared Agent Skills tree", () => {
 
 
   test("a bare missing markdown target fails the boundary check", () => {
-    const root = mkdtempSync(join(tmpdir(), "pstack-skills-links-"));
+    const root = mkdtempSync(join(tmpdir(), "stack-skills-links-"));
     const skill = join(root, "example");
     mkdirSync(skill);
     writeFileSync(
@@ -54,7 +54,7 @@ describe("shared Agent Skills tree", () => {
   });
 
   test("bare, dotted, and reference-style local links resolve inside the boundary", () => {
-    const root = mkdtempSync(join(tmpdir(), "pstack-skills-links-"));
+    const root = mkdtempSync(join(tmpdir(), "stack-skills-links-"));
     const skill = join(root, "example");
     const references = join(skill, "references");
     mkdirSync(references, { recursive: true });
@@ -79,7 +79,7 @@ describe("shared Agent Skills tree", () => {
   });
 
   test("an escaping markdown target fails the boundary check", () => {
-    const root = mkdtempSync(join(tmpdir(), "pstack-skills-links-"));
+    const root = mkdtempSync(join(tmpdir(), "stack-skills-links-"));
     const skill = join(root, "example");
     mkdirSync(skill);
     writeFileSync(join(skill, "SKILL.md"), "[escape](../../outside.md)\n");
@@ -94,7 +94,7 @@ describe("shared Agent Skills tree", () => {
   });
 
   test("a markdown symlink target cannot escape the boundary", () => {
-    const parent = mkdtempSync(join(tmpdir(), "pstack-skills-links-"));
+    const parent = mkdtempSync(join(tmpdir(), "stack-skills-links-"));
     const root = join(parent, "skills");
     const skill = join(root, "example");
     const outside = join(parent, "outside.md");
@@ -115,7 +115,7 @@ describe("shared Agent Skills tree", () => {
 
 describe("agentSkills reads frontmatter as YAML", () => {
   function readSkill(name, text) {
-    const root = mkdtempSync(join(tmpdir(), "pstack-frontmatter-"));
+    const root = mkdtempSync(join(tmpdir(), "stack-frontmatter-"));
     try {
       mkdirSync(join(root, name));
       writeFileSync(join(root, name, "SKILL.md"), text);

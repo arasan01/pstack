@@ -139,7 +139,7 @@ export function snapshot(root) {
 }
 
 export function makeWorkspace(files = {}) {
-  const root = mkdtempSync(join(tmpdir(), "pstack-workspace-"));
+  const root = mkdtempSync(join(tmpdir(), "stack-workspace-"));
   const workspace = join(root, "project");
   try {
     mkdirSync(workspace);

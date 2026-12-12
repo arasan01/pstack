@@ -5,7 +5,7 @@ description: "Split independent work across agents, run a race, or check several
 
 # Swarm
 
-The coordinator tracks coverage and returns one result. Workers finish their assigned slice without starting another swarm. Follow `skill:poteto-mode` for native delegation and permissions.
+The coordinator tracks coverage and returns one result. Workers finish their assigned slice without starting another swarm. Follow `skill:arasan01-mode` for native delegation and permissions.
 
 ## Phase A: Frame
 

@@ -27,14 +27,14 @@ afterEach(() => {
 });
 
 function createPackageFixture(mutate = () => {}) {
-  const root = mkdtempSync(join(tmpdir(), "pstack-pkg-fixture-"));
+  const root = mkdtempSync(join(tmpdir(), "stack-pkg-fixture-"));
   fixtures.push(root);
 
   writeFileSync(
     join(root, "package.json"),
     JSON.stringify(
       {
-        name: "pstack",
+        name: "stack",
         version: "0.10.0",
         type: "module",
         omp: {
@@ -48,18 +48,18 @@ function createPackageFixture(mutate = () => {}) {
   writeFileSync(join(root, "VERSION"), "0.10.0\n");
   mkdirSync(join(root, ".omp-plugin"));
   writeFileSync(join(root, ".omp-plugin", "marketplace.json"), JSON.stringify({
-    name: "pstack", owner: { name: "arasan01" },
-    plugins: [{ name: "pstack", source: "./", version: "0.10.0" }],
+    name: "arasan01", owner: { name: "arasan01" },
+    plugins: [{ name: "stack", source: "./", version: "0.10.0" }],
   }));
 
   writeFileSync(join(root, "plugin.json"), JSON.stringify({
-    $schema: "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json", name: "pstack", version: "0.10.0",
+    $schema: "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json", name: "stack", version: "0.10.0",
   }));
   mkdirSync(join(root, ".agents/plugins"), { recursive: true });
   writeFileSync(join(root, ".agents/plugins/marketplace.json"), JSON.stringify({
-    name: "pstack",
+    name: "arasan01",
     plugins: [{
-      name: "pstack", source: { source: "local", path: "./" },
+      name: "stack", source: { source: "local", path: "./" },
       policy: { installation: "AVAILABLE", authentication: "ON_INSTALL" }, category: "Productivity",
     }],
   }));
@@ -124,13 +124,13 @@ describe("OMP package validation and boundary checks", () => {
     expect(() => validateAll(root)).toThrow(/restore the OMP marketplace catalog/);
   });
 
-  test("retired upstream orchestration scripts cannot be packaged again", () => {
+  test.each(["arasan01-mode", "poteto-mode"])("rejects retired orchestration scripts under %s", mode => {
     const root = createPackageFixture(r => {
-      const retired = join(r, "skills", "poteto-mode", "scripts", "orch");
+      const retired = join(r, "skills", mode, "scripts", "orch");
       mkdirSync(retired, { recursive: true });
       writeFileSync(join(retired, "orch.ts"), "export {};\n");
     });
-    expect(() => validateOmpPackage(root)).toThrow(/legacy directory skills\/poteto-mode\/scripts\/orch/);
+    expect(() => validateOmpPackage(root)).toThrow(`legacy directory skills/${mode}/scripts/orch`);
   });
 
   test("missing package.json fails with clear error", () => {
@@ -138,13 +138,13 @@ describe("OMP package validation and boundary checks", () => {
     expect(() => validateOmpPackage(root)).toThrow(/missing package\.json/);
   });
 
-  test("package name other than pstack fails", () => {
+  test("package name other than stack fails", () => {
     const root = createPackageFixture((r) => {
       const pkg = JSON.parse(readFileSync(join(r, "package.json"), "utf8"));
       pkg.name = "wrong-name";
       writeFileSync(join(r, "package.json"), JSON.stringify(pkg));
     });
-    expect(() => validateOmpPackage(root)).toThrow(/package\.json name must be "pstack"/);
+    expect(() => validateOmpPackage(root)).toThrow(/package\.json name must be "stack"/);
   });
 
   test("VERSION mismatch with package.json fails", () => {
@@ -156,7 +156,7 @@ describe("OMP package validation and boundary checks", () => {
 
   test("missing omp manifest field fails", () => {
     const root = createPackageFixture((r) => {
-      const pkg = { name: "pstack", version: "0.10.0" };
+      const pkg = { name: "stack", version: "0.10.0" };
       writeFileSync(join(r, "package.json"), JSON.stringify(pkg));
     });
     expect(() => validateOmpPackage(root)).toThrow(/missing required "omp" manifest object/);
@@ -164,7 +164,7 @@ describe("OMP package validation and boundary checks", () => {
 
   test("extension-free package passes with a metadata-only omp manifest", () => {
     const root = createPackageFixture((r) => {
-      const pkg = { name: "pstack", version: "0.10.0", omp: {} };
+      const pkg = { name: "stack", version: "0.10.0", omp: {} };
       writeFileSync(join(r, "package.json"), JSON.stringify(pkg));
       rmSync(join(r, "omp"), { recursive: true });
     });
@@ -173,7 +173,7 @@ describe("OMP package validation and boundary checks", () => {
 
   test("extension-free package passes with an empty extension list", () => {
     const root = createPackageFixture((r) => {
-      const pkg = { name: "pstack", version: "0.10.0", omp: { extensions: [] } };
+      const pkg = { name: "stack", version: "0.10.0", omp: { extensions: [] } };
       writeFileSync(join(r, "package.json"), JSON.stringify(pkg));
       rmSync(join(r, "omp"), { recursive: true });
     });
@@ -182,7 +182,7 @@ describe("OMP package validation and boundary checks", () => {
 
   test("invalid extension list still fails", () => {
     const root = createPackageFixture((r) => {
-      const pkg = { name: "pstack", version: "0.10.0", omp: { extensions: "./omp/index.ts" } };
+      const pkg = { name: "stack", version: "0.10.0", omp: { extensions: "./omp/index.ts" } };
       writeFileSync(join(r, "package.json"), JSON.stringify(pkg));
     });
     expect(() => validateOmpPackage(root)).toThrow(/omp\.extensions must be an array/);
@@ -190,7 +190,7 @@ describe("OMP package validation and boundary checks", () => {
 
   test("blank extension entries fail", () => {
     const root = createPackageFixture((r) => {
-      const pkg = { name: "pstack", version: "0.10.0", omp: { extensions: [""] } };
+      const pkg = { name: "stack", version: "0.10.0", omp: { extensions: [""] } };
       writeFileSync(join(r, "package.json"), JSON.stringify(pkg));
     });
     expect(() => validateOmpPackage(root)).toThrow(/entries must be nonempty paths/);
@@ -206,7 +206,7 @@ describe("OMP package validation and boundary checks", () => {
   test("extension escaping root fails", () => {
     const root = createPackageFixture((r) => {
       const pkg = {
-        name: "pstack",
+        name: "stack",
         version: "0.10.0",
         omp: { extensions: ["../../outside.ts"] },
       };

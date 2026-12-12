@@ -5,7 +5,7 @@ description: "Use for \"interrogate\", \"adversarial review\", \"multi-model rev
 
 # Interrogate
 
-Use the shared guidance in `skill:poteto-mode` within the accepted brief. Reading it does not start another workflow or select an agent or model.
+Use the shared guidance in `skill:arasan01-mode` within the accepted brief. Reading it does not start another workflow or select an agent or model.
 
 Independent reviewers look for failures in a change or design. Report proven findings. List serious risks that cannot be tested in a separate section. Do not apply fixes.
 
@@ -21,7 +21,7 @@ Follow the accepted brief and native policy regardless of how the review started
 
 Use `skill:arena` Phase A steps 3 and 4 and Phase B to choose native runners and isolated output locations. Give each reviewer the same revision and scoped working changes, including relevant untracked files. Use the project's isolated checkout mechanism. Otherwise, keep the source tree read-only and give each reviewer a separate temporary output location.
 
-Launch independent reviewers together using the native delegation policy in `skill:poteto-mode`. Preserve configured review roles, model selection, permissions and fallback policy. Override the model only for an explicit model comparison or named-model request, after checking supported selectors. Disclose when distinct model families cannot be confirmed.
+Launch independent reviewers together using the native delegation policy in `skill:arasan01-mode`. Preserve configured review roles, model selection, permissions and fallback policy. Override the model only for an explicit model comparison or named-model request, after checking supported selectors. Disclose when distinct model families cannot be confirmed.
 
 If fewer reviewers run than requested, report the shortfall. If no independent reviewer can run, report the review as blocked. A self-review cannot replace it.
 

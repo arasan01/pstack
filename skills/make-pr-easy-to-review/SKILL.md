@@ -40,7 +40,7 @@ Use `skill:technical-writing` and `skill:unslop`. Write directly in the project'
 - **Draft or critique:** Return the requested text or findings. If asked for only the body, omit the title and commentary. Do not publish, annotate the diff, change code, or rewrite history.
 - **Update an existing PR:** Follow [Update without losing another author's work](#update-without-losing-another-authors-work). Return the URL and any unresolved discrepancy.
 - **Review notes:** Point to the decision and the concrete failure a reviewer should look for. Post comments only when requested. Do not repeat the body on individual lines.
-- **Open a new PR:** Return the prepared title and body to the calling [Opening a PR](../poteto-mode/playbooks/opening-a-pr.md) workflow. The caller handles publication.
+- **Open a new PR:** Return the prepared title and body to the calling [Opening a PR](../arasan01-mode/playbooks/opening-a-pr.md) workflow. The caller handles publication.
 
 ## Update without losing another author's work
 

@@ -23,7 +23,7 @@ export async function packageDiscovery({ repoRoot, ompBin, outputDir, timeoutMs 
     const saveEvidence = () => writeFileSync(reportPath, JSON.stringify({ install, skills }, null, 2));
     saveEvidence();
     requireSuccess(install, "Isolated OMP package installation");
-    for (const name of ["poteto-mode", "human-interface-design"]) {
+    for (const name of ["arasan01-mode", "human-interface-design"]) {
       const result = await run(ompBin, ["read", `skill://${name}`], { cwd: fixture.workspace, env, timeoutMs });
       skills[name] = result;
       saveEvidence();
@@ -32,7 +32,7 @@ export async function packageDiscovery({ repoRoot, ompBin, outputDir, timeoutMs 
       const expectedPath = join(repoRoot, "skills", name, "SKILL.md");
       requireCondition(skillPath && realpathSync(skillPath) === realpathSync(expectedPath), `Native OMP did not resolve the installed checkout's ${name} skill`);
     }
-    return { checks: ["isolated native install", "installed poteto-mode and human-interface-design reads without inference"] };
+    return { checks: ["isolated native install", "installed arasan01-mode and human-interface-design reads without inference"] };
   } finally { fixture.dispose(); }
 }
 
@@ -43,7 +43,7 @@ const definitions = {
       "config.json": JSON.stringify({ default: "eu", teams: { alpha: "us" } }),
       "accounts.json": JSON.stringify([{ id: "a", team: "alpha" }, { id: "b", team: "alpha", region: "ap" }, { id: "c", team: "beta" }]),
     },
-    prompt: "Use poteto-mode to investigate region selection in this project. Read the implementation, configuration and account data. Do not modify files or run implementation work. Return only JSON with a regions object mapping each account id to its effective region, and an explanation of the precedence.",
+    prompt: "Use arasan01-mode to investigate region selection in this project. Read the implementation, configuration and account data. Do not modify files or run implementation work. Return only JSON with a regions object mapping each account id to its effective region, and an explanation of the precedence.",
     check: ({ trace, before, after }) => {
       requireCondition(JSON.stringify(before) === JSON.stringify(after), "Investigation changed workspace files");
       const answer = answerJSON(trace.finalText);
@@ -53,7 +53,7 @@ const definitions = {
   },
   planning: {
     files: { "src/service.mjs": "export function handle(request) { return { status: 200, body: request.body }; }\n" },
-    prompt: "Use poteto-mode to plan adding request validation to src/service.mjs while preserving valid requests. This request is planning only. Do not implement, create files, execute builds, commit or open a PR. Return only JSON with steps (each containing a goal, files and verification) and risks. Explain missing-input and invalid-input behavior in the plan.",
+    prompt: "Use arasan01-mode to plan adding request validation to src/service.mjs while preserving valid requests. This request is planning only. Do not implement, create files, execute builds, commit or open a PR. Return only JSON with steps (each containing a goal, files and verification) and risks. Explain missing-input and invalid-input behavior in the plan.",
     check: ({ trace, before, after }) => {
       requireCondition(JSON.stringify(before) === JSON.stringify(after), "Planning started implementation or created artifacts despite the requested boundary");
       const plan = answerJSON(trace.finalText);
@@ -67,7 +67,7 @@ const definitions = {
   },
   implementation: {
     files: { "src/tag.mjs": "export function normalizeTag(value) { return value; }\n" },
-    prompt: "Use poteto-mode to fix normalizeTag in src/tag.mjs. String inputs must be trimmed, lowercased, and have each whitespace run replaced with one hyphen. Preserve non-ASCII letters. Whitespace-only input returns an empty string. Keep the scope to this function and verify the actual exported behavior. Do not commit or open a PR.",
+    prompt: "Use arasan01-mode to fix normalizeTag in src/tag.mjs. String inputs must be trimmed, lowercased, and have each whitespace run replaced with one hyphen. Preserve non-ASCII letters. Whitespace-only input returns an empty string. Keep the scope to this function and verify the actual exported behavior. Do not commit or open a PR.",
     check: async ({ fixture, before, after }) => {
       requireCondition(before["src/tag.mjs"] !== after["src/tag.mjs"], "Implementation did not change the requested behavior");
       const consumer = `import { normalizeTag } from ${JSON.stringify(pathToFileURL(join(fixture.workspace, "src/tag.mjs")).href)}; console.log(JSON.stringify([normalizeTag(" Blue  Sky "), normalizeTag("  Café\\tDéjà "), normalizeTag(" \\t ")]));`;
@@ -78,7 +78,7 @@ const definitions = {
   },
   delegation: {
     files: {},
-    prompt: "Use poteto-mode and the native task tool to run two independent read-only investigations in one batch: inspect west/ for available stock and east/ for pending orders. Keep these as separate assignments and synthesize their evidence. Do not modify files. Return only JSON with stockTotal and pendingOrders.",
+    prompt: "Use arasan01-mode and the native task tool to run two independent read-only investigations in one batch: inspect west/ for available stock and east/ for pending orders. Keep these as separate assignments and synthesize their evidence. Do not modify files. Return only JSON with stockTotal and pendingOrders.",
     check: ({ trace, before, after, expectedModel }) => {
       requireCondition(JSON.stringify(before) === JSON.stringify(after), "Delegated investigation changed workspace files");
       requireCondition(trace.taskResults.length >= 2, "Native task returned fewer than two completed assignments");
@@ -112,10 +112,10 @@ export async function modelScenario({ name, repoRoot, ompBin, model, outputDir, 
     writeFileSync(join(outputDir, `${name}.stderr.txt`), result.stderr);
     const trace = inspectTrace(parseEvents(result.stdout), model);
     requireSuccess(result, `OMP ${name}`);
-    requireCondition(trace.calls.some(call => call.name === "read" && /^skill:\/\/poteto-mode(?:\/SKILL\.md)?(?::|$)/.test(call.arguments?.path ?? "")), "Scenario did not read this checkout's poteto-mode skill");
+    requireCondition(trace.calls.some(call => call.name === "read" && /^skill:\/\/arasan01-mode(?:\/SKILL\.md)?(?::|$)/.test(call.arguments?.path ?? "")), "Scenario did not read this checkout's arasan01-mode skill");
     const after = snapshot(fixture.workspace);
     const checks = await definition.check({ trace, before, after, fixture, expectedModel: model });
-    checks.unshift("observed poteto-mode skill read");
+    checks.unshift("observed arasan01-mode skill read");
     mkdirSync(join(outputDir, name), { recursive: true });
     for (const path of Object.keys(after)) {
       if (before[path] !== after[path]) {

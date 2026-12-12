@@ -7,7 +7,7 @@ description: Watch an open PR, fix failing CI, handle straightforward review com
 
 Maintain a single PR using `gh` and the current session's tools.
 
-Inside poteto-mode, use the [Babysit playbook](../poteto-mode/playbooks/babysit.md) instead, including for status requests. It owns mode declaration, stack safety, and `watch-pr`. In that playbook, report conflicts to the branch owner and stop. The steps below apply only to standalone maintenance.
+Inside arasan01-mode, use the [Babysit playbook](../arasan01-mode/playbooks/babysit.md) instead, including for status requests. It owns mode declaration, stack safety, and `watch-pr`. In that playbook, report conflicts to the branch owner and stop. The steps below apply only to standalone maintenance.
 
 ## When to use
 
@@ -29,7 +29,7 @@ Inside poteto-mode, use the [Babysit playbook](../poteto-mode/playbooks/babysit.
    - For `mergeStateStatus == DIRTY`, use `skill:fix-merge-conflicts` only if branch integration is in scope. Otherwise, report the conflict to the branch owner.
    - For failing checks, use `skill:fix-ci` to identify failures the PR caused. Count each fix, push, and recheck against the three-round limit below.
    - Use `skill:get-pr-comments` to find outstanding requests. Check each against the current head. Make mechanical changes you agree with and quote the relevant comment in the commit message. A local rename may be mechanical. Renaming a public field requires a compatibility decision.
-   - For automated reviews, follow [Bugbot triage](../poteto-mode/references/bugbot-triage.md). Ask by default on security, data, and high-severity findings. Leave ambiguous requests unresolved and explain the proposed response.
+   - For automated reviews, follow [Bugbot triage](../arasan01-mode/references/bugbot-triage.md). Ask by default on security, data, and high-severity findings. Leave ambiguous requests unresolved and explain the proposed response.
 
    Verify the fixes before committing. Push only to the authorized head branch. Reply and resolve threads only when authorized. Cite the pushed SHA or the evidence that disproves the claim. If publication is outside scope, return the local changes and proposed replies.
 
@@ -49,6 +49,6 @@ Inside poteto-mode, use the [Babysit playbook](../poteto-mode/playbooks/babysit.
 
 ## Cross-refs
 
-- Opening a PR does not start this workflow. Inside poteto-mode, start the Babysit playbook only when asked.
+- Opening a PR does not start this workflow. Inside arasan01-mode, start the Babysit playbook only when asked.
 - If the diff is contested, use `skill:interrogate` before opening the PR.
 - Use `skill:unslop` on PR comments, commit messages, and status reports.

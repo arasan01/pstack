@@ -27,7 +27,7 @@ const BUILT_IN_SLASH = new Set([
   "resume",
   "review",
   "help",
-  "pstack",
+  "stack",
 ]);
 
 function references(text) {
