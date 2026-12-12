@@ -5,7 +5,7 @@ This file is the release changelog, with one `## <version> - <title>` entry per 
 ## 1.1.0 - make video recaps stand on their own
 
 - `ketchup-video` checks the subtitled storyboard before encoding so viewers can identify the subject, comparison and limits without reopening the chat.
-- The default thin glass theme uses a frosted background and a separate dark subtitle strip. [Preview the two-scene example](skills/ketchup-video/storyboard.svg).
+- The default thin glass theme uses a gently moving background behind a single clear pane with a fine line above the subtitles. [Preview the two-scene example](skills/ketchup-video/storyboard.svg).
 
 ## 1.0.3 - install stack in ChatGPT Work from a release ZIP
 

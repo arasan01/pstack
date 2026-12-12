@@ -3,33 +3,34 @@
   <desc>Of twelve sample contact imports, three failed. After a fix, only the three failures were tested again. All three passed.</desc>
   <defs>
     <linearGradient id="sky" x2="1" y2="1">
-      <stop stop-color="#d4f2ff"/>
-      <stop offset=".55" stop-color="#719eeb"/>
-      <stop offset="1" stop-color="#c6afff"/>
+      <stop stop-color="#dde8ef"/>
+      <stop offset=".42" stop-color="#f5f7f9"/>
+      <stop offset="1" stop-color="#d6e0ee"/>
     </linearGradient>
-    <linearGradient id="tide" x2="0" y2="1">
-      <stop stop-color="#94f9ff"/>
-      <stop offset=".34" stop-color="#448ede"/>
-      <stop offset="1" stop-color="#484cbe"/>
+    <linearGradient id="tide" x2=".25" y2="1">
+      <stop stop-color="#cfdeea"/>
+      <stop offset=".75" stop-color="#e8eff4"/>
+      <stop offset="1" stop-color="#e4e8f0"/>
+    </linearGradient>
+    <linearGradient id="rim" x2=".6" y2="1">
+      <stop stop-color="white" stop-opacity=".95"/>
+      <stop offset=".55" stop-color="white" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#acbed0" stop-opacity=".36"/>
     </linearGradient>
     <g id="wall">
       <rect width="640" height="360" fill="url(#sky)"/>
-      <path d="M0 167Q170 381 322 182T640 72V360H0Z" fill="url(#tide)"/>
-      <path d="M0 301C270 390 368 80 640 179V360H0Z" fill="url(#sky)"/>
-      <path d="M0 352C320 370 376 121 640 228V360H0Z" fill="url(#tide)"/>
+      <path d="M0 221C240 379 404 39 640 89V360H0Z" fill="url(#tide)"/>
     </g>
     <filter id="frost" color-interpolation-filters="sRGB">
-      <feGaussianBlur stdDeviation="13" edgeMode="duplicate"/>
+      <feGaussianBlur stdDeviation="9" edgeMode="duplicate"/>
     </filter>
-    <rect id="pane" x="12" y="11" width="616" height="280" rx="25"/>
-    <clipPath id="inset">
-      <use xlink:href="#pane"/>
-    </clipPath>
+    <rect id="pane" x="12" y="11" width="616" height="338" rx="15"/>
+    <clipPath id="inset"><use xlink:href="#pane"/></clipPath>
     <g id="glass">
       <use xlink:href="#wall"/>
       <use xlink:href="#wall" filter="url(#frost)" clip-path="url(#inset)"/>
-      <use xlink:href="#pane" fill="#f8fbff" fill-opacity=".68" stroke="white" stroke-opacity=".85" stroke-width="1.5"/>
-      <rect x="12" y="301" width="616" height="48" rx="24" fill="#081a3d" fill-opacity=".83" stroke="white" stroke-opacity=".85"/>
+      <use xlink:href="#pane" fill="white" fill-opacity=".28" stroke="url(#rim)" stroke-width=".8"/>
+      <path d="M36 291H604" stroke="#526b87" stroke-opacity=".24" stroke-width=".7"/>
     </g>
     <g id="pass">
       <circle r="19" fill="#0052b4"/>
@@ -60,7 +61,7 @@
   <g text-anchor="middle" font-size="22">
     <text x="242" y="250">9 passed</text>
     <text x="533" y="250" fill="#a22e19">3 failed</text>
-    <text x="320" y="333" font-size="21" fill="white">All three failures involved names with commas.</text>
+    <text x="320" y="328" font-size="21">All three failures involved names with commas.</text>
   </g>
   <g transform="translate(0 376)">
     <use xlink:href="#frame"/>
@@ -75,7 +76,7 @@
     <g text-anchor="middle" font-size="22">
       <text x="242" y="250">9 untested since the fix</text>
       <text x="533" y="250" fill="#0052b4">3 passed</text>
-      <text x="320" y="333" font-size="21" fill="white">We still need a full run to check for regressions.</text>
+      <text x="320" y="328" font-size="21">We still need a full run to check for regressions.</text>
     </g>
   </g>
 </svg>
