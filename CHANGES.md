@@ -2,6 +2,11 @@
 
 This file is the release changelog, with one `## <version> - <title>` entry per release, newest first.
 
+## 1.0.2 - install the fork as stack@arasan01
+
+- Disable `pstack@pstack` before installing `stack@arasan01`. Replace `poteto-mode` and `poteto-help` in personal instructions with `arasan01-mode` and `arasan01-help`. Review the new Codex startup hook before trusting it.
+- Use the [README setup prompts](README.md#セットアップ) to install the writing and research skills alongside stack. Choose whether to add AWS tools and whether to schedule GitHub update checks for a personal Codex installation.
+
 ## 1.0.1 - start Codex sessions on Windows without Bash
 
 - Use Windows PowerShell for the optional `SessionStart` hook. The hook passes the installed skill paths to Codex even when the plugin directory contains spaces or non-ASCII characters.
