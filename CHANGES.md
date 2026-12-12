@@ -2,6 +2,13 @@
 
 This file is the release changelog, with one `## <version> - <title>` entry per release, newest first.
 
+## 1.2.0 - make product launch videos
+
+- [`launch-video`](skills/launch-video/SKILL.md) turns a product brief or release notes into a script, timed storyboard or finished film. [Watch the Photo Editor showcase](skills/launch-video/assets/amber.mp4) or [try the release demo](skills/launch-video/references/board.md).
+- Plan a [presenter shoot](skills/launch-video/references/presenter.md), cut to the product on the speaker’s cue and [compare room reduction](skills/launch-video/references/dialogue.md) on phone recordings at matched loudness.
+- The [Codex and OMP setup prompts](README.md#セットアップ) install or update stack, yomiyasu and imozuru and update every installed user plugin, including AWS. Request optional additions or a schedule only when you need them.
+- [`better-days`](skills/better-days/SKILL.md) checks whether a lesson applies to another task before proposing a personal skill. It reserves specialized skills for recurring failures that need their own remedy.
+
 ## 1.1.0 - make video recaps stand on their own
 
 - `ketchup-video` checks the subtitled storyboard before encoding so viewers can identify the subject, comparison and limits without reopening the chat.

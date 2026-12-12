@@ -15,7 +15,9 @@ Read the skill or playbook that answers the question. Lead with the answer, then
 
 ## Get set up
 
-Read [導入と更新](references/setup.md) before answering setup questions. For ChatGPT Work, use the release ZIP instructions for stack alone. The README prompts for OMP, Codex CLI, and Codex in ChatGPT desktop include stack, yomiyasu, imozuru, and imogui. Ask about AWS before touching its marketplace or plugins, even on updates. If the user asks for stack alone, skip external tools. Only offer the OMP base configuration when explicitly requested. A question does not authorize installation, hook trust, or edits to settings or `AGENTS.md`.
+Read [導入と更新](references/setup.md) before answering setup questions. ChatGPT Work uses the release ZIP for stack alone. Honor requests for stack alone on any host.
+
+For the README setup in Codex or OMP, install or update stack, yomiyasu and imozuru. Inventory the current profile on every run and update all installed user plugins, including AWS. Add other tools only on request. Skip preference questions about optional tools and scheduling. Only configure a schedule or apply the OMP base configuration on explicit request. A question does not authorize installation, hook trust, or edits to settings or `AGENTS.md`.
 
 For questions about optional features, use the relevant source:
 
