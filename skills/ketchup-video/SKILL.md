@@ -1,15 +1,15 @@
 ---
 name: ketchup-video
-description: "Recap this chat in a short, silent video with subtitles. List decisions and steps waiting on the user below the video. Use for skill:ketchup-video."
+description: "Recap this chat in a short subtitled video with narration for Japanese recaps. List decisions and steps waiting on the user below the video. Use for skill:ketchup-video."
 ---
 
 # Ketchup video
 
-Follow [`skill:ketchup`](../ketchup/SKILL.md). Start after the last message the user wrote before `skill:ketchup-video`, even if that message was `skill:ketchup`. Replace the summary and visuals with a short, silent video with subtitles. If there's no change to show, skip the video and report only what still waits on the user or why there's nothing to recap.
+Follow [`skill:ketchup`](../ketchup/SKILL.md). Start after the last message the user wrote before `skill:ketchup-video`, even if that message was `skill:ketchup`. Replace the summary and visuals with a short subtitled video. If there's no change to show, skip the video and report only what still waits on the user or why there's nothing to recap.
 
 Give the opening sentence, the embedded video, one line naming any remaining work you can do yourself, then the action items. Use the same option names in the video and reply. If rendering or verification fails, explain the failure in one line and give only the decisions and steps waiting on the user.
 
-Create the storyboard and video in a fresh local directory outside the repo. These files are the only exception to the read-only rule. Leave source captures untouched.
+Create the storyboard, narration and video in a fresh local directory outside the repo. These files are the only exception to the read-only rule. Leave source captures untouched.
 
 ## Decide what the viewer should remember
 
@@ -65,6 +65,8 @@ Otherwise do the same check yourself using only what is visible. Never require t
 
 After an interruption, check that the inputs still match the recap before reusing any frames. Never embed a partial file or a previous run's video.
 
-Render one silent landscape video, such as an mp4, using the reviewed stills and planned transitions. In every frame, the scene fills the area above the subtitle strip from edge to edge. Make the frames from the scenes, not a screen recording. Burn the subtitle into the frames so it stays visible for the entire hold. The hold starts when the scene is fully visible and excludes motion or fades into or out of the scene. Allow at least one second for every three words the scene adds, and give it more time if needed. Count the subtitle and any new or changed words compared with the previous scene, including changed labels. For the first scene, count all its words. Don't count words inside screenshots, but allow time to inspect the relevant detail. Time a comfortable reading of the whole scene. In languages such as Japanese, use that timing instead of splitting on spaces. Where words can be counted, keep the longer of the two times.
+Render one landscape MP4 using the reviewed stills and planned transitions. In every frame, the scene fills the area above the subtitle strip from edge to edge. Make the frames from the scenes, not a screen recording. Burn the subtitle into the frames so it stays visible for the entire hold. The hold starts when the scene is fully visible and excludes motion or fades into or out of the scene. Allow at least one second for every three words the scene adds, and give it more time if needed. Count the subtitle and any new or changed words compared with the previous scene, including changed labels. For the first scene, count all its words. Don't count words inside screenshots, but allow time to inspect the relevant detail. Time a comfortable reading of the whole scene. In languages such as Japanese, use that timing instead of splitting on spaces. Where words can be counted, keep the longer of the two times.
+
+For Japanese recaps, add [local narration](narration.md) unless the user asks for silence. Keep subtitles, minimum reading times and backdrop motion. Report synthesis failures. Skip speech tools for silent videos and other languages.
 
 Before embedding the video, check the encoded file. View one frame from each scene at chat size. Check that the subtitle is readable and doesn't cover anything. Match decoded frames to the fully visible foreground and subtitle to measure holds. Mask the backdrop and check its motion separately for jumps and flicker. Don't use a still-frame detector because it counts the faint ends of fades as still. Compare each measured hold with the planned reading time. If a scene is unreadable, fix it and repeat the checks. Review any revised stills before encoding again.
