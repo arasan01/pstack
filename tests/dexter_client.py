@@ -9,6 +9,7 @@ from unittest.mock import Mock, patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "skills/dexter-assist/scripts"))
 import bridge
 import desktop
+import wayland
 from vla_client.screen import MouseCommand, ScreenPoint
 from vla_protocol import Rect
 
@@ -45,12 +46,50 @@ class ClientTest(unittest.TestCase):
             self.client.apply(MouseCommand(ScreenPoint(100, 50), True, False, 0))
         self.mouse.move.assert_not_called()
 
-    def test_wayland_with_xwayland(self):
+    def test_wayland_denial_never_falls_back_to_xwayland(self):
         with patch.object(sys, "platform", "linux"), patch.dict("os.environ", {
             "DISPLAY": ":0", "WAYLAND_DISPLAY": "wayland-0"
-        }):
-            with self.assertRaises(RuntimeError):
-                desktop.native_mouse()
+        }), patch("wayland.wayland_desktop", side_effect=PermissionError), patch(
+            "bridge.native_mouse"
+        ) as native, patch("bridge.socket.socket"):
+            with self.assertRaises(PermissionError):
+                bridge.dexter_pointer("Click the test button")
+            native.assert_not_called()
+
+    def test_wayland_requires_pointer_and_one_monitor(self):
+        stream = (32, {"size": (100, 200)})
+        for devices, streams in [(1, [stream]), (2, []), (2, [stream, stream])]:
+            with self.assertRaises(PermissionError):
+                wayland.stream_info(dict(devices=devices, streams=streams))
+        for props in [{}, {"size": (0, 200)}, {"size": (20, 30), "source_type": 2}]:
+            with self.assertRaises(ValueError):
+                wayland.stream_info(dict(devices=2, streams=[(32, props)]))
+
+    def test_wayland_hidpi_and_events(self):
+        portal = Mock()
+        portal.node, serial, portal.logical = wayland.stream_info({
+            "devices": 2, "streams": [(33, {"size": (1280, 720), "pipewire-serial": 700})]
+        })
+        self.assertEqual(serial, 700)
+        mouse = wayland.Wayland(portal, 1920, 1080)
+        portal.notify.assert_called_with("MotionAbsolute", "udd", 33, 640, 360)
+        mouse.move(ScreenPoint(150, 300))
+        portal.notify.assert_called_with("MotionAbsolute", "udd", 33, 100, 200)
+        mouse.button(1, True)
+        portal.notify.assert_called_with("Button", "iu", 272, 1)
+        mouse.button(3, False)
+        portal.notify.assert_called_with("Button", "iu", 273, 0)
+        mouse.scroll(2)
+        portal.notify.assert_called_with("AxisDiscrete", "ui", 0, -2)
+
+    def test_wayland_session_close_stops_input(self):
+        portal = wayland.Portal(Mock(), Mock())
+        portal.context.pending.return_value = False
+        portal.bus = Mock()
+        portal.closed.set()
+        with self.assertRaises(RuntimeError):
+            portal.notify("Button", "iu", 272, 1)
+        portal.bus.call_sync.assert_not_called()
 
     def test_windows_mouse_flags(self):
         win = desktop.Windows.__new__(desktop.Windows)

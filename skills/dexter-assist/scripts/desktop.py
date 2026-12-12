@@ -80,10 +80,15 @@ class X11:
         self.display.close()
 
 
+def is_wayland():
+    return sys.platform == "linux" and bool(
+        os.getenv("WAYLAND_DISPLAY") or os.getenv("XDG_SESSION_TYPE") == "wayland"
+    )
+
+
 def native_mouse():
     if sys.platform == "win32":
         return Windows()
-    if (sys.platform == "linux" and os.getenv("DISPLAY")
-            and not os.getenv("WAYLAND_DISPLAY") and os.getenv("XDG_SESSION_TYPE") != "wayland"):
+    if sys.platform == "linux" and os.getenv("DISPLAY") and not is_wayland():
         return X11()
     raise RuntimeError("Requires Windows or a Linux X11 session. Use upstream Dexter on macOS.")

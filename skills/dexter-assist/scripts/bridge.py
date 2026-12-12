@@ -20,7 +20,7 @@ from vla_client.screen import JPEG_QUALITY, encode_pixels
 from vla_client.session import EndRule, FixedEndpoint, Phase, ThinSession
 from vla_protocol import Platform, Rect
 
-from desktop import native_mouse
+from desktop import is_wayland, native_mouse
 
 mcp = FastMCP("stack-dexter")
 
@@ -78,7 +78,7 @@ class Desktop:
     def check(self):
         if self.stop.is_set() or self.mouse.escape() or self.mouse.position() != self.expected:
             self.stop.set()
-            raise RuntimeError("Stopped on Escape or unexpected pointer movement")
+            raise RuntimeError("Stopped by the desktop or unexpected pointer movement")
 
     def apply(self, command):
         with self.lock:
@@ -137,7 +137,7 @@ def gesture(mouse, capture, instruction, end):
 
 @mcp.tool()
 def dexter_pointer(instruction: str, end: Literal["release", "status"] = "release") -> str:
-    """Stream one display to local Dexter and perform one mouse gesture. Hold Esc to stop."""
+    """Stream one display to local Dexter and perform one mouse gesture. Stop sharing on Wayland, hold Esc elsewhere."""
     if not instruction.strip() or len(instruction) > 300:
         raise ValueError("Give one short gesture")
     # Coordinate independent OMP and Codex processes without opening a listener.
@@ -148,6 +148,10 @@ def dexter_pointer(instruction: str, end: Literal["release", "status"] = "releas
             guard.bind(("127.0.0.1", 18765))
         except OSError as error:
             raise RuntimeError("Desktop busy or local guard port unavailable") from error
+        if is_wayland():
+            from wayland import wayland_desktop
+            with wayland_desktop() as (mouse, capture):
+                return gesture(mouse, capture, instruction, end)
         with closing(native_mouse()) as mouse, mss.MSS() as capture:
             return gesture(mouse, capture, instruction, end)
 
